@@ -1,0 +1,58 @@
+[
+  {
+    "scene": "hook",
+    "lines": [
+      ["nadia", "hook", "Hai wak! Empat puluh delapan penumpang Garuda disandera empat hari di Bangkok."],
+      ["nadia", "hook", "Tapi pasukan khusus Indonesia menuntaskannya kurang dari tiga menit!"]
+    ]
+  },
+  {
+    "scene": "krisis",
+    "lines": [
+      ["nadia", "tegang", "Dua puluh delapan Maret seribu sembilan ratus delapan puluh satu, pesawat Garuda Woyla dibajak lima pria bersenjata."],
+      ["nadia", "tegang", "Pesawat dipaksa mendarat di Bandara Don Mueang, sementara para sandera hanya bisa menunduk ketakutan."],
+      ["nadia", "haru", "Di depan kokpit yang pengap, Kapten Herman Rante berdiri tegar melindungi awak dan seluruh penumpangnya."]
+    ]
+  },
+  {
+    "scene": "briefing",
+    "lines": [
+      ["nadia", "taktis", "Dari Jakarta, tiga puluh lima prajurit Kopassandha pimpinan Letkol Sintong Panjaitan terbang rahasia menyusun serbuan tiga arah."],
+      ["nadia", "taktis", "Tim Merah dan Tim Biru memanjat sayap ke pintu darurat, sementara Tim Hijau menyusup lewat tangga ekor."]
+    ]
+  },
+  {
+    "scene": "susup",
+    "lines": [
+      ["nadia", "bisik", "Dini hari tiga puluh satu Maret pukul dua lewat empat puluh lima, hujan gelap mengguyur landasan."],
+      ["nadia", "bisik", "Para prajurit merayap senyap menempel di badan pesawat tanpa satu pun suara."]
+    ]
+  },
+  {
+    "scene": "ababa",
+    "lines": [
+      ["sintong", "radio", "Semua tim, posisi siap di pintu masing-masing! Tiga, dua, satu, laksanakan!"]
+    ]
+  },
+  {
+    "scene": "klimaks",
+    "lines": [
+      ["nadia", "klimaks", "Pin granat kejut dicabut, ketiga pintu didobrak serentak, dan ledakan cahaya putih menyilaukan melumpuhkan para pembajak!"],
+      ["nadia", "klimaks", "Di tengah hujan peluru yang seakan membeku di udara, prajurit Kopassandha menerjang mengamankan kokpit dan melindungi sandera!"]
+    ]
+  },
+  {
+    "scene": "evakuasi",
+    "lines": [
+      ["nadia", "heroik", "Hanya dalam dua menit lima puluh delapan detik, seluruh pembajak berhasil dilumpuhkan."],
+      ["nadia", "heroik", "Semua penumpang sipil berlari turun tangga darurat dalam keadaan selamat!"]
+    ]
+  },
+  {
+    "scene": "epilog",
+    "lines": [
+      ["nadia", "tribute", "Kemenangan ini dibayar mahal oleh gugurnya Peltu Achmad Kirang dan Kapten Herman Rante."],
+      ["nadia", "tribute", "Operasi Woyla mengguncang dunia dan melahirkan Satuan delapan puluh satu Gultor Kopassus!"]
+    ]
+  }
+]
