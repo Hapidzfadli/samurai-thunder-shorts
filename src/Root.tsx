@@ -54,6 +54,11 @@ import { Perang, TOTAL_FRAMES_PERANG } from "./Perang";
 import { Karaoke, TOTAL_FRAMES_KARAOKE } from "./Karaoke";
 import { Bandung, TOTAL_FRAMES_BANDUNG } from "./Bandung";
 import { SheetBandungKarakter, SheetBandungProperti } from "./SheetBandung";
+import { Kelelawar, TOTAL_FRAMES_KELELAWAR } from "./Kelelawar";
+import { SheetKelelawarKarakter, SheetKelelawarEkspresi, SheetKelelawarProperti } from "./SheetKelelawar";
+import { SheetMerpatiEkspresi, SheetMerpatiKarakter, SheetMerpatiProperti } from "./SheetMerpati";
+import { Merpati, TOTAL_FRAMES_MERPATI } from "./Merpati";
+import { ThumbMerpatiShorts, ThumbMerpatiYoutube } from "./ThumbMerpati";
 import { Mie, TOTAL_FRAMES_MIE } from "./Mie";
 import { SheetMieKarakter, SheetMieProperti } from "./SheetMie";
 import { ThumbMieShorts, ThumbMieYoutube } from "./ThumbMie";
@@ -67,9 +72,19 @@ import { ThumbHororShorts, ThumbHororYoutube } from "./ThumbHoror";
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition id="Merpati" component={Merpati} durationInFrames={TOTAL_FRAMES_MERPATI} fps={30} width={1080} height={1920} defaultProps={{ withAudio: false }} />
+      <Composition id="ThumbMerpatiShorts" component={ThumbMerpatiShorts} durationInFrames={1} fps={30} width={1080} height={1920} />
+      <Composition id="ThumbMerpatiYoutube" component={ThumbMerpatiYoutube} durationInFrames={1} fps={30} width={1920} height={1080} />
+      <Composition id="SheetMerpatiKarakter" component={SheetMerpatiKarakter} durationInFrames={1} fps={30} width={2000} height={1150} />
+      <Composition id="SheetMerpatiEkspresi" component={SheetMerpatiEkspresi} durationInFrames={1} fps={30} width={2000} height={1150} />
+      <Composition id="SheetMerpatiProperti" component={SheetMerpatiProperti} durationInFrames={1} fps={30} width={2000} height={1440} />
       <Composition id="ApacheDetailed" component={ApacheDetailed} durationInFrames={TOTAL_FRAMES_APACHE} fps={30} width={1080} height={1920} />
       <Composition id="RailroadExpansion" component={RailroadExpansion} durationInFrames={TOTAL_FRAMES_RAILROAD} fps={30} width={1080} height={1920} />
       <Composition id="CharacterShowcase" component={CharacterShowcase} durationInFrames={CHARACTER_PRESETS.length} fps={30} width={1920} height={1080} />
+      <Composition id="Kelelawar" component={Kelelawar} durationInFrames={TOTAL_FRAMES_KELELAWAR} fps={30} width={1080} height={1920} defaultProps={{ withAudio: false }} />
+      <Composition id="SheetKelelawarKarakter" component={SheetKelelawarKarakter} durationInFrames={1} fps={30} width={2000} height={1150} />
+      <Composition id="SheetKelelawarEkspresi" component={SheetKelelawarEkspresi} durationInFrames={1} fps={30} width={2000} height={1150} />
+      <Composition id="SheetKelelawarProperti" component={SheetKelelawarProperti} durationInFrames={1} fps={30} width={2000} height={1440} />
       <Composition id="SheetBandungKarakter" component={SheetBandungKarakter} durationInFrames={1} fps={30} width={2000} height={1150} />
       <Composition id="SheetBandungProperti" component={SheetBandungProperti} durationInFrames={1} fps={30} width={2000} height={1440} />
       <Composition
