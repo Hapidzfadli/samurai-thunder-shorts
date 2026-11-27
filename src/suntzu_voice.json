@@ -1,0 +1,2660 @@
+{
+ "fps": 30,
+ "totalFrames": 6664,
+ "scenes": [
+  {
+   "scene": "s01_balairung",
+   "from": 8,
+   "to": 1030,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "narator",
+     "text": "Lima ratus tahun sebelum Masehi, di Istana Kerajaan Wu.",
+     "score": 1.0,
+     "file": "out/voice/suntzu/s01_balairung_0.wav",
+     "layers": [
+      "out/voice/suntzu/s01_balairung_0.wav"
+     ],
+     "wordsSec": [
+      [
+       "500",
+       0.0,
+       0.38
+      ],
+      [
+       "tahun",
+       0.38,
+       0.92
+      ],
+      [
+       "sebelum",
+       0.92,
+       1.36
+      ],
+      [
+       "Masehi",
+       1.36,
+       1.8
+      ],
+      [
+       "di",
+       1.8,
+       2.28
+      ],
+      [
+       "istana",
+       2.28,
+       2.66
+      ],
+      [
+       "kerajaan",
+       2.66,
+       3.22
+      ],
+      [
+       "Wu.",
+       3.22,
+       3.38
+      ]
+     ],
+     "from": 8,
+     "to": 117
+    },
+    {
+     "style": "tegas",
+     "voice": "raja",
+     "text": "Sun Tzu! Aku sudah membaca tiga belas bab kitab perangmu. Teorinya indah, tapi bisakah kau membuktikannya langsung di depan mataku?",
+     "score": 0.964,
+     "file": "out/voice/suntzu/s01_balairung_1.wav",
+     "layers": [
+      "out/voice/suntzu/s01_balairung_1.wav"
+     ],
+     "wordsSec": [
+      [
+       "SONCU!",
+       0.0,
+       0.82
+      ],
+      [
+       "Aku",
+       1.12,
+       1.26
+      ],
+      [
+       "sudah",
+       1.26,
+       1.54
+      ],
+      [
+       "membaca",
+       1.54,
+       2.14
+      ],
+      [
+       "tiga",
+       2.14,
+       2.44
+      ],
+      [
+       "belas",
+       2.44,
+       2.76
+      ],
+      [
+       "bab",
+       2.76,
+       3.0
+      ],
+      [
+       "kita",
+       3.0,
+       3.36
+      ],
+      [
+       "perangmu.",
+       3.36,
+       4.02
+      ],
+      [
+       "Theorinya",
+       4.18,
+       4.74
+      ],
+      [
+       "indah.",
+       4.74,
+       5.24
+      ],
+      [
+       "Tapi",
+       5.36,
+       5.62
+      ],
+      [
+       "bisakah",
+       5.62,
+       6.08
+      ],
+      [
+       "kau",
+       6.08,
+       6.32
+      ],
+      [
+       "membuktikannya",
+       6.32,
+       7.12
+      ],
+      [
+       "langsung",
+       7.12,
+       7.62
+      ],
+      [
+       "di",
+       7.62,
+       7.8
+      ],
+      [
+       "depan",
+       7.8,
+       8.16
+      ],
+      [
+       "mataku?",
+       8.16,
+       8.64
+      ]
+     ],
+     "from": 124,
+     "to": 388
+    },
+    {
+     "style": "tegas",
+     "voice": "suntzu",
+     "text": "Bisa, Yang Mulia. Siapa pun pasukannya, jika aturannya jelas, mereka akan bergerak seperti satu tubuh.",
+     "score": 1.0,
+     "file": "out/voice/suntzu/s01_balairung_2.wav",
+     "layers": [
+      "out/voice/suntzu/s01_balairung_2.wav"
+     ],
+     "wordsSec": [
+      [
+       "Bisa",
+       0.0,
+       0.44
+      ],
+      [
+       "yang",
+       0.44,
+       1.16
+      ],
+      [
+       "mulia",
+       1.16,
+       1.72
+      ],
+      [
+       "siapapun",
+       1.72,
+       2.98
+      ],
+      [
+       "pasukannya",
+       2.98,
+       3.68
+      ],
+      [
+       "jika",
+       3.68,
+       4.46
+      ],
+      [
+       "aturannya",
+       4.46,
+       4.96
+      ],
+      [
+       "jelas",
+       4.96,
+       5.48
+      ],
+      [
+       "mereka",
+       5.48,
+       6.1
+      ],
+      [
+       "akan",
+       6.1,
+       6.5
+      ],
+      [
+       "bergerak",
+       6.5,
+       7.02
+      ],
+      [
+       "seperti",
+       7.02,
+       7.28
+      ],
+      [
+       "satu",
+       7.28,
+       7.72
+      ],
+      [
+       "tubuh.",
+       7.72,
+       8.22
+      ]
+     ],
+     "from": 396,
+     "to": 645
+    },
+    {
+     "style": "santai",
+     "voice": "raja",
+     "text": "Oh ya? Kalau begitu, jangan pakai prajurit. Latihlah seratus delapan puluh perempuan istanaku! Jika berhasil, kau kuangkat jadi panglima!",
+     "score": 0.949,
+     "file": "out/voice/suntzu/s01_balairung_3.wav",
+     "layers": [
+      "out/voice/suntzu/s01_balairung_3.wav"
+     ],
+     "wordsSec": [
+      [
+       "Oh",
+       0.0,
+       0.24
+      ],
+      [
+       "iya,",
+       0.24,
+       0.72
+      ],
+      [
+       "kalau",
+       1.02,
+       1.26
+      ],
+      [
+       "begitu",
+       1.26,
+       1.64
+      ],
+      [
+       "jangan",
+       1.64,
+       2.02
+      ],
+      [
+       "pakai",
+       2.02,
+       2.34
+      ],
+      [
+       "prajurit,",
+       2.34,
+       3.04
+      ],
+      [
+       "latilah",
+       3.32,
+       3.88
+      ],
+      [
+       "180",
+       3.88,
+       4.66
+      ],
+      [
+       "perempuan",
+       4.66,
+       5.52
+      ],
+      [
+       "istana",
+       5.52,
+       5.92
+      ],
+      [
+       "aku,",
+       5.92,
+       6.26
+      ],
+      [
+       "jika",
+       6.6,
+       7.02
+      ],
+      [
+       "berhasil",
+       7.02,
+       7.6
+      ],
+      [
+       "kau",
+       7.6,
+       7.84
+      ],
+      [
+       "kuangkat",
+       7.84,
+       8.38
+      ],
+      [
+       "jadi",
+       8.38,
+       8.64
+      ],
+      [
+       "panglima.",
+       8.64,
+       9.4
+      ]
+     ],
+     "from": 653,
+     "to": 939
+    },
+    {
+     "style": "tegas",
+     "voice": "suntzu",
+     "text": "Saya terima tantangan Baginda.",
+     "score": 1.0,
+     "file": "out/voice/suntzu/s01_balairung_4.wav",
+     "layers": [
+      "out/voice/suntzu/s01_balairung_4.wav"
+     ],
+     "wordsSec": [
+      [
+       "Saya",
+       0.0,
+       0.3
+      ],
+      [
+       "terima",
+       0.3,
+       0.78
+      ],
+      [
+       "Tantangan",
+       0.78,
+       1.56
+      ],
+      [
+       "Baginda",
+       1.56,
+       2.14
+      ]
+     ],
+     "from": 946,
+     "to": 1023
+    }
+   ]
+  },
+  {
+   "scene": "s02_pasukan",
+   "from": 1030,
+   "to": 1599,
+   "lines": [
+    {
+     "style": "tegas",
+     "voice": "suntzu",
+     "text": "Semuanya, berbaris! Kalian kubagi menjadi dua pasukan! Dua selir kesayangan Raja, majulah ke depan! Kalian komandan barisan ini!",
+     "score": 1.0,
+     "file": "out/voice/suntzu/s02_pasukan_0.wav",
+     "layers": [
+      "out/voice/suntzu/s02_pasukan_0.wav"
+     ],
+     "wordsSec": [
+      [
+       "Semuanya",
+       0.0,
+       0.56
+      ],
+      [
+       "berbaris!",
+       0.56,
+       1.6
+      ],
+      [
+       "Kalian",
+       2.12,
+       2.54
+      ],
+      [
+       "kubagi",
+       2.54,
+       2.98
+      ],
+      [
+       "menjadi",
+       2.98,
+       3.26
+      ],
+      [
+       "dua",
+       3.26,
+       3.58
+      ],
+      [
+       "pasukan,",
+       3.58,
+       4.04
+      ],
+      [
+       "dua",
+       4.4,
+       4.66
+      ],
+      [
+       "selir",
+       4.66,
+       5.0
+      ],
+      [
+       "kesayangan",
+       5.0,
+       5.48
+      ],
+      [
+       "raja,",
+       5.48,
+       5.88
+      ],
+      [
+       "majulah",
+       6.12,
+       6.64
+      ],
+      [
+       "ke",
+       6.64,
+       6.74
+      ],
+      [
+       "depan.",
+       6.74,
+       7.1
+      ],
+      [
+       "Kalian",
+       7.52,
+       7.94
+      ],
+      [
+       "komandan",
+       7.94,
+       8.34
+      ],
+      [
+       "barisan",
+       8.34,
+       8.86
+      ],
+      [
+       "ini.",
+       8.86,
+       9.14
+      ]
+     ],
+     "from": 1030,
+     "to": 1313
+    },
+    {
+     "style": "santai",
+     "voice": "selir_a",
+     "text": "Hahaha, lihat tombak ini berat sekali! Kita disuruh main perang-perangan?",
+     "score": 0.967,
+     "file": "out/voice/suntzu/s02_pasukan_1.wav",
+     "layers": [
+      "out/voice/suntzu/s02_pasukan_1.wav"
+     ],
+     "wordsSec": [
+      [
+       "Hahaha!",
+       0.0,
+       0.46
+      ],
+      [
+       "Lihat",
+       1.0,
+       1.38
+      ],
+      [
+       "tombol",
+       1.38,
+       1.72
+      ],
+      [
+       "ini",
+       1.72,
+       1.98
+      ],
+      [
+       "berat",
+       1.98,
+       2.28
+      ],
+      [
+       "sekali!",
+       2.28,
+       2.62
+      ],
+      [
+       "Kita",
+       3.02,
+       3.24
+      ],
+      [
+       "disuruh",
+       3.24,
+       3.58
+      ],
+      [
+       "main",
+       3.58,
+       3.74
+      ],
+      [
+       "perang",
+       3.74,
+       3.96
+      ],
+      [
+       "-perangan!",
+       3.96,
+       4.24
+      ]
+     ],
+     "from": 1320,
+     "to": 1454
+    },
+    {
+     "style": "santai",
+     "voice": "selir_b",
+     "text": "Tenang saja, Raja sendiri yang menonton dari atas paviliun!",
+     "score": 0.97,
+     "file": "out/voice/suntzu/s02_pasukan_2.wav",
+     "layers": [
+      "out/voice/suntzu/s02_pasukan_2.wav"
+     ],
+     "wordsSec": [
+      [
+       "Tenang",
+       0.0,
+       0.42
+      ],
+      [
+       "saja,",
+       0.42,
+       0.84
+      ],
+      [
+       "Raja",
+       1.32,
+       1.74
+      ],
+      [
+       "sendiri",
+       1.74,
+       2.04
+      ],
+      [
+       "yang",
+       2.04,
+       2.32
+      ],
+      [
+       "menonton",
+       2.32,
+       2.84
+      ],
+      [
+       "dari",
+       2.84,
+       3.12
+      ],
+      [
+       "atas",
+       3.12,
+       3.48
+      ],
+      [
+       "paviliyur.",
+       3.48,
+       4.14
+      ]
+     ],
+     "from": 1462,
+     "to": 1591
+    }
+   ]
+  },
+  {
+   "scene": "s03_aturan",
+   "from": 1599,
+   "to": 2227,
+   "lines": [
+    {
+     "style": "tegas",
+     "voice": "suntzu",
+     "text": "Dengarkan baik-baik! Kalian tahu mana dada, punggung, tangan kanan, dan tangan kiri?",
+     "score": 0.977,
+     "file": "out/voice/suntzu/s03_aturan_0.wav",
+     "layers": [
+      "out/voice/suntzu/s03_aturan_0.wav"
+     ],
+     "wordsSec": [
+      [
+       "jenarkan",
+       0.0,
+       0.38
+      ],
+      [
+       "baik",
+       0.38,
+       0.68
+      ],
+      [
+       "-baik,",
+       0.68,
+       1.06
+      ],
+      [
+       "kalian",
+       1.22,
+       1.46
+      ],
+      [
+       "tahu",
+       1.46,
+       1.82
+      ],
+      [
+       "mana",
+       1.82,
+       2.42
+      ],
+      [
+       "dada,",
+       2.42,
+       2.86
+      ],
+      [
+       "punggung,",
+       3.06,
+       3.64
+      ],
+      [
+       "tangan",
+       3.82,
+       4.08
+      ],
+      [
+       "kanan,",
+       4.08,
+       4.66
+      ],
+      [
+       "dan",
+       4.84,
+       4.9
+      ],
+      [
+       "tangan",
+       4.9,
+       5.32
+      ],
+      [
+       "kiri",
+       5.32,
+       5.56
+      ]
+     ],
+     "from": 1599,
+     "to": 1770
+    },
+    {
+     "style": "santai",
+     "voice": "crowd_tahu",
+     "text": "Tahu, Tuan!",
+     "score": 0.95,
+     "file": "out/voice/suntzu/s03_aturan_1_L0.wav",
+     "layers": [
+      "out/voice/suntzu/s03_aturan_1_L0.wav",
+      "out/voice/suntzu/s03_aturan_1_L1.wav",
+      "out/voice/suntzu/s03_aturan_1_L2.wav"
+     ],
+     "wordsSec": [
+      [
+       "Dao,",
+       0.0,
+       0.3
+      ],
+      [
+       "Duan!",
+       0.4,
+       0.8
+      ]
+     ],
+     "from": 1778,
+     "to": 1816
+    },
+    {
+     "style": "tegas",
+     "voice": "suntzu",
+     "text": "Jika aku berkata hadap kanan, belok ke tangan kanan! Hadap kiri, belok ke tangan kiri! Semua bergerak tepat saat genderang berbunyi! Mengerti?!",
+     "score": 0.974,
+     "file": "out/voice/suntzu/s03_aturan_2.wav",
+     "layers": [
+      "out/voice/suntzu/s03_aturan_2.wav"
+     ],
+     "wordsSec": [
+      [
+       "Jika",
+       0.0,
+       0.56
+      ],
+      [
+       "aku",
+       0.56,
+       1.54
+      ],
+      [
+       "berkata",
+       1.54,
+       2.0
+      ],
+      [
+       "hadap",
+       2.0,
+       2.38
+      ],
+      [
+       "kanan,",
+       2.38,
+       2.8
+      ],
+      [
+       "belok",
+       3.18,
+       3.58
+      ],
+      [
+       "ketangan",
+       3.58,
+       3.86
+      ],
+      [
+       "kanan,",
+       3.86,
+       4.5
+      ],
+      [
+       "hadap",
+       4.56,
+       5.18
+      ],
+      [
+       "kiri,",
+       5.18,
+       5.48
+      ],
+      [
+       "belok",
+       5.78,
+       6.1
+      ],
+      [
+       "ketangan",
+       6.1,
+       6.4
+      ],
+      [
+       "kiri,",
+       6.4,
+       7.04
+      ],
+      [
+       "semua",
+       7.36,
+       7.76
+      ],
+      [
+       "pergerak",
+       7.76,
+       8.28
+      ],
+      [
+       "tepat",
+       8.28,
+       8.7
+      ],
+      [
+       "saat",
+       8.7,
+       9.22
+      ],
+      [
+       "jenderang",
+       9.22,
+       9.82
+      ],
+      [
+       "berpunyi,",
+       9.82,
+       10.52
+      ],
+      [
+       "mengerti!",
+       10.82,
+       11.38
+      ]
+     ],
+     "from": 1824,
+     "to": 2174
+    },
+    {
+     "style": "santai",
+     "voice": "crowd_mengerti",
+     "text": "Mengerti!",
+     "score": 0.95,
+     "file": "out/voice/suntzu/s03_aturan_3_L0.wav",
+     "layers": [
+      "out/voice/suntzu/s03_aturan_3_L0.wav",
+      "out/voice/suntzu/s03_aturan_3_L1.wav",
+      "out/voice/suntzu/s03_aturan_3_L2.wav"
+     ],
+     "wordsSec": [
+      [
+       "mengerti",
+       0.0,
+       0.74
+      ]
+     ],
+     "from": 2181,
+     "to": 2219
+    }
+   ]
+  },
+  {
+   "scene": "s04_perintah1",
+   "from": 2227,
+   "to": 2979,
+   "lines": [
+    {
+     "style": "tegas",
+     "voice": "suntzu",
+     "text": "Siap! Dengar genderang! Hadap kanan! Gerak!",
+     "score": 0.971,
+     "file": "out/voice/suntzu/s04_perintah1_0.wav",
+     "layers": [
+      "out/voice/suntzu/s04_perintah1_0.wav"
+     ],
+     "wordsSec": [
+      [
+       "Siap!",
+       0.0,
+       0.96
+      ],
+      [
+       "Dengar",
+       1.2,
+       1.54
+      ],
+      [
+       "jenderang!",
+       1.54,
+       2.2
+      ],
+      [
+       "Hadapkanan!",
+       2.52,
+       3.3
+      ],
+      [
+       "Gerak!",
+       3.72,
+       4.28
+      ]
+     ],
+     "from": 2227,
+     "to": 2360
+    },
+    {
+     "style": "santai",
+     "voice": "crowd_laugh1",
+     "text": "Hahahaha! Hihihi! Lucu sekali sih gayanya! Hahaha!",
+     "score": 0.95,
+     "file": "out/voice/suntzu/s04_perintah1_1_L0.wav",
+     "layers": [
+      "out/voice/suntzu/s04_perintah1_1_L0.wav",
+      "out/voice/suntzu/s04_perintah1_1_L1.wav",
+      "out/voice/suntzu/s04_perintah1_1_L2.wav"
+     ],
+     "wordsSec": [
+      [
+       "Ha",
+       0.0,
+       0.26
+      ],
+      [
+       "ha",
+       0.26,
+       0.66
+      ],
+      [
+       "ha",
+       0.66,
+       1.08
+      ],
+      [
+       "ha,",
+       1.08,
+       1.14
+      ],
+      [
+       "lukuskan",
+       1.52,
+       2.46
+      ],
+      [
+       "lisi",
+       2.46,
+       2.76
+      ],
+      [
+       "gayanya,",
+       2.76,
+       3.24
+      ],
+      [
+       "ha",
+       3.54,
+       3.96
+      ],
+      [
+       "ha",
+       3.96,
+       4.1
+      ],
+      [
+       "ha!",
+       4.1,
+       4.24
+      ]
+     ],
+     "from": 2368,
+     "to": 2497
+    },
+    {
+     "style": "santai",
+     "voice": "selir_a",
+     "text": "Aduh, maaf Tuan! Habisnya seperti sandiwara! Hahaha!",
+     "score": 0.911,
+     "file": "out/voice/suntzu/s04_perintah1_2.wav",
+     "layers": [
+      "out/voice/suntzu/s04_perintah1_2.wav"
+     ],
+     "wordsSec": [
+      [
+       "Aduh,",
+       0.0,
+       0.7
+      ],
+      [
+       "maaf",
+       0.72,
+       1.38
+      ],
+      [
+       "Tuhan,",
+       1.38,
+       1.86
+      ],
+      [
+       "habisnya",
+       2.4,
+       2.96
+      ],
+      [
+       "seperti",
+       2.96,
+       3.22
+      ],
+      [
+       "sandiwara!",
+       3.22,
+       4.18
+      ]
+     ],
+     "from": 2505,
+     "to": 2671
+    },
+    {
+     "style": "tegang",
+     "voice": "suntzu",
+     "text": "Hentikan genderang. Jika perintah tidak jelas dan prajurit tidak paham, maka itu kesalahan panglima. Akan kujelaskan sekali lagi.",
+     "score": 1.0,
+     "file": "out/voice/suntzu/s04_perintah1_3.wav",
+     "layers": [
+      "out/voice/suntzu/s04_perintah1_3.wav"
+     ],
+     "wordsSec": [
+      [
+       "Hentikan",
+       0.0,
+       0.56
+      ],
+      [
+       "genderang,",
+       0.56,
+       1.3
+      ],
+      [
+       "jika",
+       1.8,
+       2.24
+      ],
+      [
+       "perintah",
+       2.24,
+       2.7
+      ],
+      [
+       "tidak",
+       2.7,
+       2.86
+      ],
+      [
+       "jelas",
+       2.86,
+       3.36
+      ],
+      [
+       "dan",
+       3.36,
+       3.98
+      ],
+      [
+       "prajurit",
+       3.98,
+       4.52
+      ],
+      [
+       "tidak",
+       4.52,
+       4.74
+      ],
+      [
+       "paham,",
+       4.74,
+       5.34
+      ],
+      [
+       "maka",
+       5.72,
+       6.2
+      ],
+      [
+       "itu",
+       6.2,
+       6.38
+      ],
+      [
+       "kesalahan",
+       6.38,
+       6.98
+      ],
+      [
+       "panglima,",
+       6.98,
+       7.6
+      ],
+      [
+       "akan",
+       7.94,
+       8.24
+      ],
+      [
+       "ku",
+       8.24,
+       8.42
+      ],
+      [
+       "jelaskan",
+       8.42,
+       8.94
+      ],
+      [
+       "sekali",
+       8.94,
+       9.22
+      ],
+      [
+       "lagi.",
+       9.22,
+       9.54
+      ]
+     ],
+     "from": 2678,
+     "to": 2971
+    }
+   ]
+  },
+  {
+   "scene": "s05_perintah2",
+   "from": 2979,
+   "to": 3517,
+   "lines": [
+    {
+     "style": "tegas",
+     "voice": "suntzu",
+     "text": "Sekali lagi! Hadap kiri, belok ke kiri! Hadap kanan, belok ke kanan! Tidak ada yang boleh tertawa! Genderang! Hadap kiri! Gerak!",
+     "score": 0.99,
+     "file": "out/voice/suntzu/s05_perintah2_0.wav",
+     "layers": [
+      "out/voice/suntzu/s05_perintah2_0.wav"
+     ],
+     "wordsSec": [
+      [
+       "Sekali",
+       0.0,
+       0.48
+      ],
+      [
+       "lagi,",
+       0.48,
+       0.82
+      ],
+      [
+       "hadap",
+       1.12,
+       1.42
+      ],
+      [
+       "kiri,",
+       1.42,
+       1.66
+      ],
+      [
+       "belok",
+       1.98,
+       2.26
+      ],
+      [
+       "ke",
+       2.26,
+       2.4
+      ],
+      [
+       "kiri,",
+       2.4,
+       2.8
+      ],
+      [
+       "hadap",
+       3.02,
+       3.32
+      ],
+      [
+       "kanan,",
+       3.32,
+       3.72
+      ],
+      [
+       "belok",
+       3.94,
+       4.3
+      ],
+      [
+       "ke",
+       4.3,
+       4.4
+      ],
+      [
+       "kanan!",
+       4.4,
+       4.88
+      ],
+      [
+       "Tidak",
+       5.06,
+       5.36
+      ],
+      [
+       "ada",
+       5.36,
+       5.58
+      ],
+      [
+       "yang",
+       5.58,
+       5.76
+      ],
+      [
+       "boleh",
+       5.76,
+       6.0
+      ],
+      [
+       "tertawa,",
+       6.0,
+       6.58
+      ],
+      [
+       "cenderang",
+       7.0,
+       7.54
+      ],
+      [
+       "hadap",
+       7.54,
+       8.12
+      ],
+      [
+       "kiri,",
+       8.12,
+       8.48
+      ],
+      [
+       "gerak!",
+       8.78,
+       9.12
+      ]
+     ],
+     "from": 2979,
+     "to": 3257
+    },
+    {
+     "style": "santai",
+     "voice": "crowd_laugh2",
+     "text": "Hihihi! Hahaha! Aduh tidak tahan lagi! Hahaha!",
+     "score": 0.95,
+     "file": "out/voice/suntzu/s05_perintah2_1_L0.wav",
+     "layers": [
+      "out/voice/suntzu/s05_perintah2_1_L0.wav",
+      "out/voice/suntzu/s05_perintah2_1_L1.wav",
+      "out/voice/suntzu/s05_perintah2_1_L2.wav"
+     ],
+     "wordsSec": [
+      [
+       "Hehehehehe,",
+       0.94,
+       1.38
+      ],
+      [
+       "ha",
+       1.58,
+       1.8
+      ],
+      [
+       "ha",
+       1.8,
+       2.02
+      ],
+      [
+       "ha,",
+       2.02,
+       2.32
+      ],
+      [
+       "aduh",
+       2.7,
+       3.1
+      ],
+      [
+       "tidak",
+       3.1,
+       3.3
+      ],
+      [
+       "tahan",
+       3.3,
+       3.66
+      ],
+      [
+       "lagi,",
+       3.66,
+       4.02
+      ],
+      [
+       "ha",
+       4.46,
+       4.66
+      ],
+      [
+       "ha",
+       4.66,
+       4.86
+      ],
+      [
+       "ha",
+       4.86,
+       5.08
+      ],
+      [
+       "ha.",
+       5.08,
+       5.26
+      ]
+     ],
+     "from": 3264,
+     "to": 3425
+    },
+    {
+     "style": "santai",
+     "voice": "selir_b",
+     "text": "Maaf Tuan, benar-benar lucu! Hahaha!",
+     "score": 0.82,
+     "file": "out/voice/suntzu/s05_perintah2_2.wav",
+     "layers": [
+      "out/voice/suntzu/s05_perintah2_2.wav"
+     ],
+     "wordsSec": [
+      [
+       "Benar",
+       0.0,
+       0.22
+      ],
+      [
+       "aku",
+       0.22,
+       0.48
+      ],
+      [
+       "kan",
+       0.48,
+       0.64
+      ],
+      [
+       "benar",
+       0.64,
+       0.96
+      ],
+      [
+       "-benar",
+       0.96,
+       1.22
+      ],
+      [
+       "lucu",
+       1.22,
+       1.74
+      ],
+      [
+       "hahahaha",
+       1.74,
+       2.28
+      ]
+     ],
+     "from": 3433,
+     "to": 3510
+    }
+   ]
+  },
+  {
+   "scene": "s06_vonis",
+   "from": 3517,
+   "to": 4317,
+   "lines": [
+    {
+     "style": "tegas",
+     "voice": "suntzu",
+     "text": "Cukup! Jika perintah tidak jelas, itu salah panglima. Tapi jika perintah sudah jelas namun tetap dilanggar, itu kesalahan komandan pasukan! Hukum militer jelas: kedua pemimpin dijatuhi hukuman mati! Pengawal, tangkap mereka!",
+     "score": 0.984,
+     "file": "out/voice/suntzu/s06_vonis_0.wav",
+     "layers": [
+      "out/voice/suntzu/s06_vonis_0.wav"
+     ],
+     "wordsSec": [
+      [
+       "Jika",
+       0.0,
+       1.3
+      ],
+      [
+       "perintah",
+       1.3,
+       1.68
+      ],
+      [
+       "tidak",
+       1.68,
+       1.82
+      ],
+      [
+       "jelas,",
+       1.82,
+       2.26
+      ],
+      [
+       "itu",
+       2.6,
+       2.82
+      ],
+      [
+       "salah",
+       2.82,
+       3.02
+      ],
+      [
+       "panglima.",
+       3.02,
+       3.84
+      ],
+      [
+       "Tapi",
+       3.84,
+       4.1
+      ],
+      [
+       "jika",
+       4.1,
+       4.52
+      ],
+      [
+       "perintah",
+       4.52,
+       4.9
+      ],
+      [
+       "sudah",
+       4.9,
+       5.04
+      ],
+      [
+       "jelas,",
+       5.04,
+       5.52
+      ],
+      [
+       "namun",
+       5.76,
+       6.02
+      ],
+      [
+       "tetap",
+       6.02,
+       6.28
+      ],
+      [
+       "dilanggar.",
+       6.28,
+       6.72
+      ],
+      [
+       "Itu",
+       7.04,
+       7.2
+      ],
+      [
+       "kesalahan",
+       7.2,
+       7.76
+      ],
+      [
+       "komand",
+       7.76,
+       8.1
+      ],
+      [
+       "dan",
+       8.1,
+       8.22
+      ],
+      [
+       "pasukan.",
+       8.22,
+       8.64
+      ],
+      [
+       "Hukum",
+       9.22,
+       9.44
+      ],
+      [
+       "militer",
+       9.44,
+       9.78
+      ],
+      [
+       "jelas.",
+       9.78,
+       10.18
+      ],
+      [
+       "Kedua",
+       10.42,
+       10.68
+      ],
+      [
+       "pemimpin",
+       10.68,
+       11.16
+      ],
+      [
+       "dijatuhi.",
+       11.16,
+       11.74
+      ],
+      [
+       "Hukuman",
+       12.02,
+       12.42
+      ],
+      [
+       "mati",
+       12.42,
+       12.84
+      ],
+      [
+       "pengawal",
+       12.84,
+       13.4
+      ],
+      [
+       "tangkap",
+       13.4,
+       13.92
+      ],
+      [
+       "mereka.",
+       13.92,
+       14.1
+      ]
+     ],
+     "from": 3517,
+     "to": 3949
+    },
+    {
+     "style": "tegang",
+     "voice": "crowd_scream",
+     "text": "Aaahhh! Hah?! Hukuman mati?! Jangan! Tolong!",
+     "score": 0.95,
+     "file": "out/voice/suntzu/s06_vonis_1_L0.wav",
+     "layers": [
+      "out/voice/suntzu/s06_vonis_1_L0.wav",
+      "out/voice/suntzu/s06_vonis_1_L1.wav",
+      "out/voice/suntzu/s06_vonis_1_L2.wav"
+     ],
+     "wordsSec": [
+      [
+       "Aaaaah...",
+       0.0,
+       1.32
+      ],
+      [
+       "Hah?",
+       1.32,
+       1.82
+      ],
+      [
+       "Hukuman",
+       2.38,
+       2.94
+      ],
+      [
+       "mati!",
+       2.94,
+       3.56
+      ],
+      [
+       "Jangan!",
+       3.78,
+       4.34
+      ],
+      [
+       "Tolong!",
+       4.66,
+       5.22
+      ]
+     ],
+     "from": 3957,
+     "to": 4120
+    },
+    {
+     "style": "tegang",
+     "voice": "selir_a",
+     "text": "Tunggu! Kami cuma bercanda! Tolong, Yang Mulia!",
+     "score": 0.987,
+     "file": "out/voice/suntzu/s06_vonis_2.wav",
+     "layers": [
+      "out/voice/suntzu/s06_vonis_2.wav"
+     ],
+     "wordsSec": [
+      [
+       "Tunggu,",
+       0.0,
+       0.48
+      ],
+      [
+       "kami",
+       0.78,
+       1.12
+      ],
+      [
+       "cuman",
+       1.12,
+       1.38
+      ],
+      [
+       "bercanda",
+       1.38,
+       1.86
+      ],
+      [
+       "tolong",
+       1.86,
+       2.72
+      ],
+      [
+       "yang",
+       2.72,
+       2.96
+      ],
+      [
+       "mulia!",
+       2.96,
+       3.44
+      ]
+     ],
+     "from": 4127,
+     "to": 4234
+    },
+    {
+     "style": "tegang",
+     "voice": "selir_b",
+     "text": "Baginda! Selamatkan kami!",
+     "score": 0.955,
+     "file": "out/voice/suntzu/s06_vonis_3.wav",
+     "layers": [
+      "out/voice/suntzu/s06_vonis_3.wav"
+     ],
+     "wordsSec": [
+      [
+       "Bang",
+       0.0,
+       0.22
+      ],
+      [
+       "Ginda,",
+       0.22,
+       0.58
+      ],
+      [
+       "selamatkan",
+       0.88,
+       1.48
+      ],
+      [
+       "kami!",
+       1.48,
+       1.86
+      ]
+     ],
+     "from": 4242,
+     "to": 4309
+    }
+   ]
+  },
+  {
+   "scene": "s07_utusan",
+   "from": 4317,
+   "to": 5173,
+   "lines": [
+    {
+     "style": "tegas",
+     "voice": "raja",
+     "text": "Hei! Hentikan! Utusan, cepat turun! Katakan pada Sun Tzu aku sudah tahu dia bisa memimpin! Jangan sentuh dua selir kesayanganku! Hentikan sekarang!",
+     "score": 0.974,
+     "file": "out/voice/suntzu/s07_utusan_0.wav",
+     "layers": [
+      "out/voice/suntzu/s07_utusan_0.wav"
+     ],
+     "wordsSec": [
+      [
+       "Hei!",
+       0.0,
+       0.52
+      ],
+      [
+       "Hentikan!",
+       1.0,
+       1.72
+      ],
+      [
+       "Otusan!",
+       2.14,
+       2.52
+      ],
+      [
+       "Cepat",
+       2.88,
+       3.2
+      ],
+      [
+       "turun!",
+       3.2,
+       3.6
+      ],
+      [
+       "Katakan",
+       4.18,
+       4.56
+      ],
+      [
+       "pada",
+       4.56,
+       4.84
+      ],
+      [
+       "sunjuh",
+       4.84,
+       5.34
+      ],
+      [
+       "aku",
+       5.34,
+       5.52
+      ],
+      [
+       "sudah",
+       5.52,
+       5.74
+      ],
+      [
+       "tahu",
+       5.74,
+       6.04
+      ],
+      [
+       "dia",
+       6.04,
+       6.2
+      ],
+      [
+       "bisa",
+       6.2,
+       6.4
+      ],
+      [
+       "memimpin.",
+       6.4,
+       7.08
+      ],
+      [
+       "Jangan",
+       7.48,
+       7.84
+      ],
+      [
+       "sentuh",
+       7.84,
+       8.24
+      ],
+      [
+       "dua",
+       8.24,
+       8.44
+      ],
+      [
+       "selir",
+       8.44,
+       8.78
+      ],
+      [
+       "kesayanganku!",
+       8.78,
+       9.64
+      ],
+      [
+       "Hentikan",
+       9.94,
+       10.36
+      ],
+      [
+       "sekarang!",
+       10.36,
+       10.74
+      ]
+     ],
+     "from": 4317,
+     "to": 4648
+    },
+    {
+     "style": "tegang",
+     "voice": "utusan",
+     "text": "Panglima! Hentikan! Titah langsung dari Raja Helü! Baginda memerintahkan hukuman dibatalkan sekarang juga!",
+     "score": 0.971,
+     "file": "out/voice/suntzu/s07_utusan_1.wav",
+     "layers": [
+      "out/voice/suntzu/s07_utusan_1.wav"
+     ],
+     "wordsSec": [
+      [
+       "Pang",
+       0.0,
+       0.22
+      ],
+      [
+       "5,",
+       0.22,
+       0.56
+      ],
+      [
+       "hentikan",
+       0.94,
+       1.56
+      ],
+      [
+       "titah",
+       1.56,
+       2.0
+      ],
+      [
+       "langsung",
+       2.0,
+       2.36
+      ],
+      [
+       "dari",
+       2.36,
+       2.54
+      ],
+      [
+       "Raja",
+       2.54,
+       2.86
+      ],
+      [
+       "Helu.",
+       2.86,
+       3.26
+      ],
+      [
+       "Baginda",
+       3.42,
+       3.84
+      ],
+      [
+       "memerintahkan",
+       3.84,
+       4.5
+      ],
+      [
+       "hukuman",
+       4.5,
+       4.86
+      ],
+      [
+       "dibatalkan",
+       4.86,
+       5.46
+      ],
+      [
+       "sekarang",
+       5.46,
+       5.76
+      ],
+      [
+       "juga.",
+       5.76,
+       6.04
+      ]
+     ],
+     "from": 4655,
+     "to": 4842
+    },
+    {
+     "style": "tegas",
+     "voice": "suntzu",
+     "text": "Sampaikan pada Baginda, aku sudah diangkat menjadi panglima di lapangan ini. Saat panglima memimpin pasukan, ada perintah raja yang tidak boleh diterima! Laksanakan hukuman!",
+     "score": 1.0,
+     "file": "out/voice/suntzu/s07_utusan_2.wav",
+     "layers": [
+      "out/voice/suntzu/s07_utusan_2.wav"
+     ],
+     "wordsSec": [
+      [
+       "Sampaikan",
+       0.0,
+       0.56
+      ],
+      [
+       "pada",
+       0.56,
+       0.82
+      ],
+      [
+       "baginda,",
+       0.82,
+       1.32
+      ],
+      [
+       "aku",
+       1.5,
+       1.78
+      ],
+      [
+       "sudah",
+       1.78,
+       2.02
+      ],
+      [
+       "diangkat",
+       2.02,
+       2.58
+      ],
+      [
+       "menjadi",
+       2.58,
+       3.04
+      ],
+      [
+       "panglima",
+       3.04,
+       3.66
+      ],
+      [
+       "di",
+       3.66,
+       3.78
+      ],
+      [
+       "lapangan",
+       3.78,
+       4.14
+      ],
+      [
+       "ini,",
+       4.14,
+       4.34
+      ],
+      [
+       "saat",
+       4.6,
+       4.94
+      ],
+      [
+       "panglima",
+       4.94,
+       5.5
+      ],
+      [
+       "memimpin",
+       5.5,
+       5.88
+      ],
+      [
+       "pasukan,",
+       5.88,
+       6.34
+      ],
+      [
+       "ada",
+       6.58,
+       6.88
+      ],
+      [
+       "perintah",
+       6.88,
+       7.38
+      ],
+      [
+       "raja",
+       7.38,
+       7.66
+      ],
+      [
+       "yang",
+       7.66,
+       7.82
+      ],
+      [
+       "tidak",
+       7.82,
+       8.04
+      ],
+      [
+       "boleh",
+       8.04,
+       8.38
+      ],
+      [
+       "diterima,",
+       8.38,
+       8.86
+      ],
+      [
+       "laksanakan",
+       9.22,
+       9.86
+      ],
+      [
+       "hukuman.",
+       9.86,
+       10.28
+      ]
+     ],
+     "from": 4850,
+     "to": 5166
+    }
+   ]
+  },
+  {
+   "scene": "s08_eksekusi",
+   "from": 5173,
+   "to": 5435,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "suntzu",
+     "text": "Kalian berdua di baris depan, maju! Sekarang kalian komandan barisan yang baru. Angkat tombak kalian!",
+     "score": 0.976,
+     "file": "out/voice/suntzu/s08_eksekusi_0.wav",
+     "layers": [
+      "out/voice/suntzu/s08_eksekusi_0.wav"
+     ],
+     "wordsSec": [
+      [
+       "Kalian",
+       0.0,
+       0.4
+      ],
+      [
+       "berdua",
+       0.4,
+       0.84
+      ],
+      [
+       "di",
+       0.84,
+       1.02
+      ],
+      [
+       "baris",
+       1.02,
+       1.3
+      ],
+      [
+       "depan,",
+       1.3,
+       1.72
+      ],
+      [
+       "maju.",
+       2.32,
+       3.0
+      ],
+      [
+       "Sekarang",
+       3.64,
+       4.16
+      ],
+      [
+       "kalian",
+       4.16,
+       4.42
+      ],
+      [
+       "komandan",
+       4.42,
+       4.96
+      ],
+      [
+       "barisan",
+       4.96,
+       5.56
+      ],
+      [
+       "yang",
+       5.56,
+       5.74
+      ],
+      [
+       "baru.",
+       5.74,
+       6.14
+      ],
+      [
+       "Angkat",
+       6.76,
+       7.3
+      ],
+      [
+       "tombol",
+       7.3,
+       7.66
+      ],
+      [
+       "kalian.",
+       7.66,
+       8.08
+      ]
+     ],
+     "from": 5173,
+     "to": 5427
+    }
+   ]
+  },
+  {
+   "scene": "s09_serempak",
+   "from": 5435,
+   "to": 5916,
+   "lines": [
+    {
+     "style": "tegas",
+     "voice": "suntzu",
+     "text": "Genderang! Hadap kanan! Gerak!",
+     "score": 0.894,
+     "file": "out/voice/suntzu/s09_serempak_0.wav",
+     "layers": [
+      "out/voice/suntzu/s09_serempak_0.wav"
+     ],
+     "wordsSec": [
+      [
+       "Jenderang,",
+       0.0,
+       0.82
+      ],
+      [
+       "hadapkanan,",
+       1.12,
+       2.1
+      ],
+      [
+       "kera!",
+       2.58,
+       2.92
+      ]
+     ],
+     "from": 5435,
+     "to": 5531
+    },
+    {
+     "style": "tegas",
+     "voice": "crowd_siap1",
+     "text": "Siap!",
+     "score": 0.95,
+     "file": "out/voice/suntzu/s09_serempak_1_L0.wav",
+     "layers": [
+      "out/voice/suntzu/s09_serempak_1_L0.wav",
+      "out/voice/suntzu/s09_serempak_1_L1.wav",
+      "out/voice/suntzu/s09_serempak_1_L2.wav"
+     ],
+     "wordsSec": [
+      [
+       "siap",
+       0.0,
+       0.32
+      ]
+     ],
+     "from": 5538,
+     "to": 5577
+    },
+    {
+     "style": "tegas",
+     "voice": "suntzu",
+     "text": "Hadap kiri! Gerak! Maju!",
+     "score": 0.889,
+     "file": "out/voice/suntzu/s09_serempak_2.wav",
+     "layers": [
+      "out/voice/suntzu/s09_serempak_2.wav"
+     ],
+     "wordsSec": [
+      [
+       "Harap",
+       0.0,
+       0.44
+      ],
+      [
+       "Kiri,",
+       0.44,
+       1.0
+      ],
+      [
+       "Garak",
+       1.08,
+       1.56
+      ],
+      [
+       "Maju!",
+       1.56,
+       2.28
+      ]
+     ],
+     "from": 5585,
+     "to": 5660
+    },
+    {
+     "style": "tegas",
+     "voice": "crowd_siap2",
+     "text": "Siap, Panglima!",
+     "score": 0.95,
+     "file": "out/voice/suntzu/s09_serempak_3_L0.wav",
+     "layers": [
+      "out/voice/suntzu/s09_serempak_3_L0.wav",
+      "out/voice/suntzu/s09_serempak_3_L1.wav",
+      "out/voice/suntzu/s09_serempak_3_L2.wav"
+     ],
+     "wordsSec": [
+      [
+       "siap",
+       0.0,
+       0.32
+      ],
+      [
+       "5",
+       0.32,
+       0.52
+      ]
+     ],
+     "from": 5667,
+     "to": 5704
+    },
+    {
+     "style": "tegas",
+     "voice": "suntzu",
+     "text": "Utusan, lapor pada Baginda! Pasukan sudah terlatih! Mereka siap terjun ke api maupun air sekalipun!",
+     "score": 0.981,
+     "file": "out/voice/suntzu/s09_serempak_4.wav",
+     "layers": [
+      "out/voice/suntzu/s09_serempak_4.wav"
+     ],
+     "wordsSec": [
+      [
+       "Utusan,",
+       0.0,
+       0.54
+      ],
+      [
+       "lapor",
+       0.82,
+       1.22
+      ],
+      [
+       "pada",
+       1.22,
+       1.42
+      ],
+      [
+       "baginda,",
+       1.42,
+       1.88
+      ],
+      [
+       "pasukan",
+       2.18,
+       2.54
+      ],
+      [
+       "sudah",
+       2.54,
+       2.76
+      ],
+      [
+       "terlate,",
+       2.76,
+       3.2
+      ],
+      [
+       "mereka",
+       3.5,
+       3.64
+      ],
+      [
+       "siap",
+       3.64,
+       3.9
+      ],
+      [
+       "terjun",
+       3.9,
+       4.22
+      ],
+      [
+       "ke",
+       4.22,
+       4.36
+      ],
+      [
+       "api,",
+       4.36,
+       4.84
+      ],
+      [
+       "maupun",
+       4.94,
+       5.22
+      ],
+      [
+       "air",
+       5.22,
+       5.56
+      ],
+      [
+       "sekalipun.",
+       5.56,
+       6.3
+      ]
+     ],
+     "from": 5712,
+     "to": 5909
+    }
+   ]
+  },
+  {
+   "scene": "s10_penutup",
+   "from": 5916,
+   "to": 6649,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "raja",
+     "text": "Suruh sang jenderal beristirahat. Aku tidak punya hati untuk turun melihat pasukan itu.",
+     "score": 0.979,
+     "file": "out/voice/suntzu/s10_penutup_0.wav",
+     "layers": [
+      "out/voice/suntzu/s10_penutup_0.wav"
+     ],
+     "wordsSec": [
+      [
+       "Suruh",
+       0.0,
+       0.38
+      ],
+      [
+       "sang",
+       0.38,
+       0.6
+      ],
+      [
+       "general",
+       0.6,
+       1.14
+      ],
+      [
+       "beristirahat,",
+       1.14,
+       2.12
+      ],
+      [
+       "aku",
+       2.3,
+       2.8
+      ],
+      [
+       "tidak",
+       2.8,
+       3.06
+      ],
+      [
+       "punya",
+       3.06,
+       3.36
+      ],
+      [
+       "hati",
+       3.36,
+       3.8
+      ],
+      [
+       "untuk",
+       3.8,
+       4.02
+      ],
+      [
+       "turun",
+       4.02,
+       4.48
+      ],
+      [
+       "melihat",
+       4.48,
+       4.9
+      ],
+      [
+       "pasukan",
+       4.9,
+       5.32
+      ],
+      [
+       "itu.",
+       5.32,
+       5.58
+      ]
+     ],
+     "from": 5916,
+     "to": 6089
+    },
+    {
+     "style": "tegas",
+     "voice": "suntzu",
+     "text": "Baginda rupanya hanya menyukai kata-kata indah tentang perang, tetapi tidak siap menghadapi kenyataannya.",
+     "score": 1.0,
+     "file": "out/voice/suntzu/s10_penutup_1.wav",
+     "layers": [
+      "out/voice/suntzu/s10_penutup_1.wav"
+     ],
+     "wordsSec": [
+      [
+       "Baginda",
+       0.0,
+       0.42
+      ],
+      [
+       "rupanya",
+       0.42,
+       0.84
+      ],
+      [
+       "hanya",
+       0.84,
+       1.08
+      ],
+      [
+       "menyukai",
+       1.08,
+       1.54
+      ],
+      [
+       "kata",
+       1.54,
+       1.78
+      ],
+      [
+       "-kata",
+       1.78,
+       2.0
+      ],
+      [
+       "indah",
+       2.0,
+       2.38
+      ],
+      [
+       "tentang",
+       2.38,
+       2.58
+      ],
+      [
+       "perang.",
+       2.58,
+       3.06
+      ],
+      [
+       "Tetapi",
+       4.06,
+       4.88
+      ],
+      [
+       "tidak",
+       4.88,
+       5.12
+      ],
+      [
+       "siap",
+       5.12,
+       5.52
+      ],
+      [
+       "menghadapi",
+       5.52,
+       6.0
+      ],
+      [
+       "kenyataannya.",
+       6.0,
+       6.74
+      ]
+     ],
+     "from": 6096,
+     "to": 6303
+    },
+    {
+     "style": "narasi",
+     "voice": "narator",
+     "text": "Meski berduka, Raja Helü akhirnya menyadari kehebatan Sun Tzu dan mengangkatnya menjadi panglima Kerajaan Wu. Kisah dari catatan sejarah Shiji. Menurutmu, ini disiplin militer, atau kekejaman?",
+     "score": 0.994,
+     "file": "out/voice/suntzu/s10_penutup_2.wav",
+     "layers": [
+      "out/voice/suntzu/s10_penutup_2.wav"
+     ],
+     "wordsSec": [
+      [
+       "Meski",
+       0.0,
+       0.32
+      ],
+      [
+       "berduka,",
+       0.32,
+       0.72
+      ],
+      [
+       "Raja",
+       0.8,
+       1.02
+      ],
+      [
+       "Helu",
+       1.02,
+       1.28
+      ],
+      [
+       "akhirnya",
+       1.28,
+       1.66
+      ],
+      [
+       "menyadari",
+       1.66,
+       2.16
+      ],
+      [
+       "kehebatan",
+       2.16,
+       2.76
+      ],
+      [
+       "Sunzu",
+       2.76,
+       3.26
+      ],
+      [
+       "dan",
+       3.26,
+       3.5
+      ],
+      [
+       "mengangkatnya",
+       3.5,
+       4.1
+      ],
+      [
+       "menjadi",
+       4.1,
+       4.36
+      ],
+      [
+       "panglima",
+       4.36,
+       5.04
+      ],
+      [
+       "kerajaan",
+       5.04,
+       5.56
+      ],
+      [
+       "Wu,",
+       5.56,
+       5.82
+      ],
+      [
+       "kisah",
+       6.06,
+       6.38
+      ],
+      [
+       "dari",
+       6.38,
+       6.56
+      ],
+      [
+       "catatan",
+       6.56,
+       6.98
+      ],
+      [
+       "sejarah",
+       6.98,
+       7.42
+      ],
+      [
+       "Shiji.",
+       7.42,
+       7.74
+      ],
+      [
+       "Menurutmu,",
+       7.86,
+       8.42
+      ],
+      [
+       "ini",
+       8.6,
+       8.74
+      ],
+      [
+       "disiplin",
+       8.74,
+       9.22
+      ],
+      [
+       "militer",
+       9.22,
+       9.72
+      ],
+      [
+       "atau",
+       9.72,
+       10.12
+      ],
+      [
+       "kekejaman.",
+       10.12,
+       10.88
+      ]
+     ],
+     "from": 6310,
+     "to": 6641
+    }
+   ]
+  }
+ ]
+}
