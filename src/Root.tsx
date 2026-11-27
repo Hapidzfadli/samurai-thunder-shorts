@@ -54,6 +54,10 @@ import { Perang, TOTAL_FRAMES_PERANG } from "./Perang";
 import { Karaoke, TOTAL_FRAMES_KARAOKE } from "./Karaoke";
 import { Bandung, TOTAL_FRAMES_BANDUNG } from "./Bandung";
 import { SheetBandungKarakter, SheetBandungProperti } from "./SheetBandung";
+import { Kelelawar, TOTAL_FRAMES_KELELAWAR } from "./Kelelawar";
+import { Napoleon, TOTAL_FRAMES_NAPOLEON } from "./Napoleon";
+import { SheetNapoleonKarakter, SheetNapoleonEkspresi } from "./SheetNapoleon";
+import { SheetKelelawarKarakter, SheetKelelawarEkspresi, SheetKelelawarProperti } from "./SheetKelelawar";
 import { Mie, TOTAL_FRAMES_MIE } from "./Mie";
 import { SheetMieKarakter, SheetMieProperti } from "./SheetMie";
 import { ThumbMieShorts, ThumbMieYoutube } from "./ThumbMie";
@@ -63,13 +67,26 @@ import { ThumbBuburShorts, ThumbBuburYoutube } from "./ThumbBubur";
 import { SheetHororKarakter, SheetHororProperti } from "./SheetHoror";
 import { Horor, TOTAL_FRAMES_HOROR } from "./Horor";
 import { ThumbHororShorts, ThumbHororYoutube } from "./ThumbHoror";
+import { SchoolFlythrough, TOTAL_FRAMES_SCHOOL } from "./SchoolFlythrough";
+import { Dantzig, TOTAL_FRAMES_DANTZIG } from "./Dantzig";
+import { Whatsapp, TOTAL_FRAMES_WHATSAPP } from "./Whatsapp";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition id="Whatsapp" component={Whatsapp} durationInFrames={TOTAL_FRAMES_WHATSAPP} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
+      <Composition id="Dantzig" component={Dantzig} durationInFrames={TOTAL_FRAMES_DANTZIG} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
+      <Composition id="SchoolFlythrough" component={SchoolFlythrough} durationInFrames={TOTAL_FRAMES_SCHOOL} fps={30} width={1080} height={1920} />
       <Composition id="ApacheDetailed" component={ApacheDetailed} durationInFrames={TOTAL_FRAMES_APACHE} fps={30} width={1080} height={1920} />
       <Composition id="RailroadExpansion" component={RailroadExpansion} durationInFrames={TOTAL_FRAMES_RAILROAD} fps={30} width={1080} height={1920} />
       <Composition id="CharacterShowcase" component={CharacterShowcase} durationInFrames={CHARACTER_PRESETS.length} fps={30} width={1920} height={1080} />
+      <Composition id="Kelelawar" component={Kelelawar} durationInFrames={TOTAL_FRAMES_KELELAWAR} fps={30} width={1080} height={1920} defaultProps={{ withAudio: false }} />
+      <Composition id="Napoleon" component={Napoleon} durationInFrames={TOTAL_FRAMES_NAPOLEON} fps={30} width={1080} height={1920} defaultProps={{ withAudio: false }} />
+      <Composition id="SheetNapoleonKarakter" component={SheetNapoleonKarakter} durationInFrames={1} fps={30} width={2000} height={1150} />
+      <Composition id="SheetNapoleonEkspresi" component={SheetNapoleonEkspresi} durationInFrames={1} fps={30} width={2000} height={1150} />
+      <Composition id="SheetKelelawarKarakter" component={SheetKelelawarKarakter} durationInFrames={1} fps={30} width={2000} height={1150} />
+      <Composition id="SheetKelelawarEkspresi" component={SheetKelelawarEkspresi} durationInFrames={1} fps={30} width={2000} height={1150} />
+      <Composition id="SheetKelelawarProperti" component={SheetKelelawarProperti} durationInFrames={1} fps={30} width={2000} height={1440} />
       <Composition id="SheetBandungKarakter" component={SheetBandungKarakter} durationInFrames={1} fps={30} width={2000} height={1150} />
       <Composition id="SheetBandungProperti" component={SheetBandungProperti} durationInFrames={1} fps={30} width={2000} height={1440} />
       <Composition
