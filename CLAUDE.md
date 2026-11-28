@@ -43,6 +43,18 @@ Gaya: latar 3D (Blender → GLB) + tokoh kartun 2D datar, tetapi harus terlihat 
   - **Ekspresi + gag visual**: kacamata hitam, gigi meringis, keringat, wajah puas/licik; reaksi tiap kalimat penting.
 - **Checklist pratinjau (cek sebelum kirim lembar kontak)**: tiap adegan ≥3 shot berbeda; ada 1 sumber cahaya berarah dengan sisi gelap yang terlihat; bayangan tokoh jatuh di lantai; ada benda bingkai depan di sebagian shot; tokoh tidak terhalang properti; adegan malam benar-benar gelap; **arah hadap tokoh sesuai arah geraknya; ada ≥1 pose selain berdiri per adegan aksi; tokoh yang lari/jalan benar-benar berpindah tempat.**
 
+## 2c. STANDAR DETAIL = video "terowongan-ke-brankas" (wajib ditiru setiap video baru)
+Acuan kualitas pilihan user: `exports/terowongan-ke-brankas.mp4` (lembar kontak: `exports/riset/terowongan-final-kontak.jpg`). Video baru harus minimal sedetail ini. Salin polanya, jangan menulis ulang dari nol:
+- **Latar Blender per lokasi** (`scripts/build_terowongan_glb.py` + tekstur PIL `scripts/tex_terowongan.py`): tiap lokasi diberi offset X sendiri (0, 400, 800, ...) dalam satu GLB; dinding bertekstur, papan nama, label nomor, retak/noda, figuran. Rancang ≥5-6 lokasi termasuk 1 shot penampang (cutaway) bila cerita punya ruang tersembunyi.
+- **Cahaya pantul hasil bake** (wajib): `BAKE=1 BAKE_SAMPLES=160 blender -b -noaudio --python scripts/build_<x>_glb.py -- public/models/<x>.glb` → lightmap `public/models/<x>_lm_<L>.png` (UV kedua "LM"), dimuat lewat `CineStage lightmaps=...`. Cycles: aktifkan addon, `use_denoising=False`. Plafon tidak memberi bayangan (nama "Plafon_*").
+- **Pasca-proses** `src/cinePost.tsx`: `CinePost` (ACES, IBL, N8AO, bloom, DOF, SMAA, vignette) + `LightShaft` + `Dust`.
+- **Pose lengkap** (`src/three/objectsBean.tsx`): `poseSit`, `poseKneel`, `poseCrouch`, `poseCrawl`, `poseWalkSide`, `poseRunSide`, `poseJump`, `poseDig`, `poseLie`, `poseClimb`; tampak `view: "side"` (profil), `turn` (¾), `back` (belakang). Tiap adegan aksi ≥1 pose selain berdiri.
+- **Benda di tangan** sebagai objek 3D (`InHand` di `src/three/objectsTerowongan.tsx`): bor, lentera, karung, uang, borgol, kuas, dll. Aksi kecil (tarik laci, tulis tembok, ambil uang) diperlihatkan langkah demi langkah.
+- **Mesin adegan** `src/scenesTerowongan.tsx` (Part/Stage/Multi: shot berkunci, aktor, item, efek) + `TitleHook`, insert tangan SVG (`MapInsert`), `EndCard`, subtitle 1 kata; komposisi `src/Terowongan.tsx` (dissolve 8 frame, `Watermark`, subtitle).
+- **Audio** `scripts/build_audio_terowongan.py`: SFX per aksi (bor, laci, tetes air, las, motor, kuas), musik ducking, loudness ±-14 LUFS.
+- **Proses persetujuan** seperti video itu: lembar karakter → ekspresi → latar → pose → pratinjau still per adegan → uji aksi → bake → render.
+- **Render lokal** (bila user memilih lokal, bukan Colab): `nohup bash scripts/render_lokal.sh <Comp> <frames> <audio> exports/<judul>.mp4 &` (per 300 frame, bisa dilanjutkan, hanya menggabung bila semua bagian ada). Container 4 core: ±20 menit per 300 frame (≈1,5-3 jam untuk 90 detik).
+
 ## 3. GERAKAN HARUS MASUK AKAL (aturan paling penting)
 Setiap aksi yang disebut narasi harus **terlihat dikerjakan dengan tangan/tubuh**, tidak boleh "tiba-tiba sudah terjadi".
 - **Benda penting (botol, sumbat, telur, surat, HP, dll) dibuat sebagai objek 3D terpisah** yang posisinya mengikuti titik tangan karakter yang memegang (pakai `beanHandWorld` di `src/three/objectsBean.tsx`), BUKAN digambar di dalam gambar karakter. Dengan begitu benda bisa berpindah tangan.
