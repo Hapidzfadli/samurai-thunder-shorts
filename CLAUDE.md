@@ -18,6 +18,30 @@ Bahasa komunikasi dengan user: Bahasa Indonesia. Format video: vertikal 1080x192
 - Kamera tenang: glide lembut, push-in pelan, selalu menjauh lagi setelah close-up. Karakter tidak boleh saling menutupi wajah atau terpotong di tepi frame pada shot dialog.
 - Background terang dan jelas kecuali cerita butuh malam.
 
+## 2b. Kualitas visual sinematik (acuan: video "Prisoner Who Tunneled Into a Bank" + Napoleon)
+Gaya: latar 3D (Blender → GLB) + tokoh kartun 2D datar, tetapi harus terlihat **sinematik**, bukan stiker di ruangan kosong.
+- **Pencahayaan**: tiap latar punya 1 sumber cahaya utama berarah jelas (sorot jendela/lampu) dan sisi lain lebih gelap; palet per adegan (dingin biru = tegang, hangat emas = akrab); adegan malam benar-benar gelap dengan cahaya dari lilin/lampu. Jangan cahaya rata.
+- **Kamera**: ganti shot tiap 2-3 detik, tidak ada shot statis >3 detik. Paket per adegan: lebar → medium → close-up → insert tangan → lebar. Variasikan gerak (fly-through, push-in/pull-back, orbit lambat, crane, tracking), pakai sudut rendah/miring (roll 3-6°), easing halus. Bingkai tokoh dengan benda latar depan (jeruji, tiang, tepi meja) dan blur ringan di kejauhan.
+- **Tokoh menyatu dengan latar**: bayangan jatuh nyata di lantai (bukan blob), rim light tipis di tepi, warna ambien dari lampu sekitar, garis tepi seragam tebalnya.
+- **Detail bercerita**: papan nama, layar, label nomor, noda/karat/retak, kertas berserakan, figuran di latar belakang; tekstur kotor/lapuk, bukan permukaan "baru".
+- **Atmosfer**: debu di sorot cahaya, daun, asap, bendera berkibar, kabut tipis untuk pemisahan lapisan, vignette + grading per adegan.
+- Kirim pratinjau still (≥1 per jenis shot) dan minta persetujuan sebelum render.
+- **Perkakas siap pakai: `src/cinemaKit.tsx`** (contoh pakai: `src/UjiSinema.tsx`, komposisi `UjiSinema`):
+  - `CineStage` + `LIGHT_PRESETS` (siang/senja/malam/tegang/akrab): 1 lampu utama berarah + hemisphere gelap + bayangan nyata; `GlbWorld` memuat GLB dengan `invalidate/advance`.
+  - `buildShots({dur, focus, targets, front, reach, style})` membuat paket shot otomatis (lebar/medium/close-up/sudut rendah-miring/crane/orbit, ganti ±2-2,6 detik) → `shotCam(frame, shots)`. `focus` = titik LANTAI; `targets` = posisi kaki tokoh (medium/close-up bergantian menyorot tokoh). `front` = azimut kamera di koordinat Three.js (`atan2(z, x)`, ingat z = -y Blender).
+  - `cineCard(cam, preset)` → props `BeanCard` (`tint`, `shade`, `rim`, `lightSide`, `realShadow`) agar tokoh punya bayangan jatuh nyata + rim light.
+  - `Foreground` (jeruji/tiang/tepi) untuk bingkai depan; `CineGrade` untuk grading + vignette.
+  - Keterbatasan: `buildShots` tidak tahu properti latar. Cek still tiap shot; ruangan dengan meja/tiang besar (mis. tenda Napoleon) perlu kamera manual atau `targets`/`front` disetel agar tidak terhalang.
+- **Tokoh hidup seperti referensi (wajib direncanakan di daftar gerakan per adegan)**:
+  - **Arah hadap mengikuti gerak**: tokoh tidak selalu menghadap kamera. Yang berjalan/lari menjauh tampak belakang (`back: true` di BeanParams), yang lewat menyamping tampak samping/profil, yang mendekat tampak depan. Jangan pakai kartu depan untuk tokoh yang bergerak menjauh (terlihat lari mundur). Tampak samping/tiga-perempat belum ada di `drawBean`: bila adegan butuh, buat dulu untuk tokoh yang dipakai saja.
+  - **Pose sesuai aksi**: berdiri saja tidak cukup. Rencanakan pose duduk (kursi/kasur, kaki menekuk), jongkok/berlutut, berbaring, merangkak, menggali, membawa beban, memanjat, muncul dari lubang. Lari pakai `runPose` + jalur `linePath`/`recedeCam` (`src/motionKit.tsx`), tokoh harus benar-benar berpindah tempat (menjauh/mendekat/melintas), bukan berputar di tempat.
+  - **Menyatu dengan latar**: tokoh boleh tertutup sebagian (di dalam lubang hanya kepala, di balik kasur/jeruji, kaki menggantung di tepi ranjang); kontak dengan perabot harus pas (pantat di dudukan, tangan di meja).
+  - **Benda di tangan**: tiap tokoh yang beraksi memegang benda yang relevan (sekop, cangkir, koper, karung, papan klip) lewat `beanHandWorld`, bukan digambar menyatu.
+  - **Skala ekstrem**: selang-seling close-up wajah yang memenuhi layar dengan tokoh kecil di ruang besar.
+  - **Shot penampang (cutaway)** untuk cerita bawah tanah/di dalam dinding/terowongan: irisan latar memperlihatkan tokoh kecil bergerak di dalamnya (model Blender khusus).
+  - **Ekspresi + gag visual**: kacamata hitam, gigi meringis, keringat, wajah puas/licik; reaksi tiap kalimat penting.
+- **Checklist pratinjau (cek sebelum kirim lembar kontak)**: tiap adegan ≥3 shot berbeda; ada 1 sumber cahaya berarah dengan sisi gelap yang terlihat; bayangan tokoh jatuh di lantai; ada benda bingkai depan di sebagian shot; tokoh tidak terhalang properti; adegan malam benar-benar gelap; **arah hadap tokoh sesuai arah geraknya; ada ≥1 pose selain berdiri per adegan aksi; tokoh yang lari/jalan benar-benar berpindah tempat.**
+
 ## 3. GERAKAN HARUS MASUK AKAL (aturan paling penting)
 Setiap aksi yang disebut narasi harus **terlihat dikerjakan dengan tangan/tubuh**, tidak boleh "tiba-tiba sudah terjadi".
 - **Benda penting (botol, sumbat, telur, surat, HP, dll) dibuat sebagai objek 3D terpisah** yang posisinya mengikuti titik tangan karakter yang memegang (pakai `beanHandWorld` di `src/three/objectsBean.tsx`), BUKAN digambar di dalam gambar karakter. Dengan begitu benda bisa berpindah tangan.
@@ -47,6 +71,16 @@ Setiap aksi yang disebut narasi harus **terlihat dikerjakan dengan tangan/tubuh*
 - Jangan import `*_timing.json` yang belum ada dari `src/Root.tsx` (bundle gagal).
 - Render: `npx remotion render src/index.ts <Comp> out/<x>-silent.mp4 --gl=swangle --browser-executable=/opt/pw-browsers/chromium_headless_shell --concurrency=4 --muted`, lalu mux dengan ffmpeg ke `exports/<judul>.mp4`. Periksa nama file output skrip render setelah meng-copy skrip lama.
 - Topik politik/tokoh nyata: tokoh terduga dibuat fiktif, selalu "diduga", kartu parodi + praduga tak bersalah.
+- **Pipeline Blender → GLB → Remotion (pelajaran Napoleon)**:
+  - Setelah GLB termuat di `@remotion/three`, panggil `invalidate()`/`advance()` dari `useThree` sebelum `continueRender`, kalau tidak latar kosong di render. Clone scene per komponen; tampilkan hanya node latar aktif (+ "Langit").
+  - Tokoh berrangka (skinned) dari Blender gagal tampil di Remotion: pakai kartu 2D.
+  - Cek kamera dari semua shot: jangan ada properti (kursi, tiang, meja) yang menghalangi tokoh; kamera vertikal sempit, fov interior 40-55. Pakai `blender ... -- <out> none public/models/<x>.glb` untuk ekspor ulang.
+  - Container cloud dimatikan saat idle dan menghentikan proses latar: render panjang dipotong per 300 frame (`--frames=a-b`, gabung `ffmpeg concat`) atau pakai Colab T4 (`colab/render_napoleon.ipynb`, ±40 menit). Kompres video akhir (crf 24) agar <100 MB sebelum di-push.
+- **ATURAN USER: setiap render video (mp4) dilakukan di Google Colab** (`colab new --gpu T4 --high-mem`), termasuk uji pendek. Still-check (gambar diam untuk lembar kontak) boleh lokal. Jangan render video di container cloud ini kecuali user menyuruh. Render di Colab (T4, ±40 menit untuk 3.300 frame):
+  - Notebook siap pakai: `colab/render_napoleon.ipynb` (salin dan ganti `BRANCH`, `COMP`, `AUDIO`, `OUT_NAME`). Runtime T4 GPU; secret `GITHUB_TOKEN` (read) di panel Secrets; mode `--gl=angle-egl`; hasil + audio digabung dan disalin ke Drive `MyDrive/shorts-render/`. Uji 10 detik dulu dengan `FRAMES="0-299"`.
+  - Alur per render: (1) `colab new -s <nama> --gpu T4 --high-mem`; (2) minta user menyetujui host runtime di environment (alamat `*.prod.r.colab.dev` unik per sesi, tambahkan host persisnya lewat update_environment); (3) tar proyek (package*.json, tsconfig, remotion.config.ts, src, public/models, **semua `public/**/*.json`** karena `src/Root.tsx` mengimpornya — tanpa itu bundel gagal, + audio komposisi) lalu `colab upload`; (4) jalankan skrip setup+render di runtime secara **latar belakang** (nohup, tulis log ke file) karena `colab exec` memutus koneksi bila 30 detik tanpa keluaran; pantau log dengan `colab exec`/`ls`; (5) `colab download` hasilnya, mux audio, QA frame, kirim; (6) selalu `colab stop` setelah selesai agar compute unit tidak terbuang.
+  - Colab CLI (`pip install -U google-colab-cli`, perintah `colab new --gpu T4`, `colab exec`, `colab download`, `colab usage`): login dari container butuh `gcloud auth application-default login --no-launch-browser --scopes=openid,https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/userinfo.email,https://www.googleapis.com/auth/colaboratory`, lalu pakai `colab --auth adc ...`. Kode verifikasi hanya berlaku selama proses login hidup (jaga container tetap aktif, mis. dengan Monitor). Host yang harus diizinkan di environment: `colab.research.google.com`, `colab.pa.googleapis.com`, `oauth2.googleapis.com`, `www.googleapis.com`.
+  - Sebelum membuat runtime, cek saldo `colab usage` dan minta persetujuan user (memakai compute unit, ±1-2 unit/jam untuk T4). Hentikan runtime (`colab stop`) setelah selesai.
 
 ## 6. Gaya standar & perkakas yang dipakai ulang (jangan menulis ulang dari nol)
 - Gaya video standar = **3D explainer** (referensi Apache, contoh: `exports/perang-emu-1932.mp4`, `exports/kerja-kelompok.mp4`):
