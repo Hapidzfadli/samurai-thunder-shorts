@@ -29,24 +29,24 @@ const Label: React.FC<{ t: string }> = ({ t }) => (
 const SerahPermen: React.FC = () => {
   const f = useCurrentFrame();
   const ox = 400;
-  const cam: Cam = { pos: bl(-3.4, -6.0, 1.05, ox), look: bl(-3.55, -1.6, 0.85, ox), fov: 48, roll: -2 };
+  const cam: Cam = { pos: bl(-3.25, -6.3, 1.05, ox), look: bl(-3.35, -1.6, 0.85, ox), fov: 50, roll: -2 };
   const card = cineCard(cam, LIGHT_PRESETS.senja);
   const bPos = bl(-3.0, -2.2, 0, ox);
   const jPos = bl(lerp(-4.6, -4.15, ease(f, 8, 26)), -1.9, 0, ox);
   const bReach = ease(f, 0, 14);
   const jReach = ease(f, 18, 30);
   const jPull = ease(f, 44, 56);
-  const bill: BeanParams = { ...BILL, ...poseCrouch(), expr: f < 44 ? "happy" : "smug", armL: [lerp(-20, -85, bReach) + ease(f, 44, 54) * 60, lerp(-30, -5, bReach)] };
+  const bill: BeanParams = { ...BILL, ...poseCrouch(true), turn: 0, expr: f < 44 ? "happy" : "smug", armL: [40, -30], armR: [lerp(62, 100, bReach) - ease(f, 44, 54) * 50, lerp(-40, -4, bReach)] };
   const john: BeanParams = { ...RED_CHIEF, ...(f < 26 ? poseWalkSide(f, 1.2) : {}), expr: f < 44 ? "smug" : "laugh", mouthOpen: f >= 44 ? 0.7 : 0,
     armR: [lerp(10, 80, jReach) - jPull * 55, lerp(-20, -5, jReach) - jPull * 90], armL: [-20, -30] };
-  const hB = beanHandWorld(bill, "L", bPos, 1.9, cam.pos);
+  const hB = beanHandWorld(bill, "R", bPos, 1.9, cam.pos, true);
   const hJ = beanHandWorld(john, "R", jPos, 1.25, cam.pos);
   const k = ease(f, 30, 44);
   const candyAt = f < 30 ? hB : f < 44 ? lerp3(hB, hJ, k) : hJ;
   return (
     <AbsoluteFill>
       <CineStage cam={cam} glb="models/redchief.glb" visible={(n) => n.startsWith("L2_Dorset") || n.startsWith("Langit")} focus={bl(-3.6, -1.8, 0, ox)} preset="senja" look={LUAR} lightmaps={LM("L2", 1.8)} hemiScale={0.55}>
-        <BeanCard position={bPos} height={1.9} params={bill} {...card} />
+        <BeanCard position={bPos} height={1.9} params={bill} flip {...card} />
         <BeanCard position={jPos} height={1.25} params={john} {...card} />
         <InHand p={john} position={jPos} height={1.25} cam={cam.pos} hand="L"><group scale={S * 0.66}><Slingshot /></group></InHand>
         <group position={candyAt} rotation={[0, 0, f < 30 ? 0.5 : 0.5 - k * 0.9]}><group scale={S}><Candy /></group></group>
@@ -69,7 +69,7 @@ const KentangPanas: React.FC = () => {
   const bPos = bl(1.05, -0.55, 0.0 + (f >= 40 ? jump * 0.55 : 0), ox);
   const lift = ease(f, 24, 31);
   const john: BeanParams = { ...RED_CHIEF, ...(f < 26 ? poseWalkSide(f, 0.8, 0.6) : { view: "side" as const }), pitch: f < 26 ? 14 : 0, expr: f < 40 ? "smug" : "laugh", mouthOpen: f >= 40 ? 0.7 : 0,
-    armR: [lerp(30, 150, lift), lerp(-20, -10, lift)], armL: [-10, -20] };
+    armR: [lerp(30, 150, lift) - ease(f, 34, 42) * 120, lerp(-20, -10, lift) - ease(f, 34, 42) * 20], armL: [-10 - ease(f, 40, 46) * 40, -20] };
   const bill: BeanParams = f < 40 ? { ...BILL_LUSUH, ...poseCrouch(true), expr: "neutral", armR: [70, -20] } : { ...BILL_LUSUH, ...poseJump(true), expr: "shock", sweat: true, mouthOpen: 0.8 };
   const hJ = beanHandWorld(john, "R", jPos, 1.25, cam.pos, true);
   const neck: Vec3 = [bPos[0] + 0.18, bPos[1] + 1.25, bPos[2]];
