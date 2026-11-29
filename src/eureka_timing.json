@@ -1,0 +1,1033 @@
+{
+ "fps": 30,
+ "totalDurationSec": 52.2,
+ "totalFrames": 1566,
+ "order": [
+  "hook",
+  "pesanan",
+  "curang",
+  "masalah",
+  "bak",
+  "eureka",
+  "uji"
+ ],
+ "scenes": {
+  "hook": {
+   "startFrame": 0,
+   "durationInFrames": 165
+  },
+  "pesanan": {
+   "startFrame": 165,
+   "durationInFrames": 182
+  },
+  "curang": {
+   "startFrame": 347,
+   "durationInFrames": 164
+  },
+  "masalah": {
+   "startFrame": 511,
+   "durationInFrames": 290
+  },
+  "bak": {
+   "startFrame": 801,
+   "durationInFrames": 186
+  },
+  "eureka": {
+   "startFrame": 987,
+   "durationInFrames": 170
+  },
+  "uji": {
+   "startFrame": 1157,
+   "durationInFrames": 409
+  }
+ },
+ "lines": {
+  "hook": [
+   {
+    "voice": "dodi",
+    "style": "tegang",
+    "text": "Orang paling jenius di Yunani... pernah lari telanjang keliling kota.",
+    "from": 0,
+    "to": 156,
+    "words": [
+     {
+      "w": "Orang",
+      "from": 0,
+      "to": 12
+     },
+     {
+      "w": "paling",
+      "from": 13,
+      "to": 27
+     },
+     {
+      "w": "jenius",
+      "from": 29,
+      "to": 43
+     },
+     {
+      "w": "di",
+      "from": 44,
+      "to": 51
+     },
+     {
+      "w": "Yunani...",
+      "from": 51,
+      "to": 66
+     },
+     {
+      "w": "pernah",
+      "from": 72,
+      "to": 86
+     },
+     {
+      "w": "lari",
+      "from": 87,
+      "to": 98
+     },
+     {
+      "w": "telanjang",
+      "from": 99,
+      "to": 118
+     },
+     {
+      "w": "keliling",
+      "from": 120,
+      "to": 138
+     },
+     {
+      "w": "kota.",
+      "from": 139,
+      "to": 150
+     }
+    ]
+   }
+  ],
+  "pesanan": [
+   {
+    "voice": "dodi",
+    "style": "narasi",
+    "text": "Gara-garanya, Raja Hieron memesan mahkota emas ke pandai emas yang licik.",
+    "from": 6,
+    "to": 173,
+    "words": [
+     {
+      "w": "Gara-garanya,",
+      "from": 6,
+      "to": 29
+     },
+     {
+      "w": "Raja",
+      "from": 36,
+      "to": 47
+     },
+     {
+      "w": "Hieron",
+      "from": 48,
+      "to": 62
+     },
+     {
+      "w": "memesan",
+      "from": 63,
+      "to": 79
+     },
+     {
+      "w": "mahkota",
+      "from": 80,
+      "to": 96
+     },
+     {
+      "w": "emas",
+      "from": 98,
+      "to": 108
+     },
+     {
+      "w": "ke",
+      "from": 109,
+      "to": 116
+     },
+     {
+      "w": "pandai",
+      "from": 117,
+      "to": 131
+     },
+     {
+      "w": "emas",
+      "from": 132,
+      "to": 142
+     },
+     {
+      "w": "yang",
+      "from": 143,
+      "to": 154
+     },
+     {
+      "w": "licik.",
+      "from": 155,
+      "to": 167
+     }
+    ]
+   }
+  ],
+  "curang": [
+   {
+    "voice": "dodi",
+    "style": "bisik",
+    "text": "Diam-diam, sebagian emasnya ditukar perak. Beratnya tetap sama.",
+    "from": 8,
+    "to": 154,
+    "words": [
+     {
+      "w": "Diam-diam,",
+      "from": 8,
+      "to": 25
+     },
+     {
+      "w": "sebagian",
+      "from": 32,
+      "to": 50
+     },
+     {
+      "w": "emasnya",
+      "from": 51,
+      "to": 67
+     },
+     {
+      "w": "ditukar",
+      "from": 69,
+      "to": 84
+     },
+     {
+      "w": "perak.",
+      "from": 86,
+      "to": 98
+     },
+     {
+      "w": "Beratnya",
+      "from": 105,
+      "to": 122
+     },
+     {
+      "w": "tetap",
+      "from": 124,
+      "to": 136
+     },
+     {
+      "w": "sama.",
+      "from": 137,
+      "to": 148
+     }
+    ]
+   }
+  ],
+  "masalah": [
+   {
+    "voice": "dodi",
+    "style": "tegas",
+    "text": "Archimedes! Buktikan dia curang, tanpa merusak mahkotaku!",
+    "from": 6,
+    "to": 141,
+    "words": [
+     {
+      "w": "Archimedes!",
+      "from": 6,
+      "to": 27
+     },
+     {
+      "w": "Buktikan",
+      "from": 34,
+      "to": 52
+     },
+     {
+      "w": "dia",
+      "from": 54,
+      "to": 62
+     },
+     {
+      "w": "curang,",
+      "from": 63,
+      "to": 77
+     },
+     {
+      "w": "tanpa",
+      "from": 84,
+      "to": 96
+     },
+     {
+      "w": "merusak",
+      "from": 97,
+      "to": 113
+     },
+     {
+      "w": "mahkotaku!",
+      "from": 114,
+      "to": 134
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "tegang",
+    "text": "Berhari-hari dia buntu. Mahkota itu tidak boleh dilebur.",
+    "from": 151,
+    "to": 281,
+    "words": [
+     {
+      "w": "Berhari-hari",
+      "from": 151,
+      "to": 175
+     },
+     {
+      "w": "dia",
+      "from": 177,
+      "to": 185
+     },
+     {
+      "w": "buntu.",
+      "from": 186,
+      "to": 198
+     },
+     {
+      "w": "Mahkota",
+      "from": 205,
+      "to": 221
+     },
+     {
+      "w": "itu",
+      "from": 222,
+      "to": 231
+     },
+     {
+      "w": "tidak",
+      "from": 231,
+      "to": 244
+     },
+     {
+      "w": "boleh",
+      "from": 245,
+      "to": 257
+     },
+     {
+      "w": "dilebur.",
+      "from": 258,
+      "to": 274
+     }
+    ]
+   }
+  ],
+  "bak": [
+   {
+    "voice": "ara",
+    "style": "santai",
+    "text": "Tuan, airnya sudah penuh!",
+    "from": 10,
+    "to": 75,
+    "words": [
+     {
+      "w": "Tuan,",
+      "from": 10,
+      "to": 21
+     },
+     {
+      "w": "airnya",
+      "from": 27,
+      "to": 41
+     },
+     {
+      "w": "sudah",
+      "from": 43,
+      "to": 55
+     },
+     {
+      "w": "penuh!",
+      "from": 56,
+      "to": 68
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "narasi",
+    "text": "Dia tetap masuk, dan airnya tumpah.",
+    "from": 82,
+    "to": 169,
+    "words": [
+     {
+      "w": "Dia",
+      "from": 82,
+      "to": 91
+     },
+     {
+      "w": "tetap",
+      "from": 92,
+      "to": 104
+     },
+     {
+      "w": "masuk,",
+      "from": 105,
+      "to": 117
+     },
+     {
+      "w": "dan",
+      "from": 124,
+      "to": 132
+     },
+     {
+      "w": "airnya",
+      "from": 133,
+      "to": 147
+     },
+     {
+      "w": "tumpah.",
+      "from": 148,
+      "to": 163
+     }
+    ]
+   }
+  ],
+  "eureka": [
+   {
+    "voice": "dodi",
+    "style": "tegas",
+    "text": "Air yang tumpah, sebesar tubuhku! Eureka!",
+    "from": 4,
+    "to": 107,
+    "words": [
+     {
+      "w": "Air",
+      "from": 4,
+      "to": 13
+     },
+     {
+      "w": "yang",
+      "from": 14,
+      "to": 24
+     },
+     {
+      "w": "tumpah,",
+      "from": 25,
+      "to": 39
+     },
+     {
+      "w": "sebesar",
+      "from": 46,
+      "to": 62
+     },
+     {
+      "w": "tubuhku!",
+      "from": 63,
+      "to": 79
+     },
+     {
+      "w": "Eureka!",
+      "from": 86,
+      "to": 100
+     }
+    ]
+   },
+   {
+    "voice": "ara",
+    "style": "tegang",
+    "text": "Tuan! Handuknya!",
+    "from": 113,
+    "to": 156,
+    "words": [
+     {
+      "w": "Tuan!",
+      "from": 113,
+      "to": 123
+     },
+     {
+      "w": "Handuknya!",
+      "from": 129,
+      "to": 149
+     }
+    ]
+   }
+  ],
+  "uji": [
+   {
+    "voice": "dodi",
+    "style": "narasi",
+    "text": "Emas murni menumpahkan sedikit air. Mahkotanya, jauh lebih banyak. Berarti ada peraknya!",
+    "from": 9,
+    "to": 216,
+    "words": [
+     {
+      "w": "Emas",
+      "from": 9,
+      "to": 19
+     },
+     {
+      "w": "murni",
+      "from": 20,
+      "to": 33
+     },
+     {
+      "w": "menumpahkan",
+      "from": 34,
+      "to": 57
+     },
+     {
+      "w": "sedikit",
+      "from": 59,
+      "to": 75
+     },
+     {
+      "w": "air.",
+      "from": 76,
+      "to": 85
+     },
+     {
+      "w": "Mahkotanya,",
+      "from": 91,
+      "to": 112
+     },
+     {
+      "w": "jauh",
+      "from": 119,
+      "to": 130
+     },
+     {
+      "w": "lebih",
+      "from": 131,
+      "to": 143
+     },
+     {
+      "w": "banyak.",
+      "from": 144,
+      "to": 158
+     },
+     {
+      "w": "Berarti",
+      "from": 165,
+      "to": 181
+     },
+     {
+      "w": "ada",
+      "from": 182,
+      "to": 191
+     },
+     {
+      "w": "peraknya!",
+      "from": 192,
+      "to": 209
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "santai",
+    "text": "Pandai emasnya ditangkap. Dan Archimedes? Masih lupa pakai baju.",
+    "from": 230,
+    "to": 382,
+    "words": [
+     {
+      "w": "Pandai",
+      "from": 230,
+      "to": 244
+     },
+     {
+      "w": "emasnya",
+      "from": 245,
+      "to": 261
+     },
+     {
+      "w": "ditangkap.",
+      "from": 262,
+      "to": 282
+     },
+     {
+      "w": "Dan",
+      "from": 289,
+      "to": 297
+     },
+     {
+      "w": "Archimedes?",
+      "from": 298,
+      "to": 319
+     },
+     {
+      "w": "Masih",
+      "from": 327,
+      "to": 339
+     },
+     {
+      "w": "lupa",
+      "from": 340,
+      "to": 351
+     },
+     {
+      "w": "pakai",
+      "from": 351,
+      "to": 364
+     },
+     {
+      "w": "baju.",
+      "from": 365,
+      "to": 375
+     }
+    ]
+   }
+  ]
+ },
+ "events": {
+  "hook.jenius": 27,
+  "hook.telanjang": 97,
+  "hook.kota": 137,
+  "pes.mahkota": 78,
+  "pes.licik": 153,
+  "cur.ditukar": 67,
+  "cur.perak": 84,
+  "cur.sama": 135,
+  "mas.archimedes": 4,
+  "mas.buktikan": 32,
+  "mas.merusak": 95,
+  "mas.buntu": 184,
+  "mas.dilebur": 256,
+  "bak.penuh": 54,
+  "bak.masuk": 103,
+  "bak.tumpah": 145,
+  "eur.tumpah": 23,
+  "eur.tubuhku": 61,
+  "eur.eureka": 83,
+  "eur.handuk": 127,
+  "uji.emas": 7,
+  "uji.sedikit": 57,
+  "uji.mahkotanya": 89,
+  "uji.banyak": 142,
+  "uji.perak": 190,
+  "uji.ditangkap": 260,
+  "uji.archimedes": 296,
+  "uji.baju": 362
+ },
+ "captions": [
+  {
+   "text": "Orang paling",
+   "startFrame": 0,
+   "endFrame": 29,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "jenius di",
+   "startFrame": 29,
+   "endFrame": 51,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Yunani...",
+   "startFrame": 51,
+   "endFrame": 72,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "pernah lari",
+   "startFrame": 72,
+   "endFrame": 99,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "telanjang",
+   "startFrame": 99,
+   "endFrame": 120,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "keliling",
+   "startFrame": 120,
+   "endFrame": 139,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "kota.",
+   "startFrame": 139,
+   "endFrame": 150,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Gara-garanya,",
+   "startFrame": 171,
+   "endFrame": 201,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Raja Hieron",
+   "startFrame": 201,
+   "endFrame": 228,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "memesan",
+   "startFrame": 228,
+   "endFrame": 245,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "mahkota emas",
+   "startFrame": 245,
+   "endFrame": 274,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "ke pandai",
+   "startFrame": 274,
+   "endFrame": 297,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "emas yang",
+   "startFrame": 297,
+   "endFrame": 320,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "licik.",
+   "startFrame": 320,
+   "endFrame": 332,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Diam-diam,",
+   "startFrame": 354,
+   "endFrame": 379,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "sebagian",
+   "startFrame": 379,
+   "endFrame": 398,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "emasnya",
+   "startFrame": 398,
+   "endFrame": 416,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "ditukar",
+   "startFrame": 416,
+   "endFrame": 433,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "perak.",
+   "startFrame": 433,
+   "endFrame": 452,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Beratnya",
+   "startFrame": 452,
+   "endFrame": 471,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "tetap sama.",
+   "startFrame": 471,
+   "endFrame": 495,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Archimedes!",
+   "startFrame": 517,
+   "endFrame": 545,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Buktikan dia",
+   "startFrame": 545,
+   "endFrame": 574,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "curang,",
+   "startFrame": 574,
+   "endFrame": 595,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "tanpa",
+   "startFrame": 595,
+   "endFrame": 608,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "merusak",
+   "startFrame": 608,
+   "endFrame": 625,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "mahkotaku!",
+   "startFrame": 625,
+   "endFrame": 645,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Berhari-hari",
+   "startFrame": 662,
+   "endFrame": 688,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "dia buntu.",
+   "startFrame": 688,
+   "endFrame": 716,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Mahkota itu",
+   "startFrame": 716,
+   "endFrame": 742,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "tidak boleh",
+   "startFrame": 742,
+   "endFrame": 769,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "dilebur.",
+   "startFrame": 769,
+   "endFrame": 785,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Tuan,",
+   "startFrame": 811,
+   "endFrame": 828,
+   "highlight": false,
+   "voice": "ara"
+  },
+  {
+   "text": "airnya sudah",
+   "startFrame": 828,
+   "endFrame": 857,
+   "highlight": false,
+   "voice": "ara"
+  },
+  {
+   "text": "penuh!",
+   "startFrame": 857,
+   "endFrame": 869,
+   "highlight": true,
+   "voice": "ara"
+  },
+  {
+   "text": "Dia tetap",
+   "startFrame": 883,
+   "endFrame": 906,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "masuk,",
+   "startFrame": 906,
+   "endFrame": 925,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "dan airnya",
+   "startFrame": 925,
+   "endFrame": 950,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "tumpah.",
+   "startFrame": 950,
+   "endFrame": 964,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Air yang",
+   "startFrame": 991,
+   "endFrame": 1012,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "tumpah,",
+   "startFrame": 1012,
+   "endFrame": 1033,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "sebesar",
+   "startFrame": 1033,
+   "endFrame": 1050,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "tubuhku!",
+   "startFrame": 1050,
+   "endFrame": 1073,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Eureka!",
+   "startFrame": 1073,
+   "endFrame": 1087,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Tuan!",
+   "startFrame": 1100,
+   "endFrame": 1116,
+   "highlight": false,
+   "voice": "ara"
+  },
+  {
+   "text": "Handuknya!",
+   "startFrame": 1116,
+   "endFrame": 1136,
+   "highlight": true,
+   "voice": "ara"
+  },
+  {
+   "text": "Emas murni",
+   "startFrame": 1166,
+   "endFrame": 1191,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "menumpahkan",
+   "startFrame": 1191,
+   "endFrame": 1216,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "sedikit air.",
+   "startFrame": 1216,
+   "endFrame": 1248,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Mahkotanya,",
+   "startFrame": 1248,
+   "endFrame": 1276,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "jauh lebih",
+   "startFrame": 1276,
+   "endFrame": 1301,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "banyak.",
+   "startFrame": 1301,
+   "endFrame": 1322,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Berarti ada",
+   "startFrame": 1322,
+   "endFrame": 1349,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "peraknya!",
+   "startFrame": 1349,
+   "endFrame": 1366,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Pandai",
+   "startFrame": 1387,
+   "endFrame": 1402,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "emasnya",
+   "startFrame": 1402,
+   "endFrame": 1419,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "ditangkap.",
+   "startFrame": 1419,
+   "endFrame": 1446,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Dan",
+   "startFrame": 1446,
+   "endFrame": 1455,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Archimedes?",
+   "startFrame": 1455,
+   "endFrame": 1484,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Masih lupa",
+   "startFrame": 1484,
+   "endFrame": 1508,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "pakai baju.",
+   "startFrame": 1508,
+   "endFrame": 1532,
+   "highlight": true,
+   "voice": "dodi"
+  }
+ ]
+}
