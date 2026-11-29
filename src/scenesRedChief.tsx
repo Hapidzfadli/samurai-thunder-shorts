@@ -159,7 +159,7 @@ export const SceneRcHook: React.FC = () => {
   };
   const B: Part = {
     lat: "L2", preset: "malam", look: { ...MALAM, exposure: 0.55 }, noLM: true, pts,
-    keys: [{ to: D - c1, p0: [-0.1, 5.6, 1.7], p1: [-0.15, 6.0, 1.7], l0: [-0.2, 7.6, 1.55], fov: 40, r0: 3 }],
+    keys: [{ to: D - c1, p0: [-0.1, 4.6, 1.7], p1: [-0.12, 4.9, 1.65], l0: [-0.2, 7.6, 1.5], fov: 46, r0: 3 }],
     actors: (f) => {
       const k = ease(f, 6, 22);
       const sam: BeanParams = { ...SAM, expr: "sad", turn: -0.5, armL: [-78, -8] };
@@ -214,7 +214,7 @@ export const SceneRcRencana: React.FC = () => {
   const base = { lat: "L1" as Lat, preset: "siang" as const, look: LUAR, dust: { c: [-5, 2, 1.2], sz: [5, 3, 2] } };
   const A: Part = { ...base, keys: [{ to: c1, p0: [-9.5, -9, 4.5], p1: [-5.2, -5.0, 1.65], l0: [-6, 6, 3.5], l1: [-4.1, 4, 1.9], fov: 52, r0: -3 }], actors: act, fg: (f) => (f > c1 * 0.5 ? "post" : null) };
   const B: Part = { ...base, keys: [{ to: c2 - c1, p0: [-2.7, 2.5, 1.2], p1: [-2.75, 2.8, 1.2], l0: [-3.0, 5.3, 1.25], fov: 42, r0: 3 }], actors: (f) => act(f + c1) };
-  const C: Part = { ...base, keys: [{ to: c3 - c2, p0: [-4.0, 3.0, 1.15], p1: [-4.05, 3.3, 1.15], l0: [-4.25, 5.3, 1.2], fov: 40, r0: -4 }], actors: (f) => act(f + c2), dof: () => [-4.2, 5.0, 1.2] };
+  const C: Part = { ...base, keys: [{ to: c3 - c2, p0: [-4.0, 2.2, 1.2], p1: [-4.05, 2.5, 1.2], l0: [-4.25, 5.3, 1.15], fov: 46, r0: -4 }], actors: (f) => act(f + c2), dof: () => [-4.2, 5.0, 1.2] };
   const E: Part = { ...base, keys: [{ to: D - c3, p0: [-4.6, -1.0, 0.8], p1: [-5.4, -4.0, 2.6], l0: [-3.6, 5.3, 1.0], l1: [-3.6, 5.3, 1.3], fov: 50, r0: 2, r1: -2 }], actors: (f) => act(f + c3) };
   return (
     <AbsoluteFill>
@@ -242,7 +242,7 @@ export const SceneRcCulik: React.FC = () => {
     lat: "L2", preset: "senja", look: LUAR,
     keys: [
       { to: Math.max(30, eMau - 10), p0: [-3.25, -6.3, 1.05], p1: [-3.25, -5.9, 1.05], l0: [-3.35, -1.6, 0.85], fov: 50, r0: -2 },
-      { to: c1, p0: [-3.6, -4.2, 0.95], p1: [-3.6, -3.9, 0.95], l0: [-3.6, -1.9, 0.95], fov: 42, r0: 3 },
+      { to: c1, p0: [-3.4, -4.8, 0.95], p1: [-3.4, -4.5, 0.95], l0: [-3.4, -1.9, 0.9], fov: 46, r0: 3 },
     ],
     actors: (f) => {
       const reach = ease(f, 0, lineF("culik", 0) + 10);
@@ -271,7 +271,7 @@ export const SceneRcCulik: React.FC = () => {
     lat: "L2", preset: "senja", look: LUAR,
     keys: [
       { to: Math.max(20, eMata - c1 + 10), p0: [-3.0, -5.6, 1.0], l0: [-3.4, -1.8, 0.9], fov: 48, r0: -3 },
-      { to: D - c1, p0: [-2.8, -4.0, 0.7], p1: [-2.9, -4.4, 0.8], l0: [-3.0, -2.0, 0.5], fov: 50, r0: 5, r1: 3 },
+      { to: D - c1, p0: [-3.2, -5.0, 0.8], p1: [-3.3, -5.4, 0.9], l0: [-3.1, -2.0, 0.5], fov: 50, r0: 5, r1: 3 },
     ],
     shake: [eMata - c1],
     actors: (f) => {
@@ -317,7 +317,7 @@ export const SceneRcGua: React.FC = () => {
     const jpos = dance ? [lerp(-1.2, -0.75, (Math.sin(f * 0.08) + 1) / 2), 1.1 + Math.cos(f * 0.08) * 0.15, 0.2] : [-0.75, 1.2, 0];
     const john: BeanParams = dance
       ? { ...RED_CHIEF, ...poseJump(), ground: false, expr: "laugh", ...talk("gua", "johnny", f, 3, null), armR: [-150, 10], armL: [-60 + Math.sin(f * 0.3) * 30, -20] }
-      : { ...RED_CHIEF, ...idle(f, 3), expr: "smug", ...talk("gua", "johnny", f, 3, "L"), armR: [-150, 10] };
+      : { ...RED_CHIEF, ...idle(f, 3), expr: "smug", ...talk("gua", "johnny", f, 3, "L"), armR: [-95, -35] };
     return [
       { p: { ...BILL_LUSUH, ...poseCrouch(), expr: f >= c2 ? "scared" : "worried", sweat: f >= c2, ...(mouth("gua", "bill", f) ? { expr: "talk", mouthOpen: mouth("gua", "bill", f) } : {}), armR: [70, -20] }, at: [1.25, 0.2, 0], item: { kind: "potato", rot: [0, 0, 0] } },
       { p: john, at: [jpos[0], jpos[1], dance ? 0.2 + Math.abs(Math.sin(f * 0.25)) * 0.15 : 0], h: 1.25, item: { kind: "spear", hand: "R", s: 1.1 } },
@@ -329,7 +329,7 @@ export const SceneRcGua: React.FC = () => {
     { to: c1, p0: [-1.4, -1.6, 0.7], p1: [-1.3, -1.3, 0.75], l0: [-0.8, 1.2, 0.9], fov: 44, r0: -5 },
   ], actors: act };
   const B: Part = { ...base, keys: [{ to: c2 - c1, p0: [-0.6, -0.9, 0.85], p1: [-0.65, -0.7, 0.85], l0: [-0.75, 1.2, 0.75], fov: 38, r0: 4 }], actors: (f) => act(f + c1), dof: () => [-0.75, 1.2, 0.8] };
-  const C: Part = { ...base, keys: [{ to: D - c2, p0: [1.6, -1.8, 1.1], p1: [1.5, -1.5, 1.1], l0: [1.0, 1.2, 0.9], fov: 46, r0: -3 }], actors: (f) => act(f + c2) };
+  const C: Part = { ...base, keys: [{ to: D - c2, p0: [1.9, -2.7, 1.15], p1: [1.8, -2.4, 1.15], l0: [1.0, 1.0, 0.85], fov: 52, r0: -3 }], actors: (f) => act(f + c2) };
   return (
     <AbsoluteFill>
       <Multi parts={[[c1, A], [c2, B], [D, C]]} />
@@ -423,7 +423,7 @@ export const SceneRcKuda: React.FC = () => {
     lat: "L4", preset: "siang", look: LUAR, shafts: [{ a: [-6, 6, 9], b: [-1, 1, 0], r0: 0.8, r1: 2.2, s: 0.12 }],
     keys: [
       { to: at(c1, 0.5), p0: [-6.5, -7, 3.0], p1: [-4.0, -2.4, 0.9], l0: [-4.0, 1.5, 1.0], l1: [-3.9, 1.5, 0.75], fov: 54, r0: -3 },
-      { to: c1, p0: [-4.6 + 2.1, -2.3, 0.85], p1: [-4.6 + 3.2, -2.3, 0.85], l0: [-4.6 + 2.0, 1.5, 0.75], l1: [-4.6 + 3.1, 1.5, 0.75], fov: 56, r0: -3 },
+      { to: c1, p0: [X(at(c1, 0.5)) + 0.3, -2.3, 0.85], p1: [X(c1) + 0.3, -2.3, 0.85], l0: [X(at(c1, 0.5)) + 0.1, 1.5, 0.75], l1: [X(c1) + 0.1, 1.5, 0.75], fov: 56, r0: -3 },
     ],
     actors: act,
     extra: (f, cam) => {
@@ -436,7 +436,7 @@ export const SceneRcKuda: React.FC = () => {
   };
   const B: Part = {
     lat: "L4", preset: "siang", look: LUAR,
-    keys: [{ to: D - c1, p0: [X(c1) + 0.9, -0.9, 0.55], p1: [X(D) + 0.9, -0.8, 0.55], l0: [X(c1) + 0.2, 0.4, 0.55], l1: [X(D) + 0.2, 0.4, 0.55], fov: 44, r0: 4 }],
+    keys: [{ to: D - c1, p0: [X(c1) + 0.5, -1.4, 0.6], p1: [X(D) + 0.5, -1.3, 0.6], l0: [X(c1) + 0.2, 0.4, 0.55], l1: [X(D) + 0.2, 0.4, 0.55], fov: 50, r0: 4 }],
     actors: (f) => act(f + c1), dof: (f) => [X(f + c1) + 0.25, 0.4, 0.5],
   };
   return (
@@ -465,7 +465,7 @@ export const SceneRcSurat: React.FC = () => {
   };
   const B: Part = {
     lat: "L3", preset: "siang", look: LUAR, pts: [[0, 0.4, 0.8, 8]],
-    keys: [{ to: c2 - c1, p0: [-0.25, -1.75, 1.3], p1: [-0.25, -1.55, 1.28], l0: [-0.3, -0.4, 1.15], fov: 36, r0: 3 }],
+    keys: [{ to: c2 - c1, p0: [-0.25, -2.5, 1.3], p1: [-0.25, -2.3, 1.28], l0: [-0.3, -0.4, 1.1], fov: 44, r0: 3 }],
     shake: [eT - c1],
     actors: (f) => [
       { p: { ...BILL_LUSUH, expr: "angry", turn: -0.5, ...(mouth("surat", "bill", f + c1) ? { expr: "talk", mouthOpen: mouth("surat", "bill", f + c1) } : {}), armL: [-60, -50], armR: [lerp(20, 80, ease(f + c1, eT, eT + 6)), -40] }, at: [-0.2, -0.4, 0], item: { kind: "letter", hand: "L", lines: lines(f + c1), s: 0.8 } },
@@ -525,7 +525,7 @@ export const SceneRcBalasan: React.FC = () => {
   const B: Part = {
     lat: "L4", preset: "siang", look: LUAR,
     keys: [
-      { to: Math.max(30, at(c2 - c1, 0.55)), p0: [2.1, 0.0, 1.55], p1: [2.15, 0.25, 1.55], l0: [2.15, 1.7, 1.5], fov: 38, r0: -3 },
+      { to: Math.max(30, at(c2 - c1, 0.55)), p0: [2.1, -0.7, 1.5], p1: [2.15, -0.45, 1.5], l0: [2.15, 1.7, 1.4], fov: 44, r0: -3 },
       { to: c2 - c1, p0: [0.6, -3.0, 1.3], l0: [2.3, 1.8, 1.1], fov: 50, r0: 2 },
     ],
     actors: (f) => [
@@ -583,7 +583,7 @@ export const SceneRcAkhir: React.FC = () => {
   // Dorset memegangi Johnny yang meronta: "Saya bisa menahannya sepuluh menit."
   const B: Part = {
     lat: "L2", preset: "malam", look: { ...MALAM, exposure: 0.55 }, noLM: true, pts,
-    keys: [{ to: c2 - c1, p0: [0.0, 5.4, 1.4], p1: [0.0, 5.8, 1.35], l0: [-0.2, 7.8, 1.2], fov: 40, r0: 3 }],
+    keys: [{ to: c2 - c1, p0: [-0.1, 4.6, 1.45], p1: [-0.1, 4.9, 1.4], l0: [-0.25, 7.8, 1.2], fov: 46, r0: 3 }],
     actors: (f) => {
       const g = f + c1;
       return [
