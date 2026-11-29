@@ -242,7 +242,7 @@ export const SceneRcCulik: React.FC = () => {
     lat: "L2", preset: "senja", look: LUAR,
     keys: [
       { to: Math.max(30, eMau - 10), p0: [-3.25, -6.3, 1.05], p1: [-3.25, -5.9, 1.05], l0: [-3.35, -1.6, 0.85], fov: 50, r0: -2 },
-      { to: c1, p0: [-3.4, -4.8, 0.95], p1: [-3.4, -4.5, 0.95], l0: [-3.4, -1.9, 0.9], fov: 46, r0: 3 },
+      { to: c1, p0: [-4.5, -4.7, 0.9], p1: [-4.45, -4.4, 0.9], l0: [-3.9, -1.9, 0.8], fov: 48, r0: 3 },
     ],
     actors: (f) => {
       const reach = ease(f, 0, lineF("culik", 0) + 10);
@@ -409,7 +409,7 @@ export const SceneRcKuda: React.FC = () => {
   const ox = OX.L4;
   const eC = EV["kuda.cepat"];
   const c1 = Math.max(60, lineF("kuda", 1) - 4);
-  const X = (f: number) => lerp(-4.6, 0.2, f / D);
+  const X = (f: number) => lerp(-4.6, -0.6, ease(f, 0, Math.max(60, lineF("kuda", 1) - 4) + 10)); // berhenti saat Bill mengeluh
   const act = (f: number): Act[] => {
     const x = X(f);
     const bob = Math.abs(Math.sin(f * 0.25)) * 0.04;
@@ -436,8 +436,8 @@ export const SceneRcKuda: React.FC = () => {
   };
   const B: Part = {
     lat: "L4", preset: "siang", look: LUAR,
-    keys: [{ to: D - c1, p0: [X(c1) + 0.5, -1.4, 0.6], p1: [X(D) + 0.5, -1.3, 0.6], l0: [X(c1) + 0.2, 0.4, 0.55], l1: [X(D) + 0.2, 0.4, 0.55], fov: 50, r0: 4 }],
-    actors: (f) => act(f + c1), dof: (f) => [X(f + c1) + 0.25, 0.4, 0.5],
+    keys: [{ to: D - c1, p0: [X(D) + 0.8, -1.6, 0.65], p1: [X(D) + 0.75, -1.4, 0.62], l0: [X(D) + 0.1, 0.4, 0.6], fov: 50, r0: 4 }],
+    actors: (f) => act(f + c1), dof: () => [X(D) + 0.2, 0.4, 0.55],
   };
   return (
     <AbsoluteFill>
@@ -465,7 +465,7 @@ export const SceneRcSurat: React.FC = () => {
   };
   const B: Part = {
     lat: "L3", preset: "siang", look: LUAR, pts: [[0, 0.4, 0.8, 8]],
-    keys: [{ to: c2 - c1, p0: [-0.25, -2.5, 1.3], p1: [-0.25, -2.3, 1.28], l0: [-0.3, -0.4, 1.1], fov: 44, r0: 3 }],
+    keys: [{ to: c2 - c1, p0: [-0.5, -2.6, 1.3], p1: [-0.5, -2.4, 1.28], l0: [-0.55, -0.4, 1.1], fov: 46, r0: 3 }],
     shake: [eT - c1],
     actors: (f) => [
       { p: { ...BILL_LUSUH, expr: "angry", turn: -0.5, ...(mouth("surat", "bill", f + c1) ? { expr: "talk", mouthOpen: mouth("surat", "bill", f + c1) } : {}), armL: [-60, -50], armR: [lerp(20, 80, ease(f + c1, eT, eT + 6)), -40] }, at: [-0.2, -0.4, 0], item: { kind: "letter", hand: "L", lines: lines(f + c1), s: 0.8 } },
