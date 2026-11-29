@@ -34,7 +34,7 @@ const VIEWS: View[] = [
     tok: [{ p: { ...SAM, ...poseSit(), expr: "smug", armL: [-70, -60], armR: [70, -60] }, at: [-4.2, 5.3, 0.3], toCam: 0.25, item: { kind: "paper", hand: "both", off: [0, 0.02, 0.05], s: 1.2 } },
       { p: { ...BILL, ...poseSit(), expr: "worried", turn: -0.4 }, at: [-2.9, 5.3, 0.3], toCam: 0.25 }, { p: { ...WARGA, ...poseWalkSide(8), expr: "neutral" }, at: [-0.4, 3.6, 0.3] }] },
   { judul: "2 · Sudut rendah: kuda & toko", lat: "L1", cam: [-14.2, -5.2, 0.7], look: [-9.8, 4.0, 2.0], fov: 52, roll: 4, preset: "siang", gaya: LUAR,
-    tok: [{ p: { ...WARGA, expr: "talk", mouthOpen: 0.5, turn: 0.5 }, at: [-12.4, 3.4, 0.3] }] },
+    tok: [{ p: { ...WARGA, expr: "talk", mouthOpen: 0.5, turn: 0.5 }, at: [-11.4, 2.9, 0.3] }] },
   // ---- adegan 3: penculikan
   { judul: "3 · Depan pagar Dorset: Bill sodorkan permen", lat: "L2", cam: [-2.4, -6.4, 1.2], look: [-3.6, 0.5, 1.1], fov: 50, roll: -3, preset: "senja", gaya: LUAR,
     tok: [{ p: { ...BILL, ...poseCrouch(), expr: "happy", armR: [80, -10] }, at: [-3.0, -2.4, 0], item: { kind: "candy", rot: [0, 0, -0.4] } },
@@ -48,7 +48,7 @@ const VIEWS: View[] = [
     tok: [{ p: { ...BILL_LUSUH, ...poseCrouch(), expr: "scared", sweat: true, armR: [70, -20] }, at: [1.25, 0.2, 0], item: { kind: "potato", rot: [0, 0, 0] } },
       { p: { ...RED_CHIEF, ...poseJump(), expr: "laugh", mouthOpen: 0.7, armR: [-150, 10] }, at: [-0.75, 1.2, 0.2], h: 1.25, item: { kind: "spear", hand: "R", s: 1.1 } },
       { p: { ...SAM, ...poseSit(true), expr: "worried" }, at: [0.5, 2.6, 0.05] }] },
-  { judul: "5 · Penampang: Johnny mengendap bawa pisau", lat: "L5", cam: [0.2, -7.0, 1.4], look: [0.2, 2, 0.9], fov: 56, preset: "malam", gaya: { ...MALAM, exposure: 0.8 },
+  { judul: "5 · Penampang: Johnny mengendap bawa pisau", lat: "L5", cam: [1.0, -4.6, 1.0], look: [1.0, 2, 0.6], fov: 54, preset: "malam", gaya: { ...MALAM, exposure: 0.8 },
     pts: [[0.2, 2.0, 0.6, 30], [-3.4, 3.0, 0.3, 6], [0, -4, 4, 18]],
     tok: [{ p: { ...BILL, ...poseLie(), expr: "sleepy" }, at: [-1.9, 2.0, 0.1] }, { p: { ...RED_CHIEF, ...poseCrouch(true), expr: "smug", armR: [70, -40] }, at: [1.0, 1.9, 0.04], h: 1.25, item: { kind: "knife", rot: [0, 0, -1.2] } },
       { p: { ...SAM, ...poseLie(), expr: "shock", sweat: true }, at: [2.1, 2.0, 0.1], flip: true }] },
@@ -72,10 +72,10 @@ const VIEWS: View[] = [
     pts: [[R2 + 0.6, 2.4, 0.5, 14], [R2 + 2.9, 1.35, 1.1, 8], [R2, 0.6, 2.7, 8]],
     tok: [{ p: { ...DORSET, ...poseSit(), expr: "smug", armR: [60, -60] }, at: [R2 - 1.0, 0.5, 0], toCam: 0.15, item: { kind: "letter", lines: ["Bawa anak saya", "pulang + bayar", "$250."] } }] },
   { judul: "9 · Teras malam: Sam serahkan amplop", lat: "L2", cam: [0.3, 3.0, 1.55], look: [0.35, 8.0, 1.45], fov: 54, roll: -2, preset: "malam", gaya: { ...MALAM, exposure: 0.5 }, noLM: true,
-    pts: [[-1.6, 8.4, 2.2, 4], [1.8, 8.6, 1.6, 3]],
-    tok: [{ p: { ...SAM, expr: "worried", turn: 0.5, armR: [80, -20] }, at: [0.25, 7.2, 0.6], item: { kind: "envelope" } },
-      { p: { ...DORSET, expr: "smug", turn: -0.4, armL: [-80, 20] }, at: [-0.55, 7.9, 0.6] },
-      { p: { ...RED_CHIEF, expr: "sad", turn: 0.3, armL: [-60, -20], armR: [60, -20] }, at: [0.85, 7.4, 0.6], h: 1.25 }, { p: { ...BILL_LUSUH, expr: "scared", sweat: true, turn: 0.4 }, at: [1.25, 8.2, 0.6] }] },
+    pts: [[-1.4, 8.6, 1.3, 2.5]],
+    tok: [{ p: { ...SAM, expr: "worried", turn: -0.5, armL: [-75, -10] }, at: [0.15, 7.2, 0.6], item: { kind: "envelope", hand: "L" } },
+      { p: { ...DORSET, expr: "smug", turn: 0.4, armR: [75, -10] }, at: [-0.55, 7.9, 0.6] },
+      { p: { ...RED_CHIEF, expr: "sad", turn: 0.3, armL: [-60, -20], armR: [60, -20] }, at: [0.7, 7.45, 0.6], h: 1.25 }, { p: { ...BILL_LUSUH, expr: "scared", sweat: true, turn: 0.4 }, at: [0.95, 8.35, 0.6] }] },
 ];
 // peta cahaya pantul hasil bake (BAKE=1 build_redchief_glb.py); false = tanpa bake
 const LM = true;
