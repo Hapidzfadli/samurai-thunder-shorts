@@ -129,3 +129,33 @@ export const VesselInk: React.FC<{ r: number; h: number }> = ({ r, h }) => {
     </group>
   );
 };
+
+/** genangan air yang melebar di lantai (k 0..1) */
+export const Puddle: React.FC<{ r: number; k: number }> = ({ r, k }) => {
+  const m = useMemo(() => std("#5aa8d8", { roughness: 0.03, transparent: true, opacity: 0.75 }), []);
+  if (k <= 0.001) return null;
+  return (
+    <mesh material={m} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.012, 0]} scale={[k, k * 0.8, 1]}>
+      <circleGeometry args={[r, 40]} />
+    </mesh>
+  );
+};
+
+/** cipratan: butir air melompat parabola dari satu titik (t 0..1 = umur cipratan) */
+export const Splash: React.FC<{ t: number; n?: number; size?: number; seed?: number }> = ({ t, n = 14, size = 1, seed = 1 }) => {
+  const m = useMemo(() => std("#8ad0f0", { roughness: 0.05, transparent: true, opacity: 0.85 }), []);
+  const g = useMemo(() => new THREE.SphereGeometry(0.035, 8, 6), []);
+  if (t <= 0 || t >= 1) return null;
+  const drops = [];
+  for (let i = 0; i < n; i++) {
+    const a = ((i * 137.5 + seed * 31) % 360) * (Math.PI / 180);
+    const sp = (0.6 + ((i * 53 + seed) % 10) / 20) * size;
+    const up = (1.4 + ((i * 29 + seed) % 7) / 6) * size;
+    const x = Math.cos(a) * sp * t;
+    const z = Math.sin(a) * sp * t * 0.6;
+    const y = up * t - 2.6 * t * t * size;
+    if (y < -0.05) continue;
+    drops.push(<mesh key={i} geometry={g} material={m} position={[x, y, z]} scale={1 - t * 0.5} />);
+  }
+  return <group>{drops}</group>;
+};
