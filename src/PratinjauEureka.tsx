@@ -41,7 +41,7 @@ const VIEWS: View[] = [
   // ---- 2 pesanan mahkota
   { judul: "2 · Aula: Raja serahkan karung emas", lat: "L1", cam: [1.9, -2.4, 1.6], look: [0.6, 5.0, 1.5], fov: 50, roll: -2, preset: "siang", interior: true, gaya: DALAM, shafts: SHAFT_ISTANA,
     pts: [[-2.9, 4.6, 1.6, 12], [2.9, 4.6, 1.6, 12]], dust: { c: [-1.5, 1.5, 2.2], sz: [3, 3, 2] },
-    tok: [{ p: { ...HIERON, ...bSitFront(), expr: "datar", armR: [60, -50] }, at: [0, 5.55, 1.1], h: H_RAJA, item: { kind: "sack", hand: "R", s: 1.2 } },
+    tok: [{ p: { ...HIERON, ...bSitFront(), expr: "datar", armR: [105, -35] }, at: [0, 5.55, 1.1], h: H_RAJA, item: { kind: "sack", hand: "R", s: 1.2 } },
       { p: { ...PANDAI_EMAS, ...bBowSide(), expr: "licik", armR: [110, -30] }, at: [1.55, 2.9, 0.3], h: H_KAL, flip: true },
       { p: { ...PENJAGA }, at: [-3.6, 2.6, 0], h: H_JAGA }] },
   // ---- 3 curang (bengkel)
@@ -52,16 +52,16 @@ const VIEWS: View[] = [
     pts: [[-3.2, 3.2, 0.7, 30], [-3.2, 3.3, 2.0, 8]],
     tok: [{ p: { ...PANDAI_EMAS, ...bCrouchSide(), expr: "licik", armR: [170, 40], sweat: true }, at: [-1.55, 1.4, 0], h: H_KAL, item: { kind: "hammer", hand: "R", rot: [0, 0, 0.6] } }] },
   // ---- 4 curiga
-  { judul: "4 · Raja curiga, Archimedes datang", lat: "L1", cam: [1.2, -3.6, 1.5], look: [2.2, 1.2, 1.2], fov: 50, roll: 2, preset: "siang", interior: true, gaya: DALAM, shafts: SHAFT_ISTANA, fg: "post", fgSide: -1,
+  { judul: "4 · Raja curiga, Archimedes datang", lat: "L1", cam: [1.3, -3.6, 1.5], look: [2.4, 1.2, 1.2], fov: 50, roll: 2, preset: "siang", interior: true, gaya: DALAM, shafts: SHAFT_ISTANA, fg: "post", fgSide: -1,
     tok: [{ p: { ...HIERON, expr: "licik", turn: 0.4, armR: [70, -60] }, at: [1.75, 0.35, 0], h: H_RAJA, item: { kind: "crown", hand: "R" } },
-      { p: { ...ARCHIMEDES, ...bWalkSide(0.2), expr: "datar" }, at: [2.65, -0.6, 0], h: H_ARC, flip: true },
+      { p: { ...ARCHIMEDES, ...bWalkSide(0.2), expr: "datar" }, at: [2.5, -0.6, 0], h: H_ARC, flip: true },
       { p: { ...PANDAI_EMAS, expr: "takut", sweat: true, turn: 0.5 }, at: [1.25, 1.9, 0], h: H_KAL }] },
   // ---- 5 buntu (malam)
   { judul: "5 · Malam: Archimedes buntu", lat: "L3", cam: [2.4, -2.0, 1.3], look: [0.4, 1.6, 0.9], fov: 52, roll: -3, preset: "malam", interior: true, gaya: MALAM,
-    pts: [[-0.8, 1.3, 1.1, 2.2], [0.9, 2.1, 1.1, 2.2], [3.4, 4.0, 3.2, 1], [-4.9, 3.0, 1.8, 1]], dust: { c: [0.5, 1.5, 1.3], sz: [2, 2, 1.2] },
-    tok: [{ p: { ...ARCHIMEDES, ...bSitSide(), expr: "sedih", armL: [150, 40], armR: [160, 30] }, at: [1.45, 0.6, 0.13], h: H_ARC, flip: true }] },
+    pts: [[-0.8, 1.3, 1.1, 1.2], [0.9, 2.1, 1.1, 1.2], [3.4, 4.0, 3.2, 0.5], [-4.9, 3.0, 1.8, 0.5]], dust: { c: [0.5, 1.5, 1.3], sz: [2, 2, 1.2] },
+    tok: [{ p: { ...ARCHIMEDES, ...bSitSide(), expr: "sedih", armL: [30, 50], armR: [150, 50], headTilt: 8 }, at: [1.45, 0.6, 0.13], h: H_ARC, flip: true }] },
   { judul: "5b · Menggambar di baki pasir", lat: "L3", cam: [-1.1, -1.7, 1.55], look: [-0.9, 1.6, 0.95], fov: 50, roll: 3, preset: "malam", interior: true, gaya: MALAM,
-    pts: [[-0.8, 1.3, 1.1, 2.2], [0.9, 2.1, 1.1, 2.2], [-4.9, 3.0, 1.8, 1]],
+    pts: [[-0.8, 1.3, 1.1, 1.2], [0.9, 2.1, 1.1, 1.2], [-4.9, 3.0, 1.8, 0.5]],
     tok: [{ p: { ...ARCHIMEDES, view: "side", pitch: 10, expr: "takut", sweat: true, armR: [120, -10] }, at: [-1.55, 1.6, 0], h: H_ARC, item: { kind: "stick", hand: "R" } }] },
   // ---- 6 pemandian
   { judul: "6 · Pemandian: Dafne isi bak", lat: "L4", cam: [0.2, -3.0, 1.5], look: [0.2, 1.6, 0.8], fov: 50, roll: -2, preset: "siang", interior: true, gaya: DALAM,
@@ -77,10 +77,10 @@ const VIEWS: View[] = [
     tok: [{ p: { ...ARCHIMEDES_HANDUK, ...bJump(), expr: "senang", mouthOpen: 1 }, at: [0.3, 1.25, 0.3], h: H_ARC },
       { p: { ...DAFNE, expr: "kaget", mouthOpen: 0.8, turn: 0.5, armL: [-40, -80] }, at: [-0.75, 0.4, 0], h: H_DAF, item: { kind: "jug", hand: "R" } }] },
   // ---- 8 uji bejana
-  { judul: "8 · Uji: emas vs mahkota (penampang)", lat: "L6", cam: [0.0, -3.4, 1.45], look: [0.0, 0.8, 1.0], fov: 52, preset: "akrab", interior: true, gaya: DALAM,
+  { judul: "8 · Uji: emas vs mahkota (penampang)", lat: "L6", cam: [0.0, -2.7, 2.8], look: [0.0, 0.9, 0.8], fov: 52, preset: "akrab", interior: true, gaya: DALAM,
     pts: [[-3.0, 2.4, 1.6, 10], [3.0, 2.4, 1.6, 10]], water: [{ x: -0.85, level: 0.92 }, { x: 0.85, level: 0.75 }],
     tok: [{ p: { ...ARCHIMEDES, expr: "senang", turn: 0.5, armR: [50, -70] }, at: [0.25, 1.75, 0], h: H_ARC, item: { kind: "crown", hand: "R" } },
-      { p: { ...HIERON, expr: "kaget", turn: 0.5 }, at: [-1.0, 2.2, 0], h: H_RAJA }] },
+      { p: { ...HIERON, expr: "kaget", turn: 0.5 }, at: [-0.75, 2.3, 0], h: H_RAJA }] },
   // ---- 9 ketahuan
   { judul: "9 · Ketahuan! Penjaga tangkap Kallias", lat: "L1", cam: [1.1, -1.5, 1.35], look: [1.5, 1.6, 1.2], fov: 46, roll: -4, preset: "siang", interior: true, gaya: DALAM, shafts: SHAFT_ISTANA,
     tok: [{ p: { ...PANDAI_EMAS, expr: "meringis", sweat: true, armL: [-120, 0], armR: [120, 0] }, at: [1.2, 1.2, 0], h: H_KAL },
@@ -89,8 +89,8 @@ const VIEWS: View[] = [
 ];
 export const TOTAL_FRAMES_PRATINJAU_EU = VIEWS.length;
 // peta cahaya pantul hasil bake (BAKE=1 build_eureka_glb.py)
-const LM = false;
-const LM_I: Record<Lat, number> = { L1: 1.6, L2: 1.8, L3: 1.4, L4: 1.6, L5: 1.6, L6: 1.6 };
+const LM = true;
+const LM_I: Record<Lat, number> = { L1: 1.6, L2: 1.8, L3: 0.5, L4: 1.6, L5: 1.6, L6: 1.6 };
 
 export const PratinjauEureka: React.FC = () => {
   const f = useCurrentFrame();

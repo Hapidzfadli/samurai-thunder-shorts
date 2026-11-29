@@ -100,6 +100,9 @@ export const CutWater: React.FC<{ r: number; h: number; level: number }> = ({ r,
       <mesh material={mf} position={[0, hh / 2, 0.001]}>
         <planeGeometry args={[r * 2, hh]} />
       </mesh>
+      <mesh material={mf} position={[0, hh + 0.001, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <circleGeometry args={[r, 32, 0, Math.PI]} />
+      </mesh>
     </group>
   );
 };
