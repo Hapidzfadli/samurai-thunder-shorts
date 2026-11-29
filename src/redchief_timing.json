@@ -1,0 +1,1997 @@
+{
+ "fps": 30,
+ "totalDurationSec": 99.5,
+ "totalFrames": 2985,
+ "order": [
+  "hook",
+  "rencana",
+  "culik",
+  "gua",
+  "subuh",
+  "kuda",
+  "surat",
+  "balasan",
+  "akhir"
+ ],
+ "scenes": {
+  "hook": {
+   "startFrame": 0,
+   "durationInFrames": 200
+  },
+  "rencana": {
+   "startFrame": 200,
+   "durationInFrames": 505
+  },
+  "culik": {
+   "startFrame": 705,
+   "durationInFrames": 270
+  },
+  "gua": {
+   "startFrame": 975,
+   "durationInFrames": 371
+  },
+  "subuh": {
+   "startFrame": 1346,
+   "durationInFrames": 372
+  },
+  "kuda": {
+   "startFrame": 1718,
+   "durationInFrames": 242
+  },
+  "surat": {
+   "startFrame": 1960,
+   "durationInFrames": 276
+  },
+  "balasan": {
+   "startFrame": 2236,
+   "durationInFrames": 369
+  },
+  "akhir": {
+   "startFrame": 2605,
+   "durationInFrames": 380
+  }
+ },
+ "lines": {
+  "hook": [
+   {
+    "voice": "dodi",
+    "style": "tegang",
+    "text": "Dua penculik ini akhirnya membayar... supaya korbannya mau dibawa pulang.",
+    "from": 18,
+    "to": 182,
+    "words": [
+     {
+      "w": "Dua",
+      "from": 18,
+      "to": 27
+     },
+     {
+      "w": "penculik",
+      "from": 27,
+      "to": 45
+     },
+     {
+      "w": "ini",
+      "from": 47,
+      "to": 55
+     },
+     {
+      "w": "akhirnya",
+      "from": 56,
+      "to": 74
+     },
+     {
+      "w": "membayar...",
+      "from": 75,
+      "to": 93
+     },
+     {
+      "w": "supaya",
+      "from": 100,
+      "to": 114
+     },
+     {
+      "w": "korbannya",
+      "from": 115,
+      "to": 135
+     },
+     {
+      "w": "mau",
+      "from": 136,
+      "to": 145
+     },
+     {
+      "w": "dibawa",
+      "from": 146,
+      "to": 160
+     },
+     {
+      "w": "pulang.",
+      "from": 161,
+      "to": 175
+     }
+    ]
+   }
+  ],
+  "rencana": [
+   {
+    "voice": "dodi",
+    "style": "narasi",
+    "text": "Namaku Sam. Aku dan Bill butuh dua ribu dolar, dan di kota kecil Summit cuma ada satu orang kaya.",
+    "from": 12,
+    "to": 245,
+    "words": [
+     {
+      "w": "Namaku",
+      "from": 12,
+      "to": 26
+     },
+     {
+      "w": "Sam.",
+      "from": 27,
+      "to": 36
+     },
+     {
+      "w": "Aku",
+      "from": 42,
+      "to": 51
+     },
+     {
+      "w": "dan",
+      "from": 52,
+      "to": 60
+     },
+     {
+      "w": "Bill",
+      "from": 61,
+      "to": 72
+     },
+     {
+      "w": "butuh",
+      "from": 72,
+      "to": 85
+     },
+     {
+      "w": "dua",
+      "from": 86,
+      "to": 94
+     },
+     {
+      "w": "ribu",
+      "from": 95,
+      "to": 106
+     },
+     {
+      "w": "dolar,",
+      "from": 107,
+      "to": 119
+     },
+     {
+      "w": "dan",
+      "from": 125,
+      "to": 134
+     },
+     {
+      "w": "di",
+      "from": 135,
+      "to": 142
+     },
+     {
+      "w": "kota",
+      "from": 142,
+      "to": 153
+     },
+     {
+      "w": "kecil",
+      "from": 154,
+      "to": 166
+     },
+     {
+      "w": "Summit",
+      "from": 167,
+      "to": 181
+     },
+     {
+      "w": "cuma",
+      "from": 182,
+      "to": 193
+     },
+     {
+      "w": "ada",
+      "from": 194,
+      "to": 202
+     },
+     {
+      "w": "satu",
+      "from": 203,
+      "to": 214
+     },
+     {
+      "w": "orang",
+      "from": 215,
+      "to": 227
+     },
+     {
+      "w": "kaya.",
+      "from": 228,
+      "to": 238
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "tegang",
+    "text": "Jadi kita culik anaknya Pak Dorset? Kamu yakin, Sam?",
+    "from": 254,
+    "to": 382,
+    "words": [
+     {
+      "w": "Jadi",
+      "from": 254,
+      "to": 264
+     },
+     {
+      "w": "kita",
+      "from": 265,
+      "to": 276
+     },
+     {
+      "w": "culik",
+      "from": 277,
+      "to": 289
+     },
+     {
+      "w": "anaknya",
+      "from": 290,
+      "to": 306
+     },
+     {
+      "w": "Pak",
+      "from": 307,
+      "to": 316
+     },
+     {
+      "w": "Dorset?",
+      "from": 317,
+      "to": 331
+     },
+     {
+      "w": "Kamu",
+      "from": 337,
+      "to": 348
+     },
+     {
+      "w": "yakin,",
+      "from": 349,
+      "to": 361
+     },
+     {
+      "w": "Sam?",
+      "from": 368,
+      "to": 376
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "santai",
+    "text": "Anak kecil, Bill. Kasih permen, beres.",
+    "from": 391,
+    "to": 491,
+    "words": [
+     {
+      "w": "Anak",
+      "from": 391,
+      "to": 402
+     },
+     {
+      "w": "kecil,",
+      "from": 403,
+      "to": 415
+     },
+     {
+      "w": "Bill.",
+      "from": 422,
+      "to": 432
+     },
+     {
+      "w": "Kasih",
+      "from": 438,
+      "to": 451
+     },
+     {
+      "w": "permen,",
+      "from": 452,
+      "to": 466
+     },
+     {
+      "w": "beres.",
+      "from": 472,
+      "to": 485
+     }
+    ]
+   }
+  ],
+  "culik": [
+   {
+    "voice": "dodi",
+    "style": "santai",
+    "text": "Hei, mau permen?",
+    "from": 15,
+    "to": 60,
+    "words": [
+     {
+      "w": "Hei,",
+      "from": 15,
+      "to": 24
+     },
+     {
+      "w": "mau",
+      "from": 30,
+      "to": 39
+     },
+     {
+      "w": "permen?",
+      "from": 39,
+      "to": 53
+     }
+    ]
+   },
+   {
+    "voice": "ara",
+    "style": "santai",
+    "text": "Mau! Makasih, Om!",
+    "from": 69,
+    "to": 119,
+    "words": [
+     {
+      "w": "Mau!",
+      "from": 69,
+      "to": 78
+     },
+     {
+      "w": "Makasih,",
+      "from": 84,
+      "to": 100
+     },
+     {
+      "w": "Om!",
+      "from": 106,
+      "to": 113
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "narasi",
+    "text": "Lalu dia melempar batu bata tepat ke mata Bill.",
+    "from": 140,
+    "to": 252,
+    "words": [
+     {
+      "w": "Lalu",
+      "from": 140,
+      "to": 151
+     },
+     {
+      "w": "dia",
+      "from": 152,
+      "to": 160
+     },
+     {
+      "w": "melempar",
+      "from": 161,
+      "to": 179
+     },
+     {
+      "w": "batu",
+      "from": 180,
+      "to": 191
+     },
+     {
+      "w": "bata",
+      "from": 192,
+      "to": 202
+     },
+     {
+      "w": "tepat",
+      "from": 203,
+      "to": 216
+     },
+     {
+      "w": "ke",
+      "from": 217,
+      "to": 223
+     },
+     {
+      "w": "mata",
+      "from": 224,
+      "to": 235
+     },
+     {
+      "w": "Bill.",
+      "from": 236,
+      "to": 246
+     }
+    ]
+   }
+  ],
+  "gua": [
+   {
+    "voice": "ara",
+    "style": "santai",
+    "text": "Aku Kepala Suku Merah! Kamu Pak Tua Pemburu, kamu si Mata Ular!",
+    "from": 18,
+    "to": 173,
+    "words": [
+     {
+      "w": "Aku",
+      "from": 18,
+      "to": 27
+     },
+     {
+      "w": "Kepala",
+      "from": 27,
+      "to": 42
+     },
+     {
+      "w": "Suku",
+      "from": 43,
+      "to": 53
+     },
+     {
+      "w": "Merah!",
+      "from": 54,
+      "to": 66
+     },
+     {
+      "w": "Kamu",
+      "from": 73,
+      "to": 83
+     },
+     {
+      "w": "Pak",
+      "from": 84,
+      "to": 93
+     },
+     {
+      "w": "Tua",
+      "from": 94,
+      "to": 102
+     },
+     {
+      "w": "Pemburu,",
+      "from": 103,
+      "to": 119
+     },
+     {
+      "w": "kamu",
+      "from": 126,
+      "to": 136
+     },
+     {
+      "w": "si",
+      "from": 137,
+      "to": 144
+     },
+     {
+      "w": "Mata",
+      "from": 145,
+      "to": 155
+     },
+     {
+      "w": "Ular!",
+      "from": 156,
+      "to": 167
+     }
+    ]
+   },
+   {
+    "voice": "ara",
+    "style": "santai",
+    "text": "Aku nggak mau pulang. Di sini seru!",
+    "from": 183,
+    "to": 272,
+    "words": [
+     {
+      "w": "Aku",
+      "from": 183,
+      "to": 192
+     },
+     {
+      "w": "nggak",
+      "from": 193,
+      "to": 205
+     },
+     {
+      "w": "mau",
+      "from": 206,
+      "to": 215
+     },
+     {
+      "w": "pulang.",
+      "from": 216,
+      "to": 230
+     },
+     {
+      "w": "Di",
+      "from": 236,
+      "to": 243
+     },
+     {
+      "w": "sini",
+      "from": 244,
+      "to": 254
+     },
+     {
+      "w": "seru!",
+      "from": 255,
+      "to": 266
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "tegang",
+    "text": "Sam... dia nggak mau pulang.",
+    "from": 289,
+    "to": 356,
+    "words": [
+     {
+      "w": "Sam...",
+      "from": 289,
+      "to": 297
+     },
+     {
+      "w": "dia",
+      "from": 303,
+      "to": 312
+     },
+     {
+      "w": "nggak",
+      "from": 313,
+      "to": 325
+     },
+     {
+      "w": "mau",
+      "from": 326,
+      "to": 335
+     },
+     {
+      "w": "pulang.",
+      "from": 336,
+      "to": 350
+     }
+    ]
+   }
+  ],
+  "subuh": [
+   {
+    "voice": "ara",
+    "style": "bisik",
+    "text": "Subuh nanti, aku kuliti kepala si Mata Ular.",
+    "from": 18,
+    "to": 126,
+    "words": [
+     {
+      "w": "Subuh",
+      "from": 18,
+      "to": 30
+     },
+     {
+      "w": "nanti,",
+      "from": 31,
+      "to": 44
+     },
+     {
+      "w": "aku",
+      "from": 50,
+      "to": 59
+     },
+     {
+      "w": "kuliti",
+      "from": 60,
+      "to": 74
+     },
+     {
+      "w": "kepala",
+      "from": 75,
+      "to": 89
+     },
+     {
+      "w": "si",
+      "from": 90,
+      "to": 97
+     },
+     {
+      "w": "Mata",
+      "from": 98,
+      "to": 108
+     },
+     {
+      "w": "Ular.",
+      "from": 109,
+      "to": 120
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "narasi",
+    "text": "Pagi itu Bill dibangunkan dengan kentang panas di punggungnya.",
+    "from": 147,
+    "to": 288,
+    "words": [
+     {
+      "w": "Pagi",
+      "from": 147,
+      "to": 157
+     },
+     {
+      "w": "itu",
+      "from": 158,
+      "to": 167
+     },
+     {
+      "w": "Bill",
+      "from": 168,
+      "to": 178
+     },
+     {
+      "w": "dibangunkan",
+      "from": 179,
+      "to": 202
+     },
+     {
+      "w": "dengan",
+      "from": 204,
+      "to": 218
+     },
+     {
+      "w": "kentang",
+      "from": 219,
+      "to": 235
+     },
+     {
+      "w": "panas",
+      "from": 237,
+      "to": 249
+     },
+     {
+      "w": "di",
+      "from": 250,
+      "to": 257
+     },
+     {
+      "w": "punggungnya.",
+      "from": 258,
+      "to": 281
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "tegang",
+    "text": "Panas! Panas! Panaaas!",
+    "from": 296,
+    "to": 356,
+    "words": [
+     {
+      "w": "Panas!",
+      "from": 296,
+      "to": 308
+     },
+     {
+      "w": "Panas!",
+      "from": 314,
+      "to": 327
+     },
+     {
+      "w": "Panaaas!",
+      "from": 333,
+      "to": 349
+     }
+    ]
+   }
+  ],
+  "kuda": [
+   {
+    "voice": "ara",
+    "style": "santai",
+    "text": "Ayo, kuda! Lari lebih cepat!",
+    "from": 15,
+    "to": 90,
+    "words": [
+     {
+      "w": "Ayo,",
+      "from": 15,
+      "to": 24
+     },
+     {
+      "w": "kuda!",
+      "from": 30,
+      "to": 40
+     },
+     {
+      "w": "Lari",
+      "from": 47,
+      "to": 57
+     },
+     {
+      "w": "lebih",
+      "from": 58,
+      "to": 70
+     },
+     {
+      "w": "cepat!",
+      "from": 71,
+      "to": 84
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "tegang",
+    "text": "Sam, aku sudah jadi kuda sejauh sembilan puluh mil.",
+    "from": 104,
+    "to": 227,
+    "words": [
+     {
+      "w": "Sam,",
+      "from": 104,
+      "to": 112
+     },
+     {
+      "w": "aku",
+      "from": 118,
+      "to": 127
+     },
+     {
+      "w": "sudah",
+      "from": 128,
+      "to": 140
+     },
+     {
+      "w": "jadi",
+      "from": 141,
+      "to": 152
+     },
+     {
+      "w": "kuda",
+      "from": 153,
+      "to": 163
+     },
+     {
+      "w": "sejauh",
+      "from": 164,
+      "to": 178
+     },
+     {
+      "w": "sembilan",
+      "from": 179,
+      "to": 197
+     },
+     {
+      "w": "puluh",
+      "from": 199,
+      "to": 211
+     },
+     {
+      "w": "mil.",
+      "from": 212,
+      "to": 221
+     }
+    ]
+   }
+  ],
+  "surat": [
+   {
+    "voice": "dodi",
+    "style": "narasi",
+    "text": "Kami menulis surat tebusan. Dua ribu dolar.",
+    "from": 14,
+    "to": 118,
+    "words": [
+     {
+      "w": "Kami",
+      "from": 14,
+      "to": 24
+     },
+     {
+      "w": "menulis",
+      "from": 25,
+      "to": 41
+     },
+     {
+      "w": "surat",
+      "from": 42,
+      "to": 54
+     },
+     {
+      "w": "tebusan.",
+      "from": 55,
+      "to": 71
+     },
+     {
+      "w": "Dua",
+      "from": 78,
+      "to": 87
+     },
+     {
+      "w": "ribu",
+      "from": 88,
+      "to": 98
+     },
+     {
+      "w": "dolar.",
+      "from": 99,
+      "to": 111
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "tegas",
+    "text": "Turunkan jadi seribu lima ratus! Anak ini nggak sepadan!",
+    "from": 130,
+    "to": 263,
+    "words": [
+     {
+      "w": "Turunkan",
+      "from": 130,
+      "to": 147
+     },
+     {
+      "w": "jadi",
+      "from": 149,
+      "to": 159
+     },
+     {
+      "w": "seribu",
+      "from": 160,
+      "to": 174
+     },
+     {
+      "w": "lima",
+      "from": 176,
+      "to": 186
+     },
+     {
+      "w": "ratus!",
+      "from": 187,
+      "to": 199
+     },
+     {
+      "w": "Anak",
+      "from": 206,
+      "to": 216
+     },
+     {
+      "w": "ini",
+      "from": 217,
+      "to": 226
+     },
+     {
+      "w": "nggak",
+      "from": 227,
+      "to": 239
+     },
+     {
+      "w": "sepadan!",
+      "from": 240,
+      "to": 256
+     }
+    ]
+   }
+  ],
+  "balasan": [
+   {
+    "voice": "dodi",
+    "style": "narasi",
+    "text": "Besok paginya, balasan Pak Dorset datang.",
+    "from": 14,
+    "to": 112,
+    "words": [
+     {
+      "w": "Besok",
+      "from": 14,
+      "to": 26
+     },
+     {
+      "w": "paginya,",
+      "from": 27,
+      "to": 43
+     },
+     {
+      "w": "balasan",
+      "from": 50,
+      "to": 65
+     },
+     {
+      "w": "Pak",
+      "from": 67,
+      "to": 75
+     },
+     {
+      "w": "Dorset",
+      "from": 76,
+      "to": 90
+     },
+     {
+      "w": "datang.",
+      "from": 92,
+      "to": 106
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "tegas",
+    "text": "Bawa Johnny pulang, dan bayar saya dua ratus lima puluh dolar.",
+    "from": 124,
+    "to": 272,
+    "words": [
+     {
+      "w": "Bawa",
+      "from": 124,
+      "to": 135
+     },
+     {
+      "w": "Johnny",
+      "from": 136,
+      "to": 150
+     },
+     {
+      "w": "pulang,",
+      "from": 151,
+      "to": 165
+     },
+     {
+      "w": "dan",
+      "from": 172,
+      "to": 180
+     },
+     {
+      "w": "bayar",
+      "from": 181,
+      "to": 193
+     },
+     {
+      "w": "saya",
+      "from": 194,
+      "to": 205
+     },
+     {
+      "w": "dua",
+      "from": 206,
+      "to": 214
+     },
+     {
+      "w": "ratus",
+      "from": 215,
+      "to": 228
+     },
+     {
+      "w": "lima",
+      "from": 229,
+      "to": 239
+     },
+     {
+      "w": "puluh",
+      "from": 240,
+      "to": 252
+     },
+     {
+      "w": "dolar.",
+      "from": 253,
+      "to": 266
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "tegang",
+    "text": "Bayar, Sam! Bayar sekarang!",
+    "from": 286,
+    "to": 357,
+    "words": [
+     {
+      "w": "Bayar,",
+      "from": 286,
+      "to": 298
+     },
+     {
+      "w": "Sam!",
+      "from": 304,
+      "to": 313
+     },
+     {
+      "w": "Bayar",
+      "from": 319,
+      "to": 331
+     },
+     {
+      "w": "sekarang!",
+      "from": 333,
+      "to": 350
+     }
+    ]
+   }
+  ],
+  "akhir": [
+   {
+    "voice": "dodi",
+    "style": "narasi",
+    "text": "Malam itu kami membayar. Johnny menangis tidak mau pulang.",
+    "from": 14,
+    "to": 150,
+    "words": [
+     {
+      "w": "Malam",
+      "from": 14,
+      "to": 26
+     },
+     {
+      "w": "itu",
+      "from": 27,
+      "to": 36
+     },
+     {
+      "w": "kami",
+      "from": 36,
+      "to": 47
+     },
+     {
+      "w": "membayar.",
+      "from": 48,
+      "to": 65
+     },
+     {
+      "w": "Johnny",
+      "from": 72,
+      "to": 86
+     },
+     {
+      "w": "menangis",
+      "from": 88,
+      "to": 105
+     },
+     {
+      "w": "tidak",
+      "from": 107,
+      "to": 119
+     },
+     {
+      "w": "mau",
+      "from": 120,
+      "to": 129
+     },
+     {
+      "w": "pulang.",
+      "from": 130,
+      "to": 144
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "tegas",
+    "text": "Saya bisa menahannya sepuluh menit.",
+    "from": 162,
+    "to": 244,
+    "words": [
+     {
+      "w": "Saya",
+      "from": 162,
+      "to": 173
+     },
+     {
+      "w": "bisa",
+      "from": 174,
+      "to": 184
+     },
+     {
+      "w": "menahannya",
+      "from": 185,
+      "to": 206
+     },
+     {
+      "w": "sepuluh",
+      "from": 208,
+      "to": 224
+     },
+     {
+      "w": "menit.",
+      "from": 225,
+      "to": 238
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "narasi",
+    "text": "Dan Bill sudah lari duluan.",
+    "from": 265,
+    "to": 332,
+    "words": [
+     {
+      "w": "Dan",
+      "from": 265,
+      "to": 274
+     },
+     {
+      "w": "Bill",
+      "from": 275,
+      "to": 285
+     },
+     {
+      "w": "sudah",
+      "from": 286,
+      "to": 298
+     },
+     {
+      "w": "lari",
+      "from": 299,
+      "to": 310
+     },
+     {
+      "w": "duluan.",
+      "from": 311,
+      "to": 325
+     }
+    ]
+   }
+  ]
+ },
+ "events": {
+  "hook.membayar": 73,
+  "hook.pulang": 159,
+  "ren.namaku": 10,
+  "ren.dolar": 105,
+  "ren.kaya": 226,
+  "ren.culik": 275,
+  "ren.yakin": 347,
+  "ren.permen": 450,
+  "ren.beres": 470,
+  "cul.permen": 37,
+  "cul.mau": 66,
+  "cul.makasih": 82,
+  "cul.bata": 190,
+  "cul.mata": 221,
+  "gua.kepala": 25,
+  "gua.pemburu": 101,
+  "gua.ular": 154,
+  "gua.pulang": 214,
+  "gua.seru": 253,
+  "gua.sam": 287,
+  "sub.kuliti": 58,
+  "sub.ular": 107,
+  "sub.kentang": 217,
+  "sub.punggung": 256,
+  "sub.panas": 293,
+  "kuda.ayo": 13,
+  "kuda.cepat": 69,
+  "kuda.kuda": 151,
+  "kuda.mil": 210,
+  "srt.surat": 40,
+  "srt.dua": 76,
+  "srt.turunkan": 127,
+  "srt.sepadan": 238,
+  "bls.balasan": 48,
+  "bls.bawa": 122,
+  "bls.bayar": 179,
+  "bls.dolar": 251,
+  "bls.bayar2": 283,
+  "akh.membayar": 46,
+  "akh.menangis": 86,
+  "akh.sepuluh": 206,
+  "akh.lari": 296
+ },
+ "captions": [
+  {
+   "text": "Dua penculik",
+   "startFrame": 18,
+   "endFrame": 47,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "ini akhirnya",
+   "startFrame": 47,
+   "endFrame": 75,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "membayar...",
+   "startFrame": 75,
+   "endFrame": 100,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "supaya",
+   "startFrame": 100,
+   "endFrame": 115,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "korbannya",
+   "startFrame": 115,
+   "endFrame": 136,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "mau dibawa",
+   "startFrame": 136,
+   "endFrame": 161,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "pulang.",
+   "startFrame": 161,
+   "endFrame": 175,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Namaku Sam.",
+   "startFrame": 212,
+   "endFrame": 242,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Aku dan",
+   "startFrame": 242,
+   "endFrame": 261,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Bill butuh",
+   "startFrame": 261,
+   "endFrame": 286,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "dua ribu",
+   "startFrame": 286,
+   "endFrame": 307,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "dolar,",
+   "startFrame": 307,
+   "endFrame": 325,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "dan di",
+   "startFrame": 325,
+   "endFrame": 342,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "kota kecil",
+   "startFrame": 342,
+   "endFrame": 367,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Summit cuma",
+   "startFrame": 367,
+   "endFrame": 394,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "ada satu",
+   "startFrame": 394,
+   "endFrame": 415,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "orang kaya.",
+   "startFrame": 415,
+   "endFrame": 438,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Jadi kita",
+   "startFrame": 454,
+   "endFrame": 477,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "culik",
+   "startFrame": 477,
+   "endFrame": 490,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "anaknya Pak",
+   "startFrame": 490,
+   "endFrame": 517,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Dorset?",
+   "startFrame": 517,
+   "endFrame": 537,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Kamu yakin,",
+   "startFrame": 537,
+   "endFrame": 568,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Sam?",
+   "startFrame": 568,
+   "endFrame": 576,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Anak kecil,",
+   "startFrame": 591,
+   "endFrame": 622,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Bill.",
+   "startFrame": 622,
+   "endFrame": 638,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Kasih",
+   "startFrame": 638,
+   "endFrame": 652,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "permen,",
+   "startFrame": 652,
+   "endFrame": 672,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "beres.",
+   "startFrame": 672,
+   "endFrame": 685,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Hei,",
+   "startFrame": 720,
+   "endFrame": 735,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "mau permen?",
+   "startFrame": 735,
+   "endFrame": 758,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Mau!",
+   "startFrame": 774,
+   "endFrame": 789,
+   "highlight": false,
+   "voice": "ara"
+  },
+  {
+   "text": "Makasih,",
+   "startFrame": 789,
+   "endFrame": 812,
+   "highlight": false,
+   "voice": "ara"
+  },
+  {
+   "text": "Om!",
+   "startFrame": 812,
+   "endFrame": 818,
+   "highlight": false,
+   "voice": "ara"
+  },
+  {
+   "text": "Lalu dia",
+   "startFrame": 845,
+   "endFrame": 866,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "melempar",
+   "startFrame": 866,
+   "endFrame": 885,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "batu bata",
+   "startFrame": 885,
+   "endFrame": 908,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "tepat ke",
+   "startFrame": 908,
+   "endFrame": 929,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "mata Bill.",
+   "startFrame": 929,
+   "endFrame": 951,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Aku Kepala",
+   "startFrame": 993,
+   "endFrame": 1018,
+   "highlight": true,
+   "voice": "ara"
+  },
+  {
+   "text": "Suku Merah!",
+   "startFrame": 1018,
+   "endFrame": 1048,
+   "highlight": true,
+   "voice": "ara"
+  },
+  {
+   "text": "Kamu Pak",
+   "startFrame": 1048,
+   "endFrame": 1069,
+   "highlight": false,
+   "voice": "ara"
+  },
+  {
+   "text": "Tua Pemburu,",
+   "startFrame": 1069,
+   "endFrame": 1101,
+   "highlight": false,
+   "voice": "ara"
+  },
+  {
+   "text": "kamu si",
+   "startFrame": 1101,
+   "endFrame": 1120,
+   "highlight": false,
+   "voice": "ara"
+  },
+  {
+   "text": "Mata Ular!",
+   "startFrame": 1120,
+   "endFrame": 1142,
+   "highlight": false,
+   "voice": "ara"
+  },
+  {
+   "text": "Aku nggak",
+   "startFrame": 1158,
+   "endFrame": 1181,
+   "highlight": false,
+   "voice": "ara"
+  },
+  {
+   "text": "mau pulang.",
+   "startFrame": 1181,
+   "endFrame": 1211,
+   "highlight": true,
+   "voice": "ara"
+  },
+  {
+   "text": "Di sini",
+   "startFrame": 1211,
+   "endFrame": 1230,
+   "highlight": false,
+   "voice": "ara"
+  },
+  {
+   "text": "seru!",
+   "startFrame": 1230,
+   "endFrame": 1241,
+   "highlight": true,
+   "voice": "ara"
+  },
+  {
+   "text": "Sam...",
+   "startFrame": 1264,
+   "endFrame": 1278,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "dia nggak",
+   "startFrame": 1278,
+   "endFrame": 1301,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "mau pulang.",
+   "startFrame": 1301,
+   "endFrame": 1325,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Subuh nanti,",
+   "startFrame": 1364,
+   "endFrame": 1396,
+   "highlight": false,
+   "voice": "ara"
+  },
+  {
+   "text": "aku kuliti",
+   "startFrame": 1396,
+   "endFrame": 1421,
+   "highlight": true,
+   "voice": "ara"
+  },
+  {
+   "text": "kepala si",
+   "startFrame": 1421,
+   "endFrame": 1444,
+   "highlight": true,
+   "voice": "ara"
+  },
+  {
+   "text": "Mata Ular.",
+   "startFrame": 1444,
+   "endFrame": 1466,
+   "highlight": false,
+   "voice": "ara"
+  },
+  {
+   "text": "Pagi itu",
+   "startFrame": 1493,
+   "endFrame": 1514,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Bill",
+   "startFrame": 1514,
+   "endFrame": 1525,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "dibangunkan",
+   "startFrame": 1525,
+   "endFrame": 1550,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "dengan",
+   "startFrame": 1550,
+   "endFrame": 1565,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "kentang",
+   "startFrame": 1565,
+   "endFrame": 1583,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "panas di",
+   "startFrame": 1583,
+   "endFrame": 1604,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "punggungnya.",
+   "startFrame": 1604,
+   "endFrame": 1627,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Panas!",
+   "startFrame": 1642,
+   "endFrame": 1660,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Panas!",
+   "startFrame": 1660,
+   "endFrame": 1679,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Panaaas!",
+   "startFrame": 1679,
+   "endFrame": 1695,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Ayo,",
+   "startFrame": 1733,
+   "endFrame": 1748,
+   "highlight": false,
+   "voice": "ara"
+  },
+  {
+   "text": "kuda!",
+   "startFrame": 1748,
+   "endFrame": 1765,
+   "highlight": true,
+   "voice": "ara"
+  },
+  {
+   "text": "Lari lebih",
+   "startFrame": 1765,
+   "endFrame": 1789,
+   "highlight": true,
+   "voice": "ara"
+  },
+  {
+   "text": "cepat!",
+   "startFrame": 1789,
+   "endFrame": 1802,
+   "highlight": false,
+   "voice": "ara"
+  },
+  {
+   "text": "Sam,",
+   "startFrame": 1822,
+   "endFrame": 1836,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "aku sudah",
+   "startFrame": 1836,
+   "endFrame": 1859,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "jadi kuda",
+   "startFrame": 1859,
+   "endFrame": 1882,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "sejauh",
+   "startFrame": 1882,
+   "endFrame": 1897,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "sembilan",
+   "startFrame": 1897,
+   "endFrame": 1917,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "puluh mil.",
+   "startFrame": 1917,
+   "endFrame": 1939,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Kami menulis",
+   "startFrame": 1974,
+   "endFrame": 2002,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "surat",
+   "startFrame": 2002,
+   "endFrame": 2016,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "tebusan.",
+   "startFrame": 2016,
+   "endFrame": 2038,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Dua ribu",
+   "startFrame": 2038,
+   "endFrame": 2059,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "dolar.",
+   "startFrame": 2059,
+   "endFrame": 2071,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Turunkan",
+   "startFrame": 2090,
+   "endFrame": 2109,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "jadi seribu",
+   "startFrame": 2109,
+   "endFrame": 2136,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "lima ratus!",
+   "startFrame": 2136,
+   "endFrame": 2166,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Anak ini",
+   "startFrame": 2166,
+   "endFrame": 2187,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "nggak",
+   "startFrame": 2187,
+   "endFrame": 2200,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "sepadan!",
+   "startFrame": 2200,
+   "endFrame": 2216,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Besok",
+   "startFrame": 2250,
+   "endFrame": 2263,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "paginya,",
+   "startFrame": 2263,
+   "endFrame": 2286,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "balasan Pak",
+   "startFrame": 2286,
+   "endFrame": 2312,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Dorset",
+   "startFrame": 2312,
+   "endFrame": 2328,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "datang.",
+   "startFrame": 2328,
+   "endFrame": 2342,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Bawa Johnny",
+   "startFrame": 2360,
+   "endFrame": 2387,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "pulang,",
+   "startFrame": 2387,
+   "endFrame": 2408,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "dan bayar",
+   "startFrame": 2408,
+   "endFrame": 2430,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "saya dua",
+   "startFrame": 2430,
+   "endFrame": 2451,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "ratus lima",
+   "startFrame": 2451,
+   "endFrame": 2476,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "puluh dolar.",
+   "startFrame": 2476,
+   "endFrame": 2502,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Bayar,",
+   "startFrame": 2522,
+   "endFrame": 2540,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Sam!",
+   "startFrame": 2540,
+   "endFrame": 2555,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Bayar",
+   "startFrame": 2555,
+   "endFrame": 2569,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "sekarang!",
+   "startFrame": 2569,
+   "endFrame": 2586,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Malam itu",
+   "startFrame": 2618,
+   "endFrame": 2641,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "kami",
+   "startFrame": 2641,
+   "endFrame": 2653,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "membayar.",
+   "startFrame": 2653,
+   "endFrame": 2677,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Johnny",
+   "startFrame": 2677,
+   "endFrame": 2693,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "menangis",
+   "startFrame": 2693,
+   "endFrame": 2712,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "tidak mau",
+   "startFrame": 2712,
+   "endFrame": 2735,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "pulang.",
+   "startFrame": 2735,
+   "endFrame": 2749,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Saya bisa",
+   "startFrame": 2767,
+   "endFrame": 2790,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "menahannya",
+   "startFrame": 2790,
+   "endFrame": 2813,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "sepuluh",
+   "startFrame": 2813,
+   "endFrame": 2830,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "menit.",
+   "startFrame": 2830,
+   "endFrame": 2843,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Dan Bill",
+   "startFrame": 2870,
+   "endFrame": 2891,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "sudah lari",
+   "startFrame": 2891,
+   "endFrame": 2916,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "duluan.",
+   "startFrame": 2916,
+   "endFrame": 2930,
+   "highlight": false,
+   "voice": "dodi"
+  }
+ ]
+}

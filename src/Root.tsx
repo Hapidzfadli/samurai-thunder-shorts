@@ -59,6 +59,7 @@ import { Napoleon, TOTAL_FRAMES_NAPOLEON } from "./Napoleon";
 import { UjiSinema, TOTAL_FRAMES_UJI } from "./UjiSinema";
 import { UjiKejar, TOTAL_FRAMES_KEJAR } from "./UjiKejar";
 import { SheetNapoleonKarakter, SheetNapoleonEkspresi } from "./SheetNapoleon";
+import { RedChief, TOTAL_FRAMES_REDCHIEF } from "./RedChief";
 import { UjiAksiRedChief, TOTAL_FRAMES_UJI_RC } from "./UjiAksiRedChief";
 import { PratinjauRedChief, TOTAL_FRAMES_PRATINJAU_RC } from "./PratinjauRedChief";
 import { PratinjauTerowongan, TOTAL_FRAMES_PRATINJAU_T } from "./PratinjauTerowongan";
@@ -101,6 +102,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="UjiKejar" component={UjiKejar} durationInFrames={TOTAL_FRAMES_KEJAR} fps={30} width={1080} height={1920} />
       <Composition id="Terowongan" component={Terowongan} durationInFrames={TOTAL_FRAMES_TEROWONGAN} fps={30} width={1080} height={1920} defaultProps={{ withAudio: false }} />
       <Composition id="UjiAksiTerowongan" component={UjiAksiTerowongan} durationInFrames={TOTAL_FRAMES_UJI_AKSI} fps={30} width={1080} height={1920} />
+      <Composition id="RedChief" component={RedChief} durationInFrames={TOTAL_FRAMES_REDCHIEF} fps={30} width={1080} height={1920} defaultProps={{ withAudio: false }} />
       <Composition id="UjiAksiRedChief" component={UjiAksiRedChief} durationInFrames={TOTAL_FRAMES_UJI_RC} fps={30} width={1080} height={1920} />
       <Composition id="PratinjauRedChief" component={PratinjauRedChief} durationInFrames={TOTAL_FRAMES_PRATINJAU_RC} fps={30} width={1080} height={1920} />
       <Composition id="PratinjauTerowongan" component={PratinjauTerowongan} durationInFrames={TOTAL_FRAMES_PRATINJAU_T} fps={30} width={1080} height={1920} />
