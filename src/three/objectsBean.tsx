@@ -1177,7 +1177,7 @@ export const drawBean = (c: CanvasRenderingContext2D, p: BeanParams) => {
 };
 
 /** Camera-facing 2D bean card in the 3D world; drawn fresh per frame (reusing a texture left cards blank in video renders). */
-export const BeanCard: React.FC<{ position: Vec3; height?: number; params: BeanParams; flip?: boolean; roll?: number; shadow?: boolean; tint?: string; faceCam?: boolean; yaw?: number; realShadow?: boolean; rim?: string; shade?: string; lightSide?: number }> = ({ position, height = 2.0, params, flip = false, roll = 0, shadow = true, tint = "#fff1e0", faceCam = true, yaw = 0, realShadow = false, rim, shade, lightSide = 1 }) => {
+export const BeanCard: React.FC<{ position: Vec3; height?: number; params: BeanParams; flip?: boolean; roll?: number; shadow?: boolean; tint?: string; faceCam?: boolean; yaw?: number; realShadow?: boolean; rim?: string; shade?: string; lightSide?: number; drawFn?: (c: CanvasRenderingContext2D) => void }> = ({ position, height = 2.0, params, flip = false, roll = 0, shadow = true, tint = "#fff1e0", faceCam = true, yaw = 0, realShadow = false, rim, shade, lightSide = 1, drawFn }) => {
   const frameNo = useCurrentFrame();
   const camera = useThree((s) => s.camera);
   const { cv, tex, buf } = useMemo(() => {
@@ -1229,7 +1229,10 @@ export const BeanCard: React.FC<{ position: Vec3; height?: number; params: BeanP
     [rim, tex, tint, shade, lightSide, flip],
   );
   const ctx = cv.getContext("2d", { willReadFrequently: true })!;
-  drawBean(ctx, params);
+  if (drawFn) {
+    ctx.clearRect(0, 0, BW, BH);
+    drawFn(ctx);
+  } else drawBean(ctx, params);
   buf.set(ctx.getImageData(0, 0, BW, BH).data);
   tex.needsUpdate = true;
   const w = (height * BW) / BH;

@@ -32,8 +32,23 @@ export type BlobParams = {
   mouthOpen?: number;
   shoes?: string;
   seed?: number;
-  armL?: number; // derajat, 0 = menggantung
-  armR?: number;
+  /** lengan: sudut bahu (derajat, 0 = menggantung, + = ke kanan kanvas) atau [bahu, siku] */
+  armL?: number | [number, number];
+  armR?: number | [number, number];
+  /** kaki: [pinggul, lutut] derajat (0 = lurus ke bawah, + = ke kanan kanvas) */
+  legL?: [number, number];
+  legR?: [number, number];
+  view?: "front" | "side" | "back"; // side = profil menghadap KANAN (flip kartu untuk kiri)
+  turn?: number; // -1..1 wajah bergeser (tiga-perempat)
+  pitch?: number; // derajat, badan condong ke kanan kanvas (membungkuk)
+  headTilt?: number;
+  thigh?: number; // panjang paha di kanvas (default setengah kaki)
+  shin?: number;
+  thighK?: number; // pengali panjang paha (0.15 = duduk menghadap kamera, paha memendek)
+  ground?: boolean; // false = tidak ditapakkan ke lantai (melompat)
+  bob?: number; // angkat seluruh gambar (px kanvas)
+  blink?: boolean;
+  sweat?: boolean;
 };
 
 const INK = "#3a2518";
@@ -185,6 +200,8 @@ export function blobHead(c: CanvasRenderingContext2D, p: BlobParams, cx: number,
     }
     c.closePath();
     c.fill();
+    if (p.view === "back") c.fillRect(cx - W * 1.4, cy - H * 1.4, W * 2.8, H * 2.0);
+    if (p.view === "side") c.fillRect(cx - W * 1.4, cy - H * 1.4, W * 1.05, H * 1.75);
     c.restore();
     // garis tepi rambut
     c.save();
@@ -216,7 +233,15 @@ export function blobHead(c: CanvasRenderingContext2D, p: BlobParams, cx: number,
   }
   inkStroke(c, head, 7);
 
-  // wajah
+  // wajah (digeser/dipersempit untuk profil & tiga-perempat; tak terlihat dari belakang)
+  const view = p.view ?? "front";
+  c.save();
+  if (view === "back") c.globalAlpha = 0;
+  const fsh = view === "side" ? W * 0.45 : (p.turn ?? 0) * W * 0.32;
+  const fsc = view === "side" ? 0.55 : 1 - Math.abs(p.turn ?? 0) * 0.3;
+  c.translate(cx + fsh, 0);
+  c.scale(fsc, 1);
+  c.translate(-cx, 0);
   const ex = p.expr ?? "datar";
   const eyeY = cy + H * 0.05;
   const sp = W * 0.36;
@@ -248,7 +273,13 @@ export function blobHead(c: CanvasRenderingContext2D, p: BlobParams, cx: number,
   } else {
     for (const s of [-1, 1]) {
       const x = cx + s * sp;
-      if (ex === "senang") {
+      if (p.blink) {
+        c.lineWidth = 6;
+        c.beginPath();
+        c.moveTo(x - 12, eyeY + 2);
+        c.lineTo(x + 12, eyeY + 2);
+        c.stroke();
+      } else if (ex === "senang") {
         c.lineWidth = 6;
         c.beginPath();
         c.arc(x, eyeY + 6, 13, Math.PI * 1.15, Math.PI * 1.85);
@@ -383,8 +414,28 @@ export function blobHead(c: CanvasRenderingContext2D, p: BlobParams, cx: number,
     c.fill();
   }
   c.restore();
+  if (p.sweat) {
+    c.fillStyle = "#7fc8f0";
+    c.strokeStyle = INK;
+    c.lineWidth = 3;
+    c.beginPath();
+    c.moveTo(cx - W * 0.85, cy - H * 0.4);
+    c.quadraticCurveTo(cx - W * 0.95, cy - H * 0.12, cx - W * 0.85, cy - H * 0.08);
+    c.quadraticCurveTo(cx - W * 0.75, cy - H * 0.12, cx - W * 0.85, cy - H * 0.4);
+    c.fill();
+    c.stroke();
+  }
+  c.restore();
+  if (view === "side") {
+    // telinga
+    const ear = new Path2D();
+    ear.ellipse(cx - W * 0.2, cy + H * 0.12, 14, 20, 0, 0, Math.PI * 2);
+    c.fillStyle = p.skin ?? "#f7f4ee";
+    c.fill(ear);
+    inkStroke(c, ear, 4);
+  }
 
-  if (p.beard) {
+  if (p.beard && view !== "back") {
     // janggut pendek di dagu, tidak menutup mulut
     c.save();
     c.clip(head);
@@ -501,23 +552,98 @@ export function blobHead(c: CanvasRenderingContext2D, p: BlobParams, cx: number,
   return { W, H };
 }
 
-/** gambar tokoh lengkap ke kanvas 600x1000 */
-export function drawBlob(c: CanvasRenderingContext2D, p: BlobParams) {
+type V2 = [number, number];
+const tipP = (o: V2, len: number, deg: number): V2 => {
+  const a = (deg * Math.PI) / 180;
+  return [o[0] + Math.sin(a) * len, o[1] + Math.cos(a) * len];
+};
+const rotAbout = (pt: V2, o: V2, deg: number): V2 => {
+  const a = (deg * Math.PI) / 180;
+  const dx = pt[0] - o[0];
+  const dy = pt[1] - o[1];
+  return [o[0] + dx * Math.cos(a) - dy * Math.sin(a), o[1] + dx * Math.sin(a) + dy * Math.cos(a)];
+};
+const armTuple = (a: number | [number, number] | undefined, def: number): [number, number] => (a === undefined ? [def, 0] : typeof a === "number" ? [a, 0] : a);
+
+export const BLOB_GY = 975; // garis tapak kaki (sama dengan drawBean, agar BeanCard/beanCanvasToWorld bisa dipakai)
+
+/** tata letak sendi (koordinat kanvas, sudah termasuk penapakan ke lantai) */
+export function blobLayout(p: BlobParams) {
   const sh = SHAPES[p.build];
-  const seed = p.seed ?? 1;
-  const GY = 960;
-  const cx = 300;
-  const bodyBot = GY - sh.leg;
+  const view = p.view ?? "front";
+  const cx = view === "side" ? 265 : 300; // profil digeser kiri agar kepala tidak keluar kanvas saat membungkuk
+  const TH = p.thigh ?? sh.leg * 0.5 * (p.thighK ?? 1);
+  const SH = p.shin ?? sh.leg * 0.5;
+  const bodyBot = BLOB_GY - sh.leg;
   const bodyTop = bodyBot - sh.bodyH;
   const BW = sh.bodyW / 2;
+  const half = (t: number) => {
+    const u = Math.abs(2 * t - 1);
+    const cap = Math.pow(1 - Math.pow(u, sh.n), 1 / sh.n);
+    return BW * sh.prof(t) * cap;
+  };
+  const O: V2 = [cx, bodyBot];
+  const pitch = p.pitch ?? 0;
+  const legX = view === "side" ? 6 : BW * (p.build === "kurus" ? 0.38 : 0.32);
+  const legs = ([-1, 1] as const).map((s) => {
+    const a = (s < 0 ? p.legL : p.legR) ?? [s * 3, 0];
+    const hip: V2 = [cx + s * legX, bodyBot - 10];
+    const knee = tipP(hip, TH, a[0]);
+    const foot = tipP(knee, SH, a[0] + a[1]);
+    return { s, hip, knee, foot };
+  });
+  const low = Math.max(...legs.map((l) => l.foot[1] + 12), ...legs.map((l) => l.knee[1] + 14));
+  const dy = (p.ground === false ? 0 : BLOB_GY - low) - (p.bob ?? 0);
+  const shY = bodyTop + sh.bodyH * 0.22;
+  const arms = ([-1, 1] as const).map((s) => {
+    const a = armTuple(s < 0 ? p.armL : p.armR, s * 10);
+    const sx = view === "side" ? cx + s * 4 + BW * 0.1 : cx + s * half(0.22) * 0.92;
+    const sho = rotAbout([sx, shY], O, pitch);
+    const elbow = tipP(sho, sh.arm * 0.5, a[0]);
+    const hand = tipP(elbow, sh.arm * 0.5, a[0] + a[1]);
+    return { s, sho, elbow, hand };
+  });
+  const headC = rotAbout([cx, bodyTop - sh.headH * 0.36], O, pitch);
+  return { sh, view, cx, bodyTop, bodyBot, BW, half, O, pitch, legs, arms, dy, headC };
+}
 
-  // tungkai
+/** posisi tangan di kanvas (untuk benda di tangan; pakai beanCanvasToWorld dari objectsBean) */
+export function blobHandCanvas(p: BlobParams, side: "L" | "R"): [number, number] {
+  const Lo = blobLayout(p);
+  const h = Lo.arms[side === "L" ? 0 : 1].hand;
+  return [h[0], h[1] + Lo.dy];
+}
+
+function noodle(c: CanvasRenderingContext2D, a: V2, m: V2, b: V2, w: number) {
+  c.save();
+  c.strokeStyle = INK;
+  c.lineWidth = w;
+  c.lineCap = "round";
+  c.lineJoin = "round";
+  c.beginPath();
+  c.moveTo(a[0], a[1]);
+  c.quadraticCurveTo(m[0] * 2 - (a[0] + b[0]) / 2, m[1] * 2 - (a[1] + b[1]) / 2, b[0], b[1]);
+  c.stroke();
+  c.restore();
+}
+
+/** gambar tokoh lengkap ke kanvas 600x1000 (kaki menapak di y = 975) */
+export function drawBlob(c: CanvasRenderingContext2D, p: BlobParams) {
+  const Lo = blobLayout(p);
+  const { sh, view, cx, bodyTop, bodyBot, BW, O, pitch } = Lo;
+  const seed = p.seed ?? 1;
+  const q: BlobParams = view === "front" ? p : view === "side" ? { ...p, tie: undefined, collar: false } : { ...p, tie: undefined, collar: false, buttons: false, apron: undefined };
+  const btnX = view === "side" ? cx + BW * 0.5 : cx + (p.tie ? 26 : 0);
   const shoes = p.shoes ?? "#2a2422";
-  const legX = BW * (p.build === "kurus" ? 0.38 : 0.32);
-  for (const s of [-1, 1]) {
-    const [fx, fy] = limb(c, cx + s * legX, bodyBot - 10, sh.leg - 6, s * 3, s * 6, p.build === "kurus" ? 8 : 9);
+  const lw = p.build === "kurus" ? 8 : 9;
+  c.save();
+  c.translate(0, Lo.dy);
+
+  const drawLeg = (l: (typeof Lo.legs)[number]) => {
+    noodle(c, l.hip, l.knee, l.foot, lw);
     const shoe = new Path2D();
-    shoe.ellipse(fx + s * 12, fy, 28, 13, 0, 0, Math.PI * 2);
+    const fx = l.foot[0] + (view === "side" ? 14 : view === "back" ? l.s * 8 : l.s * 12);
+    shoe.ellipse(fx, l.foot[1], view === "side" ? 30 : 28, 13, 0, 0, Math.PI * 2);
     c.fillStyle = shoes;
     c.fill(shoe);
     inkStroke(c, shoe, 4);
@@ -526,32 +652,55 @@ export function drawBlob(c: CanvasRenderingContext2D, p: BlobParams) {
       c.strokeStyle = "#8a5a2a";
       c.lineWidth = 5;
       c.lineCap = "round";
+      const a = Math.atan2(l.foot[0] - l.knee[0], l.foot[1] - l.knee[1]);
       for (let k = 1; k <= 3; k++) {
-        const yy = fy - k * 16;
+        const yy = l.foot[1] - k * 16 * Math.cos(a);
+        const xx = l.foot[0] - k * 16 * Math.sin(a);
         c.beginPath();
-        c.moveTo(fx - 9, yy + 5);
-        c.lineTo(fx + 9, yy - 5);
+        c.moveTo(xx - 9, yy + 5);
+        c.lineTo(xx + 9, yy - 5);
         c.stroke();
       }
       c.restore();
     }
+  };
+  const drawArm = (a: (typeof Lo.arms)[number]) => {
+    noodle(c, a.sho, a.elbow, a.hand, 8);
+    const hand = new Path2D();
+    hand.ellipse(a.hand[0], a.hand[1], 13, 15, 0, 0, Math.PI * 2);
+    c.fillStyle = p.skin ?? "#f7f4ee";
+    c.fill(hand);
+    inkStroke(c, hand, 4);
+  };
+
+  // profil: kaki & lengan jauh digambar lebih dulu (sedikit lebih gelap)
+  if (view === "side") {
+    c.save();
+    c.filter = "brightness(0.8)";
+    drawLeg(Lo.legs[0]);
+    drawArm(Lo.arms[0]);
+    c.restore();
+    drawLeg(Lo.legs[1]);
+  } else {
+    Lo.legs.forEach(drawLeg);
   }
 
-  // badan
+  // badan + kepala ikut condong (pitch) di sekitar pinggul
+  c.save();
+  c.translate(O[0], O[1]);
+  c.rotate((pitch * Math.PI) / 180);
+  c.translate(-O[0], -O[1]);
+  const kR = view === "side" ? 0.9 : 1;
+  const kL = view === "side" ? 0.72 : 1;
   const pts: [number, number][] = [];
   const N = 22;
-  const half = (t: number) => {
-    const u = Math.abs(2 * t - 1);
-    const cap = Math.pow(1 - Math.pow(u, sh.n), 1 / sh.n);
-    return BW * sh.prof(t) * cap;
-  };
   for (let i = 0; i <= N; i++) {
     const t = i / N;
-    pts.push([cx + half(t), bodyTop + t * sh.bodyH]);
+    pts.push([cx + Lo.half(t) * kR, bodyTop + t * sh.bodyH]);
   }
   for (let i = N - 1; i >= 1; i--) {
     const t = i / N;
-    pts.push([cx - half(t), bodyTop + t * sh.bodyH]);
+    pts.push([cx - Lo.half(t) * kL, bodyTop + t * sh.bodyH]);
   }
   const body = smoothPath(pts, 3, seed * 11);
   c.fillStyle = p.shirt ?? "#f4f0e8";
@@ -578,8 +727,8 @@ export function drawBlob(c: CanvasRenderingContext2D, p: BlobParams) {
   // detail baju
   c.save();
   c.clip(body);
-  if (p.tie) {
-    c.fillStyle = p.tie;
+  if (q.tie) {
+    c.fillStyle = q.tie;
     c.beginPath();
     c.moveTo(cx - 10, bodyTop + 30);
     c.lineTo(cx + 10, bodyTop + 30);
@@ -592,18 +741,18 @@ export function drawBlob(c: CanvasRenderingContext2D, p: BlobParams) {
     c.lineWidth = 3;
     c.stroke();
   }
-  if (p.buttons) {
+  if (q.buttons) {
     c.fillStyle = "#f2d8b0";
     c.strokeStyle = INK;
     c.lineWidth = 2.5;
     for (let i = 0; i < 4; i++) {
       c.beginPath();
-      c.arc(cx + (p.tie ? 26 : 0), bodyTop + 50 + i * (sh.bodyH * 0.16), 6, 0, Math.PI * 2);
+      c.arc(btnX, bodyTop + 50 + i * (sh.bodyH * 0.16), 6, 0, Math.PI * 2);
       c.fill();
       c.stroke();
     }
   }
-  if (p.collar) {
+  if (q.collar) {
     c.fillStyle = "rgba(255,255,255,0.9)";
     for (const s of [-1, 1]) {
       c.beginPath();
@@ -617,8 +766,8 @@ export function drawBlob(c: CanvasRenderingContext2D, p: BlobParams) {
       c.stroke();
     }
   }
-  if (p.apron) {
-    c.fillStyle = p.apron;
+  if (q.apron) {
+    c.fillStyle = q.apron;
     c.beginPath();
     c.roundRect(cx - BW * 0.55, bodyTop + sh.bodyH * 0.3, BW * 1.1, sh.bodyH * 0.75, 18);
     c.fill();
@@ -672,21 +821,18 @@ export function drawBlob(c: CanvasRenderingContext2D, p: BlobParams) {
   c.restore();
   shade(c, body, cx - BW * 1.05, cx + BW * 1.05, bodyTop, bodyBot);
   inkStroke(c, body, 7);
+  // kepala (tanpa leher), dengan anggukan
+  const hc: V2 = [cx, bodyTop - sh.headH * 0.36];
+  c.save();
+  c.translate(hc[0], hc[1]);
+  c.rotate(((p.headTilt ?? 0) * Math.PI) / 180);
+  c.translate(-hc[0], -hc[1]);
+  blobHead(c, p, hc[0], hc[1], sh);
+  c.restore();
+  c.restore();
 
-  // kepala menumpang di atas badan (tanpa leher)
-  const headCy = bodyTop - sh.headH * 0.36;
-  blobHead(c, p, cx, headCy, sh);
-
-  // lengan (di depan badan)
-  const shY = bodyTop + sh.bodyH * 0.22;
-  for (const s of [-1, 1]) {
-    const hw = half(0.22) * 0.92;
-    const ang = s === -1 ? p.armL ?? -10 : p.armR ?? 10;
-    const [hx, hy] = limb(c, cx + s * hw, shY, sh.arm, ang, -s * 14, 8);
-    const hand = new Path2D();
-    hand.ellipse(hx, hy, 13, 15, 0, 0, Math.PI * 2);
-    c.fillStyle = p.skin ?? "#f7f4ee";
-    c.fill(hand);
-    inkStroke(c, hand, 4);
-  }
+  // lengan depan
+  if (view === "side") drawArm(Lo.arms[1]);
+  else Lo.arms.forEach(drawArm);
+  c.restore();
 }
