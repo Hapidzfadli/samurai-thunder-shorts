@@ -106,3 +106,26 @@ export const CutWater: React.FC<{ r: number; h: number; level: number }> = ({ r,
     </group>
   );
 };
+
+/** garis tinta tepi bejana teriris (setengah lingkaran atas/bawah + dua sisi irisan + sisi dalam gelap) */
+export const VesselInk: React.FC<{ r: number; h: number }> = ({ r, h }) => {
+  const ink = useMemo(() => new THREE.MeshBasicMaterial({ color: "#2a1a14" }), []);
+  const inner = useMemo(() => std("#5a3a1a", { roughness: 0.7, metalness: 0.4, side: THREE.BackSide }), []);
+  return (
+    <group>
+      <mesh material={inner} position={[0, h / 2, 0]}>
+        <cylinderGeometry args={[r - 0.04, r - 0.04, h, 32, 1, true, Math.PI / 2, Math.PI]} />
+      </mesh>
+      {[0, h].map((y) => (
+        <mesh key={y} material={ink} position={[0, y, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[r, 0.014, 6, 32, Math.PI]} />
+        </mesh>
+      ))}
+      {[-r, r, -(r - 0.05), r - 0.05].map((x, i) => (
+        <mesh key={i} material={ink} position={[x, h / 2, 0]}>
+          <cylinderGeometry args={[i < 2 ? 0.014 : 0.008, i < 2 ? 0.014 : 0.008, h, 6]} />
+        </mesh>
+      ))}
+    </group>
+  );
+};

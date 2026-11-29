@@ -10,7 +10,8 @@ Bahasa komunikasi dengan user: Bahasa Indonesia. Format video: vertikal 1080x192
    - daftar adegan **plus daftar gerakan (action beats) per adegan** (lihat bagian 3).
 3. Baru setelah disetujui: naskah + audio, lalu adegan, lalu still-check, lalu render.
 4. **Cek frame dari file video final** (bukan hanya still) sebelum dikirim. Kirim via SendUserFile + link GitHub `exports/` (user tidak bisa unduh dari kartu lampiran).
-5. Commit & push setiap selesai satu tahap; file kerja sementara (out/...) dimasukkan ke `.git/info/exclude`.
+5. **Perbaiki langsung (permintaan user)**: setiap kekurangan yang kamu temukan sendiri saat cek still/frame (tokoh terpotong, terhalang, cahaya salah, benda tak terlihat, dll.) langsung diperbaiki dan dicek ulang sebelum dikirim; jangan hanya dilaporkan sebagai "yang masih kurang". Laporkan ke user apa yang sudah diperbaiki, dan sisakan hanya hal yang memang butuh keputusan user.
+6. Commit & push setiap selesai satu tahap; file kerja sementara (out/...) dimasukkan ke `.git/info/exclude`.
 
 ## 2. Tampilan
 - Setiap latar padat properti (dinding bertekstur, perabot, dekorasi, lampu, tanaman, dll). Tidak ada ruangan kosong.

@@ -7,7 +7,7 @@ import { CineLook, Dust, LightShaft } from "./cinePost";
 import { Watermark } from "./Watermark";
 import { BlobParams } from "./three/drawBlob";
 import { BlobCard, BlobInHand, bBowSide, bCrouchSide, bJump, bRunSide, bSitFront, bSitSide, bWalkFront, bWalkSide } from "./three/blobKit";
-import { Crown, CutWater, GoldBar, GoldSack, Hammer, Jug, Stick, Towel } from "./three/objectsEureka";
+import { Crown, CutWater, VesselInk, GoldBar, GoldSack, Hammer, Jug, Stick, Towel } from "./three/objectsEureka";
 import { ARCHIMEDES, ARCHIMEDES_HANDUK, HIERON, PANDAI_EMAS, DAFNE, PENJAGA, NENEK_WARGA } from "./SheetArchimedes";
 
 const OX = { L1: 0, L2: 400, L3: 800, L4: 1200, L5: 1600, L6: 2000 } as const;
@@ -22,6 +22,7 @@ type View = {
   pts?: [number, number, number, number][]; tok: Tok[]; fg?: "bars" | "post" | "edge"; fgSide?: 1 | -1; interior?: boolean; gaya?: CineLook;
   shafts?: { a: [number, number, number]; b: [number, number, number]; r0?: number; r1?: number; col?: string; s?: number }[]; dust?: { c: [number, number, number]; sz: [number, number, number] };
   water?: { x: number; level: number }[];
+  kartu?: { tint: string; shade: string; rim: string }; // warna kartu tokoh (redupkan di adegan malam)
 };
 const LUAR: CineLook = { exposure: 1.1, env: 0.6, ao: 2.5, aoRadius: 1.6, bloom: 0.45 };
 const DALAM: CineLook = { exposure: 1.0, env: 0.65, ao: 3.2, aoRadius: 0.9, bloom: 0.55 };
@@ -39,10 +40,10 @@ const VIEWS: View[] = [
     tok: [{ p: { ...ARCHIMEDES_HANDUK, ...bRunSide(0.3), expr: "senang", mouthOpen: 1, armR: [150, 0] }, at: [0.6, 5.0, 0], h: H_ARC },
       { p: { ...NENEK_WARGA, turn: -0.5 }, at: [3.0, 8.0, 0], h: H_NEN }] },
   // ---- 2 pesanan mahkota
-  { judul: "2 · Aula: Raja serahkan karung emas", lat: "L1", cam: [1.9, -2.4, 1.6], look: [0.6, 5.0, 1.5], fov: 50, roll: -2, preset: "siang", interior: true, gaya: DALAM, shafts: SHAFT_ISTANA,
+  { judul: "2 · Aula: Raja serahkan karung emas", lat: "L1", cam: [2.0, -2.6, 1.6], look: [0.85, 5.0, 1.5], fov: 52, roll: -2, preset: "siang", interior: true, gaya: DALAM, shafts: SHAFT_ISTANA,
     pts: [[-2.9, 4.6, 1.6, 12], [2.9, 4.6, 1.6, 12]], dust: { c: [-1.5, 1.5, 2.2], sz: [3, 3, 2] },
-    tok: [{ p: { ...HIERON, ...bSitFront(), expr: "datar", armR: [105, -35] }, at: [0, 5.55, 1.1], h: H_RAJA, item: { kind: "sack", hand: "R", s: 1.2 } },
-      { p: { ...PANDAI_EMAS, ...bBowSide(), expr: "licik", armR: [110, -30] }, at: [1.55, 2.9, 0.3], h: H_KAL, flip: true },
+    tok: [{ p: { ...HIERON, ...bSitFront(), expr: "datar", armR: [95, -20] }, at: [0, 5.55, 1.1], h: H_RAJA, item: { kind: "sack", hand: "R", s: 1.9 } },
+      { p: { ...PANDAI_EMAS, ...bBowSide(), expr: "licik", armR: [110, -30] }, at: [2.0, 3.0, 0.3], h: H_KAL, flip: true },
       { p: { ...PENJAGA }, at: [-3.6, 2.6, 0], h: H_JAGA }] },
   // ---- 3 curang (bengkel)
   { judul: "3 · Bengkel: Kallias tukar emas", lat: "L2", cam: [0.4, -2.4, 1.45], look: [1.6, 2.8, 1.0], fov: 50, roll: 3, preset: "akrab", interior: true, gaya: DALAM,
@@ -60,14 +61,14 @@ const VIEWS: View[] = [
   { judul: "5 · Malam: Archimedes buntu", lat: "L3", cam: [2.4, -2.0, 1.3], look: [0.4, 1.6, 0.9], fov: 52, roll: -3, preset: "malam", interior: true, gaya: MALAM,
     pts: [[-0.8, 1.3, 1.1, 1.2], [0.9, 2.1, 1.1, 1.2], [3.4, 4.0, 3.2, 0.5], [-4.9, 3.0, 1.8, 0.5]], dust: { c: [0.5, 1.5, 1.3], sz: [2, 2, 1.2] },
     tok: [{ p: { ...ARCHIMEDES, ...bSitSide(), expr: "sedih", armL: [30, 50], armR: [150, 50], headTilt: 8 }, at: [1.45, 0.6, 0.13], h: H_ARC, flip: true }] },
-  { judul: "5b · Menggambar di baki pasir", lat: "L3", cam: [-1.1, -1.7, 1.55], look: [-0.9, 1.6, 0.95], fov: 50, roll: 3, preset: "malam", interior: true, gaya: MALAM,
+  { judul: "5b · Menggambar di baki pasir", lat: "L3", cam: [-1.45, -1.7, 1.55], look: [-1.15, 1.6, 0.95], fov: 50, roll: 3, preset: "malam", interior: true, gaya: MALAM,
     pts: [[-0.8, 1.3, 1.1, 1.2], [0.9, 2.1, 1.1, 1.2], [-4.9, 3.0, 1.8, 0.5]],
     tok: [{ p: { ...ARCHIMEDES, view: "side", pitch: 10, expr: "takut", sweat: true, armR: [120, -10] }, at: [-1.55, 1.6, 0], h: H_ARC, item: { kind: "stick", hand: "R" } }] },
   // ---- 6 pemandian
   { judul: "6 · Pemandian: Dafne isi bak", lat: "L4", cam: [0.2, -3.0, 1.5], look: [0.2, 1.6, 0.8], fov: 50, roll: -2, preset: "siang", interior: true, gaya: DALAM,
     shafts: [{ a: [0, 0.8, 9], b: [0.3, 1.2, 0], r0: 0.9, r1: 1.3, s: 0.2 }], dust: { c: [0.2, 1.2, 1.5], sz: [2, 2, 2] },
     tok: [{ p: { ...ARCHIMEDES_HANDUK, ...bSitFront(), expr: "datar", armL: [-40, -20], armR: [40, 20] }, at: [0.3, 1.25, 0.12], h: H_ARC },
-      { p: { ...DAFNE, view: "side", expr: "senang", armR: [80, -20] }, at: [-0.8, 0.95, 0], h: H_DAF, item: { kind: "jug", hand: "R", tilt: 0.6 } }] },
+      { p: { ...DAFNE, view: "side", expr: "senang", armR: [80, -20] }, at: [-0.62, 0.95, 0], h: H_DAF, item: { kind: "jug", hand: "R", tilt: 0.6 } }] },
   { judul: "6b · Close-up: air tumpah → mata membesar", lat: "L4", cam: [0.3, -0.6, 1.45], look: [0.3, 1.25, 1.3], fov: 40, preset: "siang", interior: true, gaya: { ...DALAM, dof: { focus: [0.3, 1.25, 1.4], range: 1.2, blur: 3 } },
     shafts: [{ a: [0, 0.8, 9], b: [0.3, 1.2, 0], r0: 0.9, r1: 1.3, s: 0.2 }],
     tok: [{ p: { ...ARCHIMEDES_HANDUK, ...bSitFront(), expr: "kaget", armL: [-40, -20], armR: [40, 20] }, at: [0.3, 1.25, 0.12], h: H_ARC }] },
@@ -75,9 +76,9 @@ const VIEWS: View[] = [
   { judul: "7 · EUREKA! Lompat dari bak", lat: "L4", cam: [-0.6, -3.2, 1.0], look: [0.3, 1.5, 1.4], fov: 52, roll: 5, preset: "siang", interior: true, gaya: DALAM,
     shafts: [{ a: [0, 0.8, 9], b: [0.3, 1.2, 0], r0: 0.9, r1: 1.3, s: 0.2 }],
     tok: [{ p: { ...ARCHIMEDES_HANDUK, ...bJump(), expr: "senang", mouthOpen: 1 }, at: [0.3, 1.25, 0.3], h: H_ARC },
-      { p: { ...DAFNE, expr: "kaget", mouthOpen: 0.8, turn: 0.5, armL: [-40, -80] }, at: [-0.75, 0.4, 0], h: H_DAF, item: { kind: "jug", hand: "R" } }] },
+      { p: { ...DAFNE, expr: "kaget", mouthOpen: 0.8, turn: 0.5, armL: [-40, -80] }, at: [-0.55, 0.4, 0], h: H_DAF, item: { kind: "jug", hand: "R" } }] },
   // ---- 8 uji bejana
-  { judul: "8 · Uji: emas vs mahkota (penampang)", lat: "L6", cam: [0.0, -2.7, 2.8], look: [0.0, 0.9, 0.8], fov: 52, preset: "akrab", interior: true, gaya: DALAM,
+  { judul: "8 · Uji: emas vs mahkota (penampang)", lat: "L6", cam: [0.0, -3.9, 3.2], look: [0.0, 0.9, 0.75], fov: 48, preset: "akrab", interior: true, gaya: DALAM,
     pts: [[-3.0, 2.4, 1.6, 10], [3.0, 2.4, 1.6, 10]], water: [{ x: -0.85, level: 0.92 }, { x: 0.85, level: 0.75 }],
     tok: [{ p: { ...ARCHIMEDES, expr: "senang", turn: 0.5, armR: [50, -70] }, at: [0.25, 1.75, 0], h: H_ARC, item: { kind: "crown", hand: "R" } },
       { p: { ...HIERON, expr: "kaget", turn: 0.5 }, at: [-0.75, 2.3, 0], h: H_RAJA }] },
@@ -98,7 +99,7 @@ export const PratinjauEureka: React.FC = () => {
   const ox = OX[v.lat];
   const cam: Cam = { pos: bl(v.cam[0], v.cam[1], v.cam[2], ox), look: bl(v.look[0], v.look[1], v.look[2], ox), fov: v.fov, roll: v.roll ?? 0 };
   const P = LIGHT_PRESETS[v.preset];
-  const card = cineCard(cam, P);
+  const card = { ...cineCard(cam, P), ...(v.kartu ?? (v.preset === "malam" ? { tint: "#9a96b4", shade: "#565470", rim: "#ffc070" } : {})) };
   const pts: PL[] = (v.pts ?? []).map(([x, y, z, i]) => ({ p: bl(x, y, z, ox), i }));
   return (
     <AbsoluteFill>
@@ -125,9 +126,14 @@ export const PratinjauEureka: React.FC = () => {
           );
         })}
         {v.water?.map((w, i) => (
-          <group key={i} position={bl(w.x, 0.6, 0.67, ox)}>
-            <CutWater r={0.37} h={0.76} level={w.level} />
-          </group>
+          <React.Fragment key={i}>
+            <group position={bl(w.x, 0.6, 0.67, ox)}>
+              <CutWater r={0.37} h={0.72} level={w.level} />
+            </group>
+            <group position={bl(w.x, 0.6, 0.63, ox)}>
+              <VesselInk r={0.42} h={0.8} />
+            </group>
+          </React.Fragment>
         ))}
         {v.shafts?.map((q, i) => <LightShaft key={i} from={bl(q.a[0], q.a[1], q.a[2], ox)} to={bl(q.b[0], q.b[1], q.b[2], ox)} r0={q.r0} r1={q.r1} color={q.col} strength={q.s} />)}
         {v.dust && <Dust center={bl(v.dust.c[0], v.dust.c[1], v.dust.c[2], ox)} size={[v.dust.sz[0], v.dust.sz[2], v.dust.sz[1]]} frame={f} />}
