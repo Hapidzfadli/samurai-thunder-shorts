@@ -55,6 +55,13 @@ Acuan kualitas pilihan user: `exports/terowongan-ke-brankas.mp4` (lembar kontak:
 - **Proses persetujuan** seperti video itu: lembar karakter → ekspresi → latar → pose → pratinjau still per adegan → uji aksi → bake → render.
 - **Render lokal** (bila user memilih lokal, bukan Colab): `nohup bash scripts/render_lokal.sh <Comp> <frames> <audio> exports/<judul>.mp4 &` (per 300 frame, bisa dilanjutkan, hanya menggabung bila semua bagian ada). Container 4 core: ±20 menit per 300 frame (≈1,5-3 jam untuk 90 detik).
 
+## 2d. GAYA TOKOH STANDAR (pilihan user, berlaku untuk semua video baru)
+Tokoh digambar dengan gaya **"kepala lentur + bentuk tubuh beragam"** seperti video referensi "Prisoner Who Tunneled Into a Bank", bukan gaya Bean lama (kepala bulat kaku).
+- Perkakas: `src/three/drawBlob.ts` (`drawBlob`, `blobHead`, `BlobParams`); lembar acuan `exports/riset/prototipe-bentuk-tubuh.png` (komposisi `SheetBentukTubuh`).
+- Ciri wajib: kepala putih superelips melebar ke bawah, menempel ke badan tanpa leher; garis tepi tebal cokelat tua bergaya tangan; badan satu bentuk dengan bayangan lembut satu sisi + pita warna celana/seragam; lengan & kaki garis tunggal, tangan bulatan kecil, sepatu oval.
+- Pilih `build` sesuai tokoh: `gendut`, `kurus`, `sedang`, `kekar`, `pir`, `anak`, `nenek` (tambah bentuk baru bila perlu). Pemeran dalam satu video harus beragam bentuk tubuhnya.
+- Status: prototipe baru tampak depan berdiri. **Sebelum dipakai di video pertama**, port dulu dari `objectsBean.tsx`: pose (duduk, jongkok, berlutut, merangkak, jalan/lari samping, lompat, gali, berbaring, panjat), tampak samping/¾/belakang, gerak mulut bicara, kedip, `beanHandWorld` (benda di tangan), lalu kartu 3D (`BlobCard`, DataTexture baru tiap frame) dengan bayangan nyata + rim light seperti `BeanCard`. Uji lewat lembar pose + uji aksi sebelum adegan.
+
 ## 3. GERAKAN HARUS MASUK AKAL (aturan paling penting)
 Setiap aksi yang disebut narasi harus **terlihat dikerjakan dengan tangan/tubuh**, tidak boleh "tiba-tiba sudah terjadi".
 - **Benda penting (botol, sumbat, telur, surat, HP, dll) dibuat sebagai objek 3D terpisah** yang posisinya mengikuti titik tangan karakter yang memegang (pakai `beanHandWorld` di `src/three/objectsBean.tsx`), BUKAN digambar di dalam gambar karakter. Dengan begitu benda bisa berpindah tangan.
