@@ -63,6 +63,7 @@ import { RedChief, TOTAL_FRAMES_REDCHIEF } from "./RedChief";
 import { UjiAksiRedChief, TOTAL_FRAMES_UJI_RC } from "./UjiAksiRedChief";
 import { PratinjauRedChief, TOTAL_FRAMES_PRATINJAU_RC } from "./PratinjauRedChief";
 import { PratinjauEureka, TOTAL_FRAMES_PRATINJAU_EU } from "./PratinjauEureka";
+import { UjiGerakEureka, TOTAL_UJI_GERAK } from "./UjiGerakEureka";
 import { PratinjauTerowongan, TOTAL_FRAMES_PRATINJAU_T } from "./PratinjauTerowongan";
 import { Terowongan, TOTAL_FRAMES_TEROWONGAN } from "./Terowongan";
 import { UjiAksiTerowongan, TOTAL_FRAMES_UJI_AKSI } from "./UjiAksiTerowongan";
@@ -108,6 +109,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="UjiAksiTerowongan" component={UjiAksiTerowongan} durationInFrames={TOTAL_FRAMES_UJI_AKSI} fps={30} width={1080} height={1920} />
       <Composition id="RedChief" component={RedChief} durationInFrames={TOTAL_FRAMES_REDCHIEF} fps={30} width={1080} height={1920} defaultProps={{ withAudio: false }} />
       <Composition id="UjiAksiRedChief" component={UjiAksiRedChief} durationInFrames={TOTAL_FRAMES_UJI_RC} fps={30} width={1080} height={1920} />
+      <Composition id="UjiGerakEureka" component={UjiGerakEureka} durationInFrames={TOTAL_UJI_GERAK} fps={30} width={1080} height={1920} />
       <Composition id="PratinjauEureka" component={PratinjauEureka} durationInFrames={TOTAL_FRAMES_PRATINJAU_EU} fps={30} width={1080} height={1920} />
       <Composition id="PratinjauRedChief" component={PratinjauRedChief} durationInFrames={TOTAL_FRAMES_PRATINJAU_RC} fps={30} width={1080} height={1920} />
       <Composition id="PratinjauTerowongan" component={PratinjauTerowongan} durationInFrames={TOTAL_FRAMES_PRATINJAU_T} fps={30} width={1080} height={1920} />

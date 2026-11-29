@@ -54,7 +54,7 @@ export type BlobParams = {
 const INK = "#3a2518";
 
 type Shape = { headW: number; headH: number; bulge: number; bodyW: number; bodyH: number; prof: (t: number) => number; leg: number; arm: number; n: number };
-const SHAPES: Record<BlobBuild, Shape> = {
+export const SHAPES: Record<BlobBuild, Shape> = {
   // badan lebar seperti tong, kaki pendek
   gendut: { headW: 240, headH: 210, bulge: 0.14, bodyW: 330, bodyH: 330, prof: (t) => 0.86 + 0.14 * Math.sin(Math.PI * t), leg: 150, arm: 190, n: 3.2 },
   // badan sempit tinggi, kaki panjang, kepala lonjong

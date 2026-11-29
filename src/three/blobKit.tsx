@@ -2,6 +2,7 @@
 import React from "react";
 import { BeanCard, beanCanvasToWorld } from "./objectsBean";
 import { BlobParams, blobHandCanvas, drawBlob } from "./drawBlob";
+import { gaitFront, gaitRun, gaitWalk } from "./blobMotion";
 
 type Vec3 = [number, number, number];
 
@@ -29,36 +30,11 @@ export const BlobInHand: React.FC<{ p: BlobParams; position: Vec3; height: numbe
 
 /* ------------------------------------------------------------------ pose */
 type PP = Partial<BlobParams>;
-const S = (ph: number) => Math.sin(ph * Math.PI * 2);
-const C = (ph: number) => Math.cos(ph * Math.PI * 2);
 
-/** jalan menyamping (profil menghadap kanan; flip kartu untuk kiri) */
-export const bWalkSide = (ph: number, amp = 1): PP => {
-  const s = S(ph);
-  return {
-    view: "side", pitch: 3,
-    legL: [26 * s * amp, -Math.max(0, -s) * 34 * amp - 4], legR: [-26 * s * amp, -Math.max(0, s) * 34 * amp - 4],
-    armL: [-26 * s * amp, 18], armR: [26 * s * amp, 18], bob: Math.abs(C(ph)) * 6 * amp,
-  };
-};
-/** lari menyamping: badan condong, lengan menekuk, langkah lebar */
-export const bRunSide = (ph: number, amp = 1): PP => {
-  const s = S(ph);
-  return {
-    view: "side", pitch: 13,
-    legL: [42 * s * amp, -Math.max(0, -s) * 80 * amp - 10], legR: [-42 * s * amp, -Math.max(0, s) * 80 * amp - 10],
-    armL: [-50 * s * amp, 80], armR: [50 * s * amp, 80], bob: Math.abs(C(ph)) * 16 * amp,
-  };
-};
-/** jalan/lari menghadap kamera (back = menjauhi kamera, tampak belakang) */
-export const bWalkFront = (ph: number, amp = 1, back = false): PP => {
-  const s = S(ph);
-  return {
-    view: back ? "back" : "front",
-    legL: [-4 + 7 * s * amp, 0], legR: [4 + 7 * s * amp, 0], armL: [-12 - 14 * s * amp, 10], armR: [12 - 14 * s * amp, -10],
-    bob: Math.abs(C(ph)) * 10 * amp, headTilt: 2 * s,
-  };
-};
+/** jalan/lari: siklus halus dari blobMotion (tanpa sudut patah) */
+export const bWalkSide = (ph: number, amp = 1): PP => gaitWalk(ph, amp);
+export const bRunSide = (ph: number, amp = 1): PP => gaitRun(ph, amp);
+export const bWalkFront = (ph: number, amp = 1, back = false): PP => gaitFront(ph, amp, back);
 /** duduk menghadap kamera (paha memendek, betis menggantung) */
 export const bSitFront = (): PP => ({ thighK: 0.18, legL: [-14, 14], legR: [14, -14], armL: [-20, -30], armR: [20, 30] });
 /** duduk menyamping (paha mendatar ke depan) */
