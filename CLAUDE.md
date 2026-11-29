@@ -63,6 +63,13 @@ Tokoh digambar dengan gaya **"kepala lentur + bentuk tubuh beragam"** seperti vi
 - Pilih `build` sesuai tokoh: `gendut`, `kurus`, `sedang`, `kekar`, `pir`, `anak`, `nenek` (tambah bentuk baru bila perlu). Pemeran dalam satu video harus beragam bentuk tubuhnya.
 - Status: prototipe baru tampak depan berdiri. **Sebelum dipakai di video pertama**, port dulu dari `objectsBean.tsx`: pose (duduk, jongkok, berlutut, merangkak, jalan/lari samping, lompat, gali, berbaring, panjat), tampak samping/¾/belakang, gerak mulut bicara, kedip, `beanHandWorld` (benda di tangan), lalu kartu 3D (`BlobCard`, DataTexture baru tiap frame) dengan bayangan nyata + rim light seperti `BeanCard`. Uji lewat lembar pose + uji aksi sebelum adegan.
 
+## 2e. RETENSI SHORTS (dari data kanal: video 80-180 dtk mentok ±1k views, bertahan 45-58%, ditonton 40-52%)
+- **Durasi target 40-60 detik** (maks 60). Padatkan cerita: buang adegan perantara, gabungkan setup, jeda antarkalimat ≤0,25 dtk, tempo narasi cepat.
+- **Detik 0 = hook**: visual paling aneh/lucu + kalimat konflik langsung jalan bersamaan di frame 0 (tanpa fade-in, salam, intro, atau judul kosong). Target bertahan >70%.
+- **Judul**: singkat, satu anomali/angka kontras/kejadian tak masuk akal; teks judul di layar sama dengan judul unggahan.
+- **Akhir**: twist/punchline di kalimat terakhir, tanpa "kesimpulannya", tanpa ajakan subscribe; kartu akhir ≤1 dtk; usahakan frame terakhir menyambung ke frame pertama (loop) agar ditonton ulang.
+- Rasa penasaran dibuka bertahap: pertanyaan utama di detik 0, jawaban baru di 75-85% durasi.
+
 ## 3. GERAKAN HARUS MASUK AKAL (aturan paling penting)
 Setiap aksi yang disebut narasi harus **terlihat dikerjakan dengan tangan/tubuh**, tidak boleh "tiba-tiba sudah terjadi".
 - **Benda penting (botol, sumbat, telur, surat, HP, dll) dibuat sebagai objek 3D terpisah** yang posisinya mengikuti titik tangan karakter yang memegang (pakai `beanHandWorld` di `src/three/objectsBean.tsx`), BUKAN digambar di dalam gambar karakter. Dengan begitu benda bisa berpindah tangan.

@@ -23,25 +23,22 @@
 | L5 Jalan kota & agora (ox 1600) | kuil Athena (Doric) di belakang, kios ikan & zaitun, amfora bertumpuk, keledai + gerobak, jemuran kain, laut di ujung jalan, figuran (nenek, penjual ikan, anak) | siang terang |
 | L6 Penampang bejana (ox 2000) | dua bejana perunggu berisi air penuh di atas baskom, irisan memperlihatkan permukaan air; batang emas & mahkota; garis takar | sorot studio dari atas |
 
-## Daftar adegan + gerakan (± frame @30fps)
-1. **Hook** (0-5 s) · L5 — Archimedes berlari menuju kamera (tampak depan, handuk + SENSOR) lalu melintas (profil) sambil berteriak "EUREKA!"; nenek menjatuhkan keranjang. Judul: "ILMUWAN INI LARI TELANJANG… DEMI MAHKOTA".
-   `lari mendekat 0-45f → lewat menyamping 45-75f → nenek jatuhkan keranjang 70-90f → judul 20-140f`
-2. **Pesanan mahkota** (±8 s) · L1 — Narasi: Raja Hieron ingin mahkota emas untuk dewa.
-   `Raja berdiri di takhta → angkat karung emas (InHand) → Kallias berjalan mendekat & membungkuk → serah karung (melayang 15f) → Kallias peluk karung, senyum licik ke kamera`
-3. **Curang** (±9 s) · L2 — Kallias diam-diam menukar emas dengan perak.
-   `taruh emas di timbangan → ambil 1 batang emas, sembunyikan di balik celemek (insert tangan) → ambil batang perak dari karung → masukkan ke cetakan → palu mahkota (pose jongkok/membungkuk) → bisik: "Beratnya sama… siapa yang tahu?"`
-4. **Curiga** (±8 s) · L1 — Raja menimbang mahkota: pas, tapi curiga. Memanggil Archimedes: "Buktikan… tanpa merusaknya!"
-   `Kallias serahkan mahkota → Raja taruh di timbangan (insert jarum timbangan seimbang) → Raja menyipit curiga → Archimedes masuk dari pintu (jalan profil) → Raja serahkan mahkota ke Archimedes`
-5. **Buntu** (±9 s) · L3 malam — Archimedes tidak boleh melebur mahkota. Berjalan bolak-balik, menggambar di pasir, menghapus, menjambak rambut, duduk lesu.
-   `jalan bolak-balik (profil kiri/kanan) → jongkok gambar di baki pasir (insert) → sapu pasir → duduk di kursi, kepala di tangan → keringat`
-6. **Pemandian** (±10 s) · L4 — Dafne (Ara): "Airnya sudah penuh, Tuan! Jangan masuk dulu!" Archimedes melamun, masuk bak.
-   `Archimedes jalan masuk (tampak belakang lalu depan) → Dafne mengisi bak dengan kendi → Archimedes duduk masuk bak (pose duduk, hanya badan atas terlihat) → air tumpah (cutaway irisan bak: air naik & meluber) → close-up wajah: mata membesar`
-7. **EUREKA!** (±10 s) · L4 → L5 — "Air yang tumpah sama dengan besar tubuhku!" Melompat keluar, lari ke jalan. Dafne mengejar membawa handuk: "Tuan! Handuknya!!"
-   `lompat dari bak (poseJump) → lari keluar pintu (tampak belakang) → di jalan lari melintas (profil) → penjual ikan menjatuhkan ikan, nenek pingsan → Dafne lari di belakang membawa handuk (InHand)`
-8. **Uji bejana** (±12 s) · L1 + L6 cutaway — Archimedes (sudah berpakaian) celupkan batang emas seberat mahkota: tumpah sedikit. Celupkan mahkota: tumpah lebih banyak! Narasi: perak lebih ringan, jadi butuh lebih banyak supaya beratnya sama → mahkota lebih besar.
-   `angkat batang emas → masukkan perlahan → cutaway air meluber ke baskom, takar "sedikit" → angkat mahkota → masukkan → cutaway meluber banyak → insert dua takaran dibandingkan`
-9. **Ketahuan + akhir** (±10 s) · L1 — Kallias meringis berkeringat; Raja: "Tangkap dia!" Penjaga menyeret Kallias. Archimedes puas. Narasi: "Sejak itu, 'Eureka' jadi teriakan semua orang yang menemukan jawaban… biasanya sambil berpakaian." Kartu akhir + catatan sumber.
-   `zoom ke wajah Kallias meringis → Raja menunjuk → penjaga menangkap & menyeret (jalan profil) → Archimedes senyum puas → kartu akhir`
+## Daftar adegan v2 — padat ±50 detik (aturan retensi 2e)
+Judul unggahan & judul layar: **"Lari Telanjang Demi Mahkota Raja?!"**
+Pertanyaan di detik 0: *kenapa orang paling jenius Yunani lari telanjang?* → jawaban di detik ±38 (75%).
+
+| # | Detik | Latar | Naskah (suara) | Gerakan |
+|---|---|---|---|---|
+| 1 Hook | 0-4 | L5 jalan | DODI (tegang): "Orang paling jenius di Yunani… lari telanjang keliling kota." | Frame 0 Archimedes sudah berlari mendekat (handuk + SENSOR), nenek menjatuhkan keranjang, judul muncul f0 |
+| 2 Pesanan | 4-10 | L1 aula | DODI: "Gara-garanya mahkota emas Raja Hieron… dan pandai emas yang licik." | Raja serahkan karung emas → Kallias membungkuk, terima, senyum licik ke kamera |
+| 3 Curang | 10-16 | L2 bengkel | DODI (bisik): "Sebagian emasnya ditukar perak. Beratnya tetap sama." | Ambil batang emas → selipkan ke celemek (insert tangan) → masukkan perak → palu mahkota (jongkok) |
+| 4 Masalah | 16-23 | L1 → L3 malam | DODI (tegas, Raja): "Buktikan dia curang… tanpa merusak mahkotaku!" · DODI: "Archimedes buntu berhari-hari." | Raja serahkan mahkota ke Archimedes → malam: duduk lesu, coret baki pasir, keringat |
+| 5 Bak | 23-31 | L4 pemandian | ARA (Dafne): "Airnya sudah penuh, Tuan!" · DODI: "Dia tetap masuk… dan airnya tumpah." | Jalan ke bak, melangkah masuk, duduk → penampang air meluber → close-up mata membesar |
+| 6 EUREKA | 31-38 | L4 → L5 | DODI (teriak): "EUREKA!" · ARA: "Tuan! Handuknya!!" | Lompat dari bak → lari melintas pasar (profil) → penjual & nenek kaget → Dafne mengejar membawa handuk |
+| 7 Uji + twist | 38-49 | L6 → L1 | DODI: "Mahkota asli menumpahkan air lebih banyak dari emas seberat itu. Ada peraknya!" · DODI (punchline): "Pandai emasnya ditangkap… dan Archimedes? Masih lupa pakai baju." | Celup emas → tumpah sedikit · celup mahkota → tumpah banyak → Kallias meringis, penjaga menyeret → potong ke Archimedes masih berhanduk berlari (menyambung ke frame 0 = loop) |
+| Akhir | 49-50 | — | (tanpa suara) | Kartu 1 dtk: "Kisah versi Vitruvius, ±200 thn kemudian" kecil di bawah |
+
+Yang dibuang dari v1 agar padat: adegan curiga terpisah (digabung ke #4), jalan masuk aula, close-up timbangan, kartu akhir panjang.
 
 ## Pekerjaan teknis sebelum adegan (bagian 2d CLAUDE.md)
 Port gaya drawBlob ke 3D: pose (jalan/lari samping, duduk, jongkok, lompat, membungkuk), tampak samping & belakang, gerak mulut, kedip, titik tangan untuk benda, `BlobCard` dengan bayangan nyata + rim light → lembar pose + uji aksi untuk disetujui.
