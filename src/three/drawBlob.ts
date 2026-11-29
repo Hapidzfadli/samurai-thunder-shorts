@@ -14,9 +14,13 @@ export type BlobParams = {
   shirt?: string;
   pants?: string; // pita bawah badan
   pantsFrac?: number; // 0..1 porsi bawah badan berwarna pants
-  hair?: "bowl" | "bald" | "ponytail" | "spiky" | "bun" | "side" | "messy";
+  hair?: "bowl" | "bald" | "ponytail" | "spiky" | "bun" | "side" | "messy" | "long";
   hairColor?: string;
-  hat?: "none" | "police" | "beanie" | "tophat" | "bowler" | "headband";
+  hat?: "none" | "police" | "beanie" | "tophat" | "bowler" | "headband" | "laurel";
+  sash?: string; // selempang diagonal (himation)
+  belt?: string; // tali pinggang
+  apron?: string; // celemek kulit
+  sandals?: boolean; // tali sandal di betis
   hatColor?: string;
   glasses?: "none" | "sun" | "round";
   mustache?: boolean;
@@ -149,6 +153,13 @@ export function blobHead(c: CanvasRenderingContext2D, p: BlobParams, cx: number,
     pts.push([cx + x * bul, cy + y]);
   }
   const head = smoothPath(pts, 3, seed * 7);
+  if (p.hair === "long") {
+    const lh = smoothPath([[cx - W * 1.12, cy - H * 0.5], [cx - W * 0.6, cy - H * 1.05], [cx + W * 0.6, cy - H * 1.05], [cx + W * 1.12, cy - H * 0.5], [cx + W * 1.2, cy + H * 1.25], [cx + W * 0.7, cy + H * 1.4], [cx - W * 0.7, cy + H * 1.4], [cx - W * 1.2, cy + H * 1.25]], 3, seed * 5);
+    c.fillStyle = p.hairColor ?? "#6b3f1f";
+    c.fill(lh);
+    shade(c, lh, cx - W * 1.2, cx + W * 1.2, cy - H, cy + H * 1.4, 0.3);
+    inkStroke(c, lh, 6);
+  }
   c.fillStyle = p.skin ?? "#f7f4ee";
   c.fill(head);
   shade(c, head, cx - W, cx + W * 1.15, cy - H, cy + H, 0.16);
@@ -373,8 +384,52 @@ export function blobHead(c: CanvasRenderingContext2D, p: BlobParams, cx: number,
   }
   c.restore();
 
+  if (p.beard) {
+    // janggut pendek di dagu, tidak menutup mulut
+    c.save();
+    c.clip(head);
+    const by = cy + H * 0.48 + 24;
+    const bd = new Path2D();
+    bd.moveTo(cx - W * 1.2, cy + H * 0.62);
+    bd.quadraticCurveTo(cx - W * 0.55, by - 2, cx, by);
+    bd.quadraticCurveTo(cx + W * 0.55, by - 2, cx + W * 1.2, cy + H * 0.62);
+    bd.lineTo(cx + W * 1.2, cy + H * 1.3);
+    bd.lineTo(cx - W * 1.2, cy + H * 1.3);
+    bd.closePath();
+    c.fillStyle = p.beard;
+    c.fill(bd);
+    c.strokeStyle = INK;
+    c.lineWidth = 4;
+    c.globalAlpha = 0.6;
+    c.stroke(bd);
+    c.restore();
+    inkStroke(c, head, 7);
+  }
   // topi
   const hat = p.hat ?? "none";
+  if (hat === "laurel") {
+    const ly = cy - H * 0.55;
+    c.save();
+    for (const s of [-1, 1]) {
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * 0.9;
+        const x = cx + s * W * (0.15 + Math.sin(a + 0.25) * 0.95);
+        const y = ly + Math.cos(a) * -10 + i * 9;
+        c.save();
+        c.translate(x, y);
+        c.rotate(s * (0.9 + i * 0.12));
+        c.beginPath();
+        c.ellipse(0, 0, 9, 20, 0, 0, Math.PI * 2);
+        c.fillStyle = i % 2 ? "#e0b040" : "#c8962a";
+        c.fill();
+        c.strokeStyle = INK;
+        c.lineWidth = 3;
+        c.stroke();
+        c.restore();
+      }
+    }
+    c.restore();
+  }
   const hcol = p.hatColor ?? "#2a2e3a";
   if (hat === "police") {
     const crown = smoothPath([[cx - W * 0.95, cy - H * 0.55], [cx - W * 1.05, cy - H * 1.15], [cx, cy - H * 1.3], [cx + W * 1.05, cy - H * 1.15], [cx + W * 0.95, cy - H * 0.55]], 2, seed);
@@ -466,6 +521,20 @@ export function drawBlob(c: CanvasRenderingContext2D, p: BlobParams) {
     c.fillStyle = shoes;
     c.fill(shoe);
     inkStroke(c, shoe, 4);
+    if (p.sandals) {
+      c.save();
+      c.strokeStyle = "#8a5a2a";
+      c.lineWidth = 5;
+      c.lineCap = "round";
+      for (let k = 1; k <= 3; k++) {
+        const yy = fy - k * 16;
+        c.beginPath();
+        c.moveTo(fx - 9, yy + 5);
+        c.lineTo(fx + 9, yy - 5);
+        c.stroke();
+      }
+      c.restore();
+    }
   }
 
   // badan
@@ -545,6 +614,51 @@ export function drawBlob(c: CanvasRenderingContext2D, p: BlobParams) {
       c.fill();
       c.strokeStyle = INK;
       c.lineWidth = 3;
+      c.stroke();
+    }
+  }
+  if (p.apron) {
+    c.fillStyle = p.apron;
+    c.beginPath();
+    c.roundRect(cx - BW * 0.55, bodyTop + sh.bodyH * 0.3, BW * 1.1, sh.bodyH * 0.75, 18);
+    c.fill();
+    c.strokeStyle = INK;
+    c.lineWidth = 4;
+    c.stroke();
+    c.beginPath();
+    c.moveTo(cx - BW * 0.4, bodyTop + sh.bodyH * 0.3);
+    c.lineTo(cx - BW * 0.2, bodyTop);
+    c.moveTo(cx + BW * 0.4, bodyTop + sh.bodyH * 0.3);
+    c.lineTo(cx + BW * 0.2, bodyTop);
+    c.stroke();
+  }
+  if (p.belt) {
+    c.fillStyle = p.belt;
+    const yb = bodyTop + sh.bodyH * 0.58;
+    c.fillRect(cx - BW * 1.3, yb, BW * 2.6, 12);
+    c.strokeStyle = INK;
+    c.lineWidth = 3;
+    c.strokeRect(cx - BW * 1.3, yb, BW * 2.6, 12);
+  }
+  if (p.sash) {
+    c.fillStyle = p.sash;
+    c.beginPath();
+    c.moveTo(cx - BW * 1.2, bodyTop - 10);
+    c.lineTo(cx - BW * 0.35, bodyTop - 10);
+    c.lineTo(cx + BW * 1.3, bodyTop + sh.bodyH * 0.8);
+    c.lineTo(cx + BW * 1.3, bodyTop + sh.bodyH * 1.1);
+    c.lineTo(cx + BW * 0.6, bodyTop + sh.bodyH * 1.1);
+    c.closePath();
+    c.fill();
+    c.strokeStyle = INK;
+    c.lineWidth = 4;
+    c.stroke();
+    c.strokeStyle = "rgba(0,0,0,0.2)";
+    c.lineWidth = 3;
+    for (let k = 1; k < 4; k++) {
+      c.beginPath();
+      c.moveTo(cx - BW * 1.2 + k * BW * 0.2, bodyTop - 10);
+      c.lineTo(cx + BW * 0.6 + k * BW * 0.15, bodyTop + sh.bodyH * 1.1);
       c.stroke();
     }
   }
