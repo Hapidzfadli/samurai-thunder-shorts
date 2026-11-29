@@ -24,22 +24,30 @@ type Uji = { judul: string; lat: Lat; cam: [number, number, number]; look: [numb
 const TESTS: Uji[] = [
   { judul: "A · Jalan masuk aula (profil, kaki tak meluncur)", lat: "L1", cam: [2.2, -4.2, 1.4], look: [2.2, 0.5, 1.1], fov: 52, preset: "siang", interior: true,
     build: (f) => {
-      const tr = travel(f, 4, 66, [3.6, -0.2], [1.0, -0.2], ARCHIMEDES, 2.1);
+      const tr = travel(f, 4, 66, [3.3, -0.2], [1.5, -0.2], ARCHIMEDES, 2.1);
       return { actors: [{ p: { ...ARCHIMEDES, ...gaitWalk(tr.phase, tr.amp), blink: blinkAt(f, 3) }, at: [tr.pos[0], tr.pos[1], 0], h: 2.1, flip: true }] };
     } },
-  { judul: "B · Lari EUREKA melintas jalan", lat: "L5", cam: [0.0, -1.5, 1.1], look: [0.0, 5.0, 1.2], fov: 54, preset: "siang",
+  { judul: "B · Lari EUREKA melintas jalan", lat: "L5", cam: [0.0, -1.2, 1.1], look: [0.0, 3.0, 1.1], fov: 56, preset: "siang",
     build: (f) => {
-      const tr = travel(f, 0, 70, [-2.6, 4.2], [2.6, 4.2], ARCHIMEDES_HANDUK, 2.1, true);
+      const tr = travel(f, 0, 70, [-2.0, 2.4], [2.0, 2.4], ARCHIMEDES_HANDUK, 2.1, true);
       return { actors: [{ p: { ...ARCHIMEDES_HANDUK, ...gaitRun(tr.phase, Math.max(0.35, tr.amp)), expr: "senang", mouthOpen: 0.6 + 0.4 * Math.sin(f * 0.6) }, at: [tr.pos[0], tr.pos[1], 0], h: 2.1 }] };
     } },
-  { judul: "C · Jalan ke bak lalu duduk", lat: "L4", cam: [0.3, -3.0, 1.45], look: [0.3, 1.4, 0.8], fov: 52, preset: "siang", interior: true,
+  { judul: "C · Jalan ke bak, melangkah masuk, berbalik, duduk", lat: "L4", cam: [0.3, -3.0, 1.45], look: [0.3, 1.2, 0.85], fov: 52, preset: "siang", interior: true,
     build: (f) => {
-      const tr = travel(f, 0, 34, [0.3, -0.6], [0.3, 1.25], ARCHIMEDES_HANDUK, 2.1);
-      const sit = easeIO(f, 38, 62);
-      const z = 0.12 * sit; // naik ke dudukan bak
-      const base = tr.moving ? gaitFront(tr.phase, tr.amp, true) : { view: (f < 36 ? "back" : "front") as "back" | "front" };
-      const p = { ...ARCHIMEDES_HANDUK, ...mixPose(base, bSitFront(), sit), view: f < 36 ? "back" : "front", expr: "datar", blink: blinkAt(f, 5) } as BlobParams;
-      return { actors: [{ p, at: [tr.pos[0], tr.pos[1], z], h: 2.1 }] };
+      // jalan menyamping ke sisi bak (0-26) → langkah naik melewati tepi (26-40) → berbalik ke kamera (40-46) → duduk (46-66)
+      const tr = travel(f, 0, 26, [-1.35, 1.25], [-0.65, 1.25], ARCHIMEDES_HANDUK, 2.1);
+      const step = easeIO(f, 26, 40);
+      const x = f < 26 ? tr.pos[0] : -0.65 + 0.95 * step;
+      const hop = Math.sin(step * Math.PI) * 0.38; // angkat kaki melewati tepi bak (tinggi 0,6)
+      const z = 0.12 * step + hop;
+      const turn = easeIO(f, 40, 46);
+      const sit = easeIO(f, 46, 66);
+      let pose: Partial<BlobParams>;
+      if (f < 26) pose = gaitWalk(tr.phase, tr.amp);
+      else if (f < 43) pose = { ...mixPose({ view: "side" }, { view: "side", legL: [10, -60], legR: [70, -100], armL: [-20, 10], armR: [40, 10], pitch: 8 }, Math.sin(step * Math.PI)), view: "side" };
+      else pose = { ...mixPose({ turn: 0.7 * (1 - turn) }, bSitFront(), sit), view: "front", turn: 0.7 * (1 - turn) };
+      const p = { ...ARCHIMEDES_HANDUK, ...pose, expr: "datar", blink: blinkAt(f, 5) } as BlobParams;
+      return { actors: [{ p, at: [x, 1.25, z], h: 2.1 }] };
     } },
   { judul: "D · Serah karung emas (tangan ke tangan)", lat: "L1", cam: [1.0, -1.6, 1.5], look: [0.8, 3.6, 1.3], fov: 50, preset: "siang", interior: true,
     build: (f, camPos) => {
@@ -48,12 +56,12 @@ const TESTS: Uji[] = [
       const flyK = easeIO(f, 30, 46); // karung berpindah
       const pullK = easeIO(f, 46, 62); // Kallias tarik ke dada
       const raja: BlobParams = { ...HIERON, ...bSitFront(), armR: [60 + 45 * reachK - 40 * flyK, -50 + 30 * reachK], expr: "datar", blink: blinkAt(f, 2) };
-      const kal: BlobParams = { ...PANDAI_EMAS, view: "side", pitch: 10 + 12 * takeK - 10 * pullK, armR: [40 + 60 * takeK - 50 * pullK, -10 - 60 * pullK], armL: [30 + 50 * takeK - 40 * pullK, -10 - 50 * pullK], expr: pullK > 0.5 ? "licik" : "senang" };
+      const kal: BlobParams = { ...PANDAI_EMAS, view: "side", pitch: 10 + 12 * takeK - 10 * pullK, armR: [40 + 60 * takeK - 65 * pullK, -10 + 130 * pullK], armL: [30 + 50 * takeK - 50 * pullK, -10 + 110 * pullK], expr: pullK > 0.5 ? "licik" : "senang" };
       const rajaAt: [number, number, number] = [0, 5.55, 1.1];
-      const kalAt: [number, number, number] = [1.15, 3.6, 0.6];
+      const kalAt: [number, number, number] = [1.4, 3.5, 0.6];
       const a = blobHandWorld(raja, "R", bl(rajaAt[0], rajaAt[1], rajaAt[2]), 2.3, camPos);
       const b = blobHandWorld(kal, "R", bl(kalAt[0], kalAt[1], kalAt[2]), 2.3, camPos, true);
-      const sack = <GoldSack s={2.4} />;
+      const sack = <GoldSack s={1.5} />;
       const actors: Actor[] = [
         { p: raja, at: rajaAt, h: 2.3, item: flyK <= 0 ? { node: sack, hand: "R" } : undefined },
         { p: kal, at: kalAt, h: 2.3, flip: true, item: flyK >= 1 ? { node: sack, hand: "R" } : undefined },
