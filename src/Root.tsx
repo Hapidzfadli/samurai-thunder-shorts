@@ -63,6 +63,7 @@ import { RedChief, TOTAL_FRAMES_REDCHIEF } from "./RedChief";
 import { UjiAksiRedChief, TOTAL_FRAMES_UJI_RC } from "./UjiAksiRedChief";
 import { PratinjauRedChief, TOTAL_FRAMES_PRATINJAU_RC } from "./PratinjauRedChief";
 import { PratinjauEureka, TOTAL_FRAMES_PRATINJAU_EU } from "./PratinjauEureka";
+import { PratinjauTarantula, TOTAL_FRAMES_PRATINJAU_TA } from "./PratinjauTarantula";
 import { UjiGerakEureka, TOTAL_UJI_GERAK } from "./UjiGerakEureka";
 import { Eureka, TOTAL_FRAMES_EU } from "./Eureka";
 import { PratinjauTerowongan, TOTAL_FRAMES_PRATINJAU_T } from "./PratinjauTerowongan";
@@ -70,6 +71,7 @@ import { Terowongan, TOTAL_FRAMES_TEROWONGAN } from "./Terowongan";
 import { UjiAksiTerowongan, TOTAL_FRAMES_UJI_AKSI } from "./UjiAksiTerowongan";
 import { SheetBentukTubuh } from "./SheetBentukTubuh";
 import { SheetArchimedes } from "./SheetArchimedes";
+import { SheetTarantula } from "./SheetTarantula";
 import { SheetPoseBlob } from "./SheetPoseBlob";
 import { SheetRedChiefKarakter, SheetRedChiefEkspresi, SheetRedChiefLatar } from "./SheetRedChief";
 import { SheetTerowonganKarakter, SheetTerowonganEkspresi, SheetTerowonganLatar, SheetTerowonganPose } from "./SheetTerowongan";
@@ -112,10 +114,12 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="UjiAksiRedChief" component={UjiAksiRedChief} durationInFrames={TOTAL_FRAMES_UJI_RC} fps={30} width={1080} height={1920} />
       <Composition id="Eureka" component={Eureka} durationInFrames={TOTAL_FRAMES_EU} fps={30} width={1080} height={1920} defaultProps={{ withAudio: false }} />
       <Composition id="UjiGerakEureka" component={UjiGerakEureka} durationInFrames={TOTAL_UJI_GERAK} fps={30} width={1080} height={1920} />
+      <Composition id="PratinjauTarantula" component={PratinjauTarantula} durationInFrames={TOTAL_FRAMES_PRATINJAU_TA} fps={30} width={1080} height={1920} />
       <Composition id="PratinjauEureka" component={PratinjauEureka} durationInFrames={TOTAL_FRAMES_PRATINJAU_EU} fps={30} width={1080} height={1920} />
       <Composition id="PratinjauRedChief" component={PratinjauRedChief} durationInFrames={TOTAL_FRAMES_PRATINJAU_RC} fps={30} width={1080} height={1920} />
       <Composition id="PratinjauTerowongan" component={PratinjauTerowongan} durationInFrames={TOTAL_FRAMES_PRATINJAU_T} fps={30} width={1080} height={1920} />
       <Composition id="SheetPoseBlob" component={SheetPoseBlob} durationInFrames={1} fps={30} width={1980} height={1120} />
+      <Composition id="SheetTarantula" component={SheetTarantula} durationInFrames={1} fps={30} width={2400} height={1140} />
       <Composition id="SheetArchimedes" component={SheetArchimedes} durationInFrames={1} fps={30} width={2400} height={1120} />
       <Composition id="SheetBentukTubuh" component={SheetBentukTubuh} durationInFrames={1} fps={30} width={2400} height={1100} />
       <Composition id="SheetRedChiefKarakter" component={SheetRedChiefKarakter} durationInFrames={1} fps={30} width={2000} height={1150} />
