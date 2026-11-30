@@ -100,3 +100,54 @@ export const blinkAt = (f: number, seed = 1) => {
   const per = 80 + ((seed * 37) % 40);
   return (f + seed * 13) % per < 4;
 };
+
+/* ---------------------------------------------------------------- kehidupan & kelucuan */
+/** tokoh diam tetap "hidup": napas, kedip, lirikan, kepala sedikit bergoyang */
+export const life = (f: number, seed = 1): Partial<BlobParams> => {
+  const ph = f / 30 + seed * 1.7;
+  const glance = Math.sin(ph * 0.45 + seed) > 0.85 ? Math.sign(Math.sin(ph * 0.3 + seed * 2)) * 0.7 : 0;
+  return {
+    breathe: Math.sin(ph * Math.PI * 0.7),
+    blink: blinkAt(f, seed),
+    headTilt: 1.6 * Math.sin(ph * 0.9),
+    look: glance,
+  };
+};
+
+/** pegas teredam: nilai awal a, meluruh dengan getaran (untuk squash mendarat / kaget) */
+export const spring = (t: number, a = 0.22, freq = 0.75, decay = 5) => (t < 0 ? 0 : a * Math.exp(-t / decay) * Math.cos(t * freq));
+
+/** reaksi kaget "pop": memanjang lalu memantul ke normal */
+export const pop = (f: number, f0: number) => (f < f0 ? 0 : -spring(f - f0, 0.2, 0.7, 6));
+
+/** lompat dengan ancang-ancang: jongkok memampat → melesat memanjang → di udara → mendarat memampat + pantul.
+ *  mengembalikan tinggi (0..1 dikali tinggi lompat) dan squash */
+export const jumpArc = (f: number, f0: number, air = 20) => {
+  const anti = 7;
+  if (f < f0 - anti) return { up: 0, squash: 0 };
+  if (f < f0) return { up: 0, squash: 0.2 * ease((f - (f0 - anti)) / anti) };
+  if (f < f0 + air) {
+    const t = (f - f0) / air;
+    return { up: Math.sin(t * Math.PI), squash: -0.18 * Math.max(0, 1 - t * 3) + (t > 0.85 ? 0.1 * (t - 0.85) / 0.15 : 0) };
+  }
+  return { up: 0, squash: spring(f - (f0 + air), 0.22, 0.8, 4) };
+};
+
+/** gerak susulan rambut/kuncir: tertinggal dari gerak badan (bob, condong) */
+export const hairFollow = (f: number, speed = 1, seed = 1) => -speed * 10 * Math.sin((f - 3) * 0.35 + seed) - speed * 4;
+
+/** bentuk mulut per huruf dari kata yang sedang diucapkan (timing kata dari *_voice.json) */
+export const visemeAt = (f: number, words: { w: string; from: number; to: number }[]): BlobParams["viseme"] | undefined => {
+  const w = words.find((x) => f >= x.from && f <= x.to);
+  if (!w) return undefined;
+  const letters = w.w.toLowerCase().replace(/[^a-z]/g, "");
+  if (!letters.length) return "M";
+  const i = Math.min(letters.length - 1, Math.floor(((f - w.from) / Math.max(1, w.to - w.from)) * letters.length));
+  const ch = letters[i];
+  if ("a".includes(ch)) return "A";
+  if ("ei".includes(ch)) return "E";
+  if ("o".includes(ch)) return "O";
+  if ("u".includes(ch)) return "U";
+  if ("bmpfvw".includes(ch)) return "M";
+  return (f + i) % 2 ? "E" : "A";
+};

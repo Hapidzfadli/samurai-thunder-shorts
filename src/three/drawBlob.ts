@@ -58,6 +58,13 @@ export type BlobParams = {
   patternColor?: string;
   gloves?: string; // warna sarung tangan
   strap?: string; // tali tas/kamera menyilang
+  squash?: number; // -0.3..0.3: + = memampat (mendarat), - = memanjang (melompat/kaget), poros di telapak
+  breathe?: number; // -1..1 napas (badan sedikit mengembang)
+  blush?: number; // 0..1 pipi merona
+  emote?: "none" | "sweat" | "anger" | "sparkle" | "question" | "exclaim" | "heart" | "dizzy";
+  emoteT?: number; // 0..1 umur/animasi tanda emosi
+  viseme?: "A" | "E" | "O" | "U" | "M"; // bentuk mulut bicara
+  hairSway?: number; // derajat ayunan kuncir/sanggul (gerak susulan)
 };
 
 const INK = "#3a2518";
@@ -222,6 +229,10 @@ export function blobHead(c: CanvasRenderingContext2D, p: BlobParams, cx: number,
     c.moveTo(cx - W * 1.1, cy + (hair === "side" ? -0.15 : -0.38) * H);
     c.lineTo(cx + W * 1.1, cy + (hair === "side" ? 0.2 : -0.38) * H);
     c.restore();
+    c.save();
+    c.translate(cx, cy - H + 4);
+    c.rotate(((p.hairSway ?? 0) * Math.PI) / 180);
+    c.translate(-cx, -(cy - H + 4));
     if (hair === "ponytail" || hair === "spiky") {
       const tuft = new Path2D();
       tuft.moveTo(cx - 14, cy - H + 6);
@@ -239,6 +250,7 @@ export function blobHead(c: CanvasRenderingContext2D, p: BlobParams, cx: number,
       c.fill(bun);
       inkStroke(c, bun, 5);
     }
+    c.restore();
   }
   inkStroke(c, head, 7);
 
@@ -400,6 +412,17 @@ export function blobHead(c: CanvasRenderingContext2D, p: BlobParams, cx: number,
       c.stroke();
     }
   }
+  if ((p.blush ?? 0) > 0 && p.glasses !== "sun") {
+    c.save();
+    c.globalAlpha = Math.min(1, p.blush ?? 0) * 0.55;
+    c.fillStyle = "#f08a8a";
+    for (const s of [-1, 1]) {
+      c.beginPath();
+      c.ellipse(cx + s * sp * 1.08, eyeY + 30, 17, 10, 0, 0, Math.PI * 2);
+      c.fill();
+    }
+    c.restore();
+  }
   // --- mulut: bibir, rongga merah, gigi atas, lidah ---
   const my = cy + H * 0.5;
   const mo = p.mouthOpen ?? 0;
@@ -421,7 +444,24 @@ export function blobHead(c: CanvasRenderingContext2D, p: BlobParams, cx: number,
   };
   c.strokeStyle = INK;
   c.lineCap = "round";
-  if (ex === "meringis") {
+  if (p.viseme) {
+    // bentuk mulut bicara (fonem): A lebar terbuka, E lebar pipih, O bulat, U mengerucut, M tertutup
+    const v = p.viseme;
+    const dims: Record<string, [number, number]> = { A: [26, 24], E: [30, 12], O: [16, 20], U: [10, 11], M: [22, 0] };
+    const [w, h] = dims[v];
+    if (v === "M") {
+      c.lineWidth = 6;
+      c.beginPath();
+      c.moveTo(cx - w, my + 2);
+      c.quadraticCurveTo(cx, my + 8, cx + w, my + 2);
+      c.stroke();
+    } else {
+      const m = new Path2D();
+      if (v === "E") m.roundRect(cx - w, my - h / 2 + 4, w * 2, h, 7);
+      else m.ellipse(cx, my + 4, w, h, 0, 0, Math.PI * 2);
+      mouthIn(m, my + 4 - h + (v === "E" ? 6 : 9), my + 4 + h * 0.7, w);
+    }
+  } else if (ex === "meringis") {
     const mw = W * 0.6;
     const m = new Path2D();
     m.roundRect(cx - mw / 2, my - 18, mw, 36, 14);
@@ -723,7 +763,10 @@ export function blobLayout(p: BlobParams) {
 export function blobHandCanvas(p: BlobParams, side: "L" | "R"): [number, number] {
   const Lo = blobLayout(p);
   const h = Lo.arms[side === "L" ? 0 : 1].hand;
-  return [h[0], h[1] + Lo.dy];
+  const sq = p.squash ?? 0;
+  const x = Lo.cx + (h[0] - Lo.cx) * (1 + sq * 0.85);
+  const y = BLOB_GY + (h[1] + Lo.dy - BLOB_GY) * (1 - sq);
+  return [x, y];
 }
 
 function noodle(c: CanvasRenderingContext2D, a: V2, m: V2, b: V2, w: number) {
@@ -750,6 +793,12 @@ export function drawBlob(c: CanvasRenderingContext2D, p: BlobParams) {
   const lw = p.build === "kurus" ? 8 : 9;
   c.save();
   c.translate(0, Lo.dy);
+  const sq = p.squash ?? 0;
+  if (sq) {
+    c.translate(cx, BLOB_GY);
+    c.scale(1 + sq * 0.85, 1 - sq);
+    c.translate(-cx, -BLOB_GY);
+  }
 
   const drawLeg = (l: (typeof Lo.legs)[number]) => {
     noodle(c, l.hip, l.knee, l.foot, lw);
@@ -801,6 +850,8 @@ export function drawBlob(c: CanvasRenderingContext2D, p: BlobParams) {
   c.save();
   c.translate(O[0], O[1]);
   c.rotate((pitch * Math.PI) / 180);
+  const br = p.breathe ?? 0;
+  c.scale(1 + br * 0.012, 1 + br * 0.025);
   c.translate(-O[0], -O[1]);
   const kR = view === "side" ? 0.9 : 1;
   const kL = view === "side" ? 0.72 : 1;
@@ -1100,11 +1151,88 @@ export function drawBlob(c: CanvasRenderingContext2D, p: BlobParams) {
   c.rotate(((p.headTilt ?? 0) * Math.PI) / 180);
   c.translate(-hc[0], -hc[1]);
   blobHead(c, p, hc[0], hc[1], sh);
+  if (p.emote && p.emote !== "none") drawEmote(c, p.emote, p.emoteT ?? 0.5, hc[0] + sh.headW * 0.48, hc[1] - sh.headH * 0.5);
   c.restore();
   c.restore();
 
   // lengan depan
   if (view === "side") drawArm(Lo.arms[1]);
   else Lo.arms.forEach(drawArm);
+  c.restore();
+}
+
+/** tanda emosi gaya komik di atas kepala; t 0..1 = animasi muncul */
+function drawEmote(c: CanvasRenderingContext2D, e: string, t: number, x: number, y: number) {
+  const pop = Math.min(1, t * 4) * (1 + 0.15 * Math.sin(t * Math.PI * 6) * (1 - t));
+  c.save();
+  c.translate(x, y);
+  c.scale(pop * 1.7, pop * 1.7);
+  c.lineCap = "round";
+  c.lineJoin = "round";
+  c.strokeStyle = INK;
+  if (e === "sweat") {
+    for (const [dx, dy, r] of [[0, 0, 1], [26, 30 + t * 30, 0.7]] as [number, number, number][]) {
+      c.fillStyle = "#7fc8f0";
+      c.beginPath();
+      c.moveTo(dx, dy - 22 * r);
+      c.quadraticCurveTo(dx + 14 * r, dy, dx, dy + 12 * r);
+      c.quadraticCurveTo(dx - 14 * r, dy, dx, dy - 22 * r);
+      c.fill();
+      c.lineWidth = 4;
+      c.stroke();
+    }
+  } else if (e === "anger") {
+    c.strokeStyle = "#e0302a";
+    c.lineWidth = 9;
+    for (const r of [0, Math.PI / 2, Math.PI, Math.PI * 1.5]) {
+      c.save();
+      c.rotate(r + Math.PI / 4);
+      c.beginPath();
+      c.moveTo(8, -14);
+      c.quadraticCurveTo(4, -4, 14, -8);
+      c.stroke();
+      c.restore();
+    }
+  } else if (e === "sparkle") {
+    c.fillStyle = "#ffe060";
+    for (const [dx, dy, r] of [[0, 0, 22], [34, 26, 12], [-20, 34, 9]] as [number, number, number][]) {
+      c.beginPath();
+      for (let k = 0; k < 8; k++) {
+        const rr = k % 2 ? r * 0.3 : r;
+        const a = (k / 8) * Math.PI * 2 + t * 2;
+        c.lineTo(dx + Math.cos(a) * rr, dy + Math.sin(a) * rr);
+      }
+      c.closePath();
+      c.fill();
+      c.lineWidth = 3;
+      c.stroke();
+    }
+  } else if (e === "question" || e === "exclaim") {
+    c.font = "900 76px Anton, Impact, sans-serif";
+    c.textAlign = "center";
+    c.lineWidth = 10;
+    c.strokeText(e === "question" ? "?" : "!", 0, 20);
+    c.fillStyle = e === "question" ? "#5ab0f0" : "#ff5040";
+    c.fillText(e === "question" ? "?" : "!", 0, 20);
+  } else if (e === "heart") {
+    c.fillStyle = "#ff5a7a";
+    c.beginPath();
+    c.moveTo(0, 14);
+    c.bezierCurveTo(-30, -6, -16, -30, 0, -14);
+    c.bezierCurveTo(16, -30, 30, -6, 0, 14);
+    c.fill();
+    c.lineWidth = 4;
+    c.stroke();
+  } else if (e === "dizzy") {
+    c.lineWidth = 5;
+    for (let k = 0; k < 3; k++) {
+      const a = t * 6 + (k * Math.PI * 2) / 3;
+      c.fillStyle = "#ffe060";
+      c.beginPath();
+      c.arc(Math.cos(a) * 34 - 40, Math.sin(a) * 10 + 10, 8, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
+    }
+  }
   c.restore();
 }
