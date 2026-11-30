@@ -49,6 +49,15 @@ export type BlobParams = {
   bob?: number; // angkat seluruh gambar (px kanvas)
   blink?: boolean;
   sweat?: boolean;
+  look?: number; // -1..1 lirikan pupil
+  uniform?: boolean; // seragam: kerah runcing, saku dada bertutup, kancing, tanda bahu
+  badge?: string; // lencana di dada kiri (warna)
+  nametag?: boolean; // papan nama di dada kanan
+  cord?: string; // tali bahu (aiguillette)
+  pattern?: "hawaii" | "stripes" | "plaid"; // motif baju
+  patternColor?: string;
+  gloves?: string; // warna sarung tangan
+  strap?: string; // tali tas/kamera menyilang
 };
 
 const INK = "#3a2518";
@@ -242,6 +251,11 @@ export function blobHead(c: CanvasRenderingContext2D, p: BlobParams, cx: number,
   c.translate(cx + fsh, 0);
   c.scale(fsc, 1);
   c.translate(-cx, 0);
+  // fitur wajah diperbesar (lebih ekspresif, seperti referensi)
+  const FK = 1.25;
+  c.translate(cx, cy + H * 0.2);
+  c.scale(FK, FK);
+  c.translate(-cx, -(cy + H * 0.2));
   const ex = p.expr ?? "datar";
   const eyeY = cy + H * 0.05;
   const sp = W * 0.36;
@@ -249,148 +263,228 @@ export function blobHead(c: CanvasRenderingContext2D, p: BlobParams, cx: number,
   c.fillStyle = INK;
   c.strokeStyle = INK;
   c.lineCap = "round";
-  if (p.glasses === "sun") {
-    for (const s of [-1, 1]) {
-      const g = c.createLinearGradient(0, eyeY - 18, 0, eyeY + 20);
-      g.addColorStop(0, "#1d3b6a");
-      g.addColorStop(0.55, "#e08a3a");
-      g.addColorStop(1, "#f4d27a");
-      c.fillStyle = g;
-      c.beginPath();
-      c.ellipse(cx + s * sp, eyeY, 32, 22, 0, 0, Math.PI * 2);
-      c.fill();
-      c.lineWidth = 5;
-      c.strokeStyle = "#b8862a";
-      c.stroke();
-    }
-    c.lineWidth = 5;
-    c.beginPath();
-    c.moveTo(cx - sp + 30, eyeY - 6);
-    c.lineTo(cx + sp - 30, eyeY - 6);
-    c.stroke();
-    c.strokeStyle = INK;
-    c.fillStyle = INK;
-  } else {
+  const skin = p.skin ?? "#f7f4ee";
+  const RED = "#6a1418";
+  const TONGUE = "#e8707a";
+  const LIDS: Record<string, number> = { datar: 0.3, licik: 0.55, marah: 0.42, meringis: 0.35, sedih: 0.45, takut: 0, kaget: 0, senang: 0 };
+  const lid = p.blink ? 1.05 : LIDS[ex] ?? 0.3;
+  const wide = ex === "kaget" || ex === "takut";
+  const eyeW = wide ? 19 : 17;
+  const eyeH = wide ? 22 : 15;
+  const pupR = ex === "takut" ? 4.5 : ex === "kaget" ? 6 : 7.5;
+  const look = (p.look ?? 0) * 6 + (ex === "licik" ? 5 : 0);
+  // --- mata almond + kelopak (kelopak menentukan ekspresi) ---
+  if (p.glasses !== "sun") {
     for (const s of [-1, 1]) {
       const x = cx + s * sp;
-      if (p.blink) {
-        c.lineWidth = 6;
+      if (ex === "senang" && !p.blink) {
+        c.lineWidth = 7;
         c.beginPath();
-        c.moveTo(x - 12, eyeY + 2);
-        c.lineTo(x + 12, eyeY + 2);
+        c.arc(x, eyeY + 9, 15, Math.PI * 1.12, Math.PI * 1.88);
         c.stroke();
-      } else if (ex === "senang") {
-        c.lineWidth = 6;
-        c.beginPath();
-        c.arc(x, eyeY + 6, 13, Math.PI * 1.15, Math.PI * 1.85);
-        c.stroke();
-      } else if (ex === "licik") {
-        c.lineWidth = 6;
-        c.beginPath();
-        c.moveTo(x - 14, eyeY);
-        c.lineTo(x + 14, eyeY);
-        c.stroke();
-        c.beginPath();
-        c.arc(x + 4, eyeY + 3, 5, 0, Math.PI * 2);
-        c.fill();
-      } else if (ex === "kaget" || ex === "takut") {
-        c.fillStyle = "#fff";
-        c.beginPath();
-        c.ellipse(x, eyeY, 14, 16, 0, 0, Math.PI * 2);
-        c.fill();
-        c.lineWidth = 4;
-        c.stroke();
-        c.fillStyle = INK;
-        c.beginPath();
-        c.arc(x, eyeY + 2, 5, 0, Math.PI * 2);
-        c.fill();
-      } else {
-        c.beginPath();
-        c.ellipse(x, eyeY, 6.5, 8, 0, 0, Math.PI * 2);
-        c.fill();
+        continue;
       }
-      // alis
+      const e = new Path2D();
+      e.ellipse(x, eyeY, eyeW, eyeH, 0, 0, Math.PI * 2);
+      c.fillStyle = "#fff";
+      c.fill(e);
+      c.save();
+      c.clip(e);
+      c.fillStyle = INK;
+      c.beginPath();
+      c.arc(x + look, eyeY + 2, pupR, 0, Math.PI * 2);
+      c.fill();
+      c.fillStyle = "#fff";
+      c.beginPath();
+      c.arc(x + look + 2.5, eyeY - 1.5, pupR * 0.35, 0, Math.PI * 2);
+      c.fill();
+      if (lid > 0) {
+        const tilt = ex === "marah" || ex === "meringis" ? -s * 7 : ex === "sedih" ? s * 7 : 0;
+        const ly = eyeY - eyeH + 2 * eyeH * Math.min(1, lid);
+        c.fillStyle = skin;
+        c.beginPath();
+        c.moveTo(x - eyeW - 3, ly - tilt);
+        c.lineTo(x + eyeW + 3, ly + tilt);
+        c.lineTo(x + eyeW + 3, eyeY - eyeH - 6);
+        c.lineTo(x - eyeW - 3, eyeY - eyeH - 6);
+        c.closePath();
+        c.fill();
+        c.strokeStyle = INK;
+        c.lineWidth = 5;
+        c.beginPath();
+        c.moveTo(x - eyeW - 3, ly - tilt);
+        c.lineTo(x + eyeW + 3, ly + tilt);
+        c.stroke();
+      }
+      c.restore();
+      c.strokeStyle = INK;
+      c.lineWidth = 3.5;
+      c.stroke(e);
       c.lineWidth = 6;
       c.beginPath();
-      const by = eyeY - 30;
-      if (ex === "marah" || ex === "meringis") {
-        c.moveTo(x + s * 18, by - 8);
-        c.lineTo(x - s * 14, by + 8);
-      } else if (ex === "takut" || ex === "sedih") {
-        c.moveTo(x + s * 16, by + 6);
-        c.lineTo(x - s * 14, by - 6);
-      } else if (ex === "licik") {
-        c.moveTo(x - 16, by + (s > 0 ? -10 : 2));
-        c.lineTo(x + 14, by + (s > 0 ? -2 : 6));
-      } else if (ex === "kaget") {
-        c.arc(x, by + 4, 16, Math.PI * 1.15, Math.PI * 1.85);
-      } else {
-        c.moveTo(x - 15, by);
-        c.lineTo(x + 13, by - 2);
-      }
+      c.ellipse(x, eyeY, eyeW + 1, eyeH + 1, 0, Math.PI * 1.08, Math.PI * 1.92);
       c.stroke();
     }
+  } else {
+    // kacamata aviator: lensa tetes, gradien senja, pantulan bergaris, bingkai emas
+    for (const s of [-1, 1]) {
+      const x = cx + s * sp;
+      const lens = new Path2D();
+      lens.moveTo(x - s * 30, eyeY - 14);
+      lens.quadraticCurveTo(x, eyeY - 22, x + s * 32, eyeY - 12);
+      lens.quadraticCurveTo(x + s * 32, eyeY + 20, x + s * 4, eyeY + 22);
+      lens.quadraticCurveTo(x - s * 28, eyeY + 18, x - s * 30, eyeY - 14);
+      lens.closePath();
+      const g = c.createLinearGradient(0, eyeY - 20, 0, eyeY + 22);
+      g.addColorStop(0, "#1d3b6a");
+      g.addColorStop(0.5, "#5a8ac8");
+      g.addColorStop(0.62, "#e08a3a");
+      g.addColorStop(1, "#f4d27a");
+      c.fillStyle = g;
+      c.fill(lens);
+      c.save();
+      c.clip(lens);
+      c.strokeStyle = "rgba(255,255,255,0.75)";
+      c.lineWidth = 5;
+      for (const d of [-14, 0, 12]) {
+        c.beginPath();
+        c.moveTo(x - 30, eyeY + d + 18);
+        c.lineTo(x + 30, eyeY + d - 18);
+        c.stroke();
+      }
+      c.restore();
+      c.strokeStyle = "#c8962a";
+      c.lineWidth = 5;
+      c.stroke(lens);
+    }
+    c.strokeStyle = "#c8962a";
+    c.lineWidth = 5;
+    c.beginPath();
+    c.moveTo(cx - sp + 30, eyeY - 12);
+    c.quadraticCurveTo(cx, eyeY - 20, cx + sp - 30, eyeY - 12);
+    c.stroke();
+  }
+  // --- alis tebal, melengkung, bisa asimetris ---
+  for (const s of [-1, 1]) {
+    const x = cx + s * sp;
+    let a = 0;
+    let dy = 0;
+    let curve = -6;
+    if (ex === "marah" || ex === "meringis") { a = s * 0.42; dy = 8; curve = -1; }
+    else if (ex === "takut" || ex === "sedih") { a = -s * 0.38; dy = -4; curve = -3; }
+    else if (ex === "kaget") { dy = -14; curve = -12; }
+    else if (ex === "licik") { a = s > 0 ? -0.32 : 0.12; dy = s > 0 ? -12 : 4; }
+    else if (ex === "senang") { dy = -8; curve = -9; }
+    if (p.glasses === "sun") dy -= 10;
+    c.save();
+    c.translate(x, eyeY - eyeH - 17 + dy);
+    c.rotate(a);
+    c.fillStyle = p.hat === "police" || p.hair === "bald" ? "#3a2a22" : p.hairColor ?? INK;
+    c.beginPath();
+    c.moveTo(-19, 4);
+    c.quadraticCurveTo(0, curve - 7, 19, 4);
+    c.quadraticCurveTo(0, curve + 2, -19, 4);
+    c.closePath();
+    c.fill();
+    c.strokeStyle = INK;
+    c.lineWidth = 2.5;
+    c.stroke();
+    c.restore();
   }
   if (p.glasses === "round") {
     c.lineWidth = 4;
+    c.strokeStyle = INK;
     for (const s of [-1, 1]) {
       c.beginPath();
-      c.arc(cx + s * sp, eyeY, 22, 0, Math.PI * 2);
+      c.arc(cx + s * sp, eyeY, 25, 0, Math.PI * 2);
       c.stroke();
     }
   }
-  // mulut
-  const my = cy + H * 0.48;
+  // --- mulut: bibir, rongga merah, gigi atas, lidah ---
+  const my = cy + H * 0.5;
   const mo = p.mouthOpen ?? 0;
-  c.lineWidth = 6;
-  if (ex === "meringis") {
-    const mw = W * 0.55;
+  const mouthIn = (path: Path2D, teethY: number, tongueY: number, w: number) => {
+    c.fillStyle = RED;
+    c.fill(path);
+    c.save();
+    c.clip(path);
     c.fillStyle = "#fff";
+    c.fillRect(cx - w, teethY - 30, w * 2, 30 + 0);
+    c.fillStyle = TONGUE;
     c.beginPath();
-    c.roundRect(cx - mw / 2, my - 16, mw, 32, 10);
+    c.ellipse(cx + 4, tongueY, w * 0.6, 14, 0, 0, Math.PI * 2);
     c.fill();
+    c.restore();
+    c.strokeStyle = INK;
     c.lineWidth = 5;
-    c.stroke();
+    c.stroke(path);
+  };
+  c.strokeStyle = INK;
+  c.lineCap = "round";
+  if (ex === "meringis") {
+    const mw = W * 0.6;
+    const m = new Path2D();
+    m.roundRect(cx - mw / 2, my - 18, mw, 36, 14);
+    c.fillStyle = "#fff";
+    c.fill(m);
     c.lineWidth = 3;
-    for (let i = 1; i < 6; i++) {
+    for (let i = 1; i < 7; i++) {
       c.beginPath();
-      c.moveTo(cx - mw / 2 + (i * mw) / 6, my - 16);
-      c.lineTo(cx - mw / 2 + (i * mw) / 6, my + 16);
+      c.moveTo(cx - mw / 2 + (i * mw) / 7, my - 18);
+      c.lineTo(cx - mw / 2 + (i * mw) / 7, my + 18);
       c.stroke();
     }
     c.beginPath();
     c.moveTo(cx - mw / 2, my);
     c.lineTo(cx + mw / 2, my);
     c.stroke();
-  } else if (ex === "kaget" || mo > 0.3) {
-    c.fillStyle = "#5a1e1a";
-    c.beginPath();
-    c.ellipse(cx, my, 14 + 6 * mo, 16 + 10 * mo, 0, 0, Math.PI * 2);
-    c.fill();
     c.lineWidth = 5;
-    c.stroke();
+    c.stroke(m);
+  } else if (ex === "kaget" || mo > 0.3) {
+    const k = ex === "kaget" ? Math.max(mo, 0.7) : mo;
+    const w = 16 + 10 * k;
+    const h = 14 + 16 * k;
+    const m = new Path2D();
+    m.ellipse(cx, my + 4, w, h, 0, 0, Math.PI * 2);
+    mouthIn(m, my + 4 - h + 9, my + 4 + h * 0.7, w);
   } else if (ex === "senang") {
-    c.fillStyle = "#5a1e1a";
-    c.beginPath();
-    c.moveTo(cx - 30, my - 8);
-    c.quadraticCurveTo(cx, my + 34, cx + 30, my - 8);
-    c.closePath();
-    c.fill();
-    c.stroke();
+    const m = new Path2D();
+    m.moveTo(cx - 36, my - 10);
+    m.quadraticCurveTo(cx, my - 4, cx + 36, my - 10);
+    m.quadraticCurveTo(cx + 30, my + 40, cx, my + 40);
+    m.quadraticCurveTo(cx - 30, my + 40, cx - 36, my - 10);
+    m.closePath();
+    mouthIn(m, my + 2, my + 32, 36);
   } else if (ex === "licik") {
+    c.lineWidth = 6;
     c.beginPath();
-    c.moveTo(cx - 26, my + 4);
-    c.quadraticCurveTo(cx + 4, my + 14, cx + 30, my - 10);
+    c.moveTo(cx - 24, my + 6);
+    c.quadraticCurveTo(cx + 6, my + 16, cx + 28, my - 8);
     c.stroke();
-  } else if (ex === "marah" || ex === "sedih" || ex === "takut") {
+    c.lineWidth = 4;
     c.beginPath();
-    c.moveTo(cx - 22, my + 10);
-    c.quadraticCurveTo(cx, my - 8, cx + 22, my + 10);
+    c.moveTo(cx + 26, my - 14);
+    c.lineTo(cx + 32, my - 4);
+    c.stroke();
+  } else if (ex === "marah") {
+    const m = new Path2D();
+    m.moveTo(cx - 26, my + 12);
+    m.quadraticCurveTo(cx, my - 10, cx + 26, my + 12);
+    m.quadraticCurveTo(cx, my + 4, cx - 26, my + 12);
+    m.closePath();
+    mouthIn(m, my - 2, my + 14, 26);
+  } else if (ex === "sedih" || ex === "takut") {
+    c.lineWidth = 6;
+    c.beginPath();
+    c.moveTo(cx - 22, my + 12);
+    c.quadraticCurveTo(cx - 6, my - 6, cx + 8, my + 4);
+    c.quadraticCurveTo(cx + 16, my + 10, cx + 22, my + 6);
     c.stroke();
   } else {
+    c.lineWidth = 6;
     c.beginPath();
-    c.moveTo(cx - 14, my);
-    c.lineTo(cx + 14, my + 2);
+    c.moveTo(cx - 16, my + 2);
+    c.quadraticCurveTo(cx, my + 6, cx + 16, my);
     c.stroke();
   }
   if (ex === "takut") {
@@ -404,14 +498,32 @@ export function blobHead(c: CanvasRenderingContext2D, p: BlobParams, cx: number,
     c.stroke();
   }
   if (p.mustache) {
-    c.fillStyle = p.hairColor ?? INK;
-    c.beginPath();
-    c.moveTo(cx, my - 22);
-    c.quadraticCurveTo(cx - 40, my - 30, cx - 44, my - 6);
-    c.quadraticCurveTo(cx - 20, my - 14, cx, my - 10);
-    c.quadraticCurveTo(cx + 20, my - 14, cx + 44, my - 6);
-    c.quadraticCurveTo(cx + 40, my - 30, cx, my - 22);
-    c.fill();
+    // kumis lebat bergelombang + sorot
+    const mc = p.hat === "police" ? "#3a2a22" : p.hairColor ?? INK;
+    const mu = new Path2D();
+    mu.moveTo(cx, my - 26);
+    mu.bezierCurveTo(cx - 22, my - 34, cx - 50, my - 26, cx - 54, my - 4);
+    mu.quadraticCurveTo(cx - 44, my - 10, cx - 36, my - 8);
+    mu.quadraticCurveTo(cx - 26, my - 14, cx - 16, my - 10);
+    mu.quadraticCurveTo(cx - 6, my - 14, cx, my - 12);
+    mu.quadraticCurveTo(cx + 6, my - 14, cx + 16, my - 10);
+    mu.quadraticCurveTo(cx + 26, my - 14, cx + 36, my - 8);
+    mu.quadraticCurveTo(cx + 44, my - 10, cx + 54, my - 4);
+    mu.bezierCurveTo(cx + 50, my - 26, cx + 22, my - 34, cx, my - 26);
+    mu.closePath();
+    c.fillStyle = mc;
+    c.fill(mu);
+    c.strokeStyle = INK;
+    c.lineWidth = 3;
+    c.stroke(mu);
+    c.strokeStyle = "rgba(255,255,255,0.35)";
+    c.lineWidth = 3;
+    for (const d of [-30, -14, 14, 30]) {
+      c.beginPath();
+      c.moveTo(cx + d, my - 24);
+      c.lineTo(cx + d * 1.15, my - 14);
+      c.stroke();
+    }
   }
   c.restore();
   if (p.sweat) {
@@ -668,7 +780,7 @@ export function drawBlob(c: CanvasRenderingContext2D, p: BlobParams) {
     noodle(c, a.sho, a.elbow, a.hand, 8);
     const hand = new Path2D();
     hand.ellipse(a.hand[0], a.hand[1], 13, 15, 0, 0, Math.PI * 2);
-    c.fillStyle = p.skin ?? "#f7f4ee";
+    c.fillStyle = p.gloves ?? p.skin ?? "#f7f4ee";
     c.fill(hand);
     inkStroke(c, hand, 4);
   };
@@ -810,6 +922,166 @@ export function drawBlob(c: CanvasRenderingContext2D, p: BlobParams) {
       c.lineTo(cx + BW * 0.6 + k * BW * 0.15, bodyTop + sh.bodyH * 1.1);
       c.stroke();
     }
+  }
+  // motif baju
+  if (p.pattern) {
+    const pc = p.patternColor ?? "#f4e0a0";
+    c.save();
+    if (p.pattern === "hawaii") {
+      for (let k = 0; k < 14; k++) {
+        const fx = cx - BW + ((k * 53) % (BW * 2));
+        const fy = bodyTop + 20 + ((k * 97) % sh.bodyH);
+        c.fillStyle = k % 2 ? pc : "#e8604a";
+        for (let j = 0; j < 5; j++) {
+          const a = (j / 5) * Math.PI * 2;
+          c.beginPath();
+          c.ellipse(fx + Math.cos(a) * 9, fy + Math.sin(a) * 9, 8, 5, a, 0, Math.PI * 2);
+          c.fill();
+        }
+        c.fillStyle = "#f4d040";
+        c.beginPath();
+        c.arc(fx, fy, 4, 0, Math.PI * 2);
+        c.fill();
+      }
+    } else {
+      c.strokeStyle = pc;
+      c.lineWidth = p.pattern === "stripes" ? 9 : 5;
+      for (let x = cx - BW * 1.2; x < cx + BW * 1.2; x += p.pattern === "stripes" ? 26 : 30) {
+        c.beginPath();
+        c.moveTo(x, bodyTop - 10);
+        c.lineTo(x, bodyBot + 10);
+        c.stroke();
+      }
+      if (p.pattern === "plaid") {
+        for (let y = bodyTop; y < bodyBot; y += 30) {
+          c.beginPath();
+          c.moveTo(cx - BW * 1.2, y);
+          c.lineTo(cx + BW * 1.2, y);
+          c.stroke();
+        }
+      }
+    }
+    c.restore();
+  }
+  // seragam: kerah runcing, saku dada bertutup + kancing, tanda bahu, lencana, papan nama
+  if (p.uniform && view !== "back") {
+    const darker = "rgba(0,0,0,0.22)";
+    const side = view === "side" ? [1] : [-1, 1];
+    for (const sd of side) {
+      const px = view === "side" ? cx + BW * 0.35 : cx + sd * BW * 0.42;
+      const py = bodyTop + sh.bodyH * 0.3;
+      c.fillStyle = darker;
+      c.strokeStyle = INK;
+      c.lineWidth = 3;
+      c.beginPath();
+      c.roundRect(px - 24, py, 48, 44, 6);
+      c.fill();
+      c.stroke();
+      c.fillStyle = "rgba(0,0,0,0.3)";
+      c.beginPath();
+      c.moveTo(px - 26, py - 2);
+      c.lineTo(px + 26, py - 2);
+      c.lineTo(px + 22, py + 14);
+      c.lineTo(px, py + 18);
+      c.lineTo(px - 22, py + 14);
+      c.closePath();
+      c.fill();
+      c.stroke();
+      c.fillStyle = "#e8e0c8";
+      c.beginPath();
+      c.arc(px, py + 12, 4, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
+    }
+    if (view !== "side") {
+      // kerah runcing
+      for (const sd of [-1, 1]) {
+        c.fillStyle = p.shirt ?? "#888";
+        c.beginPath();
+        c.moveTo(cx, bodyTop + 30);
+        c.lineTo(cx + sd * 50, bodyTop + 2);
+        c.lineTo(cx + sd * 38, bodyTop + 58);
+        c.closePath();
+        c.fill();
+        c.fillStyle = "rgba(255,255,255,0.15)";
+        c.fill();
+        c.strokeStyle = INK;
+        c.lineWidth = 4;
+        c.stroke();
+      }
+      // tanda bahu (epolet)
+      for (const sd of [-1, 1]) {
+        c.fillStyle = "rgba(0,0,0,0.35)";
+        c.beginPath();
+        c.roundRect(cx + sd * BW * 0.55 - 26, bodyTop + 8, 52, 16, 6);
+        c.fill();
+        c.strokeStyle = INK;
+        c.lineWidth = 3;
+        c.stroke();
+        c.fillStyle = "#e0b040";
+        c.beginPath();
+        c.arc(cx + sd * BW * 0.55 + sd * 14, bodyTop + 16, 4, 0, Math.PI * 2);
+        c.fill();
+      }
+    }
+  }
+  if (p.badge && view !== "back") {
+    const bx = view === "side" ? cx + BW * 0.4 : cx - BW * 0.42;
+    const by = bodyTop + sh.bodyH * 0.22;
+    c.fillStyle = p.badge;
+    c.strokeStyle = INK;
+    c.lineWidth = 3;
+    c.beginPath();
+    for (let k = 0; k < 10; k++) {
+      const r = k % 2 ? 8 : 18;
+      const a = (k / 10) * Math.PI * 2 - Math.PI / 2;
+      c.lineTo(bx + Math.cos(a) * r, by + Math.sin(a) * r);
+    }
+    c.closePath();
+    c.fill();
+    c.stroke();
+  }
+  if (p.nametag && view === "front") {
+    const nx = cx + BW * 0.42;
+    const ny = bodyTop + sh.bodyH * 0.22;
+    c.fillStyle = "#f4f0e0";
+    c.strokeStyle = INK;
+    c.lineWidth = 3;
+    c.beginPath();
+    c.roundRect(nx - 26, ny - 8, 52, 16, 3);
+    c.fill();
+    c.stroke();
+    c.fillStyle = "#3a3a3a";
+    c.fillRect(nx - 18, ny - 2, 36, 4);
+  }
+  if (p.cord && view !== "back") {
+    c.strokeStyle = p.cord;
+    c.lineWidth = 6;
+    c.beginPath();
+    c.moveTo(cx + BW * 0.62, bodyTop + 14);
+    c.quadraticCurveTo(cx + BW * 0.75, bodyTop + sh.bodyH * 0.35, cx + BW * 0.3, bodyTop + sh.bodyH * 0.28);
+    c.stroke();
+  }
+  if (p.strap) {
+    c.strokeStyle = p.strap;
+    c.lineWidth = 12;
+    c.beginPath();
+    c.moveTo(cx - BW * 0.7, bodyTop + 4);
+    c.lineTo(cx + BW * 0.9, bodyTop + sh.bodyH * 0.75);
+    c.stroke();
+    c.strokeStyle = INK;
+    c.lineWidth = 2;
+    c.stroke();
+  }
+  if (p.belt) {
+    const yb = bodyTop + sh.bodyH * 0.58;
+    c.fillStyle = "#d8d8d0";
+    c.strokeStyle = INK;
+    c.lineWidth = 3;
+    c.beginPath();
+    c.roundRect((view === "side" ? cx + BW * 0.4 : cx) - 14, yb - 3, 28, 18, 3);
+    c.fill();
+    c.stroke();
   }
   // lipatan
   c.strokeStyle = "rgba(40,20,10,0.25)";
