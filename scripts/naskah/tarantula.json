@@ -1,25 +1,109 @@
 [
-  {"scene": "hook", "takes": 3, "lines": [
-    ["tegang", "Di bandara ini, petugas melihat kaus kaki di dalam koper... bergerak sendiri.", "dodi"]
-  ]},
-  {"scene": "antrean", "takes": 3, "lines": [
-    ["narasi", "Tiga penumpang tujuan Jerman tampak santai. Terlalu santai.", "dodi"]
-  ]},
-  {"scene": "xray", "takes": 3, "lines": [
-    ["tegang", "Di layar, ada ratusan bentuk aneh.", "dodi"],
-    ["tegas", "Pak, koper ini harus dibuka sekarang!", "ara"]
-  ]},
-  {"scene": "inspeksi", "takes": 3, "lines": [
-    ["bisik", "Kenapa kaus kakinya... berbulu?", "ara"]
-  ]},
-  {"scene": "ledakan", "takes": 3, "lines": [
-    ["tegas", "Isinya lebih dari tiga ribu tarantula hidup!", "dodi"]
-  ]},
-  {"scene": "tangkap", "takes": 3, "lines": [
-    ["tegas", "Kalian bertiga, ikut kami!", "dodi"],
-    ["narasi", "Ketiganya diduga menyelundupkan satwa liar yang dilindungi.", "dodi"]
-  ]},
-  {"scene": "twist", "takes": 3, "lines": [
-    ["bisik", "Dan beberapa jenisnya... belum pernah dilihat ilmuwan mana pun.", "dodi"]
-  ]}
+ {
+  "scene": "hook",
+  "takes": 3,
+  "lines": [
+   [
+    "tegang",
+    "Di bandara ini, petugas melihat kaus kaki di dalam koper... bergerak sendiri.",
+    "dodi"
+   ]
+  ]
+ },
+ {
+  "scene": "antrean",
+  "takes": 3,
+  "lines": [
+   [
+    "narasi",
+    "Tiga penumpang tujuan Jerman tampak santai. Terlalu santai.",
+    "dodi"
+   ],
+   [
+    "narasi",
+    "Koper mereka berat sekali. Katanya, cuma berisi kaus kaki.",
+    "dodi"
+   ]
+  ]
+ },
+ {
+  "scene": "xray",
+  "takes": 3,
+  "lines": [
+   [
+    "tegang",
+    "Di layar, ada ratusan bentuk aneh.",
+    "dodi"
+   ],
+   [
+    "tegas",
+    "Pak, koper ini harus dibuka sekarang!",
+    "ara"
+   ],
+   [
+    "santai",
+    "Kaus kaki... bisa jalan sendiri?",
+    "dodi"
+   ]
+  ]
+ },
+ {
+  "scene": "inspeksi",
+  "takes": 3,
+  "lines": [
+   [
+    "bisik",
+    "Kenapa kaus kakinya... berbulu?",
+    "ara"
+   ],
+   [
+    "narasi",
+    "Ternyata setiap kaus kaki menyimpan satu penumpang gelap.",
+    "dodi"
+   ]
+  ]
+ },
+ {
+  "scene": "ledakan",
+  "takes": 3,
+  "lines": [
+   [
+    "tegas",
+    "Isinya lebih dari tiga ribu tarantula hidup!",
+    "dodi"
+   ],
+   [
+    "tegang",
+    "Pak! Ada yang masuk ke celana Bapak!",
+    "ara"
+   ]
+  ]
+ },
+ {
+  "scene": "tangkap",
+  "takes": 3,
+  "lines": [
+   [
+    "tegas",
+    "Kalian bertiga, ikut kami!",
+    "dodi"
+   ],
+   [
+    "narasi",
+    "Ketiganya diduga menyelundupkan satwa liar yang dilindungi.",
+    "dodi"
+   ]
+  ]
+ },
+ {
+  "scene": "twist",
+  "takes": 3,
+  "lines": [
+   [
+    "bisik",
+    "Dan beberapa jenisnya... belum pernah dilihat ilmuwan mana pun.",
+    "dodi"
+   ]
+  ]
+ }
 ]

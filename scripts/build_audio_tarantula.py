@@ -44,10 +44,10 @@ OUT_MP3 = ROOT / "public" / "audio" / "tarantula_master.mp3"
 # retensi: hook mulai di detik 0 (pre=0), jeda rapat, akhir tanpa ekor panjang
 SCENE_CFG = {
     "hook": dict(pre=0.00, post=0.30, gaps=[0.0]),
-    "antrean": dict(pre=0.20, post=0.35, gaps=[0.0]),
-    "xray": dict(pre=0.25, post=0.30, gaps=[0.0, 0.25]),
-    "inspeksi": dict(pre=0.60, post=0.60, gaps=[0.0]),
-    "ledakan": dict(pre=0.15, post=0.70, gaps=[0.0]),
+    "antrean": dict(pre=0.20, post=0.35, gaps=[0.0, 0.30]),
+    "xray": dict(pre=0.25, post=0.40, gaps=[0.0, 0.25, 0.35]),
+    "inspeksi": dict(pre=0.60, post=0.45, gaps=[0.0, 0.40]),
+    "ledakan": dict(pre=0.15, post=0.60, gaps=[0.0, 0.45]),
     "tangkap": dict(pre=0.20, post=0.30, gaps=[0.0, 0.30]),
     "twist": dict(pre=0.35, post=0.80, gaps=[0.0]),
 }
@@ -63,7 +63,13 @@ EVENTS = {
     "xr.layar": ("xray", 0, "layar", -2),
     "xr.ratusan": ("xray", 0, "ratusan", -2),
     "xr.aneh": ("xray", 0, "aneh", -2),
+    "ant.koper": ("antrean", 1, "koper", -2),
+    "ant.kaus": ("antrean", 1, "kaus", -2),
     "xr.pak": ("xray", 1, "pak", -2),
+    "xr.jalan": ("xray", 2, "jalan", -2),
+    "ins.penumpang": ("inspeksi", 1, "penumpang", -2),
+    "led.pak": ("ledakan", 1, "pak", -2),
+    "led.celana": ("ledakan", 1, "celana", -2),
     "xr.dibuka": ("xray", 1, "dibuka", -2),
     "ins.kenapa": ("inspeksi", 0, "kenapa", -2),
     "ins.berbulu": ("inspeksi", 0, "berbulu", -3),
@@ -79,7 +85,7 @@ EVENTS = {
     "tw.ilmuwan": ("twist", 0, "ilmuwan", -2),
 }
 
-HIGHLIGHTS = {"kaus", "bergerak", "tiga", "santai", "terlalu", "ratusan", "aneh", "dibuka", "berbulu", "ribu", "tarantula", "hidup", "ikut", "diduga", "satwa", "dilindungi", "belum", "ilmuwan"}
+HIGHLIGHTS = {"kaus", "bergerak", "tiga", "santai", "terlalu", "ratusan", "aneh", "dibuka", "berbulu", "ribu", "tarantula", "hidup", "ikut", "diduga", "satwa", "dilindungi", "belum", "ilmuwan", "berat", "jalan", "penumpang", "gelap", "celana"}
 
 
 # ------------------------------------------------------------------ SFX khusus cerita ini
@@ -288,6 +294,7 @@ def main():
     put(sfx, AWAN.sfx_steps(4, 0.32, 21), S["antrean"] + 0.1, 0.25)
     put(sfx, E.sfx_tinkle(4, 22), EV["ant.santai"] + 0.1, 0.30)
     put(sfx, E.sfx_boing(300, 0.3), EV["ant.terlalu"] + 0.4, 0.22)
+    put(sfx, E.sfx_thump(23) if hasattr(E, "sfx_thump") else E.sfx_slam(23), EV["ant.koper"], 0.30)
 
     # 3 X-RAY: pindai, bip bertubi, langkah petugas
     put(sfx, E.sfx_xray(), EV["xr.layar"] - 0.1, 0.40)
@@ -295,18 +302,22 @@ def main():
         put(sfx, E.sfx_beep(1320 + 220 * i, 0.08), EV["xr.ratusan"] + 0.12 * i, 0.22)
     put(sfx, sfx_alarm(0.9), EV["xr.aneh"] + 0.2, 0.18)
     put(sfx, AWAN.sfx_steps(5, 0.24, 31), EV["xr.pak"] - 0.2, 0.32)
+    put(sfx, E.sfx_boing(260, 0.4), EV["xr.jalan"] + 0.3, 0.22)
 
     # 4 INSPEKSI: klik kunci, ritsleting, kain ditarik, derap halus
     put(sfx, SBY.sfx_click_lock(), S["inspeksi"] + 0.05, 0.40)
     put(sfx, sfx_zip(41), S["inspeksi"] + 0.30, 0.45)
     put(sfx, E.sfx_rustle(0.8, 42), EV["ins.kenapa"] + 0.1, 0.35)
     put(sfx, sfx_scuttle(1.0, 40, 43), EV["ins.berbulu"] + 0.2, 0.45)
+    put(sfx, sfx_scuttle(1.6, 90, 44), EV["ins.penumpang"], 0.40)
 
     # 5 LEDAKAN: hentakan, ribuan kaki, teriakan, boing lompat
     put(sfx, SBY.boom(51, 0.30), EV["led.isinya"] - 0.05, 0.30)
     put(sfx, sfx_scuttle(END["ledakan"] - EV["led.ribu"] + 0.3, 260, 52), EV["led.ribu"] - 0.1, 0.55)
     put(sfx, SBY.crowd_shout(53), EV["led.tarantula"] + 0.2, 0.35)
     put(sfx, E.sfx_boing(520, 0.4), EV["led.tarantula"] + 0.35, 0.30)
+    put(sfx, E.sfx_whiz(54), EV["led.celana"] - 0.1, 0.30)
+    put(sfx, E.sfx_boing(700, 0.5), EV["led.celana"] + 0.4, 0.35)
 
     # 6 TANGKAP: peluit/hentak, borgol klik, cap
     put(sfx, E.sfx_slam(61), EV["tk.kalian"] - 0.05, 0.30)

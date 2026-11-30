@@ -34,6 +34,7 @@ const talk = (s: Sc, li: number, f: number) => visemeAt(f, LINES[s][li]?.words ?
 const DALAM: CineLook = { exposure: 1.0, env: 0.7, ao: 3.0, aoRadius: 1.0, bloom: 0.5 };
 const TEGANG: CineLook = { exposure: 0.95, env: 0.5, ao: 3.2, aoRadius: 0.9, bloom: 0.6 };
 const dof = (g: CineLook, f: V3, range = 0.8, blur = 3): CineLook => ({ ...g, dof: { focus: f, range, blur } });
+const USE_LM = false; // true setelah bake selesai
 const LM_I: Record<Lat, number> = { L1: 1.5, L2: 1.4, L3: 1.4, L4: 1.4, L5: 1.5 };
 const H = { rosa: 2.2, luis: 2.3, op: 2.2, a: 2.1, b: 2.3, c: 2.4, nen: 2.1 };
 const ROSA_G: BlobParams = { ...ROSA, gloves: "#5ab0e8" };
@@ -69,7 +70,7 @@ const SceneRunner: React.FC<{ shots: Shot[] }> = ({ shots }) => {
   return (
     <AbsoluteFill>
       <CineStage key={i} cam={cam} glb="models/tarantula.glb" visible={(n) => n.startsWith(NODE[s.lat]) || n.startsWith("Langit")} focus={bl(c.l[0], c.l[1], 0, ox)} preset={s.preset} pts={pts} interior
-        lightmaps={[{ prefix: NODE[s.lat], url: `models/tarantula_lm_${s.lat}.png`, intensity: LM_I[s.lat] }]} hemiScale={0.55}
+        lightmaps={USE_LM ? [{ prefix: NODE[s.lat], url: `models/tarantula_lm_${s.lat}.png`, intensity: LM_I[s.lat] }] : []} hemiScale={0.55}
         look={{ ...g, dof: g.dof ? { ...g.dof, focus: bl(g.dof.focus[0], g.dof.focus[1], g.dof.focus[2], ox) } : undefined }}>
         {actors.map((a, j) => {
           const pos = bl(a.at[0], a.at[1], a.at[2], ox);
@@ -143,7 +144,7 @@ const XrayScreen: React.FC<{ f: number; len: number }> = ({ f, len }) => {
           );
         })}
         <rect x="150" y={560 + scan * 748} width="780" height="12" fill="#7af0ff" opacity="0.85" />
-        {f > len * 0.55 && f % 10 < 6 && <text x="540" y="1420" textAnchor="middle" fontFamily="Anton, Impact, sans-serif" fontSize="86" fill="#ff5a4a" stroke="#0a1428" strokeWidth="8" paintOrder="stroke">ORGÁNICO ?</text>}
+        {f > len * 0.55 && f % 10 < 6 && <text x="540" y="390" textAnchor="middle" fontFamily="Anton, Impact, sans-serif" fontSize="86" fill="#ff5a4a" stroke="#0a1428" strokeWidth="8" paintOrder="stroke">ORGÁNICO ?</text>}
         <text x="100" y="500" fontFamily="Inter, sans-serif" fontWeight="800" fontSize="40" fill="#6ac0ff">ESCÁNER 02 · LIM → FRA</text>
       </svg>
     </AbsoluteFill>
@@ -194,8 +195,8 @@ const shotsHook = (): Shot[] => {
   return [
     { to: t1, lat: "L2", preset: "tegang", gaya: dof(TEGANG, [-3.6, 1.5, 0.9], 0.7, 4), a: { p: [-5.3, 1.42, 0.98], l: [-3.4, 1.5, 0.92], fov: 34, r: -3 }, b: { p: [-4.5, 1.42, 0.96], l: [-3.4, 1.5, 0.92], fov: 31, r: -4 },
       fx: macro, overlay: (f) => <TitleHook f={f} to={t2} /> },
-    { to: t2, lat: "L2", preset: "tegang", gaya: TEGANG, pts: [[2.2, -0.3, 1.4, 6]], a: { p: [3.4, 0.7, 1.6], l: [2.15, -0.9, 1.5], fov: 40, r: 2 }, b: { p: [3.15, 0.35, 1.58], l: [2.15, -0.9, 1.55], fov: 35, r: 4 },
-      actors: (f) => [{ p: op(f, { turn: -0.35 }), at: [2.15, -0.9, 0], h: H.op }], overlay: (f) => <TitleHook f={f} to={t2} /> },
+    { to: t2, lat: "L2", preset: "tegang", gaya: TEGANG, pts: [[2.2, -0.3, 1.4, 6]], a: { p: [4.0, -2.2, 1.65], l: [2.15, -0.75, 1.5], fov: 40, r: 2 }, b: { p: [3.7, -1.95, 1.6], l: [2.15, -0.75, 1.55], fov: 38, r: 4 },
+      actors: (f) => [{ p: op(f, { turn: 0.35 }), at: [2.15, -0.9, 0], h: H.op }], overlay: (f) => <TitleHook f={f} to={t2} /> },
     { to: d, lat: "L2", preset: "tegang", gaya: TEGANG, pts: [[2.2, -0.3, 1.4, 6]], a: { p: [5.4, -4.8, 2.4], l: [0.3, 0.6, 1.0], fov: 46, r: 0 }, b: { p: [6.2, -6.0, 2.9], l: [0.0, 0.8, 1.0], fov: 48, r: 2 },
       actors: (f) => [{ p: op(f, { turn: -0.5, armL: [-170, 0], armR: [170, 0], emote: "sweat", emoteT: clamp01((f - t2) / 20) }), at: [2.15, -0.9, 0], h: H.op }],
       fx: (f, ox) => <>{at(-1.2 + 0.004 * f, 1.5, 0.72, ox, <OpenSuitcase s={1.0} open={0.25} col="#2a4a8a" />)}</> },
@@ -205,8 +206,9 @@ const shotsHook = (): Shot[] => {
 /* ================================================================== 2 ANTREAN (check-in) */
 const shotsAntrean = (): Shot[] => {
   const d = D("antrean");
-  const t1 = Math.round(d * 0.4), t2 = Math.round(d * 0.7);
   const santai = EV["ant.santai"], terlalu = EV["ant.terlalu"];
+  const l1 = LINES.antrean[1];
+  const t1 = Math.round(santai - 8), t2 = Math.round(terlalu - 4), t3 = Math.max(t2 + 40, l1.from - 2);
   const A = (f: number, x: Partial<BlobParams> = {}): BlobParams => ({ ...TURIS_A, ...life(f, 1), expr: f > santai ? "licik" : "senang", turn: 0.35, armR: f > santai ? [100, -60] : [15, 20],
     emote: f > santai ? "sparkle" : "none", emoteT: (f - santai) / 20, ...x });
   const B = (f: number, x: Partial<BlobParams> = {}): BlobParams => ({ ...TURIS_B, ...life(f, 2), expr: "takut", turn: 0.4, emote: "sweat", emoteT: 0.3 + ((f * 0.02) % 0.7), look: f > terlalu ? 0.8 : -0.2, ...x });
@@ -217,8 +219,17 @@ const shotsAntrean = (): Shot[] => {
         { p: { ...PENUMPANG, ...life(f, 5), turn: -0.3 }, at: [1.0, 0.9, 0], h: H.nen }] },
     { to: t2, lat: "L1", preset: "siang", gaya: dof(DALAM, [-1.2, 1.1, 1.5], 1.0, 3), fg: "post", fgSide: -1, a: { p: [-0.1, -1.1, 0.85], l: [-1.45, 1.1, 1.5], fov: 42, r: -4 }, b: { p: [-0.6, -1.25, 0.9], l: [-1.45, 1.1, 1.5], fov: 42, r: -3 },
       actors: (f) => [{ p: A(f), at: [-1.2, 1.1, 0], h: H.a }, { p: B(f), at: [-2.4, 1.7, 0], h: H.b }] },
-    { to: d, lat: "L1", preset: "siang", gaya: dof(DALAM, [-2.3, 1.1, 1.6], 0.6, 4), a: { p: [-1.5, -0.9, 1.65], l: [-2.3, 1.1, 1.6], fov: 34, r: 2 }, b: { p: [-1.65, -0.55, 1.65], l: [-2.3, 1.1, 1.62], fov: 31, r: 3 },
+    { to: t3, lat: "L1", preset: "siang", gaya: dof(DALAM, [-2.3, 1.1, 1.6], 0.6, 4), a: { p: [-1.5, -0.9, 1.65], l: [-2.3, 1.1, 1.6], fov: 34, r: 2 }, b: { p: [-1.65, -0.55, 1.65], l: [-2.3, 1.1, 1.62], fov: 31, r: 3 },
       actors: (f) => [{ p: B(f, { squash: pop(f, terlalu), headTilt: 3 * Math.sin(f * 0.3) }), at: [-2.3, 1.1, 0], h: H.b }, { p: A(f), at: [-1.1, 1.3, 0], h: H.a }] },
+    // koper berat: C mengangkat koper dari lantai ke timbangan, badan tertekan, keringat
+    { to: d, lat: "L1", preset: "siang", gaya: dof(DALAM, [-2.6, 0.3, 1.0], 1.0, 3), fg: "post", fgSide: 1, a: { p: [-1.0, -2.6, 1.0], l: [-2.6, 0.3, 1.0], fov: 44, r: 3 }, b: { p: [-1.4, -2.3, 0.8], l: [-2.6, 0.3, 1.1], fov: 42, r: 4 },
+      actors: (f) => {
+        const lift = easeIO(f, t3 + 6, t3 + 30);
+        return [{ p: { ...TURIS_C, ...life(f, 3), expr: "meringis", turn: 0.35, armL: [-25 + 10 * lift, -10], armR: [25 - 10 * lift, 10], squash: 0.07 * lift + 0.025 * Math.sin(f * 0.9) * lift, emote: "sweat", emoteT: (f - t3) / 20 }, at: [-2.6, 0.3, 0], h: H.c },
+          { p: B(f), at: [-2.0, 1.4, 0], h: H.b }];
+      },
+      fx: (f, ox) => { const lift = easeIO(f, t3 + 6, t3 + 30); return at(-2.6, 0.0, 0.05 + 0.45 * lift + 0.02 * Math.sin(f * 0.9) * lift, ox, <OpenSuitcase s={0.75} open={0} col="#2a4a8a" socks={0} />, [0, 0.3, 0.05 * Math.sin(f * 0.7)]); },
+      overlay: (f) => <Label text="CUMA KAUS KAKI?" f={f} at={EV["ant.kaus"]} y={480} color="#fff" /> },
   ];
 };
 
@@ -226,14 +237,16 @@ const shotsAntrean = (): Shot[] => {
 const shotsXray = (): Shot[] => {
   const d = D("xray");
   const ln1 = LINES.xray[1];
-  const t1 = Math.max(60, ln1.from - 4), t2 = Math.min(d - 45, ln1.to + 10);
+  const ln2 = LINES.xray[2];
+  const t1 = Math.max(60, ln1.from - 4), t2 = Math.min(d - 40, ln2.to + 8);
   const rosa = (f: number, x: Partial<BlobParams> = {}): BlobParams => ({ ...ROSA, ...life(f, 6), expr: f > ln1.from ? "marah" : "datar", viseme: talk("xray", 1, f), turn: 0.35,
     armR: f > ln1.from + 6 ? [-120 + 8 * Math.sin(f * 0.4), 0] : [20, 30], ...x });
-  const luis = (f: number, x: Partial<BlobParams> = {}): BlobParams => ({ ...LUIS, ...life(f, 7), expr: f > EV["xr.dibuka"] ? "kaget" : "datar", squash: pop(f, EV["xr.dibuka"]), turn: -0.35, ...x });
+  const luis = (f: number, x: Partial<BlobParams> = {}): BlobParams => ({ ...LUIS, ...life(f, 7), expr: f > ln2.from ? "takut" : f > EV["xr.dibuka"] ? "kaget" : "datar", squash: pop(f, EV["xr.dibuka"]), turn: -0.35,
+    viseme: talk("xray", 2, f), emote: f > ln2.from ? "question" : "none", emoteT: (f - ln2.from) / 15, headTilt: f > ln2.from ? 8 : 0, ...x });
   return [
     { to: t1, lat: "L2", preset: "tegang", gaya: TEGANG, a: { p: [0, -3, 1.5], l: [0, 1, 1.5], fov: 50 }, b: { p: [0, -3, 1.5], l: [0, 1, 1.5], fov: 50 }, flat: (f) => <XrayScreen f={f} len={t1} />,
       overlay: (f) => <Label text="RATUSAN?!" f={f} at={EV["xr.ratusan"]} y={1560} color="#ff8a3a" /> },
-    { to: t2, lat: "L2", preset: "tegang", gaya: dof(TEGANG, [1.4, -0.9, 1.6], 1.2, 3), pts: [[2.2, -0.3, 1.4, 6]], a: { p: [3.6, -3.6, 1.55], l: [1.3, -0.8, 1.45], fov: 44, r: 3 }, b: { p: [3.2, -3.1, 1.6], l: [1.25, -0.8, 1.5], fov: 41, r: 4 },
+    { to: t2, lat: "L2", preset: "tegang", gaya: dof(TEGANG, [1.4, -0.9, 1.6], 1.2, 3), pts: [[2.2, -0.3, 1.4, 6]], a: { p: [3.2, -4.4, 1.75], l: [1.3, -0.4, 1.4], fov: 50, r: 3 }, b: { p: [2.9, -4.0, 1.75], l: [1.3, -0.4, 1.45], fov: 48, r: 4 },
       actors: (f) => [{ p: rosa(f), at: [0.7, -0.6, 0], h: H.rosa }, { p: luis(f, { turn: -0.5 }), at: [1.9, -0.2, 0], h: H.luis }, { p: { ...OPERATOR, ...life(f, 4), expr: "takut", turn: -0.4 }, at: [2.5, 0.4, 0], h: H.op }] },
     { to: d, lat: "L2", preset: "tegang", gaya: TEGANG, fg: "edge", fgSide: 1, a: { p: [0.6, -4.9, 1.25], l: [-0.1, -0.8, 1.15], fov: 44, r: 0 }, b: { p: [-0.6, -4.9, 1.25], l: [-1.3, -0.8, 1.15], fov: 44, r: 0 },
       actors: (f) => {
@@ -249,7 +262,8 @@ const shotsXray = (): Shot[] => {
 const shotsInspeksi = (): Shot[] => {
   const d = D("inspeksi");
   const berbulu = EV["ins.berbulu"];
-  const t1 = Math.round(d * 0.3), t2 = Math.max(t1 + 30, berbulu + 4);
+  const l1 = LINES.inspeksi[1];
+  const t1 = Math.round(Math.max(30, LINES.inspeksi[0].from + 2)), t2 = Math.max(t1 + 30, berbulu + 4), t3 = Math.max(t2 + 28, l1.from + 6);
   const open = (f: number) => 0.15 + 0.75 * easeIO(f, 4, t1 - 4);
   return [
     { to: t1, lat: "L3", preset: "tegang", gaya: dof(TEGANG, [-0.4, 1.8, 1.2], 1.2, 4), pts: PTS_INS, a: { p: [2.9, -2.9, 2.0], l: [-0.4, 1.7, 1.35], fov: 44, r: 2 }, b: { p: [2.5, -2.3, 1.95], l: [-0.4, 1.7, 1.35], fov: 41, r: 2 },
@@ -258,15 +272,21 @@ const shotsInspeksi = (): Shot[] => {
         { p: { ...LUIS, ...life(f, 7), turn: -0.3, expr: "datar" }, at: [-1.6, 2.4, 0], h: H.luis }],
       fx: (f, ox) => at(0.35, 1.2, 0.91, ox, <OpenSuitcase s={0.8} open={open(f)} />) },
     { to: t2, lat: "L3", preset: "tegang", gaya: TEGANG, a: { p: [0, 0, 1], l: [0, 1, 1], fov: 50 }, b: { p: [0, 0, 1], l: [0, 1, 1], fov: 50 }, flat: (f) => <SockInsert f={f} len={t2 - t1} /> },
-    { to: d, lat: "L3", preset: "tegang", gaya: dof(TEGANG, [-0.45, 1.95, 1.75], 0.6, 4), pts: PTS_INS, a: { p: [-0.1, -0.5, 1.75], l: [-0.45, 1.95, 1.7], fov: 36, r: -2 }, b: { p: [-0.2, -0.15, 1.75], l: [-0.45, 1.95, 1.72], fov: 33, r: -4 },
+    { to: t3, lat: "L3", preset: "tegang", gaya: dof(TEGANG, [-0.45, 1.95, 1.75], 0.6, 4), pts: PTS_INS, a: { p: [-0.1, -0.5, 1.75], l: [-0.45, 1.95, 1.7], fov: 36, r: -2 }, b: { p: [-0.2, -0.15, 1.75], l: [-0.45, 1.95, 1.72], fov: 33, r: -4 },
       actors: (f) => [{ p: { ...ROSA_G, ...life(f, 6), expr: "meringis", viseme: talk("inspeksi", 0, f), turn: 0.15, emote: "question", emoteT: (f - t2) / 15, headTilt: -6, squash: pop(f, t2 + 2) }, at: [-0.45, 1.95, 0], h: H.rosa }] },
+    // koper penuh kaus kaki yang semuanya menggeliat (sudut tinggi, crane turun)
+    { to: d, lat: "L3", preset: "tegang", gaya: dof(TEGANG, [0.35, 1.2, 1.0], 0.6, 4), pts: PTS_INS, a: { p: [0.6, 0.2, 2.6], l: [0.35, 1.25, 0.95], fov: 40, r: -2 }, b: { p: [0.5, 0.45, 2.15], l: [0.35, 1.25, 0.95], fov: 38, r: -4 },
+      fx: (f, ox) => <>{at(0.35, 1.2, 0.91, ox, <OpenSuitcase s={0.8} open={0.95} />)}
+        {Array.from({ length: 6 }).map((_, i) => at(0.05 + (i % 3) * 0.3, 1.05 + Math.floor(i / 3) * 0.28, 1.02, ox, <Sock s={0.7} wiggle={0.5 * Math.sin(f * 0.6 + i * 1.3)} />, [Math.PI / 2, 0, 0.3 * Math.sin(f * 0.4 + i)]))}</>,
+      overlay: (f) => <Label text="PENUMPANG GELAP" f={f} at={EV["ins.penumpang"]} y={440} color="#ff8a3a" /> },
   ];
 };
 
 /* ================================================================== 5 LEDAKAN (penampang → kekacauan → makro lantai) */
 const shotsLedakan = (): Shot[] => {
   const d = D("ledakan");
-  const t1 = Math.max(40, EV["led.ribu"] + 6), t2 = Math.round(t1 + (d - t1) * 0.6);
+  const l1 = LINES.ledakan[1], celana = EV["led.celana"];
+  const t1 = Math.max(40, EV["led.ribu"] + 6), t2 = Math.max(t1 + 40, l1.from - 2), t3 = Math.max(t2 + 30, celana + 6);
   const swarm = (f: number, ox: number) => <>{Array.from({ length: 22 }).map((_, i) => at(-2.0 + ((i * 1.37 + f * 0.01 * ((i % 3) - 1)) % 4.0), 0.95, 0.6 + ((i * 0.53) % 2.2), ox,
     <Tarantula s={2.0} walk={i * 0.3 + f * 0.1} col={["#4a3222", "#2a2420", "#6a3a2a", "#3a3a5a"][i % 4]} />, [Math.PI / 2 - 0.3, (i * 0.9) % 6.2, 0]))}</>;
   return [
@@ -281,9 +301,19 @@ const shotsLedakan = (): Shot[] => {
       },
       fx: (f, ox) => <>{at(0, 1.2, 0.91, ox, <OpenSuitcase s={1.0} open={1} />, [0, 0.2, 0])}{at(0, 1.2, 0.95, ox, <Swarm n={26} k={clamp01((f - t1) / 30)} radius={1.1} t={f * 0.02} s={1.3} />)}
         {at(0, 0.6, 0.0, ox, <Swarm n={18} k={clamp01((f - t1 - 8) / 30)} radius={1.8} t={f * 0.02 + 0.3} seed={4} s={1.3} />)}</> },
-    { to: d, lat: "L3", preset: "tegang", gaya: dof(TEGANG, [0.5, -0.5, 0.05], 0.4, 5), pts: PTS_INS, a: { p: [0.65, -1.2, 0.2], l: [0.6, 2.0, 1.0], fov: 56, r: -3 }, b: { p: [0.6, -1.6, 0.22], l: [0.6, 2.0, 1.05], fov: 56, r: -3 },
-      actors: (f) => [{ p: { ...LUIS, expr: "takut", turn: -0.3, emote: "sweat", emoteT: 0.6, squash: 0.03 * Math.sin(f * 1.3) }, at: [1.0, 2.4, 0], h: H.luis }],
-      fx: (f, ox) => at(0.5, -0.5 - 0.006 * (f - t2), 0.0, ox, <Tarantula s={1.6} walk={f * 0.12} />, [0, -Math.PI / 2, 0]) },
+    { to: t3, lat: "L3", preset: "tegang", gaya: dof(TEGANG, [0.5, -0.5, 0.05], 0.4, 5), pts: PTS_INS, a: { p: [0.65, -1.4, 0.2], l: [0.9, 1.6, 1.0], fov: 56, r: -3 }, b: { p: [0.6, -1.8, 0.22], l: [0.9, 1.6, 1.05], fov: 56, r: -3 },
+      actors: (f) => [{ p: { ...LUIS, expr: "takut", turn: -0.3, emote: "sweat", emoteT: 0.6, squash: 0.03 * Math.sin(f * 1.3) }, at: [1.3, 1.6, 0], h: H.luis }],
+      fx: (f, ox) => at(0.5 + 0.012 * (f - t2), -0.5 + 0.03 * (f - t2), 0.0, ox, <Tarantula s={1.6} walk={f * 0.12} />, [0, -Math.PI / 2 + 0.4, 0]) },
+    // Luis melompat-lompat memegangi celana (sudut rendah, kamera bergoyang)
+    { to: d, lat: "L3", preset: "tegang", gaya: TEGANG, shake: 0.8, pts: PTS_INS, a: { p: [2.4, -3.6, 0.7], l: [1.2, -0.7, 1.4], fov: 50, r: -5 }, b: { p: [2.6, -3.9, 0.8], l: [1.2, -0.7, 1.5], fov: 52, r: 4 },
+      actors: (f) => {
+        const j1 = jumpArc(f, t3 + 2, 14), j2 = jumpArc(f, t3 + 20, 14);
+        const up = Math.max(j1.up, j2.up);
+        return [{ p: { ...LUIS, expr: "kaget", mouthOpen: 1, armL: [-30, -110], armR: [30, 110], legL: [-25, 20 * up], legR: [25, -20 * up], ground: true, bob: 200 * up, squash: j1.squash + j2.squash, emote: "sweat", emoteT: 0.6 }, at: [1.4, -0.7, 0], h: H.luis },
+          { p: { ...ROSA_G, expr: "meringis", turn: 0.4, viseme: talk("ledakan", 1, f), armR: [-120, 0] }, at: [0.1, 0.1, 0], h: H.rosa }];
+      },
+      fx: (f, ox) => at(0, 1.2, 0.95, ox, <Swarm n={20} k={1} radius={1.3} t={f * 0.02} s={1.3} />),
+      overlay: (f) => <Label text="CELANA?!" f={f} at={celana} y={460} /> },
   ];
 };
 

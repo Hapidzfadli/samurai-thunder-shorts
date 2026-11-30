@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Audio, Freeze, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
 import timing from "./tarantula_timing.json";
 import { TA_ORDER, TA_SCENES, TOTAL_FRAMES_TARANTULA, TaCaptions } from "./scenesTarantula";
 import { Watermark } from "./Watermark";
@@ -39,6 +39,8 @@ export const Tarantula: React.FC<{ withAudio?: boolean }> = ({ withAudio = true 
 export const TA_PICKS: number[] = (() => {
   const out: number[] = [];
   const total = TOTAL_FRAMES_TA;
+  const CEK: number[] = []; // isi untuk cek ulang frame tertentu
+  if (CEK.length) return CEK;
   for (let f = 4; f < total; f += 36) out.push(f);
   return out;
 })();
@@ -46,9 +48,11 @@ export const PratinjauVideoTarantula: React.FC = () => {
   const i = useCurrentFrame();
   const pick = TA_PICKS[Math.min(i, TA_PICKS.length - 1)];
   return (
-    <Freeze frame={pick} key={pick}>
-      <Tarantula withAudio={false} />
+    <AbsoluteFill key={pick}>
+      <Sequence from={i - pick}>
+        <Tarantula withAudio={false} />
+      </Sequence>
       <div style={{ position: "absolute", top: 20, left: 20, fontFamily: "Inter, sans-serif", fontSize: 40, fontWeight: 900, color: "#0f0", textShadow: "0 2px 4px #000" }}>f{pick}</div>
-    </Freeze>
+    </AbsoluteFill>
   );
 };
