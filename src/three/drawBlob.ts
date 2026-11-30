@@ -217,7 +217,11 @@ export function blobHead(c: CanvasRenderingContext2D, p: BlobParams, cx: number,
     c.closePath();
     c.fill();
     if (p.view === "back") c.fillRect(cx - W * 1.4, cy - H * 1.4, W * 2.8, H * 2.0);
-    if (p.view === "side") c.fillRect(cx - W * 1.4, cy - H * 1.4, W * 1.05, H * 1.75);
+    if (p.view === "side") {
+      c.beginPath();
+      c.ellipse(cx - W * 0.62, cy - H * 0.3, W * 0.72, H * 0.95, -0.25, 0, Math.PI * 2);
+      c.fill();
+    }
     c.restore();
     // garis tepi rambut
     c.save();
@@ -258,8 +262,9 @@ export function blobHead(c: CanvasRenderingContext2D, p: BlobParams, cx: number,
   const view = p.view ?? "front";
   c.save();
   if (view === "back") c.globalAlpha = 0;
-  const fsh = view === "side" ? W * 0.45 : (p.turn ?? 0) * W * 0.32;
-  const fsc = view === "side" ? 0.55 : 1 - Math.abs(p.turn ?? 0) * 0.3;
+  const fsh = view === "side" ? W * 0.16 : (p.turn ?? 0) * W * 0.32;
+  const fsc = view === "side" ? 0.9 : 1 - Math.abs(p.turn ?? 0) * 0.3;
+  const SIDES = view === "side" ? [1] : [-1, 1]; // profil: hanya mata/alis sisi dekat
   c.translate(cx + fsh, 0);
   c.scale(fsc, 1);
   c.translate(-cx, 0);
@@ -269,7 +274,7 @@ export function blobHead(c: CanvasRenderingContext2D, p: BlobParams, cx: number,
   c.scale(FK, FK);
   c.translate(-cx, -(cy + H * 0.2));
   const ex = p.expr ?? "datar";
-  const eyeY = cy + H * 0.05;
+  const eyeY = cy + H * 0.17;
   const sp = W * 0.36;
   c.save();
   c.fillStyle = INK;
@@ -287,7 +292,7 @@ export function blobHead(c: CanvasRenderingContext2D, p: BlobParams, cx: number,
   const look = (p.look ?? 0) * 6 + (ex === "licik" ? 5 : 0);
   // --- mata almond + kelopak (kelopak menentukan ekspresi) ---
   if (p.glasses !== "sun") {
-    for (const s of [-1, 1]) {
+    for (const s of SIDES) {
       const x = cx + s * sp;
       if (ex === "senang" && !p.blink) {
         c.lineWidth = 7;
@@ -339,7 +344,7 @@ export function blobHead(c: CanvasRenderingContext2D, p: BlobParams, cx: number,
     }
   } else {
     // kacamata aviator: lensa tetes, gradien senja, pantulan bergaris, bingkai emas
-    for (const s of [-1, 1]) {
+    for (const s of SIDES) {
       const x = cx + s * sp;
       const lens = new Path2D();
       lens.moveTo(x - s * 30, eyeY - 14);
@@ -377,7 +382,7 @@ export function blobHead(c: CanvasRenderingContext2D, p: BlobParams, cx: number,
     c.stroke();
   }
   // --- alis tebal, melengkung, bisa asimetris ---
-  for (const s of [-1, 1]) {
+  for (const s of SIDES) {
     const x = cx + s * sp;
     let a = 0;
     let dy = 0;
@@ -406,7 +411,7 @@ export function blobHead(c: CanvasRenderingContext2D, p: BlobParams, cx: number,
   if (p.glasses === "round") {
     c.lineWidth = 4;
     c.strokeStyle = INK;
-    for (const s of [-1, 1]) {
+    for (const s of SIDES) {
       c.beginPath();
       c.arc(cx + s * sp, eyeY, 25, 0, Math.PI * 2);
       c.stroke();
@@ -416,7 +421,7 @@ export function blobHead(c: CanvasRenderingContext2D, p: BlobParams, cx: number,
     c.save();
     c.globalAlpha = Math.min(1, p.blush ?? 0) * 0.55;
     c.fillStyle = "#f08a8a";
-    for (const s of [-1, 1]) {
+    for (const s of SIDES) {
       c.beginPath();
       c.ellipse(cx + s * sp * 1.08, eyeY + 30, 17, 10, 0, 0, Math.PI * 2);
       c.fill();
@@ -424,7 +429,7 @@ export function blobHead(c: CanvasRenderingContext2D, p: BlobParams, cx: number,
     c.restore();
   }
   // --- mulut: bibir, rongga merah, gigi atas, lidah ---
-  const my = cy + H * 0.5;
+  const my = cy + H * 0.53;
   const mo = p.mouthOpen ?? 0;
   const mouthIn = (path: Path2D, teethY: number, tongueY: number, w: number) => {
     c.fillStyle = RED;
@@ -541,15 +546,15 @@ export function blobHead(c: CanvasRenderingContext2D, p: BlobParams, cx: number,
     // kumis lebat bergelombang + sorot
     const mc = p.hat === "police" ? "#3a2a22" : p.hairColor ?? INK;
     const mu = new Path2D();
-    mu.moveTo(cx, my - 26);
-    mu.bezierCurveTo(cx - 22, my - 34, cx - 50, my - 26, cx - 54, my - 4);
-    mu.quadraticCurveTo(cx - 44, my - 10, cx - 36, my - 8);
-    mu.quadraticCurveTo(cx - 26, my - 14, cx - 16, my - 10);
-    mu.quadraticCurveTo(cx - 6, my - 14, cx, my - 12);
-    mu.quadraticCurveTo(cx + 6, my - 14, cx + 16, my - 10);
-    mu.quadraticCurveTo(cx + 26, my - 14, cx + 36, my - 8);
-    mu.quadraticCurveTo(cx + 44, my - 10, cx + 54, my - 4);
-    mu.bezierCurveTo(cx + 50, my - 26, cx + 22, my - 34, cx, my - 26);
+    mu.moveTo(cx, my + 3 - 26);
+    mu.bezierCurveTo(cx - 22, my + 3 - 34, cx - 50, my + 3 - 26, cx - 54, my + 3 - 4);
+    mu.quadraticCurveTo(cx - 44, my + 3 - 10, cx - 36, my + 3 - 8);
+    mu.quadraticCurveTo(cx - 26, my + 3 - 14, cx - 16, my + 3 - 10);
+    mu.quadraticCurveTo(cx - 6, my + 3 - 14, cx, my + 3 - 12);
+    mu.quadraticCurveTo(cx + 6, my + 3 - 14, cx + 16, my + 3 - 10);
+    mu.quadraticCurveTo(cx + 26, my + 3 - 14, cx + 36, my + 3 - 8);
+    mu.quadraticCurveTo(cx + 44, my + 3 - 10, cx + 54, my + 3 - 4);
+    mu.bezierCurveTo(cx + 50, my + 3 - 26, cx + 22, my + 3 - 34, cx, my + 3 - 26);
     mu.closePath();
     c.fillStyle = mc;
     c.fill(mu);
@@ -560,8 +565,8 @@ export function blobHead(c: CanvasRenderingContext2D, p: BlobParams, cx: number,
     c.lineWidth = 3;
     for (const d of [-30, -14, 14, 30]) {
       c.beginPath();
-      c.moveTo(cx + d, my - 24);
-      c.lineTo(cx + d * 1.15, my - 14);
+      c.moveTo(cx + d, my + 3 - 24);
+      c.lineTo(cx + d * 1.15, my + 3 - 14);
       c.stroke();
     }
   }
@@ -581,10 +586,15 @@ export function blobHead(c: CanvasRenderingContext2D, p: BlobParams, cx: number,
   if (view === "side") {
     // telinga
     const ear = new Path2D();
-    ear.ellipse(cx - W * 0.2, cy + H * 0.12, 14, 20, 0, 0, Math.PI * 2);
+    ear.ellipse(cx - W * 0.2, cy + H * 0.32, 9, 13, 0, 0, Math.PI * 2);
     c.fillStyle = p.skin ?? "#f7f4ee";
     c.fill(ear);
     inkStroke(c, ear, 4);
+    c.strokeStyle = INK;
+    c.lineWidth = 3;
+    c.beginPath();
+    c.arc(cx - W * 0.2 + 2, cy + H * 0.32, 5, Math.PI * 0.6, Math.PI * 1.5);
+    c.stroke();
   }
 
   if (p.beard && view !== "back") {
