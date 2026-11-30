@@ -34,7 +34,7 @@ const talk = (s: Sc, li: number, f: number) => visemeAt(f, LINES[s][li]?.words ?
 const DALAM: CineLook = { exposure: 1.0, env: 0.7, ao: 3.0, aoRadius: 1.0, bloom: 0.5 };
 const TEGANG: CineLook = { exposure: 0.95, env: 0.5, ao: 3.2, aoRadius: 0.9, bloom: 0.6 };
 const dof = (g: CineLook, f: V3, range = 0.8, blur = 3): CineLook => ({ ...g, dof: { focus: f, range, blur } });
-const USE_LM = false; // true setelah bake selesai
+const USE_LM = true; // true setelah bake selesai
 const LM_I: Record<Lat, number> = { L1: 1.5, L2: 1.4, L3: 1.4, L4: 1.4, L5: 1.5 };
 const H = { rosa: 2.2, luis: 2.3, op: 2.2, a: 2.1, b: 2.3, c: 2.4, nen: 2.1 };
 const ROSA_G: BlobParams = { ...ROSA, gloves: "#5ab0e8" };
