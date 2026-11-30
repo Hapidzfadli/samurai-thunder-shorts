@@ -23,6 +23,11 @@
     "narasi",
     "Koper mereka berat sekali. Katanya, cuma berisi kaus kaki.",
     "dodi"
+   ],
+   [
+    "santai",
+    "Kaus kaki tebal, Pak. Di Jerman kan dingin!",
+    "dodi"
    ]
   ]
  },
@@ -60,6 +65,16 @@
     "narasi",
     "Ternyata setiap kaus kaki menyimpan satu penumpang gelap.",
     "dodi"
+   ],
+   [
+    "santai",
+    "Pak Luis, coba pegang yang ini.",
+    "ara"
+   ],
+   [
+    "tegang",
+    "Kenapa harus saya?!",
+    "dodi"
    ]
   ]
  },
@@ -70,6 +85,11 @@
    [
     "tegas",
     "Isinya lebih dari tiga ribu tarantula hidup!",
+    "dodi"
+   ],
+   [
+    "narasi",
+    "Dalam hitungan detik, ruang pemeriksaan berubah jadi kebun binatang.",
     "dodi"
    ],
    [
@@ -92,6 +112,11 @@
     "narasi",
     "Ketiganya diduga menyelundupkan satwa liar yang dilindungi.",
     "dodi"
+   ],
+   [
+    "tegang",
+    "Itu bukan punya saya! Kaus kakinya ikut sendiri!",
+    "dodi"
    ]
   ]
  },
@@ -99,6 +124,11 @@
   "scene": "twist",
   "takes": 3,
   "lines": [
+   [
+    "narasi",
+    "Bayangkan harus menghitung tiga ribu laba-laba, satu per satu.",
+    "dodi"
+   ],
    [
     "bisik",
     "Dan beberapa jenisnya... belum pernah dilihat ilmuwan mana pun.",

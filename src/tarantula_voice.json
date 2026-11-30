@@ -1,6 +1,6 @@
 {
  "fps": 30,
- "totalFrames": 1255,
+ "totalFrames": 1770,
  "scenes": [
   {
    "scene": "hook",
@@ -145,7 +145,7 @@
   {
    "scene": "antrean",
    "from": 151,
-   "to": 374,
+   "to": 449,
    "lines": [
     {
      "style": "narasi",
@@ -180,19 +180,19 @@
        1.78
       ],
       [
-       "santai.",
+       "santai,",
        1.78,
        2.22
       ],
       [
-       "Terlalu",
-       2.5,
-       2.8
+       "terlalu",
+       2.48,
+       2.84
       ],
       [
        "santai.",
-       2.8,
-       3.0
+       2.84,
+       3.02
       ]
      ],
      "from": 151,
@@ -224,18 +224,18 @@
        "to": 204
       },
       {
-       "w": "santai.",
+       "w": "santai,",
        "from": 204,
        "to": 217
       },
       {
-       "w": "Terlalu",
-       "from": 226,
-       "to": 235
+       "w": "terlalu",
+       "from": 225,
+       "to": 236
       },
       {
        "w": "santai.",
-       "from": 235,
+       "from": 236,
        "to": 241
       }
      ]
@@ -244,17 +244,17 @@
      "style": "narasi",
      "voice": "dodi",
      "text": "Koper mereka berat sekali. Katanya, cuma berisi kaus kaki.",
-     "score": 0.989,
+     "score": 0.979,
      "file": "out/voice/tarantula/antrean_1.wav",
      "wordsSec": [
       [
-       "koper",
+       "Kopar",
        0.0,
-       0.3
+       0.34
       ],
       [
        "mereka",
-       0.3,
+       0.34,
        0.56
       ],
       [
@@ -269,17 +269,17 @@
       ],
       [
        "katanya",
-       1.78,
+       1.54,
        2.18
       ],
       [
-       "cuman",
+       "cuma",
        2.18,
-       2.56
+       2.48
       ],
       [
        "berisikau",
-       2.56,
+       2.48,
        3.06
       ],
       [
@@ -292,13 +292,13 @@
      "to": 360,
      "words": [
       {
-       "w": "koper",
+       "w": "Kopar",
        "from": 250,
-       "to": 259
+       "to": 260
       },
       {
        "w": "mereka",
-       "from": 259,
+       "from": 260,
        "to": 266
       },
       {
@@ -313,17 +313,17 @@
       },
       {
        "w": "katanya",
-       "from": 303,
+       "from": 296,
        "to": 315
       },
       {
-       "w": "cuman",
+       "w": "cuma",
        "from": 315,
-       "to": 326
+       "to": 324
       },
       {
        "w": "berisikau",
-       "from": 326,
+       "from": 324,
        "to": 341
       },
       {
@@ -332,13 +332,106 @@
        "to": 353
       }
      ]
+    },
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Kaus kaki tebal, Pak. Di Jerman kan dingin!",
+     "score": 0.985,
+     "file": "out/voice/tarantula/antrean_2.wav",
+     "wordsSec": [
+      [
+       "Kau",
+       0.0,
+       0.14
+      ],
+      [
+       "sekaki",
+       0.14,
+       0.36
+      ],
+      [
+       "tebal,",
+       0.36,
+       0.7
+      ],
+      [
+       "Pak.",
+       0.8,
+       0.88
+      ],
+      [
+       "Di",
+       1.18,
+       1.28
+      ],
+      [
+       "Jerman",
+       1.28,
+       1.58
+      ],
+      [
+       "kan",
+       1.58,
+       1.72
+      ],
+      [
+       "dingin.",
+       1.72,
+       2.08
+      ]
+     ],
+     "from": 368,
+     "to": 435,
+     "words": [
+      {
+       "w": "Kau",
+       "from": 368,
+       "to": 372
+      },
+      {
+       "w": "sekaki",
+       "from": 372,
+       "to": 379
+      },
+      {
+       "w": "tebal,",
+       "from": 379,
+       "to": 389
+      },
+      {
+       "w": "Pak.",
+       "from": 392,
+       "to": 394
+      },
+      {
+       "w": "Di",
+       "from": 403,
+       "to": 406
+      },
+      {
+       "w": "Jerman",
+       "from": 406,
+       "to": 415
+      },
+      {
+       "w": "kan",
+       "from": 415,
+       "to": 419
+      },
+      {
+       "w": "dingin.",
+       "from": 419,
+       "to": 430
+      }
+     ]
     }
    ]
   },
   {
    "scene": "xray",
-   "from": 374,
-   "to": 602,
+   "from": 449,
+   "to": 677,
    "lines": [
     {
      "style": "tegang",
@@ -378,38 +471,38 @@
        2.18
       ]
      ],
-     "from": 374,
-     "to": 443,
+     "from": 449,
+     "to": 518,
      "words": [
       {
        "w": "Di",
-       "from": 374,
-       "to": 379
+       "from": 449,
+       "to": 454
       },
       {
        "w": "layar",
-       "from": 379,
-       "to": 393
+       "from": 454,
+       "to": 468
       },
       {
        "w": "ada",
-       "from": 393,
-       "to": 404
+       "from": 468,
+       "to": 479
       },
       {
        "w": "ratusan",
-       "from": 404,
-       "to": 418
+       "from": 479,
+       "to": 494
       },
       {
        "w": "bentuk",
-       "from": 418,
-       "to": 429
+       "from": 494,
+       "to": 504
       },
       {
        "w": "aneh.",
-       "from": 429,
-       "to": 439
+       "from": 504,
+       "to": 514
       }
      ]
     },
@@ -451,38 +544,38 @@
        2.32
       ]
      ],
-     "from": 451,
-     "to": 528,
+     "from": 526,
+     "to": 603,
      "words": [
       {
        "w": "Pak,",
-       "from": 451,
-       "to": 458
+       "from": 526,
+       "to": 533
       },
       {
        "w": "kopper",
-       "from": 471,
-       "to": 483
+       "from": 546,
+       "to": 558
       },
       {
        "w": "ini",
-       "from": 483,
-       "to": 489
+       "from": 558,
+       "to": 564
       },
       {
        "w": "harus",
-       "from": 489,
-       "to": 497
+       "from": 564,
+       "to": 572
       },
       {
        "w": "dibuka",
-       "from": 497,
-       "to": 508
+       "from": 572,
+       "to": 583
       },
       {
        "w": "sekarang?",
-       "from": 508,
-       "to": 521
+       "from": 583,
+       "to": 596
       }
      ]
     },
@@ -496,21 +589,21 @@
       [
        "kakus",
        0.0,
-       0.2
+       0.22
       ],
       [
        "kaki",
-       0.2,
-       0.42
+       0.22,
+       0.44
       ],
       [
        "bisa",
-       0.42,
-       1.02
+       0.44,
+       1.0
       ],
       [
        "jalan",
-       1.02,
+       1.0,
        1.28
       ],
       [
@@ -519,33 +612,33 @@
        1.48
       ]
      ],
-     "from": 536,
-     "to": 589,
+     "from": 611,
+     "to": 664,
      "words": [
       {
        "w": "kakus",
-       "from": 536,
-       "to": 542
+       "from": 611,
+       "to": 617
       },
       {
        "w": "kaki",
-       "from": 542,
-       "to": 548
+       "from": 617,
+       "to": 624
       },
       {
        "w": "bisa",
-       "from": 548,
-       "to": 566
+       "from": 624,
+       "to": 641
       },
       {
        "w": "jalan",
-       "from": 566,
-       "to": 574
+       "from": 641,
+       "to": 649
       },
       {
        "w": "sendiri",
-       "from": 574,
-       "to": 580
+       "from": 649,
+       "to": 655
       }
      ]
     }
@@ -553,8 +646,8 @@
   },
   {
    "scene": "inspeksi",
-   "from": 602,
-   "to": 779,
+   "from": 677,
+   "to": 970,
    "lines": [
     {
      "style": "bisik",
@@ -576,36 +669,36 @@
       [
        "sekakinya",
        0.54,
-       1.14
+       1.16
       ],
       [
        "berbulu?",
-       1.14,
-       2.18
+       1.16,
+       2.16
       ]
      ],
-     "from": 602,
-     "to": 672,
+     "from": 677,
+     "to": 747,
      "words": [
       {
        "w": "Kenapa",
-       "from": 602,
-       "to": 612
+       "from": 677,
+       "to": 687
       },
       {
        "w": "kau",
-       "from": 612,
-       "to": 618
+       "from": 687,
+       "to": 693
       },
       {
        "w": "sekakinya",
-       "from": 618,
-       "to": 636
+       "from": 693,
+       "to": 712
       },
       {
        "w": "berbulu?",
-       "from": 636,
-       "to": 668
+       "from": 712,
+       "to": 742
       }
      ]
     },
@@ -619,11 +712,11 @@
       [
        "Ternyata",
        0.0,
-       0.36
+       0.38
       ],
       [
        "setiap",
-       0.36,
+       0.38,
        0.76
       ],
       [
@@ -657,48 +750,164 @@
        2.76
       ]
      ],
-     "from": 680,
-     "to": 766,
+     "from": 755,
+     "to": 841,
      "words": [
       {
        "w": "Ternyata",
-       "from": 680,
-       "to": 690
+       "from": 755,
+       "to": 766
       },
       {
        "w": "setiap",
-       "from": 690,
-       "to": 702
+       "from": 766,
+       "to": 777
       },
       {
        "w": "kaus",
-       "from": 702,
-       "to": 711
+       "from": 777,
+       "to": 786
       },
       {
        "w": "kaki",
-       "from": 711,
-       "to": 720
+       "from": 786,
+       "to": 795
       },
       {
        "w": "menyimpan",
-       "from": 720,
-       "to": 734
+       "from": 795,
+       "to": 809
       },
       {
        "w": "satu",
-       "from": 734,
-       "to": 741
+       "from": 809,
+       "to": 816
       },
       {
        "w": "penumpang",
-       "from": 741,
-       "to": 754
+       "from": 816,
+       "to": 829
       },
       {
        "w": "gelap.",
-       "from": 754,
-       "to": 762
+       "from": 829,
+       "to": 837
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "ara",
+     "text": "Pak Luis, coba pegang yang ini.",
+     "score": 1.0,
+     "file": "out/voice/tarantula/inspeksi_2.wav",
+     "wordsSec": [
+      [
+       "Pak",
+       0.0,
+       0.12
+      ],
+      [
+       "Luis,",
+       0.12,
+       0.44
+      ],
+      [
+       "coba",
+       1.16,
+       1.4
+      ],
+      [
+       "pegang",
+       1.4,
+       1.72
+      ],
+      [
+       "yang",
+       1.72,
+       1.8
+      ],
+      [
+       "ini.",
+       1.8,
+       2.04
+      ]
+     ],
+     "from": 849,
+     "to": 916,
+     "words": [
+      {
+       "w": "Pak",
+       "from": 849,
+       "to": 852
+      },
+      {
+       "w": "Luis,",
+       "from": 852,
+       "to": 862
+      },
+      {
+       "w": "coba",
+       "from": 884,
+       "to": 891
+      },
+      {
+       "w": "pegang",
+       "from": 891,
+       "to": 900
+      },
+      {
+       "w": "yang",
+       "from": 900,
+       "to": 903
+      },
+      {
+       "w": "ini.",
+       "from": 903,
+       "to": 910
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Kenapa harus saya?!",
+     "score": 1.0,
+     "file": "out/voice/tarantula/inspeksi_3.wav",
+     "wordsSec": [
+      [
+       "Kenapa",
+       0.0,
+       0.3
+      ],
+      [
+       "harus",
+       0.3,
+       0.46
+      ],
+      [
+       "saya?",
+       0.46,
+       0.72
+      ]
+     ],
+     "from": 924,
+     "to": 957,
+     "words": [
+      {
+       "w": "Kenapa",
+       "from": 924,
+       "to": 933
+      },
+      {
+       "w": "harus",
+       "from": 933,
+       "to": 937
+      },
+      {
+       "w": "saya?",
+       "from": 937,
+       "to": 945
       }
      ]
     }
@@ -706,8 +915,8 @@
   },
   {
    "scene": "ledakan",
-   "from": 779,
-   "to": 958,
+   "from": 970,
+   "to": 1253,
    "lines": [
     {
      "style": "tegas",
@@ -752,43 +961,146 @@
        2.4
       ]
      ],
-     "from": 779,
-     "to": 855,
+     "from": 970,
+     "to": 1046,
      "words": [
       {
        "w": "Isinya",
-       "from": 779,
-       "to": 794
+       "from": 970,
+       "to": 985
       },
       {
        "w": "lebih",
-       "from": 794,
-       "to": 804
+       "from": 985,
+       "to": 995
       },
       {
        "w": "dari",
-       "from": 804,
-       "to": 812
+       "from": 995,
+       "to": 1003
       },
       {
        "w": "3",
-       "from": 812,
-       "to": 821
+       "from": 1003,
+       "to": 1012
       },
       {
        "w": ".000",
-       "from": 821,
-       "to": 828
+       "from": 1012,
+       "to": 1019
       },
       {
        "w": "tarantulah",
-       "from": 828,
-       "to": 845
+       "from": 1019,
+       "to": 1036
       },
       {
        "w": "hidup.",
-       "from": 845,
-       "to": 851
+       "from": 1036,
+       "to": 1042
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Dalam hitungan detik, ruang pemeriksaan berubah jadi kebun binatang.",
+     "score": 1.0,
+     "file": "out/voice/tarantula/ledakan_1.wav",
+     "wordsSec": [
+      [
+       "Dalam",
+       0.0,
+       0.22
+      ],
+      [
+       "hitungan",
+       0.22,
+       0.54
+      ],
+      [
+       "detik,",
+       0.54,
+       0.92
+      ],
+      [
+       "ruang",
+       1.02,
+       1.2
+      ],
+      [
+       "pemeriksaan",
+       1.2,
+       1.76
+      ],
+      [
+       "berubah",
+       1.76,
+       2.08
+      ],
+      [
+       "jadi",
+       2.08,
+       2.26
+      ],
+      [
+       "kebun",
+       2.26,
+       2.62
+      ],
+      [
+       "binatang.",
+       2.62,
+       3.06
+      ]
+     ],
+     "from": 1054,
+     "to": 1150,
+     "words": [
+      {
+       "w": "Dalam",
+       "from": 1054,
+       "to": 1061
+      },
+      {
+       "w": "hitungan",
+       "from": 1061,
+       "to": 1070
+      },
+      {
+       "w": "detik,",
+       "from": 1070,
+       "to": 1082
+      },
+      {
+       "w": "ruang",
+       "from": 1085,
+       "to": 1090
+      },
+      {
+       "w": "pemeriksaan",
+       "from": 1090,
+       "to": 1107
+      },
+      {
+       "w": "berubah",
+       "from": 1107,
+       "to": 1116
+      },
+      {
+       "w": "jadi",
+       "from": 1116,
+       "to": 1122
+      },
+      {
+       "w": "kebun",
+       "from": 1122,
+       "to": 1133
+      },
+      {
+       "w": "binatang.",
+       "from": 1133,
+       "to": 1146
       }
      ]
     },
@@ -797,7 +1109,7 @@
      "voice": "ara",
      "text": "Pak! Ada yang masuk ke celana Bapak!",
      "score": 1.0,
-     "file": "out/voice/tarantula/ledakan_1.wav",
+     "file": "out/voice/tarantula/ledakan_2.wav",
      "wordsSec": [
       [
        "Pak,",
@@ -806,7 +1118,7 @@
       ],
       [
        "ada",
-       0.94,
+       0.92,
        1.54
       ],
       [
@@ -835,43 +1147,43 @@
        2.62
       ]
      ],
-     "from": 863,
-     "to": 945,
+     "from": 1158,
+     "to": 1239,
      "words": [
       {
        "w": "Pak,",
-       "from": 863,
-       "to": 869
+       "from": 1158,
+       "to": 1163
       },
       {
        "w": "ada",
-       "from": 891,
-       "to": 909
+       "from": 1185,
+       "to": 1204
       },
       {
        "w": "yang",
-       "from": 909,
-       "to": 913
+       "from": 1204,
+       "to": 1208
       },
       {
        "w": "masuk",
-       "from": 913,
-       "to": 920
+       "from": 1208,
+       "to": 1215
       },
       {
        "w": "ke",
-       "from": 920,
-       "to": 925
+       "from": 1215,
+       "to": 1220
       },
       {
        "w": "celana,",
-       "from": 925,
-       "to": 933
+       "from": 1220,
+       "to": 1227
       },
       {
        "w": "Bapak.",
-       "from": 935,
-       "to": 942
+       "from": 1229,
+       "to": 1236
       }
      ]
     }
@@ -879,8 +1191,8 @@
   },
   {
    "scene": "tangkap",
-   "from": 958,
-   "to": 1123,
+   "from": 1253,
+   "to": 1526,
    "lines": [
     {
      "style": "tegas",
@@ -910,28 +1222,28 @@
        1.5
       ]
      ],
-     "from": 958,
-     "to": 1009,
+     "from": 1253,
+     "to": 1303,
      "words": [
       {
        "w": "Kalian",
-       "from": 958,
-       "to": 968
+       "from": 1253,
+       "to": 1263
       },
       {
        "w": "bertiga,",
-       "from": 968,
-       "to": 982
+       "from": 1263,
+       "to": 1277
       },
       {
        "w": "ikut",
-       "from": 990,
-       "to": 997
+       "from": 1285,
+       "to": 1291
       },
       {
        "w": "kami.",
-       "from": 997,
-       "to": 1003
+       "from": 1291,
+       "to": 1298
       }
      ]
     },
@@ -978,43 +1290,146 @@
        2.94
       ]
      ],
-     "from": 1017,
-     "to": 1109,
+     "from": 1311,
+     "to": 1404,
      "words": [
       {
        "w": "Ketiganya",
-       "from": 1017,
-       "to": 1031
+       "from": 1311,
+       "to": 1326
       },
       {
        "w": "diduga",
-       "from": 1031,
-       "to": 1041
+       "from": 1326,
+       "to": 1336
       },
       {
        "w": "menyelundupkan",
-       "from": 1041,
-       "to": 1060
+       "from": 1336,
+       "to": 1355
       },
       {
        "w": "satu",
-       "from": 1060,
-       "to": 1069
+       "from": 1355,
+       "to": 1364
       },
       {
        "w": "aliar",
-       "from": 1069,
-       "to": 1081
+       "from": 1364,
+       "to": 1376
       },
       {
        "w": "yang",
-       "from": 1081,
-       "to": 1088
+       "from": 1376,
+       "to": 1383
       },
       {
        "w": "dilindungi.",
-       "from": 1088,
-       "to": 1105
+       "from": 1383,
+       "to": 1399
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Itu bukan punya saya! Kaus kakinya ikut sendiri!",
+     "score": 0.975,
+     "file": "out/voice/tarantula/tangkap_2.wav",
+     "wordsSec": [
+      [
+       "Eh,",
+       0.0,
+       0.16
+      ],
+      [
+       "itu",
+       0.22,
+       0.28
+      ],
+      [
+       "bukan",
+       0.28,
+       0.54
+      ],
+      [
+       "punya",
+       0.54,
+       0.76
+      ],
+      [
+       "saya.",
+       0.76,
+       1.08
+      ],
+      [
+       "Kaus,",
+       1.56,
+       2.02
+      ],
+      [
+       "kakinya",
+       2.14,
+       2.58
+      ],
+      [
+       "ikut",
+       2.58,
+       2.84
+      ],
+      [
+       "sendiri.",
+       2.84,
+       3.04
+      ]
+     ],
+     "from": 1412,
+     "to": 1513,
+     "words": [
+      {
+       "w": "Eh,",
+       "from": 1412,
+       "to": 1417
+      },
+      {
+       "w": "itu",
+       "from": 1418,
+       "to": 1420
+      },
+      {
+       "w": "bukan",
+       "from": 1420,
+       "to": 1428
+      },
+      {
+       "w": "punya",
+       "from": 1428,
+       "to": 1435
+      },
+      {
+       "w": "saya.",
+       "from": 1435,
+       "to": 1444
+      },
+      {
+       "w": "Kaus,",
+       "from": 1459,
+       "to": 1472
+      },
+      {
+       "w": "kakinya",
+       "from": 1476,
+       "to": 1489
+      },
+      {
+       "w": "ikut",
+       "from": 1489,
+       "to": 1497
+      },
+      {
+       "w": "sendiri.",
+       "from": 1497,
+       "to": 1503
       }
      ]
     }
@@ -1022,15 +1437,118 @@
   },
   {
    "scene": "twist",
-   "from": 1123,
-   "to": 1247,
+   "from": 1526,
+   "to": 1762,
    "lines": [
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Bayangkan harus menghitung tiga ribu laba-laba, satu per satu.",
+     "score": 0.946,
+     "file": "out/voice/tarantula/twist_0.wav",
+     "wordsSec": [
+      [
+       "Bayangkan",
+       0.0,
+       0.4
+      ],
+      [
+       "harus",
+       0.4,
+       0.6
+      ],
+      [
+       "menghitung",
+       0.6,
+       1.1
+      ],
+      [
+       "3",
+       1.1,
+       1.36
+      ],
+      [
+       ".000",
+       1.36,
+       1.66
+      ],
+      [
+       "laba",
+       1.66,
+       1.96
+      ],
+      [
+       "-laba,",
+       1.96,
+       2.32
+      ],
+      [
+       "satu",
+       2.44,
+       2.74
+      ],
+      [
+       "persatu.",
+       2.74,
+       3.26
+      ]
+     ],
+     "from": 1526,
+     "to": 1630,
+     "words": [
+      {
+       "w": "Bayangkan",
+       "from": 1526,
+       "to": 1538
+      },
+      {
+       "w": "harus",
+       "from": 1538,
+       "to": 1544
+      },
+      {
+       "w": "menghitung",
+       "from": 1544,
+       "to": 1559
+      },
+      {
+       "w": "3",
+       "from": 1559,
+       "to": 1567
+      },
+      {
+       "w": ".000",
+       "from": 1567,
+       "to": 1576
+      },
+      {
+       "w": "laba",
+       "from": 1576,
+       "to": 1585
+      },
+      {
+       "w": "-laba,",
+       "from": 1585,
+       "to": 1596
+      },
+      {
+       "w": "satu",
+       "from": 1599,
+       "to": 1608
+      },
+      {
+       "w": "persatu.",
+       "from": 1608,
+       "to": 1624
+      }
+     ]
+    },
     {
      "style": "bisik",
      "voice": "dodi",
      "text": "Dan beberapa jenisnya... belum pernah dilihat ilmuwan mana pun.",
      "score": 1.0,
-     "file": "out/voice/tarantula/twist_0.wav",
+     "file": "out/voice/tarantula/twist_1.wav",
      "wordsSec": [
       [
        "dan",
@@ -1073,48 +1591,48 @@
        3.48
       ]
      ],
-     "from": 1123,
-     "to": 1233,
+     "from": 1638,
+     "to": 1748,
      "words": [
       {
        "w": "dan",
-       "from": 1123,
-       "to": 1128
+       "from": 1638,
+       "to": 1643
       },
       {
        "w": "beberapa",
-       "from": 1128,
-       "to": 1141
+       "from": 1643,
+       "to": 1656
       },
       {
        "w": "jenisnya",
-       "from": 1141,
-       "to": 1158
+       "from": 1656,
+       "to": 1673
       },
       {
        "w": "belum",
-       "from": 1158,
-       "to": 1172
+       "from": 1673,
+       "to": 1686
       },
       {
        "w": "pernah",
-       "from": 1172,
-       "to": 1180
+       "from": 1686,
+       "to": 1695
       },
       {
        "w": "dilihat",
-       "from": 1180,
-       "to": 1196
+       "from": 1695,
+       "to": 1711
       },
       {
        "w": "ilmuwan",
-       "from": 1196,
-       "to": 1211
+       "from": 1711,
+       "to": 1726
       },
       {
        "w": "manapun.",
-       "from": 1211,
-       "to": 1227
+       "from": 1726,
+       "to": 1742
       }
      ]
     }

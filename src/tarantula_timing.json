@@ -1,7 +1,7 @@
 {
  "fps": 30,
- "totalDurationSec": 43.6,
- "totalFrames": 1308,
+ "totalDurationSec": 58.933,
+ "totalFrames": 1768,
  "order": [
   "hook",
   "antrean",
@@ -18,27 +18,27 @@
   },
   "antrean": {
    "startFrame": 139,
-   "durationInFrames": 227
+   "durationInFrames": 296
   },
   "xray": {
-   "startFrame": 366,
-   "durationInFrames": 237
+   "startFrame": 435,
+   "durationInFrames": 228
   },
   "inspeksi": {
-   "startFrame": 603,
-   "durationInFrames": 199
+   "startFrame": 663,
+   "durationInFrames": 298
   },
   "ledakan": {
-   "startFrame": 802,
-   "durationInFrames": 194
+   "startFrame": 961,
+   "durationInFrames": 285
   },
   "tangkap": {
-   "startFrame": 996,
-   "durationInFrames": 167
+   "startFrame": 1246,
+   "durationInFrames": 273
   },
   "twist": {
-   "startFrame": 1163,
-   "durationInFrames": 145
+   "startFrame": 1519,
+   "durationInFrames": 249
   }
  },
  "lines": {
@@ -118,48 +118,48 @@
     "voice": "dodi",
     "style": "narasi",
     "text": "Tiga penumpang tujuan Jerman tampak santai. Terlalu santai.",
-    "from": 6,
-    "to": 97,
+    "from": 4,
+    "to": 96,
     "words": [
      {
       "w": "Tiga",
-      "from": 6,
-      "to": 13
+      "from": 4,
+      "to": 11
      },
      {
       "w": "penumpang",
-      "from": 13,
-      "to": 25
+      "from": 11,
+      "to": 24
      },
      {
       "w": "tujuan",
-      "from": 25,
-      "to": 37
+      "from": 24,
+      "to": 35
      },
      {
       "w": "Jerman",
-      "from": 37,
-      "to": 46
+      "from": 35,
+      "to": 45
      },
      {
       "w": "tampak",
-      "from": 46,
-      "to": 59
+      "from": 45,
+      "to": 58
      },
      {
       "w": "santai.",
-      "from": 59,
-      "to": 81
+      "from": 58,
+      "to": 79
      },
      {
       "w": "Terlalu",
-      "from": 81,
+      "from": 79,
       "to": 90
      },
      {
       "w": "santai.",
       "from": 90,
-      "to": 96
+      "to": 95
      }
     ]
    },
@@ -167,53 +167,102 @@
     "voice": "dodi",
     "style": "narasi",
     "text": "Koper mereka berat sekali. Katanya, cuma berisi kaus kaki.",
-    "from": 106,
-    "to": 217,
+    "from": 103,
+    "to": 214,
     "words": [
      {
       "w": "Koper",
-      "from": 106,
-      "to": 115
+      "from": 103,
+      "to": 113
      },
      {
       "w": "mereka",
-      "from": 115,
-      "to": 124
+      "from": 113,
+      "to": 120
      },
      {
       "w": "berat",
-      "from": 124,
-      "to": 136
+      "from": 120,
+      "to": 133
      },
      {
       "w": "sekali.",
-      "from": 136,
-      "to": 160
+      "from": 133,
+      "to": 149
      },
      {
       "w": "Katanya,",
-      "from": 160,
-      "to": 173
+      "from": 149,
+      "to": 169
      },
      {
       "w": "cuma",
-      "from": 173,
-      "to": 182
+      "from": 169,
+      "to": 178
      },
      {
       "w": "berisi",
-      "from": 182,
-      "to": 193
+      "from": 178,
+      "to": 189
      },
      {
       "w": "kaus",
-      "from": 193,
-      "to": 200
+      "from": 189,
+      "to": 197
      },
      {
       "w": "kaki.",
-      "from": 200,
-      "to": 209
+      "from": 197,
+      "to": 206
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "santai",
+    "text": "Kaus kaki tebal, Pak. Di Jerman kan dingin!",
+    "from": 221,
+    "to": 288,
+    "words": [
+     {
+      "w": "Kaus",
+      "from": 221,
+      "to": 227
+     },
+     {
+      "w": "kaki",
+      "from": 227,
+      "to": 231
+     },
+     {
+      "w": "tebal,",
+      "from": 231,
+      "to": 241
+     },
+     {
+      "w": "Pak.",
+      "from": 241,
+      "to": 247
+     },
+     {
+      "w": "Di",
+      "from": 247,
+      "to": 259
+     },
+     {
+      "w": "Jerman",
+      "from": 259,
+      "to": 268
+     },
+     {
+      "w": "kan",
+      "from": 268,
+      "to": 272
+     },
+     {
+      "w": "dingin!",
+      "from": 272,
+      "to": 284
      }
     ]
    }
@@ -223,38 +272,38 @@
     "voice": "dodi",
     "style": "tegang",
     "text": "Di layar, ada ratusan bentuk aneh.",
-    "from": 8,
-    "to": 77,
+    "from": 6,
+    "to": 76,
     "words": [
      {
       "w": "Di",
-      "from": 8,
-      "to": 13
+      "from": 6,
+      "to": 11
      },
      {
       "w": "layar,",
-      "from": 13,
-      "to": 27
+      "from": 11,
+      "to": 25
      },
      {
       "w": "ada",
-      "from": 27,
-      "to": 38
+      "from": 25,
+      "to": 36
      },
      {
       "w": "ratusan",
-      "from": 38,
-      "to": 52
+      "from": 36,
+      "to": 51
      },
      {
       "w": "bentuk",
-      "from": 52,
-      "to": 63
+      "from": 51,
+      "to": 62
      },
      {
       "w": "aneh.",
-      "from": 63,
-      "to": 73
+      "from": 62,
+      "to": 71
      }
     ]
    },
@@ -262,38 +311,38 @@
     "voice": "ara",
     "style": "tegas",
     "text": "Pak, koper ini harus dibuka sekarang!",
-    "from": 85,
-    "to": 162,
+    "from": 82,
+    "to": 159,
     "words": [
      {
       "w": "Pak,",
-      "from": 85,
-      "to": 105
+      "from": 82,
+      "to": 102
      },
      {
       "w": "koper",
-      "from": 105,
-      "to": 115
+      "from": 102,
+      "to": 112
      },
      {
       "w": "ini",
-      "from": 115,
-      "to": 121
+      "from": 112,
+      "to": 118
      },
      {
       "w": "harus",
-      "from": 121,
-      "to": 130
+      "from": 118,
+      "to": 127
      },
      {
       "w": "dibuka",
-      "from": 130,
-      "to": 141
+      "from": 127,
+      "to": 138
      },
      {
       "w": "sekarang!",
-      "from": 141,
-      "to": 155
+      "from": 138,
+      "to": 152
      }
     ]
    },
@@ -301,33 +350,33 @@
     "voice": "dodi",
     "style": "santai",
     "text": "Kaus kaki... bisa jalan sendiri?",
-    "from": 172,
-    "to": 225,
+    "from": 166,
+    "to": 219,
     "words": [
      {
       "w": "Kaus",
-      "from": 172,
-      "to": 177
+      "from": 166,
+      "to": 172
      },
      {
       "w": "kaki...",
-      "from": 177,
-      "to": 184
+      "from": 172,
+      "to": 178
      },
      {
       "w": "bisa",
-      "from": 184,
-      "to": 201
+      "from": 178,
+      "to": 194
      },
      {
       "w": "jalan",
-      "from": 201,
-      "to": 210
+      "from": 194,
+      "to": 204
      },
      {
       "w": "sendiri?",
-      "from": 210,
-      "to": 217
+      "from": 204,
+      "to": 211
      }
     ]
    }
@@ -337,28 +386,28 @@
     "voice": "ara",
     "style": "bisik",
     "text": "Kenapa kaus kakinya... berbulu?",
-    "from": 18,
-    "to": 88,
+    "from": 14,
+    "to": 83,
     "words": [
      {
       "w": "Kenapa",
-      "from": 18,
-      "to": 29
+      "from": 14,
+      "to": 24
      },
      {
       "w": "kaus",
-      "from": 29,
-      "to": 37
+      "from": 24,
+      "to": 33
      },
      {
       "w": "kakinya...",
-      "from": 37,
-      "to": 52
+      "from": 33,
+      "to": 48
      },
      {
       "w": "berbulu?",
-      "from": 52,
-      "to": 83
+      "from": 48,
+      "to": 78
      }
     ]
    },
@@ -366,48 +415,111 @@
     "voice": "dodi",
     "style": "narasi",
     "text": "Ternyata setiap kaus kaki menyimpan satu penumpang gelap.",
-    "from": 100,
-    "to": 186,
+    "from": 92,
+    "to": 178,
     "words": [
      {
       "w": "Ternyata",
-      "from": 100,
-      "to": 110
+      "from": 92,
+      "to": 104
      },
      {
       "w": "setiap",
-      "from": 110,
-      "to": 122
+      "from": 104,
+      "to": 115
      },
      {
       "w": "kaus",
-      "from": 122,
-      "to": 131
+      "from": 115,
+      "to": 124
      },
      {
       "w": "kaki",
-      "from": 131,
-      "to": 140
+      "from": 124,
+      "to": 133
      },
      {
       "w": "menyimpan",
-      "from": 140,
-      "to": 154
+      "from": 133,
+      "to": 146
      },
      {
       "w": "satu",
-      "from": 154,
-      "to": 161
+      "from": 146,
+      "to": 154
      },
      {
       "w": "penumpang",
-      "from": 161,
-      "to": 174
+      "from": 154,
+      "to": 167
      },
      {
       "w": "gelap.",
-      "from": 174,
-      "to": 182
+      "from": 167,
+      "to": 175
+     }
+    ]
+   },
+   {
+    "voice": "ara",
+    "style": "santai",
+    "text": "Pak Luis, coba pegang yang ini.",
+    "from": 186,
+    "to": 253,
+    "words": [
+     {
+      "w": "Pak",
+      "from": 186,
+      "to": 190
+     },
+     {
+      "w": "Luis,",
+      "from": 190,
+      "to": 221
+     },
+     {
+      "w": "coba",
+      "from": 221,
+      "to": 228
+     },
+     {
+      "w": "pegang",
+      "from": 228,
+      "to": 238
+     },
+     {
+      "w": "yang",
+      "from": 238,
+      "to": 240
+     },
+     {
+      "w": "ini.",
+      "from": 240,
+      "to": 247
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "tegang",
+    "text": "Kenapa harus saya?!",
+    "from": 256,
+    "to": 289,
+    "words": [
+     {
+      "w": "Kenapa",
+      "from": 256,
+      "to": 265
+     },
+     {
+      "w": "harus",
+      "from": 265,
+      "to": 270
+     },
+     {
+      "w": "saya?!",
+      "from": 270,
+      "to": 278
      }
     ]
    }
@@ -417,43 +529,97 @@
     "voice": "dodi",
     "style": "tegas",
     "text": "Isinya lebih dari tiga ribu tarantula hidup!",
-    "from": 4,
-    "to": 80,
+    "from": 3,
+    "to": 79,
     "words": [
      {
       "w": "Isinya",
-      "from": 4,
-      "to": 18
+      "from": 3,
+      "to": 16
      },
      {
       "w": "lebih",
-      "from": 18,
-      "to": 27
+      "from": 16,
+      "to": 26
      },
      {
       "w": "dari",
-      "from": 27,
-      "to": 35
+      "from": 26,
+      "to": 33
      },
      {
       "w": "tiga",
-      "from": 35,
-      "to": 50
+      "from": 33,
+      "to": 48
      },
      {
       "w": "ribu",
-      "from": 50,
-      "to": 57
+      "from": 48,
+      "to": 55
      },
      {
       "w": "tarantula",
-      "from": 57,
-      "to": 70
+      "from": 55,
+      "to": 69
      },
      {
       "w": "hidup!",
-      "from": 70,
-      "to": 76
+      "from": 69,
+      "to": 75
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "narasi",
+    "text": "Dalam hitungan detik, ruang pemeriksaan berubah jadi kebun binatang.",
+    "from": 86,
+    "to": 182,
+    "words": [
+     {
+      "w": "Dalam",
+      "from": 86,
+      "to": 93
+     },
+     {
+      "w": "hitungan",
+      "from": 93,
+      "to": 103
+     },
+     {
+      "w": "detik,",
+      "from": 103,
+      "to": 117
+     },
+     {
+      "w": "ruang",
+      "from": 117,
+      "to": 122
+     },
+     {
+      "w": "pemeriksaan",
+      "from": 122,
+      "to": 139
+     },
+     {
+      "w": "berubah",
+      "from": 139,
+      "to": 149
+     },
+     {
+      "w": "jadi",
+      "from": 149,
+      "to": 154
+     },
+     {
+      "w": "kebun",
+      "from": 154,
+      "to": 165
+     },
+     {
+      "w": "binatang.",
+      "from": 165,
+      "to": 178
      }
     ]
    },
@@ -461,43 +627,43 @@
     "voice": "ara",
     "style": "tegang",
     "text": "Pak! Ada yang masuk ke celana Bapak!",
-    "from": 94,
-    "to": 176,
+    "from": 190,
+    "to": 272,
     "words": [
      {
       "w": "Pak!",
-      "from": 94,
-      "to": 122
+      "from": 190,
+      "to": 218
      },
      {
       "w": "Ada",
-      "from": 122,
-      "to": 140
+      "from": 218,
+      "to": 236
      },
      {
       "w": "yang",
-      "from": 140,
-      "to": 144
+      "from": 236,
+      "to": 240
      },
      {
       "w": "masuk",
-      "from": 144,
-      "to": 151
+      "from": 240,
+      "to": 247
      },
      {
       "w": "ke",
-      "from": 151,
-      "to": 156
+      "from": 247,
+      "to": 252
      },
      {
       "w": "celana",
-      "from": 156,
-      "to": 165
+      "from": 252,
+      "to": 261
      },
      {
       "w": "Bapak!",
-      "from": 165,
-      "to": 173
+      "from": 261,
+      "to": 269
      }
     ]
    }
@@ -507,28 +673,28 @@
     "voice": "dodi",
     "style": "tegas",
     "text": "Kalian bertiga, ikut kami!",
-    "from": 6,
-    "to": 57,
+    "from": 4,
+    "to": 55,
     "words": [
      {
       "w": "Kalian",
-      "from": 6,
-      "to": 16
+      "from": 4,
+      "to": 15
      },
      {
       "w": "bertiga,",
-      "from": 16,
-      "to": 38
+      "from": 15,
+      "to": 36
      },
      {
       "w": "ikut",
-      "from": 38,
-      "to": 44
+      "from": 36,
+      "to": 43
      },
      {
       "w": "kami!",
-      "from": 44,
-      "to": 51
+      "from": 43,
+      "to": 50
      }
     ]
    },
@@ -536,43 +702,92 @@
     "voice": "dodi",
     "style": "narasi",
     "text": "Ketiganya diduga menyelundupkan satwa liar yang dilindungi.",
-    "from": 66,
-    "to": 158,
+    "from": 63,
+    "to": 155,
     "words": [
      {
       "w": "Ketiganya",
-      "from": 66,
-      "to": 80
+      "from": 63,
+      "to": 77
      },
      {
       "w": "diduga",
-      "from": 80,
-      "to": 90
+      "from": 77,
+      "to": 87
      },
      {
       "w": "menyelundupkan",
-      "from": 90,
-      "to": 109
+      "from": 87,
+      "to": 106
      },
      {
       "w": "satwa",
-      "from": 109,
-      "to": 121
+      "from": 106,
+      "to": 118
      },
      {
       "w": "liar",
-      "from": 121,
-      "to": 130
+      "from": 118,
+      "to": 127
      },
      {
       "w": "yang",
-      "from": 130,
-      "to": 137
+      "from": 127,
+      "to": 134
      },
      {
       "w": "dilindungi.",
-      "from": 137,
-      "to": 154
+      "from": 134,
+      "to": 151
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "tegang",
+    "text": "Itu bukan punya saya! Kaus kakinya ikut sendiri!",
+    "from": 163,
+    "to": 264,
+    "words": [
+     {
+      "w": "Itu",
+      "from": 163,
+      "to": 170
+     },
+     {
+      "w": "bukan",
+      "from": 170,
+      "to": 177
+     },
+     {
+      "w": "punya",
+      "from": 177,
+      "to": 184
+     },
+     {
+      "w": "saya!",
+      "from": 184,
+      "to": 193
+     },
+     {
+      "w": "Kaus",
+      "from": 193,
+      "to": 220
+     },
+     {
+      "w": "kakinya",
+      "from": 220,
+      "to": 239
+     },
+     {
+      "w": "ikut",
+      "from": 239,
+      "to": 247
+     },
+     {
+      "w": "sendiri!",
+      "from": 247,
+      "to": 254
      }
     ]
    }
@@ -580,55 +795,109 @@
   "twist": [
    {
     "voice": "dodi",
-    "style": "bisik",
-    "text": "Dan beberapa jenisnya... belum pernah dilihat ilmuwan mana pun.",
-    "from": 10,
-    "to": 121,
+    "style": "narasi",
+    "text": "Bayangkan harus menghitung tiga ribu laba-laba, satu per satu.",
+    "from": 6,
+    "to": 110,
     "words": [
      {
-      "w": "Dan",
-      "from": 10,
-      "to": 16
+      "w": "Bayangkan",
+      "from": 6,
+      "to": 17
      },
      {
-      "w": "beberapa",
-      "from": 16,
-      "to": 28
+      "w": "harus",
+      "from": 17,
+      "to": 23
      },
      {
-      "w": "jenisnya...",
-      "from": 28,
-      "to": 46
+      "w": "menghitung",
+      "from": 23,
+      "to": 36
      },
      {
-      "w": "belum",
-      "from": 46,
+      "w": "tiga",
+      "from": 36,
+      "to": 49
+     },
+     {
+      "w": "ribu",
+      "from": 49,
       "to": 59
      },
      {
-      "w": "pernah",
+      "w": "laba-laba,",
       "from": 59,
-      "to": 68
+      "to": 81
+     },
+     {
+      "w": "satu",
+      "from": 81,
+      "to": 89
+     },
+     {
+      "w": "per",
+      "from": 89,
+      "to": 96
+     },
+     {
+      "w": "satu.",
+      "from": 96,
+      "to": 104
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "bisik",
+    "text": "Dan beberapa jenisnya... belum pernah dilihat ilmuwan mana pun.",
+    "from": 120,
+    "to": 231,
+    "words": [
+     {
+      "w": "Dan",
+      "from": 120,
+      "to": 126
+     },
+     {
+      "w": "beberapa",
+      "from": 126,
+      "to": 138
+     },
+     {
+      "w": "jenisnya...",
+      "from": 138,
+      "to": 156
+     },
+     {
+      "w": "belum",
+      "from": 156,
+      "to": 169
+     },
+     {
+      "w": "pernah",
+      "from": 169,
+      "to": 177
      },
      {
       "w": "dilihat",
-      "from": 68,
-      "to": 84
+      "from": 177,
+      "to": 193
      },
      {
       "w": "ilmuwan",
-      "from": 84,
-      "to": 99
+      "from": 193,
+      "to": 208
      },
      {
       "w": "mana",
-      "from": 99,
-      "to": 108
+      "from": 208,
+      "to": 218
      },
      {
       "w": "pun.",
-      "from": 108,
-      "to": 115
+      "from": 218,
+      "to": 225
      }
     ]
    }
@@ -638,32 +907,40 @@
   "hook.kaus": 50,
   "hook.koper": 87,
   "hook.bergerak": 97,
-  "ant.tiga": 4,
-  "ant.santai": 57,
-  "ant.terlalu": 79,
-  "xr.layar": 11,
-  "xr.ratusan": 36,
-  "xr.aneh": 61,
-  "ant.koper": 104,
-  "ant.kaus": 191,
-  "xr.pak": 83,
-  "xr.jalan": 199,
-  "ins.penumpang": 159,
-  "led.pak": 92,
-  "led.celana": 154,
-  "xr.dibuka": 128,
-  "ins.kenapa": 16,
-  "ins.berbulu": 49,
-  "led.isinya": 2,
-  "led.ribu": 48,
-  "led.tarantula": 55,
-  "tk.kalian": 4,
-  "tk.ikut": 36,
-  "tk.diduga": 78,
-  "tk.satwa": 107,
-  "tw.dan": 8,
-  "tw.belum": 44,
-  "tw.ilmuwan": 82
+  "ant.tiga": 2,
+  "ant.santai": 56,
+  "ant.terlalu": 77,
+  "xr.layar": 9,
+  "xr.ratusan": 34,
+  "xr.aneh": 60,
+  "ant.koper": 101,
+  "ant.kaus": 187,
+  "xr.pak": 80,
+  "xr.jalan": 192,
+  "ins.penumpang": 152,
+  "led.pak": 188,
+  "led.kebun": 152,
+  "ant.dingin": 270,
+  "ins.pegang": 226,
+  "ins.saya": 254,
+  "tk.bukan": 168,
+  "tk.sendiri": 245,
+  "tw.hitung": 21,
+  "tw.satu": 79,
+  "led.celana": 250,
+  "xr.dibuka": 125,
+  "ins.kenapa": 12,
+  "ins.berbulu": 45,
+  "led.isinya": 1,
+  "led.ribu": 46,
+  "led.tarantula": 53,
+  "tk.kalian": 2,
+  "tk.ikut": 34,
+  "tk.diduga": 75,
+  "tk.satwa": 104,
+  "tw.dan": 118,
+  "tw.belum": 154,
+  "tw.ilmuwan": 191
  },
  "captions": [
   {
@@ -731,49 +1008,49 @@
   },
   {
    "text": "Tiga",
-   "startFrame": 145,
-   "endFrame": 152,
+   "startFrame": 144,
+   "endFrame": 150,
    "highlight": true,
    "voice": "dodi"
   },
   {
    "text": "penumpang",
-   "startFrame": 152,
-   "endFrame": 164,
+   "startFrame": 150,
+   "endFrame": 163,
    "highlight": true,
    "voice": "dodi"
   },
   {
    "text": "tujuan",
-   "startFrame": 164,
-   "endFrame": 176,
+   "startFrame": 163,
+   "endFrame": 174,
    "highlight": false,
    "voice": "dodi"
   },
   {
    "text": "Jerman",
-   "startFrame": 176,
-   "endFrame": 185,
+   "startFrame": 174,
+   "endFrame": 184,
    "highlight": false,
    "voice": "dodi"
   },
   {
    "text": "tampak",
-   "startFrame": 185,
-   "endFrame": 198,
+   "startFrame": 184,
+   "endFrame": 197,
    "highlight": false,
    "voice": "dodi"
   },
   {
    "text": "santai.",
-   "startFrame": 198,
-   "endFrame": 220,
+   "startFrame": 197,
+   "endFrame": 218,
    "highlight": true,
    "voice": "dodi"
   },
   {
    "text": "Terlalu",
-   "startFrame": 220,
+   "startFrame": 218,
    "endFrame": 229,
    "highlight": true,
    "voice": "dodi"
@@ -781,364 +1058,574 @@
   {
    "text": "santai.",
    "startFrame": 229,
-   "endFrame": 235,
+   "endFrame": 242,
    "highlight": true,
    "voice": "dodi"
   },
   {
    "text": "Koper mereka",
-   "startFrame": 245,
-   "endFrame": 263,
+   "startFrame": 242,
+   "endFrame": 259,
    "highlight": false,
    "voice": "dodi"
   },
   {
    "text": "berat",
-   "startFrame": 263,
-   "endFrame": 275,
+   "startFrame": 259,
+   "endFrame": 272,
    "highlight": true,
    "voice": "dodi"
   },
   {
    "text": "sekali.",
-   "startFrame": 275,
-   "endFrame": 299,
+   "startFrame": 272,
+   "endFrame": 288,
    "highlight": false,
    "voice": "dodi"
   },
   {
    "text": "Katanya,",
-   "startFrame": 299,
-   "endFrame": 312,
+   "startFrame": 288,
+   "endFrame": 308,
    "highlight": false,
    "voice": "dodi"
   },
   {
    "text": "cuma berisi",
-   "startFrame": 312,
-   "endFrame": 332,
+   "startFrame": 308,
+   "endFrame": 328,
    "highlight": false,
    "voice": "dodi"
   },
   {
    "text": "kaus kaki.",
-   "startFrame": 332,
-   "endFrame": 348,
+   "startFrame": 328,
+   "endFrame": 345,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Kaus kaki",
+   "startFrame": 360,
+   "endFrame": 370,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "tebal,",
+   "startFrame": 370,
+   "endFrame": 380,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Pak.",
+   "startFrame": 380,
+   "endFrame": 386,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Di Jerman",
+   "startFrame": 386,
+   "endFrame": 407,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "kan dingin!",
+   "startFrame": 407,
+   "endFrame": 422,
    "highlight": true,
    "voice": "dodi"
   },
   {
    "text": "Di layar,",
-   "startFrame": 374,
-   "endFrame": 393,
+   "startFrame": 441,
+   "endFrame": 460,
    "highlight": false,
    "voice": "dodi"
   },
   {
    "text": "ada ratusan",
-   "startFrame": 393,
-   "endFrame": 418,
+   "startFrame": 460,
+   "endFrame": 486,
    "highlight": true,
    "voice": "dodi"
   },
   {
    "text": "bentuk aneh.",
-   "startFrame": 418,
-   "endFrame": 439,
+   "startFrame": 486,
+   "endFrame": 506,
    "highlight": true,
    "voice": "dodi"
   },
   {
    "text": "Pak,",
-   "startFrame": 451,
-   "endFrame": 471,
+   "startFrame": 517,
+   "endFrame": 537,
    "highlight": false,
    "voice": "ara"
   },
   {
    "text": "koper ini",
-   "startFrame": 471,
-   "endFrame": 487,
+   "startFrame": 537,
+   "endFrame": 553,
    "highlight": false,
    "voice": "ara"
   },
   {
    "text": "harus dibuka",
-   "startFrame": 487,
-   "endFrame": 507,
+   "startFrame": 553,
+   "endFrame": 573,
    "highlight": true,
    "voice": "ara"
   },
   {
    "text": "sekarang!",
-   "startFrame": 507,
-   "endFrame": 521,
+   "startFrame": 573,
+   "endFrame": 587,
    "highlight": false,
    "voice": "ara"
   },
   {
    "text": "Kaus kaki...",
-   "startFrame": 538,
-   "endFrame": 550,
+   "startFrame": 601,
+   "endFrame": 613,
    "highlight": true,
    "voice": "dodi"
   },
   {
    "text": "bisa jalan",
-   "startFrame": 550,
-   "endFrame": 576,
+   "startFrame": 613,
+   "endFrame": 639,
    "highlight": true,
    "voice": "dodi"
   },
   {
    "text": "sendiri?",
-   "startFrame": 576,
-   "endFrame": 583,
+   "startFrame": 639,
+   "endFrame": 646,
    "highlight": false,
    "voice": "dodi"
   },
   {
    "text": "Kenapa kaus",
-   "startFrame": 621,
-   "endFrame": 640,
+   "startFrame": 676,
+   "endFrame": 696,
    "highlight": true,
    "voice": "ara"
   },
   {
    "text": "kakinya...",
-   "startFrame": 640,
-   "endFrame": 655,
+   "startFrame": 696,
+   "endFrame": 711,
    "highlight": false,
    "voice": "ara"
   },
   {
    "text": "berbulu?",
-   "startFrame": 655,
-   "endFrame": 686,
+   "startFrame": 711,
+   "endFrame": 741,
    "highlight": true,
    "voice": "ara"
   },
   {
    "text": "Ternyata",
-   "startFrame": 703,
-   "endFrame": 713,
+   "startFrame": 755,
+   "endFrame": 767,
    "highlight": false,
    "voice": "dodi"
   },
   {
    "text": "setiap kaus",
-   "startFrame": 713,
-   "endFrame": 734,
+   "startFrame": 767,
+   "endFrame": 787,
    "highlight": true,
    "voice": "dodi"
   },
   {
    "text": "kaki",
-   "startFrame": 734,
-   "endFrame": 743,
+   "startFrame": 787,
+   "endFrame": 796,
    "highlight": false,
    "voice": "dodi"
   },
   {
    "text": "menyimpan",
-   "startFrame": 743,
-   "endFrame": 757,
+   "startFrame": 796,
+   "endFrame": 809,
    "highlight": false,
    "voice": "dodi"
   },
   {
    "text": "satu",
-   "startFrame": 757,
-   "endFrame": 764,
-   "highlight": false,
+   "startFrame": 809,
+   "endFrame": 817,
+   "highlight": true,
    "voice": "dodi"
   },
   {
    "text": "penumpang",
-   "startFrame": 764,
-   "endFrame": 777,
+   "startFrame": 817,
+   "endFrame": 830,
    "highlight": true,
    "voice": "dodi"
   },
   {
    "text": "gelap.",
-   "startFrame": 777,
-   "endFrame": 785,
+   "startFrame": 830,
+   "endFrame": 838,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Pak Luis,",
+   "startFrame": 849,
+   "endFrame": 884,
+   "highlight": false,
+   "voice": "ara"
+  },
+  {
+   "text": "coba pegang",
+   "startFrame": 884,
+   "endFrame": 901,
+   "highlight": false,
+   "voice": "ara"
+  },
+  {
+   "text": "yang ini.",
+   "startFrame": 901,
+   "endFrame": 910,
+   "highlight": false,
+   "voice": "ara"
+  },
+  {
+   "text": "Kenapa harus",
+   "startFrame": 919,
+   "endFrame": 933,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "saya?!",
+   "startFrame": 933,
+   "endFrame": 941,
    "highlight": true,
    "voice": "dodi"
   },
   {
    "text": "Isinya lebih",
-   "startFrame": 806,
-   "endFrame": 829,
+   "startFrame": 964,
+   "endFrame": 987,
    "highlight": false,
    "voice": "dodi"
   },
   {
    "text": "dari tiga",
-   "startFrame": 829,
-   "endFrame": 852,
+   "startFrame": 987,
+   "endFrame": 1009,
    "highlight": true,
    "voice": "dodi"
   },
   {
    "text": "ribu",
-   "startFrame": 852,
-   "endFrame": 859,
+   "startFrame": 1009,
+   "endFrame": 1016,
    "highlight": true,
    "voice": "dodi"
   },
   {
    "text": "tarantula",
-   "startFrame": 859,
-   "endFrame": 872,
+   "startFrame": 1016,
+   "endFrame": 1030,
    "highlight": true,
    "voice": "dodi"
   },
   {
    "text": "hidup!",
-   "startFrame": 872,
-   "endFrame": 878,
+   "startFrame": 1030,
+   "endFrame": 1036,
    "highlight": true,
    "voice": "dodi"
   },
   {
-   "text": "Pak!",
-   "startFrame": 896,
-   "endFrame": 924,
-   "highlight": false,
-   "voice": "ara"
-  },
-  {
-   "text": "Ada yang",
-   "startFrame": 924,
-   "endFrame": 946,
-   "highlight": false,
-   "voice": "ara"
-  },
-  {
-   "text": "masuk ke",
-   "startFrame": 946,
-   "endFrame": 958,
-   "highlight": false,
-   "voice": "ara"
-  },
-  {
-   "text": "celana",
-   "startFrame": 958,
-   "endFrame": 967,
-   "highlight": true,
-   "voice": "ara"
-  },
-  {
-   "text": "Bapak!",
-   "startFrame": 967,
-   "endFrame": 975,
-   "highlight": false,
-   "voice": "ara"
-  },
-  {
-   "text": "Kalian",
-   "startFrame": 1002,
-   "endFrame": 1012,
+   "text": "Dalam",
+   "startFrame": 1047,
+   "endFrame": 1054,
    "highlight": false,
    "voice": "dodi"
   },
   {
-   "text": "bertiga,",
-   "startFrame": 1012,
-   "endFrame": 1034,
-   "highlight": true,
-   "voice": "dodi"
-  },
-  {
-   "text": "ikut kami!",
-   "startFrame": 1034,
-   "endFrame": 1047,
-   "highlight": true,
-   "voice": "dodi"
-  },
-  {
-   "text": "Ketiganya",
-   "startFrame": 1062,
-   "endFrame": 1076,
-   "highlight": true,
-   "voice": "dodi"
-  },
-  {
-   "text": "diduga",
-   "startFrame": 1076,
-   "endFrame": 1086,
-   "highlight": true,
-   "voice": "dodi"
-  },
-  {
-   "text": "menyelundupkan",
-   "startFrame": 1086,
-   "endFrame": 1105,
+   "text": "hitungan",
+   "startFrame": 1054,
+   "endFrame": 1064,
    "highlight": false,
    "voice": "dodi"
   },
   {
-   "text": "satwa liar",
-   "startFrame": 1105,
+   "text": "detik,",
+   "startFrame": 1064,
+   "endFrame": 1078,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "ruang",
+   "startFrame": 1078,
+   "endFrame": 1083,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "pemeriksaan",
+   "startFrame": 1083,
+   "endFrame": 1100,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "berubah jadi",
+   "startFrame": 1100,
+   "endFrame": 1115,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "kebun",
+   "startFrame": 1115,
    "endFrame": 1126,
    "highlight": true,
    "voice": "dodi"
   },
   {
-   "text": "yang",
+   "text": "binatang.",
    "startFrame": 1126,
-   "endFrame": 1133,
+   "endFrame": 1139,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Pak!",
+   "startFrame": 1151,
+   "endFrame": 1179,
+   "highlight": false,
+   "voice": "ara"
+  },
+  {
+   "text": "Ada yang",
+   "startFrame": 1179,
+   "endFrame": 1201,
+   "highlight": false,
+   "voice": "ara"
+  },
+  {
+   "text": "masuk ke",
+   "startFrame": 1201,
+   "endFrame": 1213,
+   "highlight": false,
+   "voice": "ara"
+  },
+  {
+   "text": "celana",
+   "startFrame": 1213,
+   "endFrame": 1222,
+   "highlight": true,
+   "voice": "ara"
+  },
+  {
+   "text": "Bapak!",
+   "startFrame": 1222,
+   "endFrame": 1230,
+   "highlight": false,
+   "voice": "ara"
+  },
+  {
+   "text": "Kalian",
+   "startFrame": 1250,
+   "endFrame": 1261,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "bertiga,",
+   "startFrame": 1261,
+   "endFrame": 1282,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "ikut kami!",
+   "startFrame": 1282,
+   "endFrame": 1296,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Ketiganya",
+   "startFrame": 1309,
+   "endFrame": 1323,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "diduga",
+   "startFrame": 1323,
+   "endFrame": 1333,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "menyelundupkan",
+   "startFrame": 1333,
+   "endFrame": 1352,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "satwa liar",
+   "startFrame": 1352,
+   "endFrame": 1373,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "yang",
+   "startFrame": 1373,
+   "endFrame": 1380,
    "highlight": false,
    "voice": "dodi"
   },
   {
    "text": "dilindungi.",
-   "startFrame": 1133,
-   "endFrame": 1150,
+   "startFrame": 1380,
+   "endFrame": 1397,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Itu bukan",
+   "startFrame": 1409,
+   "endFrame": 1423,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "punya saya!",
+   "startFrame": 1423,
+   "endFrame": 1439,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Kaus kakinya",
+   "startFrame": 1439,
+   "endFrame": 1485,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "ikut",
+   "startFrame": 1485,
+   "endFrame": 1493,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "sendiri!",
+   "startFrame": 1493,
+   "endFrame": 1500,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Bayangkan",
+   "startFrame": 1525,
+   "endFrame": 1536,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "harus",
+   "startFrame": 1536,
+   "endFrame": 1542,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "menghitung",
+   "startFrame": 1542,
+   "endFrame": 1555,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "tiga ribu",
+   "startFrame": 1555,
+   "endFrame": 1578,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "laba-laba,",
+   "startFrame": 1578,
+   "endFrame": 1600,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "satu per",
+   "startFrame": 1600,
+   "endFrame": 1615,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "satu.",
+   "startFrame": 1615,
+   "endFrame": 1623,
    "highlight": true,
    "voice": "dodi"
   },
   {
    "text": "Dan beberapa",
-   "startFrame": 1174,
-   "endFrame": 1192,
+   "startFrame": 1639,
+   "endFrame": 1657,
    "highlight": false,
    "voice": "dodi"
   },
   {
    "text": "jenisnya...",
-   "startFrame": 1192,
-   "endFrame": 1209,
+   "startFrame": 1657,
+   "endFrame": 1675,
    "highlight": false,
    "voice": "dodi"
   },
   {
    "text": "belum pernah",
-   "startFrame": 1209,
-   "endFrame": 1230,
+   "startFrame": 1675,
+   "endFrame": 1696,
    "highlight": true,
    "voice": "dodi"
   },
   {
    "text": "dilihat",
-   "startFrame": 1230,
-   "endFrame": 1247,
+   "startFrame": 1696,
+   "endFrame": 1712,
    "highlight": false,
    "voice": "dodi"
   },
   {
    "text": "ilmuwan mana",
-   "startFrame": 1247,
-   "endFrame": 1271,
+   "startFrame": 1712,
+   "endFrame": 1737,
    "highlight": true,
    "voice": "dodi"
   },
   {
    "text": "pun.",
-   "startFrame": 1271,
-   "endFrame": 1278,
+   "startFrame": 1737,
+   "endFrame": 1744,
    "highlight": false,
    "voice": "dodi"
   }

@@ -8,7 +8,7 @@ npm ci --no-audit --no-fund --loglevel=error
 npx remotion browser ensure >/dev/null
 echo SETUP_SELESAI
 s=$(date +%s)
-npx remotion render src/index.ts Tarantula out/colab_part.mp4 --frames=0-689 --gl=angle-egl --concurrency=$(nproc) --muted --crf=20 --timeout=180000 > /content/render.log 2>&1
+npx remotion render src/index.ts Tarantula out/colab_part.mp4 --frames=0-949 --gl=angle-egl --concurrency=$(nproc) --muted --crf=20 --timeout=180000 > /content/render.log 2>&1
 echo "RENDER_EXIT $? $(( $(date +%s)-s ))s" >> /content/render.log
 '''
 open('/content/run.sh','w').write(cmd)
