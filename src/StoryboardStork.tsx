@@ -8,6 +8,7 @@ import { CineLook, Dust } from "./cinePost";
 import { Watermark } from "./Watermark";
 import { BlobParams } from "./three/drawBlob";
 import { BlobCard, BlobInHand, bSitFront, bJump, bWalkSide } from "./three/blobKit";
+import { life, pop, jumpArc, ease, clamp01 } from "./three/blobMotion";
 import { Baby, CertStack, Gavel, MoneyEnvelope, Pram, Scroll } from "./three/objectsStork";
 import { MILLAR, NOTARIS, PRIA_1, PRIA_2, PRIA_3, IBU_1, IBU_2, IBU_3, IBU_4, BU_SARI, HAKIM, ANAK_A, ANAK_B, ANAK_C } from "./SheetStork";
 
@@ -132,7 +133,7 @@ const ROW3 = (y: number, hs: V3 = [0, 0, 0]): Tok[] => [
   { p: { ...PRIA_3, turn: -0.35, expr: "takut" }, at: [1.05, y, 0], h: H.p3 },
 ];
 
-const SHOTS: Shot[] = [
+export const SHOTS: Shot[] = [
   // ===== 1 HOOK  (kantor notaris)
   { no: "1-1", ukuran: "LEBAR pembuka · tiga pria di latar depan", gerak: "crane turun mengungkap meja & notaris", lat: "L1", preset: "siang", gaya: DALAM,
     a: { p: [-3.4, -5.6, 4.6], l: [0, 2.2, 1.4], fov: 50, r: 0 }, b: { p: [1.3, -4.2, 2.7], l: [0, 2.4, 1.6], fov: 48, r: 2 },
@@ -165,20 +166,20 @@ const SHOTS: Shot[] = [
     tok: [{ p: { ...IBU_1, expr: "senang", turn: 0.3 }, at: [-4.2, 7.6, 0.26], h: H.ibu1 }, { p: { ...IBU_3, expr: "senang", turn: -0.3 }, at: [-1.2, 7.9, 0.26], h: H.ibu3 }, { p: { ...IBU_4, expr: "senang", turn: 0.2 }, at: [1.8, 7.6, 0.26], h: H.ibu4 }],
     fx: (ox) => <>{[-5.4, -3.2, -2.2, 0.3, 2.9, 4.2].map((x, i) => at(x, 7.4 + (i % 2) * 0.5, 0.26, ox, <Pram s={1.0} col={["#22222a", "#d8c8a0", "#3a6a4a"][i % 3]} />, [0, 1.57 + 0.1 * i, 0]))}</> },
   { no: "3-2", ukuran: "MEDIUM tracking samping · gerobak di latar depan", gerak: "truck ke kanan mengikuti ibu mendorong", lat: "L2", preset: "siang", gaya: dof(DALAM, [0, 7.6, 1.2], 1.2, 3), fg: "edge", fgSide: -1,
-    a: { p: [-3.4, 2.6, 1.5], l: [-1.4, 7.6, 1.3], fov: 44, r: 0 }, b: { p: [0.6, 2.6, 1.5], l: [1.0, 7.6, 1.3], fov: 44, r: 0 },
+    a: { p: [-3.4, 2.6, 1.5], l: [-1.4, 7.6, 1.3], fov: 44, r: 0 }, b: { p: [-1.0, 2.6, 1.5], l: [1.0, 7.6, 1.3], fov: 44, r: 0 },
     tok: [{ p: { ...IBU_2, ...bWalkSide(0.35), expr: "licik" }, at: [-0.6, 7.7, 0.26], h: H.ibu2, item: undefined }, { p: { ...ANAK_A, ...bWalkSide(0.7), expr: "senang" }, at: [-1.9, 7.9, 0.26], h: H.anak }],
     fx: (ox) => at(0.7, 7.3, 0.26, ox, <Pram s={1.05} col="#3a6a4a" roll={0.2} />, [0, 1.57, 0]) },
   { no: "3-3", ukuran: "LEBAR rumah sempit · kacau penuh anak", gerak: "crane turun dari tali jemuran (popok) → lantai", lat: "L3", preset: "akrab", gaya: HANGAT, pts: [[0, 1.2, 4.2, 10]],
     a: { p: [3.4, -4.6, 4.3], l: [-0.5, 2.0, 1.6], fov: 52, r: -2 }, b: { p: [1.6, -4.5, 2.1], l: [-0.5, 2.0, 1.5], fov: 50, r: 2 },
-    tok: [{ p: { ...IBU_1, expr: "senang", emote: "sparkle", emoteT: 0.5, armL: [-25, -60], armR: [25, 60] }, at: [-0.4, 1.2, 0], h: H.ibu1, item: { node: <Baby s={1.0} />, hand: "both", off: [0, 0, 0.05] } },
+    tok: [{ p: { ...IBU_1, expr: "senang", emote: "sparkle", emoteT: 0.5, armL: [-25, -60], armR: [25, 60] }, at: [-0.4, 1.2, 0], h: H.ibu1, item: { node: <Baby s={1.0} />, hand: "both", rot: [0, Math.PI, 0], off: [0, 0, 0.05] } },
       { p: { ...ANAK_A, ...bJump(), expr: "senang" }, at: [-2.4, -0.4, 0], h: H.anak }, { p: { ...ANAK_B, expr: "kaget", mouthOpen: 1, turn: 0.3 }, at: [1.6, 0.0, 0], h: H.anak }, { p: { ...ANAK_C, ...bWalkSide(0.3) }, at: [3.0, -1.0, 0], h: H.anak }] },
   { no: "3-4", ukuran: "CLOSE-UP ibu coret kalender · bayi di gendongan", gerak: "push-in cepat saat ia semangat", lat: "L3", preset: "akrab", gaya: dof(HANGAT, [0.4, 2.8, 2.4], 0.8, 3), pts: [[0, 1.2, 4.2, 10]],
-    a: { p: [-0.6, -1.0, 1.9], l: [0.2, 2.4, 1.85], fov: 40, r: -2 }, b: { p: [-0.1, 0.4, 1.9], l: [0.3, 2.4, 1.85], fov: 34, r: -4 },
-    tok: [{ p: { ...IBU_3, expr: "senang", mouthOpen: 1, turn: 0.2, emote: "sparkle", emoteT: 0.6, armL: [-25, -60], armR: [-120, 0] }, at: [0.3, 2.4, 0], h: H.ibu3, item: { node: <Baby s={1.0} />, hand: "L", off: [0, 0, 0.05] } }] },
+    a: { p: [-0.6, -1.0, 1.9], l: [0.2, 2.4, 1.85], fov: 40, r: -2 }, b: { p: [-0.3, -0.9, 1.9], l: [0.3, 2.4, 1.85], fov: 40, r: -4 },
+    tok: [{ p: { ...IBU_3, expr: "senang", mouthOpen: 1, turn: 0.2, emote: "sparkle", emoteT: 0.6, armL: [-25, -60], armR: [-120, 0] }, at: [0.3, 2.4, 0], h: H.ibu3, item: { node: <Baby s={1.0} />, hand: "L", off: [0, 0, 0.05], rot: [0, Math.PI, 0] } }] },
   // ===== 4 SIDANG
   { no: "4-1", ukuran: "SUDUT RENDAH hakim · berkuasa", gerak: "tilt naik + push-in saat palu diketuk", lat: "L4", preset: "tegang", gaya: dof(TEGANG, [0, 3.9, 2.8], 1.0, 3), pts: [[0, 1, 5.2, 12]],
     a: { p: [0.8, -1.4, 1.6], l: [0, 3.9, 2.9], fov: 44, r: 3 }, b: { p: [0.4, -0.4, 1.8], l: [0, 3.9, 3.0], fov: 38, r: 2 },
-    tok: [{ p: { ...HAKIM, expr: "datar", turn: 0.1, armR: [-140, -60] }, at: [0, 3.9, 1.35], h: H.hakim, item: { node: <Gavel s={1.5} />, hand: "R" } }],
+    tok: [{ p: { ...HAKIM, expr: "datar", turn: 0.1, armR: [-140, -60] }, at: [0, 3.9, 1.35], h: H.hakim, item: { node: <Gavel s={1.2} />, hand: "R" } }],
     fx: (ox) => at(-0.9, 2.95, 2.1, ox, <CertStack s={1.2} n={6} />) },
   { no: "4-2", ukuran: "INSERT akta lahir distempel DITOLAK (grafis)", gerak: "stempel menghantam kertas, tumpukan bergeser", lat: "L4", preset: "tegang", gaya: TEGANG,
     a: { p: [0, -3, 1.5], l: [0, 1, 1.5], fov: 50 }, b: { p: [0, -3, 1.5], l: [0, 1, 1.5], fov: 50 }, tok: [], overlay: (end) => <StempelInsert end={end} /> },
@@ -188,8 +189,8 @@ const SHOTS: Shot[] = [
   // ===== 5 HASIL
   { no: "5-1", ukuran: "LEBAR empat ibu pemenang + anak (9 di tiap ibu)", gerak: "dolly maju, lalu cahaya jendela menyapu", lat: "L4", preset: "tegang", gaya: DALAM, pts: [[0, 1, 5.2, 14]],
     a: { p: [-0.6, -7.2, 2.8], l: [0, 0.0, 1.3], fov: 54, r: 0 }, b: { p: [0.1, -6.0, 2.5], l: [0, 0.0, 1.4], fov: 52, r: 1 },
-    tok: [{ p: { ...IBU_1, expr: "senang", turn: 0.2, armL: [-25, -60], armR: [25, 60] }, at: [-1.5, 0.0, 0], h: H.ibu1, item: { node: <Baby s={1.0} />, hand: "both" } }, { p: { ...IBU_2, expr: "senang", turn: 0.15, armR: [140, 0] }, at: [-0.5, -0.6, 0], h: H.ibu2 },
-      { p: { ...IBU_3, expr: "senang", turn: -0.15, armL: [-25, -60], armR: [25, 60] }, at: [0.5, 0.0, 0], h: H.ibu3, item: { node: <Baby s={1.0} />, hand: "both" } }, { p: { ...IBU_4, expr: "senang", turn: -0.2, armR: [140, 0] }, at: [1.5, -0.6, 0], h: H.ibu4 },
+    tok: [{ p: { ...IBU_1, expr: "senang", turn: 0.2, armL: [-25, -60], armR: [25, 60] }, at: [-1.5, 0.0, 0], h: H.ibu1, item: { node: <Baby s={1.0} />, hand: "both", rot: [0, Math.PI, 0] } }, { p: { ...IBU_2, expr: "senang", turn: 0.15, armR: [140, 0] }, at: [-0.5, -0.6, 0], h: H.ibu2 },
+      { p: { ...IBU_3, expr: "senang", turn: -0.15, armL: [-25, -60], armR: [25, 60] }, at: [0.5, 0.0, 0], h: H.ibu3, item: { node: <Baby s={1.0} />, hand: "both", rot: [0, Math.PI, 0] } }, { p: { ...IBU_4, expr: "senang", turn: -0.2, armR: [140, 0] }, at: [1.5, -0.6, 0], h: H.ibu4 },
       { p: { ...ANAK_A, expr: "senang" }, at: [-1.0, -1.6, 0], h: H.anak }, { p: { ...ANAK_B, expr: "senang" }, at: [0, -1.9, 0], h: H.anak }, { p: { ...ANAK_C, expr: "senang" }, at: [1.0, -1.6, 0], h: H.anak }] },
   { no: "5-2", ukuran: "INSERT empat amplop uang dibagi (grafis)", gerak: "amplop terbuka satu per satu, lembaran muncul", lat: "L4", preset: "tegang", gaya: TEGANG,
     a: { p: [0, -3, 1.5], l: [0, 1, 1.5], fov: 50 }, b: { p: [0, -3, 1.5], l: [0, 1, 1.5], fov: 50 }, tok: [], overlay: (end) => <AmplopInsert end={end} /> },
@@ -244,6 +245,86 @@ export const StoryboardStork: React.FC = () => {
         <div style={{ fontSize: 34, fontWeight: 800 }}>{s.ukuran}</div>
         <div style={{ fontSize: 30, fontWeight: 600 }}>{s.gerak}</div>
       </div>
+    </AbsoluteFill>
+  );
+};
+
+/* ===================================================================== */
+/* PRATINJAU GERAK: tiap shot 60 frame; kamera a→b (easing kosinus) + animasi tokoh (napas, kedip, pop kaget, ketuk palu, jalan, lompat). */
+/* Komposisi sampel: 7 frame per shot (0,10,20,30,40,50,59) untuk lembar kontak gerak.                                              */
+/* ===================================================================== */
+export const SHOT_LEN = 60;
+const SAMPLE = [0, 10, 20, 30, 40, 50, 59];
+export const TOTAL_FRAMES_GERAK_ST = SHOTS.length * SAMPLE.length;
+const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
+const lerp3 = (a: V3, b: V3, k: number): V3 => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
+const animTok = (no: string, i: number, t: Tok, lf: number, F: number): { p: BlobParams; at: V3 } => {
+  const seed = t.p.seed ?? 1;
+  let p: BlobParams = { ...t.p, ...life(F, seed) };
+  let at: V3 = t.at;
+  if (p.expr === "kaget" || p.expr === "takut" || p.mouthOpen) p = { ...p, squash: (p.squash ?? 0) + pop(lf, 6 + i * 3) * 0.25 };
+  if (no === "4-1" && i === 0) { // ketuk palu: angkat 12-24, ketuk 28-32, tahan
+    const up = ease((lf - 10) / 14), hit = ease((lf - 26) / 5);
+    const ang = -105 - 40 * up + 80 * hit;
+    p = { ...p, armR: [ang, 0], squash: (p.squash ?? 0) + 0.12 * Math.max(0, hit - ease((lf - 34) / 8)) };
+  }
+  if (no === "3-2") { // jalan berdampingan: bergeser ke kanan 4 m selama shot
+    const d = 2.4 * ease(lf / (SHOT_LEN - 1));
+    p = { ...p, ...bWalkSide(d / 0.95 + i * 0.3, i === 1 ? 0.8 : 1), expr: p.expr };
+    at = [t.at[0] + d, t.at[1], t.at[2]];
+  }
+  if (no === "3-3" && i === 1) { // anak A melompat berulang
+    const j = jumpArc(lf % 30, 10, 14);
+    p = { ...p, ...bJump(), ground: j.up > 0.02 ? false : true, bob: 60 * j.up, squash: j.squash };
+    if (j.up <= 0.02) p = { ...p, legL: [0, 0], legR: [0, 0], armL: [-20, 0], armR: [20, 0] };
+  }
+  if (no === "5-1" && (i === 0 || i === 2)) p = { ...p, armL: [-25, -60], armR: [25 + 6 * Math.sin(lf / 5), 60] }; // goyang bayi
+  return { p, at };
+};
+export const GerakStork: React.FC = () => {
+  const idx = useCurrentFrame();
+  const si = Math.floor(idx / SAMPLE.length), lf = SAMPLE[idx % SAMPLE.length];
+  const s = SHOTS[si];
+  const F = si * SHOT_LEN + lf;
+  const k = 0.5 - 0.5 * Math.cos(Math.PI * clamp01(lf / (SHOT_LEN - 1)));
+  const ox = OX[s.lat];
+  const sh = s.no === "2-4" ? 1 : 0;
+  const jit = (n: number) => sh * (Math.sin(F * 1.7 + n) * 0.6 + Math.sin(F * 3.1 + n * 2) * 0.4);
+  const c = { p: lerp3(s.a.p, s.b.p, k), l: lerp3(s.a.l, s.b.l, k), fov: lerp(s.a.fov, s.b.fov, k), r: lerp(s.a.r ?? 0, s.b.r ?? 0, k) };
+  const cam: Cam = { pos: bl(c.p[0], c.p[1], c.p[2] + jit(2) * 0.03, ox), look: bl(c.l[0], c.l[1], c.l[2], ox), fov: c.fov, roll: c.r + jit(3) * 1.5 };
+  const card = cineCard(cam, LIGHT_PRESETS[s.preset]);
+  const pts: PL[] = (s.pts ?? []).map(([x, y, z, i]) => ({ p: bl(x, y, z, ox), i }));
+  return (
+    <AbsoluteFill>
+      {s.overlay ? s.overlay(lf > SHOT_LEN * 0.45) : (
+        <>
+          <CineStage key={idx} cam={cam} glb="models/stork.glb" visible={(n) => n.startsWith(NODE[s.lat]) || n.startsWith("Langit")} focus={bl(c.l[0], c.l[1], 0, ox)} preset={s.preset} pts={pts} interior={s.lat !== "L2" && s.lat !== "L5"}
+            look={{ ...s.gaya, dof: s.gaya.dof ? { ...s.gaya.dof, focus: bl(s.gaya.dof.focus[0], s.gaya.dof.focus[1], s.gaya.dof.focus[2], ox) } : undefined }}>
+            {s.tok.map((t, i) => {
+              const a = animTok(s.no, i, t, lf, F);
+              const pos = bl(a.at[0], a.at[1], a.at[2], ox);
+              return (
+                <React.Fragment key={i}>
+                  <BlobCard position={pos} height={t.h ?? 2.2} p={a.p} flip={t.flip} {...card} />
+                  {t.item && (
+                    <BlobInHand p={a.p} position={pos} height={t.h ?? 2.2} cam={cam.pos} flip={t.flip} hand={t.item.hand ?? "R"} rot={t.item.rot} off={t.item.off}>
+                      <group scale={(t.item.s ?? 1) * ((t.h ?? 2.2) / 2.1) * 1.5}>{t.item.node}</group>
+                    </BlobInHand>
+                  )}
+                </React.Fragment>
+              );
+            })}
+            {s.no === "3-2" ? at(-0.6 + 2.4 * ease(lf / (SHOT_LEN - 1)) + 1.3, 7.3, 0.26, ox, <Pram s={1.05} col="#3a6a4a" roll={2.4 * ease(lf / (SHOT_LEN - 1)) / 1.1} />, [0, 1.57, 0])
+              : s.no === "6-2" ? at(-0.5 + 1.5 * ease(lf / (SHOT_LEN - 1)), 1.2, 0.05 + 0.04 * Math.abs(Math.sin(lf / 4)), ox, <Baby s={1.8} sleep={0} />, [0, 0.3 * Math.sin(lf / 6), 0])
+              : s.fx?.(ox)}
+            {s.fg && <Foreground cam={cam} kind={s.fg} side={s.fgSide ?? 1} color="#1a1a22" />}
+            <Dust center={bl(c.l[0], c.l[1], c.l[2], ox)} size={[2, 1.5, 2]} frame={F} />
+          </CineStage>
+          <CineGrade preset={s.preset} />
+        </>
+      )}
+      <Watermark />
+      <div style={{ position: "absolute", top: 36, left: 36, fontFamily: "Inter, sans-serif", color: "#fff", textShadow: "0 3px 8px #000", fontSize: 44, fontWeight: 900 }}>{s.no} · f{lf}</div>
     </AbsoluteFill>
   );
 };
