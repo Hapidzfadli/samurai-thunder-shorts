@@ -1,0 +1,143 @@
+[
+ {
+  "scene": "hook",
+  "takes": 2,
+  "lines": [
+   [
+    "tegang",
+    "Kurir ini cuma punya satu paket terakhir... dan paketnya kabur duluan.",
+    "dodi"
+   ],
+   [
+    "tegang",
+    "Paket! Tungguuu!",
+    "dodi"
+   ],
+   [
+    "narasi",
+    "Dua belas anak tangga. Satu paket. Nol rencana.",
+    "dodi"
+   ]
+  ]
+ },
+ {
+  "scene": "gang",
+  "takes": 2,
+  "lines": [
+   [
+    "narasi",
+    "Paketnya menggelinding lewat gang sempit. Menyenggol anjing. Anjingnya tersinggung.",
+    "dodi"
+   ],
+   [
+    "tegang",
+    "Maaf, Bang Doggy!",
+    "dodi"
+   ],
+   [
+    "narasi",
+    "Dani lari. Anjing mengejar. Celananya jadi korban.",
+    "dodi"
+   ],
+   [
+    "tegang",
+    "Itu celana satu-satunya!",
+    "dodi"
+   ]
+  ]
+ },
+ {
+  "scene": "pasar",
+  "takes": 2,
+  "lines": [
+   [
+    "narasi",
+    "Di pasar, Dani menabrak kuli galon, lalu jatuh ke tumpukan karung beras.",
+    "dodi"
+   ],
+   [
+    "tegas",
+    "Heh! Berasku!",
+    "ara"
+   ],
+   [
+    "narasi",
+    "Sapu pun terbang.",
+    "dodi"
+   ],
+   [
+    "tegang",
+    "Maaf, Bu! Nanti saya ganti!",
+    "dodi"
+   ]
+  ]
+ },
+ {
+  "scene": "kolam",
+  "takes": 2,
+  "lines": [
+   [
+    "narasi",
+    "Paket jatuh ke kolam ikan. Dani menyelam. Lele pun kaget.",
+    "dodi"
+   ],
+   [
+    "tegang",
+    "Jangan dimakan!",
+    "dodi"
+   ],
+   [
+    "narasi",
+    "Anjing menyalak, jadi Dani panjat tiang listrik.",
+    "dodi"
+   ],
+   [
+    "tegang",
+    "Kenapa harus tiang listrik?!",
+    "dodi"
+   ]
+  ]
+ },
+ {
+  "scene": "teras",
+  "takes": 2,
+  "lines": [
+   [
+    "narasi",
+    "Akhirnya sampai di rumah pelanggan, compang-camping dan basah kuyup.",
+    "dodi"
+   ],
+   [
+    "santai",
+    "Wah, kerupuknya sudah remuk! Pas banget buat nasi goreng.",
+    "ara"
+   ],
+   [
+    "tegas",
+    "Bintang lima, Mas!",
+    "ara"
+   ],
+   [
+    "narasi",
+    "Ternyata, pesanannya memang kerupuk remuk.",
+    "dodi"
+   ]
+  ]
+ },
+ {
+  "scene": "twist",
+  "takes": 2,
+  "lines": [
+   [
+    "narasi",
+    "Dan paket berikutnya sudah menggelinding di tangga.",
+    "dodi"
+   ],
+   [
+    "tegang",
+    "Satu lagi?!",
+    "dodi"
+   ]
+  ]
+ }
+]
