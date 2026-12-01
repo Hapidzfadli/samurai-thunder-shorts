@@ -129,10 +129,23 @@ function inkStroke(c: CanvasRenderingContext2D, p: Path2D, w = 7) {
   c.save();
   c.lineJoin = "round";
   c.lineCap = "round";
+  if (REF) {
+    // gaya referensi: pita gelap di dalam tepi + garis dalam terang + garis tepi sangat tebal + bayangan jatuh lembut
+    c.save();
+    c.clip(p);
+    c.strokeStyle = "rgba(40,22,30,0.16)"; c.lineWidth = w * 6.5; c.stroke(p);
+    c.strokeStyle = "rgba(255,238,215,0.42)"; c.lineWidth = w * 2.3 + 8; c.stroke(p);
+    c.restore();
+    c.strokeStyle = "rgba(255,250,240,0.55)"; c.lineWidth = w * 2.3 + 6; c.stroke(p);
+    c.shadowColor = "rgba(20,10,30,0.32)"; c.shadowBlur = 9; c.shadowOffsetX = 4; c.shadowOffsetY = 6;
+    c.strokeStyle = INK; c.lineWidth = w * 2.3; c.stroke(p);
+    c.restore();
+    return;
+  }
   c.strokeStyle = INK;
-  c.lineWidth = REF ? w * 1.45 : w;
+  c.lineWidth = w;
   c.stroke(p);
-  c.globalAlpha = REF ? 0 : 0.35;
+  c.globalAlpha = 0.35;
   c.lineWidth = w + 3;
   c.setLineDash([60, 40, 25, 50]);
   c.stroke(p);
@@ -143,6 +156,22 @@ function inkStroke(c: CanvasRenderingContext2D, p: Path2D, w = 7) {
 function shade(c: CanvasRenderingContext2D, p: Path2D, x0: number, x1: number, y0: number, y1: number, k = 0.24) {
   c.save();
   c.clip(p);
+  if (REF) {
+    // gradasi diagonal: terang kiri-atas, gelap kanan-bawah + kilap lembut
+    const d = c.createLinearGradient(x0, y0, x1, y1);
+    d.addColorStop(0, "rgba(255,250,235,0.30)");
+    d.addColorStop(0.4, "rgba(255,255,255,0)");
+    d.addColorStop(0.62, `rgba(${SHADE_RGB},0)`);
+    d.addColorStop(1, `rgba(${SHADE_RGB},${Math.min(0.6, k * 2.1)})`);
+    c.fillStyle = d;
+    c.fillRect(x0 - 20, y0 - 20, x1 - x0 + 40, y1 - y0 + 40);
+    const gx = x0 + (x1 - x0) * 0.3, gy = y0 + (y1 - y0) * 0.22;
+    const gl = c.createRadialGradient(gx, gy, 0, gx, gy, (x1 - x0) * 0.32);
+    gl.addColorStop(0, "rgba(255,255,255,0.22)"); gl.addColorStop(1, "rgba(255,255,255,0)");
+    c.fillStyle = gl; c.fillRect(x0 - 20, y0 - 20, x1 - x0 + 40, y1 - y0 + 40);
+    c.restore();
+    return;
+  }
   const g = c.createLinearGradient(x0, 0, x1, 0);
   g.addColorStop(0, "rgba(255,255,255,0.22)");
   g.addColorStop(0.35, "rgba(255,255,255,0)");
@@ -218,16 +247,27 @@ export function blobHead(c: CanvasRenderingContext2D, p: BlobParams, cx: number,
     c.save();
     c.clip(head);
     const back = new Path2D();
-    back.moveTo(cx - W * 1.15, cy - H * 0.08);
-    back.quadraticCurveTo(cx - W * 1.05, cy - H * 1.25, cx + W * 0.1, cy - H * 1.3);
-    back.quadraticCurveTo(cx + W * 1.4, cy - H * 1.2, cx + W * 1.3, cy + H * 0.55);
-    back.quadraticCurveTo(cx + W * 1.02, cy + H * 0.34, cx + W * 0.5, cy - H * 0.2 + (hair === "side" ? 0.05 * H : 0));
-    back.quadraticCurveTo(cx - W * 0.4, cy - H * 0.7, cx - W * 1.15, cy - H * 0.14);
+    // massa rambut menutup sepertiga atas kepala, turun di kedua sisi (kanan lebih panjang)
+    back.moveTo(cx - W * 1.2, cy + H * 0.02);
+    back.quadraticCurveTo(cx - W * 1.15, cy - H * 1.3, cx + W * 0.05, cy - H * 1.32);
+    back.quadraticCurveTo(cx + W * 1.4, cy - H * 1.2, cx + W * 1.3, cy + H * 0.45);
+    back.quadraticCurveTo(cx + W * 0.98, cy + H * 0.3, cx + W * 0.62, cy - H * 0.34 + (hair === "side" ? 0.05 * H : 0));
+    back.quadraticCurveTo(cx - W * 0.15, cy - H * 0.52, cx - W * 0.82, cy - H * 0.36);
+    back.quadraticCurveTo(cx - W * 0.98, cy - H * 0.25, cx - W * 1.2, cy - H * 0.02);
+    // bayangan rambut jatuh ke wajah
+    c.save(); c.translate(7, 14); c.filter = "blur(5px)"; c.fillStyle = "rgba(70,55,110,0.38)"; c.fill(back); c.restore();
     c.fillStyle = hc; c.fill(back);
-    c.strokeStyle = INK; c.lineWidth = 7; c.stroke(back);
-    // sorot cokelat terang di tepi atas-kiri + belahan kecil
-    c.strokeStyle = "rgba(255,225,180,0.35)"; c.lineWidth = 7; c.lineCap = "round";
-    c.beginPath(); c.moveTo(cx - W * 0.85, cy - H * 0.6); c.quadraticCurveTo(cx - W * 0.45, cy - H * 1.02, cx + W * 0.05, cy - H * 1.08); c.stroke();
+    const hg = c.createLinearGradient(cx - W, cy - H * 1.2, cx + W * 1.2, cy + H * 0.5);
+    hg.addColorStop(0, "rgba(255,255,255,0.10)"); hg.addColorStop(0.55, "rgba(0,0,0,0)"); hg.addColorStop(1, "rgba(0,0,0,0.30)");
+    c.fillStyle = hg; c.fill(back);
+    c.strokeStyle = INK; c.lineWidth = 13; c.stroke(back);
+    // kilap rambut: beberapa goresan lembut searah helai + belahan kecil
+    c.lineCap = "round";
+    c.strokeStyle = "rgba(255,228,190,0.40)"; c.lineWidth = 8;
+    c.beginPath(); c.moveTo(cx - W * 0.85, cy - H * 0.55); c.quadraticCurveTo(cx - W * 0.5, cy - H * 0.98, cx - W * 0.05, cy - H * 1.06); c.stroke();
+    c.strokeStyle = "rgba(255,228,190,0.25)"; c.lineWidth = 5;
+    c.beginPath(); c.moveTo(cx + W * 0.2, cy - H * 1.02); c.quadraticCurveTo(cx + W * 0.7, cy - H * 0.95, cx + W * 0.95, cy - H * 0.55); c.stroke();
+    c.beginPath(); c.moveTo(cx - W * 0.6, cy - H * 0.42); c.quadraticCurveTo(cx - W * 0.3, cy - H * 0.7, cx + W * 0.1, cy - H * 0.78); c.stroke();
     c.strokeStyle = INK; c.lineWidth = 4; c.beginPath(); c.moveTo(cx - W * 0.08, cy - H * 1.2); c.lineTo(cx - W * 0.02, cy - H * 0.78); c.stroke();
     c.restore();
     c.save();
@@ -482,13 +522,15 @@ export function blobHead(c: CanvasRenderingContext2D, p: BlobParams, cx: number,
     c.restore();
   }
   if (p.glasses === "round") {
-    c.lineWidth = 4;
+    c.lineWidth = REF ? 6 : 4;
     c.strokeStyle = INK;
     for (const s of SIDES) {
       c.beginPath();
       c.arc(cx + s * sp, eyeY, 25, 0, Math.PI * 2);
+      if (REF) { c.fillStyle = "rgba(120,110,130,0.18)"; c.fill(); }
       c.stroke();
     }
+    if (REF && SIDES.length === 2) { c.beginPath(); c.moveTo(cx - sp + 25, eyeY - 3); c.quadraticCurveTo(cx, eyeY - 10, cx + sp - 25, eyeY - 3); c.stroke(); }
   }
   if ((p.blush ?? 0) > 0 && p.glasses !== "sun") {
     c.save();
@@ -828,7 +870,7 @@ export const BLOB_GY = 975; // garis tapak kaki (sama dengan drawBean, agar Bean
 export const shapeOf = (p: BlobParams): Shape => {
   const b = SHAPES[p.build];
   if (!(p.ref ?? refMode.on)) return b;
-  return { ...b, headW: b.headW * 1.38, headH: b.headH * 1.28, bodyW: b.bodyW * 1.62, bodyH: b.bodyH * 1.08, leg: b.leg * 1.2, arm: b.arm * 1.08 };
+  return { ...b, headW: Math.max(b.headW * 1.38, b.headH * 1.28 * 1.04), headH: b.headH * 1.28, bodyW: b.bodyW * 1.5, bodyH: b.bodyH * 1.25, leg: b.leg * 1.0, arm: b.arm * 1.1, n: Math.min(b.n, 2.5), prof: (t: number) => b.prof(t) * 0.5 + 0.5 * (0.9 + 0.1 * t) };
 };
 export function blobLayout(p: BlobParams) {
   const sh = shapeOf(p);
@@ -888,7 +930,13 @@ function noodle(c: CanvasRenderingContext2D, a: V2, m: V2, b: V2, w: number) {
   c.beginPath();
   c.moveTo(a[0], a[1]);
   c.quadraticCurveTo(m[0] * 2 - (a[0] + b[0]) / 2, m[1] * 2 - (a[1] + b[1]) / 2, b[0], b[1]);
+  if (REF) { c.shadowColor = "rgba(20,10,30,0.3)"; c.shadowBlur = 7; c.shadowOffsetX = 3; c.shadowOffsetY = 5; }
   c.stroke();
+  if (REF) {
+    // garis inti lebih terang (tabung, bukan garis datar)
+    c.shadowColor = "transparent";
+    c.strokeStyle = "rgba(150,120,110,0.45)"; c.lineWidth = w * 0.28; c.stroke();
+  }
   c.restore();
 }
 
@@ -1017,13 +1065,13 @@ export function drawBlob(c: CanvasRenderingContext2D, p0: BlobParams) {
       c.fillStyle = shoes; c.fill(upper); c.stroke(upper);
       return;
     }
-    noodle(c, l.hip, l.knee, l.foot, REF ? lw + 2.5 : lw);
+    noodle(c, l.hip, l.knee, l.foot, REF ? lw + 7 : lw);
     const shoe = new Path2D();
     const fx = l.foot[0] + (view === "side" ? 14 : view === "back" ? l.s * 8 : l.s * 12);
     shoe.ellipse(fx, l.foot[1], view === "side" ? (REF ? 26 : 30) : (REF ? 22 : 28), REF ? 9 : 13, 0, 0, Math.PI * 2);
     c.fillStyle = REF ? INK : shoes;
     c.fill(shoe);
-    inkStroke(c, shoe, 4);
+    if (!REF) inkStroke(c, shoe, 4);
     if (p.sandals) {
       c.save();
       c.strokeStyle = "#8a5a2a";
@@ -1049,12 +1097,13 @@ export function drawBlob(c: CanvasRenderingContext2D, p0: BlobParams) {
       toonHand(c, a.hand, dir, p.gloves ?? p.skin ?? "#f2c9a0", 1.15);
       return;
     }
-    noodle(c, a.sho, a.elbow, a.hand, REF ? 12 : 8);
+    noodle(c, a.sho, a.elbow, a.hand, REF ? 16 : 8);
     const hand = new Path2D();
     hand.ellipse(a.hand[0], a.hand[1], REF ? 15 : 13, REF ? 16 : 15, 0, 0, Math.PI * 2);
     c.fillStyle = REF ? (p.gloves ?? INK) : (p.gloves ?? p.skin ?? "#f7f4ee");
     c.fill(hand);
-    inkStroke(c, hand, 4);
+    if (!REF || p.gloves) inkStroke(c, hand, 4);
+    if (REF && !p.gloves) { c.fillStyle = "rgba(255,240,225,0.35)"; c.beginPath(); c.ellipse(a.hand[0] - 5, a.hand[1] - 6, 5, 4, -0.5, 0, Math.PI * 2); c.fill(); }
   };
 
   // profil: kaki & lengan jauh digambar lebih dulu (sedikit lebih gelap)
@@ -1123,8 +1172,15 @@ export function drawBlob(c: CanvasRenderingContext2D, p0: BlobParams) {
     c.lineTo(cx - 16, bodyTop + sh.bodyH * 0.5);
     c.closePath();
     c.fill();
+    if (REF) {
+      c.save(); c.clip();
+      c.strokeStyle = "rgba(255,225,190,0.55)"; c.lineWidth = 5;
+      for (let yy = bodyTop + 30; yy < bodyTop + sh.bodyH * 0.6; yy += 17) { c.beginPath(); c.moveTo(cx - 20, yy + 10); c.lineTo(cx + 20, yy - 6); c.stroke(); }
+      c.restore();
+      c.beginPath(); c.moveTo(cx - 10, bodyTop + 30); c.lineTo(cx + 10, bodyTop + 30); c.lineTo(cx + 16, bodyTop + sh.bodyH * 0.5); c.lineTo(cx, bodyTop + sh.bodyH * 0.56); c.lineTo(cx - 16, bodyTop + sh.bodyH * 0.5); c.closePath();
+    }
     c.strokeStyle = INK;
-    c.lineWidth = 3;
+    c.lineWidth = REF ? 5 : 3;
     c.stroke();
   }
   if (q.buttons) {
