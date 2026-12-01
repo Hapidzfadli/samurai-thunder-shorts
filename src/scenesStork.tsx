@@ -33,7 +33,7 @@ const DALAM: CineLook = { exposure: 1.0, env: 0.7, ao: 3.0, aoRadius: 1.0, bloom
 const HANGAT: CineLook = { exposure: 1.0, env: 0.6, ao: 3.0, aoRadius: 1.0, bloom: 0.6 };
 const TEGANG: CineLook = { exposure: 0.95, env: 0.5, ao: 3.2, aoRadius: 0.9, bloom: 0.6 };
 const dof = (g: CineLook, f: V3, range = 0.8, blur = 3): CineLook => ({ ...g, dof: { focus: f, range, blur } });
-const USE_LM = false; // true setelah bake selesai
+const USE_LM = true; // bake selesai
 const LM_I: Record<Lat, number> = { L1: 1.5, L2: 1.5, L3: 1.4, L4: 1.4, L5: 1.5 };
 const H = { millar: 2.3, notaris: 2.3, p1: 2.3, p2: 2.4, p3: 2.2, ibu1: 2.3, ibu2: 2.2, ibu3: 2.4, ibu4: 2.0, sari: 2.2, hakim: 2.4, anak: 1.5 };
 
@@ -108,8 +108,8 @@ const TitleHook: React.FC<{ f: number; to: number }> = ({ f, to }) => {
     </div>
   );
 };
-const Label: React.FC<{ text: string; f: number; at: number; y?: number; color?: string; rot?: number; size?: number }> = ({ text, f, at: a0, y = 520, color = "#ffd23f", rot = -4, size = 84 }) => {
-  if (f < a0) return null;
+const Label: React.FC<{ text: string; f: number; at: number; y?: number; color?: string; rot?: number; size?: number; dur?: number }> = ({ text, f, at: a0, y = 520, color = "#ffd23f", rot = -4, size = 84, dur = 42 }) => {
+  if (f < a0 || f > a0 + dur) return null;
   const s = spring({ frame: f - a0, fps: 30, config: { damping: 9, stiffness: 220 } });
   return (
     <div style={{ position: "absolute", left: 40, right: 40, top: y, textAlign: "center", transform: `scale(${s}) rotate(${rot}deg)` }}>
@@ -257,8 +257,8 @@ const shotsHook = (): Shot[] => {
 /* ================================================================== 2 WASIAT */
 const shotsWasiat = (): Shot[] => {
   const d = D("wasiat");
-  const L0 = LINES.wasiat[0], L1 = LINES.wasiat[1], L3 = LINES.wasiat[3];
-  const t1 = Math.max(36, L0.to - 2), t2 = Math.max(t1 + 40, L1.to - 2), t3 = Math.max(t2 + 40, EV["was.serumah"] - 8);
+  const L0 = LINES.wasiat[0], L1 = LINES.wasiat[1], L2 = LINES.wasiat[2];
+  const t1 = Math.max(36, L0.to - 2), t2 = Math.max(t1 + 50, Math.min(L1.from + 80, L1.to - 40)), t3 = Math.max(t2 + 40, L2.from + 70), t4 = Math.max(t3 + 36, EV["was.serumah"] - 6);
   const tidak = EV["was.tidakmau"];
   return [
     { to: t1, lat: "L1", preset: "siang", gaya: DALAM, a: { p: [0, -3, 1.5], l: [0, 1, 1.5], fov: 50 }, b: { p: [0, -3, 1.5], l: [0, 1, 1.5], fov: 50 }, flat: (f) => <SegelInsert f={f} len={t1} /> },
@@ -266,6 +266,8 @@ const shotsWasiat = (): Shot[] => {
     { to: t3, lat: "L1", preset: "siang", gaya: dof(DALAM, [0, 1.8, 1.6], 2.0, 3), fg: "post", fgSide: -1, a: { p: [-5.4, -2.2, 1.5], l: [0, 1.6, 1.6], fov: 46, r: 2 }, b: { p: [-4.4, -1.4, 1.5], l: [0, 1.8, 1.6], fov: 44, r: 1 },
       actors: (f) => [{ p: notaris(f, { expr: "datar", turn: -0.3, armR: [-70 - 6 * Math.sin(f * 0.2), -20], armL: [-20, -60] }), at: [0, 3.5, 0], h: H.notaris, item: { node: <Scroll s={1.7} open={0.2} />, hand: "L" } },
         ...row3(f, 0.2, 9999, [{ turn: 0.45 }, { turn: 0.45 }, { turn: 0.45 }])] },
+    { to: t4, lat: "L1", preset: "siang", gaya: dof(DALAM, [0, 0.5, 1.7], 1.4, 2), a: { p: [0.9, -4.1, 0.9], l: [0, 0.6, 1.7], fov: 48, r: 3 }, b: { p: [-1.0, -4.0, 0.95], l: [0, 0.6, 1.7], fov: 50, r: -3 },
+      actors: (f) => row3(f, 0.4, t3 + 10, [{ expr: "marah", turn: 0.3 }, { expr: "meringis" }, { expr: "takut" }]).map((a) => ({ ...a, p: { ...a.p, expr: f > t3 + 10 ? "marah" : a.p.expr, mouthOpen: 0, emote: "anger" as const, emoteT: (f - t3) / 20 } })) },
     { to: d, lat: "L1", preset: "tegang", gaya: TEGANG, pts: [[-1.3, 2.5, 1.3, 20]], shake: (f) => 0.8 + 0.5 * clamp01((f - tidak) / 10), a: { p: [0.2, -4.0, 1.7], l: [0, 0.4, 1.6], fov: 50, r: 6 }, b: { p: [0.4, -3.8, 1.7], l: [-0.8, 0.4, 1.7], fov: 46, r: -4 },
       actors: (f) => [
         { p: { ...PRIA_1, ...life(f, 11), view: "back", expr: "marah", armL: [-60, -30], armR: [60 + 8 * Math.sin(f * 0.5), 30], emote: "anger", emoteT: (f - tidak) / 18 }, at: [-1.1, 0.3, 0], h: H.p1 },
@@ -273,7 +275,6 @@ const shotsWasiat = (): Shot[] => {
         { p: { ...PRIA_3, ...life(f, 13), view: "back", expr: "takut", viseme: talk("wasiat", 3, f) }, at: [1.1, 0.3, 0], h: H.p3 }],
       overlay: (f) => <Label text="SERUMAH?!" f={f} at={tidak} y={470} color="#ffd23f" /> },
   ];
-  void L3;
 };
 
 /* ================================================================== 3 LOMBA */
@@ -362,6 +363,7 @@ const shotsTwist = (): Shot[] => {
     { to: t1, lat: "L5", preset: "senja", gaya: DALAM, a: { p: [2.6, -4.5, 1.0], l: [-0.6, 6.0, 1.8], fov: 50, r: 0 }, b: { p: [1.0, -2.4, 3.2], l: [-0.8, 6.0, 2.2], fov: 46, r: 2 },
       actors: (f) => [{ p: { ...MILLAR, ...life(f, 51), skin: "#e4f0f8", expr: f > tertawa ? "licik" : "senang", mouthOpen: f > tertawa ? 1 : 0.3, emote: "sparkle", emoteT: (f % 30) / 30, armL: [-30, -60], armR: [30, 60], squash: f > tertawa ? 0.04 * Math.sin(f * 1.3) : 0 }, at: [-1.4, 3.0, 0], h: H.millar }] },
     { to: t2, lat: "L5", preset: "senja", gaya: dof(DALAM, [0.3, 0.6, 0.3], 0.5, 4), a: { p: [0.3, -1.0, 0.3], l: [0.0, 5.7, 1.4], fov: 54, r: -3 }, b: { p: [0.3, -1.6, 0.34], l: [0.0, 5.7, 1.6], fov: 54, r: -3 },
+      actors: (f) => [{ p: { ...MILLAR, ...life(f, 51), skin: "#e4f0f8", expr: "licik", mouthOpen: 1, emote: "sparkle", emoteT: (f % 30) / 30, armL: [-30, -60], armR: [30, 60], squash: 0.05 * Math.sin(f * 1.3) }, at: [-1.7, 3.2, 0], h: H.millar }],
       fx: (f, ox) => at(-0.5 + 1.5 * easeIO(f, t1, t2), 1.2, 0.05 + 0.04 * Math.abs(Math.sin(f / 4)), ox, <Baby s={1.8} sleep={0} />, [0, 0.3 * Math.sin(f / 6), 0]),
       overlay: (f) => <Label text="HA HA HA" f={f} at={tertawa + 4} y={380} color="#fff" size={110} /> },
     // loop: kembali ke bingkai pembuka (notaris membaca wasiat)
