@@ -83,6 +83,15 @@ Alur yang dipakai dan wajib diulang untuk video berikutnya:
 7. Render gabungan Colab T4 + lokal (Tarantula: Colab 0-949, lokal 950-1767 per 210 frame, ±60 menit, 1,4 unit). T4 `--high-mem` sering "Service Unavailable": langsung pakai T4 biasa. Lokal ±17 frame/menit. Gabung dengan encode ulang, cek frame dari file final, `colab stop`.
 8. Kirim video + judul unggahan (= teks judul di layar) + saran komentar pertama (pertanyaan pilihan + catatan "berdasarkan berita, tokoh fiktif, diduga").
 
+### 2g. Contoh kedua standar 2f: "Lomba Punya Anak" (`exports/lomba-punya-anak.mp4`, 57,6 dtk, Stork Derby Toronto 1926-1936)
+Kode: `scripts/tex_stork.py`, `scripts/build_stork_glb.py` (5 lokasi), `src/SheetStork.tsx`, `src/StoryboardStork.tsx` (+ komposisi `GerakStork` = pratinjau gerak 7 frame/shot), `src/scenesStork.tsx`, `src/Stork.tsx`, `scripts/build_audio_stork.py`, `scripts/naskah/stork.json`. Pelajaran baru:
+- **Tekstur gambar (papan, potret, kalender, jendela) pakai `Q(...)` (quad UV 0..1), bukan `B(...)`**: UV kotak berpusat di titik nol sehingga gambar tampil terpotong/zoom.
+- Latar terbuka ke -Y: shot berbalik butuh dinding depan sendiri; kaca/etalase bermaterial licin memantulkan langit jadi putih silau.
+- Benda di tangan (`BlobInHand`) harus kecil dan diuji: bayi/akta besar menutupi wajah; bayi tegak (`BabyUp`) lebih terbaca daripada bayi telentang.
+- Cek gerak: render 7 frame berurutan per shot (kamera + animasi tokoh), periksa tokoh tidak keluar frame saat kamera bergerak (samakan jarak geser kamera dan tokoh).
+- Voice cache `out/voice/stork/`; 2 take per kalimat cukup (CPU ±45 mnt untuk 17 kalimat); tambah kalimat di akhir daftar adegan.
+- Render gabungan: Colab T4 frame 0-949 (±55 mnt, ±1,6 unit), lokal 950-1726 (4 potongan); gabung dengan encode ulang. Jika `colab exec` macet >60 dtk, `pkill -f "colab --auth"` lalu ulangi dengan `timeout`.
+
 ## 3. GERAKAN HARUS MASUK AKAL (aturan paling penting)
 Setiap aksi yang disebut narasi harus **terlihat dikerjakan dengan tangan/tubuh**, tidak boleh "tiba-tiba sudah terjadi".
 - **Benda penting (botol, sumbat, telur, surat, HP, dll) dibuat sebagai objek 3D terpisah** yang posisinya mengikuti titik tangan karakter yang memegang (pakai `beanHandWorld` di `src/three/objectsBean.tsx`), BUKAN digambar di dalam gambar karakter. Dengan begitu benda bisa berpindah tangan.
