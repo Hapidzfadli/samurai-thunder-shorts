@@ -92,6 +92,13 @@ Kode: `scripts/tex_stork.py`, `scripts/build_stork_glb.py` (5 lokasi), `src/Shee
 - Voice cache `out/voice/stork/`; 2 take per kalimat cukup (CPU ±45 mnt untuk 17 kalimat); tambah kalimat di akhir daftar adegan.
 - Render gabungan: Colab T4 frame 0-949 (±55 mnt, ±1,6 unit), lokal 950-1726 (4 potongan); gabung dengan encode ulang. Jika `colab exec` macet >60 dtk, `pkill -f "colab --auth"` lalu ulangi dengan `timeout`.
 
+### 2h. Contoh ketiga (cerita ORISINAL aksi): "Kurir Paket Terakhir" (`exports/kurir-paket-terakhir.mp4`, 58,5 dtk)
+Kode: `scripts/tex_kurir.py`, `scripts/build_kurir_glb.py`, `src/SheetKurir.tsx`, `src/StoryboardKurir.tsx` (SHOTS + `animShot` animasi per shot + `GerakKurir`), `src/scenesKurir.tsx` (PlanRunner: tiap adegan = daftar `{no shot, to, off, cam, talk}` memakai ulang SHOTS & `animShot`), `src/Kurir.tsx`, `scripts/build_audio_kurir.py`, `scripts/naskah/kurir.json`. Pola yang bisa dipakai ulang:
+- Untuk cerita karangan sendiri: tulis premis + hook + twist + loop lebih dulu, lalu daftar gerakan; tokoh semua fiktif.
+- **Satu sumber kebenaran untuk kamera + animasi**: `SHOTS` dan `animShot(no, shot, lf)` dipakai storyboard, pratinjau gerak, dan video akhir; adegan hanya menentukan batas shot dari timing suara.
+- Benda di tangan yang bermasalah (menghilangkan tokoh) diganti objek terpisah (`fx`) di dekat tangan; shot >3 dtk dipecah dengan `cam` pengganti.
+- Render gabungan Colab 0-949 (±54 mnt, ±1,0 unit) + lokal 950-1754 (4 potongan); sambungan dicek dari file final.
+
 ## 3. GERAKAN HARUS MASUK AKAL (aturan paling penting)
 Setiap aksi yang disebut narasi harus **terlihat dikerjakan dengan tangan/tubuh**, tidak boleh "tiba-tiba sudah terjadi".
 - **Benda penting (botol, sumbat, telur, surat, HP, dll) dibuat sebagai objek 3D terpisah** yang posisinya mengikuti titik tangan karakter yang memegang (pakai `beanHandWorld` di `src/three/objectsBean.tsx`), BUKAN digambar di dalam gambar karakter. Dengan begitu benda bisa berpindah tangan.
