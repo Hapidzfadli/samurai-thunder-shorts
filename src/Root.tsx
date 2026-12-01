@@ -77,6 +77,7 @@ import { SheetTarantula } from "./SheetTarantula";
 import { SheetStork } from "./SheetStork";
 import { SheetKurir } from "./SheetKurir";
 import { SheetToon } from "./SheetToon";
+import { SheetRef } from "./SheetRef";
 import { Mercusuar, TOTAL_FRAMES_MERCUSUAR } from "./Mercusuar";
 import { Kurir, TOTAL_FRAMES_KU, PratinjauVideoKurir, KU_PICKS } from "./Kurir";
 import { StoryboardKurir, StoryboardKurirToon, TOTAL_FRAMES_STORYBOARD_KU, GerakKurir, TOTAL_FRAMES_GERAK_KU } from "./StoryboardKurir";
@@ -145,6 +146,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Kurir" component={Kurir} durationInFrames={TOTAL_FRAMES_KU} fps={30} width={1080} height={1920} defaultProps={{ withAudio: false }} />
       <Composition id="PratinjauVideoKurir" component={PratinjauVideoKurir} durationInFrames={KU_PICKS.length} fps={30} width={1080} height={1920} />
       <Composition id="Mercusuar" component={Mercusuar} durationInFrames={TOTAL_FRAMES_MERCUSUAR} fps={30} width={1080} height={1920} defaultProps={{ withAudio: false }} />
+      <Composition id="SheetRef" component={SheetRef} durationInFrames={1} fps={30} width={2400} height={1450} />
       <Composition id="SheetToon" component={SheetToon} durationInFrames={1} fps={30} width={2400} height={1250} />
       <Composition id="StoryboardKurirToon" component={StoryboardKurirToon} durationInFrames={TOTAL_FRAMES_STORYBOARD_KU} fps={30} width={1080} height={1920} />
       <Composition id="SheetKurir" component={SheetKurir} durationInFrames={1} fps={30} width={2400} height={1000} />

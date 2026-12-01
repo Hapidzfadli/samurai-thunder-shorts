@@ -67,10 +67,17 @@ export type BlobParams = {
   hairSway?: number; // derajat ayunan kuncir/sanggul (gerak susulan)
   toon?: boolean; // gaya "Toon Boom": lengan/kaki bervolume, tangan berjari, bayangan cel, sorot, garis tepi tebal-tipis
   boil?: number; // nomor frame untuk garis bergetar halus (line boil) saat toon
+  ref?: boolean; // gaya video referensi ("Why Humans Can't Pick Random Numbers"): garis hitam tebal, mata/mulut sederhana, tangan hitam padat
   _inToon?: boolean;
 };
 
-const INK = "#3a2518";
+let INK = "#3a2518";
+let REF = false;
+let SHADE_RGB = "40,20,10";
+/** saklar global gaya referensi: semua tokoh memakainya tanpa mengubah param */
+export const refMode = { on: false };
+const useRef = (p: BlobParams) => p.ref ?? refMode.on;
+const setStyle = (p: BlobParams) => { REF = useRef(p); INK = REF ? "#150f0d" : "#3a2518"; SHADE_RGB = REF ? "70,58,110" : "40,20,10"; };
 
 type Shape = { headW: number; headH: number; bulge: number; bodyW: number; bodyH: number; prof: (t: number) => number; leg: number; arm: number; n: number };
 export const SHAPES: Record<BlobBuild, Shape> = {
@@ -123,9 +130,9 @@ function inkStroke(c: CanvasRenderingContext2D, p: Path2D, w = 7) {
   c.lineJoin = "round";
   c.lineCap = "round";
   c.strokeStyle = INK;
-  c.lineWidth = w;
+  c.lineWidth = REF ? w * 1.45 : w;
   c.stroke(p);
-  c.globalAlpha = 0.35;
+  c.globalAlpha = REF ? 0 : 0.35;
   c.lineWidth = w + 3;
   c.setLineDash([60, 40, 25, 50]);
   c.stroke(p);
@@ -140,12 +147,12 @@ function shade(c: CanvasRenderingContext2D, p: Path2D, x0: number, x1: number, y
   g.addColorStop(0, "rgba(255,255,255,0.22)");
   g.addColorStop(0.35, "rgba(255,255,255,0)");
   g.addColorStop(0.6, "rgba(0,0,0,0)");
-  g.addColorStop(1, `rgba(40,20,10,${k})`);
+  g.addColorStop(1, `rgba(${SHADE_RGB},${k * (REF ? 1.5 : 1)})`);
   c.fillStyle = g;
   c.fillRect(x0 - 20, y0 - 20, x1 - x0 + 40, y1 - y0 + 40);
   const v = c.createLinearGradient(0, y0, 0, y1);
-  v.addColorStop(0.75, "rgba(40,20,10,0)");
-  v.addColorStop(1, `rgba(40,20,10,${k * 0.7})`);
+  v.addColorStop(0.75, `rgba(${SHADE_RGB},0)`);
+  v.addColorStop(1, `rgba(${SHADE_RGB},${k * 0.7})`);
   c.fillStyle = v;
   c.fillRect(x0 - 20, y0 - 20, x1 - x0 + 40, y1 - y0 + 40);
   c.restore();
@@ -169,7 +176,8 @@ function limb(c: CanvasRenderingContext2D, x: number, y: number, len: number, an
   return [ex, ey] as [number, number];
 }
 
-export function blobHead(c: CanvasRenderingContext2D, p: BlobParams, cx: number, cy: number, sh = SHAPES[p.build]) {
+export function blobHead(c: CanvasRenderingContext2D, p: BlobParams, cx: number, cy: number, sh = shapeOf(p)) {
+  setStyle(p);
   const W = sh.headW / 2;
   const H = sh.headH / 2;
   const seed = p.seed ?? 1;
@@ -197,11 +205,44 @@ export function blobHead(c: CanvasRenderingContext2D, p: BlobParams, cx: number,
   c.fillStyle = p.skin ?? "#f7f4ee";
   c.fill(head);
   shade(c, head, cx - W, cx + W * 1.15, cy - H, cy + H, 0.16);
+  if (REF) {
+    c.save(); c.clip(head); c.fillStyle = "rgba(110,92,160,0.20)";
+    c.beginPath(); c.rect(cx - W * 1.5, cy - H * 1.5, W * 3, H * 3); c.ellipse(cx - 20, cy - 16, W * 1.02, H * 1.0, 0, 0, Math.PI * 2); c.fill("evenodd"); c.restore();
+  }
 
   // rambut
   const hc = p.hairColor ?? "#6b3f1f";
   const hair = p.hair ?? "bowl";
-  if (hair !== "bald") {
+  if (REF && hair !== "bald" && hair !== "long") {
+    // gaya referensi: rambut = massa tebal membungkus atas & belakang kepala (muka putih tampak "menyembul" di depan)
+    c.save();
+    c.clip(head);
+    const back = new Path2D();
+    back.moveTo(cx - W * 1.15, cy - H * 0.08);
+    back.quadraticCurveTo(cx - W * 1.05, cy - H * 1.25, cx + W * 0.1, cy - H * 1.3);
+    back.quadraticCurveTo(cx + W * 1.4, cy - H * 1.2, cx + W * 1.3, cy + H * 0.55);
+    back.quadraticCurveTo(cx + W * 1.02, cy + H * 0.34, cx + W * 0.5, cy - H * 0.2 + (hair === "side" ? 0.05 * H : 0));
+    back.quadraticCurveTo(cx - W * 0.4, cy - H * 0.7, cx - W * 1.15, cy - H * 0.14);
+    c.fillStyle = hc; c.fill(back);
+    c.strokeStyle = INK; c.lineWidth = 7; c.stroke(back);
+    // sorot cokelat terang di tepi atas-kiri + belahan kecil
+    c.strokeStyle = "rgba(255,225,180,0.35)"; c.lineWidth = 7; c.lineCap = "round";
+    c.beginPath(); c.moveTo(cx - W * 0.85, cy - H * 0.6); c.quadraticCurveTo(cx - W * 0.45, cy - H * 1.02, cx + W * 0.05, cy - H * 1.08); c.stroke();
+    c.strokeStyle = INK; c.lineWidth = 4; c.beginPath(); c.moveTo(cx - W * 0.08, cy - H * 1.2); c.lineTo(cx - W * 0.02, cy - H * 0.78); c.stroke();
+    c.restore();
+    c.save();
+    c.translate(cx, cy - H + 4); c.rotate(((p.hairSway ?? 0) * Math.PI) / 180); c.translate(-cx, -(cy - H + 4));
+    if (hair === "ponytail" || hair === "spiky") {
+      const tuft = new Path2D();
+      tuft.moveTo(cx - 14, cy - H + 6); tuft.quadraticCurveTo(cx - 30, cy - H - 60, cx + 6, cy - H - 70); tuft.quadraticCurveTo(cx + 18, cy - H - 30, cx + 16, cy - H + 6); tuft.closePath();
+      c.fillStyle = hc; c.fill(tuft); inkStroke(c, tuft, 5);
+    }
+    if (hair === "bun") {
+      const bun = new Path2D(); bun.ellipse(cx + W * 0.1, cy - H - 26, 40, 32, 0, 0, Math.PI * 2);
+      c.fillStyle = hc; c.fill(bun); inkStroke(c, bun, 5);
+    }
+    c.restore();
+  } else if (hair !== "bald") {
     c.save();
     c.clip(head);
     c.fillStyle = hc;
@@ -294,7 +335,20 @@ export function blobHead(c: CanvasRenderingContext2D, p: BlobParams, cx: number,
   const pupR = ex === "takut" ? 4.5 : ex === "kaget" ? 6 : 7.5;
   const look = (p.look ?? 0) * 6 + (ex === "licik" ? 5 : 0);
   // --- mata almond + kelopak (kelopak menentukan ekspresi) ---
-  if (p.glasses !== "sun") {
+  if (REF && p.glasses !== "sun") {
+    // mata gaya referensi: bulatan hitam kecil; kaget/takut = lingkaran putih berpupil kecil; kedip = garis
+    for (const s of SIDES) {
+      const x = cx + s * sp * 0.98;
+      if (p.blink) { c.lineWidth = 5; c.beginPath(); c.moveTo(x - 11, eyeY + 2); c.lineTo(x + 11, eyeY + 2); c.stroke(); continue; }
+      if (wide) {
+        const e = new Path2D(); e.ellipse(x, eyeY, 19, 22, 0, 0, Math.PI * 2);
+        c.fillStyle = "#fff"; c.fill(e); c.lineWidth = 4; c.stroke(e);
+        c.fillStyle = INK; c.beginPath(); c.arc(x + look * 0.4, eyeY + 1, ex === "takut" ? 4 : 6, 0, Math.PI * 2); c.fill();
+      } else {
+        c.fillStyle = INK; c.beginPath(); c.ellipse(x + look * 0.5, eyeY + 4, ex === "senang" ? 10 : 13, ex === "marah" || ex === "licik" ? 5 : ex === "datar" ? 5.5 : 10, 0, 0, Math.PI * 2); c.fill();
+      }
+    }
+  } else if (p.glasses !== "sun") {
     for (const s of SIDES) {
       const x = cx + s * sp;
       if (ex === "senang" && !p.blink) {
@@ -385,7 +439,23 @@ export function blobHead(c: CanvasRenderingContext2D, p: BlobParams, cx: number,
     c.stroke();
   }
   // --- alis tebal, melengkung, bisa asimetris ---
-  for (const s of SIDES) {
+  if (REF) {
+    for (const s of SIDES) {
+      const x = cx + s * sp * 0.98;
+      let a = 0, dy = 0;
+      if (ex === "marah" || ex === "meringis") { a = s * 0.5; dy = 6; }
+      else if (ex === "takut" || ex === "sedih") { a = -s * 0.42; dy = -6; }
+      else if (ex === "kaget") { dy = -16; }
+      else if (ex === "licik") { a = s > 0 ? -0.35 : 0.1; dy = s > 0 ? -14 : 2; }
+      else if (ex === "senang") { dy = -10; }
+      if (p.glasses === "sun") dy -= 10;
+      c.save(); c.translate(x, eyeY - eyeH - 14 + dy); c.rotate(a);
+      c.strokeStyle = INK; c.lineWidth = 6.5; c.lineCap = "round";
+      c.beginPath(); c.moveTo(-18, 3); c.quadraticCurveTo(0, -1, 18, 3); c.stroke();
+      c.restore();
+    }
+  }
+  if (!REF) for (const s of SIDES) {
     const x = cx + s * sp;
     let a = 0;
     let dy = 0;
@@ -452,7 +522,28 @@ export function blobHead(c: CanvasRenderingContext2D, p: BlobParams, cx: number,
   };
   c.strokeStyle = INK;
   c.lineCap = "round";
-  if (p.viseme) {
+  if (REF) {
+    // mulut gaya referensi: garis melengkung sederhana; terbuka = hitam dengan deretan gigi putih di atas
+    const open = p.viseme ? ({ A: 1, E: 0.6, O: 0.9, U: 0.5, M: 0 } as Record<string, number>)[p.viseme] ?? 0 : mo;
+    const mw = p.viseme === "U" ? 10 : p.viseme === "O" ? 15 : p.viseme === "E" ? 30 : 26;
+    if (open < 0.2) {
+      c.lineWidth = 5.5; c.beginPath();
+      if (ex === "senang") { c.moveTo(cx - 24, my); c.quadraticCurveTo(cx, my + 22, cx + 24, my); }
+      else if (ex === "licik") { c.moveTo(cx - 20, my + 4); c.quadraticCurveTo(cx + 4, my + 18, cx + 26, my - 6); }
+      else if (ex === "marah" || ex === "sedih" || ex === "takut") { c.moveTo(cx - 20, my + 10); c.quadraticCurveTo(cx, my - 6, cx + 20, my + 10); }
+      else if (ex === "meringis") { c.moveTo(cx - 22, my + 4); c.lineTo(cx + 22, my + 4); }
+      else { c.moveTo(cx - 18, my + 4); c.quadraticCurveTo(cx, my + 7, cx + 18, my + 3); }
+      c.stroke();
+    } else {
+      const h = 8 + 20 * Math.min(1, open);
+      const m = new Path2D();
+      if (p.viseme === "O" || p.viseme === "U") m.ellipse(cx, my + 6, mw, h * 0.85, 0, 0, Math.PI * 2);
+      else { m.moveTo(cx - mw, my); m.quadraticCurveTo(cx, my + h * 2.1, cx + mw, my); m.quadraticCurveTo(cx, my - 5, cx - mw, my); }
+      c.fillStyle = "#1a0f0d"; c.fill(m);
+      c.save(); c.clip(m); c.fillStyle = "#fff"; c.fillRect(cx - mw, my - 6, mw * 2, 11); c.restore();
+      c.lineWidth = 4.5; c.stroke(m);
+    }
+  } else if (p.viseme) {
     // bentuk mulut bicara (fonem): A lebar terbuka, E lebar pipih, O bulat, U mengerucut, M tertutup
     const v = p.viseme;
     const dims: Record<string, [number, number]> = { A: [26, 24], E: [30, 12], O: [16, 20], U: [10, 11], M: [22, 0] };
@@ -733,8 +824,14 @@ const armTuple = (a: number | [number, number] | undefined, def: number): [numbe
 export const BLOB_GY = 975; // garis tapak kaki (sama dengan drawBean, agar BeanCard/beanCanvasToWorld bisa dipakai)
 
 /** tata letak sendi (koordinat kanvas, sudah termasuk penapakan ke lantai) */
+/** proporsi video referensi: kepala jauh lebih besar, badan kacang lebar-pendek, kaki & lengan panjang tipis */
+export const shapeOf = (p: BlobParams): Shape => {
+  const b = SHAPES[p.build];
+  if (!(p.ref ?? refMode.on)) return b;
+  return { ...b, headW: b.headW * 1.38, headH: b.headH * 1.28, bodyW: b.bodyW * 1.62, bodyH: b.bodyH * 1.08, leg: b.leg * 1.2, arm: b.arm * 1.08 };
+};
 export function blobLayout(p: BlobParams) {
-  const sh = SHAPES[p.build];
+  const sh = shapeOf(p);
   const view = p.view ?? "front";
   const cx = view === "side" ? 265 : 300; // profil digeser kiri agar kepala tidak keluar kanvas saat membungkuk
   const TH = p.thigh ?? sh.leg * 0.5 * (p.thighK ?? 1);
@@ -893,6 +990,7 @@ export function drawBlob(c: CanvasRenderingContext2D, p0: BlobParams) {
     toonFinish(c, off, p);
     return;
   }
+  setStyle(p);
   const Lo = blobLayout(p);
   const { sh, view, cx, bodyTop, bodyBot, BW, O, pitch } = Lo;
   const seed = p.seed ?? 1;
@@ -919,11 +1017,11 @@ export function drawBlob(c: CanvasRenderingContext2D, p0: BlobParams) {
       c.fillStyle = shoes; c.fill(upper); c.stroke(upper);
       return;
     }
-    noodle(c, l.hip, l.knee, l.foot, lw);
+    noodle(c, l.hip, l.knee, l.foot, REF ? lw + 2.5 : lw);
     const shoe = new Path2D();
     const fx = l.foot[0] + (view === "side" ? 14 : view === "back" ? l.s * 8 : l.s * 12);
-    shoe.ellipse(fx, l.foot[1], view === "side" ? 30 : 28, 13, 0, 0, Math.PI * 2);
-    c.fillStyle = shoes;
+    shoe.ellipse(fx, l.foot[1], view === "side" ? (REF ? 26 : 30) : (REF ? 22 : 28), REF ? 9 : 13, 0, 0, Math.PI * 2);
+    c.fillStyle = REF ? INK : shoes;
     c.fill(shoe);
     inkStroke(c, shoe, 4);
     if (p.sandals) {
@@ -951,10 +1049,10 @@ export function drawBlob(c: CanvasRenderingContext2D, p0: BlobParams) {
       toonHand(c, a.hand, dir, p.gloves ?? p.skin ?? "#f2c9a0", 1.15);
       return;
     }
-    noodle(c, a.sho, a.elbow, a.hand, 8);
+    noodle(c, a.sho, a.elbow, a.hand, REF ? 12 : 8);
     const hand = new Path2D();
-    hand.ellipse(a.hand[0], a.hand[1], 13, 15, 0, 0, Math.PI * 2);
-    c.fillStyle = p.gloves ?? p.skin ?? "#f7f4ee";
+    hand.ellipse(a.hand[0], a.hand[1], REF ? 15 : 13, REF ? 16 : 15, 0, 0, Math.PI * 2);
+    c.fillStyle = REF ? (p.gloves ?? INK) : (p.gloves ?? p.skin ?? "#f7f4ee");
     c.fill(hand);
     inkStroke(c, hand, 4);
   };
@@ -1039,6 +1137,11 @@ export function drawBlob(c: CanvasRenderingContext2D, p0: BlobParams) {
       c.fill();
       c.stroke();
     }
+  }
+  if (REF && q.collar && view === "front") {
+    c.strokeStyle = INK; c.lineWidth = 4; c.fillStyle = "rgba(0,0,0,0.06)";
+    c.beginPath(); c.rect(cx - BW * 0.62, bodyTop + sh.bodyH * 0.34, BW * 0.34, BW * 0.28); c.fill(); c.stroke();
+    c.strokeStyle = "#2a63c8"; c.lineWidth = 5; c.beginPath(); c.moveTo(cx - BW * 0.5, bodyTop + sh.bodyH * 0.3); c.lineTo(cx - BW * 0.5, bodyTop + sh.bodyH * 0.4); c.stroke();
   }
   if (q.collar) {
     c.fillStyle = "rgba(255,255,255,0.9)";
