@@ -1,0 +1,1524 @@
+{
+ "fps": 30,
+ "totalDurationSec": 58.5,
+ "totalFrames": 1755,
+ "order": [
+  "hook",
+  "gang",
+  "pasar",
+  "kolam",
+  "teras",
+  "twist"
+ ],
+ "scenes": {
+  "hook": {
+   "startFrame": 0,
+   "durationInFrames": 271
+  },
+  "gang": {
+   "startFrame": 271,
+   "durationInFrames": 378
+  },
+  "pasar": {
+   "startFrame": 649,
+   "durationInFrames": 314
+  },
+  "kolam": {
+   "startFrame": 963,
+   "durationInFrames": 290
+  },
+  "teras": {
+   "startFrame": 1253,
+   "durationInFrames": 367
+  },
+  "twist": {
+   "startFrame": 1620,
+   "durationInFrames": 135
+  }
+ },
+ "lines": {
+  "hook": [
+   {
+    "voice": "dodi",
+    "style": "tegang",
+    "text": "Kurir ini cuma punya satu paket terakhir... dan paketnya kabur duluan.",
+    "from": 0,
+    "to": 120,
+    "words": [
+     {
+      "w": "Kurir",
+      "from": 0,
+      "to": 12
+     },
+     {
+      "w": "ini",
+      "from": 12,
+      "to": 19
+     },
+     {
+      "w": "cuma",
+      "from": 19,
+      "to": 25
+     },
+     {
+      "w": "punya",
+      "from": 25,
+      "to": 33
+     },
+     {
+      "w": "satu",
+      "from": 33,
+      "to": 39
+     },
+     {
+      "w": "paket",
+      "from": 39,
+      "to": 50
+     },
+     {
+      "w": "terakhir...",
+      "from": 50,
+      "to": 67
+     },
+     {
+      "w": "dan",
+      "from": 67,
+      "to": 79
+     },
+     {
+      "w": "paketnya",
+      "from": 79,
+      "to": 95
+     },
+     {
+      "w": "kabur",
+      "from": 95,
+      "to": 104
+     },
+     {
+      "w": "duluan.",
+      "from": 104,
+      "to": 113
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "tegang",
+    "text": "Paket! Tungguuu!",
+    "from": 126,
+    "to": 173,
+    "words": [
+     {
+      "w": "Paket!",
+      "from": 126,
+      "to": 136
+     },
+     {
+      "w": "Tungguuu!",
+      "from": 136,
+      "to": 158
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "narasi",
+    "text": "Dua belas anak tangga. Satu paket. Nol rencana.",
+    "from": 179,
+    "to": 265,
+    "words": [
+     {
+      "w": "Dua",
+      "from": 179,
+      "to": 191
+     },
+     {
+      "w": "belas",
+      "from": 191,
+      "to": 199
+     },
+     {
+      "w": "anak",
+      "from": 199,
+      "to": 207
+     },
+     {
+      "w": "tangga.",
+      "from": 207,
+      "to": 221
+     },
+     {
+      "w": "Satu",
+      "from": 221,
+      "to": 229
+     },
+     {
+      "w": "paket.",
+      "from": 229,
+      "to": 245
+     },
+     {
+      "w": "Nol",
+      "from": 245,
+      "to": 250
+     },
+     {
+      "w": "rencana.",
+      "from": 250,
+      "to": 260
+     }
+    ]
+   }
+  ],
+  "gang": [
+   {
+    "voice": "dodi",
+    "style": "narasi",
+    "text": "Paketnya menggelinding lewat gang sempit. Menyenggol anjing. Anjingnya tersinggung.",
+    "from": 3,
+    "to": 151,
+    "words": [
+     {
+      "w": "Paketnya",
+      "from": 3,
+      "to": 22
+     },
+     {
+      "w": "menggelinding",
+      "from": 22,
+      "to": 37
+     },
+     {
+      "w": "lewat",
+      "from": 37,
+      "to": 47
+     },
+     {
+      "w": "gang",
+      "from": 47,
+      "to": 52
+     },
+     {
+      "w": "sempit.",
+      "from": 52,
+      "to": 74
+     },
+     {
+      "w": "Menyenggol",
+      "from": 74,
+      "to": 88
+     },
+     {
+      "w": "anjing.",
+      "from": 88,
+      "to": 110
+     },
+     {
+      "w": "Anjingnya",
+      "from": 110,
+      "to": 128
+     },
+     {
+      "w": "tersinggung.",
+      "from": 128,
+      "to": 145
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "tegang",
+    "text": "Maaf, Bang Doggy!",
+    "from": 157,
+    "to": 219,
+    "words": [
+     {
+      "w": "Maaf,",
+      "from": 157,
+      "to": 175
+     },
+     {
+      "w": "Bang",
+      "from": 175,
+      "to": 191
+     },
+     {
+      "w": "Doggy!",
+      "from": 191,
+      "to": 211
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "narasi",
+    "text": "Dani lari. Anjing mengejar. Celananya jadi korban.",
+    "from": 225,
+    "to": 316,
+    "words": [
+     {
+      "w": "Dani",
+      "from": 225,
+      "to": 233
+     },
+     {
+      "w": "lari.",
+      "from": 233,
+      "to": 250
+     },
+     {
+      "w": "Anjing",
+      "from": 250,
+      "to": 259
+     },
+     {
+      "w": "mengejar.",
+      "from": 259,
+      "to": 280
+     },
+     {
+      "w": "Celananya",
+      "from": 280,
+      "to": 292
+     },
+     {
+      "w": "jadi",
+      "from": 292,
+      "to": 298
+     },
+     {
+      "w": "korban.",
+      "from": 298,
+      "to": 310
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "tegang",
+    "text": "Itu celana satu-satunya!",
+    "from": 321,
+    "to": 372,
+    "words": [
+     {
+      "w": "Itu",
+      "from": 321,
+      "to": 328
+     },
+     {
+      "w": "celana",
+      "from": 328,
+      "to": 340
+     },
+     {
+      "w": "satu-satunya!",
+      "from": 340,
+      "to": 361
+     }
+    ]
+   }
+  ],
+  "pasar": [
+   {
+    "voice": "dodi",
+    "style": "narasi",
+    "text": "Di pasar, Dani menabrak kuli galon, lalu jatuh ke tumpukan karung beras.",
+    "from": 3,
+    "to": 147,
+    "words": [
+     {
+      "w": "Di",
+      "from": 3,
+      "to": 7
+     },
+     {
+      "w": "pasar,",
+      "from": 7,
+      "to": 28
+     },
+     {
+      "w": "Dani",
+      "from": 28,
+      "to": 38
+     },
+     {
+      "w": "menabrak",
+      "from": 38,
+      "to": 54
+     },
+     {
+      "w": "kuli",
+      "from": 54,
+      "to": 61
+     },
+     {
+      "w": "galon,",
+      "from": 61,
+      "to": 73
+     },
+     {
+      "w": "lalu",
+      "from": 73,
+      "to": 92
+     },
+     {
+      "w": "jatuh",
+      "from": 92,
+      "to": 102
+     },
+     {
+      "w": "ke",
+      "from": 102,
+      "to": 106
+     },
+     {
+      "w": "tumpukan",
+      "from": 106,
+      "to": 119
+     },
+     {
+      "w": "karung",
+      "from": 119,
+      "to": 128
+     },
+     {
+      "w": "beras.",
+      "from": 128,
+      "to": 140
+     }
+    ]
+   },
+   {
+    "voice": "ara",
+    "style": "tegas",
+    "text": "Heh! Berasku!",
+    "from": 153,
+    "to": 205,
+    "words": [
+     {
+      "w": "Heh!",
+      "from": 153,
+      "to": 173
+     },
+     {
+      "w": "Berasku!",
+      "from": 173,
+      "to": 202
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "narasi",
+    "text": "Sapu pun terbang.",
+    "from": 211,
+    "to": 254,
+    "words": [
+     {
+      "w": "Sapu",
+      "from": 211,
+      "to": 228
+     },
+     {
+      "w": "pun",
+      "from": 228,
+      "to": 236
+     },
+     {
+      "w": "terbang.",
+      "from": 236,
+      "to": 248
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "tegang",
+    "text": "Maaf, Bu! Nanti saya ganti!",
+    "from": 260,
+    "to": 308,
+    "words": [
+     {
+      "w": "Maaf,",
+      "from": 260,
+      "to": 271
+     },
+     {
+      "w": "Bu!",
+      "from": 271,
+      "to": 284
+     },
+     {
+      "w": "Nanti",
+      "from": 284,
+      "to": 288
+     },
+     {
+      "w": "saya",
+      "from": 288,
+      "to": 292
+     },
+     {
+      "w": "ganti!",
+      "from": 292,
+      "to": 300
+     }
+    ]
+   }
+  ],
+  "kolam": [
+   {
+    "voice": "dodi",
+    "style": "narasi",
+    "text": "Paket jatuh ke kolam ikan. Dani menyelam. Lele pun kaget.",
+    "from": 3,
+    "to": 111,
+    "words": [
+     {
+      "w": "Paket",
+      "from": 3,
+      "to": 13
+     },
+     {
+      "w": "jatuh",
+      "from": 13,
+      "to": 23
+     },
+     {
+      "w": "ke",
+      "from": 23,
+      "to": 26
+     },
+     {
+      "w": "kolam",
+      "from": 26,
+      "to": 35
+     },
+     {
+      "w": "ikan.",
+      "from": 35,
+      "to": 50
+     },
+     {
+      "w": "Dani",
+      "from": 50,
+      "to": 60
+     },
+     {
+      "w": "menyelam.",
+      "from": 60,
+      "to": 75
+     },
+     {
+      "w": "Lele",
+      "from": 75,
+      "to": 94
+     },
+     {
+      "w": "pun",
+      "from": 94,
+      "to": 98
+     },
+     {
+      "w": "kaget.",
+      "from": 98,
+      "to": 110
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "tegang",
+    "text": "Jangan dimakan!",
+    "from": 117,
+    "to": 150,
+    "words": [
+     {
+      "w": "Jangan",
+      "from": 117,
+      "to": 126
+     },
+     {
+      "w": "dimakan!",
+      "from": 126,
+      "to": 141
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "narasi",
+    "text": "Anjing menyalak, jadi Dani panjat tiang listrik.",
+    "from": 156,
+    "to": 241,
+    "words": [
+     {
+      "w": "Anjing",
+      "from": 156,
+      "to": 166
+     },
+     {
+      "w": "menyalak,",
+      "from": 166,
+      "to": 189
+     },
+     {
+      "w": "jadi",
+      "from": 189,
+      "to": 195
+     },
+     {
+      "w": "Dani",
+      "from": 195,
+      "to": 202
+     },
+     {
+      "w": "panjat",
+      "from": 202,
+      "to": 216
+     },
+     {
+      "w": "tiang",
+      "from": 216,
+      "to": 224
+     },
+     {
+      "w": "listrik.",
+      "from": 224,
+      "to": 236
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "tegang",
+    "text": "Kenapa harus tiang listrik?!",
+    "from": 245,
+    "to": 284,
+    "words": [
+     {
+      "w": "Kenapa",
+      "from": 245,
+      "to": 253
+     },
+     {
+      "w": "harus",
+      "from": 253,
+      "to": 260
+     },
+     {
+      "w": "tiang",
+      "from": 260,
+      "to": 268
+     },
+     {
+      "w": "listrik?!",
+      "from": 268,
+      "to": 278
+     }
+    ]
+   }
+  ],
+  "teras": [
+   {
+    "voice": "dodi",
+    "style": "narasi",
+    "text": "Akhirnya sampai di rumah pelanggan, compang-camping dan basah kuyup.",
+    "from": 3,
+    "to": 113,
+    "words": [
+     {
+      "w": "Akhirnya",
+      "from": 3,
+      "to": 19
+     },
+     {
+      "w": "sampai",
+      "from": 19,
+      "to": 30
+     },
+     {
+      "w": "di",
+      "from": 30,
+      "to": 36
+     },
+     {
+      "w": "rumah",
+      "from": 36,
+      "to": 41
+     },
+     {
+      "w": "pelanggan,",
+      "from": 41,
+      "to": 66
+     },
+     {
+      "w": "compang-camping",
+      "from": 66,
+      "to": 88
+     },
+     {
+      "w": "dan",
+      "from": 88,
+      "to": 92
+     },
+     {
+      "w": "basah",
+      "from": 92,
+      "to": 102
+     },
+     {
+      "w": "kuyup.",
+      "from": 102,
+      "to": 112
+     }
+    ]
+   },
+   {
+    "voice": "ara",
+    "style": "santai",
+    "text": "Wah, kerupuknya sudah remuk! Pas banget buat nasi goreng.",
+    "from": 119,
+    "to": 238,
+    "words": [
+     {
+      "w": "Wah,",
+      "from": 119,
+      "to": 144
+     },
+     {
+      "w": "kerupuknya",
+      "from": 144,
+      "to": 158
+     },
+     {
+      "w": "sudah",
+      "from": 158,
+      "to": 163
+     },
+     {
+      "w": "remuk!",
+      "from": 163,
+      "to": 189
+     },
+     {
+      "w": "Pas",
+      "from": 189,
+      "to": 199
+     },
+     {
+      "w": "banget",
+      "from": 199,
+      "to": 208
+     },
+     {
+      "w": "buat",
+      "from": 208,
+      "to": 214
+     },
+     {
+      "w": "nasi",
+      "from": 214,
+      "to": 224
+     },
+     {
+      "w": "goreng.",
+      "from": 224,
+      "to": 235
+     }
+    ]
+   },
+   {
+    "voice": "ara",
+    "style": "tegas",
+    "text": "Bintang lima, Mas!",
+    "from": 244,
+    "to": 282,
+    "words": [
+     {
+      "w": "Bintang",
+      "from": 244,
+      "to": 253
+     },
+     {
+      "w": "lima,",
+      "from": 253,
+      "to": 270
+     },
+     {
+      "w": "Mas!",
+      "from": 270,
+      "to": 273
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "narasi",
+    "text": "Ternyata, pesanannya memang kerupuk remuk.",
+    "from": 290,
+    "to": 360,
+    "words": [
+     {
+      "w": "Ternyata,",
+      "from": 290,
+      "to": 305
+     },
+     {
+      "w": "pesanannya",
+      "from": 305,
+      "to": 326
+     },
+     {
+      "w": "memang",
+      "from": 326,
+      "to": 332
+     },
+     {
+      "w": "kerupuk",
+      "from": 332,
+      "to": 344
+     },
+     {
+      "w": "remuk.",
+      "from": 344,
+      "to": 356
+     }
+    ]
+   }
+  ],
+  "twist": [
+   {
+    "voice": "dodi",
+    "style": "narasi",
+    "text": "Dan paket berikutnya sudah menggelinding di tangga.",
+    "from": 3,
+    "to": 79,
+    "words": [
+     {
+      "w": "Dan",
+      "from": 3,
+      "to": 7
+     },
+     {
+      "w": "paket",
+      "from": 7,
+      "to": 16
+     },
+     {
+      "w": "berikutnya",
+      "from": 16,
+      "to": 31
+     },
+     {
+      "w": "sudah",
+      "from": 31,
+      "to": 37
+     },
+     {
+      "w": "menggelinding",
+      "from": 37,
+      "to": 58
+     },
+     {
+      "w": "di",
+      "from": 58,
+      "to": 63
+     },
+     {
+      "w": "tangga.",
+      "from": 63,
+      "to": 73
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "tegang",
+    "text": "Satu lagi?!",
+    "from": 86,
+    "to": 120,
+    "words": [
+     {
+      "w": "Satu",
+      "from": 86,
+      "to": 97
+     },
+     {
+      "w": "lagi?!",
+      "from": 97,
+      "to": 103
+     }
+    ]
+   }
+  ]
+ },
+ "events": {
+  "hook.kurir": 0,
+  "hook.kabur": 92,
+  "hook.paket": 124,
+  "hook.dua": 177,
+  "hook.nol": 243,
+  "gang.gelinding": 20,
+  "gang.anjing": 86,
+  "gang.tersinggung": 108,
+  "gang.maaf": 155,
+  "gang.lari": 231,
+  "gang.celana": 278,
+  "gang.itu": 319,
+  "pas.menabrak": 36,
+  "pas.karung": 117,
+  "pas.heh": 151,
+  "pas.berasku": 171,
+  "pas.sapu": 209,
+  "pas.maaf": 258,
+  "kol.kolam": 24,
+  "kol.menyelam": 58,
+  "kol.lele": 73,
+  "kol.jangan": 115,
+  "kol.anjing": 154,
+  "kol.panjat": 200,
+  "kol.kenapa": 243,
+  "ter.akhirnya": 1,
+  "ter.kerupuk": 142,
+  "ter.nasi": 212,
+  "ter.bintang": 242,
+  "ter.ternyata": 288,
+  "tw.dan": 1,
+  "tw.tangga": 61,
+  "tw.satu": 84
+ },
+ "captions": [
+  {
+   "text": "Kurir ini",
+   "startFrame": 0,
+   "endFrame": 19,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "cuma punya",
+   "startFrame": 19,
+   "endFrame": 33,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "satu paket",
+   "startFrame": 33,
+   "endFrame": 50,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "terakhir...",
+   "startFrame": 50,
+   "endFrame": 67,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "dan paketnya",
+   "startFrame": 67,
+   "endFrame": 95,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "kabur",
+   "startFrame": 95,
+   "endFrame": 104,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "duluan.",
+   "startFrame": 104,
+   "endFrame": 113,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Paket!",
+   "startFrame": 126,
+   "endFrame": 136,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Tungguuu!",
+   "startFrame": 136,
+   "endFrame": 158,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Dua belas",
+   "startFrame": 179,
+   "endFrame": 199,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "anak tangga.",
+   "startFrame": 199,
+   "endFrame": 221,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Satu paket.",
+   "startFrame": 221,
+   "endFrame": 245,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Nol rencana.",
+   "startFrame": 245,
+   "endFrame": 260,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Paketnya",
+   "startFrame": 274,
+   "endFrame": 293,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "menggelinding",
+   "startFrame": 293,
+   "endFrame": 308,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "lewat gang",
+   "startFrame": 308,
+   "endFrame": 323,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "sempit.",
+   "startFrame": 323,
+   "endFrame": 345,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Menyenggol",
+   "startFrame": 345,
+   "endFrame": 359,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "anjing.",
+   "startFrame": 359,
+   "endFrame": 381,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Anjingnya",
+   "startFrame": 381,
+   "endFrame": 399,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "tersinggung.",
+   "startFrame": 399,
+   "endFrame": 416,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Maaf,",
+   "startFrame": 428,
+   "endFrame": 446,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Bang Doggy!",
+   "startFrame": 446,
+   "endFrame": 482,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Dani lari.",
+   "startFrame": 496,
+   "endFrame": 521,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Anjing",
+   "startFrame": 521,
+   "endFrame": 530,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "mengejar.",
+   "startFrame": 530,
+   "endFrame": 551,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Celananya",
+   "startFrame": 551,
+   "endFrame": 563,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "jadi korban.",
+   "startFrame": 563,
+   "endFrame": 581,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Itu celana",
+   "startFrame": 592,
+   "endFrame": 611,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "satu-satunya!",
+   "startFrame": 611,
+   "endFrame": 632,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Di pasar,",
+   "startFrame": 652,
+   "endFrame": 677,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Dani",
+   "startFrame": 677,
+   "endFrame": 687,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "menabrak",
+   "startFrame": 687,
+   "endFrame": 703,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "kuli galon,",
+   "startFrame": 703,
+   "endFrame": 722,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "lalu jatuh",
+   "startFrame": 722,
+   "endFrame": 751,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "ke tumpukan",
+   "startFrame": 751,
+   "endFrame": 768,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "karung",
+   "startFrame": 768,
+   "endFrame": 777,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "beras.",
+   "startFrame": 777,
+   "endFrame": 789,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Heh!",
+   "startFrame": 802,
+   "endFrame": 822,
+   "highlight": false,
+   "voice": "ara"
+  },
+  {
+   "text": "Berasku!",
+   "startFrame": 822,
+   "endFrame": 851,
+   "highlight": true,
+   "voice": "ara"
+  },
+  {
+   "text": "Sapu pun",
+   "startFrame": 860,
+   "endFrame": 885,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "terbang.",
+   "startFrame": 885,
+   "endFrame": 897,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Maaf,",
+   "startFrame": 909,
+   "endFrame": 920,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Bu!",
+   "startFrame": 920,
+   "endFrame": 933,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Nanti saya",
+   "startFrame": 933,
+   "endFrame": 941,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "ganti!",
+   "startFrame": 941,
+   "endFrame": 949,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Paket jatuh",
+   "startFrame": 966,
+   "endFrame": 986,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "ke kolam",
+   "startFrame": 986,
+   "endFrame": 998,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "ikan.",
+   "startFrame": 998,
+   "endFrame": 1013,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Dani",
+   "startFrame": 1013,
+   "endFrame": 1023,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "menyelam.",
+   "startFrame": 1023,
+   "endFrame": 1038,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Lele pun",
+   "startFrame": 1038,
+   "endFrame": 1061,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "kaget.",
+   "startFrame": 1061,
+   "endFrame": 1080,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Jangan",
+   "startFrame": 1080,
+   "endFrame": 1089,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "dimakan!",
+   "startFrame": 1089,
+   "endFrame": 1104,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Anjing",
+   "startFrame": 1119,
+   "endFrame": 1129,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "menyalak,",
+   "startFrame": 1129,
+   "endFrame": 1152,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "jadi Dani",
+   "startFrame": 1152,
+   "endFrame": 1165,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "panjat tiang",
+   "startFrame": 1165,
+   "endFrame": 1187,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "listrik.",
+   "startFrame": 1187,
+   "endFrame": 1199,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Kenapa harus",
+   "startFrame": 1208,
+   "endFrame": 1223,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "tiang",
+   "startFrame": 1223,
+   "endFrame": 1231,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "listrik?!",
+   "startFrame": 1231,
+   "endFrame": 1241,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Akhirnya",
+   "startFrame": 1256,
+   "endFrame": 1272,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "sampai di",
+   "startFrame": 1272,
+   "endFrame": 1289,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "rumah",
+   "startFrame": 1289,
+   "endFrame": 1294,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "pelanggan,",
+   "startFrame": 1294,
+   "endFrame": 1319,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "compang-camping",
+   "startFrame": 1319,
+   "endFrame": 1341,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "dan basah",
+   "startFrame": 1341,
+   "endFrame": 1355,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "kuyup.",
+   "startFrame": 1355,
+   "endFrame": 1372,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Wah,",
+   "startFrame": 1372,
+   "endFrame": 1397,
+   "highlight": false,
+   "voice": "ara"
+  },
+  {
+   "text": "kerupuknya",
+   "startFrame": 1397,
+   "endFrame": 1411,
+   "highlight": true,
+   "voice": "ara"
+  },
+  {
+   "text": "sudah remuk!",
+   "startFrame": 1411,
+   "endFrame": 1442,
+   "highlight": true,
+   "voice": "ara"
+  },
+  {
+   "text": "Pas banget",
+   "startFrame": 1442,
+   "endFrame": 1461,
+   "highlight": false,
+   "voice": "ara"
+  },
+  {
+   "text": "buat nasi",
+   "startFrame": 1461,
+   "endFrame": 1477,
+   "highlight": false,
+   "voice": "ara"
+  },
+  {
+   "text": "goreng.",
+   "startFrame": 1477,
+   "endFrame": 1488,
+   "highlight": false,
+   "voice": "ara"
+  },
+  {
+   "text": "Bintang",
+   "startFrame": 1497,
+   "endFrame": 1506,
+   "highlight": true,
+   "voice": "ara"
+  },
+  {
+   "text": "lima,",
+   "startFrame": 1506,
+   "endFrame": 1523,
+   "highlight": true,
+   "voice": "ara"
+  },
+  {
+   "text": "Mas!",
+   "startFrame": 1523,
+   "endFrame": 1526,
+   "highlight": false,
+   "voice": "ara"
+  },
+  {
+   "text": "Ternyata,",
+   "startFrame": 1543,
+   "endFrame": 1558,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "pesanannya",
+   "startFrame": 1558,
+   "endFrame": 1579,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "memang",
+   "startFrame": 1579,
+   "endFrame": 1585,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "kerupuk",
+   "startFrame": 1585,
+   "endFrame": 1597,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "remuk.",
+   "startFrame": 1597,
+   "endFrame": 1609,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Dan paket",
+   "startFrame": 1623,
+   "endFrame": 1636,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "berikutnya",
+   "startFrame": 1636,
+   "endFrame": 1651,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "sudah",
+   "startFrame": 1651,
+   "endFrame": 1657,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "menggelinding",
+   "startFrame": 1657,
+   "endFrame": 1678,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "di tangga.",
+   "startFrame": 1678,
+   "endFrame": 1693,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Satu lagi?!",
+   "startFrame": 1706,
+   "endFrame": 1723,
+   "highlight": true,
+   "voice": "dodi"
+  }
+ ]
+}
