@@ -1,0 +1,1551 @@
+{
+ "fps": 30,
+ "totalDurationSec": 57.567,
+ "totalFrames": 1727,
+ "order": [
+  "hook",
+  "wasiat",
+  "lomba",
+  "sidang",
+  "hasil",
+  "twist"
+ ],
+ "scenes": {
+  "hook": {
+   "startFrame": 0,
+   "durationInFrames": 196
+  },
+  "wasiat": {
+   "startFrame": 196,
+   "durationInFrames": 398
+  },
+  "lomba": {
+   "startFrame": 594,
+   "durationInFrames": 304
+  },
+  "sidang": {
+   "startFrame": 898,
+   "durationInFrames": 346
+  },
+  "hasil": {
+   "startFrame": 1244,
+   "durationInFrames": 212
+  },
+  "twist": {
+   "startFrame": 1456,
+   "durationInFrames": 271
+  }
+ },
+ "lines": {
+  "hook": [
+   {
+    "voice": "dodi",
+    "style": "tegang",
+    "text": "Pengacara ini mewariskan hartanya... untuk perempuan yang paling banyak punya anak.",
+    "from": 0,
+    "to": 139,
+    "words": [
+     {
+      "w": "Pengacara",
+      "from": 0,
+      "to": 15
+     },
+     {
+      "w": "ini",
+      "from": 15,
+      "to": 20
+     },
+     {
+      "w": "mewariskan",
+      "from": 20,
+      "to": 38
+     },
+     {
+      "w": "hartanya...",
+      "from": 38,
+      "to": 55
+     },
+     {
+      "w": "untuk",
+      "from": 55,
+      "to": 73
+     },
+     {
+      "w": "perempuan",
+      "from": 73,
+      "to": 91
+     },
+     {
+      "w": "yang",
+      "from": 91,
+      "to": 95
+     },
+     {
+      "w": "paling",
+      "from": 95,
+      "to": 106
+     },
+     {
+      "w": "banyak",
+      "from": 106,
+      "to": 118
+     },
+     {
+      "w": "punya",
+      "from": 118,
+      "to": 125
+     },
+     {
+      "w": "anak.",
+      "from": 125,
+      "to": 133
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "narasi",
+    "text": "Waktunya sepuluh tahun.",
+    "from": 147,
+    "to": 188,
+    "words": [
+     {
+      "w": "Waktunya",
+      "from": 147,
+      "to": 158
+     },
+     {
+      "w": "sepuluh",
+      "from": 158,
+      "to": 171
+     },
+     {
+      "w": "tahun.",
+      "from": 171,
+      "to": 179
+     }
+    ]
+   }
+  ],
+  "wasiat": [
+   {
+    "voice": "dodi",
+    "style": "santai",
+    "text": "Tapi itu baru lelucon pertamanya.",
+    "from": 3,
+    "to": 56,
+    "words": [
+     {
+      "w": "Tapi",
+      "from": 3,
+      "to": 9
+     },
+     {
+      "w": "itu",
+      "from": 9,
+      "to": 15
+     },
+     {
+      "w": "baru",
+      "from": 15,
+      "to": 21
+     },
+     {
+      "w": "lelucon",
+      "from": 21,
+      "to": 35
+     },
+     {
+      "w": "pertamanya.",
+      "from": 35,
+      "to": 50
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "narasi",
+    "text": "Saham pacuan kuda ia berikan ke tiga orang yang benci pacuan kuda.",
+    "from": 63,
+    "to": 183,
+    "words": [
+     {
+      "w": "Saham",
+      "from": 63,
+      "to": 77
+     },
+     {
+      "w": "pacuan",
+      "from": 77,
+      "to": 86
+     },
+     {
+      "w": "kuda",
+      "from": 86,
+      "to": 106
+     },
+     {
+      "w": "ia",
+      "from": 106,
+      "to": 109
+     },
+     {
+      "w": "berikan",
+      "from": 109,
+      "to": 122
+     },
+     {
+      "w": "ke",
+      "from": 122,
+      "to": 126
+     },
+     {
+      "w": "tiga",
+      "from": 126,
+      "to": 135
+     },
+     {
+      "w": "orang",
+      "from": 135,
+      "to": 142
+     },
+     {
+      "w": "yang",
+      "from": 142,
+      "to": 148
+     },
+     {
+      "w": "benci",
+      "from": 148,
+      "to": 159
+     },
+     {
+      "w": "pacuan",
+      "from": 159,
+      "to": 171
+     },
+     {
+      "w": "kuda.",
+      "from": 171,
+      "to": 180
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "narasi",
+    "text": "Rumah liburan ia berikan ke tiga pria yang saling membenci. Syaratnya, harus tinggal serumah.",
+    "from": 191,
+    "to": 335,
+    "words": [
+     {
+      "w": "Rumah",
+      "from": 191,
+      "to": 201
+     },
+     {
+      "w": "liburan",
+      "from": 201,
+      "to": 212
+     },
+     {
+      "w": "ia",
+      "from": 212,
+      "to": 221
+     },
+     {
+      "w": "berikan",
+      "from": 221,
+      "to": 232
+     },
+     {
+      "w": "ke",
+      "from": 232,
+      "to": 235
+     },
+     {
+      "w": "tiga",
+      "from": 235,
+      "to": 241
+     },
+     {
+      "w": "pria",
+      "from": 241,
+      "to": 251
+     },
+     {
+      "w": "yang",
+      "from": 251,
+      "to": 255
+     },
+     {
+      "w": "saling",
+      "from": 255,
+      "to": 263
+     },
+     {
+      "w": "membenci.",
+      "from": 263,
+      "to": 283
+     },
+     {
+      "w": "Syaratnya,",
+      "from": 283,
+      "to": 299
+     },
+     {
+      "w": "harus",
+      "from": 299,
+      "to": 308
+     },
+     {
+      "w": "tinggal",
+      "from": 308,
+      "to": 319
+     },
+     {
+      "w": "serumah.",
+      "from": 319,
+      "to": 329
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "tegang",
+    "text": "Saya tidak mau serumah dengan dia!",
+    "from": 342,
+    "to": 390,
+    "words": [
+     {
+      "w": "Saya",
+      "from": 342,
+      "to": 348
+     },
+     {
+      "w": "tidak",
+      "from": 348,
+      "to": 354
+     },
+     {
+      "w": "mau",
+      "from": 354,
+      "to": 360
+     },
+     {
+      "w": "serumah",
+      "from": 360,
+      "to": 370
+     },
+     {
+      "w": "dengan",
+      "from": 370,
+      "to": 375
+     },
+     {
+      "w": "dia!",
+      "from": 375,
+      "to": 383
+     }
+    ]
+   }
+  ],
+  "lomba": [
+   {
+    "voice": "dodi",
+    "style": "narasi",
+    "text": "Toronto pun heboh. Gerobak bayi di mana-mana.",
+    "from": 3,
+    "to": 79,
+    "words": [
+     {
+      "w": "Toronto",
+      "from": 3,
+      "to": 14
+     },
+     {
+      "w": "pun",
+      "from": 14,
+      "to": 21
+     },
+     {
+      "w": "heboh.",
+      "from": 21,
+      "to": 32
+     },
+     {
+      "w": "Gerobak",
+      "from": 32,
+      "to": 49
+     },
+     {
+      "w": "bayi",
+      "from": 49,
+      "to": 58
+     },
+     {
+      "w": "di",
+      "from": 58,
+      "to": 60
+     },
+     {
+      "w": "mana-mana.",
+      "from": 60,
+      "to": 71
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "narasi",
+    "text": "Sebelas keluarga ikut lomba.",
+    "from": 87,
+    "to": 144,
+    "words": [
+     {
+      "w": "Sebelas",
+      "from": 87,
+      "to": 105
+     },
+     {
+      "w": "keluarga",
+      "from": 105,
+      "to": 122
+     },
+     {
+      "w": "ikut",
+      "from": 122,
+      "to": 131
+     },
+     {
+      "w": "lomba.",
+      "from": 131,
+      "to": 144
+     }
+    ]
+   },
+   {
+    "voice": "ara",
+    "style": "tegas",
+    "text": "Anak kedelapan, Pak! Kejar yang kesembilan!",
+    "from": 152,
+    "to": 228,
+    "words": [
+     {
+      "w": "Anak",
+      "from": 152,
+      "to": 159
+     },
+     {
+      "w": "kedelapan,",
+      "from": 159,
+      "to": 194
+     },
+     {
+      "w": "Pak!",
+      "from": 194,
+      "to": 200
+     },
+     {
+      "w": "Kejar",
+      "from": 200,
+      "to": 207
+     },
+     {
+      "w": "yang",
+      "from": 207,
+      "to": 211
+     },
+     {
+      "w": "kesembilan!",
+      "from": 211,
+      "to": 225
+     }
+    ]
+   },
+   {
+    "voice": "ara",
+    "style": "santai",
+    "text": "Sayang, jaga adik dulu ya!",
+    "from": 234,
+    "to": 297,
+    "words": [
+     {
+      "w": "Sayang,",
+      "from": 234,
+      "to": 263
+     },
+     {
+      "w": "jaga",
+      "from": 263,
+      "to": 271
+     },
+     {
+      "w": "adik",
+      "from": 271,
+      "to": 278
+     },
+     {
+      "w": "dulu",
+      "from": 278,
+      "to": 285
+     },
+     {
+      "w": "ya!",
+      "from": 285,
+      "to": 292
+     }
+    ]
+   }
+  ],
+  "sidang": [
+   {
+    "voice": "dodi",
+    "style": "tegang",
+    "text": "Tahun 1936, hakim mulai menghitung. Tujuh keluarga gugur.",
+    "from": 3,
+    "to": 137,
+    "words": [
+     {
+      "w": "Tahun",
+      "from": 3,
+      "to": 12
+     },
+     {
+      "w": "1936,",
+      "from": 12,
+      "to": 62
+     },
+     {
+      "w": "hakim",
+      "from": 62,
+      "to": 70
+     },
+     {
+      "w": "mulai",
+      "from": 70,
+      "to": 79
+     },
+     {
+      "w": "menghitung.",
+      "from": 79,
+      "to": 92
+     },
+     {
+      "w": "Tujuh",
+      "from": 92,
+      "to": 113
+     },
+     {
+      "w": "keluarga",
+      "from": 113,
+      "to": 125
+     },
+     {
+      "w": "gugur.",
+      "from": 125,
+      "to": 135
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "tegas",
+    "text": "Anak di luar nikah tidak dihitung.",
+    "from": 143,
+    "to": 199,
+    "words": [
+     {
+      "w": "Anak",
+      "from": 143,
+      "to": 155
+     },
+     {
+      "w": "di",
+      "from": 155,
+      "to": 158
+     },
+     {
+      "w": "luar",
+      "from": 158,
+      "to": 165
+     },
+     {
+      "w": "nikah",
+      "from": 165,
+      "to": 175
+     },
+     {
+      "w": "tidak",
+      "from": 175,
+      "to": 180
+     },
+     {
+      "w": "dihitung.",
+      "from": 180,
+      "to": 193
+     }
+    ]
+   },
+   {
+    "voice": "ara",
+    "style": "tegang",
+    "text": "Tapi saya punya sepuluh anak, Pak Hakim!",
+    "from": 207,
+    "to": 273,
+    "words": [
+     {
+      "w": "Tapi",
+      "from": 207,
+      "to": 213
+     },
+     {
+      "w": "saya",
+      "from": 213,
+      "to": 221
+     },
+     {
+      "w": "punya",
+      "from": 221,
+      "to": 228
+     },
+     {
+      "w": "sepuluh",
+      "from": 228,
+      "to": 242
+     },
+     {
+      "w": "anak,",
+      "from": 242,
+      "to": 248
+     },
+     {
+      "w": "Pak",
+      "from": 248,
+      "to": 260
+     },
+     {
+      "w": "Hakim!",
+      "from": 260,
+      "to": 270
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "narasi",
+    "text": "Sayangnya, aturan tetap aturan.",
+    "from": 280,
+    "to": 338,
+    "words": [
+     {
+      "w": "Sayangnya,",
+      "from": 280,
+      "to": 298
+     },
+     {
+      "w": "aturan",
+      "from": 298,
+      "to": 313
+     },
+     {
+      "w": "tetap",
+      "from": 313,
+      "to": 324
+     },
+     {
+      "w": "aturan.",
+      "from": 324,
+      "to": 333
+     }
+    ]
+   }
+  ],
+  "hasil": [
+   {
+    "voice": "dodi",
+    "style": "narasi",
+    "text": "Pemenangnya bukan satu orang. Empat ibu seri, masing-masing sembilan anak.",
+    "from": 3,
+    "to": 118,
+    "words": [
+     {
+      "w": "Pemenangnya",
+      "from": 3,
+      "to": 16
+     },
+     {
+      "w": "bukan",
+      "from": 16,
+      "to": 22
+     },
+     {
+      "w": "satu",
+      "from": 22,
+      "to": 29
+     },
+     {
+      "w": "orang.",
+      "from": 29,
+      "to": 38
+     },
+     {
+      "w": "Empat",
+      "from": 38,
+      "to": 59
+     },
+     {
+      "w": "ibu",
+      "from": 59,
+      "to": 66
+     },
+     {
+      "w": "seri,",
+      "from": 66,
+      "to": 79
+     },
+     {
+      "w": "masing-masing",
+      "from": 79,
+      "to": 95
+     },
+     {
+      "w": "sembilan",
+      "from": 95,
+      "to": 105
+     },
+     {
+      "w": "anak.",
+      "from": 105,
+      "to": 112
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "narasi",
+    "text": "Hadiahnya, lebih dari seratus ribu dolar per ibu.",
+    "from": 126,
+    "to": 202,
+    "words": [
+     {
+      "w": "Hadiahnya,",
+      "from": 126,
+      "to": 141
+     },
+     {
+      "w": "lebih",
+      "from": 141,
+      "to": 151
+     },
+     {
+      "w": "dari",
+      "from": 151,
+      "to": 159
+     },
+     {
+      "w": "seratus",
+      "from": 159,
+      "to": 176
+     },
+     {
+      "w": "ribu",
+      "from": 176,
+      "to": 185
+     },
+     {
+      "w": "dolar",
+      "from": 185,
+      "to": 189
+     },
+     {
+      "w": "per",
+      "from": 189,
+      "to": 192
+     },
+     {
+      "w": "ibu.",
+      "from": 192,
+      "to": 199
+     }
+    ]
+   }
+  ],
+  "twist": [
+   {
+    "voice": "dodi",
+    "style": "narasi",
+    "text": "Dan pria yang membuat lomba ini? Meninggal sebelum lombanya dimulai.",
+    "from": 4,
+    "to": 124,
+    "words": [
+     {
+      "w": "Dan",
+      "from": 4,
+      "to": 11
+     },
+     {
+      "w": "pria",
+      "from": 11,
+      "to": 20
+     },
+     {
+      "w": "yang",
+      "from": 20,
+      "to": 24
+     },
+     {
+      "w": "membuat",
+      "from": 24,
+      "to": 32
+     },
+     {
+      "w": "lomba",
+      "from": 32,
+      "to": 43
+     },
+     {
+      "w": "ini?",
+      "from": 43,
+      "to": 67
+     },
+     {
+      "w": "Meninggal",
+      "from": 67,
+      "to": 85
+     },
+     {
+      "w": "sebelum",
+      "from": 85,
+      "to": 95
+     },
+     {
+      "w": "lombanya",
+      "from": 95,
+      "to": 105
+     },
+     {
+      "w": "dimulai.",
+      "from": 105,
+      "to": 118
+     }
+    ]
+   },
+   {
+    "voice": "dodi",
+    "style": "bisik",
+    "text": "Mungkin sekarang ia tertawa... dari kubur.",
+    "from": 134,
+    "to": 254,
+    "words": [
+     {
+      "w": "Mungkin",
+      "from": 134,
+      "to": 144
+     },
+     {
+      "w": "sekarang",
+      "from": 144,
+      "to": 184
+     },
+     {
+      "w": "ia",
+      "from": 184,
+      "to": 200
+     },
+     {
+      "w": "tertawa...",
+      "from": 200,
+      "to": 215
+     },
+     {
+      "w": "dari",
+      "from": 215,
+      "to": 235
+     },
+     {
+      "w": "kubur.",
+      "from": 235,
+      "to": 250
+     }
+    ]
+   }
+  ]
+ },
+ "events": {
+  "hook.pengacara": 0,
+  "hook.anak": 123,
+  "hook.sepuluh": 156,
+  "was.lelucon": 19,
+  "was.saham": 61,
+  "was.benci": 146,
+  "was.rumah": 189,
+  "was.serumah": 317,
+  "was.tidakmau": 340,
+  "lom.heboh": 19,
+  "lom.gerobak": 30,
+  "lom.sebelas": 85,
+  "lom.kedelapan": 157,
+  "lom.kesembilan": 209,
+  "sid.hakim": 60,
+  "sid.gugur": 123,
+  "sid.luar": 156,
+  "sid.sepuluh": 226,
+  "has.pemenang": 1,
+  "has.seri": 64,
+  "has.sembilan": 93,
+  "has.hadiah": 124,
+  "has.ratus": 157,
+  "tw.dan": 2,
+  "tw.meninggal": 65,
+  "tw.mungkin": 132,
+  "tw.tertawa": 198,
+  "tw.kubur": 233
+ },
+ "captions": [
+  {
+   "text": "Pengacara",
+   "startFrame": 0,
+   "endFrame": 15,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "ini",
+   "startFrame": 15,
+   "endFrame": 20,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "mewariskan",
+   "startFrame": 20,
+   "endFrame": 38,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "hartanya...",
+   "startFrame": 38,
+   "endFrame": 55,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "untuk",
+   "startFrame": 55,
+   "endFrame": 73,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "perempuan",
+   "startFrame": 73,
+   "endFrame": 91,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "yang paling",
+   "startFrame": 91,
+   "endFrame": 106,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "banyak punya",
+   "startFrame": 106,
+   "endFrame": 125,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "anak.",
+   "startFrame": 125,
+   "endFrame": 133,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Waktunya",
+   "startFrame": 147,
+   "endFrame": 158,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "sepuluh",
+   "startFrame": 158,
+   "endFrame": 171,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "tahun.",
+   "startFrame": 171,
+   "endFrame": 179,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Tapi itu",
+   "startFrame": 199,
+   "endFrame": 211,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "baru lelucon",
+   "startFrame": 211,
+   "endFrame": 231,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "pertamanya.",
+   "startFrame": 231,
+   "endFrame": 246,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Saham pacuan",
+   "startFrame": 259,
+   "endFrame": 282,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "kuda ia",
+   "startFrame": 282,
+   "endFrame": 305,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "berikan ke",
+   "startFrame": 305,
+   "endFrame": 322,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "tiga orang",
+   "startFrame": 322,
+   "endFrame": 339,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "yang benci",
+   "startFrame": 339,
+   "endFrame": 355,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "pacuan kuda.",
+   "startFrame": 355,
+   "endFrame": 376,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Rumah",
+   "startFrame": 387,
+   "endFrame": 397,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "liburan ia",
+   "startFrame": 397,
+   "endFrame": 417,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "berikan ke",
+   "startFrame": 417,
+   "endFrame": 431,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "tiga pria",
+   "startFrame": 431,
+   "endFrame": 447,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "yang saling",
+   "startFrame": 447,
+   "endFrame": 459,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "membenci.",
+   "startFrame": 459,
+   "endFrame": 479,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Syaratnya,",
+   "startFrame": 479,
+   "endFrame": 495,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "harus",
+   "startFrame": 495,
+   "endFrame": 504,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "tinggal",
+   "startFrame": 504,
+   "endFrame": 515,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "serumah.",
+   "startFrame": 515,
+   "endFrame": 525,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Saya tidak",
+   "startFrame": 538,
+   "endFrame": 550,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "mau serumah",
+   "startFrame": 550,
+   "endFrame": 567,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "dengan dia!",
+   "startFrame": 567,
+   "endFrame": 579,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Toronto pun",
+   "startFrame": 597,
+   "endFrame": 615,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "heboh.",
+   "startFrame": 615,
+   "endFrame": 626,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Gerobak bayi",
+   "startFrame": 626,
+   "endFrame": 652,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "di",
+   "startFrame": 652,
+   "endFrame": 654,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "mana-mana.",
+   "startFrame": 654,
+   "endFrame": 665,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Sebelas",
+   "startFrame": 681,
+   "endFrame": 699,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "keluarga",
+   "startFrame": 699,
+   "endFrame": 716,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "ikut lomba.",
+   "startFrame": 716,
+   "endFrame": 746,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Anak",
+   "startFrame": 746,
+   "endFrame": 753,
+   "highlight": true,
+   "voice": "ara"
+  },
+  {
+   "text": "kedelapan,",
+   "startFrame": 753,
+   "endFrame": 788,
+   "highlight": true,
+   "voice": "ara"
+  },
+  {
+   "text": "Pak!",
+   "startFrame": 788,
+   "endFrame": 794,
+   "highlight": false,
+   "voice": "ara"
+  },
+  {
+   "text": "Kejar yang",
+   "startFrame": 794,
+   "endFrame": 805,
+   "highlight": false,
+   "voice": "ara"
+  },
+  {
+   "text": "kesembilan!",
+   "startFrame": 805,
+   "endFrame": 819,
+   "highlight": true,
+   "voice": "ara"
+  },
+  {
+   "text": "Sayang,",
+   "startFrame": 828,
+   "endFrame": 857,
+   "highlight": false,
+   "voice": "ara"
+  },
+  {
+   "text": "jaga adik",
+   "startFrame": 857,
+   "endFrame": 872,
+   "highlight": false,
+   "voice": "ara"
+  },
+  {
+   "text": "dulu ya!",
+   "startFrame": 872,
+   "endFrame": 886,
+   "highlight": false,
+   "voice": "ara"
+  },
+  {
+   "text": "Tahun 1936,",
+   "startFrame": 901,
+   "endFrame": 960,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "hakim mulai",
+   "startFrame": 960,
+   "endFrame": 977,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "menghitung.",
+   "startFrame": 977,
+   "endFrame": 990,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Tujuh",
+   "startFrame": 990,
+   "endFrame": 1011,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "keluarga",
+   "startFrame": 1011,
+   "endFrame": 1023,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "gugur.",
+   "startFrame": 1023,
+   "endFrame": 1041,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Anak di",
+   "startFrame": 1041,
+   "endFrame": 1056,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "luar nikah",
+   "startFrame": 1056,
+   "endFrame": 1073,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "tidak",
+   "startFrame": 1073,
+   "endFrame": 1078,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "dihitung.",
+   "startFrame": 1078,
+   "endFrame": 1091,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Tapi saya",
+   "startFrame": 1105,
+   "endFrame": 1119,
+   "highlight": false,
+   "voice": "ara"
+  },
+  {
+   "text": "punya",
+   "startFrame": 1119,
+   "endFrame": 1126,
+   "highlight": false,
+   "voice": "ara"
+  },
+  {
+   "text": "sepuluh",
+   "startFrame": 1126,
+   "endFrame": 1140,
+   "highlight": true,
+   "voice": "ara"
+  },
+  {
+   "text": "anak,",
+   "startFrame": 1140,
+   "endFrame": 1146,
+   "highlight": true,
+   "voice": "ara"
+  },
+  {
+   "text": "Pak Hakim!",
+   "startFrame": 1146,
+   "endFrame": 1168,
+   "highlight": true,
+   "voice": "ara"
+  },
+  {
+   "text": "Sayangnya,",
+   "startFrame": 1178,
+   "endFrame": 1196,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "aturan tetap",
+   "startFrame": 1196,
+   "endFrame": 1222,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "aturan.",
+   "startFrame": 1222,
+   "endFrame": 1231,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Pemenangnya",
+   "startFrame": 1247,
+   "endFrame": 1260,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "bukan satu",
+   "startFrame": 1260,
+   "endFrame": 1273,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "orang.",
+   "startFrame": 1273,
+   "endFrame": 1282,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Empat ibu",
+   "startFrame": 1282,
+   "endFrame": 1310,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "seri,",
+   "startFrame": 1310,
+   "endFrame": 1323,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "masing-masing",
+   "startFrame": 1323,
+   "endFrame": 1339,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "sembilan",
+   "startFrame": 1339,
+   "endFrame": 1349,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "anak.",
+   "startFrame": 1349,
+   "endFrame": 1356,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "Hadiahnya,",
+   "startFrame": 1370,
+   "endFrame": 1385,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "lebih dari",
+   "startFrame": 1385,
+   "endFrame": 1403,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "seratus ribu",
+   "startFrame": 1403,
+   "endFrame": 1429,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "dolar per",
+   "startFrame": 1429,
+   "endFrame": 1436,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "ibu.",
+   "startFrame": 1436,
+   "endFrame": 1444,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Dan pria",
+   "startFrame": 1460,
+   "endFrame": 1476,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "yang membuat",
+   "startFrame": 1476,
+   "endFrame": 1488,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "lomba ini?",
+   "startFrame": 1488,
+   "endFrame": 1523,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Meninggal",
+   "startFrame": 1523,
+   "endFrame": 1541,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "sebelum",
+   "startFrame": 1541,
+   "endFrame": 1551,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "lombanya",
+   "startFrame": 1551,
+   "endFrame": 1561,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "dimulai.",
+   "startFrame": 1561,
+   "endFrame": 1574,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "Mungkin",
+   "startFrame": 1590,
+   "endFrame": 1600,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "sekarang ia",
+   "startFrame": 1600,
+   "endFrame": 1656,
+   "highlight": false,
+   "voice": "dodi"
+  },
+  {
+   "text": "tertawa...",
+   "startFrame": 1656,
+   "endFrame": 1671,
+   "highlight": true,
+   "voice": "dodi"
+  },
+  {
+   "text": "dari kubur.",
+   "startFrame": 1671,
+   "endFrame": 1706,
+   "highlight": true,
+   "voice": "dodi"
+  }
+ ]
+}

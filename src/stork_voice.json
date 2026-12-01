@@ -1,0 +1,1582 @@
+{
+ "fps": 30,
+ "totalFrames": 1754,
+ "scenes": [
+  {
+   "scene": "hook",
+   "from": 8,
+   "to": 209,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Pengacara ini mewariskan hartanya... untuk perempuan yang paling banyak punya anak.",
+     "score": 1.0,
+     "file": "out/voice/stork/hook_0.wav",
+     "wordsSec": [
+      [
+       "Pengacara",
+       0.0,
+       0.5
+      ],
+      [
+       "ini",
+       0.5,
+       0.68
+      ],
+      [
+       "mewariskan",
+       0.68,
+       1.26
+      ],
+      [
+       "hartanya",
+       1.26,
+       1.82
+      ],
+      [
+       "untuk",
+       1.82,
+       2.44
+      ],
+      [
+       "perempuan",
+       2.44,
+       3.02
+      ],
+      [
+       "yang",
+       3.02,
+       3.16
+      ],
+      [
+       "paling",
+       3.16,
+       3.54
+      ],
+      [
+       "banyak",
+       3.54,
+       3.92
+      ],
+      [
+       "punya",
+       3.92,
+       4.18
+      ],
+      [
+       "anak.",
+       4.18,
+       4.44
+      ]
+     ],
+     "from": 8,
+     "to": 147,
+     "words": [
+      {
+       "w": "Pengacara",
+       "from": 8,
+       "to": 22
+      },
+      {
+       "w": "ini",
+       "from": 22,
+       "to": 28
+      },
+      {
+       "w": "mewariskan",
+       "from": 28,
+       "to": 45
+      },
+      {
+       "w": "hartanya",
+       "from": 45,
+       "to": 62
+      },
+      {
+       "w": "untuk",
+       "from": 62,
+       "to": 81
+      },
+      {
+       "w": "perempuan",
+       "from": 81,
+       "to": 98
+      },
+      {
+       "w": "yang",
+       "from": 98,
+       "to": 102
+      },
+      {
+       "w": "paling",
+       "from": 102,
+       "to": 114
+      },
+      {
+       "w": "banyak",
+       "from": 114,
+       "to": 125
+      },
+      {
+       "w": "punya",
+       "from": 125,
+       "to": 133
+      },
+      {
+       "w": "anak.",
+       "from": 133,
+       "to": 141
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Waktunya sepuluh tahun.",
+     "score": 1.0,
+     "file": "out/voice/stork/hook_1.wav",
+     "wordsSec": [
+      [
+       "Waktunya",
+       0.0,
+       0.48
+      ],
+      [
+       "10",
+       0.48,
+       0.74
+      ],
+      [
+       "tahun.",
+       0.74,
+       1.08
+      ]
+     ],
+     "from": 154,
+     "to": 196,
+     "words": [
+      {
+       "w": "Waktunya",
+       "from": 154,
+       "to": 169
+      },
+      {
+       "w": "10",
+       "from": 169,
+       "to": 177
+      },
+      {
+       "w": "tahun.",
+       "from": 177,
+       "to": 187
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "wasiat",
+   "from": 209,
+   "to": 611,
+   "lines": [
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Tapi itu baru lelucon pertamanya.",
+     "score": 1.0,
+     "file": "out/voice/stork/wasiat_0.wav",
+     "wordsSec": [
+      [
+       "Tapi",
+       0.0,
+       0.2
+      ],
+      [
+       "itu",
+       0.2,
+       0.4
+      ],
+      [
+       "baru",
+       0.4,
+       0.6
+      ],
+      [
+       "lelucon",
+       0.6,
+       1.08
+      ],
+      [
+       "pertamanya.",
+       1.08,
+       1.56
+      ]
+     ],
+     "from": 209,
+     "to": 262,
+     "words": [
+      {
+       "w": "Tapi",
+       "from": 209,
+       "to": 215
+      },
+      {
+       "w": "itu",
+       "from": 215,
+       "to": 221
+      },
+      {
+       "w": "baru",
+       "from": 221,
+       "to": 227
+      },
+      {
+       "w": "lelucon",
+       "from": 227,
+       "to": 242
+      },
+      {
+       "w": "pertamanya.",
+       "from": 242,
+       "to": 256
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Saham pacuan kuda ia berikan ke tiga orang yang benci pacuan kuda.",
+     "score": 0.962,
+     "file": "out/voice/stork/wasiat_1.wav",
+     "wordsSec": [
+      [
+       "Saham",
+       0.0,
+       0.44
+      ],
+      [
+       "pacuan",
+       0.44,
+       0.76
+      ],
+      [
+       "kuda,",
+       0.76,
+       1.14
+      ],
+      [
+       "ia",
+       1.42,
+       1.52
+      ],
+      [
+       "berikan",
+       1.52,
+       1.96
+      ],
+      [
+       "ketiga",
+       1.96,
+       2.38
+      ],
+      [
+       "orang",
+       2.38,
+       2.64
+      ],
+      [
+       "yang",
+       2.64,
+       2.84
+      ],
+      [
+       "benci",
+       2.84,
+       3.18
+      ],
+      [
+       "pacuan",
+       3.18,
+       3.58
+      ],
+      [
+       "kuda.",
+       3.58,
+       3.88
+      ]
+     ],
+     "from": 270,
+     "to": 390,
+     "words": [
+      {
+       "w": "Saham",
+       "from": 270,
+       "to": 283
+      },
+      {
+       "w": "pacuan",
+       "from": 283,
+       "to": 293
+      },
+      {
+       "w": "kuda,",
+       "from": 293,
+       "to": 304
+      },
+      {
+       "w": "ia",
+       "from": 313,
+       "to": 316
+      },
+      {
+       "w": "berikan",
+       "from": 316,
+       "to": 329
+      },
+      {
+       "w": "ketiga",
+       "from": 329,
+       "to": 341
+      },
+      {
+       "w": "orang",
+       "from": 341,
+       "to": 349
+      },
+      {
+       "w": "yang",
+       "from": 349,
+       "to": 355
+      },
+      {
+       "w": "benci",
+       "from": 355,
+       "to": 365
+      },
+      {
+       "w": "pacuan",
+       "from": 365,
+       "to": 377
+      },
+      {
+       "w": "kuda.",
+       "from": 377,
+       "to": 386
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Rumah liburan ia berikan ke tiga pria yang saling membenci. Syaratnya, harus tinggal serumah.",
+     "score": 0.973,
+     "file": "out/voice/stork/wasiat_2.wav",
+     "wordsSec": [
+      [
+       "Rumah",
+       0.0,
+       0.34
+      ],
+      [
+       "Liburan",
+       0.34,
+       0.72
+      ],
+      [
+       "ia",
+       0.72,
+       1.02
+      ],
+      [
+       "berikan",
+       1.02,
+       1.36
+      ],
+      [
+       "ketiga",
+       1.36,
+       1.68
+      ],
+      [
+       "pria",
+       1.68,
+       2.0
+      ],
+      [
+       "yang",
+       2.0,
+       2.14
+      ],
+      [
+       "saling",
+       2.14,
+       2.4
+      ],
+      [
+       "membenci,",
+       2.4,
+       2.82
+      ],
+      [
+       "syaratnya",
+       3.06,
+       3.6
+      ],
+      [
+       "harus",
+       3.6,
+       3.92
+      ],
+      [
+       "tinggal",
+       3.92,
+       4.28
+      ],
+      [
+       "serumah.",
+       4.28,
+       4.62
+      ]
+     ],
+     "from": 398,
+     "to": 542,
+     "words": [
+      {
+       "w": "Rumah",
+       "from": 398,
+       "to": 408
+      },
+      {
+       "w": "Liburan",
+       "from": 408,
+       "to": 419
+      },
+      {
+       "w": "ia",
+       "from": 419,
+       "to": 428
+      },
+      {
+       "w": "berikan",
+       "from": 428,
+       "to": 439
+      },
+      {
+       "w": "ketiga",
+       "from": 439,
+       "to": 448
+      },
+      {
+       "w": "pria",
+       "from": 448,
+       "to": 458
+      },
+      {
+       "w": "yang",
+       "from": 458,
+       "to": 462
+      },
+      {
+       "w": "saling",
+       "from": 462,
+       "to": 470
+      },
+      {
+       "w": "membenci,",
+       "from": 470,
+       "to": 482
+      },
+      {
+       "w": "syaratnya",
+       "from": 490,
+       "to": 506
+      },
+      {
+       "w": "harus",
+       "from": 506,
+       "to": 515
+      },
+      {
+       "w": "tinggal",
+       "from": 515,
+       "to": 526
+      },
+      {
+       "w": "serumah.",
+       "from": 526,
+       "to": 536
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Saya tidak mau serumah dengan dia!",
+     "score": 1.0,
+     "file": "out/voice/stork/wasiat_3.wav",
+     "wordsSec": [
+      [
+       "Saya",
+       0.0,
+       0.2
+      ],
+      [
+       "tidak",
+       0.2,
+       0.38
+      ],
+      [
+       "mau",
+       0.38,
+       0.6
+      ],
+      [
+       "serumah",
+       0.6,
+       0.94
+      ],
+      [
+       "dengan",
+       0.94,
+       1.1
+      ],
+      [
+       "dia.",
+       1.1,
+       1.36
+      ]
+     ],
+     "from": 550,
+     "to": 598,
+     "words": [
+      {
+       "w": "Saya",
+       "from": 550,
+       "to": 556
+      },
+      {
+       "w": "tidak",
+       "from": 556,
+       "to": 561
+      },
+      {
+       "w": "mau",
+       "from": 561,
+       "to": 568
+      },
+      {
+       "w": "serumah",
+       "from": 568,
+       "to": 578
+      },
+      {
+       "w": "dengan",
+       "from": 578,
+       "to": 583
+      },
+      {
+       "w": "dia.",
+       "from": 583,
+       "to": 590
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "lomba",
+   "from": 611,
+   "to": 921,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Toronto pun heboh. Gerobak bayi di mana-mana.",
+     "score": 0.986,
+     "file": "out/voice/stork/lomba_0.wav",
+     "wordsSec": [
+      [
+       "Toronto",
+       0.0,
+       0.38
+      ],
+      [
+       "pun",
+       0.38,
+       0.62
+      ],
+      [
+       "heboh,",
+       0.62,
+       0.98
+      ],
+      [
+       "grobak",
+       1.18,
+       1.5
+      ],
+      [
+       "bayi",
+       1.5,
+       1.82
+      ],
+      [
+       "dimana",
+       1.82,
+       2.06
+      ],
+      [
+       "-mana.",
+       2.06,
+       2.26
+      ]
+     ],
+     "from": 611,
+     "to": 687,
+     "words": [
+      {
+       "w": "Toronto",
+       "from": 611,
+       "to": 623
+      },
+      {
+       "w": "pun",
+       "from": 623,
+       "to": 630
+      },
+      {
+       "w": "heboh,",
+       "from": 630,
+       "to": 641
+      },
+      {
+       "w": "grobak",
+       "from": 647,
+       "to": 656
+      },
+      {
+       "w": "bayi",
+       "from": 656,
+       "to": 666
+      },
+      {
+       "w": "dimana",
+       "from": 666,
+       "to": 673
+      },
+      {
+       "w": "-mana.",
+       "from": 673,
+       "to": 679
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Sebelas keluarga ikut lomba.",
+     "score": 1.0,
+     "file": "out/voice/stork/lomba_1.wav",
+     "wordsSec": [
+      [
+       "Sebelas",
+       0.0,
+       0.62
+      ],
+      [
+       "keluarga",
+       0.62,
+       1.18
+      ],
+      [
+       "ikut",
+       1.18,
+       1.48
+      ],
+      [
+       "lomba.",
+       1.48,
+       1.9
+      ]
+     ],
+     "from": 695,
+     "to": 753,
+     "words": [
+      {
+       "w": "Sebelas",
+       "from": 695,
+       "to": 714
+      },
+      {
+       "w": "keluarga",
+       "from": 714,
+       "to": 730
+      },
+      {
+       "w": "ikut",
+       "from": 730,
+       "to": 739
+      },
+      {
+       "w": "lomba.",
+       "from": 739,
+       "to": 752
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "ara",
+     "text": "Anak kedelapan, Pak! Kejar yang kesembilan!",
+     "score": 0.889,
+     "file": "out/voice/stork/lomba_2.wav",
+     "wordsSec": [
+      [
+       "Anak",
+       0.0,
+       0.3
+      ],
+      [
+       "ke",
+       0.3,
+       0.4
+      ],
+      [
+       "-8",
+       0.4,
+       0.64
+      ],
+      [
+       "pak.",
+       0.64,
+       0.9
+      ],
+      [
+       "Kejar",
+       1.36,
+       1.76
+      ],
+      [
+       "yang",
+       1.76,
+       1.88
+      ],
+      [
+       "kesembilan.",
+       1.88,
+       2.44
+      ]
+     ],
+     "from": 760,
+     "to": 837,
+     "words": [
+      {
+       "w": "Anak",
+       "from": 760,
+       "to": 769
+      },
+      {
+       "w": "ke",
+       "from": 769,
+       "to": 772
+      },
+      {
+       "w": "-8",
+       "from": 772,
+       "to": 780
+      },
+      {
+       "w": "pak.",
+       "from": 780,
+       "to": 787
+      },
+      {
+       "w": "Kejar",
+       "from": 801,
+       "to": 813
+      },
+      {
+       "w": "yang",
+       "from": 813,
+       "to": 817
+      },
+      {
+       "w": "kesembilan.",
+       "from": 817,
+       "to": 834
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "ara",
+     "text": "Sayang, jaga adik dulu ya!",
+     "score": 1.0,
+     "file": "out/voice/stork/lomba_3.wav",
+     "wordsSec": [
+      [
+       "Sayang,",
+       0.0,
+       0.6
+      ],
+      [
+       "jaga",
+       0.96,
+       1.22
+      ],
+      [
+       "adik",
+       1.22,
+       1.46
+      ],
+      [
+       "dulu",
+       1.46,
+       1.68
+      ],
+      [
+       "ya.",
+       1.68,
+       1.94
+      ]
+     ],
+     "from": 845,
+     "to": 907,
+     "words": [
+      {
+       "w": "Sayang,",
+       "from": 845,
+       "to": 863
+      },
+      {
+       "w": "jaga",
+       "from": 874,
+       "to": 881
+      },
+      {
+       "w": "adik",
+       "from": 881,
+       "to": 889
+      },
+      {
+       "w": "dulu",
+       "from": 889,
+       "to": 895
+      },
+      {
+       "w": "ya.",
+       "from": 895,
+       "to": 903
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "sidang",
+   "from": 921,
+   "to": 1272,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Tahun 1936, hakim mulai menghitung. Tujuh keluarga gugur.",
+     "score": 1.0,
+     "file": "out/voice/stork/sidang_0.wav",
+     "wordsSec": [
+      [
+       "Tahun",
+       0.0,
+       0.3
+      ],
+      [
+       "1936,",
+       0.3,
+       1.54
+      ],
+      [
+       "Hakim",
+       1.96,
+       2.22
+      ],
+      [
+       "mulai",
+       2.22,
+       2.54
+      ],
+      [
+       "menghitung",
+       2.54,
+       2.98
+      ],
+      [
+       "tujuh",
+       2.98,
+       3.68
+      ],
+      [
+       "keluarga",
+       3.68,
+       4.06
+      ],
+      [
+       "Gugur.",
+       4.06,
+       4.4
+      ]
+     ],
+     "from": 921,
+     "to": 1055,
+     "words": [
+      {
+       "w": "Tahun",
+       "from": 921,
+       "to": 930
+      },
+      {
+       "w": "1936,",
+       "from": 930,
+       "to": 967
+      },
+      {
+       "w": "Hakim",
+       "from": 979,
+       "to": 987
+      },
+      {
+       "w": "mulai",
+       "from": 987,
+       "to": 997
+      },
+      {
+       "w": "menghitung",
+       "from": 997,
+       "to": 1010
+      },
+      {
+       "w": "tujuh",
+       "from": 1010,
+       "to": 1031
+      },
+      {
+       "w": "keluarga",
+       "from": 1031,
+       "to": 1042
+      },
+      {
+       "w": "Gugur.",
+       "from": 1042,
+       "to": 1053
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "dodi",
+     "text": "Anak di luar nikah tidak dihitung.",
+     "score": 1.0,
+     "file": "out/voice/stork/sidang_1.wav",
+     "wordsSec": [
+      [
+       "Anak",
+       0.0,
+       0.38
+      ],
+      [
+       "diluar",
+       0.38,
+       0.72
+      ],
+      [
+       "nikah",
+       0.72,
+       1.06
+      ],
+      [
+       "tidak",
+       1.06,
+       1.22
+      ],
+      [
+       "dihitung.",
+       1.22,
+       1.66
+      ]
+     ],
+     "from": 1063,
+     "to": 1119,
+     "words": [
+      {
+       "w": "Anak",
+       "from": 1063,
+       "to": 1074
+      },
+      {
+       "w": "diluar",
+       "from": 1074,
+       "to": 1084
+      },
+      {
+       "w": "nikah",
+       "from": 1084,
+       "to": 1095
+      },
+      {
+       "w": "tidak",
+       "from": 1095,
+       "to": 1099
+      },
+      {
+       "w": "dihitung.",
+       "from": 1099,
+       "to": 1113
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "ara",
+     "text": "Tapi saya punya sepuluh anak, Pak Hakim!",
+     "score": 0.98,
+     "file": "out/voice/stork/sidang_2.wav",
+     "wordsSec": [
+      [
+       "Tapi",
+       0.0,
+       0.22
+      ],
+      [
+       "saya",
+       0.22,
+       0.48
+      ],
+      [
+       "punya",
+       0.48,
+       0.72
+      ],
+      [
+       "sepuluh",
+       0.72,
+       1.22
+      ],
+      [
+       "anak,",
+       1.22,
+       1.42
+      ],
+      [
+       "pahakim.",
+       1.62,
+       2.1
+      ]
+     ],
+     "from": 1127,
+     "to": 1193,
+     "words": [
+      {
+       "w": "Tapi",
+       "from": 1127,
+       "to": 1133
+      },
+      {
+       "w": "saya",
+       "from": 1133,
+       "to": 1141
+      },
+      {
+       "w": "punya",
+       "from": 1141,
+       "to": 1148
+      },
+      {
+       "w": "sepuluh",
+       "from": 1148,
+       "to": 1163
+      },
+      {
+       "w": "anak,",
+       "from": 1163,
+       "to": 1169
+      },
+      {
+       "w": "pahakim.",
+       "from": 1175,
+       "to": 1190
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Sayangnya, aturan tetap aturan.",
+     "score": 1.0,
+     "file": "out/voice/stork/sidang_3.wav",
+     "wordsSec": [
+      [
+       "Sayangnya,",
+       0.0,
+       0.5
+      ],
+      [
+       "aturan",
+       0.6,
+       1.08
+      ],
+      [
+       "tetap",
+       1.08,
+       1.44
+      ],
+      [
+       "aturan.",
+       1.44,
+       1.74
+      ]
+     ],
+     "from": 1200,
+     "to": 1258,
+     "words": [
+      {
+       "w": "Sayangnya,",
+       "from": 1200,
+       "to": 1215
+      },
+      {
+       "w": "aturan",
+       "from": 1218,
+       "to": 1233
+      },
+      {
+       "w": "tetap",
+       "from": 1233,
+       "to": 1244
+      },
+      {
+       "w": "aturan.",
+       "from": 1244,
+       "to": 1253
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "hasil",
+   "from": 1272,
+   "to": 1485,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Pemenangnya bukan satu orang. Empat ibu seri, masing-masing sembilan anak.",
+     "score": 1.0,
+     "file": "out/voice/stork/hasil_0.wav",
+     "wordsSec": [
+      [
+       "Pemenangnya",
+       0.0,
+       0.48
+      ],
+      [
+       "bukan",
+       0.48,
+       0.66
+      ],
+      [
+       "satu",
+       0.66,
+       0.98
+      ],
+      [
+       "orang,",
+       0.98,
+       1.28
+      ],
+      [
+       "4",
+       1.56,
+       1.76
+      ],
+      [
+       "ibu",
+       1.76,
+       1.94
+      ],
+      [
+       "seri,",
+       1.94,
+       2.32
+      ],
+      [
+       "masing",
+       2.46,
+       2.78
+      ],
+      [
+       "-masing",
+       2.78,
+       3.02
+      ],
+      [
+       "sembilan",
+       3.02,
+       3.4
+      ],
+      [
+       "anak.",
+       3.4,
+       3.64
+      ]
+     ],
+     "from": 1272,
+     "to": 1387,
+     "words": [
+      {
+       "w": "Pemenangnya",
+       "from": 1272,
+       "to": 1286
+      },
+      {
+       "w": "bukan",
+       "from": 1286,
+       "to": 1291
+      },
+      {
+       "w": "satu",
+       "from": 1291,
+       "to": 1301
+      },
+      {
+       "w": "orang,",
+       "from": 1301,
+       "to": 1310
+      },
+      {
+       "w": "4",
+       "from": 1318,
+       "to": 1324
+      },
+      {
+       "w": "ibu",
+       "from": 1324,
+       "to": 1330
+      },
+      {
+       "w": "seri,",
+       "from": 1330,
+       "to": 1341
+      },
+      {
+       "w": "masing",
+       "from": 1345,
+       "to": 1355
+      },
+      {
+       "w": "-masing",
+       "from": 1355,
+       "to": 1362
+      },
+      {
+       "w": "sembilan",
+       "from": 1362,
+       "to": 1374
+      },
+      {
+       "w": "anak.",
+       "from": 1374,
+       "to": 1381
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Hadiahnya, lebih dari seratus ribu dolar per ibu.",
+     "score": 0.892,
+     "file": "out/voice/stork/hasil_1.wav",
+     "wordsSec": [
+      [
+       "hadiahnya",
+       0.0,
+       0.58
+      ],
+      [
+       "lebih",
+       0.58,
+       0.94
+      ],
+      [
+       "dari",
+       0.94,
+       1.24
+      ],
+      [
+       "100",
+       1.24,
+       1.5
+      ],
+      [
+       "ribu",
+       1.5,
+       1.94
+      ],
+      [
+       "dolar",
+       1.94,
+       2.08
+      ],
+      [
+       "per",
+       2.08,
+       2.2
+      ],
+      [
+       "ibu",
+       2.2,
+       2.46
+      ]
+     ],
+     "from": 1395,
+     "to": 1471,
+     "words": [
+      {
+       "w": "hadiahnya",
+       "from": 1395,
+       "to": 1412
+      },
+      {
+       "w": "lebih",
+       "from": 1412,
+       "to": 1423
+      },
+      {
+       "w": "dari",
+       "from": 1423,
+       "to": 1432
+      },
+      {
+       "w": "100",
+       "from": 1432,
+       "to": 1440
+      },
+      {
+       "w": "ribu",
+       "from": 1440,
+       "to": 1453
+      },
+      {
+       "w": "dolar",
+       "from": 1453,
+       "to": 1457
+      },
+      {
+       "w": "per",
+       "from": 1457,
+       "to": 1461
+      },
+      {
+       "w": "ibu",
+       "from": 1461,
+       "to": 1468
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "twist",
+   "from": 1485,
+   "to": 1746,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Dan pria yang membuat lomba ini? Meninggal sebelum lombanya dimulai.",
+     "score": 1.0,
+     "file": "out/voice/stork/twist_0.wav",
+     "wordsSec": [
+      [
+       "Dan",
+       0.0,
+       0.22
+      ],
+      [
+       "pria",
+       0.22,
+       0.52
+      ],
+      [
+       "yang",
+       0.52,
+       0.66
+      ],
+      [
+       "membuat",
+       0.66,
+       0.92
+      ],
+      [
+       "lomba",
+       0.92,
+       1.28
+      ],
+      [
+       "ini",
+       1.28,
+       1.46
+      ],
+      [
+       "meninggal",
+       2.08,
+       2.68
+      ],
+      [
+       "sebelum",
+       2.68,
+       3.02
+      ],
+      [
+       "lombanya",
+       3.02,
+       3.34
+      ],
+      [
+       "dimulai.",
+       3.34,
+       3.8
+      ]
+     ],
+     "from": 1485,
+     "to": 1604,
+     "words": [
+      {
+       "w": "Dan",
+       "from": 1485,
+       "to": 1491
+      },
+      {
+       "w": "pria",
+       "from": 1491,
+       "to": 1500
+      },
+      {
+       "w": "yang",
+       "from": 1500,
+       "to": 1505
+      },
+      {
+       "w": "membuat",
+       "from": 1505,
+       "to": 1512
+      },
+      {
+       "w": "lomba",
+       "from": 1512,
+       "to": 1523
+      },
+      {
+       "w": "ini",
+       "from": 1523,
+       "to": 1529
+      },
+      {
+       "w": "meninggal",
+       "from": 1547,
+       "to": 1565
+      },
+      {
+       "w": "sebelum",
+       "from": 1565,
+       "to": 1575
+      },
+      {
+       "w": "lombanya",
+       "from": 1575,
+       "to": 1585
+      },
+      {
+       "w": "dimulai.",
+       "from": 1585,
+       "to": 1599
+      }
+     ]
+    },
+    {
+     "style": "bisik",
+     "voice": "dodi",
+     "text": "Mungkin sekarang ia tertawa... dari kubur.",
+     "score": 1.0,
+     "file": "out/voice/stork/twist_1.wav",
+     "wordsSec": [
+      [
+       "Mungkin",
+       0.0,
+       0.32
+      ],
+      [
+       "sekarang",
+       0.32,
+       1.66
+      ],
+      [
+       "ia",
+       1.66,
+       2.18
+      ],
+      [
+       "tertawa",
+       2.18,
+       2.68
+      ],
+      [
+       "dari",
+       2.68,
+       3.36
+      ],
+      [
+       "Kubur",
+       3.36,
+       3.84
+      ]
+     ],
+     "from": 1612,
+     "to": 1732,
+     "words": [
+      {
+       "w": "Mungkin",
+       "from": 1612,
+       "to": 1622
+      },
+      {
+       "w": "sekarang",
+       "from": 1622,
+       "to": 1662
+      },
+      {
+       "w": "ia",
+       "from": 1662,
+       "to": 1677
+      },
+      {
+       "w": "tertawa",
+       "from": 1677,
+       "to": 1692
+      },
+      {
+       "w": "dari",
+       "from": 1692,
+       "to": 1713
+      },
+      {
+       "w": "Kubur",
+       "from": 1713,
+       "to": 1727
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
