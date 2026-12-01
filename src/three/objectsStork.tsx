@@ -91,3 +91,20 @@ export const CertStack: React.FC<{ s?: number; n?: number }> = ({ s = 1, n = 7 }
   const m = useMemo(() => std("#f2ecdc", { roughness: 0.95 }), []);
   return <group scale={s}>{Array.from({ length: n }).map((_, i) => <mesh key={i} geometry={g} material={m} position={[0.012 * Math.sin(i * 2.1), i * 0.013, 0.01 * Math.cos(i * 1.7)]} rotation={[0, 0.09 * Math.sin(i * 1.3), 0]} castShadow />)}</group>;
 };
+
+/** bayi tegak digendong (wajah ke +z): kepala berbonet di atas, badan terbedung kain berwarna */
+export const BabyUp: React.FC<{ s?: number; wrap?: string; cap?: string }> = ({ s = 1, wrap = "#f4c8d0", cap = "#f0a0b0" }) => {
+  const g = useMemo(() => ({ head: new THREE.SphereGeometry(0.12, 16, 12), body: new THREE.SphereGeometry(0.12, 14, 12), bonnet: new THREE.SphereGeometry(0.128, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2.1), eye: new THREE.SphereGeometry(0.014, 8, 8) }), []);
+  const m = useMemo(() => ({ skin: std("#f4d4b4"), wrap: std(wrap, { roughness: 1 }), cap: std(cap, { roughness: 1 }), eye: new THREE.MeshBasicMaterial({ color: "#2a1a10" }), cheek: std("#f08a80") }), [wrap, cap]);
+  return (
+    <group scale={s}>
+      <Inked geo={g.body} mat={m.wrap} pos={[0, -0.13, 0]} s={[1.05, 1.35, 1.0]} ink={0.1} />
+      <Inked geo={g.head} mat={m.skin} pos={[0, 0.1, 0.01]} ink={0.1} />
+      <mesh geometry={g.bonnet} material={m.cap} position={[0, 0.115, 0.0]} rotation={[0.25, 0, 0]} />
+      <mesh geometry={g.eye} material={m.eye} position={[-0.04, 0.1, 0.115]} />
+      <mesh geometry={g.eye} material={m.eye} position={[0.04, 0.1, 0.115]} />
+      <mesh geometry={g.eye} material={m.cheek} position={[-0.07, 0.06, 0.1]} scale={[1.6, 1, 0.5]} />
+      <mesh geometry={g.eye} material={m.cheek} position={[0.07, 0.06, 0.1]} scale={[1.6, 1, 0.5]} />
+    </group>
+  );
+};

@@ -9,7 +9,7 @@ import { Watermark } from "./Watermark";
 import { BlobParams } from "./three/drawBlob";
 import { BlobCard, BlobInHand, bSitFront, bJump, bWalkSide } from "./three/blobKit";
 import { life, pop, jumpArc, ease, clamp01 } from "./three/blobMotion";
-import { Baby, CertStack, Gavel, MoneyEnvelope, Pram, Scroll } from "./three/objectsStork";
+import { Baby, BabyUp, CertStack, Gavel, MoneyEnvelope, Pram, Scroll } from "./three/objectsStork";
 import { MILLAR, NOTARIS, PRIA_1, PRIA_2, PRIA_3, IBU_1, IBU_2, IBU_3, IBU_4, BU_SARI, HAKIM, ANAK_A, ANAK_B, ANAK_C } from "./SheetStork";
 
 const OX = { L1: 0, L2: 400, L3: 800, L4: 1200, L5: 1600 } as const;
@@ -175,7 +175,7 @@ export const SHOTS: Shot[] = [
       { p: { ...ANAK_A, ...bJump(), expr: "senang" }, at: [-2.4, -0.4, 0], h: H.anak }, { p: { ...ANAK_B, expr: "kaget", mouthOpen: 1, turn: 0.3 }, at: [1.6, 0.0, 0], h: H.anak }, { p: { ...ANAK_C, ...bWalkSide(0.3) }, at: [3.0, -1.0, 0], h: H.anak }] },
   { no: "3-4", ukuran: "CLOSE-UP ibu coret kalender · bayi di gendongan", gerak: "push-in cepat saat ia semangat", lat: "L3", preset: "akrab", gaya: dof(HANGAT, [0.4, 2.8, 2.4], 0.8, 3), pts: [[0, 1.2, 4.2, 10]],
     a: { p: [-0.6, -1.0, 1.9], l: [0.2, 2.4, 1.85], fov: 40, r: -2 }, b: { p: [-0.3, -0.9, 1.9], l: [0.3, 2.4, 1.85], fov: 40, r: -4 },
-    tok: [{ p: { ...IBU_3, expr: "senang", mouthOpen: 1, turn: 0.2, emote: "sparkle", emoteT: 0.6, armL: [-25, -60], armR: [-120, 0] }, at: [0.3, 2.4, 0], h: H.ibu3, item: { node: <Baby s={1.0} />, hand: "L", off: [0, 0, 0.05], rot: [0, Math.PI, 0] } }] },
+    tok: [{ p: { ...IBU_3, expr: "senang", mouthOpen: 1, turn: 0.2, emote: "sparkle", emoteT: 0.6, armL: [-25, -60], armR: [-120, 0] }, at: [0.3, 2.4, 0], h: H.ibu3, item: { node: <BabyUp s={1.3} cap="#a8c8e8" wrap="#cfe0f0" />, hand: "L", off: [0, 0, 0.05] } }] },
   // ===== 4 SIDANG
   { no: "4-1", ukuran: "SUDUT RENDAH hakim · berkuasa", gerak: "tilt naik + push-in saat palu diketuk", lat: "L4", preset: "tegang", gaya: dof(TEGANG, [0, 3.9, 2.8], 1.0, 3), pts: [[0, 1, 5.2, 12]],
     a: { p: [0.8, -1.4, 1.6], l: [0, 3.9, 2.9], fov: 44, r: 3 }, b: { p: [0.4, -0.4, 1.8], l: [0, 3.9, 3.0], fov: 38, r: 2 },
@@ -189,8 +189,8 @@ export const SHOTS: Shot[] = [
   // ===== 5 HASIL
   { no: "5-1", ukuran: "LEBAR empat ibu pemenang + anak (9 di tiap ibu)", gerak: "dolly maju, lalu cahaya jendela menyapu", lat: "L4", preset: "tegang", gaya: DALAM, pts: [[0, 1, 5.2, 14]],
     a: { p: [-0.6, -7.2, 2.8], l: [0, 0.0, 1.3], fov: 54, r: 0 }, b: { p: [0.1, -6.0, 2.5], l: [0, 0.0, 1.4], fov: 52, r: 1 },
-    tok: [{ p: { ...IBU_1, expr: "senang", turn: 0.2, armL: [-25, -60], armR: [25, 60] }, at: [-1.5, 0.0, 0], h: H.ibu1, item: { node: <Baby s={1.0} />, hand: "both", rot: [0, Math.PI, 0] } }, { p: { ...IBU_2, expr: "senang", turn: 0.15, armR: [140, 0] }, at: [-0.5, -0.6, 0], h: H.ibu2 },
-      { p: { ...IBU_3, expr: "senang", turn: -0.15, armL: [-25, -60], armR: [25, 60] }, at: [0.5, 0.0, 0], h: H.ibu3, item: { node: <Baby s={1.0} />, hand: "both", rot: [0, Math.PI, 0] } }, { p: { ...IBU_4, expr: "senang", turn: -0.2, armR: [140, 0] }, at: [1.5, -0.6, 0], h: H.ibu4 },
+    tok: [{ p: { ...IBU_1, expr: "senang", turn: 0.2, armL: [-25, -60], armR: [25, 60] }, at: [-1.5, 0.0, 0], h: H.ibu1, item: { node: <BabyUp s={1.3} />, hand: "both" } }, { p: { ...IBU_2, expr: "senang", turn: 0.15, armR: [140, 0] }, at: [-0.5, -0.6, 0], h: H.ibu2 },
+      { p: { ...IBU_3, expr: "senang", turn: -0.15, armL: [-25, -60], armR: [25, 60] }, at: [0.5, 0.0, 0], h: H.ibu3, item: { node: <BabyUp s={1.3} />, hand: "both" } }, { p: { ...IBU_4, expr: "senang", turn: -0.2, armR: [140, 0] }, at: [1.5, -0.6, 0], h: H.ibu4 },
       { p: { ...ANAK_A, expr: "senang" }, at: [-1.0, -1.6, 0], h: H.anak }, { p: { ...ANAK_B, expr: "senang" }, at: [0, -1.9, 0], h: H.anak }, { p: { ...ANAK_C, expr: "senang" }, at: [1.0, -1.6, 0], h: H.anak }] },
   { no: "5-2", ukuran: "INSERT empat amplop uang dibagi (grafis)", gerak: "amplop terbuka satu per satu, lembaran muncul", lat: "L4", preset: "tegang", gaya: TEGANG,
     a: { p: [0, -3, 1.5], l: [0, 1, 1.5], fov: 50 }, b: { p: [0, -3, 1.5], l: [0, 1, 1.5], fov: 50 }, tok: [], overlay: (end) => <AmplopInsert end={end} /> },
@@ -288,7 +288,8 @@ export const GerakStork: React.FC = () => {
   const F = si * SHOT_LEN + lf;
   const k = 0.5 - 0.5 * Math.cos(Math.PI * clamp01(lf / (SHOT_LEN - 1)));
   const ox = OX[s.lat];
-  const sh = s.no === "2-4" ? 1 : 0;
+  const hit = s.no === "4-1" ? Math.max(0, 1 - Math.abs(lf - 31) / 7) : 0;
+  const sh = s.no === "2-4" ? 1 : hit * 2.2;
   const jit = (n: number) => sh * (Math.sin(F * 1.7 + n) * 0.6 + Math.sin(F * 3.1 + n * 2) * 0.4);
   const c = { p: lerp3(s.a.p, s.b.p, k), l: lerp3(s.a.l, s.b.l, k), fov: lerp(s.a.fov, s.b.fov, k), r: lerp(s.a.r ?? 0, s.b.r ?? 0, k) };
   const cam: Cam = { pos: bl(c.p[0], c.p[1], c.p[2] + jit(2) * 0.03, ox), look: bl(c.l[0], c.l[1], c.l[2], ox), fov: c.fov, roll: c.r + jit(3) * 1.5 };
@@ -323,6 +324,7 @@ export const GerakStork: React.FC = () => {
           <CineGrade preset={s.preset} />
         </>
       )}
+      {hit > 0.15 && <Big t="DOK!" y={420} s={150} r={-6} />}
       <Watermark />
       <div style={{ position: "absolute", top: 36, left: 36, fontFamily: "Inter, sans-serif", color: "#fff", textShadow: "0 3px 8px #000", fontSize: 44, fontWeight: 900 }}>{s.no} · f{lf}</div>
     </AbsoluteFill>
