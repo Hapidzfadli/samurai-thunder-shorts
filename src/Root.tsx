@@ -76,6 +76,7 @@ import { SheetArchimedes } from "./SheetArchimedes";
 import { SheetTarantula } from "./SheetTarantula";
 import { SheetStork } from "./SheetStork";
 import { SheetKurir } from "./SheetKurir";
+import { Mercusuar, TOTAL_FRAMES_MERCUSUAR } from "./Mercusuar";
 import { Kurir, TOTAL_FRAMES_KU, PratinjauVideoKurir, KU_PICKS } from "./Kurir";
 import { StoryboardKurir, TOTAL_FRAMES_STORYBOARD_KU, GerakKurir, TOTAL_FRAMES_GERAK_KU } from "./StoryboardKurir";
 import { Stork, TOTAL_FRAMES_ST, PratinjauVideoStork, ST_PICKS } from "./Stork";
@@ -142,6 +143,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="GerakKurir" component={GerakKurir} durationInFrames={TOTAL_FRAMES_GERAK_KU} fps={30} width={1080} height={1920} />
       <Composition id="Kurir" component={Kurir} durationInFrames={TOTAL_FRAMES_KU} fps={30} width={1080} height={1920} defaultProps={{ withAudio: false }} />
       <Composition id="PratinjauVideoKurir" component={PratinjauVideoKurir} durationInFrames={KU_PICKS.length} fps={30} width={1080} height={1920} />
+      <Composition id="Mercusuar" component={Mercusuar} durationInFrames={TOTAL_FRAMES_MERCUSUAR} fps={30} width={1080} height={1920} defaultProps={{ withAudio: false }} />
       <Composition id="SheetKurir" component={SheetKurir} durationInFrames={1} fps={30} width={2400} height={1000} />
       <Composition id="SheetStork" component={SheetStork} durationInFrames={1} fps={30} width={2400} height={1700} />
       <Composition id="SheetTarantula" component={SheetTarantula} durationInFrames={1} fps={30} width={2400} height={1140} />
