@@ -56,7 +56,38 @@ import { Bandung, TOTAL_FRAMES_BANDUNG } from "./Bandung";
 import { SheetBandungKarakter, SheetBandungProperti } from "./SheetBandung";
 import { Kelelawar, TOTAL_FRAMES_KELELAWAR } from "./Kelelawar";
 import { Napoleon, TOTAL_FRAMES_NAPOLEON } from "./Napoleon";
+import { UjiSinema, TOTAL_FRAMES_UJI } from "./UjiSinema";
+import { UjiKejar, TOTAL_FRAMES_KEJAR } from "./UjiKejar";
 import { SheetNapoleonKarakter, SheetNapoleonEkspresi } from "./SheetNapoleon";
+import { RedChief, TOTAL_FRAMES_REDCHIEF } from "./RedChief";
+import { UjiAksiRedChief, TOTAL_FRAMES_UJI_RC } from "./UjiAksiRedChief";
+import { PratinjauRedChief, TOTAL_FRAMES_PRATINJAU_RC } from "./PratinjauRedChief";
+import { PratinjauEureka, TOTAL_FRAMES_PRATINJAU_EU } from "./PratinjauEureka";
+import { PratinjauTarantula, TOTAL_FRAMES_PRATINJAU_TA } from "./PratinjauTarantula";
+import { StoryboardTarantula, TOTAL_FRAMES_STORYBOARD_TA } from "./StoryboardTarantula";
+import { Tarantula, TOTAL_FRAMES_TA, PratinjauVideoTarantula, TA_PICKS } from "./Tarantula";
+import { UjiGerakEureka, TOTAL_UJI_GERAK } from "./UjiGerakEureka";
+import { Eureka, TOTAL_FRAMES_EU } from "./Eureka";
+import { PratinjauTerowongan, TOTAL_FRAMES_PRATINJAU_T } from "./PratinjauTerowongan";
+import { Terowongan, TOTAL_FRAMES_TEROWONGAN } from "./Terowongan";
+import { UjiAksiTerowongan, TOTAL_FRAMES_UJI_AKSI } from "./UjiAksiTerowongan";
+import { SheetBentukTubuh } from "./SheetBentukTubuh";
+import { SheetArchimedes } from "./SheetArchimedes";
+import { SheetTarantula } from "./SheetTarantula";
+import { SheetStork } from "./SheetStork";
+import { SheetKurir } from "./SheetKurir";
+import { SheetToon } from "./SheetToon";
+import { SheetRef } from "./SheetRef";
+import { Mercusuar, TOTAL_FRAMES_MERCUSUAR } from "./Mercusuar";
+import { Kurir, TOTAL_FRAMES_KU, PratinjauVideoKurir, KU_PICKS } from "./Kurir";
+import { StoryboardKurir, StoryboardKurirToon, TOTAL_FRAMES_STORYBOARD_KU, GerakKurir, TOTAL_FRAMES_GERAK_KU } from "./StoryboardKurir";
+import { Stork, TOTAL_FRAMES_ST, PratinjauVideoStork, ST_PICKS } from "./Stork";
+import { StoryboardStork, TOTAL_FRAMES_STORYBOARD_ST, GerakStork, TOTAL_FRAMES_GERAK_ST } from "./StoryboardStork";
+import { UjiLucu, TOTAL_UJI_LUCU } from "./UjiLucu";
+import { SheetWajah } from "./SheetWajah";
+import { SheetPoseBlob } from "./SheetPoseBlob";
+import { SheetRedChiefKarakter, SheetRedChiefEkspresi, SheetRedChiefLatar } from "./SheetRedChief";
+import { SheetTerowonganKarakter, SheetTerowonganEkspresi, SheetTerowonganLatar, SheetTerowonganPose } from "./SheetTerowongan";
 import { SheetKelelawarKarakter, SheetKelelawarEkspresi, SheetKelelawarProperti } from "./SheetKelelawar";
 import { Mie, TOTAL_FRAMES_MIE } from "./Mie";
 import { SheetMieKarakter, SheetMieProperti } from "./SheetMie";
@@ -88,6 +119,48 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="CharacterShowcase" component={CharacterShowcase} durationInFrames={CHARACTER_PRESETS.length} fps={30} width={1920} height={1080} />
       <Composition id="Kelelawar" component={Kelelawar} durationInFrames={TOTAL_FRAMES_KELELAWAR} fps={30} width={1080} height={1920} defaultProps={{ withAudio: false }} />
       <Composition id="Napoleon" component={Napoleon} durationInFrames={TOTAL_FRAMES_NAPOLEON} fps={30} width={1080} height={1920} defaultProps={{ withAudio: false }} />
+      <Composition id="UjiSinema" component={UjiSinema} durationInFrames={TOTAL_FRAMES_UJI} fps={30} width={1080} height={1920} />
+      <Composition id="UjiKejar" component={UjiKejar} durationInFrames={TOTAL_FRAMES_KEJAR} fps={30} width={1080} height={1920} />
+      <Composition id="Terowongan" component={Terowongan} durationInFrames={TOTAL_FRAMES_TEROWONGAN} fps={30} width={1080} height={1920} defaultProps={{ withAudio: false }} />
+      <Composition id="UjiAksiTerowongan" component={UjiAksiTerowongan} durationInFrames={TOTAL_FRAMES_UJI_AKSI} fps={30} width={1080} height={1920} />
+      <Composition id="RedChief" component={RedChief} durationInFrames={TOTAL_FRAMES_REDCHIEF} fps={30} width={1080} height={1920} defaultProps={{ withAudio: false }} />
+      <Composition id="UjiAksiRedChief" component={UjiAksiRedChief} durationInFrames={TOTAL_FRAMES_UJI_RC} fps={30} width={1080} height={1920} />
+      <Composition id="Eureka" component={Eureka} durationInFrames={TOTAL_FRAMES_EU} fps={30} width={1080} height={1920} defaultProps={{ withAudio: false }} />
+      <Composition id="UjiGerakEureka" component={UjiGerakEureka} durationInFrames={TOTAL_UJI_GERAK} fps={30} width={1080} height={1920} />
+      <Composition id="PratinjauTarantula" component={PratinjauTarantula} durationInFrames={TOTAL_FRAMES_PRATINJAU_TA} fps={30} width={1080} height={1920} />
+      <Composition id="StoryboardTarantula" component={StoryboardTarantula} durationInFrames={TOTAL_FRAMES_STORYBOARD_TA} fps={30} width={1080} height={1920} />
+      <Composition id="Tarantula" component={Tarantula} durationInFrames={TOTAL_FRAMES_TA} fps={30} width={1080} height={1920} defaultProps={{ withAudio: false }} />
+      <Composition id="PratinjauVideoTarantula" component={PratinjauVideoTarantula} durationInFrames={TA_PICKS.length} fps={30} width={1080} height={1920} />
+      <Composition id="PratinjauEureka" component={PratinjauEureka} durationInFrames={TOTAL_FRAMES_PRATINJAU_EU} fps={30} width={1080} height={1920} />
+      <Composition id="PratinjauRedChief" component={PratinjauRedChief} durationInFrames={TOTAL_FRAMES_PRATINJAU_RC} fps={30} width={1080} height={1920} />
+      <Composition id="PratinjauTerowongan" component={PratinjauTerowongan} durationInFrames={TOTAL_FRAMES_PRATINJAU_T} fps={30} width={1080} height={1920} />
+      <Composition id="SheetPoseBlob" component={SheetPoseBlob} durationInFrames={1} fps={30} width={1980} height={1120} />
+      <Composition id="SheetWajah" component={SheetWajah} durationInFrames={1} fps={30} width={1780} height={1380} />
+      <Composition id="UjiLucu" component={UjiLucu} durationInFrames={TOTAL_UJI_LUCU} fps={30} width={1080} height={1920} />
+      <Composition id="StoryboardStork" component={StoryboardStork} durationInFrames={TOTAL_FRAMES_STORYBOARD_ST} fps={30} width={1080} height={1920} />
+      <Composition id="GerakStork" component={GerakStork} durationInFrames={TOTAL_FRAMES_GERAK_ST} fps={30} width={1080} height={1920} />
+      <Composition id="Stork" component={Stork} durationInFrames={TOTAL_FRAMES_ST} fps={30} width={1080} height={1920} defaultProps={{ withAudio: false }} />
+      <Composition id="PratinjauVideoStork" component={PratinjauVideoStork} durationInFrames={ST_PICKS.length} fps={30} width={1080} height={1920} />
+      <Composition id="StoryboardKurir" component={StoryboardKurir} durationInFrames={TOTAL_FRAMES_STORYBOARD_KU} fps={30} width={1080} height={1920} />
+      <Composition id="GerakKurir" component={GerakKurir} durationInFrames={TOTAL_FRAMES_GERAK_KU} fps={30} width={1080} height={1920} />
+      <Composition id="Kurir" component={Kurir} durationInFrames={TOTAL_FRAMES_KU} fps={30} width={1080} height={1920} defaultProps={{ withAudio: false }} />
+      <Composition id="PratinjauVideoKurir" component={PratinjauVideoKurir} durationInFrames={KU_PICKS.length} fps={30} width={1080} height={1920} />
+      <Composition id="Mercusuar" component={Mercusuar} durationInFrames={TOTAL_FRAMES_MERCUSUAR} fps={30} width={1080} height={1920} defaultProps={{ withAudio: false }} />
+      <Composition id="SheetRef" component={SheetRef} durationInFrames={1} fps={30} width={2400} height={1450} />
+      <Composition id="SheetToon" component={SheetToon} durationInFrames={1} fps={30} width={2400} height={1250} />
+      <Composition id="StoryboardKurirToon" component={StoryboardKurirToon} durationInFrames={TOTAL_FRAMES_STORYBOARD_KU} fps={30} width={1080} height={1920} />
+      <Composition id="SheetKurir" component={SheetKurir} durationInFrames={1} fps={30} width={2400} height={1000} />
+      <Composition id="SheetStork" component={SheetStork} durationInFrames={1} fps={30} width={2400} height={1700} />
+      <Composition id="SheetTarantula" component={SheetTarantula} durationInFrames={1} fps={30} width={2400} height={1140} />
+      <Composition id="SheetArchimedes" component={SheetArchimedes} durationInFrames={1} fps={30} width={2400} height={1120} />
+      <Composition id="SheetBentukTubuh" component={SheetBentukTubuh} durationInFrames={1} fps={30} width={2400} height={1100} />
+      <Composition id="SheetRedChiefKarakter" component={SheetRedChiefKarakter} durationInFrames={1} fps={30} width={2000} height={1150} />
+      <Composition id="SheetRedChiefEkspresi" component={SheetRedChiefEkspresi} durationInFrames={1} fps={30} width={2000} height={1150} />
+      <Composition id="SheetRedChiefLatar" component={SheetRedChiefLatar} durationInFrames={1} fps={30} width={2000} height={860} />
+      <Composition id="SheetTerowonganPose" component={SheetTerowonganPose} durationInFrames={1} fps={30} width={2000} height={1500} />
+      <Composition id="SheetTerowonganKarakter" component={SheetTerowonganKarakter} durationInFrames={1} fps={30} width={2000} height={1150} />
+      <Composition id="SheetTerowonganEkspresi" component={SheetTerowonganEkspresi} durationInFrames={1} fps={30} width={2000} height={1150} />
+      <Composition id="SheetTerowonganLatar" component={SheetTerowonganLatar} durationInFrames={1} fps={30} width={2000} height={1440} />
       <Composition id="SheetNapoleonKarakter" component={SheetNapoleonKarakter} durationInFrames={1} fps={30} width={2000} height={1150} />
       <Composition id="SheetNapoleonEkspresi" component={SheetNapoleonEkspresi} durationInFrames={1} fps={30} width={2000} height={1150} />
       <Composition id="SheetKelelawarKarakter" component={SheetKelelawarKarakter} durationInFrames={1} fps={30} width={2000} height={1150} />
