@@ -219,9 +219,9 @@ const SAMPLE = [0, 10, 20, 30, 40, 50, 59];
 export const TOTAL_FRAMES_GERAK_KU = SHOTS.length * SAMPLE.length;
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 const lerp3 = (a: V3, b: V3, k: number): V3 => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
-type Anim = { toks: { p: BlobParams; at: V3 }[]; fx: React.ReactNode; flag?: boolean };
-const animShot = (no: string, s: Shot, lf: number, F: number, ox: number): Anim => {
-  const t = lf / (SHOT_LEN - 1), e = ease(t);
+export type Anim = { toks: { p: BlobParams; at: V3 }[]; fx: React.ReactNode; flag?: boolean };
+export const animShot = (no: string, s: Shot, lf: number, F: number, ox: number): Anim => {
+  const t = clamp01(lf / (SHOT_LEN - 1)), e = ease(t);
   const toks = s.tok.map((tk, i) => ({ p: { ...tk.p, ...life(F, (tk.p.seed ?? 1) + i) } as BlobParams, at: tk.at as V3 }));
   let fx: React.ReactNode = s.fx?.(ox);
   const dani = toks[0];
