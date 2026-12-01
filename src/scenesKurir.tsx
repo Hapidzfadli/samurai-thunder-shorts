@@ -110,12 +110,17 @@ const Label: React.FC<{ text: string; f: number; at: number; y?: number; color?:
 const planHook = (): { plan: Plan[]; extra: (f: number, no: string) => React.ReactNode } => {
   const d = D("hook"), L0 = LINES.hook[0], L1 = LINES.hook[1];
   const t1 = Math.round(L0.from + (L0.to - L0.from) * 0.55), t2 = Math.max(t1 + 40, L0.to + 2), t3 = Math.max(t2 + 40, L1.to + 8);
-  return { plan: [{ no: "1-1", to: t1, off: 12 }, { no: "1-2", to: t2 }, { no: "1-3", to: t3, talk: [[0, "hook", 1]] }, { no: "1-4", to: d }], extra: (f) => <TitleHook f={f} to={t3} /> };
+  return { plan: [{ no: "1-1", to: t1, off: 12 }, { no: "1-2", to: t2 }, { no: "1-3", to: t3, talk: [[0, "hook", 1]] }, { no: "1-4", to: d }], extra: (f) => <TitleHook f={f} to={Math.min(t3, 90)} /> };
 };
 const planGang = (): { plan: Plan[]; extra: (f: number, no: string) => React.ReactNode } => {
   const d = D("gang"), L1 = LINES.gang[1];
-  const t1 = Math.max(40, EV["gang.anjing"] - 6), t2 = Math.max(t1 + 40, L1.to + 4), t3 = Math.max(t2 + 50, EV["gang.celana"] - 2);
-  return { plan: [{ no: "2-1", to: t1 }, { no: "2-2", to: t2, talk: [] }, { no: "2-3", to: t3 }, { no: "2-4", to: d, end: 10 }], extra: () => null };
+  const t1 = Math.max(40, EV["gang.anjing"] - 6), t2 = Math.max(t1 + 40, Math.min(EV["gang.tersinggung"] + 20, L1.from - 4)), t3 = Math.max(t2 + 30, L1.to + 4), t4 = Math.max(t3 + 50, EV["gang.celana"] - 2);
+  return {
+    plan: [{ no: "2-1", to: t1 }, { no: "2-2", to: t2, talk: [] },
+      { no: "2-3", to: t3, cam: { a: { p: [-3.0, -6.5, 1.6], l: [0.8, 3.0, 1.2], fov: 46, r: 0 }, b: { p: [-1.5, -6.5, 1.6], l: [1.6, 3.0, 1.2], fov: 44, r: 0 } } },
+      { no: "2-3", to: t4, off: 22 }, { no: "2-4", to: d, end: 10 }],
+    extra: () => null,
+  };
 };
 const planPasar = (): { plan: Plan[]; extra: (f: number, no: string) => React.ReactNode } => {
   const d = D("pasar"), L1 = LINES.pasar[1], L2 = LINES.pasar[2];
@@ -138,16 +143,16 @@ const planKolam = (): { plan: Plan[]; extra: (f: number, no: string) => React.Re
 };
 const planTeras = (): { plan: Plan[]; extra: (f: number, no: string) => React.ReactNode } => {
   const d = D("teras"), L1 = LINES.teras[1];
-  const t1 = Math.max(70, L1.from - 4), t2 = Math.max(t1 + 40, EV["ter.nasi"] - 6);
+  const t1 = Math.max(70, L1.from - 4), t2 = Math.max(t1 + 40, Math.min(t1 + 62, EV["ter.nasi"] - 6));
   return {
-    plan: [{ no: "5-1", to: t1, talk: [] }, { no: "5-2", to: t2, end: 40 }, { no: "5-3", to: d, talk: [[0, "teras", 1]] }],
+    plan: [{ no: "5-1", to: t1, talk: [] }, { no: "5-2", to: t2, end: 16 }, { no: "5-3", to: d, talk: [[0, "teras", 1]] }],
     extra: (f, no) => (no === "5-3" ? <Label text="⭐⭐⭐⭐⭐" f={f} at={EV["ter.bintang"]} y={430} dur={46} size={110} /> : null),
   };
 };
 const planTwist = (): { plan: Plan[]; extra: (f: number, no: string) => React.ReactNode } => {
-  const d = D("twist");
+  const d = D("twist"), L1t = LINES.twist[1];
   return {
-    plan: [{ no: "5-4", to: d, off: 0 }],
+    plan: [{ no: "5-4", to: Math.max(60, L1t.from - 4), off: 0 }, { no: "1-3", to: d, talk: [[0, "twist", 1]] }],
     extra: (f) => <div style={{ position: "absolute", bottom: 130, left: 40, right: 40, textAlign: "center", fontFamily: "Inter, sans-serif", fontWeight: 700, fontSize: 28, color: "#fff", opacity: f > 20 ? 0.9 : 0, textShadow: "0 2px 6px #000" }}>Cerita fiksi · semua tokoh karangan</div>,
   };
 };
