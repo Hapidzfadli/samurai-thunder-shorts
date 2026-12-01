@@ -343,3 +343,7 @@ export const GerakKurir: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+/** komposisi uji: storyboard Kurir dengan tokoh bergaya Toon Boom */
+import { toonMode } from "./three/drawBlob";
+export const StoryboardKurirToon: React.FC = () => { toonMode.on = true; return <StoryboardKurir />; };

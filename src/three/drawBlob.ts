@@ -65,6 +65,9 @@ export type BlobParams = {
   emoteT?: number; // 0..1 umur/animasi tanda emosi
   viseme?: "A" | "E" | "O" | "U" | "M"; // bentuk mulut bicara
   hairSway?: number; // derajat ayunan kuncir/sanggul (gerak susulan)
+  toon?: boolean; // gaya "Toon Boom": lengan/kaki bervolume, tangan berjari, bayangan cel, sorot, garis tepi tebal-tipis
+  boil?: number; // nomor frame untuk garis bergetar halus (line boil) saat toon
+  _inToon?: boolean;
 };
 
 const INK = "#3a2518";
@@ -792,8 +795,104 @@ function noodle(c: CanvasRenderingContext2D, a: V2, m: V2, b: V2, w: number) {
   c.restore();
 }
 
+/* ================================================================== GAYA TOON BOOM */
+/** tabung lengan/kaki berujung meruncing mengikuti lengkung noodle; w0 = tebal pangkal, w1 = ujung */
+function toonTube(c: CanvasRenderingContext2D, a: V2, m: V2, b: V2, w0: number, w1: number, fill: string, ink = 5) {
+  const cx = m[0] * 2 - (a[0] + b[0]) / 2, cy = m[1] * 2 - (a[1] + b[1]) / 2;
+  const L: V2[] = [], Rr: V2[] = [];
+  const N = 18;
+  for (let i = 0; i <= N; i++) {
+    const t = i / N, u = 1 - t;
+    const x = u * u * a[0] + 2 * u * t * cx + t * t * b[0], y = u * u * a[1] + 2 * u * t * cy + t * t * b[1];
+    const dx = 2 * u * (cx - a[0]) + 2 * t * (b[0] - cx), dy = 2 * u * (cy - a[1]) + 2 * t * (b[1] - cy);
+    const d = Math.hypot(dx, dy) || 1;
+    const nx = -dy / d, ny = dx / d;
+    const w = (w0 + (w1 - w0) * t) / 2 * (1 + 0.1 * Math.sin(t * Math.PI));
+    L.push([x + nx * w, y + ny * w]);
+    Rr.push([x - nx * w, y - ny * w]);
+  }
+  const path = new Path2D();
+  path.moveTo(L[0][0], L[0][1]);
+  L.forEach((q) => path.lineTo(q[0], q[1]));
+  for (let i = N; i >= 0; i--) path.lineTo(Rr[i][0], Rr[i][1]);
+  path.closePath();
+  for (const e of [a, b]) path.ellipse(e[0], e[1], (e === a ? w0 : w1) / 2, (e === a ? w0 : w1) / 2, 0, 0, Math.PI * 2);
+  c.fillStyle = fill;
+  c.fill(path);
+  c.save();
+  c.lineJoin = "round";
+  c.strokeStyle = INK;
+  c.lineWidth = ink;
+  c.stroke(path);
+  c.restore();
+}
+
+/** tangan berjari (telapak + ibu jari + tiga jari) */
+function toonHand(c: CanvasRenderingContext2D, h: V2, ang: number, fill: string, s = 1) {
+  c.save();
+  c.translate(h[0], h[1]);
+  c.rotate(ang);
+  const path = new Path2D();
+  path.ellipse(0, 4 * s, 17 * s, 16 * s, 0, 0, Math.PI * 2);
+  path.ellipse(15 * s, -3 * s, 8 * s, 6 * s, 0.5, 0, Math.PI * 2);
+  for (let i = 0; i < 3; i++) path.ellipse((-9 + i * 9) * s, 17 * s, 5 * s, 9 * s, (i - 1) * 0.12, 0, Math.PI * 2);
+  c.fillStyle = fill;
+  c.fill(path);
+  c.strokeStyle = INK;
+  c.lineWidth = 4;
+  c.lineJoin = "round";
+  c.stroke(path);
+  c.restore();
+}
+
+/** pasca-proses toon: bayangan cel dua-nada, sorot tepi, sorot kilap di kepala, garis tepi luar tebal-tipis (boil) */
+function toonFinish(c: CanvasRenderingContext2D, src: HTMLCanvasElement, p: BlobParams) {
+  const W = src.width, H = src.height;
+  const mk = () => { const k = document.createElement("canvas"); k.width = W; k.height = H; return k; };
+  const lit = mk(); const lc = lit.getContext("2d")!;
+  lc.drawImage(src, 0, 0);
+  const crescent = (dx: number, dy: number, color: string, alpha: number) => {
+    const m = mk(); const mc = m.getContext("2d")!;
+    mc.drawImage(src, 0, 0);
+    mc.globalCompositeOperation = "destination-out";
+    mc.drawImage(src, dx, dy);
+    mc.globalCompositeOperation = "source-in";
+    mc.fillStyle = color; mc.fillRect(0, 0, W, H);
+    lc.save(); lc.globalCompositeOperation = "source-atop"; lc.globalAlpha = alpha; lc.drawImage(m, 0, 0); lc.restore();
+  };
+  crescent(-18, -14, "#3a1f4a", 0.4); // bayangan cel (kanan-bawah)
+  crescent(9, 8, "#fff2d8", 0.28);     // sorot tepi (kiri-atas)
+  const Lo = blobLayout(p);
+  // sorot kilap di kepala
+  lc.save(); lc.globalCompositeOperation = "source-atop";
+  lc.translate(0, Lo.dy);
+  lc.fillStyle = "rgba(255,255,255,0.55)";
+  lc.beginPath(); lc.ellipse(Lo.headC[0] - Lo.sh.headW * 0.22, Lo.headC[1] - Lo.sh.headH * 0.26, Lo.sh.headW * 0.1, Lo.sh.headH * 0.05, -0.6, 0, Math.PI * 2); lc.fill();
+  lc.restore();
+  // garis tepi luar (dilatasi siluet) lebih tebal di sisi bayangan; boil = goyangan kecil per frame
+  const ink = mk(); const ic = ink.getContext("2d")!;
+  ic.drawImage(src, 0, 0); ic.globalCompositeOperation = "source-in"; ic.fillStyle = "#2a160f"; ic.fillRect(0, 0, W, H);
+  const f = p.boil ?? 0;
+  for (let i = 0; i < 28; i++) {
+    const th = (i / 28) * Math.PI * 2;
+    const r = 4.2 + 3.0 * Math.max(0, Math.cos(th - 0.8)) + 0.7 * Math.sin(th * 3 + f * 1.7);
+    c.drawImage(ink, Math.cos(th) * r, Math.sin(th) * r);
+  }
+  c.drawImage(lit, 0, 0);
+}
+
 /** gambar tokoh lengkap ke kanvas 600x1000 (kaki menapak di y = 975) */
-export function drawBlob(c: CanvasRenderingContext2D, p: BlobParams) {
+/** saklar global gaya Toon Boom (untuk komposisi uji/ video yang ingin memakainya tanpa mengubah param tiap tokoh) */
+export const toonMode = { on: false };
+const TOON_SKINS = ["#f2c9a0", "#e8b890", "#d4a070", "#f4d2b0", "#c98f5f", "#ecc8a8"];
+export function drawBlob(c: CanvasRenderingContext2D, p0: BlobParams) {
+  const p: BlobParams = toonMode.on && p0.toon === undefined && !p0._inToon ? { ...p0, toon: true, skin: p0.skin ?? TOON_SKINS[(p0.seed ?? 1) % TOON_SKINS.length] } : p0;
+  if (p.toon && !p._inToon && typeof document !== "undefined") {
+    const off = document.createElement("canvas"); off.width = 600; off.height = 1000;
+    drawBlob(off.getContext("2d")!, { ...p, _inToon: true });
+    toonFinish(c, off, p);
+    return;
+  }
   const Lo = blobLayout(p);
   const { sh, view, cx, bodyTop, bodyBot, BW, O, pitch } = Lo;
   const seed = p.seed ?? 1;
@@ -811,6 +910,15 @@ export function drawBlob(c: CanvasRenderingContext2D, p: BlobParams) {
   }
 
   const drawLeg = (l: (typeof Lo.legs)[number]) => {
+    if (p.toon) {
+      toonTube(c, l.hip, l.knee, l.foot, 40, 28, p.pants ?? p.shirt ?? "#3a4a6a", 4.5);
+      const sx = l.foot[0] + (view === "side" ? 12 : l.s * 10);
+      const sole = new Path2D(); sole.ellipse(sx, l.foot[1] + 8, view === "side" ? 36 : 30, 14, 0, 0, Math.PI * 2);
+      c.fillStyle = "#f2eee4"; c.fill(sole); c.strokeStyle = INK; c.lineWidth = 4; c.stroke(sole);
+      const upper = new Path2D(); upper.ellipse(sx, l.foot[1] - 1, view === "side" ? 31 : 25, 15, 0, 0, Math.PI * 2);
+      c.fillStyle = shoes; c.fill(upper); c.stroke(upper);
+      return;
+    }
     noodle(c, l.hip, l.knee, l.foot, lw);
     const shoe = new Path2D();
     const fx = l.foot[0] + (view === "side" ? 14 : view === "back" ? l.s * 8 : l.s * 12);
@@ -836,6 +944,13 @@ export function drawBlob(c: CanvasRenderingContext2D, p: BlobParams) {
     }
   };
   const drawArm = (a: (typeof Lo.arms)[number]) => {
+    if (p.toon) {
+      const dir = Math.atan2(a.hand[1] - a.elbow[1], a.hand[0] - a.elbow[0]) - Math.PI / 2;
+      toonTube(c, a.sho, [(a.sho[0] + a.elbow[0]) / 2, (a.sho[1] + a.elbow[1]) / 2], a.elbow, 30, 25, p.shirt ?? "#e8c070", 4.5);
+      toonTube(c, a.elbow, [(a.elbow[0] + a.hand[0]) / 2, (a.elbow[1] + a.hand[1]) / 2], a.hand, 25, 19, p.shirt ?? "#e8c070", 4.5);
+      toonHand(c, a.hand, dir, p.gloves ?? p.skin ?? "#f2c9a0", 1.15);
+      return;
+    }
     noodle(c, a.sho, a.elbow, a.hand, 8);
     const hand = new Path2D();
     hand.ellipse(a.hand[0], a.hand[1], 13, 15, 0, 0, Math.PI * 2);
