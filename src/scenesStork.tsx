@@ -303,7 +303,7 @@ const shotsLomba = (): Shot[] => {
       },
       fx: (f, ox) => at(2.4, 2.8, 0.2 + 0.03 * Math.sin(f * 0.3), ox, <Baby s={1.6} sleep={0} />) },
     { to: d, lat: "L3", preset: "akrab", gaya: dof(HANGAT, [0.4, 2.8, 2.4], 0.8, 3), pts: [[0, 1.2, 4.2, 10]], a: { p: [-0.6, -1.0, 1.9], l: [0.2, 2.4, 1.85], fov: 40, r: -2 }, b: { p: [-0.3, -0.9, 1.9], l: [0.3, 2.4, 1.85], fov: 40, r: -4 },
-      actors: (f) => [{ p: { ...IBU_3, ...life(f, 22), expr: "senang", mouthOpen: 1, viseme: talk("lomba", 2, f), turn: 0.2, emote: "sparkle", emoteT: 0.6, armL: [-25, -60], armR: [-120 + 25 * Math.sin(f * 0.6), 0] }, at: [0.3, 2.4, 0], h: H.ibu3,
+      actors: (f) => [{ p: { ...IBU_3, ...life(f, 22), expr: "senang", mouthOpen: 1, viseme: talk("lomba", f >= LINES.lomba[3].from - 2 ? 3 : 2, f), turn: 0.2, emote: "sparkle", emoteT: 0.6, armL: [-25, -60], armR: [-120 + 25 * Math.sin(f * 0.6), 0] }, at: [0.3, 2.4, 0], h: H.ibu3,
         item: { node: <BabyUp s={1.3} cap="#a8c8e8" wrap="#cfe0f0" />, hand: "L", off: [0, 0, 0.05] } }],
       overlay: (f) => <Label text="ANAK KE-9!" f={f} at={kes} y={400} color="#ffd23f" /> },
   ];
@@ -327,7 +327,7 @@ const shotsSidang = (): Shot[] => {
       overlay: (f) => <Label text="DOK!" f={f} at={hit + 1} y={420} color="#ffd23f" size={150} /> },
     { to: t2, lat: "L4", preset: "tegang", gaya: TEGANG, a: { p: [0, -3, 1.5], l: [0, 1, 1.5], fov: 50 }, b: { p: [0, -3, 1.5], l: [0, 1, 1.5], fov: 50 }, flat: (f) => <StempelInsert f={f} len={t2 - t1} hit={[gugur + 6 - t1, gugur + 20 - t1, L1.from + 12 - t1]} /> },
     { to: d, lat: "L4", preset: "tegang", gaya: TEGANG, pts: [[0, 1, 5.2, 12]], a: { p: [3.2, -5.4, 4.6], l: [0.4, -1.2, 0.9], fov: 46, r: -3 }, b: { p: [2.2, -4.2, 3.4], l: [0.4, -1.2, 1.0], fov: 44, r: -3 },
-      actors: (f) => [{ p: { ...BU_SARI, ...life(f, 32), expr: "marah", mouthOpen: 1, viseme: talk("sidang", 2, f), emote: "anger", emoteT: (f - L2.from) / 18, armL: [-150, 0], armR: [150 + 12 * Math.sin(f * 0.7), 0], squash: pop(f, EV["sid.sepuluh"]) }, at: [0.4, -1.2, 0], h: H.sari,
+      actors: (f) => [{ p: { ...BU_SARI, ...life(f, 32), ...(f >= LINES.sidang[3].from - 4 ? { expr: "sedih" as const, emote: "dizzy" as const, emoteT: (f - LINES.sidang[3].from) / 20, armL: [-15, -20], armR: [15, 20], headTilt: 10, squash: 0.06 } : { expr: "marah" as const, mouthOpen: 1, viseme: talk("sidang", 2, f), emote: "anger" as const, emoteT: (f - L2.from) / 18, armL: [-150, 0] as [number, number], armR: [150 + 12 * Math.sin(f * 0.7), 0] as [number, number], squash: pop(f, EV["sid.sepuluh"]) }) }, at: [0.4, -1.2, 0], h: H.sari,
         item: { node: <CertStack s={0.7} n={3} />, hand: "L" } },
         { p: { ...HAKIM, view: "back", expr: "datar" }, at: [0, 3.9, 1.35], h: H.hakim }] },
   ];

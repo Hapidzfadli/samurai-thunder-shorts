@@ -45,8 +45,8 @@ OUT_MP3 = ROOT / "public" / "audio" / "stork_master.mp3"
 SCENE_CFG = {
     "hook": dict(pre=0.00, post=0.25, gaps=[0.0, 0.25]),
     "wasiat": dict(pre=0.10, post=0.25, gaps=[0.0, 0.25, 0.25, 0.25]),
-    "lomba": dict(pre=0.10, post=0.25, gaps=[0.0, 0.25, 0.25]),
-    "sidang": dict(pre=0.10, post=0.25, gaps=[0.0, 0.20, 0.25]),
+    "lomba": dict(pre=0.10, post=0.25, gaps=[0.0, 0.25, 0.25, 0.20]),
+    "sidang": dict(pre=0.10, post=0.25, gaps=[0.0, 0.20, 0.25, 0.25]),
     "hasil": dict(pre=0.10, post=0.30, gaps=[0.0, 0.25]),
     "twist": dict(pre=0.15, post=0.55, gaps=[0.0, 0.35]),
 }
