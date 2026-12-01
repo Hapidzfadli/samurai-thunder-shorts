@@ -1,0 +1,1561 @@
+{
+ "fps": 30,
+ "totalFrames": 1818,
+ "scenes": [
+  {
+   "scene": "hook",
+   "from": 8,
+   "to": 290,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Kurir ini cuma punya satu paket terakhir... dan paketnya kabur duluan.",
+     "score": 1.0,
+     "file": "out/voice/kurir/hook_0.wav",
+     "wordsSec": [
+      [
+       "Kurir",
+       0.0,
+       0.4
+      ],
+      [
+       "ini",
+       0.4,
+       0.64
+      ],
+      [
+       "cuma",
+       0.64,
+       0.84
+      ],
+      [
+       "punya",
+       0.84,
+       1.1
+      ],
+      [
+       "satu",
+       1.1,
+       1.3
+      ],
+      [
+       "paket",
+       1.3,
+       1.66
+      ],
+      [
+       "terakhir",
+       1.66,
+       2.22
+      ],
+      [
+       "dan",
+       2.22,
+       2.62
+      ],
+      [
+       "paketnya",
+       2.62,
+       3.16
+      ],
+      [
+       "kabur",
+       3.16,
+       3.46
+      ],
+      [
+       "duluan.",
+       3.46,
+       3.76
+      ]
+     ],
+     "from": 8,
+     "to": 128,
+     "words": [
+      {
+       "w": "Kurir",
+       "from": 8,
+       "to": 20
+      },
+      {
+       "w": "ini",
+       "from": 20,
+       "to": 27
+      },
+      {
+       "w": "cuma",
+       "from": 27,
+       "to": 33
+      },
+      {
+       "w": "punya",
+       "from": 33,
+       "to": 40
+      },
+      {
+       "w": "satu",
+       "from": 40,
+       "to": 46
+      },
+      {
+       "w": "paket",
+       "from": 46,
+       "to": 57
+      },
+      {
+       "w": "terakhir",
+       "from": 57,
+       "to": 74
+      },
+      {
+       "w": "dan",
+       "from": 74,
+       "to": 86
+      },
+      {
+       "w": "paketnya",
+       "from": 86,
+       "to": 102
+      },
+      {
+       "w": "kabur",
+       "from": 102,
+       "to": 111
+      },
+      {
+       "w": "duluan.",
+       "from": 111,
+       "to": 120
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Paket! Tungguuu!",
+     "score": 0.917,
+     "file": "out/voice/kurir/hook_1.wav",
+     "wordsSec": [
+      [
+       "Paket",
+       0.0,
+       0.4
+      ],
+      [
+       "Tunggu!",
+       0.4,
+       1.06
+      ]
+     ],
+     "from": 135,
+     "to": 182,
+     "words": [
+      {
+       "w": "Paket",
+       "from": 135,
+       "to": 147
+      },
+      {
+       "w": "Tunggu!",
+       "from": 147,
+       "to": 167
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Dua belas anak tangga. Satu paket. Nol rencana.",
+     "score": 1.0,
+     "file": "out/voice/kurir/hook_2.wav",
+     "wordsSec": [
+      [
+       "12",
+       0.0,
+       0.36
+      ],
+      [
+       "anak",
+       0.36,
+       0.62
+      ],
+      [
+       "tangga,",
+       0.62,
+       1.08
+      ],
+      [
+       "satu",
+       1.22,
+       1.44
+      ],
+      [
+       "paket,",
+       1.44,
+       1.9
+      ],
+      [
+       "nol",
+       2.06,
+       2.3
+      ],
+      [
+       "rencana.",
+       2.3,
+       2.7
+      ]
+     ],
+     "from": 190,
+     "to": 276,
+     "words": [
+      {
+       "w": "12",
+       "from": 190,
+       "to": 201
+      },
+      {
+       "w": "anak",
+       "from": 201,
+       "to": 209
+      },
+      {
+       "w": "tangga,",
+       "from": 209,
+       "to": 222
+      },
+      {
+       "w": "satu",
+       "from": 227,
+       "to": 233
+      },
+      {
+       "w": "paket,",
+       "from": 233,
+       "to": 247
+      },
+      {
+       "w": "nol",
+       "from": 252,
+       "to": 259
+      },
+      {
+       "w": "rencana.",
+       "from": 259,
+       "to": 271
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "gang",
+   "from": 290,
+   "to": 680,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Paketnya menggelinding lewat gang sempit. Menyenggol anjing. Anjingnya tersinggung.",
+     "score": 1.0,
+     "file": "out/voice/kurir/gang_0.wav",
+     "wordsSec": [
+      [
+       "Paketnya",
+       0.0,
+       0.64
+      ],
+      [
+       "menggelinding",
+       0.64,
+       1.14
+      ],
+      [
+       "lewat",
+       1.14,
+       1.48
+      ],
+      [
+       "gang",
+       1.48,
+       1.64
+      ],
+      [
+       "sempit,",
+       1.64,
+       2.16
+      ],
+      [
+       "menyenggol",
+       2.36,
+       2.84
+      ],
+      [
+       "anjing,",
+       2.84,
+       3.3
+      ],
+      [
+       "anjingnya",
+       3.56,
+       4.18
+      ],
+      [
+       "tersinggung.",
+       4.18,
+       4.74
+      ]
+     ],
+     "from": 290,
+     "to": 437,
+     "words": [
+      {
+       "w": "Paketnya",
+       "from": 290,
+       "to": 309
+      },
+      {
+       "w": "menggelinding",
+       "from": 309,
+       "to": 324
+      },
+      {
+       "w": "lewat",
+       "from": 324,
+       "to": 334
+      },
+      {
+       "w": "gang",
+       "from": 334,
+       "to": 339
+      },
+      {
+       "w": "sempit,",
+       "from": 339,
+       "to": 355
+      },
+      {
+       "w": "menyenggol",
+       "from": 361,
+       "to": 375
+      },
+      {
+       "w": "anjing,",
+       "from": 375,
+       "to": 389
+      },
+      {
+       "w": "anjingnya",
+       "from": 397,
+       "to": 415
+      },
+      {
+       "w": "tersinggung.",
+       "from": 415,
+       "to": 432
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Maaf, Bang Doggy!",
+     "score": 1.0,
+     "file": "out/voice/kurir/gang_1.wav",
+     "wordsSec": [
+      [
+       "Maaf",
+       0.0,
+       0.62
+      ],
+      [
+       "Bang",
+       0.62,
+       1.14
+      ],
+      [
+       "Doggy",
+       1.14,
+       1.82
+      ]
+     ],
+     "from": 445,
+     "to": 508,
+     "words": [
+      {
+       "w": "Maaf",
+       "from": 445,
+       "to": 464
+      },
+      {
+       "w": "Bang",
+       "from": 464,
+       "to": 479
+      },
+      {
+       "w": "Doggy",
+       "from": 479,
+       "to": 500
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Dani lari. Anjing mengejar. Celananya jadi korban.",
+     "score": 0.976,
+     "file": "out/voice/kurir/gang_2.wav",
+     "wordsSec": [
+      [
+       "Nani",
+       0.0,
+       0.28
+      ],
+      [
+       "lari,",
+       0.28,
+       0.66
+      ],
+      [
+       "anjing",
+       0.84,
+       1.12
+      ],
+      [
+       "mengejar,",
+       1.12,
+       1.66
+      ],
+      [
+       "celananya",
+       1.82,
+       2.24
+      ],
+      [
+       "jadi",
+       2.24,
+       2.42
+      ],
+      [
+       "korban.",
+       2.42,
+       2.84
+      ]
+     ],
+     "from": 515,
+     "to": 607,
+     "words": [
+      {
+       "w": "Nani",
+       "from": 515,
+       "to": 524
+      },
+      {
+       "w": "lari,",
+       "from": 524,
+       "to": 535
+      },
+      {
+       "w": "anjing",
+       "from": 541,
+       "to": 549
+      },
+      {
+       "w": "mengejar,",
+       "from": 549,
+       "to": 565
+      },
+      {
+       "w": "celananya",
+       "from": 570,
+       "to": 583
+      },
+      {
+       "w": "jadi",
+       "from": 583,
+       "to": 588
+      },
+      {
+       "w": "korban.",
+       "from": 588,
+       "to": 601
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Itu celana satu-satunya!",
+     "score": 1.0,
+     "file": "out/voice/kurir/gang_3.wav",
+     "wordsSec": [
+      [
+       "Itu",
+       0.0,
+       0.26
+      ],
+      [
+       "celana",
+       0.26,
+       0.66
+      ],
+      [
+       "satu",
+       0.66,
+       0.86
+      ],
+      [
+       "-satunya!",
+       0.86,
+       1.36
+      ]
+     ],
+     "from": 614,
+     "to": 666,
+     "words": [
+      {
+       "w": "Itu",
+       "from": 614,
+       "to": 622
+      },
+      {
+       "w": "celana",
+       "from": 622,
+       "to": 634
+      },
+      {
+       "w": "satu",
+       "from": 634,
+       "to": 640
+      },
+      {
+       "w": "-satunya!",
+       "from": 640,
+       "to": 655
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "pasar",
+   "from": 680,
+   "to": 1004,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Di pasar, Dani menabrak kuli galon, lalu jatuh ke tumpukan karung beras.",
+     "score": 0.974,
+     "file": "out/voice/kurir/pasar_0.wav",
+     "wordsSec": [
+      [
+       "Di",
+       0.0,
+       0.14
+      ],
+      [
+       "pasar,",
+       0.14,
+       0.5
+      ],
+      [
+       "Danny",
+       0.84,
+       1.24
+      ],
+      [
+       "menabrak",
+       1.24,
+       1.76
+      ],
+      [
+       "kuli",
+       1.76,
+       1.96
+      ],
+      [
+       "galon,",
+       1.96,
+       2.38
+      ],
+      [
+       "lalu",
+       2.76,
+       3.0
+      ],
+      [
+       "jatuh",
+       3.0,
+       3.34
+      ],
+      [
+       "ketumpukan",
+       3.34,
+       3.88
+      ],
+      [
+       "karung",
+       3.88,
+       4.18
+      ],
+      [
+       "beras.",
+       4.18,
+       4.58
+      ]
+     ],
+     "from": 680,
+     "to": 824,
+     "words": [
+      {
+       "w": "Di",
+       "from": 680,
+       "to": 684
+      },
+      {
+       "w": "pasar,",
+       "from": 684,
+       "to": 695
+      },
+      {
+       "w": "Danny",
+       "from": 705,
+       "to": 717
+      },
+      {
+       "w": "menabrak",
+       "from": 717,
+       "to": 732
+      },
+      {
+       "w": "kuli",
+       "from": 732,
+       "to": 738
+      },
+      {
+       "w": "galon,",
+       "from": 738,
+       "to": 751
+      },
+      {
+       "w": "lalu",
+       "from": 762,
+       "to": 770
+      },
+      {
+       "w": "jatuh",
+       "from": 770,
+       "to": 780
+      },
+      {
+       "w": "ketumpukan",
+       "from": 780,
+       "to": 796
+      },
+      {
+       "w": "karung",
+       "from": 796,
+       "to": 805
+      },
+      {
+       "w": "beras.",
+       "from": 805,
+       "to": 817
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "ara",
+     "text": "Heh! Berasku!",
+     "score": 0.952,
+     "file": "out/voice/kurir/pasar_1.wav",
+     "wordsSec": [
+      [
+       "Eh,",
+       0.0,
+       0.2
+      ],
+      [
+       "eh,",
+       0.68,
+       0.68
+      ],
+      [
+       "berasku.",
+       1.06,
+       1.62
+      ]
+     ],
+     "from": 831,
+     "to": 883,
+     "words": [
+      {
+       "w": "Eh,",
+       "from": 831,
+       "to": 837
+      },
+      {
+       "w": "eh,",
+       "from": 852,
+       "to": 852
+      },
+      {
+       "w": "berasku.",
+       "from": 863,
+       "to": 880
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Sapu pun terbang.",
+     "score": 1.0,
+     "file": "out/voice/kurir/pasar_2.wav",
+     "wordsSec": [
+      [
+       "Sapu",
+       0.0,
+       0.56
+      ],
+      [
+       "pun",
+       0.56,
+       0.82
+      ],
+      [
+       "terbang",
+       0.82,
+       1.24
+      ]
+     ],
+     "from": 891,
+     "to": 934,
+     "words": [
+      {
+       "w": "Sapu",
+       "from": 891,
+       "to": 908
+      },
+      {
+       "w": "pun",
+       "from": 908,
+       "to": 916
+      },
+      {
+       "w": "terbang",
+       "from": 916,
+       "to": 928
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Maaf, Bu! Nanti saya ganti!",
+     "score": 1.0,
+     "file": "out/voice/kurir/pasar_3.wav",
+     "wordsSec": [
+      [
+       "Maaf",
+       0.0,
+       0.36
+      ],
+      [
+       "Bu!",
+       0.36,
+       0.5
+      ],
+      [
+       "Nanti",
+       0.8,
+       0.94
+      ],
+      [
+       "saya",
+       0.94,
+       1.06
+      ],
+      [
+       "ganti!",
+       1.06,
+       1.34
+      ]
+     ],
+     "from": 942,
+     "to": 990,
+     "words": [
+      {
+       "w": "Maaf",
+       "from": 942,
+       "to": 953
+      },
+      {
+       "w": "Bu!",
+       "from": 953,
+       "to": 957
+      },
+      {
+       "w": "Nanti",
+       "from": 966,
+       "to": 970
+      },
+      {
+       "w": "saya",
+       "from": 970,
+       "to": 974
+      },
+      {
+       "w": "ganti!",
+       "from": 974,
+       "to": 982
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "kolam",
+   "from": 1004,
+   "to": 1305,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Paket jatuh ke kolam ikan. Dani menyelam. Lele pun kaget.",
+     "score": 0.967,
+     "file": "out/voice/kurir/kolam_0.wav",
+     "wordsSec": [
+      [
+       "Paket",
+       0.0,
+       0.34
+      ],
+      [
+       "jatuh",
+       0.34,
+       0.66
+      ],
+      [
+       "ke",
+       0.66,
+       0.76
+      ],
+      [
+       "kolam",
+       0.76,
+       1.02
+      ],
+      [
+       "ikan,",
+       1.02,
+       1.36
+      ],
+      [
+       "Danny",
+       1.52,
+       1.94
+      ],
+      [
+       "menyelam,",
+       1.94,
+       2.42
+      ],
+      [
+       "Lele",
+       2.7,
+       3.04
+      ],
+      [
+       "pun",
+       3.04,
+       3.18
+      ],
+      [
+       "kaget.",
+       3.18,
+       3.56
+      ]
+     ],
+     "from": 1004,
+     "to": 1111,
+     "words": [
+      {
+       "w": "Paket",
+       "from": 1004,
+       "to": 1014
+      },
+      {
+       "w": "jatuh",
+       "from": 1014,
+       "to": 1023
+      },
+      {
+       "w": "ke",
+       "from": 1023,
+       "to": 1026
+      },
+      {
+       "w": "kolam",
+       "from": 1026,
+       "to": 1034
+      },
+      {
+       "w": "ikan,",
+       "from": 1034,
+       "to": 1044
+      },
+      {
+       "w": "Danny",
+       "from": 1049,
+       "to": 1062
+      },
+      {
+       "w": "menyelam,",
+       "from": 1062,
+       "to": 1076
+      },
+      {
+       "w": "Lele",
+       "from": 1085,
+       "to": 1095
+      },
+      {
+       "w": "pun",
+       "from": 1095,
+       "to": 1099
+      },
+      {
+       "w": "kaget.",
+       "from": 1099,
+       "to": 1110
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Jangan dimakan!",
+     "score": 1.0,
+     "file": "out/voice/kurir/kolam_1.wav",
+     "wordsSec": [
+      [
+       "Jangan",
+       0.0,
+       0.32
+      ],
+      [
+       "dimakan!",
+       0.32,
+       0.8
+      ]
+     ],
+     "from": 1119,
+     "to": 1153,
+     "words": [
+      {
+       "w": "Jangan",
+       "from": 1119,
+       "to": 1129
+      },
+      {
+       "w": "dimakan!",
+       "from": 1129,
+       "to": 1143
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Anjing menyalak, jadi Dani panjat tiang listrik.",
+     "score": 0.925,
+     "file": "out/voice/kurir/kolam_2.wav",
+     "wordsSec": [
+      [
+       "Anjing",
+       0.0,
+       0.32
+      ],
+      [
+       "menyalak,",
+       0.32,
+       1.08
+      ],
+      [
+       "jadi",
+       1.08,
+       1.3
+      ],
+      [
+       "Danny",
+       1.3,
+       1.58
+      ],
+      [
+       "Panjat",
+       1.58,
+       2.06
+      ],
+      [
+       "yang",
+       2.06,
+       2.24
+      ],
+      [
+       "listrik.",
+       2.24,
+       2.66
+      ]
+     ],
+     "from": 1161,
+     "to": 1245,
+     "words": [
+      {
+       "w": "Anjing",
+       "from": 1161,
+       "to": 1170
+      },
+      {
+       "w": "menyalak,",
+       "from": 1170,
+       "to": 1193
+      },
+      {
+       "w": "jadi",
+       "from": 1193,
+       "to": 1200
+      },
+      {
+       "w": "Danny",
+       "from": 1200,
+       "to": 1208
+      },
+      {
+       "w": "Panjat",
+       "from": 1208,
+       "to": 1222
+      },
+      {
+       "w": "yang",
+       "from": 1222,
+       "to": 1228
+      },
+      {
+       "w": "listrik.",
+       "from": 1228,
+       "to": 1240
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Kenapa harus tiang listrik?!",
+     "score": 1.0,
+     "file": "out/voice/kurir/kolam_3.wav",
+     "wordsSec": [
+      [
+       "Kenapa",
+       0.0,
+       0.26
+      ],
+      [
+       "harus",
+       0.26,
+       0.48
+      ],
+      [
+       "tiang",
+       0.48,
+       0.74
+      ],
+      [
+       "listrik?",
+       0.74,
+       1.1
+      ]
+     ],
+     "from": 1253,
+     "to": 1291,
+     "words": [
+      {
+       "w": "Kenapa",
+       "from": 1253,
+       "to": 1261
+      },
+      {
+       "w": "harus",
+       "from": 1261,
+       "to": 1267
+      },
+      {
+       "w": "tiang",
+       "from": 1267,
+       "to": 1275
+      },
+      {
+       "w": "listrik?",
+       "from": 1275,
+       "to": 1286
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "teras",
+   "from": 1305,
+   "to": 1679,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Akhirnya sampai di rumah pelanggan, compang-camping dan basah kuyup.",
+     "score": 0.974,
+     "file": "out/voice/kurir/teras_0.wav",
+     "wordsSec": [
+      [
+       "Akhirnya",
+       0.0,
+       0.54
+      ],
+      [
+       "sampai",
+       0.54,
+       0.86
+      ],
+      [
+       "di",
+       0.86,
+       1.08
+      ],
+      [
+       "rumah",
+       1.08,
+       1.24
+      ],
+      [
+       "pelanggan,",
+       1.24,
+       1.8
+      ],
+      [
+       "chompang",
+       2.08,
+       2.42
+      ],
+      [
+       "camping",
+       2.42,
+       2.84
+      ],
+      [
+       "dan",
+       2.84,
+       2.98
+      ],
+      [
+       "basah",
+       2.98,
+       3.32
+      ],
+      [
+       "kuyuk.",
+       3.32,
+       3.62
+      ]
+     ],
+     "from": 1305,
+     "to": 1415,
+     "words": [
+      {
+       "w": "Akhirnya",
+       "from": 1305,
+       "to": 1321
+      },
+      {
+       "w": "sampai",
+       "from": 1321,
+       "to": 1331
+      },
+      {
+       "w": "di",
+       "from": 1331,
+       "to": 1337
+      },
+      {
+       "w": "rumah",
+       "from": 1337,
+       "to": 1342
+      },
+      {
+       "w": "pelanggan,",
+       "from": 1342,
+       "to": 1359
+      },
+      {
+       "w": "chompang",
+       "from": 1367,
+       "to": 1377
+      },
+      {
+       "w": "camping",
+       "from": 1377,
+       "to": 1390
+      },
+      {
+       "w": "dan",
+       "from": 1390,
+       "to": 1394
+      },
+      {
+       "w": "basah",
+       "from": 1394,
+       "to": 1404
+      },
+      {
+       "w": "kuyuk.",
+       "from": 1404,
+       "to": 1413
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "ara",
+     "text": "Wah, kerupuknya sudah remuk! Pas banget buat nasi goreng.",
+     "score": 1.0,
+     "file": "out/voice/kurir/teras_1.wav",
+     "wordsSec": [
+      [
+       "Wah,",
+       0.0,
+       0.26
+      ],
+      [
+       "kerupuknya",
+       0.82,
+       1.28
+      ],
+      [
+       "sudah",
+       1.28,
+       1.44
+      ],
+      [
+       "remuk,",
+       1.44,
+       1.92
+      ],
+      [
+       "pas",
+       2.32,
+       2.64
+      ],
+      [
+       "banget",
+       2.64,
+       2.94
+      ],
+      [
+       "buat",
+       2.94,
+       3.16
+      ],
+      [
+       "nasi",
+       3.16,
+       3.5
+      ],
+      [
+       "goreng",
+       3.5,
+       3.86
+      ]
+     ],
+     "from": 1423,
+     "to": 1542,
+     "words": [
+      {
+       "w": "Wah,",
+       "from": 1423,
+       "to": 1431
+      },
+      {
+       "w": "kerupuknya",
+       "from": 1448,
+       "to": 1461
+      },
+      {
+       "w": "sudah",
+       "from": 1461,
+       "to": 1466
+      },
+      {
+       "w": "remuk,",
+       "from": 1466,
+       "to": 1481
+      },
+      {
+       "w": "pas",
+       "from": 1493,
+       "to": 1502
+      },
+      {
+       "w": "banget",
+       "from": 1502,
+       "to": 1511
+      },
+      {
+       "w": "buat",
+       "from": 1511,
+       "to": 1518
+      },
+      {
+       "w": "nasi",
+       "from": 1518,
+       "to": 1528
+      },
+      {
+       "w": "goreng",
+       "from": 1528,
+       "to": 1539
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "ara",
+     "text": "Bintang lima, Mas!",
+     "score": 1.0,
+     "file": "out/voice/kurir/teras_2.wav",
+     "wordsSec": [
+      [
+       "Bintang",
+       0.0,
+       0.38
+      ],
+      [
+       "5,",
+       0.38,
+       0.64
+      ],
+      [
+       "Mas.",
+       0.86,
+       0.96
+      ]
+     ],
+     "from": 1549,
+     "to": 1588,
+     "words": [
+      {
+       "w": "Bintang",
+       "from": 1549,
+       "to": 1561
+      },
+      {
+       "w": "5,",
+       "from": 1561,
+       "to": 1569
+      },
+      {
+       "w": "Mas.",
+       "from": 1575,
+       "to": 1578
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Ternyata, pesanannya memang kerupuk remuk.",
+     "score": 0.986,
+     "file": "out/voice/kurir/teras_3.wav",
+     "wordsSec": [
+      [
+       "Ternyata",
+       0.0,
+       0.52
+      ],
+      [
+       "pesanannya",
+       0.52,
+       1.24
+      ],
+      [
+       "memang",
+       1.24,
+       1.44
+      ],
+      [
+       "kerupuk",
+       1.44,
+       1.88
+      ],
+      [
+       "remu.",
+       1.88,
+       2.2
+      ]
+     ],
+     "from": 1595,
+     "to": 1666,
+     "words": [
+      {
+       "w": "Ternyata",
+       "from": 1595,
+       "to": 1611
+      },
+      {
+       "w": "pesanannya",
+       "from": 1611,
+       "to": 1633
+      },
+      {
+       "w": "memang",
+       "from": 1633,
+       "to": 1639
+      },
+      {
+       "w": "kerupuk",
+       "from": 1639,
+       "to": 1652
+      },
+      {
+       "w": "remu.",
+       "from": 1652,
+       "to": 1661
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "twist",
+   "from": 1679,
+   "to": 1810,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Dan paket berikutnya sudah menggelinding di tangga.",
+     "score": 1.0,
+     "file": "out/voice/kurir/twist_0.wav",
+     "wordsSec": [
+      [
+       "dan",
+       0.0,
+       0.12
+      ],
+      [
+       "paket",
+       0.12,
+       0.44
+      ],
+      [
+       "berikutnya",
+       0.44,
+       0.92
+      ],
+      [
+       "sudah",
+       0.92,
+       1.14
+      ],
+      [
+       "menggelinding",
+       1.14,
+       1.84
+      ],
+      [
+       "di",
+       1.84,
+       2.0
+      ],
+      [
+       "tangga.",
+       2.0,
+       2.32
+      ]
+     ],
+     "from": 1679,
+     "to": 1755,
+     "words": [
+      {
+       "w": "dan",
+       "from": 1679,
+       "to": 1683
+      },
+      {
+       "w": "paket",
+       "from": 1683,
+       "to": 1692
+      },
+      {
+       "w": "berikutnya",
+       "from": 1692,
+       "to": 1707
+      },
+      {
+       "w": "sudah",
+       "from": 1707,
+       "to": 1713
+      },
+      {
+       "w": "menggelinding",
+       "from": 1713,
+       "to": 1734
+      },
+      {
+       "w": "di",
+       "from": 1734,
+       "to": 1739
+      },
+      {
+       "w": "tangga.",
+       "from": 1739,
+       "to": 1749
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Satu lagi?!",
+     "score": 1.0,
+     "file": "out/voice/kurir/twist_1.wav",
+     "wordsSec": [
+      [
+       "Satu",
+       0.0,
+       0.38
+      ],
+      [
+       "lagi!",
+       0.38,
+       0.58
+      ]
+     ],
+     "from": 1762,
+     "to": 1796,
+     "words": [
+      {
+       "w": "Satu",
+       "from": 1762,
+       "to": 1774
+      },
+      {
+       "w": "lagi!",
+       "from": 1774,
+       "to": 1780
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
