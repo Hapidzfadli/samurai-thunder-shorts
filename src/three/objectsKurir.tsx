@@ -106,3 +106,29 @@ export const Splash: React.FC<{ k: number; s?: number }> = ({ k, s = 1 }) => {
     </group>
   );
 };
+
+/** sapu lidi: gagang kayu + sikat; panjang ±1,4 (ujung sikat di bawah) */
+export const Sapu: React.FC<{ s?: number }> = ({ s = 1 }) => {
+  const g = useMemo(() => ({ stick: new THREE.CylinderGeometry(0.015, 0.015, 1.3, 8), head: new THREE.BoxGeometry(0.34, 0.3, 0.06) }), []);
+  const m = useMemo(() => ({ wood: std("#8a5a32"), bristle: std("#d8b868", { roughness: 1 }) }), []);
+  return (
+    <group scale={s}>
+      <Inked geo={g.stick} mat={m.wood} pos={[0, 0.2, 0]} ink={0.3} />
+      <Inked geo={g.head} mat={m.bristle} pos={[0, -0.55, 0]} rot={[0, 0, 0]} ink={0.1} />
+    </group>
+  );
+};
+
+/** tetesan air jatuh dari baju basah; k = waktu (frame/30) */
+export const Tetes: React.FC<{ k: number; s?: number }> = ({ k, s = 1 }) => {
+  const g = useMemo(() => new THREE.SphereGeometry(0.035, 8, 8), []);
+  const m = useMemo(() => std("#9ad8ea", { roughness: 0.1, transparent: true, opacity: 0.9 }), []);
+  return (
+    <group scale={s}>
+      {Array.from({ length: 6 }).map((_, i) => {
+        const ph = (k * 1.4 + i * 0.37) % 1;
+        return <mesh key={i} geometry={g} material={m} position={[(i - 2.5) * 0.12, 0.9 - ph * 0.95, (i % 2) * 0.08]} scale={[0.7, 1.2 - 0.4 * ph, 0.7]} />;
+      })}
+    </group>
+  );
+};

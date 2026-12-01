@@ -8,7 +8,7 @@ import { Watermark } from "./Watermark";
 import { BlobParams } from "./three/drawBlob";
 import { BlobCard, BlobInHand, bJump, bSitFront, bWalkSide, bRunSide } from "./three/blobKit";
 import { life, ease, clamp01, pop, jumpArc } from "./three/blobMotion";
-import { Anjing, Galon, KarungBocor, Lele, Paket, Splash } from "./three/objectsKurir";
+import { Anjing, Galon, KarungBocor, Lele, Paket, Sapu, Splash, Tetes } from "./three/objectsKurir";
 import { DANI, BU_TINA, BU_HAJI, KULI, TUKANG_BECAK, PEMBELI, ANAK_K } from "./SheetKurir";
 
 const OX = { L1: 0, L2: 400, L3: 800, L4: 1200, L5: 1600 } as const;
@@ -132,7 +132,7 @@ export const SHOTS: Shot[] = [
     fx: (ox) => <>{at(2.5, 6.0, 1.9, ox, <Galon s={1.0} />, [0.6, 0, 0.8])}{at(1.0, 5.0, 0.9, ox, <Galon s={1.0} />, [1.2, 0, 0.3])}</> },
   { no: "3-3", ukuran: "MEDIUM · karung pecah, beras berhamburan, Bu Haji marah", gerak: "push-in, sapu terayun ke arah kurir", lat: "L3", preset: "siang", gaya: dof(TERANG, [3.0, 8.0, 1.3], 1.2, 3),
     a: { p: [2.0, 0.0, 1.8], l: [3.0, 8.0, 1.2], fov: 50, r: -2 }, b: { p: [2.7, 1.8, 1.7], l: [3.2, 8.0, 1.3], fov: 42, r: -3 },
-    tok: [{ p: { ...BU_HAJI, expr: "marah", mouthOpen: 1, emote: "anger", emoteT: 0.6, armR: [-130, 0] }, at: [3.6, 8.4, 0], h: H.haji },
+    tok: [{ p: { ...BU_HAJI, expr: "marah", mouthOpen: 1, emote: "anger", emoteT: 0.6, armR: [-130, 0] }, at: [3.6, 8.4, 0], h: H.haji, item: { node: <Sapu s={1.0} />, hand: "R", rot: [0, 0, 0.5] } },
       { p: { ...DANI, ...bSitFront(), expr: "takut", turn: -0.3, mouthOpen: 1 }, at: [2.4, 6.6, 0], h: H.dani }],
     fx: (ox) => at(2.6, 6.2, 0.0, ox, <KarungBocor s={0.85} spill={1} />) },
   // ===== 4 KOLAM
@@ -150,13 +150,15 @@ export const SHOTS: Shot[] = [
   { no: "5-1", ukuran: "LEBAR teras · kurir compang-camping menyodorkan paket", gerak: "dolly maju pelan, Bu Tina menyambut", lat: "L5", preset: "siang", gaya: TERANG,
     a: { p: [-1.2, -6.5, 2.2], l: [0, 3.0, 1.5], fov: 52, r: 0 }, b: { p: [-0.2, -4.2, 1.9], l: [0, 2.5, 1.5], fov: 48, r: 1 },
     tok: [{ p: { ...DANI_BASAH, expr: "sedih", turn: 0.3, armL: [-30, -100], armR: [30, 100] }, at: [-1.0, 1.0, 0.3], h: H.dani, item: { node: <Paket s={0.35} />, hand: "both", off: [0, -0.1, 0] } },
-      { p: { ...BU_TINA, expr: "senang", turn: -0.2 }, at: [0.9, 2.9, 0.3], h: H.tina }] },
+      { p: { ...BU_TINA, expr: "senang", turn: -0.2 }, at: [0.9, 2.9, 0.3], h: H.tina }],
+    fx: (ox) => at(-1.0, 1.0, 0.5, ox, <Tetes k={0.3} s={1.4} />) },
   { no: "5-2", ukuran: "INSERT paket dibuka · kerupuk remuk (grafis)", gerak: "lipatan terbuka, remah beterbangan", lat: "L5", preset: "siang", gaya: TERANG,
     a: { p: [0, -3, 1.5], l: [0, 1, 1.5], fov: 50 }, b: { p: [0, -3, 1.5], l: [0, 1, 1.5], fov: 50 }, tok: [], overlay: (end) => <KerupukInsert end={end} /> },
   { no: "5-3", ukuran: "CLOSE-UP Bu Tina girang · Dani lemas", gerak: "push-in lalu tilt turun ke Dani yang ambruk", lat: "L5", preset: "siang", gaya: dof(TERANG, [0.8, 2.8, 2.1], 0.8, 4),
-    a: { p: [0.2, -0.2, 2.4], l: [0.8, 2.8, 2.2], fov: 40, r: -2 }, b: { p: [0.5, 0.9, 2.2], l: [0.8, 2.8, 1.9], fov: 34, r: -3 },
+    a: { p: [0.2, -0.2, 2.4], l: [0.8, 2.8, 2.2], fov: 40, r: -2 }, b: { p: [-0.2, -2.6, 2.0], l: [-0.1, 2.4, 1.5], fov: 50, r: -3 },
     tok: [{ p: { ...BU_TINA, expr: "senang", mouthOpen: 1, blush: 0.8, emote: "sparkle", emoteT: 0.6, armR: [-130, 0] }, at: [0.9, 2.9, 0.3], h: H.tina },
-      { p: { ...DANI_BASAH, ...bSitFront(), expr: "sedih", emote: "dizzy", emoteT: 0.5, headTilt: 12 }, at: [-0.9, 1.4, 0.3], h: H.dani }] },
+      { p: { ...DANI_BASAH, ...bSitFront(), expr: "sedih", emote: "dizzy", emoteT: 0.5, headTilt: 12 }, at: [-0.9, 1.4, 0.3], h: H.dani }],
+    fx: (ox) => at(-0.9, 1.4, 0.5, ox, <Tetes k={0.3} s={1.4} />) },
   { no: "5-4", ukuran: "LEBAR tangga (loop) · paket berikutnya menggelinding", gerak: "dolly maju seperti shot pembuka", lat: "L1", preset: "siang", gaya: TERANG,
     a: { p: [0, -7.5, 0.5], l: [0, 3, 3.2], fov: 56, r: 0 }, b: { p: [0.4, -6.4, 0.8], l: [0, 2.8, 3.4], fov: 54, r: 1 }, tok: [],
     fx: (ox) => <>{at(0.4, 2.2, 3.85, ox, <Paket s={0.5} />, [0.3, 0.5, 0.5])}{at(-1.0, 3.2, 3.6, ox, <Paket s={0.5} />)}</> },
@@ -264,7 +266,8 @@ const animShot = (no: string, s: Shot, lf: number, F: number, ox: number): Anim 
   if (no === "3-3") {
     const sp = ease(lf / 28);
     fx = at(2.6, 6.2, 0.0, ox, <KarungBocor s={0.85} spill={sp} />);
-    toks[0].p = { ...toks[0].p, armR: [-130 + 30 * Math.sin(lf * 0.9), 0], squash: pop(lf, 10) * 0.2 } as BlobParams;
+    const swing = Math.sin(lf * 0.45);
+    toks[0].p = { ...toks[0].p, armR: [-110 + 55 * swing, 0], armL: [-20 - 25 * swing, 0], pitch: 8 * swing, squash: pop(lf, 10) * 0.2 } as BlobParams;
     toks[1].p = { ...toks[1].p, headTilt: 6 * Math.sin(lf * 0.6) } as BlobParams;
   }
   if (no === "4-1") {
@@ -282,10 +285,12 @@ const animShot = (no: string, s: Shot, lf: number, F: number, ox: number): Anim 
     const reach = ease((lf - 10) / 24);
     dani.p = { ...dani.p, armL: [-30 - 40 * reach, -100 + 40 * reach], armR: [30 + 40 * reach, 100 - 40 * reach] } as BlobParams;
     toks[1].p = { ...toks[1].p, armR: [20 + 80 * reach, 20], emote: "sparkle", emoteT: reach } as BlobParams;
+    fx = at(-1.0, 1.0, 0.5, ox, <Tetes k={lf / 30} s={1.4} />);
   }
   if (no === "5-3") {
     toks[0].p = { ...toks[0].p, armR: [-130 + 25 * Math.sin(lf * 0.7), 0], squash: 0.03 * Math.sin(lf * 1.5) } as BlobParams;
     toks[1].p = { ...toks[1].p, headTilt: 12 + 4 * Math.sin(lf * 0.2) } as BlobParams;
+    fx = at(-0.9, 1.4, 0.5, ox, <Tetes k={lf / 30} s={1.4} />);
   }
   if (no === "5-4") {
     const rel = clamp01((lf - 14) / 46), y = lerp(2.2, -0.4, rel);
