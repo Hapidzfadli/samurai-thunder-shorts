@@ -102,9 +102,9 @@ export const SHOTS: Shot[] = [
     a: { p: [1.0, -1.6, 4.4], l: [0.3, 1.5, 4.4], fov: 40, r: -2 }, b: { p: [0.6, -0.3, 4.4], l: [0.3, 1.5, 4.45], fov: 32, r: -4 },
     tok: [{ p: { ...DANI, ...bSitFront(), expr: "takut", mouthOpen: 1, turn: 0.2, armL: [-150, 0], armR: [150, 0], sweat: true, emote: "exclaim", emoteT: 0.6 }, at: [0.3, 1.4, 2.9], h: H.dani }] },
   { no: "1-4", ukuran: "LEBAR gerbang · paket kabur keluar", gerak: "whip pan mengikuti paket ke gang", lat: "L1", preset: "siang", gaya: TERANG,
-    a: { p: [-6.5, -4.0, 1.2], l: [-1.5, -2.5, 0.6], fov: 50, r: 2 }, b: { p: [-2.5, -4.6, 1.2], l: [3.5, -3.5, 0.6], fov: 50, r: -3 },
-    tok: [{ p: { ...DANI, ...run(0.3), expr: "marah", mouthOpen: 1 }, at: [-0.4, -2.8, 0], h: H.dani }],
-    fx: (ox) => at(2.4, -3.4, 0.25, ox, <Paket s={0.5} />, [0.2, 0.5, 0.2]) },
+    a: { p: [-6.5, -8.0, 1.3], l: [-1.0, -4.6, 0.7], fov: 50, r: 2 }, b: { p: [-2.5, -8.4, 1.3], l: [3.5, -4.6, 0.7], fov: 50, r: -3 },
+    tok: [{ p: { ...DANI, ...run(0.3), expr: "marah", mouthOpen: 1 }, at: [-0.4, -4.6, 0], h: H.dani }],
+    fx: (ox) => at(2.4, -4.8, 0.25, ox, <Paket s={0.5} />, [0.2, 0.5, 0.2]) },
   // ===== 2 GANG
   { no: "2-1", ukuran: "MAKRO rendah · paket lewat kolong becak", gerak: "low dolly mundur di depan paket (garis penuntun)", lat: "L2", preset: "siang", gaya: dof(TERANG, [-4.0, 4.8, 0.3], 0.7, 4),
     a: { p: [-6.5, 0.4, 0.3], l: [-4.0, 4.8, 0.45], fov: 46, r: -3 }, b: { p: [-5.6, 1.8, 0.3], l: [-3.6, 4.8, 0.45], fov: 44, r: -2 }, tok: [],
@@ -114,8 +114,8 @@ export const SHOTS: Shot[] = [
     fx: (ox) => at(1.6, 3.5, 0.0, ox, <Anjing s={1.7} mouth={0.9} angry={1} />, [0, 3.97, 0]) },
   { no: "2-3", ukuran: "TRACKING samping · lari dikejar anjing", gerak: "truck ke kanan mengikuti pelari, jemuran di latar depan", lat: "L2", preset: "siang", gaya: dof(TERANG, [2.0, 3.0, 1.3], 1.4, 3), fg: "edge", fgSide: -1,
     a: { p: [-1.0, -5.0, 1.4], l: [1.0, 3.0, 1.2], fov: 44, r: 0 }, b: { p: [2.6, -5.0, 1.4], l: [4.6, 3.0, 1.2], fov: 44, r: 0 },
-    tok: [{ p: { ...DANI, ...run(0.2), expr: "takut", mouthOpen: 1, sweat: true }, at: [3.6, 3.0, 0], h: H.dani }],
-    fx: (ox) => at(1.5, 3.0, 0.0, ox, <Anjing s={1.7} run={0.3} mouth={1} />, [0, 0, 0]) },
+    tok: [{ p: { ...DANI, ...run(0.2), expr: "takut", mouthOpen: 1, sweat: true }, at: [1.7, 3.0, 0], h: H.dani }],
+    fx: (ox) => at(0.0, 3.0, 0.0, ox, <Anjing s={1.7} run={0.3} mouth={1} />, [0, 0, 0]) },
   { no: "2-4", ukuran: "INSERT celana digigit & robek (grafis)", gerak: "gigi menjepit lalu SREET", lat: "L2", preset: "siang", gaya: TERANG,
     a: { p: [0, -3, 1.5], l: [0, 1, 1.5], fov: 50 }, b: { p: [0, -3, 1.5], l: [0, 1, 1.5], fov: 50 }, tok: [], overlay: (end) => <RobekInsert end={end} /> },
   // ===== 3 PASAR
@@ -239,15 +239,15 @@ const animShot = (no: string, s: Shot, lf: number, F: number, ox: number): Anim 
   if (no === "1-3") dani.p = { ...dani.p, armL: [-150 + 20 * Math.sin(lf * 0.7), 0], armR: [150 - 20 * Math.sin(lf * 0.7), 0], squash: pop(lf, 4) * 0.2 } as BlobParams;
   if (no === "1-4") {
     const x = lerp(-0.4, 2.2, t);
-    dani.at = [x, -2.8, 0]; dani.p = { ...dani.p, ...run(x / 1.1) } as BlobParams;
-    fx = at(lerp(2.4, 5.4, t), -3.4, 0.25 + 0.1 * Math.abs(Math.sin(lf * 0.5)), ox, <Paket s={0.5} />, [lf * 0.3, lf * 0.2, lf * 0.4]);
+    dani.at = [x, -4.6, 0]; dani.p = { ...dani.p, ...run(x / 1.1) } as BlobParams;
+    fx = at(lerp(2.4, 5.4, t), -4.8, 0.25 + 0.1 * Math.abs(Math.sin(lf * 0.5)), ox, <Paket s={0.5} />, [lf * 0.3, lf * 0.2, lf * 0.4]);
   }
   if (no === "2-1") fx = at(lerp(-6.2, -2.4, t), 4.4, 0.25 + 0.05 * Math.abs(Math.sin(lf * 0.6)), ox, <Paket s={0.5} />, [lf * 0.3, lf * 0.1, lf * 0.4]);
   if (no === "2-2") fx = at(1.6, 3.5, 0.0, ox, <Anjing s={1.7 + 0.05 * Math.sin(lf * 1.4)} mouth={0.5 + 0.45 * Math.abs(Math.sin(lf * 0.5))} tail={lf / 60} />, [0, 3.97, 0]);
   if (no === "2-3") {
     const d = lerp(0, 3.6, t);
-    dani.at = [3.6 + d, 3.0, 0]; dani.p = { ...dani.p, ...run(d / 1.1) } as BlobParams;
-    fx = at(1.5 + d - 0.0, 3.0, 0.0, ox, <Anjing s={1.7} run={d / 1.2} mouth={1} tail={lf / 30} />);
+    dani.at = [1.7 + d, 3.0, 0]; dani.p = { ...dani.p, ...run(d / 1.1) } as BlobParams;
+    fx = at(0.0 + d, 3.0, 0.0, ox, <Anjing s={1.7} run={d / 1.2} mouth={1} tail={lf / 30} />);
   }
   if (no === "3-1") {
     const d = lerp(0, 4.0, t);
