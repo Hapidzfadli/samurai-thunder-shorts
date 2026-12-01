@@ -75,6 +75,7 @@ import { SheetBentukTubuh } from "./SheetBentukTubuh";
 import { SheetArchimedes } from "./SheetArchimedes";
 import { SheetTarantula } from "./SheetTarantula";
 import { SheetStork } from "./SheetStork";
+import { Stork, TOTAL_FRAMES_ST, PratinjauVideoStork, ST_PICKS } from "./Stork";
 import { StoryboardStork, TOTAL_FRAMES_STORYBOARD_ST, GerakStork, TOTAL_FRAMES_GERAK_ST } from "./StoryboardStork";
 import { UjiLucu, TOTAL_UJI_LUCU } from "./UjiLucu";
 import { SheetWajah } from "./SheetWajah";
@@ -132,6 +133,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="UjiLucu" component={UjiLucu} durationInFrames={TOTAL_UJI_LUCU} fps={30} width={1080} height={1920} />
       <Composition id="StoryboardStork" component={StoryboardStork} durationInFrames={TOTAL_FRAMES_STORYBOARD_ST} fps={30} width={1080} height={1920} />
       <Composition id="GerakStork" component={GerakStork} durationInFrames={TOTAL_FRAMES_GERAK_ST} fps={30} width={1080} height={1920} />
+      <Composition id="Stork" component={Stork} durationInFrames={TOTAL_FRAMES_ST} fps={30} width={1080} height={1920} defaultProps={{ withAudio: false }} />
+      <Composition id="PratinjauVideoStork" component={PratinjauVideoStork} durationInFrames={ST_PICKS.length} fps={30} width={1080} height={1920} />
       <Composition id="SheetStork" component={SheetStork} durationInFrames={1} fps={30} width={2400} height={1700} />
       <Composition id="SheetTarantula" component={SheetTarantula} durationInFrames={1} fps={30} width={2400} height={1140} />
       <Composition id="SheetArchimedes" component={SheetArchimedes} durationInFrames={1} fps={30} width={2400} height={1120} />

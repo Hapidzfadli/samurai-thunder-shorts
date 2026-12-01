@@ -1,0 +1,118 @@
+[
+ {
+  "scene": "hook",
+  "takes": 2,
+  "lines": [
+   [
+    "tegang",
+    "Pengacara ini mewariskan hartanya... untuk perempuan yang paling banyak punya anak.",
+    "dodi"
+   ],
+   [
+    "narasi",
+    "Waktunya sepuluh tahun.",
+    "dodi"
+   ]
+  ]
+ },
+ {
+  "scene": "wasiat",
+  "takes": 2,
+  "lines": [
+   [
+    "santai",
+    "Tapi itu baru lelucon pertamanya.",
+    "dodi"
+   ],
+   [
+    "narasi",
+    "Saham pacuan kuda ia berikan ke tiga orang yang benci pacuan kuda.",
+    "dodi"
+   ],
+   [
+    "narasi",
+    "Rumah liburan ia berikan ke tiga pria yang saling membenci. Syaratnya, harus tinggal serumah.",
+    "dodi"
+   ],
+   [
+    "tegang",
+    "Saya tidak mau serumah dengan dia!",
+    "dodi"
+   ]
+  ]
+ },
+ {
+  "scene": "lomba",
+  "takes": 2,
+  "lines": [
+   [
+    "narasi",
+    "Toronto pun heboh. Gerobak bayi di mana-mana.",
+    "dodi"
+   ],
+   [
+    "narasi",
+    "Sebelas keluarga ikut lomba.",
+    "dodi"
+   ],
+   [
+    "tegas",
+    "Anak kedelapan, Pak! Kejar yang kesembilan!",
+    "ara"
+   ]
+  ]
+ },
+ {
+  "scene": "sidang",
+  "takes": 2,
+  "lines": [
+   [
+    "tegang",
+    "Tahun 1936, hakim mulai menghitung. Tujuh keluarga gugur.",
+    "dodi"
+   ],
+   [
+    "tegas",
+    "Anak di luar nikah tidak dihitung.",
+    "dodi"
+   ],
+   [
+    "tegang",
+    "Tapi saya punya sepuluh anak, Pak Hakim!",
+    "ara"
+   ]
+  ]
+ },
+ {
+  "scene": "hasil",
+  "takes": 2,
+  "lines": [
+   [
+    "narasi",
+    "Pemenangnya bukan satu orang. Empat ibu seri, masing-masing sembilan anak.",
+    "dodi"
+   ],
+   [
+    "narasi",
+    "Hadiahnya, lebih dari seratus ribu dolar per ibu.",
+    "dodi"
+   ]
+  ]
+ },
+ {
+  "scene": "twist",
+  "takes": 2,
+  "lines": [
+   [
+    "narasi",
+    "Dan pria yang membuat lomba ini? Meninggal sebelum lombanya dimulai.",
+    "dodi"
+   ],
+   [
+    "bisik",
+    "Mungkin sekarang ia tertawa... dari kubur.",
+    "dodi"
+   ]
+  ]
+ }
+]
