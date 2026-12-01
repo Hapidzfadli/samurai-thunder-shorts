@@ -278,7 +278,10 @@ def build_L4(ox):
     c = "L4_Sidang"
     r = random.Random(44)
     B("LantaiS", (ox, 0, -0.1), (16, 12, 0.2), "Lantai_KayuG", c, uv=0.25)
-    B("DindingBlkS", (ox, 5.0, 3.5), (16, 0.3, 7.0), "Panel_Kayu", c, uv=0.4)
+    B("DindingBlkS", (ox, 5.0, 3.5), (16, 0.3, 7.0), "Wall_Krem", c, uv=0.3)
+    B("PanelBlkS", (ox, 4.82, 1.3), (16, 0.15, 2.6), "Panel_Kayu", c, uv=0.4)
+    for k in range(4):
+        B(f"LukisanS{k}", (ox - 6.0 + k * 4.0, 4.82, 4.0), (1.2, 0.05, 1.6), "Kayu_Tua", c)
     for sx in (-1, 1):
         B(f"DindingSisiS{sx}", (ox + sx * 7.9, 0, 3.5), (0.3, 12, 7.0), "Wall_Krem", c, uv=0.3)
         B(f"PanelSisiS{sx}", (ox + sx * 7.75, 0, 1.2), (0.15, 12, 2.4), "Panel_Kayu", c, uv=0.4)
