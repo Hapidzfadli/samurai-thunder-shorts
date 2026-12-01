@@ -74,6 +74,8 @@ import { UjiAksiTerowongan, TOTAL_FRAMES_UJI_AKSI } from "./UjiAksiTerowongan";
 import { SheetBentukTubuh } from "./SheetBentukTubuh";
 import { SheetArchimedes } from "./SheetArchimedes";
 import { SheetTarantula } from "./SheetTarantula";
+import { SheetStork } from "./SheetStork";
+import { StoryboardStork, TOTAL_FRAMES_STORYBOARD_ST } from "./StoryboardStork";
 import { UjiLucu, TOTAL_UJI_LUCU } from "./UjiLucu";
 import { SheetWajah } from "./SheetWajah";
 import { SheetPoseBlob } from "./SheetPoseBlob";
@@ -128,6 +130,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="SheetPoseBlob" component={SheetPoseBlob} durationInFrames={1} fps={30} width={1980} height={1120} />
       <Composition id="SheetWajah" component={SheetWajah} durationInFrames={1} fps={30} width={1780} height={1380} />
       <Composition id="UjiLucu" component={UjiLucu} durationInFrames={TOTAL_UJI_LUCU} fps={30} width={1080} height={1920} />
+      <Composition id="StoryboardStork" component={StoryboardStork} durationInFrames={TOTAL_FRAMES_STORYBOARD_ST} fps={30} width={1080} height={1920} />
+      <Composition id="SheetStork" component={SheetStork} durationInFrames={1} fps={30} width={2400} height={1700} />
       <Composition id="SheetTarantula" component={SheetTarantula} durationInFrames={1} fps={30} width={2400} height={1140} />
       <Composition id="SheetArchimedes" component={SheetArchimedes} durationInFrames={1} fps={30} width={2400} height={1120} />
       <Composition id="SheetBentukTubuh" component={SheetBentukTubuh} durationInFrames={1} fps={30} width={2400} height={1100} />
