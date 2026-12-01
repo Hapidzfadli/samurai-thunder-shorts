@@ -84,6 +84,8 @@ const KerupukInsert: React.FC<{ end: boolean }> = ({ end }) => (
   </AbsoluteFill>
 );
 
+const DANI_BASAH: BlobParams = { ...DANI, shirt: "#b8581c", pants: "#1a2a44", sweat: true, hairSway: 0 };
+const stepTop = (y: number) => 3.6 - 0.3 * Math.max(0, Math.min(11, Math.floor((2.4 - y) / 0.5)));
 const run = (ph: number, extra: Partial<BlobParams> = {}): Partial<BlobParams> => ({ ...bRunSide(ph), ...extra } as Partial<BlobParams>);
 
 export const SHOTS: Shot[] = [
@@ -95,7 +97,7 @@ export const SHOTS: Shot[] = [
   { no: "1-2", ukuran: "MEDIUM tracking · paket menggelinding", gerak: "kamera ikut turun mengiringi paket, kurir jatuh di belakang", lat: "L1", preset: "siang", gaya: dof(TERANG, [0, 0, 1.6], 1.5, 3),
     a: { p: [-3.8, -1.0, 2.4], l: [0, 1.2, 2.4], fov: 50, r: 0 }, b: { p: [-3.4, -3.4, 1.2], l: [0, -1.4, 1.0], fov: 46, r: -3 },
     tok: [{ p: { ...DANI, ...bSitFront(), expr: "takut", mouthOpen: 1, emote: "exclaim", emoteT: 0.5 }, at: [0.4, 1.7, 3.0], h: H.dani }],
-    fx: (ox) => at(0.1, -0.4, 1.25, ox, <Paket s={0.5} />, [0.4, 0.3, 0.6]) },
+    fx: (ox) => at(0.1, -0.4, stepTop(-0.4) + 0.27, ox, <Paket s={0.5} />, [0.4, 0.3, 0.6]) },
   { no: "1-3", ukuran: "CLOSE-UP kurir berteriak · tele", gerak: "push-in cepat, tangan menggapai", lat: "L1", preset: "siang", gaya: dof(TERANG, [0.3, 1.5, 4.5], 0.8, 4),
     a: { p: [1.0, -1.6, 4.4], l: [0.3, 1.5, 4.4], fov: 40, r: -2 }, b: { p: [0.6, -0.3, 4.4], l: [0.3, 1.5, 4.45], fov: 32, r: -4 },
     tok: [{ p: { ...DANI, ...bSitFront(), expr: "takut", mouthOpen: 1, turn: 0.2, armL: [-150, 0], armR: [150, 0], sweat: true, emote: "exclaim", emoteT: 0.6 }, at: [0.3, 1.4, 2.9], h: H.dani }] },
@@ -142,19 +144,19 @@ export const SHOTS: Shot[] = [
     a: { p: [0, -3, 1.5], l: [0, 1, 1.5], fov: 50 }, b: { p: [0, -3, 1.5], l: [0, 1, 1.5], fov: 50 }, tok: [], overlay: (end) => <LeleInsert end={end} /> },
   { no: "4-3", ukuran: "SUDUT TINGGI tiang listrik · kurir kecil & terpojok", gerak: "crane turun mendekat, anjing menyalak di bawah", lat: "L4", preset: "siang", gaya: TERANG,
     a: { p: [3.5, -5.0, 6.0], l: [6.8, 0.0, 2.0], fov: 52, r: -3 }, b: { p: [4.6, -3.8, 4.6], l: [6.8, 0.2, 2.4], fov: 48, r: -3 },
-    tok: [{ p: { ...DANI, ...bSitFront(), expr: "takut", mouthOpen: 1, armL: [-170, 0], armR: [170, 0], sweat: true }, at: [7.0, 0.5, 2.6], h: H.dani }],
+    tok: [{ p: { ...DANI, ...bSitFront(), expr: "takut", mouthOpen: 1, armL: [-170, 0], armR: [170, 0], sweat: true }, at: [7.0, 0.6, 1.7], h: H.dani }],
     fx: (ox) => <>{at(6.4, -1.0, 0.0, ox, <Anjing s={1.6} mouth={1} />, [0, 4.4, 0])}{at(7.0, 1.0, 7.1, ox, <Paket s={0.5} />, [0, 0.4, 0])}</> },
   // ===== 5 TERAS
   { no: "5-1", ukuran: "LEBAR teras · kurir compang-camping menyodorkan paket", gerak: "dolly maju pelan, Bu Tina menyambut", lat: "L5", preset: "siang", gaya: TERANG,
     a: { p: [-1.2, -6.5, 2.2], l: [0, 3.0, 1.5], fov: 52, r: 0 }, b: { p: [-0.2, -4.2, 1.9], l: [0, 2.5, 1.5], fov: 48, r: 1 },
-    tok: [{ p: { ...DANI, expr: "sedih", turn: 0.3, armL: [-30, -100], armR: [30, 100], sweat: true }, at: [-1.0, 1.0, 0.3], h: H.dani, item: { node: <Paket s={0.35} />, hand: "both", off: [0, -0.1, 0] } },
+    tok: [{ p: { ...DANI_BASAH, expr: "sedih", turn: 0.3, armL: [-30, -100], armR: [30, 100] }, at: [-1.0, 1.0, 0.3], h: H.dani, item: { node: <Paket s={0.35} />, hand: "both", off: [0, -0.1, 0] } },
       { p: { ...BU_TINA, expr: "senang", turn: -0.2 }, at: [0.9, 2.9, 0.3], h: H.tina }] },
   { no: "5-2", ukuran: "INSERT paket dibuka · kerupuk remuk (grafis)", gerak: "lipatan terbuka, remah beterbangan", lat: "L5", preset: "siang", gaya: TERANG,
     a: { p: [0, -3, 1.5], l: [0, 1, 1.5], fov: 50 }, b: { p: [0, -3, 1.5], l: [0, 1, 1.5], fov: 50 }, tok: [], overlay: (end) => <KerupukInsert end={end} /> },
   { no: "5-3", ukuran: "CLOSE-UP Bu Tina girang · Dani lemas", gerak: "push-in lalu tilt turun ke Dani yang ambruk", lat: "L5", preset: "siang", gaya: dof(TERANG, [0.8, 2.8, 2.1], 0.8, 4),
     a: { p: [0.2, -0.2, 2.4], l: [0.8, 2.8, 2.2], fov: 40, r: -2 }, b: { p: [0.5, 0.9, 2.2], l: [0.8, 2.8, 1.9], fov: 34, r: -3 },
     tok: [{ p: { ...BU_TINA, expr: "senang", mouthOpen: 1, blush: 0.8, emote: "sparkle", emoteT: 0.6, armR: [-130, 0] }, at: [0.9, 2.9, 0.3], h: H.tina },
-      { p: { ...DANI, ...bSitFront(), expr: "sedih", emote: "dizzy", emoteT: 0.5, headTilt: 12 }, at: [-0.9, 1.4, 0.3], h: H.dani }] },
+      { p: { ...DANI_BASAH, ...bSitFront(), expr: "sedih", emote: "dizzy", emoteT: 0.5, headTilt: 12 }, at: [-0.9, 1.4, 0.3], h: H.dani }] },
   { no: "5-4", ukuran: "LEBAR tangga (loop) · paket berikutnya menggelinding", gerak: "dolly maju seperti shot pembuka", lat: "L1", preset: "siang", gaya: TERANG,
     a: { p: [0, -7.5, 0.5], l: [0, 3, 3.2], fov: 56, r: 0 }, b: { p: [0.4, -6.4, 0.8], l: [0, 2.8, 3.4], fov: 54, r: 1 }, tok: [],
     fx: (ox) => <>{at(0.4, 2.2, 3.85, ox, <Paket s={0.5} />, [0.3, 0.5, 0.5])}{at(-1.0, 3.2, 3.6, ox, <Paket s={0.5} />)}</> },
@@ -206,3 +208,133 @@ export const StoryboardKurir: React.FC = () => {
   );
 };
 void life; void ease; void clamp01; void pop; void jumpArc; void Lele; void TUKANG_BECAK; void ANAK_K;
+
+/* ===================================================================== */
+/* PRATINJAU GERAK: tiap shot 60 frame; kamera a→b (kosinus) + animasi tokoh & benda; 7 frame sampel per shot. */
+/* ===================================================================== */
+export const SHOT_LEN = 60;
+const SAMPLE = [0, 10, 20, 30, 40, 50, 59];
+export const TOTAL_FRAMES_GERAK_KU = SHOTS.length * SAMPLE.length;
+const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
+const lerp3 = (a: V3, b: V3, k: number): V3 => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
+type Anim = { toks: { p: BlobParams; at: V3 }[]; fx: React.ReactNode; flag?: boolean };
+const animShot = (no: string, s: Shot, lf: number, F: number, ox: number): Anim => {
+  const t = lf / (SHOT_LEN - 1), e = ease(t);
+  const toks = s.tok.map((tk, i) => ({ p: { ...tk.p, ...life(F, (tk.p.seed ?? 1) + i) } as BlobParams, at: tk.at as V3 }));
+  let fx: React.ReactNode = s.fx?.(ox);
+  const dani = toks[0];
+  if (no === "1-1") {
+    const slip = ease((lf - 16) / 10), rel = clamp01((lf - 20) / 40);
+    dani.p = { ...dani.p, ...(lf >= 16 ? { ground: false, bob: 55 * Math.sin(Math.min(1, (lf - 16) / 16) * Math.PI), legL: [-40, 20], legR: [40, -20], armL: [-150, 0], armR: [150, 0], pitch: -20 * slip, expr: "takut" as const, mouthOpen: 1, squash: -0.1 } : {}) } as BlobParams;
+    if (lf >= 34) dani.p = { ...dani.p, ...bSitFront(), ground: true, bob: 0, pitch: 0 } as BlobParams;
+    const y = lerp(2.5, -0.6, rel), arc = lf < 36 ? 0.8 * Math.sin(clamp01((lf - 20) / 16) * Math.PI) : 0.12 * Math.abs(Math.sin(lf * 0.5));
+    fx = lf < 20 ? at(0, 2.5, 4.05, ox, <Paket s={0.5} />, [0.2, 0.3, 0.1]) : at(0.1 * rel, y, Math.max(stepTop(y), 0) + 0.27 + arc + (lf < 36 ? 0.9 * (1 - rel * 2 > 0 ? 1 - rel * 2 : 0) : 0), ox, <Paket s={0.5} />, [lf * 0.3, lf * 0.2, lf * 0.4]);
+  }
+  if (no === "1-2") {
+    const y = lerp(0.8, -2.8, t);
+    fx = at(0.1, y, stepTop(y) + 0.27 + 0.12 * Math.abs(Math.sin(lf * 0.55)), ox, <Paket s={0.5} />, [lf * 0.35, lf * 0.2, lf * 0.5]);
+    dani.at = [0.4, lerp(1.7, 0.6, e), stepTop(lerp(1.7, 0.6, e))];
+    dani.p = { ...dani.p, armL: [-150 + 12 * Math.sin(lf * 0.6), 0], armR: [150 - 12 * Math.sin(lf * 0.6), 0] } as BlobParams;
+  }
+  if (no === "1-3") dani.p = { ...dani.p, armL: [-150 + 20 * Math.sin(lf * 0.7), 0], armR: [150 - 20 * Math.sin(lf * 0.7), 0], squash: pop(lf, 4) * 0.2 } as BlobParams;
+  if (no === "1-4") {
+    const x = lerp(-0.4, 2.2, t);
+    dani.at = [x, -2.8, 0]; dani.p = { ...dani.p, ...run(x / 1.1) } as BlobParams;
+    fx = at(lerp(2.4, 5.4, t), -3.4, 0.25 + 0.1 * Math.abs(Math.sin(lf * 0.5)), ox, <Paket s={0.5} />, [lf * 0.3, lf * 0.2, lf * 0.4]);
+  }
+  if (no === "2-1") fx = at(lerp(-6.2, -2.4, t), 4.4, 0.25 + 0.05 * Math.abs(Math.sin(lf * 0.6)), ox, <Paket s={0.5} />, [lf * 0.3, lf * 0.1, lf * 0.4]);
+  if (no === "2-2") fx = at(1.6, 3.5, 0.0, ox, <Anjing s={1.7 + 0.05 * Math.sin(lf * 1.4)} mouth={0.5 + 0.45 * Math.abs(Math.sin(lf * 0.5))} tail={lf / 60} />, [0, 3.97, 0]);
+  if (no === "2-3") {
+    const d = lerp(0, 3.6, t);
+    dani.at = [3.6 + d, 3.0, 0]; dani.p = { ...dani.p, ...run(d / 1.1) } as BlobParams;
+    fx = at(1.5 + d - 0.0, 3.0, 0.0, ox, <Anjing s={1.7} run={d / 1.2} mouth={1} tail={lf / 30} />);
+  }
+  if (no === "3-1") {
+    const d = lerp(0, 4.0, t);
+    toks[1].at = [-4.5 + d, 4.0, 0]; toks[1].p = { ...toks[1].p, ...run(d / 1.1) } as BlobParams;
+    toks[0].at = [2.0 + 0.8 * t, 6.5, 0]; toks[0].p = { ...toks[0].p, ...bWalkSide(t * 1.4) } as BlobParams;
+    fx = <>{[0, 1, 2, 3].map((i) => at(-2.4 + i * 0.5, 6.4, 0.5, ox, <Galon s={1.0} />))}{at(lerp(-1.5, 2.2, t), 3.0, 0.25 + 0.06 * Math.abs(Math.sin(lf * 0.6)), ox, <Paket s={0.5} />, [lf * 0.3, 0.5, lf * 0.4])}</>;
+  }
+  if (no === "3-2") {
+    const j = jumpArc(lf % 40, 8, 18);
+    dani.at = [lerp(1.0, 2.4, e), 5.4, 0.3 + 0.9 * j.up]; dani.p = { ...dani.p, squash: j.squash } as BlobParams;
+    const kuli = toks[1]; kuli.at = [lerp(3.2, 3.9, e), 6.4, 0]; kuli.p = { ...kuli.p, pitch: 14 * Math.sin(lf * 0.4), squash: 0.05 * Math.sin(lf * 0.9) } as BlobParams;
+    fx = <>{at(lerp(2.5, 4.0, e), 6.0, 1.9 - 0.4 * t, ox, <Galon s={1.0} />, [0.6 + lf * 0.04, 0, 0.8])}{at(lerp(1.0, 2.2, e), 5.0, 0.9 + 0.3 * Math.sin(lf * 0.3), ox, <Galon s={1.0} />, [1.2, 0, lf * 0.05])}</>;
+  }
+  if (no === "3-3") {
+    const sp = ease(lf / 28);
+    fx = at(2.6, 6.2, 0.0, ox, <KarungBocor s={0.85} spill={sp} />);
+    toks[0].p = { ...toks[0].p, armR: [-130 + 30 * Math.sin(lf * 0.9), 0], squash: pop(lf, 10) * 0.2 } as BlobParams;
+    toks[1].p = { ...toks[1].p, headTilt: 6 * Math.sin(lf * 0.6) } as BlobParams;
+  }
+  if (no === "4-1") {
+    const jy = lerp(1.6, 3.9, ease(lf / 40)), jz = 0.8 + 1.4 * Math.sin(clamp01(lf / 40) * Math.PI);
+    if (lf < 40) { dani.at = [0, jy, jz]; } else { dani.at = [0, 3.9, 0.15]; dani.p = { ...dani.p, ground: true, bob: 0, legL: [0, 0], legR: [0, 0], armL: [-170, 0], armR: [170, 0] } as BlobParams; }
+    const k = clamp01((lf - 38) / 22);
+    fx = <>{at(0.4, 4.4, 0.08, ox, <Paket s={0.5} />, [0.2, 0.4, 0.1])}{k > 0 && at(0.0, 4.0, 0.1, ox, <Splash k={k} s={1.8} />)}</>;
+  }
+  if (no === "4-3") {
+    dani.p = { ...dani.p, armL: [-170 + 8 * Math.sin(lf * 0.5), 0], armR: [170 - 8 * Math.sin(lf * 0.5), 0], squash: 0.03 * Math.sin(lf * 1.3) } as BlobParams;
+    const j = Math.abs(Math.sin(lf * 0.35));
+    fx = <>{at(6.4, -1.0, 0.25 * j, ox, <Anjing s={1.6} mouth={0.4 + 0.6 * j} tail={lf / 40} />, [0, 4.4, 0.2 * j])}{at(7.0, 1.0, 7.1, ox, <Paket s={0.5} />, [0, 0.4, 0.15 * Math.sin(lf * 0.2)])}</>;
+  }
+  if (no === "5-1") {
+    const reach = ease((lf - 10) / 24);
+    dani.p = { ...dani.p, armL: [-30 - 40 * reach, -100 + 40 * reach], armR: [30 + 40 * reach, 100 - 40 * reach] } as BlobParams;
+    toks[1].p = { ...toks[1].p, armR: [20 + 80 * reach, 20], emote: "sparkle", emoteT: reach } as BlobParams;
+  }
+  if (no === "5-3") {
+    toks[0].p = { ...toks[0].p, armR: [-130 + 25 * Math.sin(lf * 0.7), 0], squash: 0.03 * Math.sin(lf * 1.5) } as BlobParams;
+    toks[1].p = { ...toks[1].p, headTilt: 12 + 4 * Math.sin(lf * 0.2) } as BlobParams;
+  }
+  if (no === "5-4") {
+    const rel = clamp01((lf - 14) / 46), y = lerp(2.2, -0.4, rel);
+    fx = <>{at(0.4 - 0.1 * rel, y, lf < 14 ? 3.85 : stepTop(y) + 0.27 + 0.1 * Math.abs(Math.sin(lf * 0.5)), ox, <Paket s={0.5} />, [0.3 + lf * 0.1 * (lf > 14 ? 1 : 0), 0.5, 0.5 + lf * 0.2 * (lf > 14 ? 1 : 0)])}{at(-1.0, 3.2, 3.6, ox, <Paket s={0.5} />)}</>;
+  }
+  return { toks, fx, flag: lf > SHOT_LEN * 0.45 };
+};
+export const GerakKurir: React.FC = () => {
+  const idx = useCurrentFrame();
+  const si = Math.floor(idx / SAMPLE.length), lf = SAMPLE[idx % SAMPLE.length];
+  const s = SHOTS[si];
+  const F = si * SHOT_LEN + lf;
+  const k = 0.5 - 0.5 * Math.cos(Math.PI * clamp01(lf / (SHOT_LEN - 1)));
+  const ox = OX[s.lat];
+  const sh = s.no === "3-2" ? 1 : 0;
+  const jit = (n: number) => sh * (Math.sin(F * 1.7 + n) * 0.6 + Math.sin(F * 3.1 + n * 2) * 0.4);
+  const c = { p: lerp3(s.a.p, s.b.p, k), l: lerp3(s.a.l, s.b.l, k), fov: lerp(s.a.fov, s.b.fov, k), r: lerp(s.a.r ?? 0, s.b.r ?? 0, k) };
+  const cam: Cam = { pos: bl(c.p[0], c.p[1], c.p[2] + jit(2) * 0.03, ox), look: bl(c.l[0], c.l[1], c.l[2], ox), fov: c.fov, roll: c.r + jit(3) * 1.5 };
+  const card = cineCard(cam, LIGHT_PRESETS[s.preset]);
+  const a = animShot(s.no, s, lf, F, ox);
+  return (
+    <AbsoluteFill>
+      {s.overlay ? s.overlay(a.flag ?? false) : (
+        <>
+          <CineStage key={idx} cam={cam} glb="models/kurir.glb" visible={(n) => n.startsWith(NODE[s.lat]) || n.startsWith("Langit")} focus={bl(c.l[0], c.l[1], 0, ox)} preset={s.preset} pts={[]} interior={false}
+            look={{ ...s.gaya, dof: s.gaya.dof ? { ...s.gaya.dof, focus: bl(s.gaya.dof.focus[0], s.gaya.dof.focus[1], s.gaya.dof.focus[2], ox) } : undefined }}>
+            {s.tok.map((t, i) => {
+              const m = a.toks[i];
+              const pos = bl(m.at[0], m.at[1], m.at[2], ox);
+              return (
+                <React.Fragment key={i}>
+                  <BlobCard position={pos} height={t.h ?? 2.2} p={m.p} flip={t.flip} {...card} />
+                  {t.item && (
+                    <BlobInHand p={m.p} position={pos} height={t.h ?? 2.2} cam={cam.pos} flip={t.flip} hand={t.item.hand ?? "R"} rot={t.item.rot} off={t.item.off}>
+                      <group scale={(t.item.s ?? 1) * ((t.h ?? 2.2) / 2.1) * 1.5}>{t.item.node}</group>
+                    </BlobInHand>
+                  )}
+                </React.Fragment>
+              );
+            })}
+            {a.fx}
+            {s.fg && <Foreground cam={cam} kind={s.fg} side={s.fgSide ?? 1} color="#1a1a22" />}
+            <Dust center={bl(c.l[0], c.l[1], c.l[2], ox)} size={[2, 1.5, 2]} frame={F} />
+          </CineStage>
+          <CineGrade preset={s.preset} />
+        </>
+      )}
+      <Watermark />
+      <div style={{ position: "absolute", top: 36, left: 36, fontFamily: "Inter, sans-serif", color: "#fff", textShadow: "0 3px 8px #000", fontSize: 44, fontWeight: 900 }}>{s.no} · f{lf}</div>
+    </AbsoluteFill>
+  );
+};
