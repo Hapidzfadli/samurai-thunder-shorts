@@ -83,10 +83,10 @@ export const SheetGayaRetro: React.FC = () => (
 );
 
 /* tokoh retro di ruang 3D: kartu + benda di tangan */
-const RetroCard: React.FC<{ p: RetroParams; position: Vec3; height: number; card: object }> = ({ p, position, height, card }) => (
+export const RetroCard: React.FC<{ p: RetroParams; position: Vec3; height: number; card: object }> = ({ p, position, height, card }) => (
   <BeanCard position={position} height={height} params={{}} drawFn={(c) => drawRetro(c, p)} res={2} {...card} />
 );
-const RetroInHand: React.FC<{ p: RetroParams; position: Vec3; height: number; cam: Vec3; hand: "L" | "R"; off?: Vec3; children: React.ReactNode }> = ({ p, position, height, cam, hand, off = [0, 0, 0], children }) => {
+export const RetroInHand: React.FC<{ p: RetroParams; position: Vec3; height: number; cam: Vec3; hand: "L" | "R"; off?: Vec3; children: React.ReactNode }> = ({ p, position, height, cam, hand, off = [0, 0, 0], children }) => {
   const [cx, cy] = retroHandCanvas(p, hand);
   const h = beanCanvasToWorld(cx, cy, position, height, cam, false, 0.06);
   const face = Math.atan2(cam[0] - position[0], cam[2] - position[2]);
@@ -94,15 +94,15 @@ const RetroInHand: React.FC<{ p: RetroParams; position: Vec3; height: number; ca
 };
 
 /* ------------------------------------------------------------ tekstur lukis */
-const rnd = (s: number) => () => ((s = (s * 16807) % 2147483647) / 2147483647);
-const grain = (c: CanvasRenderingContext2D, w: number, h: number, a = 0.06, seed = 3) => {
+export const rnd = (s: number) => () => ((s = (s * 16807) % 2147483647) / 2147483647);
+export const grain = (c: CanvasRenderingContext2D, w: number, h: number, a = 0.06, seed = 3) => {
   const r = rnd(seed);
   for (let i = 0; i < (w * h) / 40; i++) {
     c.fillStyle = r() > 0.5 ? `rgba(255,255,255,${a * r()})` : `rgba(60,30,10,${a * r()})`;
     c.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2);
   }
 };
-const sweep = (c: CanvasRenderingContext2D, w: number, h: number, col: string, n = 60, seed = 5) => {
+export const sweep = (c: CanvasRenderingContext2D, w: number, h: number, col: string, n = 60, seed = 5) => {
   const r = rnd(seed);
   c.strokeStyle = col;
   c.lineCap = "round";
@@ -204,7 +204,7 @@ const drawView = (c: CanvasRenderingContext2D, w: number, h: number) => {
   c.fillRect(w * 0.72, h * 0.84, 18, 120); c.fillRect(w * 0.72 - 24, h * 0.88, 24, 10); c.fillRect(w * 0.72 - 24, h * 0.84, 10, 40); c.fillRect(w * 0.72 + 18, h * 0.9, 22, 10); c.fillRect(w * 0.72 + 30, h * 0.86, 10, 40);
   grain(c, w, h, 0.06, 33);
 };
-const label = (txt: string, bg: string, fg: string, font = "bold 64px Georgia", border = "#c9a04a") => (c: CanvasRenderingContext2D, w: number, h: number) => {
+export const label = (txt: string, bg: string, fg: string, font = "bold 64px Georgia", border = "#c9a04a") => (c: CanvasRenderingContext2D, w: number, h: number) => {
   c.fillStyle = bg; c.fillRect(0, 0, w, h);
   c.strokeStyle = border; c.lineWidth = Math.max(6, h * 0.07); c.strokeRect(c.lineWidth / 2, c.lineWidth / 2, w - c.lineWidth, h - c.lineWidth);
   c.fillStyle = fg; c.font = font; c.textAlign = "center"; c.textBaseline = "middle";
@@ -265,21 +265,21 @@ const drawBoard = (c: CanvasRenderingContext2D, w: number, h: number) => {
 const drawCabinetLabel = (t: string) => label(t, "#f4ead0", "#3a2a1a", "bold 40px monospace", "#b08a3a");
 
 /* ------------------------------------------------------------ primitif bergaris tepi */
-const stdMat = (c: string, rough = 0.85, metal = 0, emi = "#000000", ei = 0) => retroMat({ color: c, rough, metal, emissive: emi, ei });
+export const stdMat = (c: string, rough = 0.85, metal = 0, emi = "#000000", ei = 0) => retroMat({ color: c, rough, metal, emissive: emi, ei });
 const OK = 1.7; // pengali tebal garis tepi (garis tinta tebal seperti referensi)
 type PP = { g: THREE.BufferGeometry; c?: string; m?: THREE.Material; o?: number | false; position?: Vec3; rotation?: Vec3; scale?: Vec3; cast?: boolean };
-const P: React.FC<PP & { children?: React.ReactNode }> = ({ g, c = "#ccc", m, o = 2.5, position, rotation, scale, cast = true, children }) => (
+export const P: React.FC<PP & { children?: React.ReactNode }> = ({ g, c = "#ccc", m, o = 2.5, position, rotation, scale, cast = true, children }) => (
   <group position={position} rotation={rotation} scale={scale}>
     <mesh geometry={g} material={m ?? (() => { const [y0, y1] = yRange(g); return retroMat({ color: c, y0, y1 }); })()} castShadow={cast} receiveShadow />
     {o ? <mesh geometry={hullOf(g)} material={outlineMat(o * OK, INK)} /> : null}
     {children}
   </group>
 );
-const Box: React.FC<{ s: Vec3; c?: string; m?: THREE.Material; o?: number | false; p?: Vec3; r?: Vec3; cast?: boolean }> = ({ s, c, m, o, p, r, cast }) => (
+export const Box: React.FC<{ s: Vec3; c?: string; m?: THREE.Material; o?: number | false; p?: Vec3; r?: Vec3; cast?: boolean }> = ({ s, c, m, o, p, r, cast }) => (
   <P g={G.box(s[0], s[1], s[2])} c={c} m={m} o={o} position={p} rotation={r} cast={cast} />
 );
 /** bidang bertekstur kanvas (satu sisi menghadap +Z lokal) */
-const Tex: React.FC<{ w: number; h: number; px?: number; k: string; draw: (c: CanvasRenderingContext2D, w: number, h: number) => void; p?: Vec3; r?: Vec3; basic?: boolean; rep?: [number, number]; o?: number | false; rough?: number }> = ({
+export const Tex: React.FC<{ w: number; h: number; px?: number; k: string; draw: (c: CanvasRenderingContext2D, w: number, h: number) => void; p?: Vec3; r?: Vec3; basic?: boolean; rep?: [number, number]; o?: number | false; rough?: number }> = ({
   w, h, px = 512, k, draw, p, r, basic = false, rep, o = false, rough = 0.9,
 }) => {
   const tw = px, th = Math.max(8, Math.round((px * h) / w));
@@ -364,7 +364,7 @@ const Cabinet: React.FC<{ p: Vec3; r?: number; labels: string[] }> = ({ p, r = 0
     <PaperStack p={[0.02, 1.32, 0]} n={4} r={0.4} />
   </group>
 );
-const Plant: React.FC<{ p: Vec3; s?: number }> = ({ p, s = 1 }) => (
+export const Plant: React.FC<{ p: Vec3; s?: number }> = ({ p, s = 1 }) => (
   <group position={p} scale={[s, s, s]}>
     <P g={G.cyl(0.16, 0.12, 0.3, 18)} c="#c86a3a" position={[0, 0.15, 0]} />
     <Box s={[0.34, 0.03, 0.34]} c="#d87a48" p={[0, 0.3, 0]} o={1.4} />
@@ -373,7 +373,7 @@ const Plant: React.FC<{ p: Vec3; s?: number }> = ({ p, s = 1 }) => (
     ))}
   </group>
 );
-const Cactus: React.FC<{ p: Vec3 }> = ({ p }) => (
+export const Cactus: React.FC<{ p: Vec3 }> = ({ p }) => (
   <group position={p}>
     <P g={G.cyl(0.05, 0.04, 0.07, 12)} c="#d07040" o={1.2} position={[0, 0.035, 0]} />
     <P g={G.cap(0.03, 0.1, 10)} c="#4f9a5a" o={1.2} position={[0, 0.14, 0]} />
