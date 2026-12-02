@@ -2,6 +2,15 @@
 
 Bahasa komunikasi dengan user: Bahasa Indonesia. Format video: vertikal 1080x1920, 30 fps.
 
+## 0. RINGKASAN ATURAN TERBARU (02-12-2026, wajib untuk video berikutnya; detail di bagian yang disebut)
+1. **Gaya Retro** untuk tokoh, bangunan, barang, langit (bagian 2d0): `drawRetro` + `retroMat` + `RetroSky`, kartu tokoh `res={2}`.
+2. **Kamera lurus** (bagian 2a): tidak pernah miring (roll 0); hanya depan lurus, samping lurus, atas lurus; gerak sejajar sumbu (dolly, truck, crane, push-in).
+3. **Dunia tunggal + perpindahan latar lewat kamera, bukan cut** (bagian 2a): semua lokasi satu cerita ada di satu dunia 3D dan tersambung (pintu, ramp, pesawat, crane ke langit); cut hanya bila terpaksa. Contoh jadi: `src/KompleksKotak.tsx` (`UjiKompleks`, 6 latar satu shot).
+4. **Kamera berhenti (hold) di tiap aksi penting**; tokoh utama aksi ≥45-50% tinggi layar; tidak ada tokoh terpotong (bagian 2a). Tokoh selalu hidup (`life`, pose animasi).
+5. **Pustaka gerakan** `src/three/retroMotion.ts` (`ACTIONS`: jalan, lari, lompat, duduk, jongkok, berlutut, ambil, lempar, dorong, bawa, bersin, memalu, mencongkel, dll.); gerakan baru ditambah ke sana dan dicek lewat lembar `SheetGerakRetro`/`SheetAksiKotak`.
+6. **Alur persetujuan** tetap: riset + lembar pemeran/properti/latar/aksi (pratinjau gambar) → persetujuan user → storyboard kamera → naskah + suara → adegan → still-check → render. Render video: tanya lokasi (Colab sesuai aturan, atau lokal bila user menyuruh).
+7. Setelah cek frame, **perbaiki sendiri** kekurangan (jangan hanya dilaporkan), lalu kirim hasil + tautan GitHub `exports/riset/`.
+
 ## 1. Alur kerja (jangan dilompati)
 1. **Riset dulu**: fakta cerita + sumber, ciri visual tokoh, latar (luar & dalam ruangan) dan properti era/tempatnya.
 2. **Ajukan ke user dan tunggu persetujuan** sebelum membangun apa pun:
