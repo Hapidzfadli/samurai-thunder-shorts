@@ -75,9 +75,10 @@ export const kick = (f: number, hits: number[], amp = 0.1, len = 12): Vec3 => {
 export const Rig: React.FC<{ cam: Cam; shake?: Vec3 }> = ({ cam, shake = [0, 0, 0] }) => {
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
   camera.position.set(cam.pos[0] + shake[0], cam.pos[1] + shake[1], cam.pos[2]);
-  camera.up.set(0, 1, 0);
+  // ATURAN KAMERA (CLAUDE.md): tidak ada roll/miring. Tampak atas = tegak lurus ke bawah dengan "atas layar" = -Z.
+  const vertical = Math.abs(cam.look[0] - cam.pos[0]) < 1e-3 && Math.abs(cam.look[2] - cam.pos[2]) < 1e-3;
+  camera.up.set(0, vertical ? 0 : 1, vertical ? -1 : 0);
   camera.lookAt(cam.look[0] + shake[0] * 0.5, cam.look[1] + shake[1] * 0.5, cam.look[2]);
-  camera.rotateZ((cam.roll * Math.PI) / 180);
   if (camera.fov !== cam.fov) {
     camera.fov = cam.fov;
     camera.updateProjectionMatrix();
@@ -308,9 +309,9 @@ export const buildShots = (o: { dur: number; focus: Vec3; targets?: Vec3[]; fron
     { d: 1.0, h: 1.9, roll: 0, fov: fovBase, move: 0.12, az: 0 },        // lebar
     { d: 0.62, h: 1.5, roll: 0, fov: fovBase - 6, move: 0.18, az: 0.35 }, // medium
     { d: 0.34, h: 1.9, roll: 0, fov: fovBase - 12, move: 0.22, az: -0.25 }, // close-up
-    { d: 0.72, h: 0.5, roll: 4.5, fov: fovBase - 4, move: 0.1, az: 0.55 },  // sudut rendah + miring
-    { d: 0.9, h: 3.4, roll: -3, fov: fovBase, move: -0.12, az: -0.7 },     // crane/atas
-    { d: 0.5, h: 1.2, roll: -5, fov: fovBase - 8, move: 0.2, az: 0.9 },     // miring dekat
+    { d: 0.72, h: 0.5, roll: 0, fov: fovBase - 4, move: 0.1, az: 0.55 },  // sudut rendah (tanpa miring)
+    { d: 0.9, h: 3.4, roll: 0, fov: fovBase, move: -0.12, az: -0.7 },     // crane/atas
+    { d: 0.5, h: 1.2, roll: 0, fov: fovBase - 8, move: 0.2, az: 0.9 },     // dekat
   ];
   const order = style === "kacau" ? [0, 3, 2, 5, 1, 4] : style === "tegang" ? [0, 1, 3, 2, 4, 5] : [0, 1, 2, 1, 4, 0];
   const shots: Shot[] = [];

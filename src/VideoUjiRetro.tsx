@@ -39,7 +39,7 @@ const Ext1: React.FC = () => {
   const f = useCurrentFrame();
   const g = f + CUTS[0];
   const w = path(g, WALK1.f0, WALK1.f1, WALK1.a, WALK1.b);
-  const cam = move(f, 90, { pos: [-5.5, 15, 24], look: [0.5, 17, -10], fov: 62, roll: 2 }, { pos: [-4.5, 1.4, 17], look: [0.5, 9.5, -10], fov: 62, roll: 4 });
+  const cam = move(f, 90, { pos: [-5.5, 15, 24], look: [0.5, 17, -10], fov: 62, roll: 0 }, { pos: [-4.5, 1.4, 17], look: [0.5, 9.5, -10], fov: 62, roll: 0 });
   return <UjiBangunanRetro t={f} cam={cam} word={null} overlay={false} joni={{ at: w.at, p: { ...life(g), ...walk(w.dist), turn: 0.5, expr: "nyengir" } }} />;
 };
 const Ext2: React.FC = () => {
@@ -49,7 +49,7 @@ const Ext2: React.FC = () => {
   // orbit pelan mengelilingi menara dari atas
   const a = lerp(0.62, 0.86, ease(f / 75));
   const R = 34;
-  const cam: Cam = { pos: [1 + Math.sin(a) * R, lerp(17, 14, ease(f / 75)), -8 + Math.cos(a) * R], look: [1, 7.5, -7], fov: 55, roll: -2 };
+  const cam: Cam = { pos: [1 + Math.sin(a) * R, lerp(17, 14, ease(f / 75)), -8 + Math.cos(a) * R], look: [1, 7.5, -7], fov: 55, roll: 0 };
   return <UjiBangunanRetro t={f} cam={cam} word={null} overlay={false} joni={{ at: w.at, p: { ...life(g), ...walk(w.dist), turn: 0.5, expr: "nyengir" } }} />;
 };
 const Ext3: React.FC = () => {
@@ -57,26 +57,26 @@ const Ext3: React.FC = () => {
   const g = f + CUTS[2];
   const w = path(g, WALK2.f0, WALK2.f1, WALK2.a, WALK2.b);
   // kamera mengikuti Joni dari belakang menuju pintu bank (tampak belakang, menjauh)
-  const cam = move(f, 90, { pos: [2.6, 1.5, 7.5], look: [0, 2.6, -6.5], fov: 52, roll: -2 }, { pos: [1.4, 1.6, 2.8], look: [0, 2.4, -7], fov: 50, roll: -4 });
+  const cam = move(f, 90, { pos: [2.6, 1.5, 7.5], look: [0, 2.6, -6.5], fov: 52, roll: 0 }, { pos: [1.4, 1.6, 2.8], look: [0, 2.4, -7], fov: 50, roll: 0 });
   return <UjiBangunanRetro t={f} cam={cam} word={null} overlay={false} joni={{ at: w.at, p: { ...walk(w.dist, true), back: true, bob: walk(w.dist).bob } }} />;
 };
 const Int1: React.FC = () => {
   const f = useCurrentFrame();
   const g = f + CUTS[3];
-  const cam = move(f, 75, { pos: [-0.5, 1.6, 4.9], look: [0.35, 1.25, -1.4], fov: 56, roll: -2 }, { pos: [-0.3, 1.5, 4.3], look: [0.3, 1.25, -1.4], fov: 54, roll: 1 });
+  const cam = move(f, 75, { pos: [-0.5, 1.6, 4.9], look: [0.35, 1.25, -1.4], fov: 56, roll: 0 }, { pos: [-0.3, 1.5, 4.3], look: [0.3, 1.25, -1.4], fov: 54, roll: 0 });
   return <UjiGayaRetro t={f} cam={cam} word={null} overlay={false} shaft joni={{ ...life(g), expr: "nyengir", armR: [10, -6], look: 0 }} wati={{ ...life(g, 2) }} haryo={{ ...life(g, 3) }} />;
 };
 const Int2: React.FC = () => {
   const f = useCurrentFrame();
   const g = f + CUTS[4];
   const up = ease((f - 12) / 24); // angkat kaca pembesar
-  const cam = move(f, 75, { pos: [1.25, 0.95, 1.0], look: [0.42, 1.45, -1.15], fov: 46, roll: 5 }, { pos: [0.75, 1.05, 0.9], look: [0.4, 1.5, -1.15], fov: 44, roll: 3 });
+  const cam = move(f, 75, { pos: [1.25, 0.95, 1.0], look: [0.42, 1.45, -1.15], fov: 46, roll: 0 }, { pos: [0.75, 1.05, 0.9], look: [0.4, 1.5, -1.15], fov: 44, roll: 0 });
   return <UjiGayaRetro t={f} cam={cam} dof={[0.3, 1.5, -1.15]} word={null} overlay={false} shaft={false} joni={{ ...life(g), expr: up > 0.5 ? "licik" : "nyengir", armR: [lerp(10, 60, up), lerp(-6, 60, up)], look: up * 0.5 }} />;
 };
 const Int3: React.FC = () => {
   const f = useCurrentFrame();
   const g = f + CUTS[5];
-  const cam = move(f, 60, { pos: [0.12, 1.62, 1.05], look: [0.3, 1.5, -1.15], fov: 38, roll: -2 }, { pos: [0.2, 1.58, 0.55], look: [0.3, 1.52, -1.15], fov: 36, roll: -4 });
+  const cam = move(f, 60, { pos: [0.12, 1.62, 1.05], look: [0.3, 1.5, -1.15], fov: 38, roll: 0 }, { pos: [0.2, 1.58, 0.55], look: [0.3, 1.52, -1.15], fov: 36, roll: 0 });
   return <UjiGayaRetro t={f} cam={cam} word={null} overlay={false} shaft={false} joni={{ ...life(g), expr: f > 22 ? "nyengir" : "licik", armR: [60, 60], look: f > 22 ? 0 : 0.5, sweat: f > 38 }} />;
 };
 

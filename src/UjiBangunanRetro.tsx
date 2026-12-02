@@ -231,11 +231,11 @@ const Diner: React.FC<{ p: Vec3; r?: number }> = ({ p, r = 0 }) => (
 type ShotDef = { cam: Cam; word: string };
 const SHOTS: ShotDef[] = [
   // lebar sudut rendah dari seberang jalan: menara menjulang, mobil & palem latar depan
-  { cam: { pos: [-5.5, 1.3, 18.5], look: [0.5, 12, -10], fov: 62, roll: 4 }, word: "GEDUNG" },
+  { cam: { pos: [-5.5, 1.3, 18.5], look: [0.5, 12, -10], fov: 62, roll: 0 }, word: "GEDUNG" },
   // tinggi (crane): seluruh blok, jalan & kedai, gurun di belakang
-  { cam: { pos: [21, 15, 27], look: [1, 8, -8], fov: 55, roll: -2 }, word: "KOTA" },
+  { cam: { pos: [21, 15, 27], look: [1, 8, -8], fov: 55, roll: 0 }, word: "KOTA" },
   // medium: pintu masuk bank, Joni berjalan masuk, Wati di trotoar
-  { cam: { pos: [3.2, 1.5, 5.5], look: [0, 2.6, -6.5], fov: 50, roll: -3 }, word: "MASUK" },
+  { cam: { pos: [3.2, 1.5, 5.5], look: [0, 2.6, -6.5], fov: 50, roll: 0 }, word: "MASUK" },
 ];
 const SUN: Vec3 = [-30, 14, 22]; // matahari senja rendah dari kiri-depan → fasad terang bergradasi, sisi kanan gelap
 

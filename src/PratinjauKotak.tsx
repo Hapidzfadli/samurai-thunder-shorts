@@ -130,7 +130,7 @@ const Window3: React.FC<{ p: Vec3; w: number; h: number; view: DF; k: string; r?
 
 /* ================================================================ A. KANTOR STASIUN */
 export const LatarKotakA: React.FC = () => {
-  const cam: Cam = { pos: [0.7, 1.5, 3.3], look: [-0.4, 1.3, -1.8], fov: 54, roll: -2 };
+  const cam: Cam = { pos: [-0.45, 1.5, 3.7], look: [-0.45, 1.5, -4], fov: 54, roll: 0 }; // depan lurus
   const bryn = { ...poseOf("point", 0, BRYN), view: "front" as const, ...BASE_FRONT, expr: "sedih" as const, armR: [40, 70] as [number, number], armL: [-14, 8] as [number, number], light: -1 as const };
   return (
     <Scene cam={cam} sun={{ dir: [-12, 8, -10], color: "#ffac6a", intensity: 2.6 }} hemi={["#ffd6b0", "#7a4a5a", 1.15]} focus={[0, 0, -1]} gobo={{ pos: [-2.4, 5.2, -5.6], target: [0.5, 0.2, -0.6], intensity: 30 }}
@@ -175,7 +175,7 @@ export const LatarKotakA: React.FC = () => {
 
 /* ================================================================ B. GUDANG */
 export const LatarKotakB: React.FC = () => {
-  const cam: Cam = { pos: [0.6, 1.45, 6.0], look: [0.1, 1.05, -1.2], fov: 60, roll: 2 };
+  const cam: Cam = { pos: [0.2, 1.5, 6.4], look: [0.2, 1.5, -4], fov: 58, roll: 0 }; // depan lurus
   const seamus = poseOf("kneel", 24, SEAMUS);
   const dara: RetroParams = { ...DARA, ...BASE_FRONT, light: -1, turn: 0.4, expr: "datar", armL: [-20, -20], armR: [40, 50] };
   const bryn: RetroParams = { ...BRYN, ...BASE_FRONT, light: -1, expr: "licik", armL: [-110, -60], armR: [40, 40], squash: 0.04 };
@@ -192,7 +192,7 @@ export const LatarKotakB: React.FC = () => {
       </group>
       <Sign p={[-0.3, 3.3, -4.46]} w={2.4} h={0.5} txt="PENYIMPANAN PERABOT" font="bold 54px Georgia" bg="#3a2a1a" fg="#f0d890" />
       {/* peti utama + isi */}
-      <Crate p={[0.2, 0, -1.7]} open lid={1.7} r={0.12} />
+      <Crate p={[0.2, 0, -1.7]} open lid={1.7} r={0} />
       <group position={[-1.2, 0, -0.4]}>
         <Pillow p={[0, 0.07, 0]} r={[0, 0.5, 0]} /><Bottle p={[0.4, 0.1, 0.3]} r={[0, 0, 1.5]} /><Bottle p={[0.55, 0.1, -0.1]} r={[0, 0, 1.4]} water={false} />
         <Flashlight p={[-0.4, 0.04, 0.2]} r={[Math.PI / 2, 0, 0.7]} on /><Songbook p={[0.1, 0.02, 0.5]} r={[0, 0.5, 0]} />
@@ -219,36 +219,36 @@ export const LatarKotakB: React.FC = () => {
 };
 
 /* ================================================================ C. APRON BANDARA */
-export const LatarKotakC: React.FC = () => {
-  const cam: Cam = { pos: [3.2, 1.2, 11.5], look: [-0.3, 2.2, -2], fov: 58, roll: -3 };
+export const LatarKotakC: React.FC<{ top?: boolean }> = ({ top = false }) => {
+  const cam: Cam = top ? { pos: [-2, 30, -8], look: [-2, 0, -8], fov: 50, roll: 0 } :  { pos: [0.5, 1.5, 13.5], look: [0.5, 1.5, -4], fov: 56, roll: 0 }; // samping lurus (adegan memanjang di sumbu X)
   const marla: RetroParams = { ...MARLA, ...BASE_FRONT, light: -1, turn: 0.4, expr: "datar", armL: [40, 60], armR: [-14, 8] };
   const seamus: RetroParams = { ...SEAMUS, ...BASE_FRONT, light: -1, turn: -0.3, expr: "takut", sweat: true, armR: [20, 10] };
   return (
     <Scene cam={cam} sky="siang" sun={{ dir: [-14, 24, 12], color: "#fff0d8", intensity: 4.4 }} hemi={["#cfe2ff", "#9a8a7a", 1.2]} focus={[0, 0, -2]} shadowBox={22} grade="rgba(255,230,170,0.1)"
-      caption="C · APRON BANDARA (SIANG TERIK)" sub="peti diangkat forklift, ditimbang, dimuat" look={{ ao: 1.0, aoRadius: 1.5 }}>
+      caption={top ? "C · APRON BANDARA, TAMPAK ATAS" : "C · APRON BANDARA (SIANG TERIK)"} sub={top ? "kamera tegak lurus ke bawah" : "peti diangkat forklift, ditimbang, dimuat"} look={{ ao: 1.0, aoRadius: 1.5 }}>
       <Tex w={160} h={120} px={1024} k="apron" draw={drawConcrete} p={[0, 0, -20]} r={[-Math.PI / 2, 0, 0]} rep={[14, 10]} />
-      <Jet p={[-8, 0, -14]} r={0.25} s={1.0} />
+      <Jet p={[-6, 0, -14]} r={0} s={1.0} />
       <Tower p={[-24, 0, -34]} />
-      <Truck p={[9, 0, -4]} r={-0.6} />
-      <Forklift p={[0.5, 0, -2]} r={-0.35} lift={1.0} />
-      <Crate p={[0.9, 1.05, -0.2]} r={-0.35} />
-      <Trolley p={[-4.5, 0, -3]} r={0.5} />
+      <Truck p={[8, 0, -5]} r={Math.PI / 2} />
+      <Forklift p={[0.5, 0, -2]} r={Math.PI / 2} lift={1.0} />
+      <Crate p={[1.6, 1.05, -2]} r={0} />
+      <Trolley p={[-4.5, 0, -3]} r={0} />
       <CardboardBox p={[-4.3, 0.5, -3]} /><CardboardBox p={[-4.7, 0.5, -2.7]} s={[0.4, 0.35, 0.4]} r={0.3} />
-      <Trolley p={[-6.5, 0, -1]} r={0.2} /><CardboardBox p={[-6.4, 0.5, -1]} s={[0.7, 0.5, 0.5]} />
+      <Trolley p={[-6.8, 0, -1]} r={0} /><CardboardBox p={[-6.4, 0.5, -1]} s={[0.7, 0.5, 0.5]} />
       <Scale p={[4.8, 0, 3]} />
       {[[2.8, 4.8], [-2.2, 5.2], [6.5, 6.2], [-6, 3.5]].map(([x, z], i) => <Cone key={i} p={[x, 0, z]} />)}
-      <Sign p={[-2.5, 1.8, -7]} w={2.6} h={0.6} txt="CARGO · KARGO UDARA" font="bold 58px Georgia" r={0.2} />
+      <Sign p={[-2.5, 1.8, -7]} w={2.6} h={0.6} txt="CARGO · KARGO UDARA" font="bold 58px Georgia" r={0} />
       <P g={G.cyl(0.06, 0.06, 1.8, 8)} c="#3a3a40" position={[-2.5, 0.9, -7.05]} />
-      <RetroCard p={marla} position={[2.2, 0, 7.4]} height={1.7} card={CARD} />
-      <RetroInHand p={marla} position={[2.2, 0, 7.4]} height={1.7} cam={cam.pos} hand="L" off={[0, 0, 0.04]}><Clipboard p={[0, 0, 0]} /></RetroInHand>
-      <RetroCard p={seamus} position={[4.3, 0, 6.8]} height={1.7} card={CARD} />
+      {!top && <><RetroCard p={marla} position={[-0.9, 0, 7.6]} height={1.7} card={CARD} />
+      <RetroInHand p={marla} position={[-0.9, 0, 7.6]} height={1.7} cam={cam.pos} hand="L" off={[0, 0, 0.04]}><Clipboard p={[0, 0, 0]} /></RetroInHand>
+      <RetroCard p={seamus} position={[1.8, 0, 7.0]} height={1.7} card={CARD} /></>}
     </Scene>
   );
 };
 
 /* ================================================================ D. PALKA + PENAMPANG PETI */
 export const LatarKotakD: React.FC = () => {
-  const cam: Cam = { pos: [1.7, 1.0, 2.9], look: [0, 0.55, -0.6], fov: 52, roll: 3 };
+  const cam: Cam = { pos: [0.0, 0.75, 3.1], look: [0.0, 0.75, -1], fov: 50, roll: 0 }; // depan lurus (penampang)
   const bryn: RetroParams = { ...poseOf("curl", 10, BRYN), expr: "takut", view: "side", light: -1 };
   return (
     <Scene cam={cam} bg="#0e0e18" sun={{ dir: [4, 6, 6], color: "#a8b4ff", intensity: 0.5 }} hemi={["#6a7aaa", "#22203a", 0.7]} focus={[0, 0.6, -0.5]} grade="rgba(120,150,255,0.18)"
@@ -278,7 +278,7 @@ export const LatarKotakD: React.FC = () => {
 
 /* ================================================================ E. GUDANG BEA CUKAI LA */
 export const LatarKotakE: React.FC = () => {
-  const cam: Cam = { pos: [0.4, 1.6, 6.8], look: [0.3, 1.25, -1.4], fov: 58, roll: 2 };
+  const cam: Cam = { pos: [0.3, 1.5, 7.2], look: [0.3, 1.5, -4], fov: 56, roll: 0 }; // depan lurus
   const hank: RetroParams = { ...HANK, ...BASE_FRONT, light: -1, turn: 0.35, expr: "kaget", armL: [-110, -70], armR: [110, 70], squash: -0.05 };
   const agen1: RetroParams = { ...AGEN1, ...BASE_FRONT, light: -1, turn: -0.35, armR: [40, 60], armL: [-12, 8] };
   const agen2: RetroParams = { ...AGEN2, ...BASE_FRONT, light: -1, turn: -0.2, armR: [14, 10], armL: [-14, 8] };
@@ -291,8 +291,8 @@ export const LatarKotakE: React.FC = () => {
       <Sign p={[4.2, 2.1, -4.46]} w={1.5} h={0.5} txt="CUSTOMS" font="bold 70px Impact" bg="#1f3a6a" fg="#fff" />
       {/* tabung neon */}
       {[-2, 2].map((x) => <Box key={x} s={[0.1, 0.06, 3.4]} m={retroMat({ color: "#f4fcff", emissive: "#e8f4ff", ei: 1.0 })} p={[x, 4.1, -1]} o={false} cast={false} />)}
-      <Conveyor p={[0.4, 0, -1.2]} len={6.0} r={0.1} />
-      <Crate p={[0.4, 0.92, -1.3]} open lid={2.0} r={0.1} />
+      <Conveyor p={[0.4, 0, -1.2]} len={6.0} r={0} />
+      <Crate p={[0.4, 0.92, -1.3]} open lid={2.0} r={0} />
       <Scale p={[-3.4, 0, -2.4]} />
       {/* rak + dus + meja stempel */}
       <group position={[3.7, 0, -3.4]}>{[0.5, 1.3, 2.1].map((y) => <Box key={y} s={[2.2, 0.06, 0.8]} c="#5a5e68" p={[0, y, 0]} />)}{[-1.05, 1.05].map((x) => <Box key={x} s={[0.06, 2.4, 0.8]} c="#5a5e68" p={[x, 1.2, 0]} />)}{[[-0.5, 0.5], [0.4, 0.5], [-0.3, 1.3], [0.6, 1.3], [0, 2.1]].map(([x, y], i) => <CardboardBox key={i} p={[x, y + 0.03, 0]} s={[0.55, 0.45, 0.5]} r={i * 0.1} />)}</group>
@@ -360,3 +360,5 @@ export const SheetPropsKotak: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+export const LatarKotakCAtas: React.FC = () => <LatarKotakC top />;

@@ -489,11 +489,11 @@ const Room: React.FC = () => {
 type ShotDef = { cam: Cam; dof?: Vec3; word: string };
 const SHOTS: ShotDef[] = [
   // lebar: kamera rendah, jendela senja di belakang, Wati di latar depan kiri
-  { cam: { pos: [-0.3, 1.5, 4.3], look: [0.35, 1.22, -1.4], fov: 56, roll: -2 }, word: "ANGKA" },
+  { cam: { pos: [-0.3, 1.5, 4.3], look: [0.35, 1.22, -1.4], fov: 56, roll: 0 }, word: "ANGKA" },
   // medium sudut rendah: Joni di balik meja, lampu meja di latar depan
-  { cam: { pos: [1.05, 1.0, 0.85], look: [0.42, 1.45, -1.15], fov: 46, roll: 4 }, dof: [0.3, 1.5, -1.15], word: "ACAK?" },
+  { cam: { pos: [1.05, 1.0, 0.85], look: [0.42, 1.45, -1.15], fov: 46, roll: 0 }, dof: [0.3, 1.5, -1.15], word: "ACAK?" },
   // close-up: wajah Joni + kaca pembesar
-  { cam: { pos: [0.15, 1.62, 0.75], look: [0.3, 1.5, -1.15], fov: 36, roll: -3 }, word: "MUSTAHIL" },
+  { cam: { pos: [0.15, 1.62, 0.75], look: [0.3, 1.5, -1.15], fov: 36, roll: 0 }, word: "MUSTAHIL" },
 ];
 const KEY_DIR: Vec3 = [-9, 7, -14]; // matahari senja rendah dari jendela kiri-belakang
 
