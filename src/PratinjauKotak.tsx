@@ -24,20 +24,20 @@ import { BRYN, SEAMUS, DARA, MARLA, HANK, AGEN1, AGEN2 } from "./CastKotak";
 
 type Vec3 = [number, number, number];
 type KP = { embed?: boolean; cam?: Cam };
-const poseOf = (id: string, t: number, who: RetroParams): RetroParams => {
+export const poseOf = (id: string, t: number, who: RetroParams): RetroParams => {
   const a = ACTIONS.find((x) => x.id === id)!;
   return { ...who, ...(a.view === "side" ? BASE_SIDE : BASE_FRONT), light: -1, ...a.pose(t) } as RetroParams;
 };
 
 /* ------------------------------------------------------------ tekstur latar */
-const drawTimetable = (c: CanvasRenderingContext2D, w: number, h: number) => {
+export const drawTimetable = (c: CanvasRenderingContext2D, w: number, h: number) => {
   c.fillStyle = "#1f3a34"; c.fillRect(0, 0, w, h); c.strokeStyle = "#c9a04a"; c.lineWidth = 10; c.strokeRect(5, 5, w - 10, h - 10);
   c.fillStyle = "#f0d890"; c.font = "bold 46px Georgia"; c.textAlign = "center"; c.fillText("JADWAL KERETA", w / 2, 70);
   c.font = "30px monospace"; c.textAlign = "left";
   [["06:15", "GEELONG", "P1"], ["07:40", "BALLARAT", "P2"], ["09:05", "SEYMOUR", "P3"], ["11:30", "BENDIGO", "P1"], ["13:10", "SWAN HILL", "P4"], ["15:45", "ALBURY", "P2"]].forEach((r, i) => { c.fillStyle = i === 2 ? "#ff8a6a" : "#f6ead2"; c.fillText(r[0], 40, 140 + i * 56); c.fillText(r[1], 190, 140 + i * 56); c.fillText(r[2], w - 110, 140 + i * 56); });
   grain(c, w, h, 0.12, 31);
 };
-const drawMap = (c: CanvasRenderingContext2D, w: number, h: number) => {
+export const drawMap = (c: CanvasRenderingContext2D, w: number, h: number) => {
   c.fillStyle = "#e9d9a8"; c.fillRect(0, 0, w, h); c.fillStyle = "#9ac4d8"; c.fillRect(8, 8, w - 16, h - 16);
   c.fillStyle = "#9bbf7a"; const blob = (x: number, y: number, rx: number, ry: number) => { c.beginPath(); c.ellipse(w * x, h * y, w * rx, h * ry, 0.3, 0, 7); c.fill(); };
   blob(0.2, 0.35, 0.12, 0.2); blob(0.5, 0.3, 0.1, 0.16); blob(0.62, 0.35, 0.12, 0.2); blob(0.82, 0.72, 0.1, 0.1); blob(0.3, 0.75, 0.07, 0.12);
@@ -46,26 +46,26 @@ const drawMap = (c: CanvasRenderingContext2D, w: number, h: number) => {
   c.fillStyle = "#22160f"; c.font = "bold 28px Georgia"; c.fillText("WALES", w * 0.38, h * 0.2); c.fillText("MELBOURNE", w * 0.58, h * 0.86);
   grain(c, w, h, 0.1, 33);
 };
-const drawPhoto = (c: CanvasRenderingContext2D, w: number, h: number) => {
+export const drawPhoto = (c: CanvasRenderingContext2D, w: number, h: number) => {
   c.fillStyle = "#cfe0ea"; c.fillRect(0, 0, w, h); c.fillStyle = "#a8c8a0"; c.fillRect(0, h * 0.68, w, h * 0.32);
   c.fillStyle = "#e8735c"; c.beginPath(); c.ellipse(w * 0.5, h * 0.78, w * 0.26, h * 0.3, 0, 0, 7); c.fill();
   c.fillStyle = "#f6f0f0"; c.beginPath(); c.arc(w * 0.5, h * 0.4, w * 0.2, 0, 7); c.fill(); c.strokeStyle = "#22160f"; c.lineWidth = 5; c.stroke();
   c.fillStyle = "#4a3020"; c.beginPath(); c.arc(w * 0.5, h * 0.33, w * 0.21, Math.PI, 0); c.fill();
   c.fillStyle = "#22160f"; [-1, 1].forEach((d) => { c.beginPath(); c.arc(w * 0.5 + d * w * 0.07, h * 0.4, 4, 0, 7); c.fill(); }); c.beginPath(); c.arc(w * 0.5, h * 0.46, w * 0.07, 0.2, Math.PI - 0.2); c.stroke();
 };
-const drawConcrete = (c: CanvasRenderingContext2D, w: number, h: number) => {
+export const drawConcrete = (c: CanvasRenderingContext2D, w: number, h: number) => {
   c.fillStyle = "#b8a8a4"; c.fillRect(0, 0, w, h); const r = rnd(41);
   c.strokeStyle = "rgba(70,50,60,0.4)"; c.lineWidth = 4; for (let x = 0; x <= w; x += w / 4) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); } for (let y = 0; y <= h; y += h / 4) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }
   for (let i = 0; i < 14; i++) { c.fillStyle = `rgba(60,40,40,${0.08 + r() * 0.1})`; c.beginPath(); c.ellipse(r() * w, r() * h, 20 + r() * 50, 10 + r() * 24, r() * 3, 0, 7); c.fill(); }
   c.fillStyle = "#f0c860"; c.fillRect(w * 0.48, 0, w * 0.04, h);
   sweep(c, w, h, "#fff0e0", 40, 43); grain(c, w, h, 0.14, 45);
 };
-const drawCorrug = (c: CanvasRenderingContext2D, w: number, h: number) => {
+export const drawCorrug = (c: CanvasRenderingContext2D, w: number, h: number) => {
   for (let x = 0; x < w; x += 24) { c.fillStyle = (x / 24) % 2 ? "#c9bfa8" : "#d8cfb8"; c.fillRect(x, 0, 24, h); }
   c.fillStyle = "rgba(60,40,30,0.25)"; for (let i = 0; i < 10; i++) { const r = rnd(50 + i); c.fillRect(r() * w, r() * h, 6 + r() * 10, 60 + r() * 120); }
   grain(c, w, h, 0.16, 51);
 };
-const drawLAView = (c: CanvasRenderingContext2D, w: number, h: number) => {
+export const drawLAView = (c: CanvasRenderingContext2D, w: number, h: number) => {
   const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#5a9ae0"); g.addColorStop(0.6, "#bfe0f4"); g.addColorStop(1, "#f6ead0"); c.fillStyle = g; c.fillRect(0, 0, w, h);
   c.fillStyle = "#fff"; [[0.2, 0.2], [0.65, 0.28], [0.85, 0.12]].forEach(([x, y]) => { [0, 40, -40].forEach((dx, i) => { c.beginPath(); c.ellipse(w * x + dx, h * y + (i ? 8 : 0), 56 - i * 6, 26, 0, 0, 7); c.fill(); }); });
   c.fillStyle = "#c8a070"; c.fillRect(0, h * 0.78, w, h * 0.22);
@@ -122,11 +122,11 @@ const Scene: React.FC<FrameOpts & { embed?: boolean }> = ({ embed = false, cam, 
     </AbsoluteFill>
   );
 };
-const CARD = { tint: "#fff0e4", shade: "#e6cfd2", rim: "#ffc890", lightSide: -1, realShadow: true, faceCam: false, yaw: 0 }; // kamera selalu lurus (-Z): kartu tetap tegak lurus kamera di lokasi mana pun
+export const CARD = { tint: "#fff0e4", shade: "#e6cfd2", rim: "#ffc890", lightSide: -1, realShadow: true, faceCam: false, yaw: 0 }; // kamera selalu lurus (-Z): kartu tetap tegak lurus kamera di lokasi mana pun
 
 /* ------------------------------------------------------------ ruangan dasar */
-type DF = (c: CanvasRenderingContext2D, w: number, h: number) => void;
-const Shell: React.FC<{ w: number; d: number; h: number; wall: DF; floor: DF; ceil?: string; wain?: DF; wainH?: number; k: string; frep?: [number, number] }> = ({ w, d, h, wall, floor, ceil = "#f0d6b0", wain, wainH = 0.9, k, frep = [2, 2] }) => (
+export type DF = (c: CanvasRenderingContext2D, w: number, h: number) => void;
+export const Shell: React.FC<{ w: number; d: number; h: number; wall: DF; floor: DF; ceil?: string; wain?: DF; wainH?: number; k: string; frep?: [number, number] }> = ({ w, d, h, wall, floor, ceil = "#f0d6b0", wain, wainH = 0.9, k, frep = [2, 2] }) => (
   <group>
     <Tex w={w} h={d} px={1024} k={`${k}-fl`} draw={floor} p={[0, 0, 0]} r={[-Math.PI / 2, 0, 0]} rep={frep} />
     <Tex w={w} h={h} px={1024} k={`${k}-bk`} draw={wall} p={[0, h / 2, -d / 2]} />
@@ -136,7 +136,7 @@ const Shell: React.FC<{ w: number; d: number; h: number; wall: DF; floor: DF; ce
     <mesh position={[0, h, 0]} rotation={[Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[w, d]} /><primitive object={retroMat({ color: ceil, y0: -d / 2, y1: d / 2, grad: 0.3 })} attach="material" /></mesh>
   </group>
 );
-const Window3: React.FC<{ p: Vec3; w: number; h: number; view: DF; k: string; r?: number }> = ({ p, w, h, view, k, r = 0 }) => (
+export const Window3: React.FC<{ p: Vec3; w: number; h: number; view: DF; k: string; r?: number }> = ({ p, w, h, view, k, r = 0 }) => (
   <group position={p} rotation={[0, r, 0]}>
     <Tex w={w} h={h} px={1024} k={k} draw={view} basic p={[0, 0, 0.01]} />
     <Box s={[w + 0.2, 0.1, 0.16]} c="#c8a870" p={[0, h / 2 + 0.05, 0.05]} /><Box s={[w + 0.2, 0.14, 0.2]} c="#c8a870" p={[0, -h / 2 - 0.05, 0.08]} />
