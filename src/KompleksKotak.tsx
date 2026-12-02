@@ -69,7 +69,7 @@ const Ruang: React.FC<{ x0: number; x1: number; z0: number; z1: number; h: numbe
 /* ---------------------------------------------------------------- ruangan */
 const hands = (p: RetroParams, cam: Vec3, pos: Vec3, h: number, hand: "L" | "R", node: React.ReactNode, off: Vec3 = [0, 0, 0.04]) => <RetroInHand p={p} position={pos} height={h} cam={cam} hand={hand} off={off}>{node}</RetroInHand>;
 
-const Kantor: React.FC<{ f: number }> = ({ f }) => {
+const Kantor: React.FC<{ f: number; act?: boolean }> = ({ f, act = true }) => {
   // Bryn menstempel lalu menatap foto ibu (lengan mengayun pelan), mata berkedip
   const st = Math.max(0, Math.sin(f * 0.16));
   const bryn: RetroParams = { ...BRYN, ...BASE_FRONT, ...life(f, 1), light: -1, expr: "sedih", armR: [34 + 20 * st, 74 - 30 * st], armL: [-14, 8], headTilt: -3 + 3 * Math.sin(f * 0.05) };
@@ -97,12 +97,12 @@ const Kantor: React.FC<{ f: number }> = ({ f }) => {
       <PendantLamp p={[0, 2.7, -3.5]} on={0} />
       <pointLight position={[0, 2.5, -3.5]} intensity={2.6} distance={11} decay={1.4} color="#ffc070" />
       <pointLight position={[0, 2.5, 0.5]} intensity={1.4} distance={8} decay={1.4} color="#ffd8a0" />
-      <RetroCard p={bryn} position={[-2.0, 0, -4.9]} height={1.9} card={CARD} />
+      {act && <RetroCard p={bryn} position={[-2.0, 0, -4.9]} height={1.9} card={CARD} />}
     </group>
   );
 };
 
-const Gudang: React.FC<{ f: number }> = ({ f }) => {
+const Gudang: React.FC<{ f: number; act?: boolean }> = ({ f, act = true }) => {
   const seamus: RetroParams = { ...poseOf("hammer", f % 24, SEAMUS), ...life(f, 2) };
   const peek = 0.5 + 0.5 * Math.sin(f * 0.07); // Bryn naik-turun mengintip dari peti
   const dara: RetroParams = { ...DARA, ...BASE_FRONT, ...life(f, 3), light: -1, turn: 0.4, expr: "datar", armL: [-20, -20], armR: [40 + 8 * Math.sin(f * 0.1), 50] };
@@ -117,10 +117,14 @@ const Gudang: React.FC<{ f: number }> = ({ f }) => {
       <group position={[3.4, 1.9, -16.95]}><Box s={[1.8, 0.08, 0.14]} c={WOOD_D} p={[0, -0.3, 0]} /><Box s={[1.8, 0.08, 0.14]} c={WOOD_D} p={[0, 0.3, 0]} /><Saw p={[-0.5, 0, 0.1]} r={[0, 0, 0.2]} /><Hammer p={[0.1, 0.05, 0.1]} s={0.9} /><Crowbar p={[0.6, 0, 0.1]} r={[0, 0, 0.1]} /></group>
       {/* gugus aksi rapat di kiri lorong: peti+Bryn (tengah), Seamus memalu (kanan, dekat), Dara menstensil (belakang-kiri) */}
       <Crate p={[-1.3, 0, -12.4]} open lid={1.7} r={0} />
-      <RetroCard p={bryn} position={[-1.3, 0.02, -12.45]} height={1.9} card={CARD} />
-      <RetroCard p={seamus} position={[-0.5, 0, -12.0]} height={1.75} card={CARD} />
-      <RetroInHand p={seamus} position={[-0.5, 0, -12.0]} height={1.75} cam={[-0.5, 1.5, -6]} hand="R" off={[0, 0, 0.05]} rot={[0, 0, th]}><Hammer p={[0, 0.14, 0]} s={0.9} /></RetroInHand>
-      <RetroCard p={dara} position={[-2.2, 0, -13.2]} height={1.85} card={CARD} />
+      {act && (
+        <>
+          <RetroCard p={bryn} position={[-1.3, 0.02, -12.45]} height={1.9} card={CARD} />
+          <RetroCard p={seamus} position={[-0.5, 0, -12.0]} height={1.75} card={CARD} />
+          <RetroInHand p={seamus} position={[-0.5, 0, -12.0]} height={1.75} cam={[-0.5, 1.5, -6]} hand="R" off={[0, 0, 0.05]} rot={[0, 0, th]}><Hammer p={[0, 0.14, 0]} s={0.9} /></RetroInHand>
+          <RetroCard p={dara} position={[-2.2, 0, -13.2]} height={1.85} card={CARD} />
+        </>
+      )}
       <Sign p={[-2.2, 0.35, -12.7]} w={1.0} h={0.3} txt="COMPUTER" bg="#f6ead2" fg="#1c1410" font="bold 90px Impact" r={0} />
       <group position={[-2.6, 0, -11.0]}><Pillow p={[0, 0.07, 0]} r={[0, 0.5, 0]} /><Bottle p={[0.4, 0.1, 0.3]} r={[0, 0, 1.5]} /><Bottle p={[0.55, 0.1, -0.1]} r={[0, 0, 1.4]} water={false} /><Flashlight p={[-0.4, 0.04, 0.2]} r={[Math.PI / 2, 0, 0.7]} on /><Songbook p={[0.1, 0.02, 0.5]} r={[0, 0.5, 0]} /></group>
       <group position={[0.7, 0, -10.8]}><NailBox p={[0, 0, 0]} />{[0, 1, 2].map((i) => <Nail key={i} p={[0.25 + i * 0.12, 0.01, 0.1 + (i % 2) * 0.08]} r={[Math.PI / 2, 0, i]} />)}<PaintCan p={[-0.5, 0, 0.3]} /></group>
@@ -141,7 +145,7 @@ const crateAt = (f: number): { p: Vec3; tilt: number } => {
   const v = clamp((f - 540) / 40);
   return { p: [DOOR_X, 0.1 + HOLD_FLOOR, RAMP_Z1 + (-34.55 - RAMP_Z1) * v], tilt: RAMP_ANG * (1 - v) };
 };
-const Apron: React.FC<{ f: number }> = ({ f }) => {
+const Apron: React.FC<{ f: number; act?: boolean }> = ({ f, act = true }) => {
   const point = 0.5 + 0.5 * Math.sin(f * 0.09);
   const marla: RetroParams = { ...MARLA, ...BASE_FRONT, ...life(f, 4), light: -1, turn: -0.3, expr: "datar", armL: [40, 60], armR: [-30 + 60 * point, 10 + 30 * point] };
   const ca = crateAt(f);
@@ -160,8 +164,12 @@ const Apron: React.FC<{ f: number }> = ({ f }) => {
       {[[3, -20], [-3, -19.5], [9, -19.5], [-7, -25]].map(([x, z], i) => <Cone key={i} p={[x, 0, z]} />)}
       <Sign p={[-4.5, 1.8, -27]} w={2.6} h={0.6} txt="CARGO · KARGO UDARA" font="bold 58px Georgia" />
       <P g={G.cyl(0.06, 0.06, 1.8, 8)} c="#3a3a40" position={[-4.5, 0.9, -27.05]} />
-      <RetroCard p={marla} position={[2.4, 0, -22.4]} height={1.7} card={CARD} />
-      {hands(marla, [0, 1.5, -10], [2.4, 0, -22.4], 1.7, "L", <Clipboard p={[0, 0, 0]} />)}
+      {act && (
+        <>
+          <RetroCard p={marla} position={[2.4, 0, -22.4]} height={1.7} card={CARD} />
+          {hands(marla, [0, 1.5, -10], [2.4, 0, -22.4], 1.7, "L", <Clipboard p={[0, 0, 0]} />)}
+        </>
+      )}
     </group>
   );
 };
@@ -207,7 +215,7 @@ const Ramp: React.FC = () => (
   </group>
 );
 const clamp = (x: number) => Math.max(0, Math.min(1, x));
-const HoldD: React.FC<{ f: number }> = ({ f }) => {
+const HoldD: React.FC<{ f: number; act?: boolean }> = ({ f, act = true }) => {
   const bryn: RetroParams = { ...poseOf("curl", f % 30, BRYN), ...life(f, 1), expr: f % 90 < 45 ? "takut" : "meringis", view: "side", light: -1 };
   const cx = DOOR_X, cz = -34.55, z0 = -35.8, z1 = -32.9, w = 7.6;
   const wallC = "#3a3e4a";
@@ -225,7 +233,7 @@ const HoldD: React.FC<{ f: number }> = ({ f }) => {
       <Bottle p={[cx + 0.3, HOLD_FLOOR + 0.12, cz + 0.3]} r={[0, 0, 1.5]} /><Bottle p={[cx + 0.4, HOLD_FLOOR + 0.12, cz + 0.1]} r={[0, 0, 1.4]} water={false} />
       <Songbook p={[cx + 0.1, HOLD_FLOOR + 0.03, cz + 0.4]} r={[0, 0.3, 0]} /><Hammer p={[cx - 0.35, HOLD_FLOOR + 0.05, cz + 0.35]} r={[Math.PI / 2, 0, 0.5]} s={0.9} />
       <Flashlight p={[cx + 0.2, HOLD_FLOOR + 0.5, cz + 0.05]} r={[0, 0, -1.2]} on beam={1.1} />
-      <RetroCard p={bryn} position={[cx - 0.08, HOLD_FLOOR + 0.06, cz]} height={1.5} card={{ ...CARD, tint: "#e8f0ff", shade: "#b8c0e0" }} />
+      {act && <RetroCard p={bryn} position={[cx - 0.08, HOLD_FLOOR + 0.06, cz]} height={1.5} card={{ ...CARD, tint: "#e8f0ff", shade: "#b8c0e0" }} />}
       {/* tumpukan lain + jaring */}
       <Crate p={[cx - 2.4, HOLD_FLOOR, -34.6]} s={[1.3, 1.0, 1.1]} r={0} /><Crate p={[cx + 2.5, HOLD_FLOOR, -34.4]} s={[1.2, 0.9, 1.1]} r={0} />
       <CardboardBox p={[cx - 2.0, HOLD_FLOOR, -33.4]} s={[0.7, 0.5, 0.6]} r={0.3} />
@@ -258,7 +266,7 @@ const Awan: React.FC = () => {
 /* ================================================================== */
 const LA_X = 300;
 const drawWinSky: DF = (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#5a9ae0"); g.addColorStop(1, "#d8ecfa"); c.fillStyle = g; c.fillRect(0, 0, w, h); c.fillStyle = "#fff"; [[0.3, 0.6, 40], [0.7, 0.4, 30]].forEach(([x, y, r2]) => { c.beginPath(); c.arc(w * x, h * y, r2, 0, 7); c.arc(w * x + r2, h * y + 6, r2 * 0.8, 0, 7); c.fill(); }); };
-const BeaLA: React.FC<{ f: number }> = ({ f }) => {
+const BeaLA: React.FC<{ f: number; act?: boolean }> = ({ f, act = true }) => {
   const pop = 0.5 + 0.5 * Math.sin(f * 0.11);
   const hank: RetroParams = { ...HANK, ...BASE_FRONT, ...life(f, 5), light: -1, turn: 0.3, expr: "kaget", armL: [-110 - 8 * pop, -70], armR: [110 + 8 * pop, 70], squash: -0.05 * pop };
   const agen1: RetroParams = { ...AGEN1, ...BASE_FRONT, ...life(f, 6), light: -1, turn: -0.3, armR: [40 + 18 * pop, 60 - 20 * pop], armL: [-12, 8] };
@@ -276,21 +284,25 @@ const BeaLA: React.FC<{ f: number }> = ({ f }) => {
       {[-2.5, 2.5].map((x) => <Box key={x} s={[0.1, 0.06, 4.4]} m={retroMat({ color: "#f4fcff", emissive: "#e8f4ff", ei: 1.0 })} p={[X + x, 4.1, -46]} o={false} cast={false} />)}
       <Conveyor p={[X, 0, -46.2]} len={6.0} r={0} />
       <Crate p={[X, 0.92, -46.2]} open lid={2.0} r={0} />
-      <RetroCard p={bryn} position={[X, 0.95, -46.25]} height={1.5} card={CARD} />
+      {act && <RetroCard p={bryn} position={[X, 0.95, -46.25]} height={1.5} card={CARD} />}
       <Scale p={[X - 4.4, 0, -49.5]} />
       <group position={[X + 4.2, 0, -50.4]}>{[0.5, 1.3, 2.1].map((y) => <Box key={y} s={[2.2, 0.06, 0.8]} c="#5a5e68" p={[0, y, 0]} />)}{[-1.05, 1.05].map((x) => <Box key={x} s={[0.06, 2.4, 0.8]} c="#5a5e68" p={[x, 1.2, 0]} />)}{[[-0.5, 0.5], [0.4, 0.5], [-0.3, 1.3], [0.6, 1.3], [0, 2.1]].map(([x, y], i) => <CardboardBox key={i} p={[x, y + 0.03, 0]} s={[0.55, 0.45, 0.5]} r={i * 0.1} />)}</group>
       <Box s={[1.6, 0.06, 0.8]} c="#6a4a2a" p={[X - 3.4, 0.9, -50.6]} /><Stamp p={[X - 3.7, 0.96, -50.6]} /><Clipboard p={[X - 3.0, 1.0, -50.5]} r={[-1.5, 0, 0.2]} />
       <Crowbar p={[X + 1.6, 0.12, -44.5]} r={[Math.PI / 2, 0, 0.8]} /><Cone p={[X + 3.4, 0, -43.0]} /><Palm p={[X - 5.2, 0, -43.6]} h={3.2} />
-      <RetroCard p={hank} position={[X - 1.0, 0, -44.3]} height={1.8} card={CARD} />
-      <RetroCard p={agen1} position={[X + 1.1, 0, -44.3]} height={1.8} card={CARD} />
-      <RetroInHand p={agen1} position={[X + 1.1, 0, -44.3]} height={1.8} cam={[X, 1.5, -40]} hand="R" off={[0, 0, 0.04]}><Magnifier p={[0, 0, 0]} /></RetroInHand>
-      <RetroCard p={agen2} position={[X + 2.0, 0, -45.7]} height={1.9} card={CARD} />
+      {act && (
+        <>
+          <RetroCard p={hank} position={[X - 1.0, 0, -44.3]} height={1.8} card={CARD} />
+          <RetroCard p={agen1} position={[X + 1.1, 0, -44.3]} height={1.8} card={CARD} />
+          <RetroInHand p={agen1} position={[X + 1.1, 0, -44.3]} height={1.8} cam={[X, 1.5, -40]} hand="R" off={[0, 0, 0.04]}><Magnifier p={[0, 0, 0]} /></RetroInHand>
+          <RetroCard p={agen2} position={[X + 2.0, 0, -45.7]} height={1.9} card={CARD} />
+        </>
+      )}
       <pointLight position={[X, 3.4, -45]} intensity={2.4} distance={12} decay={1.4} color="#e8f4ff" />
       <pointLight position={[X, 3.2, -41.5]} intensity={1.6} distance={7} decay={1.4} color="#fff0d0" />
     </group>
   );
 };
-const KabinF: React.FC<{ f: number }> = ({ f }) => {
+const KabinF: React.FC<{ f: number; act?: boolean }> = ({ f, act = true }) => {
   const X0 = LA_X + 6, X1 = LA_X + 32, Z0 = -45, Z1 = -39;
   const bryn: RetroParams = { ...poseOf("sit", 36, BRYN), ...life(f, 1), expr: "senang", light: -1, armR: [60, 40 + 10 * Math.sin(f * 0.12)] };
   const a1: RetroParams = { ...poseOf("sit", 36, AGEN1), ...life(f, 2), light: -1 };
@@ -320,9 +332,13 @@ const KabinF: React.FC<{ f: number }> = ({ f }) => {
       <Box s={[0.22, 0.02, 0.3]} c="#f6f0e0" p={[rows[0] + 0.62, 0.78, -43.4]} r={[0, 0.2, 0]} o={0.8} cast={false} />
       <Box s={[X1 - X0 - 0.4, 0.3, 0.9]} c="#d8d0bc" p={[(X0 + X1) / 2, 2.62, -44.5]} o={1.4} cast={false} />
       <Sign p={[LA_X + 17, 2.0, -44.9]} w={1.6} h={0.36} txt="FIRST CLASS" font="bold 46px Georgia" bg="#1f3a6a" fg="#f0d890" />
-      <RetroCard p={a1} position={[rows[0] + 0.1, 0.17, -43.4]} height={1.75} card={CARD} />
-      <RetroCard p={bryn} position={[rows[2] + 0.1, 0.17, -43.4]} height={1.75} card={CARD} />
-      <RetroCard p={a2} position={[rows[4] + 0.1, 0.17, -43.4]} height={1.75} card={CARD} />
+      {act && (
+        <>
+          <RetroCard p={a1} position={[rows[0] + 0.1, 0.17, -43.4]} height={1.75} card={CARD} />
+          <RetroCard p={bryn} position={[rows[2] + 0.1, 0.17, -43.4]} height={1.75} card={CARD} />
+          <RetroCard p={a2} position={[rows[4] + 0.1, 0.17, -43.4]} height={1.75} card={CARD} />
+        </>
+      )}
       <pointLight position={[LA_X + 17, 2.3, -42.5]} intensity={2.2} distance={14} decay={1.3} color="#fff0d8" />
       <pointLight position={[LA_X + 8, 2.3, -42.5]} intensity={1.4} distance={8} decay={1.3} color="#fff0d8" />
     </group>
@@ -378,21 +394,21 @@ export const Kompleks: React.FC<{ cam: Cam; f: number }> = ({ cam, f }) => {
         <hemisphereLight args={["#cfe2ff", "#9a8a7a", 0.85]} />
         <group visible={!inLA}>
           <primitive object={target} position={[0, 0, -14]} />
-          <directionalLight target={target} position={[-24, 20, -6]} intensity={4.0} color="#fff0d8" castShadow shadow-mapSize-width={4096} shadow-mapSize-height={4096}
+          <directionalLight target={target} position={[-24, 20, -6]} intensity={4.0} color="#fff0d8" castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048}
             shadow-camera-left={-34} shadow-camera-right={34} shadow-camera-top={40} shadow-camera-bottom={-40} shadow-camera-near={1} shadow-camera-far={120} shadow-bias={-0.0006} shadow-radius={3} />
-          <Kantor f={f} />
-          <Gudang f={f} />
-          <Apron f={f} />
-          <HoldD f={f} />
+          <Kantor f={f} act={!inLA && !high && cam.pos[2] > -9} />
+          <Gudang f={f} act={!inLA && !high && cam.pos[2] > -16} />
+          <Apron f={f} act={!inLA && !high && cam.pos[2] > -26 && cam.pos[2] < -6} />
+          <HoldD f={f} act={!inLA && !high && cam.pos[2] < -15} />
           <Kota cx={0} z={-110} seed={5} />
           <Palm p={[-9, 0, -20]} h={4} /><Palm p={[12, 0, -19]} h={4.4} />
         </group>
         <group visible={inLA}>
           <primitive object={targetLA} position={[LA_X + 8, 0, -42]} />
-          <directionalLight target={targetLA} position={[LA_X - 16, 20, -30]} intensity={4.0} color="#fff0d8" castShadow shadow-mapSize-width={4096} shadow-mapSize-height={4096}
+          <directionalLight target={targetLA} position={[LA_X - 16, 20, -30]} intensity={4.0} color="#fff0d8" castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048}
             shadow-camera-left={-34} shadow-camera-right={34} shadow-camera-top={30} shadow-camera-bottom={-30} shadow-camera-near={1} shadow-camera-far={120} shadow-bias={-0.0006} shadow-radius={3} />
-          <BeaLA f={f} />
-          <KabinF f={f} />
+          <BeaLA f={f} act={inLA && !high && cam.pos[0] < LA_X + 9} />
+          <KabinF f={f} act={inLA && !high && cam.pos[0] > LA_X + 1.5} />
           <Kota cx={LA_X} z={-110} seed={9} n={22} />
           <Palm p={[LA_X - 9, 0, -20]} h={4} /><Palm p={[LA_X + 11, 0, -22]} h={4.6} /><Palm p={[LA_X - 14, 0, -34]} h={4.2} />
         </group>

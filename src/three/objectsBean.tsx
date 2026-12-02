@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { useThree } from "@react-three/fiber";
-import { useCurrentFrame } from "remotion";
 
 type Vec3 = [number, number, number];
 export const BW = 600;
@@ -1178,12 +1177,12 @@ export const drawBean = (c: CanvasRenderingContext2D, p: BeanParams) => {
 
 /** Camera-facing 2D bean card in the 3D world; drawn fresh per frame (reusing a texture left cards blank in video renders). */
 export const BeanCard: React.FC<{ position: Vec3; height?: number; params: BeanParams; flip?: boolean; roll?: number; shadow?: boolean; tint?: string; faceCam?: boolean; yaw?: number; realShadow?: boolean; rim?: string; shade?: string; lightSide?: number; drawFn?: (c: CanvasRenderingContext2D) => void; res?: number }> = ({ position, height = 2.0, params, flip = false, roll = 0, shadow = true, tint = "#fff1e0", faceCam = true, yaw = 0, realShadow = false, rim, shade, lightSide = 1, drawFn, res = 1 }) => {
-  const frameNo = useCurrentFrame();
   const camera = useThree((s) => s.camera);
-  const { cv, tex, buf } = useMemo(() => {
+  const { ctx, tex, buf } = useMemo(() => {
     const cv = document.createElement("canvas");
     cv.width = BW * res;
     cv.height = BH * res;
+    const ctx = cv.getContext("2d", { willReadFrequently: true })!;
     const buf = new Uint8Array(BW * BH * res * res * 4);
     const tex = new THREE.DataTexture(buf, BW * res, BH * res, THREE.RGBAFormat, THREE.UnsignedByteType);
     tex.colorSpace = THREE.SRGBColorSpace;
@@ -1191,16 +1190,17 @@ export const BeanCard: React.FC<{ position: Vec3; height?: number; params: BeanP
     tex.generateMipmaps = true;
     tex.minFilter = THREE.LinearMipmapLinearFilter;
     tex.magFilter = THREE.LinearFilter;
-    tex.anisotropy = 8;
-    return { cv, tex, buf };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [frameNo, res]);
+    tex.anisotropy = 4;
+    return { ctx, tex, buf };
+  }, [res]);
   useEffect(() => () => tex.dispose(), [tex]);
   // bayangan nyata dari lampu arah (alpha tekstur) + material dua-nada dengan rim light (opsional, dipakai cinemaKit)
   const depthMat = useMemo(() => (realShadow ? new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5 }) : null), [realShadow, tex]);
+  useEffect(() => () => depthMat?.dispose(), [depthMat]);
+  const hasRim = Boolean(rim);
   const rimMat = useMemo(
     () =>
-      rim
+      hasRim
         ? new THREE.ShaderMaterial({
             transparent: true,
             side: THREE.DoubleSide,
@@ -1226,9 +1226,17 @@ export const BeanCard: React.FC<{ position: Vec3; height?: number; params: BeanP
               }`,
           })
         : null,
-    [rim, tex, tint, shade, lightSide, flip],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [hasRim, tex],
   );
-  const ctx = cv.getContext("2d", { willReadFrequently: true })!;
+  useEffect(() => () => rimMat?.dispose(), [rimMat]);
+  if (rimMat) {
+    rimMat.uniforms.map.value = tex;
+    rimMat.uniforms.uTint.value.set(tint);
+    rimMat.uniforms.uShade.value.set(shade ?? tint).multiplyScalar(0.8);
+    rimMat.uniforms.uRim.value.set(rim!);
+    rimMat.uniforms.uSide.value = lightSide * (flip ? -1 : 1);
+  }
   if (drawFn) {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, BW * res, BH * res);
