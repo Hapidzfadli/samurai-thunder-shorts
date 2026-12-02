@@ -67,6 +67,72 @@ def stab(freqs=(293.7, 349.2, 440.0), dur=0.35):
     return norm(lp(x.astype(np.float32), 3500), 0.7)
 
 
+def _env(n, k):
+    return np.exp(-np.arange(n) / SR * k).astype(np.float32)
+
+
+def crate_slam(seed=1):
+    """tutup/peti menghantam kayu: dentuman rendah + 'blok' kayu + serpihan"""
+    r = np.random.default_rng(seed)
+    n = int(SR * 0.55)
+    t = np.arange(n) / SR
+    body = np.sin(2 * np.pi * (95 - 30 * t) * t) * _env(n, 9) * 1.0
+    wood = lp(r.standard_normal(n).astype(np.float32), 1800) * _env(n, 22) * 0.9
+    clack = np.sin(2 * np.pi * 620 * t) * _env(n, 60) * 0.5
+    return norm((body + wood + clack).astype(np.float32), 0.95)
+
+
+def nail_hit(seed=2):
+    """palu menghantam paku: 'tak' logam tinggi + 'dok' kayu"""
+    r = np.random.default_rng(seed)
+    n = int(SR * 0.22)
+    t = np.arange(n) / SR
+    metal = (np.sin(2 * np.pi * 2900 * t) + 0.6 * np.sin(2 * np.pi * 4300 * t)) * _env(n, 55) * 0.8
+    dok = np.sin(2 * np.pi * 210 * t) * _env(n, 30) * 0.9
+    tick = bp(r.standard_normal(n).astype(np.float32), 3200, 1500) * _env(n, 90) * 0.4 if False else lp(r.standard_normal(n).astype(np.float32), 5000) * _env(n, 120) * 0.4
+    return norm((metal + dok + tick).astype(np.float32), 0.95)
+
+
+def wood_knock(seed=3):
+    n = int(SR * 0.3)
+    t = np.arange(n) / SR
+    x = (np.sin(2 * np.pi * 175 * t) + 0.5 * np.sin(2 * np.pi * 330 * t)) * _env(n, 26)
+    return norm(x.astype(np.float32), 0.9)
+
+
+def creak(dur=0.6, f0=420, f1=900, seed=4):
+    """paku/papan berderit ditarik: nada saw menyapu naik + getar"""
+    r = np.random.default_rng(seed)
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    f = f0 + (f1 - f0) * (t / dur) ** 1.4 + 25 * np.sin(2 * np.pi * 23 * t)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    x = (np.sign(np.sin(ph)) * 0.35 + np.sin(ph) * 0.5 + 0.12 * r.standard_normal(n)) * np.sin(np.pi * np.clip(t / dur, 0, 1)) ** 0.8
+    return norm(lp(x.astype(np.float32), 3800), 0.8)
+
+
+def wood_crack(seed=5):
+    """kayu retak/tutup terlepas: retakan tajam berlapis + dentum"""
+    r = np.random.default_rng(seed)
+    n = int(SR * 0.7)
+    out = np.zeros(n, np.float32)
+    for k, (t0, g) in enumerate([(0.0, 1.0), (0.05, 0.7), (0.11, 0.55), (0.2, 0.35)]):
+        m = int(SR * 0.09)
+        c = r.standard_normal(m).astype(np.float32) * _env(m, 45) * g
+        out[int(t0 * SR): int(t0 * SR) + m] += c
+    cs = crate_slam(seed)
+    out[: len(cs)] += cs * 0.7
+    return norm(out, 0.95)
+
+
+def scrape(dur=0.45, seed=6):
+    r = np.random.default_rng(seed)
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    x = lp(r.standard_normal(n).astype(np.float32), 1400) * (0.5 + 0.5 * np.sin(2 * np.pi * 14 * t)) * np.sin(np.pi * np.clip(t / dur, 0, 1))
+    return norm(x.astype(np.float32), 0.6)
+
+
 def gull(seed=1):
     n = int(SR * 0.7)
     t = np.arange(n) / SR
@@ -83,20 +149,19 @@ def main():
     bed(sfx, K.sfx_room(7.0, 41), 0.0, T(345), 0.28, 0.4)
     for f in (12, 26, 40, 54):
         put(sfx, E.sfx_thump(f, 70)[: int(SR * 0.10)], T(f), 0.18, -0.2)         # langkah Bryn ke peti
-    put(sfx, K.sfx_squeak(0.35), T(84), 0.25, -0.2)                              # Bryn masuk peti, berderit
-    put(sfx, E.sfx_swoosh(0.5, 20), T(94), 0.25)                                 # tutup digeser
-    put(sfx, E.sfx_thump(9, 90), T(112), 0.5)                                    # tutup menutup
+    put(sfx, creak(0.5, 380, 700, 7), T(82), 0.85, -0.2)                         # Bryn naik/masuk peti, kayu berderit
+    put(sfx, scrape(0.5, 8), T(92), 0.8)                                          # tutup digeser
+    put(sfx, crate_slam(11), T(112), 1.25)                                       # TUTUP PETI MENUTUP (dentum)
     for k, f in enumerate(range(108, 204, 24)):                                  # Seamus memalu 5 paku
-        put(sfx, E.sfx_clack(f), T(f + 6), 0.55, 0.15)
-        put(sfx, E.sfx_thump(f, 150)[: int(SR * 0.12)], T(f + 6), 0.3, 0.15)
+        put(sfx, nail_hit(20 + k), T(f + 6), 1.05, 0.15)
     put(sfx, E.sfx_paper(19), T(130), 0.3)                                       # insert foto/tiket
-    put(sfx, E.sfx_thump(5, 110), T(196), 0.45)                                  # stempel TERLALU MAHAL
-    put(sfx, E.sfx_swoosh(0.4, 23), T(205), 0.3)                                 # peti diangkat
+    put(sfx, crate_slam(12)[: int(SR * 0.3)], T(196), 0.6)                                  # stempel TERLALU MAHAL
+    put(sfx, creak(0.35, 300, 520, 9), T(205), 0.7)                                 # peti diangkat berderit                                 # peti diangkat
     for f in range(214, 400, 24):
         put(sfx, E.sfx_thump(f, 80)[: int(SR * 0.10)], T(f), 0.2, 0.1)          # langkah tukang membawa peti
     put(sfx, K.sfx_squeak(0.3), T(262), 0.2, -0.2)
     put(sfx, E.sfx_swoosh(0.8, 22), T(330), 0.3)                                 # lewat pintu hangar
-    put(sfx, E.sfx_thump(3, 90), T(425), 0.5)   # peti diletakkan
+    put(sfx, crate_slam(13), T(425), 0.9)   # peti diletakkan
 
     # ------------------------------------------------------------ C. APRON (f330-620)
     bed(sfx, E.sfx_wind(16.0, 3), T(335), T(800), 0.30, 1.0)
@@ -139,11 +204,13 @@ def main():
     for k, f in enumerate(range(1170, 1262, 10)):
         put(sfx, E.sfx_beep(1500 if k % 2 == 0 else 1100, 0.12), T(f), 0.30)     # alarm berkedip
     put(sfx, stab(), T(1214), 0.40)                                              # siluet orang muncul
-    for f in (1278, 1286, 1294):
-        put(sfx, E.sfx_clack(f), T(f), 0.35, 0.2)                                # ketukan agen di peti
-    for f in (1282, 1296, 1310):
-        put(sfx, K.sfx_squeak(0.3), T(f), 0.35, 0.1)                             # paku berderit dicongkel
-    put(sfx, E.sfx_thump(7, 120), T(1318), 0.6)                                  # tutup terlepas
+    for k, f in enumerate((1278, 1286, 1294)):
+        put(sfx, wood_knock(30 + k), T(f), 1.0, 0.2)                              # agen mengetuk peti (tuk-tuk-tuk)
+    for k, f in enumerate((1280, 1294, 1308)):
+        put(sfx, creak(0.55, 420 + 40 * k, 950, 40 + k), T(f), 0.95, 0.1)         # linggis mencongkel: paku berderit
+        put(sfx, nail_hit(50 + k)[: int(SR * 0.12)], T(f + 12), 0.5, 0.1)
+    put(sfx, wood_crack(60), T(1318), 1.3)                                       # TUTUP TERLEPAS (krak!)
+    put(sfx, crate_slam(61), T(1330), 0.7)                                       # tutup jatuh ke belakang
     put(sfx, K.sfx_pop(500), T(1324), 0.4, -0.3)                                 # Pak Hank terkejut
     for f in (1348, 1360, 1378, 1396):
         put(sfx, E.sfx_boing(620 if f % 2 else 520, 0.25), T(f), 0.22)           # Bryn melambai
