@@ -7,8 +7,8 @@ import React, { useLayoutEffect, useMemo, useRef } from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import * as THREE from "three";
-import { BlobParams, BlobExpr, drawBlob, blobHead } from "./three/drawBlob";
-import { BlobCard, BlobInHand } from "./three/blobKit";
+import { RetroParams, RetroExpr, drawRetro, retroHead, retroHandCanvas } from "./three/drawRetro";
+import { BeanCard, beanCanvasToWorld } from "./three/objectsBean";
 import { G, hullOf, outlineMat, useCanvasTex, ToonRes } from "./three/toon";
 import { Rig, Cam } from "./cinemaKit";
 import { CinePost, LightShaft, Dust } from "./cinePost";
@@ -17,69 +17,80 @@ import { Watermark } from "./Watermark";
 type Vec3 = [number, number, number];
 const INK = "#3a2518";
 
-/* ------------------------------------------------------------ pemeran */
-export const JONI: BlobParams = {
-  build: "kurus", shirt: "#2f8f86", pants: "#3b3a52", pantsFrac: 0.2, tie: "#e0662e", collar: true, buttons: true,
-  hair: "side", hairColor: "#b5562a", shoes: "#4a2e1c", expr: "licik", seed: 81, nametag: true,
+/* ------------------------------------------------------------ pemeran (desain orisinal, render gaya drawRetro) */
+export const JONI: RetroParams = {
+  build: "kurus", shirt: "#2f8f86", lapel: "#f4eee4", tie: "#e0662e", tieStripe: "#f6b070", collar: true, buttons: true,
+  hair: "side", hairColor: "#b5562a", expr: "licik", nametag: true, pocket: true, pen: "#3a6ac8", pants: "#3b3a52", pantsFrac: 0.14,
 };
-export const WATI: BlobParams = {
-  build: "pir", shirt: "#e8735c", pants: "#7a3a4a", pantsFrac: 0.3, belt: "#5a2a2a", collar: true,
-  hair: "long", hairColor: "#1e1612", shoes: "#5a2a2a", expr: "datar", seed: 82, glasses: "none", pattern: "stripes", patternColor: "#f0a088",
+export const WATI: RetroParams = {
+  build: "pir", shirt: "#e8735c", lapel: "#fbe6d6", collar: true, buttons: true, belt: "#6a2a2a", pants: "#7a3a4a", pantsFrac: 0.22,
+  hair: "bob", hairColor: "#2a1a16", expr: "datar", pocket: true,
 };
-export const HARYO: BlobParams = {
-  build: "gendut", shirt: "#8a8a3e", pants: "#4a3a26", pantsFrac: 0.26, belt: "#2a1e14", buttons: true, collar: true, tie: "#6a2a5a",
-  hat: "bowler", hatColor: "#5a3a22", hair: "bald", hairColor: "#2a2a2a", shoes: "#2a1e14", expr: "senang", seed: 83, badge: "#e8c050",
+export const HARYO: RetroParams = {
+  build: "gendut", shirt: "#8a8a3e", lapel: "#f2e6cc", tie: "#6a2a5a", tieStripe: "#c87ab0", collar: true, buttons: true, belt: "#2a1e14", pants: "#4a3a26", pantsFrac: 0.16,
+  hat: "bowler", hatColor: "#5a3a22", hair: "bald", hairColor: "#3a2418", expr: "senang", badge: "#e8c050",
 };
 
-const CAST: [string, string, string, BlobParams][] = [
-  ["Joni", "DODI · kurus", "Juru hitung muda, rompi hijau toska, dasi oranye, rambut jahe", JONI],
-  ["Bu Wati", "ARA · pir", "Kepala arsip, baju salem bergaris, rambut panjang hitam", WATI],
+const CAST: [string, string, string, RetroParams][] = [
+  ["Joni", "DODI · kurus", "Juru hitung muda, rompi hijau toska, dasi oranye bergaris, rambut jahe", JONI],
+  ["Bu Wati", "ARA · pir", "Kepala arsip, blus salem, rambut bob hitam, ikat pinggang", WATI],
   ["Pak Haryo", "DODI (berat) · gendut", "Manajer bank, jas zaitun, topi bowler, lencana emas", HARYO],
 ];
-const EXPR: [string, BlobParams, BlobExpr, number?][] = [
-  ["Joni licik", JONI, "licik"], ["Joni kaget", JONI, "kaget", 1], ["Joni meringis", JONI, "meringis"], ["Wati curiga", WATI, "datar"],
-  ["Wati marah", WATI, "marah"], ["Wati senang", WATI, "senang"], ["Haryo bangga", HARYO, "senang"], ["Haryo takut", HARYO, "takut"],
+const EXPR: [string, RetroParams, RetroExpr, number?][] = [
+  ["Joni licik", JONI, "licik"], ["Joni kaget", JONI, "kaget"], ["Joni meringis", JONI, "meringis"], ["Joni senang", JONI, "senang"],
+  ["Wati curiga", WATI, "datar"], ["Wati marah", WATI, "marah"], ["Haryo bangga", HARYO, "nyengir"], ["Haryo takut", HARYO, "takut"],
 ];
 const Cv: React.FC<{ w: number; h: number; draw: (c: CanvasRenderingContext2D) => void; style?: React.CSSProperties }> = ({ w, h, draw, style }) => {
   const ref = useRef<HTMLCanvasElement>(null);
   useLayoutEffect(() => { const c = ref.current!.getContext("2d")!; c.clearRect(0, 0, w, h); draw(c); }, [draw, w, h]);
   return <canvas ref={ref} width={w} height={h} style={style} />;
 };
-const VIEWS: [string, Partial<BlobParams>][] = [["depan", {}], ["¾", { turn: 0.5 }], ["samping", { view: "side" }], ["belakang", { view: "back" }]];
+const VIEWS: [string, Partial<RetroParams>][] = [["depan", {}], ["¾ kanan", { turn: 0.5 }], ["¾ kiri", { turn: -0.5, light: -1 }], ["cahaya kiri", { light: -1, expr: "nyengir" }]];
 
 export const SheetGayaRetro: React.FC = () => (
   <AbsoluteFill style={{ background: "linear-gradient(#ffe2c0, #f0a070 70%, #c87058)", fontFamily: "Inter, sans-serif", color: INK }}>
-    <div style={{ position: "absolute", top: 22, left: 40, fontSize: 44, fontWeight: 900 }}>UJI GAYA "RETRO GURUN" · Lembar pemeran orisinal</div>
+    <div style={{ position: "absolute", top: 22, left: 40, fontSize: 44, fontWeight: 900 }}>UJI GAYA "RETRO GURUN" v2 · Lembar pemeran orisinal</div>
     <div style={{ position: "absolute", top: 100, left: 20, width: 1150, display: "flex", justifyContent: "space-around", alignItems: "flex-end" }}>
       {CAST.map(([n, v, d, p]) => (
         <div key={n} style={{ width: 360, textAlign: "center" }}>
-          <Cv w={600} h={1000} draw={(c) => drawBlob(c, p)} style={{ width: 360, height: 600 }} />
+          <Cv w={600} h={1000} draw={(c) => drawRetro(c, p)} style={{ width: 360, height: 600 }} />
           <div style={{ fontSize: 34, fontWeight: 900 }}>{n}</div>
           <div style={{ fontSize: 22, fontWeight: 700, color: "#8a2a1a" }}>{v}</div>
           <div style={{ fontSize: 20, opacity: 0.85, height: 56 }}>{d}</div>
         </div>
       ))}
     </div>
-    <div style={{ position: "absolute", top: 100, left: 1200, fontSize: 30, fontWeight: 800 }}>Joni: arah hadap</div>
+    <div style={{ position: "absolute", top: 100, left: 1200, fontSize: 30, fontWeight: 800 }}>Joni: arah hadap & sisi cahaya</div>
     <div style={{ position: "absolute", top: 150, left: 1180, width: 1200, display: "flex", justifyContent: "space-around" }}>
       {VIEWS.map(([n, v]) => (
         <div key={n} style={{ textAlign: "center" }}>
-          <Cv w={600} h={1000} draw={(c) => drawBlob(c, { ...JONI, ...v })} style={{ width: 270, height: 450 }} />
+          <Cv w={600} h={1000} draw={(c) => drawRetro(c, { ...JONI, ...v })} style={{ width: 270, height: 450 }} />
           <div style={{ fontSize: 24, fontWeight: 800 }}>{n}</div>
         </div>
       ))}
     </div>
     <div style={{ position: "absolute", top: 820, left: 40, fontSize: 32, fontWeight: 800 }}>Ekspresi</div>
     <div style={{ position: "absolute", top: 860, left: 0, right: 0, display: "flex", justifyContent: "space-around" }}>
-      {EXPR.map(([n, p, e, mo], i) => (
+      {EXPR.map(([n, p, e]) => (
         <div key={n} style={{ textAlign: "center" }}>
-          <Cv w={300} h={340} draw={(c) => blobHead(c, { ...p, expr: e, mouthOpen: mo ?? 0, seed: 90 + i, sweat: e === "takut" || e === "meringis" }, 150, 200)} style={{ width: 210, height: 238 }} />
+          <Cv w={340} h={340} draw={(c) => retroHead(c, { ...p, expr: e, sweat: e === "takut" || e === "meringis" }, 170, 200, 120)} style={{ width: 230, height: 230 }} />
           <div style={{ fontSize: 22, fontWeight: 800 }}>{n}</div>
         </div>
       ))}
     </div>
   </AbsoluteFill>
 );
+
+/* tokoh retro di ruang 3D: kartu + benda di tangan */
+const RetroCard: React.FC<{ p: RetroParams; position: Vec3; height: number; card: object }> = ({ p, position, height, card }) => (
+  <BeanCard position={position} height={height} params={{}} drawFn={(c) => drawRetro(c, p)} res={2} {...card} />
+);
+const RetroInHand: React.FC<{ p: RetroParams; position: Vec3; height: number; cam: Vec3; hand: "L" | "R"; off?: Vec3; children: React.ReactNode }> = ({ p, position, height, cam, hand, off = [0, 0, 0], children }) => {
+  const [cx, cy] = retroHandCanvas(p, hand);
+  const h = beanCanvasToWorld(cx, cy, position, height, cam, false, 0.06);
+  const face = Math.atan2(cam[0] - position[0], cam[2] - position[2]);
+  return <group position={[h[0] + off[0], h[1] + off[1], h[2] + off[2]]} rotation={[0, face, 0]}>{children}</group>;
+};
 
 /* ------------------------------------------------------------ tekstur lukis */
 const rnd = (s: number) => () => ((s = (s * 16807) % 2147483647) / 2147483647);
@@ -485,12 +496,12 @@ const SHOTS: ShotDef[] = [
   // medium sudut rendah: Joni di balik meja, lampu meja di latar depan
   { cam: { pos: [1.05, 1.0, 0.85], look: [0.42, 1.45, -1.15], fov: 46, roll: 4 }, dof: [0.3, 1.5, -1.15], word: "ACAK?" },
   // close-up: wajah Joni + kaca pembesar
-  { cam: { pos: [0.2, 1.72, 0.25], look: [0.3, 1.5, -1.15], fov: 38, roll: -3 }, dof: [0.3, 1.66, -1.15], word: "MUSTAHIL" },
+  { cam: { pos: [0.15, 1.62, 0.75], look: [0.3, 1.5, -1.15], fov: 36, roll: -3 }, word: "MUSTAHIL" },
 ];
 const KEY_DIR: Vec3 = [-9, 7, -14]; // matahari senja rendah dari jendela kiri-belakang
 
 const Sub: React.FC<{ w: string }> = ({ w }) => (
-  <div style={{ position: "absolute", left: 0, right: 0, top: 1240, textAlign: "center", fontFamily: "Inter, Arial Black, sans-serif", fontWeight: 900, fontSize: 96, color: "#fff", WebkitTextStroke: "6px #2a1a10", paintOrder: "stroke", textShadow: "0 6px 0 rgba(40,20,10,0.6)" }}>{w}</div>
+  <div style={{ position: "absolute", left: 0, right: 0, top: 1400, textAlign: "center", fontFamily: "Inter, Arial Black, sans-serif", fontWeight: 900, fontSize: 96, color: "#fff", WebkitTextStroke: "6px #2a1a10", paintOrder: "stroke", textShadow: "0 6px 0 rgba(40,20,10,0.6)" }}>{w}</div>
 );
 const Paper: React.FC = () => (
   <AbsoluteFill style={{ pointerEvents: "none", mixBlendMode: "overlay", opacity: 0.22 }}>
@@ -509,10 +520,10 @@ export const UjiGayaRetro: React.FC = () => {
   const focus: Vec3 = [0, 0, -0.8];
   const target = useMemo(() => new THREE.Object3D(), []);
   const ls = 1; // lampu utama dari kiri layar → rim di kiri
-  const card = { tint: "#ffe6cc", shade: "#b0809a", rim: "#ffc890", lightSide: -ls, realShadow: true };
-  const joni: BlobParams = { ...JONI, expr: frame === 2 ? "licik" : "senang", armR: [70, 45], armL: [-15, -25], look: frame === 2 ? 0.4 : 0 };
-  const wati: BlobParams = { ...WATI, expr: "datar", turn: 0.45, armL: [-40, -60], look: 0.6 };
-  const haryo: BlobParams = { ...HARYO, turn: -0.3, armR: [-30, -90] };
+  const card = { tint: "#fff0e4", shade: "#e6cfd2", rim: "#ffc890", lightSide: -ls, realShadow: true };
+  const joni: RetroParams = { ...JONI, light: -1, expr: frame === 2 ? "licik" : "nyengir", armR: [60, 60], armL: [-10, -20], look: frame === 2 ? 0.4 : 0 };
+  const wati: RetroParams = { ...WATI, light: -1, expr: "datar", turn: 0.45, armL: [-40, -70], look: 0.6 };
+  const haryo: RetroParams = { ...HARYO, light: -1, turn: -0.3, armR: [-30, -90] };
   const JP: Vec3 = [0.3, 0, -1.15];
   const WP: Vec3 = [-0.42, 0, 1.9];
   const HP: Vec3 = [1.3, 0, -2.15];
@@ -544,24 +555,24 @@ export const UjiGayaRetro: React.FC = () => {
         <CoatRack p={[-2.5, 0, 0.3]} />
         <Plant p={[-2.4, 0, 2.2]} s={1.2} />
         {/* tokoh */}
-        <BlobCard p={joni} position={JP} height={2.05} {...card} />
-        <BlobInHand p={joni} position={JP} height={2.05} cam={cam.pos} hand="R" off={[0, 0.02, 0.02]}>
+        <RetroCard p={joni} position={JP} height={2.05} card={card} />
+        <RetroInHand p={joni} position={JP} height={2.05} cam={cam.pos} hand="R" off={[0, 0.02, 0.02]}>
           <group rotation={[0, 0, 0.5]}>
             <P g={G.tor(0.075, 0.012, 8, 28)} m={stdMat(BRASS, 0.3, 0.8)} o={1.5} position={[0, 0.11, 0]} />
             <mesh position={[0, 0.11, 0]}><circleGeometry args={[0.075, 24]} /><meshPhysicalMaterial color="#e8f6ff" transparent opacity={0.3} roughness={0} /></mesh>
             <P g={G.cyl(0.013, 0.016, 0.12, 8)} c="#4a2a8a" o={1.2} position={[0, -0.02, 0]} />
           </group>
-        </BlobInHand>
-        <BlobCard p={wati} position={WP} height={1.75} {...card} />
-        <BlobInHand p={wati} position={WP} height={1.75} cam={cam.pos} hand="L" off={[0, -0.02, 0.03]}>
+        </RetroInHand>
+        <RetroCard p={wati} position={WP} height={1.75} card={card} />
+        <RetroInHand p={wati} position={WP} height={1.75} cam={cam.pos} hand="L" off={[0, -0.02, 0.03]}>
           <Box s={[0.26, 0.34, 0.02]} c="#d8903a" o={1.5} r={[0, 0, 0.2]} />
-        </BlobInHand>
-        <BlobCard p={haryo} position={HP} height={1.75} {...card} />
-        <BlobInHand p={haryo} position={HP} height={1.75} cam={cam.pos} hand="R" off={[0, 0, 0.03]}>
+        </RetroInHand>
+        <RetroCard p={haryo} position={HP} height={1.75} card={card} />
+        <RetroInHand p={haryo} position={HP} height={1.75} cam={cam.pos} hand="R" off={[0, 0, 0.03]}>
           <P g={G.cyl(0.04, 0.034, 0.08, 14)} c="#f6f2ea" o={1.2} />
-        </BlobInHand>
+        </RetroInHand>
         {/* atmosfer: sorot cahaya jendela + debu */}
-        <LightShaft from={[-1.4, 2.6, -3.0]} to={[0.3, 0.0, -0.4]} r0={0.7} r1={1.4} color="#ffcf98" strength={0.32} />
+        {frame === 0 && <LightShaft from={[-1.4, 2.6, -3.0]} to={[0.3, 0.0, -0.4]} r0={0.7} r1={1.4} color="#ffcf98" strength={0.32} />}
         <Dust center={[-0.5, 1.7, -2.4]} size={[2.4, 1.8, 1.0]} n={220} frame={frame} color="#fff0d0" />
         <CinePost look={{ exposure: 1.05, env: 0.25, ao: 1.6, aoRadius: 0.6, bloom: 0.55, dof: S.dof ? { focus: S.dof, range: 1.2, blur: 2.2 } : undefined }} />
       </ThreeCanvas>

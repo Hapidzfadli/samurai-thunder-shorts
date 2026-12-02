@@ -1177,15 +1177,15 @@ export const drawBean = (c: CanvasRenderingContext2D, p: BeanParams) => {
 };
 
 /** Camera-facing 2D bean card in the 3D world; drawn fresh per frame (reusing a texture left cards blank in video renders). */
-export const BeanCard: React.FC<{ position: Vec3; height?: number; params: BeanParams; flip?: boolean; roll?: number; shadow?: boolean; tint?: string; faceCam?: boolean; yaw?: number; realShadow?: boolean; rim?: string; shade?: string; lightSide?: number; drawFn?: (c: CanvasRenderingContext2D) => void }> = ({ position, height = 2.0, params, flip = false, roll = 0, shadow = true, tint = "#fff1e0", faceCam = true, yaw = 0, realShadow = false, rim, shade, lightSide = 1, drawFn }) => {
+export const BeanCard: React.FC<{ position: Vec3; height?: number; params: BeanParams; flip?: boolean; roll?: number; shadow?: boolean; tint?: string; faceCam?: boolean; yaw?: number; realShadow?: boolean; rim?: string; shade?: string; lightSide?: number; drawFn?: (c: CanvasRenderingContext2D) => void; res?: number }> = ({ position, height = 2.0, params, flip = false, roll = 0, shadow = true, tint = "#fff1e0", faceCam = true, yaw = 0, realShadow = false, rim, shade, lightSide = 1, drawFn, res = 1 }) => {
   const frameNo = useCurrentFrame();
   const camera = useThree((s) => s.camera);
   const { cv, tex, buf } = useMemo(() => {
     const cv = document.createElement("canvas");
-    cv.width = BW;
-    cv.height = BH;
-    const buf = new Uint8Array(BW * BH * 4);
-    const tex = new THREE.DataTexture(buf, BW, BH, THREE.RGBAFormat, THREE.UnsignedByteType);
+    cv.width = BW * res;
+    cv.height = BH * res;
+    const buf = new Uint8Array(BW * BH * res * res * 4);
+    const tex = new THREE.DataTexture(buf, BW * res, BH * res, THREE.RGBAFormat, THREE.UnsignedByteType);
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.flipY = true;
     tex.generateMipmaps = true;
@@ -1194,7 +1194,7 @@ export const BeanCard: React.FC<{ position: Vec3; height?: number; params: BeanP
     tex.anisotropy = 8;
     return { cv, tex, buf };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [frameNo]);
+  }, [frameNo, res]);
   useEffect(() => () => tex.dispose(), [tex]);
   // bayangan nyata dari lampu arah (alpha tekstur) + material dua-nada dengan rim light (opsional, dipakai cinemaKit)
   const depthMat = useMemo(() => (realShadow ? new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5 }) : null), [realShadow, tex]);
@@ -1230,10 +1230,13 @@ export const BeanCard: React.FC<{ position: Vec3; height?: number; params: BeanP
   );
   const ctx = cv.getContext("2d", { willReadFrequently: true })!;
   if (drawFn) {
-    ctx.clearRect(0, 0, BW, BH);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, BW * res, BH * res);
+    ctx.scale(res, res);
     drawFn(ctx);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
   } else drawBean(ctx, params);
-  buf.set(ctx.getImageData(0, 0, BW, BH).data);
+  buf.set(ctx.getImageData(0, 0, BW * res, BH * res).data);
   tex.needsUpdate = true;
   const w = (height * BW) / BH;
   const face = faceCam ? Math.atan2(camera.position.x - position[0], camera.position.z - position[2]) : yaw;
