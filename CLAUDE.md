@@ -64,6 +64,7 @@ Acuan teknik gambar: video referensi "Why Humans Can't Pick Random Numbers" (tir
 - Belum ada: tampak samping/belakang & pose duduk/jalan untuk drawRetro. Buat dulu bila adegan butuh (porting dari drawBlob).
 - Kumis/janggut tidak boleh menutupi mulut.
 - **Bangunan & barang**: semua mesh pakai `retroMat` (`src/three/retroMat.ts`): gradasi vertikal per benda (`yRange(geometri)` → `y0/y1`), bayangan cel lembut berwarna (`RETRO_LOOKS` senja/siang/malam, `setRetroLook`), kilap tepi hangat, butiran kertas; tetap menerima bayangan nyata & lightmap. Garis tepi tinta `#22160f`, tebal ×1.7 (`OK`). Tekstur kanvas lukis (wallpaper, lantai papan, papan nama, kalender, dll.) dipasang lewat `retroMat({ map })`.
+- **Langit luar ruangan**: `RetroSky` (`src/three/RetroSky.tsx`, `<RetroSky at={cam.pos} pal="senja|siang|malam" sunU={..} />`): kubah equirect lukis (cakrawala di tengah tekstur) berisi gradasi, awan kumulus berlapis (sorot hangat + bayangan lavender), awan tipis, matahari + sinar, burung, mesa berlapis kabut. Jangan pakai langit polos. Contoh eksterior: `src/UjiBangunanRetro.tsx`, lembar `exports/riset/gaya-retro-bangunan.jpg`.
 - **Cahaya khas**: 1 matahari/lampu utama hangat + `spotLight` ber-`map={blindsGobo()}` + `castShadow` yang menembus lubang jendela → belang cahaya kerai di lantai/dinding; lampu gantung & lampu meja `pointLight` hangat; `CinePost` (AO, bloom); lapisan grading radial + tekstur kertas (`Paper`) di atas kanvas.
 
 ## 2d. GAYA TOKOH LAMA (drawBlob, dipakai EUREKA & Tarantula; video baru pakai 2d0)

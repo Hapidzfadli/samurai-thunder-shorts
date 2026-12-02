@@ -12,30 +12,12 @@ import { Rig, Cam } from "./cinemaKit";
 import { CinePost, Dust } from "./cinePost";
 import { Watermark } from "./Watermark";
 import { retroMat } from "./three/retroMat";
+import { RetroSky } from "./three/RetroSky";
 import { P, Box, Tex, RetroCard, grain, sweep, rnd, label, JONI, WATI, HARYO } from "./UjiGayaRetro";
 
 type Vec3 = [number, number, number];
 
 /* ------------------------------------------------------------ tekstur lukis */
-const drawSky = (c: CanvasRenderingContext2D, w: number, h: number) => {
-  const g = c.createLinearGradient(0, 0, 0, h);
-  g.addColorStop(0, "#4a4a9a"); g.addColorStop(0.3, "#9a6ab0"); g.addColorStop(0.5, "#f08a8a"); g.addColorStop(0.62, "#ffb070"); g.addColorStop(0.7, "#ffd890"); g.addColorStop(1, "#ffe8b0");
-  c.fillStyle = g; c.fillRect(0, 0, w, h);
-  const cloud = (x: number, y: number, s: number, col: string) => { c.fillStyle = col; [[0, 0, 1], [0.9, -0.15, 0.8], [-0.9, 0.05, 0.75], [1.7, 0.1, 0.55], [-1.6, 0.15, 0.5]].forEach(([dx, dy, k]) => { c.beginPath(); c.ellipse(x + dx * s, y + dy * s, s * k, s * k * 0.5, 0, 0, 7); c.fill(); }); c.fillStyle = "rgba(255,240,220,0.35)"; c.beginPath(); c.ellipse(x - s * 0.2, y - s * 0.25, s * 1.2, s * 0.18, 0, 0, 7); c.fill(); };
-  cloud(w * 0.2, h * 0.28, 90, "rgba(255,170,190,0.8)"); cloud(w * 0.72, h * 0.2, 120, "rgba(240,150,190,0.75)"); cloud(w * 0.5, h * 0.42, 70, "rgba(255,190,170,0.7)"); cloud(w * 0.9, h * 0.38, 60, "rgba(255,200,180,0.6)");
-  const sg = c.createRadialGradient(w * 0.3, h * 0.64, 10, w * 0.3, h * 0.64, 260);
-  sg.addColorStop(0, "rgba(255,252,225,1)"); sg.addColorStop(0.2, "rgba(255,235,170,0.85)"); sg.addColorStop(1, "rgba(255,200,120,0)");
-  c.fillStyle = sg; c.fillRect(0, 0, w, h);
-  // mesa & bukit jauh berlapis (kabut gradasi)
-  const ridge = (y0: number, amp: number, col: string, seed: number, mesa: boolean) => {
-    const r = rnd(seed); c.fillStyle = col; c.beginPath(); c.moveTo(0, h);
-    let x = 0; c.lineTo(0, y0);
-    while (x < w) { const L = 60 + r() * 160; const top = y0 - r() * amp; if (mesa && r() > 0.55) { c.lineTo(x + 20, top); c.lineTo(x + L - 20, top); c.lineTo(x + L, y0); } else c.quadraticCurveTo(x + L / 2, y0 - r() * amp * 0.5, x + L, y0); x += L; }
-    c.lineTo(w, h); c.fill();
-  };
-  ridge(h * 0.72, 90, "#d98a88", 3, true); ridge(h * 0.78, 50, "#c47478", 5, true); ridge(h * 0.83, 25, "#b06470", 7, false);
-  grain(c, w, h, 0.05, 9);
-};
 const drawFacade = (c: CanvasRenderingContext2D, w: number, h: number) => {
   // dinding terakota dengan pita zigzag + jendela kaca toska per lantai
   c.fillStyle = "#e7a77a"; c.fillRect(0, 0, w, h);
@@ -275,10 +257,7 @@ export const UjiBangunanRetro: React.FC = () => {
         <directionalLight target={target} position={[focus[0] + SUN[0], focus[1] + SUN[1], focus[2] + SUN[2]]} intensity={4.6} color="#ffb070"
           castShadow shadow-mapSize-width={4096} shadow-mapSize-height={4096} shadow-camera-left={-30} shadow-camera-right={30} shadow-camera-top={30} shadow-camera-bottom={-30} shadow-camera-near={1} shadow-camera-far={120} shadow-bias={-0.0008} shadow-radius={4} />
         {/* langit kubah lukis */}
-        <mesh position={cam.pos} scale={[1, 1, 1]}>
-          <sphereGeometry args={[300, 32, 20]} />
-          <SkyMat />
-        </mesh>
+        <RetroSky at={cam.pos} pal="senja" sunU={0.68} />
         {/* tanah: pasir, jalan, trotoar */}
         <Tex w={200} h={200} px={1024} k="pasir" draw={drawSand} p={[0, -0.02, 0]} r={[-Math.PI / 2, 0, 0]} rep={[16, 16]} />
         <Tex w={120} h={9} px={1024} k="aspal" draw={drawAsphalt} p={[0, 0, 7.5]} r={[-Math.PI / 2, 0, 0]} rep={[8, 1]} />
@@ -316,23 +295,4 @@ export const UjiBangunanRetro: React.FC = () => {
       <Watermark />
     </AbsoluteFill>
   );
-};
-
-/** kubah langit: tekstur lukis senja dipetakan ke bola (sisi dalam) */
-const SkyMat: React.FC = () => {
-  const tex = useMemo(() => {
-    const cv = document.createElement("canvas");
-    cv.width = 2048; cv.height = 1024;
-    const c = cv.getContext("2d")!;
-    // separuh atas bola = langit; cakrawala di tengah kanvas
-    c.fillStyle = "#ffe8b0"; c.fillRect(0, 0, 2048, 1024);
-    const sky = document.createElement("canvas"); sky.width = 2048; sky.height = 560;
-    drawSky(sky.getContext("2d")!, 2048, 560);
-    c.drawImage(sky, 0, 0, 2048, 540);
-    c.fillStyle = "#b06470"; c.fillRect(0, 530, 2048, 494);
-    const t = new THREE.CanvasTexture(cv);
-    t.colorSpace = THREE.SRGBColorSpace;
-    return t;
-  }, []);
-  return <meshBasicMaterial map={tex} side={THREE.BackSide} toneMapped={false} depthWrite={false} />;
 };
