@@ -3,6 +3,7 @@ Disinkronkan dengan jalur kamera & aksi di src/KompleksKotak.tsx (frame → deti
 Keluaran: public/audio/kompleks_master.mp3 (-14 LUFS).
 """
 import importlib.util
+import json
 import subprocess
 import sys
 import wave
@@ -27,6 +28,16 @@ AWAN = _load("awan_audio", "scripts/build_audio_awan.py")
 SR = E.SR
 put, norm, nz, bp, lp = E.put, E.norm, E.nz, E.bp, E.lp
 OUT = ROOT / "public" / "audio" / "kompleks_master.mp3"
+VOICE_JSON = ROOT / "src" / "kotak_voice.json"
+TIMING_JSON = ROOT / "src" / "kompleks_timing.json"
+# detik mulai tiap kalimat (mengikuti titik berhenti kamera); (adegan, indeks) -> (detik, pan)
+STARTS = {
+    ("s01_hook", 0): (0.10, 0.0), ("s02_rindu", 0): (3.50, 0.0), ("s03_ide", 0): (7.00, 0.0),
+    ("s04_loket", 0): (12.40, 0.3), ("s04_loket", 1): (13.95, 0.0), ("s05_rencana", 0): (15.20, 0.0),
+    ("s06_salah", 0): (20.00, 0.0), ("s07_kotak", 0): (26.30, 0.0), ("s07_kotak", 1): (30.20, 0.0),
+    ("s08_ketahuan", 0): (37.85, 0.0), ("s08_ketahuan", 1): (40.65, -0.2), ("s08_ketahuan", 2): (43.55, 0.2),
+    ("s09_twist", 0): (46.50, 0.0),
+}
 FPS = 30
 TOTAL = 1530 / FPS
 
@@ -143,7 +154,24 @@ def main():
     ip_v = [0.45, 0.45, 0.6, 0.6, 0.65, 0.6, 0.2, 0.2, 0.9, 1.0, 0.8, 0.7, 0.7, 0.55, 0.4]
     mutes = [(20.2, 25.3), (T(1124), T(1130))]
     mus = E.music_bed(TOTAL, ip_t, ip_v, mutes)
-    master = mus[:N] * 0.50 + sfx[:N]
+    # ------------------------------------------------------------ voiceover (dodi + ara) + timing subtitle
+    V = json.loads(VOICE_JSON.read_text())
+    vo = np.zeros((N + SR, 2), np.float32)
+    lines = []
+    for sc in V["scenes"]:
+        for i, ln in enumerate(sc["lines"]):
+            t0, pan = STARTS[(sc["scene"], i)]
+            y = E.load_wav(ROOT / ln["file"])
+            put(vo, y, t0, 1.0, pan)
+            d = len(y) / SR
+            words = [{"w": w, "from": int(round((t0 + a) * FPS)), "to": int(round((t0 + b) * FPS))} for w, a, b in E.align_script(ln["text"], ln["wordsSec"], d)]
+            lines.append({"scene": sc["scene"], "text": ln["text"], "from": int(round(t0 * FPS)), "to": int(round((t0 + d) * FPS)), "words": words})
+    TIMING_JSON.write_text(json.dumps({"fps": FPS, "total": 1530, "lines": lines}, ensure_ascii=False, indent=1))
+    vo = vo[:N]
+    env = np.abs(vo[:, 0]) + np.abs(vo[:, 1])
+    win = int(0.08 * SR)
+    env = np.convolve(env, np.ones(win, np.float32) / win, mode="same")
+    master = mus[:N] * 0.50 * (1.0 / (1.0 + 7.0 * env))[:, None] + sfx[:N] * (1.0 / (1.0 + 1.2 * env))[:, None] + vo * 1.15
     tt = np.arange(N) / SR
     master *= (np.minimum(1.0, tt / 0.02) * np.clip((TOTAL - tt) / 1.0, 0.0, 1.0))[:, None]
     master = np.tanh(master / (np.max(np.abs(master)) + 1e-6) * 1.4) / np.tanh(1.4) * 0.92
