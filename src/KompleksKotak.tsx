@@ -13,11 +13,11 @@ import { CinePost, Dust } from "./cinePost";
 import { RetroSky } from "./three/RetroSky";
 import { retroMat } from "./three/retroMat";
 import { RetroParams } from "./three/drawRetro";
-import { P, Box, Tex, RetroCard, RetroInHand, drawWall, drawWainscot, drawFloor, drawView, drawClock, drawCalendar, Desk, DeskLamp, AddingMachine, PaperStack, Mug, Cabinet, Plant, Cactus, CoatRack, Chair, PendantLamp, BRASS, WOOD_D } from "./UjiGayaRetro";
-import { Crate, Hammer, Nail, NailBox, Saw, Flashlight, Pillow, Bottle, Songbook, PaintCan, Clipboard, Crowbar, Stamp, Scale, CardboardBox, Forklift, Trolley, Cone, Truck, Jet, Tower, Sign, Palm, drawPlanks } from "./three/retroProps";
-import { BRYN, SEAMUS, DARA, MARLA } from "./CastKotak";
+import { P, Box, Tex, rnd, sweep, grain, RetroCard, RetroInHand, drawWall, drawWainscot, drawFloor, drawView, drawClock, drawCalendar, Desk, DeskLamp, AddingMachine, PaperStack, Mug, Cabinet, Plant, Cactus, CoatRack, Chair, PendantLamp, BRASS, WOOD_D } from "./UjiGayaRetro";
+import { Crate, Hammer, Nail, NailBox, Saw, Flashlight, Pillow, Bottle, Songbook, PaintCan, Clipboard, Crowbar, Magnifier, Stamp, Scale, CardboardBox, Forklift, Trolley, Cone, Truck, Jet, Tower, Conveyor, Sign, Palm, drawPlanks } from "./three/retroProps";
+import { BRYN, SEAMUS, DARA, MARLA, HANK, AGEN1, AGEN2 } from "./CastKotak";
 import { BASE_FRONT, life } from "./three/retroMotion";
-import { CARD, poseOf, Window3, drawTimetable, drawMap, drawPhoto, drawConcrete, DF } from "./PratinjauKotak";
+import { CARD, poseOf, Window3, drawTimetable, drawMap, drawPhoto, drawConcrete, drawCorrug, drawLAView, DF } from "./PratinjauKotak";
 
 type Vec3 = [number, number, number];
 
@@ -36,14 +36,29 @@ const WallZ: React.FC<{ z: number; x0: number; x1: number; h: number; draw: DF; 
     </group>
   );
 };
-const Ruang: React.FC<{ x0: number; x1: number; z0: number; z1: number; h: number; wall: DF; floor: DF; ceil: string; k: string; backDoor?: Door; frontWallDoor?: Door; wain?: DF; frep?: [number, number] }> = ({ x0, x1, z0, z1, h, wall, floor, ceil, k, backDoor, wain, frep = [2, 2] }) => {
+/** dinding sejajar sumbu Z (bidang x = const) dengan satu lubang pintu */
+const WallX: React.FC<{ x: number; z0: number; z1: number; h: number; draw: DF; k: string; rot: number; door?: { cz: number; w: number; h: number } }> = ({ x, z0, z1, h, draw, k, rot, door }) => {
+  if (!door) return <Tex w={z1 - z0} h={h} px={1024} k={k} draw={draw} p={[x, h / 2, (z0 + z1) / 2]} r={[0, rot, 0]} />;
+  const a = door.cz - door.w / 2, b = door.cz + door.w / 2;
+  return (
+    <group>
+      <Tex w={a - z0} h={h} px={512} k={`${k}-a`} draw={draw} p={[x, h / 2, (z0 + a) / 2]} r={[0, rot, 0]} />
+      <Tex w={z1 - b} h={h} px={512} k={`${k}-b`} draw={draw} p={[x, h / 2, (b + z1) / 2]} r={[0, rot, 0]} />
+      <Tex w={door.w} h={h - door.h} px={512} k={`${k}-t`} draw={draw} p={[x, (h + door.h) / 2, door.cz]} r={[0, rot, 0]} />
+      {[a, b].map((z) => <Box key={z} s={[0.3, door.h, 0.14]} c="#6a4a2a" p={[x, door.h / 2, z]} />)}
+      <Box s={[0.3, 0.16, door.w + 0.28]} c="#6a4a2a" p={[x, door.h + 0.02, door.cz]} />
+    </group>
+  );
+};
+const Ruang: React.FC<{ x0: number; x1: number; z0: number; z1: number; h: number; wall: DF; floor: DF; ceil: string; k: string; backDoor?: Door; frontDoor?: Door; rightDoor?: { cz: number; w: number; h: number }; wain?: DF; frep?: [number, number] }> = ({ x0, x1, z0, z1, h, wall, floor, ceil, k, backDoor, frontDoor, rightDoor, wain, frep = [2, 2] }) => {
   const w = x1 - x0, d = z1 - z0, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
   return (
     <group>
       <Tex w={w} h={d} px={1024} k={`${k}-fl`} draw={floor} p={[cx, 0, cz]} r={[-Math.PI / 2, 0, 0]} rep={frep} />
       <WallZ z={z0} x0={x0} x1={x1} h={h} draw={wall} k={`${k}-bk`} door={backDoor} />
       <Tex w={d} h={h} px={1024} k={`${k}-l`} draw={wall} p={[x0, h / 2, cz]} r={[0, Math.PI / 2, 0]} />
-      <Tex w={d} h={h} px={1024} k={`${k}-r`} draw={wall} p={[x1, h / 2, cz]} r={[0, -Math.PI / 2, 0]} />
+      <WallX x={x1} z0={z0} z1={z1} h={h} draw={wall} k={`${k}-r`} rot={-Math.PI / 2} door={rightDoor} />
+      {(frontDoor) && <WallZ z={z1} x0={x0} x1={x1} h={h} draw={wall} k={`${k}-fr`} door={frontDoor} />}
       {wain && <><Tex w={d} h={0.9} px={1024} k={`${k}-wl`} draw={wain} p={[x0 + 0.02, 0.45, cz]} r={[0, Math.PI / 2, 0]} /><Tex w={d} h={0.9} px={1024} k={`${k}-wr`} draw={wain} p={[x1 - 0.02, 0.45, cz]} r={[0, -Math.PI / 2, 0]} />{!backDoor && <Tex w={w} h={0.9} px={1024} k={`${k}-wb`} draw={wain} p={[cx, 0.45, z0 + 0.02]} />}</>}
       {/* plafon menghalangi sinar matahari (castShadow) */}
       <mesh position={[cx, h, cz]} rotation={[Math.PI / 2, 0, 0]} castShadow receiveShadow><planeGeometry args={[w, d]} /><primitive object={retroMat({ color: ceil, y0: -d / 2, y1: d / 2, grad: 0.3, side: THREE.DoubleSide })} attach="material" /></mesh>
@@ -119,26 +134,186 @@ const Gudang: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
+const crateAt = (f: number): { p: Vec3; tilt: number } => {
+  const u = clamp((f - 440) / 100);
+  if (f < 440) return { p: [DOOR_X, 0.0, RAMP_Z0], tilt: 0 };
+  if (u < 1) return { p: [DOOR_X, 0.1 + HOLD_FLOOR * u, RAMP_Z0 + (RAMP_Z1 - RAMP_Z0) * u], tilt: RAMP_ANG };
+  const v = clamp((f - 540) / 40);
+  return { p: [DOOR_X, 0.1 + HOLD_FLOOR, RAMP_Z1 + (-34.55 - RAMP_Z1) * v], tilt: RAMP_ANG * (1 - v) };
+};
 const Apron: React.FC<{ f: number }> = ({ f }) => {
-  const lift = 0.35 + 0.65 * (f < 330 ? 0 : Math.min(1, (f - 330) / 70)); // forklift mengangkat peti setelah kamera berhenti
   const point = 0.5 + 0.5 * Math.sin(f * 0.09);
   const marla: RetroParams = { ...MARLA, ...BASE_FRONT, ...life(f, 4), light: -1, turn: -0.3, expr: "datar", armL: [40, 60], armR: [-30 + 60 * point, 10 + 30 * point] };
+  const ca = crateAt(f);
   return (
     <group>
       <Tex w={260} h={200} px={1024} k="apron-k" draw={drawConcrete} p={[0, -0.01, -90]} r={[-Math.PI / 2, 0, 0]} rep={[22, 16]} />
-      <Jet p={[12, 0, -42]} r={0} s={1.1} />
+      <JetD />
+      <Ramp />
+      {f < 580 && <group position={ca.p} rotation={[ca.tilt, 0, 0]}><Crate p={[0, 0, 0]} r={0} /></group>}
       <Tower p={[-26, 0, -60]} />
       <Truck p={[26, 0, -26]} r={Math.PI / 2} />
-      <Forklift p={[-0.6, 0, -26]} r={Math.PI / 2} lift={lift} />
-      <Crate p={[0.95, lift + 0.05, -26]} r={0} />
+      <Forklift p={[-2.6, 0, -26]} r={Math.PI / 2} lift={0.35} />
       <Trolley p={[8, 0, -24]} r={0} /><CardboardBox p={[8, 0.5, -24]} /><CardboardBox p={[8.4, 0.5, -23.8]} s={[0.4, 0.35, 0.4]} r={0.3} />
       <Trolley p={[11, 0, -26]} r={0} /><CardboardBox p={[11, 0.5, -26]} s={[0.7, 0.5, 0.5]} />
-      <Scale p={[3.6, 0, -23.5]} />
+      <Scale p={[3.9, 0, -23.5]} />
       {[[3, -20], [-3, -19.5], [9, -19.5], [-7, -25]].map(([x, z], i) => <Cone key={i} p={[x, 0, z]} />)}
-      <Sign p={[-3.5, 1.8, -27]} w={2.6} h={0.6} txt="CARGO · KARGO UDARA" font="bold 58px Georgia" />
-      <P g={G.cyl(0.06, 0.06, 1.8, 8)} c="#3a3a40" position={[-3.5, 0.9, -27.05]} />
-      <RetroCard p={marla} position={[1.9, 0, -22.4]} height={1.7} card={CARD} />
-      {hands(marla, [0, 1.5, -10], [1.9, 0, -22.4], 1.7, "L", <Clipboard p={[0, 0, 0]} />)}
+      <Sign p={[-4.5, 1.8, -27]} w={2.6} h={0.6} txt="CARGO · KARGO UDARA" font="bold 58px Georgia" />
+      <P g={G.cyl(0.06, 0.06, 1.8, 8)} c="#3a3a40" position={[-4.5, 0.9, -27.05]} />
+      <RetroCard p={marla} position={[2.4, 0, -22.4]} height={1.7} card={CARD} />
+      {hands(marla, [0, 1.5, -10], [2.4, 0, -22.4], 1.7, "L", <Clipboard p={[0, 0, 0]} />)}
+    </group>
+  );
+};
+
+/* ================================================================== */
+/* PESAWAT DENGAN PINTU KARGO + PALKA (D) — kamera masuk lewat pintu     */
+/* ================================================================== */
+const JX = -2.84, JZ = -34, JS = 1.1;          // pintu kargo jatuh di x dunia = 0.9
+const DOOR_X = JX + 3.4 * JS;                  // 0.9
+const HOLD_FLOOR = 2.4;
+const JetD: React.FC = () => {
+  const R = 1.4;
+  const fus = (c = "#f0e6d0") => c;
+  const arcStart = (10 * Math.PI) / 180, arcLen = (300 * Math.PI) / 180; // celah pintu: θ -50°…+10° (sisi +Z)
+  return (
+    <group position={[JX, 0, JZ]} scale={[JS, JS, JS]}>
+      <P g={G.cyl(R, R, 9.4, 28)} c={fus()} position={[-2.8, 3.2, 0]} rotation={[0, 0, Math.PI / 2]} />
+      <P g={G.sph(R, 24, 14)} c={fus()} position={[-7.5, 3.2, 0]} scale={[1.7, 1, 1]} />
+      <P g={G.cyl(R, R, 3.0, 28, true, arcStart, arcLen)} m={retroMat({ color: "#f0e6d0", y0: -1.4, y1: 1.4 })} o={false} position={[3.4, 3.2, 0]} rotation={[0, 0, Math.PI / 2]} />
+      <P g={G.cyl(R, R, 2.5, 28)} c={fus()} position={[6.15, 3.2, 0]} rotation={[0, 0, Math.PI / 2]} />
+      <P g={G.sph(R, 24, 14)} c={fus()} position={[7.4, 3.2, 0]} scale={[1.6, 0.85, 0.85]} />
+      {/* bingkai pintu */}
+      <Box s={[3.2, 0.12, 0.14]} c="#8a2a22" p={[3.4, 3.46, 1.38]} o={1.6} /><Box s={[3.2, 0.12, 0.14]} c="#8a2a22" p={[3.4, 2.1, 0.92]} o={1.6} />
+      {[1.9, 4.9].map((x) => <Box key={x} s={[0.12, 1.45, 0.14]} c="#8a2a22" p={[x, 2.78, 1.15]} o={1.6} />)}
+      <Box s={[9.0, 0.24, 0.06]} c="#d8483a" p={[-2.6, 3.0, 1.37]} o={1} cast={false} />
+      {Array.from({ length: 14 }, (_, i) => { const x = -6.4 + i * 0.58; return <Box key={i} s={[0.3, 0.3, 0.06]} c="#2a3a58" p={[x, 3.75, 1.3]} o={0.8} cast={false} />; })}
+      {/* sayap rendah di depan pintu + mesin di bawah sayap */}
+      <Box s={[3.5, 0.2, 14]} c="#e8e0cc" p={[-3.0, 2.3, 0]} />
+      {[-1, 1].map((d) => <Box key={d} s={[3.8, 0.18, 6.5]} c="#e8e0cc" p={[-3.0, 2.35, d * 4.4]} r={[0, d * -0.45, 0]} />)}
+      {[-1, 1].map((d) => <P key={d} g={G.cyl(0.5, 0.45, 2.2, 16)} c="#a8aab4" position={[-3.6, 1.75, d * 3.4]} rotation={[0, 0, Math.PI / 2]} />)}
+      <Box s={[0.5, 4.2, 0.2]} c="#d8483a" p={[7.0, 5.2, 0]} r={[0, 0, -0.35]} o={1.6} /><Box s={[2.2, 0.14, 5.2]} c="#e8e0cc" p={[7.3, 3.5, 0]} />
+      {[[-6, 0], [-3, -1.2], [-3, 1.2]].map(([x, z]) => <group key={`${x}${z}`}><Box s={[0.18, 1.4, 0.18]} c="#5a5e68" p={[x, 1.2, z]} /><P g={G.cyl(0.4, 0.4, 0.25, 14)} c="#1c1c22" position={[x, 0.42, z]} rotation={[Math.PI / 2, 0, 0]} o={1.4} /></group>)}
+    </group>
+  );
+};
+const RAMP_Z0 = -26, RAMP_Z1 = -33.0, RAMP_ANG = Math.atan(HOLD_FLOOR / (RAMP_Z0 - RAMP_Z1));
+const Ramp: React.FC = () => (
+  <group>
+    <Box s={[1.5, 0.12, Math.hypot(HOLD_FLOOR, RAMP_Z0 - RAMP_Z1)]} c="#4a4e58" p={[DOOR_X, HOLD_FLOOR / 2 - 0.06, (RAMP_Z0 + RAMP_Z1) / 2]} r={[RAMP_ANG, 0, 0]} />
+    {[-0.78, 0.78].map((d) => <Box key={d} s={[0.08, 0.14, Math.hypot(HOLD_FLOOR, RAMP_Z0 - RAMP_Z1)]} c="#e8873a" p={[DOOR_X + d, HOLD_FLOOR / 2 + 0.04, (RAMP_Z0 + RAMP_Z1) / 2]} r={[RAMP_ANG, 0, 0]} o={1.2} />)}
+    {[-0.6, 0.6].map((d) => <Box key={d} s={[0.1, HOLD_FLOOR - 0.2, 0.1]} c="#3a3e48" p={[DOOR_X + d, (HOLD_FLOOR - 0.2) / 2, RAMP_Z1 + 0.5]} />)}
+    <Box s={[3.4, 0.12, 1.4]} c="#4a4e58" p={[DOOR_X, HOLD_FLOOR - 0.06, -33.0 + 0.3]} />
+  </group>
+);
+const clamp = (x: number) => Math.max(0, Math.min(1, x));
+const HoldD: React.FC<{ f: number }> = ({ f }) => {
+  const bryn: RetroParams = { ...poseOf("curl", f % 30, BRYN), ...life(f, 1), expr: f % 90 < 45 ? "takut" : "meringis", view: "side", light: -1 };
+  const cx = DOOR_X, cz = -34.55, z0 = -35.8, z1 = -32.9, w = 7.6;
+  const wallC = "#3a3e4a";
+  return (
+    <group>
+      <Box s={[w, 0.12, z1 - z0]} c="#4a4e5a" p={[cx, HOLD_FLOOR - 0.06, (z0 + z1) / 2]} />
+      <Box s={[w, 0.1, z1 - z0]} c="#2a2d38" p={[cx, 4.5, (z0 + z1) / 2]} />
+      <Box s={[w, 2.1, 0.1]} c={wallC} p={[cx, 3.45, z0]} />
+      {[-1, 1].map((d) => <Box key={d} s={[0.1, 2.1, z1 - z0]} c={wallC} p={[cx + d * w / 2, 3.45, (z0 + z1) / 2]} />)}
+      {Array.from({ length: 9 }, (_, i) => <Box key={i} s={[0.1, 2.1, 0.12]} c="#2a2d38" p={[cx - 3.5 + i * 0.875, 3.45, z0 + 0.1]} o={1} cast={false} />)}
+      <Box s={[w - 0.4, 0.06, 0.06]} c="#c8c040" p={[cx, 3.0, z0 + 0.08]} o={0.8} cast={false} />
+      {/* peti penampang + isi */}
+      <Crate p={[cx, HOLD_FLOOR, cz]} cut r={0} />
+      <Pillow p={[cx - 0.3, HOLD_FLOOR + 0.12, cz + 0.1]} r={[0, 0.2, 0]} />
+      <Bottle p={[cx + 0.3, HOLD_FLOOR + 0.12, cz + 0.3]} r={[0, 0, 1.5]} /><Bottle p={[cx + 0.4, HOLD_FLOOR + 0.12, cz + 0.1]} r={[0, 0, 1.4]} water={false} />
+      <Songbook p={[cx + 0.1, HOLD_FLOOR + 0.03, cz + 0.4]} r={[0, 0.3, 0]} /><Hammer p={[cx - 0.35, HOLD_FLOOR + 0.05, cz + 0.35]} r={[Math.PI / 2, 0, 0.5]} s={0.9} />
+      <Flashlight p={[cx + 0.2, HOLD_FLOOR + 0.5, cz + 0.05]} r={[0, 0, -1.2]} on beam={1.1} />
+      <RetroCard p={bryn} position={[cx - 0.08, HOLD_FLOOR + 0.06, cz]} height={1.5} card={{ ...CARD, tint: "#e8f0ff", shade: "#b8c0e0" }} />
+      {/* tumpukan lain + jaring */}
+      <Crate p={[cx - 2.4, HOLD_FLOOR, -34.6]} s={[1.3, 1.0, 1.1]} r={0} /><Crate p={[cx + 2.5, HOLD_FLOOR, -34.4]} s={[1.2, 0.9, 1.1]} r={0} />
+      <CardboardBox p={[cx - 2.0, HOLD_FLOOR, -33.4]} s={[0.7, 0.5, 0.6]} r={0.3} />
+      {Array.from({ length: 7 }, (_, i) => <Box key={`n${i}`} s={[0.02, 2.0, 0.02]} c="#c8a860" p={[cx + 3.0, 3.45, z0 + 0.2 + i * 0.22]} o={0.4} cast={false} />)}
+      <pointLight position={[cx, 4.1, -34]} intensity={2.4} distance={7} decay={1.5} color="#ffb070" />
+      <pointLight position={[cx + 0.3, 3.2, -33.4]} intensity={1.6} distance={5} decay={1.5} color="#fff2b0" />
+    </group>
+  );
+};
+
+/* ================================================================== */
+/* AWAN untuk penerbangan Melbourne → Los Angeles (ada paralaks)        */
+/* ================================================================== */
+const Awan: React.FC = () => {
+  const r = rnd(77);
+  const puffs = useMemo(() => Array.from({ length: 90 }, (_, i) => ({ x: -40 + (i / 89) * 380 + (r() - 0.5) * 20, y: 50 + r() * 120, z: -80 + r() * 150, s: 7 + r() * 16, c: r() > 0.5 ? "#fff6f2" : "#ffd6dc" })).map((q) => (Math.abs(q.z + 19) < 20 + q.s * 1.6 && Math.abs(q.y - 120) < 45 + q.s ? { ...q, z: -19 + (q.z > -19 ? 1 : -1) * (22 + q.s * 1.7) } : q)), []);
+  return (
+    <group>
+      {puffs.map((q, i) => (
+        <group key={i} position={[q.x, q.y, q.z]} scale={[q.s, q.s * 0.55, q.s * 0.7]}>
+          {[[0, 0, 0, 1], [0.9, -0.1, 0.1, 0.8], [-0.9, -0.15, 0, 0.75], [0.3, 0.45, 0, 0.7], [1.6, -0.2, 0, 0.5]].map(([x, y, z, k], j) => <P key={j} g={G.sph(1, 14, 10)} c={q.c} o={1.2} position={[x, y, z]} scale={[k, k, k]} cast={false} />)}
+        </group>
+      ))}
+    </group>
+  );
+};
+
+/* ================================================================== */
+/* LOS ANGELES: apron + gudang bea cukai (E) + kabin pesawat (F)         */
+/* ================================================================== */
+const LA_X = 300;
+const drawWinSky: DF = (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#5a9ae0"); g.addColorStop(1, "#d8ecfa"); c.fillStyle = g; c.fillRect(0, 0, w, h); c.fillStyle = "#fff"; [[0.3, 0.6, 40], [0.7, 0.4, 30]].forEach(([x, y, r2]) => { c.beginPath(); c.arc(w * x, h * y, r2, 0, 7); c.arc(w * x + r2, h * y + 6, r2 * 0.8, 0, 7); c.fill(); }); };
+const BeaLA: React.FC<{ f: number }> = ({ f }) => {
+  const pop = 0.5 + 0.5 * Math.sin(f * 0.11);
+  const hank: RetroParams = { ...HANK, ...BASE_FRONT, ...life(f, 5), light: -1, turn: 0.3, expr: "kaget", armL: [-110 - 8 * pop, -70], armR: [110 + 8 * pop, 70], squash: -0.05 * pop };
+  const agen1: RetroParams = { ...AGEN1, ...BASE_FRONT, ...life(f, 6), light: -1, turn: -0.3, armR: [40, 60], armL: [-12, 8] };
+  const agen2: RetroParams = { ...AGEN2, ...BASE_FRONT, ...life(f, 7), light: -1, turn: -0.2, armR: [14, 10], armL: [-14, 8] };
+  const bryn: RetroParams = { ...BRYN, ...BASE_FRONT, ...life(f, 1), light: -1, expr: "licik", armL: [-130 - 10 * pop, -40], armR: [130 + 10 * pop, 40], bob: -20 + 30 * pop };
+  const X = LA_X;
+  return (
+    <group>
+      <Tex w={260} h={200} px={1024} k="apron-la" draw={drawConcrete} p={[X, -0.01, -70]} r={[-Math.PI / 2, 0, 0]} rep={[22, 16]} />
+      <Ruang x0={X - 6} x1={X + 6} z0={-52} z1={-40} h={4.2} wall={drawCorrug} floor={drawConcrete} ceil="#a8a49c" k="la" frontDoor={{ cx: X, w: 3.4, h: 3.0 }} rightDoor={{ cz: -41.6, w: 1.8, h: 2.4 }} frep={[3, 3]} />
+      <Window3 p={[X - 3.4, 2.4, -51.96]} w={2.4} h={1.8} view={drawLAView} k="la-view" />
+      <Sign p={[X + 1.8, 3.3, -51.95]} w={3.4} h={0.7} txt="WELCOME TO LOS ANGELES" font="bold 56px Georgia" bg="#d8483a" fg="#fff4d8" />
+      <Sign p={[X + 4.6, 2.2, -51.95]} w={1.5} h={0.5} txt="CUSTOMS" font="bold 70px Impact" bg="#1f3a6a" fg="#fff" />
+      <Sign p={[X, 3.6, -39.9]} w={3.0} h={0.45} txt="BEA CUKAI · CUSTOMS" font="bold 52px Georgia" bg="#1f3a6a" fg="#fff" r={Math.PI} />
+      {[-2.5, 2.5].map((x) => <Box key={x} s={[0.1, 0.06, 4.4]} m={retroMat({ color: "#f4fcff", emissive: "#e8f4ff", ei: 1.0 })} p={[X + x, 4.1, -46]} o={false} cast={false} />)}
+      <Conveyor p={[X, 0, -46.2]} len={6.0} r={0} />
+      <Crate p={[X, 0.92, -46.2]} open lid={2.0} r={0} />
+      <RetroCard p={bryn} position={[X, 0.95, -46.25]} height={1.5} card={CARD} />
+      <Scale p={[X - 4.4, 0, -49.5]} />
+      <group position={[X + 4.2, 0, -50.4]}>{[0.5, 1.3, 2.1].map((y) => <Box key={y} s={[2.2, 0.06, 0.8]} c="#5a5e68" p={[0, y, 0]} />)}{[-1.05, 1.05].map((x) => <Box key={x} s={[0.06, 2.4, 0.8]} c="#5a5e68" p={[x, 1.2, 0]} />)}{[[-0.5, 0.5], [0.4, 0.5], [-0.3, 1.3], [0.6, 1.3], [0, 2.1]].map(([x, y], i) => <CardboardBox key={i} p={[x, y + 0.03, 0]} s={[0.55, 0.45, 0.5]} r={i * 0.1} />)}</group>
+      <Box s={[1.6, 0.06, 0.8]} c="#6a4a2a" p={[X - 3.4, 0.9, -50.6]} /><Stamp p={[X - 3.7, 0.96, -50.6]} /><Clipboard p={[X - 3.0, 1.0, -50.5]} r={[-1.5, 0, 0.2]} />
+      <Crowbar p={[X + 1.6, 0.12, -44.5]} r={[Math.PI / 2, 0, 0.8]} /><Cone p={[X + 3.4, 0, -43.0]} /><Palm p={[X - 5.2, 0, -43.6]} h={3.2} />
+      <RetroCard p={hank} position={[X - 1.1, 0, -47.6]} height={1.8} card={CARD} />
+      <RetroCard p={agen1} position={[X + 1.2, 0, -47.7]} height={1.8} card={CARD} />
+      <RetroInHand p={agen1} position={[X + 1.2, 0, -47.7]} height={1.8} cam={[X, 1.5, -40]} hand="R" off={[0, 0, 0.04]}><Magnifier p={[0, 0, 0]} /></RetroInHand>
+      <RetroCard p={agen2} position={[X + 0.1, 0, -49.4]} height={1.9} card={CARD} />
+      <pointLight position={[X, 3.4, -45]} intensity={2.4} distance={12} decay={1.4} color="#e8f4ff" />
+      <pointLight position={[X, 3.2, -41.5]} intensity={1.6} distance={7} decay={1.4} color="#fff0d0" />
+    </group>
+  );
+};
+const KabinF: React.FC<{ f: number }> = ({ f }) => {
+  const X0 = LA_X + 6, X1 = LA_X + 32, Z0 = -45, Z1 = -39;
+  const bryn: RetroParams = { ...poseOf("sit", 36, BRYN), ...life(f, 1), expr: "senang", light: -1, armR: [60, 40 + 10 * Math.sin(f * 0.12)] };
+  const a1: RetroParams = { ...poseOf("sit", 36, AGEN1), ...life(f, 2), light: -1 };
+  const a2: RetroParams = { ...poseOf("sit", 36, AGEN2), ...life(f, 3), light: -1 };
+  const rows = [310, 313.5, 317, 320.5, 324].map((x) => LA_X + (x - 300));
+  const Seat: React.FC<{ x: number }> = ({ x }) => (
+    <group position={[x, 0, -43.4]}>
+      <Box s={[0.9, 0.14, 0.8]} c="#2f6f9a" p={[0, 0.3, 0]} /><Box s={[0.14, 1.0, 0.8]} c="#2f6f9a" p={[-0.46, 0.8, 0]} /><Box s={[0.18, 0.28, 0.5]} c="#245a80" p={[-0.5, 1.4, 0]} o={1.4} />
+      <Box s={[0.9, 0.04, 0.12]} c="#8a8e98" p={[0, 0.5, 0.42]} o={1} /><Box s={[0.1, 0.3, 0.7]} c="#245a80" p={[0, 0.15, 0]} cast={false} />
+    </group>
+  );
+  return (
+    <group>
+      <Ruang x0={X0} x1={X1} z0={Z0} z1={Z1} h={2.7} wall={(c, w, h) => { c.fillStyle = "#ece4cf"; c.fillRect(0, 0, w, h); sweep(c, w, h, "#fff8e8", 40, 91); grain(c, w, h, 0.1, 93); }} floor={(c, w, h) => { c.fillStyle = "#34506a"; c.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 64) { c.fillStyle = "rgba(255,255,255,0.08)"; c.fillRect(x, 0, 6, h); } grain(c, w, h, 0.12, 95); }} ceil="#f4eee0" k="kab" />
+      {rows.map((x, i) => <React.Fragment key={x}><Seat x={x} /><group position={[x - 0.5, 0, -44.94]}><Tex w={0.75} h={0.52} px={256} k="kab-win" draw={drawWinSky} basic p={[0.0, 1.45, 0.02]} /><Box s={[0.9, 0.66, 0.06]} c="#b8b4a8" p={[0, 1.45, -0.02]} o={1.6} /></group></React.Fragment>)}
+      <Box s={[X1 - X0 - 0.4, 0.3, 0.9]} c="#d8d0bc" p={[(X0 + X1) / 2, 2.35, -44.4]} o={1.4} />
+      <Sign p={[LA_X + 17, 2.0, -44.9]} w={1.6} h={0.36} txt="FIRST CLASS" font="bold 46px Georgia" bg="#1f3a6a" fg="#f0d890" />
+      <RetroCard p={a1} position={[rows[0] + 0.1, 0.17, -43.4]} height={1.75} card={CARD} />
+      <RetroCard p={bryn} position={[rows[2] + 0.1, 0.17, -43.4]} height={1.75} card={CARD} />
+      <Mug p={[rows[2] + 0.5, 0.58, -43.0]} />
+      <RetroCard p={a2} position={[rows[4] + 0.1, 0.17, -43.4]} height={1.75} card={CARD} />
+      <pointLight position={[LA_X + 17, 2.3, -42.5]} intensity={2.2} distance={14} decay={1.3} color="#fff0d8" />
+      <pointLight position={[LA_X + 8, 2.3, -42.5]} intensity={1.4} distance={8} decay={1.3} color="#fff0d8" />
     </group>
   );
 };
@@ -147,6 +322,9 @@ const Apron: React.FC<{ f: number }> = ({ f }) => {
 export const Kompleks: React.FC<{ cam: Cam; f: number }> = ({ cam, f }) => {
   const { width, height } = useVideoConfig();
   const target = useMemo(() => new THREE.Object3D(), []);
+  const targetLA = useMemo(() => new THREE.Object3D(), []);
+  const inLA = cam.pos[0] > 150;
+  const high = cam.pos[1] > 30;
   return (
     <AbsoluteFill style={{ background: "#ffb070" }}>
       <ThreeCanvas width={width} height={height} shadows camera={{ fov: cam.fov, near: 0.05, far: 900, position: cam.pos }}>
@@ -154,13 +332,24 @@ export const Kompleks: React.FC<{ cam: Cam; f: number }> = ({ cam, f }) => {
         <Rig cam={cam} />
         <RetroSky at={cam.pos} pal="siang" sunU={0.3} />
         <hemisphereLight args={["#cfe2ff", "#9a8a7a", 0.85]} />
-        <primitive object={target} position={[0, 0, -14]} />
-        <directionalLight target={target} position={[-24, 20, -6]} intensity={4.0} color="#fff0d8" castShadow shadow-mapSize-width={4096} shadow-mapSize-height={4096}
-          shadow-camera-left={-34} shadow-camera-right={34} shadow-camera-top={34} shadow-camera-bottom={-34} shadow-camera-near={1} shadow-camera-far={120} shadow-bias={-0.0006} shadow-radius={3} />
-        <Kantor f={f} />
-        <Gudang f={f} />
-        <Apron f={f} />
-        <Dust center={[0, 2, -6]} size={[6, 2.4, 8]} n={160} frame={0} color="#fff0d0" />
+        <group visible={!inLA}>
+          <primitive object={target} position={[0, 0, -14]} />
+          <directionalLight target={target} position={[-24, 20, -6]} intensity={4.0} color="#fff0d8" castShadow shadow-mapSize-width={4096} shadow-mapSize-height={4096}
+            shadow-camera-left={-34} shadow-camera-right={34} shadow-camera-top={40} shadow-camera-bottom={-40} shadow-camera-near={1} shadow-camera-far={120} shadow-bias={-0.0006} shadow-radius={3} />
+          <Kantor f={f} />
+          <Gudang f={f} />
+          <Apron f={f} />
+          <HoldD f={f} />
+        </group>
+        <group visible={inLA}>
+          <primitive object={targetLA} position={[LA_X + 8, 0, -42]} />
+          <directionalLight target={targetLA} position={[LA_X - 16, 20, -30]} intensity={4.0} color="#fff0d8" castShadow shadow-mapSize-width={4096} shadow-mapSize-height={4096}
+            shadow-camera-left={-34} shadow-camera-right={34} shadow-camera-top={30} shadow-camera-bottom={-30} shadow-camera-near={1} shadow-camera-far={120} shadow-bias={-0.0006} shadow-radius={3} />
+          <BeaLA f={f} />
+          <KabinF f={f} />
+        </group>
+        {high && <Awan />}
+        {!high && !inLA && <Dust center={[0, 2, -6]} size={[6, 2.4, 8]} n={160} frame={0} color="#fff0d0" />}
         <CinePost look={{ exposure: 1.05, env: 0.2, ao: 1.2, aoRadius: 0.8, bloom: 0.5 }} />
       </ThreeCanvas>
       <AbsoluteFill style={{ background: "radial-gradient(120% 80% at 30% 35%, rgba(255,210,150,0.12), rgba(90,30,60,0.22))", mixBlendMode: "soft-light" }} />
@@ -170,23 +359,35 @@ export const Kompleks: React.FC<{ cam: Cam; f: number }> = ({ cam, f }) => {
 
 const ease = (x: number) => { const t = Math.max(0, Math.min(1, x)); return t * t * (3 - 2 * t); };
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
-/** JALUR KAMERA dengan titik berhenti (hold) di tiap aksi agar aksi terbaca jelas.
- *  Kunci: [frame, x, z, fov]. Semua sejajar sumbu, roll 0, horizontal. Hold = plateau dengan push-in pelan.
- *  HOLD 1 (f 0-95)   kantor: Bryn menstempel & menatap foto ibu
- *  HOLD 2 (f 200-275) gudang: Bryn mengintip dari peti, Seamus memalu, Dara menstensil
- *  HOLD 3 (f 365-430) apron: forklift mengangkat peti, Bu Marla menunjuk timbangan */
-export const KOMPLEKS_FRAMES = 500;
-const KEYS: [number, number, number, number][] = [
-  [0, -2.0, 1.2, 50], [70, -2.0, -0.6, 48], [100, -2.0, -0.9, 48],
-  [140, -0.2, -2.4, 56], [180, 0.0, -7.4, 62],
-  [205, -1.0, -8.5, 64], [235, -1.0, -8.9, 62], [275, -1.0, -9.4, 60],
-  [305, 0.9, -11.0, 60], [345, 0.9, -17.6, 62],
-  [370, 0.9, -19.0, 52], [430, 0.9, -19.6, 50],
-  [500, 8.5, -19.6, 56],
+/** JALUR KAMERA tanpa cut, dengan titik berhenti (hold) di tiap aksi.
+ *  Kunci: [frame, x, y, z, fov]. Semua sejajar sumbu, roll 0, arah pandang horizontal.
+ *  HOLD 1 (f 0-100)    kantor: Bryn menstempel & menatap foto ibu
+ *  HOLD 2 (f 205-275)  gudang: Bryn mengintip dari peti, Seamus memalu, Dara menstensil
+ *  HOLD 3 (f 370-430)  apron: Bu Marla menimbang, peti siap dimuat
+ *  C→D   (f 430-605)   mengikuti peti naik ramp (crane naik) masuk pintu kargo pesawat
+ *  HOLD 4 (f 635-720)  palka: penampang peti, Bryn meringkuk dengan senter
+ *  D→E   (f 720-1105)  mundur keluar pesawat → crane naik ke langit → truck menyeberangi awan → crane turun di Los Angeles → dolly ke pintu
+ *  HOLD 5 (f 1130-1200) bea cukai LA: peti terbuka, Bryn muncul, Pak Hank & agen FBI
+ *  E→F   (f 1200-1280) truck menembus pintu samping ke kabin pesawat
+ *  HOLD 6 (f 1280-1360) kabin: Bryn duduk kelas satu dikawal agen */
+export const KOMPLEKS_FRAMES = 1360;
+const KEYS: [number, number, number, number, number][] = [
+  [0, -2.0, 1.5, 1.2, 50], [70, -2.0, 1.5, -0.6, 48], [100, -2.0, 1.5, -0.9, 48],
+  [140, -0.2, 1.5, -2.4, 56], [180, 0.0, 1.5, -7.4, 62],
+  [205, -1.0, 1.5, -8.5, 64], [235, -1.0, 1.5, -8.9, 62], [275, -1.0, 1.5, -9.4, 60],
+  [305, 0.9, 1.5, -11.0, 60], [345, 0.9, 1.5, -17.6, 62],
+  [370, 0.9, 1.5, -19.0, 52], [430, 0.9, 1.5, -19.6, 50],
+  [470, 0.9, 1.5, -24.0, 56], [520, 0.9, 2.1, -28.0, 58], [570, 0.9, 3.0, -31.2, 60], [605, 0.9, 3.0, -32.3, 60],
+  [635, 0.9, 3.0, -32.3, 56], [720, 0.9, 3.0, -32.9, 54],
+  [760, 0.9, 3.0, -28.0, 58], [800, 0.9, 3.0, -19.0, 60],
+  [880, 0.9, 120, -19.0, 62], [990, 300, 120, -19.0, 62], [1060, 300, 1.6, -19.0, 60],
+  [1105, 300, 1.6, -38.5, 60], [1130, 300, 1.6, -41.8, 60], [1200, 300, 1.6, -42.8, 56],
+  [1245, 309, 1.6, -41.6, 60], [1280, 317.1, 1.4, -41.0, 56], [1360, 317.1, 1.4, -41.4, 54],
 ];
-const kAt = (f: number): [number, number, number] => { if (f <= KEYS[0][0]) return [KEYS[0][1], KEYS[0][2], KEYS[0][3]]; for (let i = 0; i < KEYS.length - 1; i++) { const a = KEYS[i], b = KEYS[i + 1]; if (f <= b[0]) { const k = (f - a[0]) / (b[0] - a[0]); const e = k * k * (3 - 2 * k) * 0.5 + k * 0.5; return [lerp(a[1], b[1], e), lerp(a[2], b[2], e), lerp(a[3], b[3], e)]; } } const l = KEYS[KEYS.length - 1]; return [l[1], l[2], l[3]]; };
+const kAt = (f: number): number[] => { if (f <= KEYS[0][0]) return KEYS[0].slice(1); for (let i = 0; i < KEYS.length - 1; i++) { const a = KEYS[i], b = KEYS[i + 1]; if (f <= b[0]) { const k = (f - a[0]) / (b[0] - a[0]); const e = k * k * (3 - 2 * k) * 0.5 + k * 0.5; return [1, 2, 3, 4].map((j) => lerp(a[j], b[j], e)); } } return KEYS[KEYS.length - 1].slice(1); };
 export const kamKompleks = (f: number): Cam => {
-  let x = 0, z = 0, fv = 0; for (let d = -8; d <= 8; d++) { const c = kAt(Math.max(0, Math.min(KOMPLEKS_FRAMES - 1, f + d))); x += c[0]; z += c[1]; fv += c[2]; } x /= 17; z /= 17; fv /= 17;
-  return { pos: [x, 1.5, z], look: [x, 1.5, z - 10], fov: fv, roll: 0 };
+  const acc = [0, 0, 0, 0]; for (let d = -8; d <= 8; d++) { const c = kAt(Math.max(0, Math.min(KOMPLEKS_FRAMES - 1, f + d))); for (let j = 0; j < 4; j++) acc[j] += c[j]; }
+  const [x, y, z, fv] = acc.map((v) => v / 17);
+  return { pos: [x, y, z], look: [x, y, z - 10], fov: fv, roll: 0 };
 };
 export const UjiKompleks: React.FC = () => { const f = useCurrentFrame(); return <Kompleks cam={kamKompleks(f)} f={f} />; };
