@@ -34,6 +34,9 @@ export type RetroParams = {
   look?: number; // -1..1 lirikan
   turn?: number; // -1..1 wajah bergeser (tiga-perempat)
   back?: boolean; // tampak belakang (berjalan menjauh): tanpa wajah & detail depan
+  view?: "front" | "side"; // side = profil menghadap KANAN (flip kartu untuk menghadap kiri). Sudut lengan/kaki = sudut DUNIA (0 = ke bawah, + = ke depan/kanan)
+  pitch?: number; // derajat, badan condong ke depan (tampak samping)
+  squash?: number; // -0.3..0.3: + = memampat (mendarat/menunduk), - = memanjang (melompat), poros di telapak
   armL?: [number, number]; // [bahu, siku] derajat; 0 = menggantung, + = ke kanan kanvas
   armR?: [number, number];
   legL?: [number, number];
@@ -127,7 +130,10 @@ type Rig = { s: Shape; cx: number; hipY: number; bodyTop: number; headCx: number
 const rig = (p: RetroParams): Rig => {
   const s = SH[p.build];
   const cx = 300;
-  const hipY = GROUND - s.leg - (p.bob ?? 0);
+  const La = s.leg / 2;
+  let extC = 0;
+  [p.legL ?? [4, -2], p.legR ?? [-4, 2]].forEach((a) => { const kn = La * Math.cos(R_(a[0])); const ft = kn + (La - 8) * Math.cos(R_(a[0] + a[1])); extC = Math.max(extC, kn + 12, ft + 17); });
+  const hipY = GROUND + 14 - extC - (p.bob ?? 0); // kaki otomatis menapak lantai walau lutut ditekuk
   const bodyTop = hipY - s.bh;
   const R = s.R;
   const headCy = bodyTop - R * 0.62;
@@ -137,6 +143,7 @@ const rig = (p: RetroParams): Rig => {
   return { s, cx, hipY, bodyTop, headCx, headCy, R, shL: [cx - half(0.24) + 10, shY], shR: [cx + half(0.24) - 10, shY], hipL: [cx - s.bw * 0.2, hipY - 14], hipR: [cx + s.bw * 0.2, hipY - 14] };
 };
 export const retroHandCanvas = (p: RetroParams, side: "L" | "R"): Pt => {
+  if (p.view === "side" && !p.back) { const sr = sideRig(p); return sr.hand[side === "L" ? 0 : 1]; }
   const r = rig(p);
   const sh = side === "L" ? r.shL : r.shR;
   const a = (side === "L" ? p.armL : p.armR) ?? [side === "L" ? -16 : 16, side === "L" ? 8 : -8];
@@ -473,7 +480,7 @@ const drawHairBack = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, c
   const st = p.hair ?? "cap";
   if (st === "bald") return;
   const col = p.hairColor ?? "#3a2418";
-  const low = st === "bob" ? 0.85 : 0.38;
+  const low = st === "bob" ? 0.95 : 0.72;
   const ky = (-1.03 - 0.25 * low) / 0.75;
   const h = new Path2D();
   h.moveTo(cx - R * 1.06, cy + R * low);
@@ -513,7 +520,7 @@ export const retroHead = (c: CanvasRenderingContext2D, p: RetroParams, cx: numbe
   drawHat(c, p, cx, cy, R, light);
 };
 
-export const drawRetro = (c: CanvasRenderingContext2D, p: RetroParams) => {
+const drawRetroFront = (c: CanvasRenderingContext2D, p: RetroParams) => {
   const r = rig(p);
   const light = p.light ?? 1;
   // bob rambut panjang di belakang badan
@@ -526,5 +533,233 @@ export const drawRetro = (c: CanvasRenderingContext2D, p: RetroParams) => {
   // bayangan kepala ke badan
   c.save(); c.clip(bodyPath(r)); c.fillStyle = "rgba(60,30,70,0.28)"; c.beginPath(); c.ellipse(r.headCx - light * 8, r.headCy + r.R * 0.98, r.R * 0.85, r.R * 0.3, 0, 0, 7); c.fill(); c.restore();
   retroHead(c, { ...p, light }, r.headCx, r.headCy, r.R);
+  c.restore();
+};
+
+/** sendi penting (koordinat kanvas 600x1000) untuk menempelkan properti/kursi */
+export const retroJoints = (p: RetroParams) => {
+  if (p.view === "side" && !p.back) { const sr = sideRig(p); return { hip: sr.hip, hand: sr.hand, foot: sr.foot, head: sr.headW }; }
+  const r = rig(p);
+  return { hip: [r.cx, r.hipY - 14] as Pt, hand: [retroHandCanvas(p, "L"), retroHandCanvas(p, "R")] as [Pt, Pt], foot: [[r.hipL[0], GROUND - 17], [r.hipR[0], GROUND - 17]] as [Pt, Pt], head: [r.headCx, r.headCy] as Pt };
+};
+
+export const drawRetro = (c: CanvasRenderingContext2D, p: RetroParams) => {
+  const sq = p.squash ?? 0;
+  if (sq) { c.save(); c.translate(300, GROUND); c.scale(1 + sq * 0.6, 1 - sq); c.translate(-300, -GROUND); }
+  if (p.view === "side" && !p.back) drawRetroSide(c, p);
+  else drawRetroFront(c, p);
+  if (sq) c.restore();
+};
+
+/* ================================================================== */
+/* TAMPAK SAMPING (profil menghadap KANAN). Sudut sendi = sudut DUNIA.   */
+/* ================================================================== */
+type SideRig = { s: Shape; hip: Pt; th: number; top: number; bot: number; sh: Pt; headL: Pt; headW: Pt; knee: [Pt, Pt]; foot: [Pt, Pt]; elbow: [Pt, Pt]; hand: [Pt, Pt]; elbowL: [Pt, Pt]; handL: [Pt, Pt]; legOrg: [Pt, Pt] };
+const toW = (hip: Pt, th: number, q: Pt): Pt => [hip[0] + q[0] * Math.cos(th) - q[1] * Math.sin(th), hip[1] + q[0] * Math.sin(th) + q[1] * Math.cos(th)];
+const sideRig = (p: RetroParams): SideRig => {
+  const s = SH[p.build];
+  const pitchDeg = p.pitch ?? 0;
+  const th = R_(pitchDeg);
+  const La = s.leg / 2;
+  const legs: [number, number][] = [p.legL ?? [3, -3], p.legR ?? [-3, 3]];
+  let ext = 0;
+  legs.forEach((a) => { const kn = La * Math.cos(R_(a[0])); const ft = kn + (La - 8) * Math.cos(R_(a[0] + a[1])); ext = Math.max(ext, kn + 12, ft + 17); });
+  const hip: Pt = [235, GROUND - ext - (p.bob ?? 0)]; // digeser ke kiri agar badan yang condong ke depan tetap di dalam kanvas
+  const top = -(s.bh - 14);
+  const bot = 30;
+  const sh: Pt = [-4, top + (s.bh + 12) * 0.2];
+  const legOrg: [Pt, Pt] = [[hip[0] - 5, hip[1]], [hip[0] + 5, hip[1]]];
+  const knee: Pt[] = [], foot: Pt[] = [];
+  legs.forEach((a, i) => { const k = tip(legOrg[i][0], legOrg[i][1], La, a[0]); knee.push(k); foot.push(tip(k[0], k[1], La - 8, a[0] + a[1])); });
+  const arms: [number, number][] = [p.armL ?? [-6, 6], p.armR ?? [10, 10]];
+  const La2 = s.arm / 2;
+  const elbowL: Pt[] = [], handL: Pt[] = [], elbow: Pt[] = [], hand: Pt[] = [];
+  arms.forEach((a) => {
+    const e = tip(sh[0], sh[1], La2, a[0] + pitchDeg);
+    const h = tip(e[0], e[1], La2, a[0] + a[1] + pitchDeg);
+    elbowL.push(e); handL.push(h); elbow.push(toW(hip, th, e)); hand.push(toW(hip, th, h));
+  });
+  const headL: Pt = [6, top - s.R * 0.62 + 4];
+  return { s, hip, th, top, bot, sh, headL, headW: toW(hip, th, headL), knee: knee as [Pt, Pt], foot: foot as [Pt, Pt], elbow: elbow as [Pt, Pt], hand: hand as [Pt, Pt], elbowL: elbowL as [Pt, Pt], handL: handL as [Pt, Pt], legOrg };
+};
+
+const limb2 = (c: CanvasRenderingContext2D, a: Pt, b: Pt, d: Pt, w = LIMB) => {
+  c.save(); c.strokeStyle = INK; c.lineWidth = w; c.lineCap = "round"; c.lineJoin = "round";
+  c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.lineTo(d[0], d[1]); c.stroke(); c.restore();
+};
+
+const sideBodyPath = (s: Shape, top: number, bot: number, fr: number, bk: number) => {
+  const pts: Pt[] = [];
+  const N = 12, H = bot - top, bd = s.bw * 0.56;
+  for (let i = 0; i <= N; i++) { const t = i / N; pts.push([(bd / 2) * s.prof(t) * fr, top + t * H]); }
+  pts.push([bd * 0.3 * fr, bot + 8], [-bd * 0.3 * bk, bot + 8]);
+  for (let i = N; i >= 0; i--) { const t = i / N; pts.push([-(bd / 2) * s.prof(t) * bk, top + t * H]); }
+  pts.push([-bd * 0.2 * bk, top - 12], [0, top - 16], [bd * 0.2 * fr, top - 12]);
+  return blobPath(pts);
+};
+
+const drawArmSide = (c: CanvasRenderingContext2D, sr: SideRig, i: number) => {
+  limb2(c, sr.sh, sr.elbowL[i], sr.handL[i]);
+  const h = sr.handL[i];
+  c.save(); c.fillStyle = INK; c.beginPath(); c.arc(h[0], h[1], 19, 0, Math.PI * 2); c.fill();
+  c.fillStyle = "rgba(255,255,255,0.22)"; c.beginPath(); c.arc(h[0] - 6, h[1] - 7, 5, 0, Math.PI * 2); c.fill(); c.restore();
+};
+
+const drawHairSide = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, cy: number, R: number, light: number) => {
+  const st = p.hair ?? "cap";
+  if (st === "bald") return;
+  const col = p.hairColor ?? "#3a2418";
+  const low = st === "bob" ? 0.9 : 0.32;
+  if (st === "bun") {
+    const bun = new Path2D(); bun.ellipse(cx - R * 0.72, cy - R * 0.9, R * 0.32, R * 0.3, 0, 0, Math.PI * 2);
+    paint(c, bun, col, [cx - R * 1.05, cy - R * 1.2, cx - R * 0.4, cy - R * 0.6], light, { cel: 0.3, rim: false }); ink(c, bun, 12);
+  }
+  const h = new Path2D();
+  h.moveTo(cx - R * 1.02, cy + R * low);
+  h.bezierCurveTo(cx - R * 1.32, cy - R * 1.2, cx + R * 1.2, cy - R * 1.38, cx + R * 0.99, cy - R * 0.12);
+  h.bezierCurveTo(cx + R * 0.72, cy - R * 0.44, cx + R * 0.36, cy - R * 0.3, cx + R * 0.02, cy + R * 0.02);
+  h.lineTo(cx - R * 0.06, cy + R * 0.42);
+  h.quadraticCurveTo(cx - R * 0.3, cy + R * (low + 0.1), cx - R * 1.02, cy + R * low);
+  h.closePath();
+  c.save(); c.clip(h);
+  paint(c, h, col, [cx - R * 1.2, cy - R * 1.3, cx + R * 1.1, cy + R * 0.9], light, { cel: 0.3, celCol: dark(col, 0.45), rim: false });
+  c.strokeStyle = lite(col, 0.3); c.globalAlpha = 0.6; c.lineWidth = 11; c.lineCap = "round";
+  c.beginPath(); c.arc(cx + R * 0.05, cy - R * 0.1, R * 0.86, Math.PI * 1.3, Math.PI * 1.75); c.stroke();
+  c.globalAlpha = 0.65; c.strokeStyle = dark(col, 0.5); c.lineWidth = 4;
+  for (let i = -2; i <= 2; i++) { const x = cx + i * R * 0.3 - R * 0.1; c.beginPath(); c.moveTo(x, cy - R * 0.95); c.quadraticCurveTo(x + 6, cy - R * 0.5, x + 18, cy - R * 0.12); c.stroke(); }
+  c.restore();
+  ink(c, h, 12);
+};
+
+const drawFaceSide = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, cy: number, R: number) => {
+  const e = p.expr ?? "senang";
+  const ex = cx + R * 0.42 + (p.look ?? 0) * 4, ey = cy - R * 0.02;
+  const lid = p.blink ? 1 : e === "licik" ? 0.4 : e === "datar" ? 0.42 : e === "nyengir" ? 0.25 : e === "sedih" ? 0.35 : 0;
+  c.fillStyle = "rgba(150,120,175,0.2)"; c.beginPath(); c.ellipse(ex, ey - R * 0.1, R * 0.17, R * 0.1, 0, Math.PI, Math.PI * 2); c.fill();
+  if (e === "senang" && !p.blink) {
+    c.strokeStyle = INK; c.lineWidth = 9; c.lineCap = "round"; c.beginPath(); c.arc(ex, ey + 6, R * 0.1, Math.PI * 1.15, Math.PI * 1.85); c.stroke();
+  } else if (e === "kaget" || e === "takut") {
+    c.fillStyle = "#fff"; c.beginPath(); c.ellipse(ex, ey, R * 0.15, R * 0.17, 0, 0, 7); c.fill(); c.strokeStyle = INK; c.lineWidth = 6; c.stroke();
+    c.fillStyle = INK; c.beginPath(); c.arc(ex + R * 0.04, ey + 2, R * 0.06, 0, 7); c.fill();
+  } else {
+    const ew = R * 0.085, eh = R * 0.13;
+    const eye = new Path2D(); eye.ellipse(ex, ey, ew, eh, 0, 0, Math.PI * 2);
+    c.fillStyle = INK; c.fill(eye);
+    c.fillStyle = "rgba(255,255,255,0.85)"; c.beginPath(); c.arc(ex - ew * 0.3, ey - eh * 0.4, ew * 0.28, 0, 7); c.fill();
+    if (lid > 0) {
+      c.save(); c.clip(eye); c.fillStyle = "#d9cfe0"; c.fillRect(ex - ew * 2, ey - eh * 1.2, ew * 4, eh * 2.2 * lid); c.restore();
+      const ly = ey - eh + eh * 2.2 * lid;
+      c.strokeStyle = INK; c.lineWidth = 7; c.lineCap = "round"; c.beginPath(); c.moveTo(ex - ew * 1.5, ly); c.quadraticCurveTo(ex, ly - 4, ex + ew * 1.5, ly + (e === "licik" ? 4 : 0)); c.stroke();
+    }
+  }
+  // alis (ujung depan = kanan)
+  let a = 0, lift = 0;
+  if (e === "marah") a = 0.38; if (e === "takut" || e === "sedih") a = -0.32;
+  if (e === "licik") { a = -0.1; lift = -8; } if (e === "kaget") lift = -16; if (e === "nyengir") lift = -6;
+  c.strokeStyle = INK; c.lineWidth = 11; c.lineCap = "round";
+  c.save(); c.translate(ex, ey - R * 0.27 + lift); c.rotate(a); c.beginPath(); c.moveTo(-R * 0.13, 3); c.quadraticCurveTo(0, -6, R * 0.13, 1); c.stroke(); c.restore();
+  // mulut (profil)
+  const mx = cx + R * 0.56, my = cy + R * 0.45;
+  const open = (p.mouthOpen ?? 0) > 0.5 || e === "senang";
+  c.lineCap = "round"; c.lineJoin = "round";
+  if (open) {
+    const m = new Path2D(); m.moveTo(mx - R * 0.26, my - R * 0.06); m.quadraticCurveTo(mx, my - R * 0.02, mx + R * 0.22, my - R * 0.08); m.quadraticCurveTo(mx + R * 0.2, my + R * 0.3, mx - R * 0.02, my + R * 0.3); m.quadraticCurveTo(mx - R * 0.24, my + R * 0.28, mx - R * 0.26, my - R * 0.06); m.closePath();
+    c.fillStyle = "#4a1820"; c.fill(m); c.save(); c.clip(m);
+    c.fillStyle = "#fbf7f0"; c.fillRect(mx - R * 0.3, my - R * 0.1, R * 0.6, R * 0.1);
+    c.fillStyle = "#e06a78"; c.beginPath(); c.ellipse(mx - R * 0.04, my + R * 0.24, R * 0.13, R * 0.08, 0, 0, 7); c.fill(); c.restore();
+    c.strokeStyle = INK; c.lineWidth = 6.5; c.stroke(m);
+  } else if (e === "licik" || e === "nyengir") {
+    c.strokeStyle = INK; c.lineWidth = 8; c.beginPath(); c.moveTo(mx - R * 0.3, my + R * 0.02); c.quadraticCurveTo(mx - R * 0.02, my + R * 0.1, mx + R * 0.22, my - R * 0.12); c.stroke();
+    c.lineWidth = 5; c.beginPath(); c.moveTo(mx + R * 0.14, my - R * 0.02); c.lineTo(mx + R * 0.24, my - R * 0.06); c.stroke();
+  } else if (e === "meringis" || e === "takut") {
+    const m = new Path2D(); m.roundRect(mx - R * 0.26, my - R * 0.08, R * 0.5, R * 0.22, 8);
+    c.fillStyle = "#fbf7f0"; c.fill(m); c.strokeStyle = INK; c.lineWidth = 6; c.stroke(m);
+    c.lineWidth = 3; for (let i = -2; i <= 2; i++) { c.beginPath(); c.moveTo(mx - R * 0.01 + i * R * 0.09, my - R * 0.08); c.lineTo(mx - R * 0.01 + i * R * 0.09, my + R * 0.14); c.stroke(); }
+  } else if (e === "kaget") {
+    const m = new Path2D(); m.ellipse(mx, my + R * 0.06, R * 0.1, R * 0.15, 0, 0, Math.PI * 2); c.fillStyle = "#4a1820"; c.fill(m); c.strokeStyle = INK; c.lineWidth = 6; c.stroke(m);
+  } else if (e === "marah" || e === "sedih") {
+    c.strokeStyle = INK; c.lineWidth = 8; c.beginPath(); c.moveTo(mx - R * 0.2, my + R * 0.08); c.quadraticCurveTo(mx, my - R * 0.08, mx + R * 0.18, my + R * 0.08); c.stroke();
+  } else {
+    c.strokeStyle = INK; c.lineWidth = 8; c.beginPath(); c.moveTo(mx - R * 0.22, my); c.lineTo(mx + R * 0.16, my - R * 0.02); c.stroke();
+  }
+  if (p.glasses === "round") {
+    c.strokeStyle = INK; c.lineWidth = 6; c.beginPath(); c.arc(ex, ey, R * 0.19, 0, 7); c.fillStyle = "rgba(170,160,200,0.25)"; c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(ex - R * 0.19, ey - 4); c.lineTo(cx - R * 0.45, ey - 6); c.stroke();
+  }
+  if (p.sweat) {
+    const sx = cx - R * 0.5, sy = cy - R * 0.7;
+    const d = new Path2D(); d.moveTo(sx, sy - 30); d.quadraticCurveTo(sx + 22, sy + 6, sx, sy + 14); d.quadraticCurveTo(sx - 22, sy + 6, sx, sy - 30);
+    c.fillStyle = "#8ac8f0"; c.fill(d); c.fillStyle = "rgba(255,255,255,0.7)"; c.beginPath(); c.arc(sx - 5, sy + 2, 4, 0, 7); c.fill(); c.strokeStyle = INK; c.lineWidth = 4.5; c.stroke(d);
+  }
+};
+
+const drawHeadSide = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, cy: number, R: number) => {
+  const light = p.light ?? -1;
+  const head = new Path2D(); head.ellipse(cx, cy, R * 1.02, R * 0.98, 0, 0, Math.PI * 2);
+  c.save(); c.clip(head);
+  const g = c.createRadialGradient(cx + light * R * 0.35, cy - R * 0.4, R * 0.1, cx, cy, R * 1.3);
+  g.addColorStop(0, "#ffffff"); g.addColorStop(0.7, "#f4f0f2"); g.addColorStop(1, "#e6dee8");
+  c.fillStyle = g; c.fillRect(cx - R * 1.2, cy - R * 1.2, R * 2.4, R * 2.4);
+  c.fillStyle = "#cbbfd8"; c.beginPath(); c.ellipse(cx - light * R * 1.18, cy + R * 0.1, R * 0.55, R * 1.3, light * -0.1, 0, Math.PI * 2); c.fill();
+  c.fillStyle = "rgba(160,140,190,0.35)"; c.beginPath(); c.ellipse(cx, cy + R * 1.05, R * 1.1, R * 0.28, 0, 0, Math.PI * 2); c.fill();
+  c.restore();
+  drawFaceSide(c, p, cx, cy, R);
+  ink(c, head);
+  // hidung kecil (tonjolan profil)
+  c.save(); c.fillStyle = "#f4eeee"; c.beginPath(); c.ellipse(cx + R * 1.0, cy + R * 0.16, R * 0.1, R * 0.09, 0, 0, Math.PI * 2); c.fill();
+  c.strokeStyle = INK; c.lineWidth = 12; c.lineCap = "round"; c.beginPath(); c.arc(cx + R * 1.0, cy + R * 0.16, R * 0.1, -1.45, 1.45); c.stroke(); c.restore();
+  drawHairSide(c, p, cx, cy, R, light);
+  drawHat(c, p, cx, cy, R, light);
+};
+
+const drawRetroSide = (c: CanvasRenderingContext2D, p: RetroParams) => {
+  const sr = sideRig(p);
+  const { s, hip, th, top, bot } = sr;
+  const light = p.light ?? -1;
+  const fr = p.build === "gendut" ? 1.25 : 1.05, bk = p.build === "gendut" ? 0.95 : 0.9;
+  // kaki (jauh = L, dekat = R)
+  [0, 1].forEach((i) => {
+    limb2(c, sr.legOrg[i], sr.knee[i], sr.foot[i]);
+    const f = sr.foot[i];
+    c.save(); c.fillStyle = INK; c.beginPath(); c.ellipse(f[0] + 16, f[1] + 4, 31, 13, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = "rgba(255,255,255,0.28)"; c.beginPath(); c.ellipse(f[0] + 24, f[1] - 1, 10, 3.5, 0, 0, Math.PI * 2); c.fill(); c.restore();
+  });
+  c.save();
+  c.translate(hip[0], hip[1]); c.rotate(th);
+  drawArmSide(c, sr, 0); // lengan jauh
+  // badan
+  const path = sideBodyPath(s, top, bot, fr, bk);
+  const H = bot - top, bd = s.bw * 0.56;
+  const xr = (t: number) => (bd / 2) * s.prof(t) * fr;
+  paint(c, path, p.shirt, [-bd / 2, top - 16, bd / 2, bot + 8], light, { cel: 0.34 });
+  c.save(); c.clip(path);
+  if (p.pants) {
+    const py = bot - s.bh * (p.pantsFrac ?? 0.2);
+    c.save(); const pp = new Path2D(); pp.rect(-bd, py, bd * 2, s.bh); c.clip(pp); paint(c, path, p.pants, [-bd / 2, top - 16, bd / 2, bot + 8], light, { cel: 0.34, rim: false }); c.restore();
+    c.strokeStyle = INK; c.lineWidth = 7; c.beginPath(); c.moveTo(-bd, py); c.lineTo(bd, py); c.stroke();
+    if (p.belt) { c.fillStyle = p.belt; c.fillRect(-bd, py - 2, bd * 2, 16); c.fillStyle = "#d8b050"; c.fillRect(xr(0.8) - 26, py - 2, 22, 16); c.strokeStyle = INK; c.lineWidth = 4; c.strokeRect(xr(0.8) - 26, py - 2, 22, 16); }
+  }
+  if (p.tie) {
+    const t0 = top + 10, t1 = top + H * 0.62;
+    const tp = new Path2D(); tp.moveTo(xr(0.05) - 6, t0); tp.lineTo(xr(0.05) - 28, t0 + 6); tp.lineTo(xr(0.55) - 18, t1 - 8); tp.lineTo(xr(0.58) - 8, t1); tp.closePath();
+    c.fillStyle = p.tie; c.fill(tp); c.save(); c.clip(tp); c.strokeStyle = p.tieStripe ?? lite(p.tie, 0.45); c.lineWidth = 6;
+    for (let y = t0 - 20; y < t1 + 20; y += 22) { c.beginPath(); c.moveTo(xr(0.05) - 40, y); c.lineTo(xr(0.05) + 10, y + 20); c.stroke(); } c.restore();
+    c.strokeStyle = INK; c.lineWidth = 5; c.lineJoin = "round"; c.stroke(tp);
+  }
+  if (p.buttons) for (let i = 0; i < 3; i++) { const t = 0.38 + i * 0.16; c.fillStyle = lite(p.shirt, 0.5); c.beginPath(); c.arc(xr(t) - 9, top + H * t, 6.5, 0, 7); c.fill(); c.strokeStyle = INK; c.lineWidth = 3; c.stroke(); }
+  if (p.badge) { c.fillStyle = p.badge; c.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? 6 : 14; c.lineTo(xr(0.3) - 30 + Math.cos(a) * rr, top + H * 0.3 + Math.sin(a) * rr); } c.closePath(); c.fill(); c.strokeStyle = INK; c.lineWidth = 3; c.stroke(); }
+  c.strokeStyle = "rgba(255,255,255,0.55)"; c.lineWidth = 5; c.lineCap = "round";
+  [[-0.1, 0.55], [0.0, 0.7]].forEach(([dx, ty], i) => { const x = dx * bd, y = top + H * ty; c.beginPath(); c.moveTo(x - 14, y); c.quadraticCurveTo(x, y + 9 + i * 2, x + 16, y - 2); c.stroke(); });
+  c.restore();
+  ink(c, path);
+  if (p.collar) { c.fillStyle = "#f6f0ea"; c.strokeStyle = INK; c.lineWidth = 5; c.lineJoin = "round"; const k = new Path2D(); k.moveTo(8, top + 4); k.lineTo(xr(0.02) - 2, top - 8); k.lineTo(xr(0.02) - 14, top + 30); k.closePath(); c.fill(k); c.stroke(k); }
+  // kepala (condong sedikit melawan badan agar tetap menatap ke depan)
+  const nk: Pt = [4, top + 8];
+  c.save();
+  c.translate(nk[0], nk[1]); c.rotate(R_((p.headTilt ?? 0) - (p.pitch ?? 0) * 0.55)); c.translate(-nk[0], -nk[1]);
+  c.save(); c.clip(path); c.fillStyle = "rgba(60,30,70,0.28)"; c.beginPath(); c.ellipse(sr.headL[0] - light * 8, sr.headL[1] + s.R * 0.98, s.R * 0.85, s.R * 0.3, 0, 0, 7); c.fill(); c.restore();
+  drawHeadSide(c, { ...p, light }, sr.headL[0], sr.headL[1], s.R);
+  c.restore();
+  drawArmSide(c, sr, 1); // lengan dekat digambar paling depan (boleh menutupi kepala saat diangkat)
   c.restore();
 };
