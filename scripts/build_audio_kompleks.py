@@ -1,0 +1,163 @@
+"""Audio video satu-shot "Kompleks" (UjiKompleks, 1530 frame = 51 dtk): musik + efek suara, tanpa narasi.
+Disinkronkan dengan jalur kamera & aksi di src/KompleksKotak.tsx (frame → detik = f/30).
+Keluaran: public/audio/kompleks_master.mp3 (-14 LUFS).
+"""
+import importlib.util
+import subprocess
+import sys
+import wave
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def _load(name, rel):
+    spec = importlib.util.spec_from_file_location(name, ROOT / rel)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+E = _load("emu_audio", "scripts/build_audio_emu.py")
+K = _load("kel_audio", "scripts/build_audio_kelompok.py")
+AWAN = _load("awan_audio", "scripts/build_audio_awan.py")
+SR = E.SR
+put, norm, nz, bp, lp = E.put, E.norm, E.nz, E.bp, E.lp
+OUT = ROOT / "public" / "audio" / "kompleks_master.mp3"
+FPS = 30
+TOTAL = 1530 / FPS
+
+
+def T(f):
+    return f / FPS
+
+
+def bed(out, clip, t0, t1, gain, fade=0.8, pan=0.0):
+    """lapisan suasana: ulang `clip` sepanjang t0..t1 dengan fade in/out"""
+    n = int((t1 - t0) * SR)
+    c = np.resize(clip, n).astype(np.float32)
+    tt = np.arange(n) / SR
+    env = np.minimum(1.0, tt / max(fade, 1e-3)) * np.minimum(1.0, (t1 - t0 - tt) / max(fade, 1e-3))
+    put(out, c * env.astype(np.float32), t0, gain, pan)
+
+
+def stab(freqs=(293.7, 349.2, 440.0), dur=0.35):
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    x = sum(np.sign(np.sin(2 * np.pi * f * t)) * 0.3 + np.sin(2 * np.pi * f * t) * 0.4 for f in freqs) * np.exp(-t * 7)
+    return norm(lp(x.astype(np.float32), 3500), 0.7)
+
+
+def gull(seed=1):
+    n = int(SR * 0.7)
+    t = np.arange(n) / SR
+    f = 1500 + 700 * np.sin(2 * np.pi * 3.0 * t) * np.exp(-t * 2) + 400 * np.exp(-t * 4)
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * np.clip(t / 0.7, 0, 1)) ** 1.5
+    return norm(x.astype(np.float32), 0.5)
+
+
+def main():
+    N = int(SR * TOTAL)
+    sfx = np.zeros((N + SR, 2), np.float32)
+
+    # ------------------------------------------------------------ A. KANTOR STASIUN (f0-190)
+    bed(sfx, K.sfx_room(7.5, 40), 0.0, 6.9, 0.30, 0.5)
+    bed(sfx, E.sfx_tick_clock(7.0), 0.0, 6.6, 0.16, 0.4, 0.4)
+    for f, g in [(10, 0.5), (49, 0.45), (88, 0.35), (127, 0.22)]:
+        put(sfx, E.sfx_stamp(10 + f), T(f - 2), g, -0.3)                    # Bryn menstempel (kiri)
+    for k in range(6):
+        put(sfx, E.sfx_tik(2100 + 70 * k, 60 + k, 0.03), T(26 + 5 * k), 0.14, -0.4)   # mesin hitung
+    put(sfx, E.sfx_paper(19), T(60), 0.3, -0.2)
+    put(sfx, E.sfx_door(8), T(172), 0.28)                                     # pintu belakang kantor
+    put(sfx, E.sfx_swoosh(0.7, 21), T(180), 0.35)
+
+    # ------------------------------------------------------------ B. GUDANG (f175-357)
+    bed(sfx, K.sfx_room(7.0, 41), T(172), T(360), 0.28, 0.6)
+    for f in range(180, 345, 24):                                             # Seamus memalu tiap 24 frame (titik bawah ayunan)
+        g = 0.2 + 0.55 * float(np.exp(-(((f - 245) / 62.0) ** 2)))
+        put(sfx, E.sfx_clack(f), T(f), g, 0.15)
+        put(sfx, E.sfx_thump(f, 150)[: int(SR * 0.12)], T(f), g * 0.5, 0.15)
+    for f in (202, 292):
+        put(sfx, K.sfx_squeak(0.35), T(f), 0.22, -0.2)                         # peti berderit (Bryn mengintip)
+    put(sfx, E.sfx_rustle(1.0, 5), T(255), 0.12, -0.5)                          # Dara menstensil
+    put(sfx, E.sfx_swoosh(0.8, 22), T(330), 0.3)                              # lewat pintu hangar
+
+    # ------------------------------------------------------------ C. APRON (f330-620)
+    bed(sfx, E.sfx_wind(16.0, 3), T(335), T(800), 0.30, 1.0)
+    bed(sfx, E.sfx_engine(10.0, 55.0, 5), T(345), T(660), 0.10, 1.5, 0.4)      # pesawat di kejauhan
+    bed(sfx, E.sfx_engine(10.0, 38.0, 6), T(345), T(520), 0.09, 1.2, -0.5)     # forklift idle
+    put(sfx, E.sfx_paper(23), T(385), 0.22, 0.4)
+    put(sfx, E.sfx_paper(24), T(425), 0.22, 0.4)
+    bed(sfx, E.sfx_fan(4.4), T(440), T(587), 0.36, 0.4)                       # ban berjalan / ramp
+    for k in range(18):
+        put(sfx, E.sfx_tik(1800, 80 + k, 0.03), T(442 + 6 * k), 0.07)
+    put(sfx, E.sfx_thump(7, 80), T(556), 0.55)                                 # peti menggeser masuk palka
+    put(sfx, E.sfx_rustle(0.6, 9), T(552), 0.25)
+
+    # ------------------------------------------------------------ D. PALKA (f595-760): teredam, dingin
+    bed(sfx, AWAN.sfx_drone(8.0), T(598), T(790), 0.20, 1.0)
+    bed(sfx, E.sfx_engine(9.0, 30.0, 11), T(598), T(790), 0.26, 1.0)
+    put(sfx, E.sfx_tik(1400, 3, 0.03), T(610), 0.55)                           # senter klik
+    put(sfx, K.sfx_gulp(), T(650), 0.4)
+    for f in (690, 735):
+        put(sfx, E.sfx_thump(f, 48), T(f), 0.45)                               # turbulensi
+        put(sfx, K.sfx_squeak(0.3), T(f + 2), 0.15, 0.3)
+    put(sfx, E.sfx_swoosh(1.1, 25), T(764), 0.4)                               # mundur keluar pesawat
+
+    # ------------------------------------------------------------ E. TERBANG (f780-1075)
+    put(sfx, E.sfx_swoosh(1.8, 26), T(805), 0.5)                               # crane naik
+    bed(sfx, E.sfx_wind(10.0, 17), T(815), T(1085), 0.55, 1.6)                  # angin kencang di atas awan
+    for i, f in enumerate((905, 945, 990, 1022, 1052)):
+        put(sfx, E.sfx_whiz(f), T(f), 0.28, -0.6 if i % 2 else 0.6)            # awan melintas
+    put(sfx, E.sfx_hud(2), T(1066), 0.35)                                       # "ding" tiba
+    put(sfx, E.sfx_beep(1175, 0.35), T(1066), 0.3)
+    for f, p in ((1075, -0.5), (1100, 0.5)):
+        put(sfx, gull(f), T(f), 0.18, p)
+
+    # ------------------------------------------------------------ F. BEA CUKAI LA (f1062-1390)
+    bed(sfx, K.sfx_room(12.0, 43, murmur=True), T(1070), T(1395), 0.30, 1.2)
+    bed(sfx, E.sfx_fan(11.0), T(1090), T(1395), 0.10, 1.0, 0.3)                 # dengung neon
+    put(sfx, stab(), T(1126), 0.42)                                              # sengatan: peti terbuka, Bryn muncul
+    for f in (1099, 1156, 1213, 1270, 1327):
+        put(sfx, E.sfx_boing(520, 0.3), T(f), 0.45)                              # Bryn naik-turun
+    put(sfx, K.sfx_pop(500), T(1216), 0.45, -0.3)                                # Pak Hank terkejut
+    put(sfx, E.sfx_wahwah() * 0.0 if False else K.sfx_pop(380), T(1224), 0.25, -0.3)
+    put(sfx, E.sfx_tinkle(3, 31), T(1305), 0.3, 0.3)                             # kaca pembesar
+    put(sfx, AWAN.sfx_steps(3, 0.42, 71), T(1318), 0.3, 0.4)                     # langkah agen
+    put(sfx, E.sfx_door(9), T(1392), 0.3, 0.3)                                   # pintu samping ke kabin
+    put(sfx, E.sfx_swoosh(0.9, 27), T(1396), 0.35)
+
+    # ------------------------------------------------------------ G. KABIN (f1390-1530)
+    bed(sfx, E.sfx_engine(6.0, 45.0, 13), T(1400), TOTAL, 0.20, 0.8)
+    bed(sfx, K.sfx_room(6.0, 44), T(1400), TOTAL, 0.18, 0.8)
+    put(sfx, E.sfx_beep(1319, 0.28), T(1425), 0.3)                              # chime kabin
+    put(sfx, E.sfx_beep(1047, 0.36), T(1425.0 + 0.3 * FPS), 0.3)
+    put(sfx, E.sfx_boing(700, 0.22), T(1478), 0.25)                              # Bryn tertawa kecil
+    put(sfx, E.sfx_tinkle(3, 33), T(1502), 0.3, 0.3)                             # denting gelas
+
+    # ------------------------------------------------------------ musik (march jenaka, intensitas mengikuti cerita)
+    ip_t = [0, 3.3, 6.5, 11, 14.5, 19.5, 20.5, 25.3, 27, 31, 35, 37.5, 44, 46, TOTAL]
+    ip_v = [0.45, 0.45, 0.6, 0.6, 0.65, 0.6, 0.2, 0.2, 0.9, 1.0, 0.8, 0.7, 0.7, 0.55, 0.4]
+    mutes = [(20.2, 25.3), (T(1124), T(1130))]
+    mus = E.music_bed(TOTAL, ip_t, ip_v, mutes)
+    master = mus[:N] * 0.50 + sfx[:N]
+    tt = np.arange(N) / SR
+    master *= (np.minimum(1.0, tt / 0.02) * np.clip((TOTAL - tt) / 1.0, 0.0, 1.0))[:, None]
+    master = np.tanh(master / (np.max(np.abs(master)) + 1e-6) * 1.4) / np.tanh(1.4) * 0.92
+    wav = OUT.with_suffix(".wav")
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    with wave.open(str(wav), "wb") as wf:
+        wf.setnchannels(2)
+        wf.setsampwidth(2)
+        wf.setframerate(SR)
+        wf.writeframes((np.clip(master, -1, 1) * 32767).astype(np.int16).tobytes())
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(wav), "-af", "loudnorm=I=-14:TP=-1.0:LRA=11", "-ar", "44100", "-b:a", "192k", str(OUT)], check=True)
+    wav.unlink(missing_ok=True)
+    print("Selesai:", OUT)
+
+
+if __name__ == "__main__":
+    main()
