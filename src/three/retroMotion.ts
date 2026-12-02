@@ -81,7 +81,7 @@ export const walkFront = (ph: number, back = false, amp = 1): PP => {
 export const phaseOf = (dist: number, h: number, run = false) => dist / (h * (run ? 1.7 : 1.15));
 
 /* ------------------------------------------------------------------ aksi berbasis pose kunci */
-export type Prop = { kind: "ball" | "box" | "crate" | "chair" | "bag"; at: Pt; rot?: number; layer?: "back" | "front"; size?: number };
+export type Prop = { kind: "ball" | "box" | "crate" | "chair" | "bag" | "hammer" | "crowbar" | "paper" | "flash" | "crateOpen" | "crateCut"; at: Pt; rot?: number; layer?: "back" | "front"; size?: number };
 export type Action = { id: string; label: string; dur: number; view: "side" | "front"; pose: (t: number) => PP; props?: (t: number, p: RetroParams) => Prop[]; loop?: boolean };
 
 const mid = (a: Pt, b: Pt): Pt => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
@@ -217,3 +217,53 @@ export const ACTIONS: Action[] = [
   { id: "cheer", label: "LOMPAT GIRANG (depan)", dur: 46, view: "front", pose: cheer },
   { id: "startle", label: "KAGET (depan)", dur: 30, view: "front", pose: startle },
 ];
+
+/* ---------------------------------------------------------------- aksi khusus "Kotak Komputer" */
+const CURL: PP = { pitch: 30, legL: [112, -152], legR: [116, -156], armL: [70, 110], armR: [78, 100], headTilt: -8 };
+const hammerSwing = (t: number): PP => {
+  const sw = Math.pow((1 + Math.cos((t / 24) * TAU)) / 2, 1.4);
+  return { ...BASE_SIDE, pitch: 14, legL: [-10, -88], legR: [86, -86], armL: [40, 40], armR: [58 + 77 * sw, 6 - 41 * sw], headTilt: -6 };
+};
+const sneeze = (t: number): PP => kf(t, [
+  [0, {}],
+  [8, { headTilt: -9, squash: -0.05 }],
+  [12, { headTilt: -13, squash: -0.07, mouthOpen: 0.7, expr: "kaget" }],
+  [14, { headTilt: 18, squash: 0.1, blink: true, expr: "meringis", mouthOpen: 1 }],
+  [20, { headTilt: 7, squash: 0.03, expr: "meringis", mouthOpen: 0 }],
+  [30, { expr: "nyengir" }],
+], BASE_FRONT);
+const jackbox = (t: number): PP => kf(t, [
+  [0, CURL], [10, CURL],
+  [14, { pitch: 26, legL: [100, -140], legR: [104, -144], armL: [40, 100], armR: [46, 94], squash: 0.1 }],
+  [19, { pitch: -4, legL: [10, -20], legR: [6, -14], armL: [150, 10], armR: [160, 10], squash: -0.14, bob: 80 }],
+  [27, { pitch: 0, legL: [6, -10], legR: [2, -6], armL: [120, 10], armR: [130, 10], squash: 0.04, bob: 24 }],
+  [36, { pitch: 0, legL: [3, -3], legR: [-3, 3], armL: [100, 14], armR: [110, 10], squash: 0, bob: 0 }],
+], BASE_SIDE);
+const pry = (t: number): PP => kf(t, [
+  [0, { pitch: 18, legL: [28, -6], legR: [-20, -8], armR: [70, 10], armL: [64, 12] }],
+  [14, { pitch: 24, legL: [30, -6], legR: [-22, -8], armR: [80, 6], armL: [74, 8] }],
+  [22, { pitch: -6, legL: [26, -6], legR: [-24, -8], armR: [18, -10], armL: [12, -8], headTilt: 6 }],
+  [30, { pitch: 8, legL: [10, -6], legR: [-8, -6], armR: [40, 20], armL: [36, 20] }],
+], BASE_SIDE);
+const forearm = (P: RetroParams, side: "R" | "L") => { const a = (side === "R" ? P.armR : P.armL) ?? [0, 0]; return -R_(a[0] + a[1] + (P.pitch ?? 0)); };
+ACTIONS.push(
+  { id: "sneeze", label: "BERSIN (ha-CIUH!)", dur: 30, view: "front", pose: sneeze },
+  { id: "jackbox", label: "MUNCUL DARI PETI SEPERTI KOTAK KEJUTAN", dur: 36, view: "side", pose: jackbox, props: (_t, p) => [{ kind: "crateOpen", at: [p.view === "side" ? 258 : 300, 960], layer: "front", size: 1 }] },
+  { id: "curl", label: "MERINGKUK DI DALAM PETI (penampang)", dur: 30, view: "side", loop: true,
+    pose: (t) => ({ ...BASE_SIDE, ...CURL, squash: 0.02 * Math.sin((t / 30) * TAU), headTilt: -8 + 2 * Math.sin((t / 30) * TAU) }),
+    props: (_t, p) => [{ kind: "crateCut", at: [258, 960], layer: "back", size: 1 }, { kind: "flash", at: handR(p), rot: -1.1, size: 1 }] },
+  { id: "hammer", label: "MEMALU PAKU (berlutut)", dur: 24, view: "side", loop: true, pose: hammerSwing,
+    props: (t, p) => [{ kind: "hammer", at: handR(p), rot: forearm(p, "R"), size: 1 }, { kind: "crate", at: [p.view === "side" ? 410 : 420, 925], size: 0.8 }] },
+  { id: "carrycrate", label: "MEMBAWA PETI BESAR", dur: 30, view: "side", loop: true,
+    pose: (t) => ({ ...walkSide(t / 30, 0.7), pitch: -4, armL: [68, 50], armR: [72, 46] }),
+    props: (_t, p) => [{ kind: "crate", at: mid(handR(p), handL(p)), size: 1.35 }] },
+  { id: "pry", label: "MENCONGKEL TUTUP PETI (linggis)", dur: 30, view: "side", pose: pry,
+    props: (_t, p) => [{ kind: "crowbar", at: handR(p), rot: forearm(p, "R"), size: 1 }, { kind: "crate", at: [p.view === "side" ? 470 : 480, 925], size: 1.0 }] },
+  { id: "throwpaper", label: "MELEMPAR BOLA KERTAS", dur: 44, view: "side", pose: throwOver,
+    props: (t, p) => {
+      if (t < THROW_AT) return [{ kind: "paper", at: handR(p), size: 0.9 }];
+      const hp = handR({ ...p, ...throwOver(THROW_AT) } as RetroParams);
+      const k = t - THROW_AT;
+      return [{ kind: "paper", at: [hp[0] + 9 * k, hp[1] - 6 * k + 0.35 * k * k], rot: k * 0.5, size: 0.9 }];
+    } },
+);

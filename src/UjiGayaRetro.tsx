@@ -114,7 +114,7 @@ export const sweep = (c: CanvasRenderingContext2D, w: number, h: number, col: st
   }
   c.globalAlpha = 1;
 };
-const drawWall = (c: CanvasRenderingContext2D, w: number, h: number) => {
+export const drawWall = (c: CanvasRenderingContext2D, w: number, h: number) => {
   const g = c.createLinearGradient(0, 0, 0, h);
   g.addColorStop(0, "#f2c99a"); g.addColorStop(1, "#e6a979");
   c.fillStyle = g; c.fillRect(0, 0, w, h);
@@ -130,14 +130,14 @@ const drawWall = (c: CanvasRenderingContext2D, w: number, h: number) => {
   c.fillStyle = "rgba(140,80,40,0.12)"; c.beginPath(); c.ellipse(w * 0.15, h * 0.08, 60, 26, 0.2, 0, 7); c.fill();
   grain(c, w, h, 0.08, 11);
 };
-const drawWainscot = (c: CanvasRenderingContext2D, w: number, h: number) => {
+export const drawWainscot = (c: CanvasRenderingContext2D, w: number, h: number) => {
   c.fillStyle = "#2f7d78"; c.fillRect(0, 0, w, h);
   for (let x = 0; x < w; x += 48) { c.fillStyle = "rgba(0,0,0,0.12)"; c.fillRect(x, 0, 4, h); c.fillStyle = "rgba(255,255,255,0.08)"; c.fillRect(x + 4, 0, 3, h); }
   c.fillStyle = "#c98a3a"; c.fillRect(0, 0, w, 10);
   sweep(c, w, h, "#9fe0d0", 30, 13); grain(c, w, h, 0.1, 15);
   c.fillStyle = "rgba(60,30,10,0.25)"; c.fillRect(w * 0.3, h * 0.75, 70, 18); // goresan kursi
 };
-const drawFloor = (c: CanvasRenderingContext2D, w: number, h: number) => {
+export const drawFloor = (c: CanvasRenderingContext2D, w: number, h: number) => {
   const r = rnd(21);
   const ph = 42;
   for (let y = 0; y < h; y += ph) {
@@ -156,7 +156,7 @@ const drawFloor = (c: CanvasRenderingContext2D, w: number, h: number) => {
   }
   sweep(c, w, h, "#ffd0a0", 60, 23); grain(c, w, h, 0.1, 25);
 };
-const drawRug = (c: CanvasRenderingContext2D, w: number, h: number) => {
+export const drawRug = (c: CanvasRenderingContext2D, w: number, h: number) => {
   c.fillStyle = "#b8442e"; c.fillRect(0, 0, w, h);
   c.fillStyle = "#e9b04a"; c.fillRect(18, 18, w - 36, h - 36);
   c.fillStyle = "#2f6f6a"; c.fillRect(34, 34, w - 68, h - 68);
@@ -165,7 +165,7 @@ const drawRug = (c: CanvasRenderingContext2D, w: number, h: number) => {
   c.fillStyle = "#f3e2c0"; c.beginPath(); c.arc(w / 2, h / 2, 26, 0, 7); c.fill();
   grain(c, w, h, 0.16, 27);
 };
-const drawView = (c: CanvasRenderingContext2D, w: number, h: number) => {
+export const drawView = (c: CanvasRenderingContext2D, w: number, h: number) => {
   const g = c.createLinearGradient(0, 0, 0, h);
   g.addColorStop(0, "#6c5aa8"); g.addColorStop(0.35, "#e87a8c"); g.addColorStop(0.62, "#ffb36a"); g.addColorStop(0.75, "#ffd890"); g.addColorStop(1, "#e8a060");
   c.fillStyle = g; c.fillRect(0, 0, w, h);
@@ -212,7 +212,7 @@ export const label = (txt: string, bg: string, fg: string, font = "bold 64px Geo
   lines.forEach((l, i) => c.fillText(l, w / 2, h / 2 + (i - (lines.length - 1) / 2) * parseInt(font.match(/(\d+)px/)![1]) * 1.15));
   grain(c, w, h, 0.12, 41);
 };
-const drawClock = (c: CanvasRenderingContext2D, w: number, h: number) => {
+export const drawClock = (c: CanvasRenderingContext2D, w: number, h: number) => {
   c.fillStyle = "#f6ead2"; c.fillRect(0, 0, w, h);
   c.fillStyle = INK; c.font = "bold 30px Georgia"; c.textAlign = "center"; c.textBaseline = "middle";
   for (let i = 1; i <= 12; i++) { const a = (i / 12) * Math.PI * 2 - Math.PI / 2; c.fillText(String(i), w / 2 + Math.cos(a) * w * 0.38, h / 2 + Math.sin(a) * h * 0.38); }
@@ -221,7 +221,7 @@ const drawClock = (c: CanvasRenderingContext2D, w: number, h: number) => {
   c.lineWidth = 5; c.beginPath(); c.moveTo(w / 2, h / 2); c.lineTo(w / 2 - w * 0.05, h / 2 - h * 0.32); c.stroke();
   c.strokeStyle = "#d84a2a"; c.lineWidth = 2; c.beginPath(); c.moveTo(w / 2, h / 2); c.lineTo(w / 2 + w * 0.1, h / 2 + h * 0.3); c.stroke();
 };
-const drawCalendar = (c: CanvasRenderingContext2D, w: number, h: number) => {
+export const drawCalendar = (c: CanvasRenderingContext2D, w: number, h: number) => {
   c.fillStyle = "#fbf3e2"; c.fillRect(0, 0, w, h);
   c.fillStyle = "#d8573a"; c.fillRect(0, 0, w, h * 0.3);
   c.fillStyle = "#fff"; c.font = "bold 46px Georgia"; c.textAlign = "center"; c.fillText("JULI 1964", w / 2, h * 0.2);
@@ -229,14 +229,14 @@ const drawCalendar = (c: CanvasRenderingContext2D, w: number, h: number) => {
   for (let i = 0; i < 31; i++) { const x = 30 + (i % 7) * ((w - 60) / 7), y = h * 0.38 + Math.floor(i / 7) * 50; c.fillText(String(i + 1), x + 20, y + 20); if (i === 12) { c.strokeStyle = "#d8573a"; c.lineWidth = 4; c.beginPath(); c.arc(x + 20, y + 13, 22, 0, 7); c.stroke(); } }
   grain(c, w, h, 0.1, 43);
 };
-const drawPaper = (seed: number) => (c: CanvasRenderingContext2D, w: number, h: number) => {
+export const drawPaper = (seed: number) => (c: CanvasRenderingContext2D, w: number, h: number) => {
   c.fillStyle = "#f8f0dc"; c.fillRect(0, 0, w, h);
   const r = rnd(seed);
   c.fillStyle = "#3a4a7a"; c.font = "bold 22px monospace";
   for (let y = 40; y < h - 20; y += 30) { c.fillText(String(Math.floor(r() * 90000 + 10000)), 20, y); c.fillStyle = "rgba(90,70,60,0.5)"; c.fillRect(110, y - 10, w * 0.5 * r() + 40, 4); c.fillStyle = "#3a4a7a"; }
   c.fillStyle = "rgba(160,100,40,0.15)"; c.beginPath(); c.arc(w * 0.75, h * 0.7, 40, 0, 7); c.fill();
 };
-const drawCert = (c: CanvasRenderingContext2D, w: number, h: number) => {
+export const drawCert = (c: CanvasRenderingContext2D, w: number, h: number) => {
   c.fillStyle = "#3a2a1a"; c.fillRect(0, 0, w, h);
   c.fillStyle = "#f4e6c4"; c.fillRect(24, 24, w - 48, h - 48);
   c.fillStyle = "#8a3a1a"; c.font = "bold 40px Georgia"; c.textAlign = "center"; c.fillText("PIAGAM", w / 2, 100);
@@ -244,7 +244,7 @@ const drawCert = (c: CanvasRenderingContext2D, w: number, h: number) => {
   c.fillStyle = "#d8a030"; c.beginPath(); c.arc(w / 2, h - 90, 34, 0, 7); c.fill();
   c.fillStyle = "#c83a2a"; c.fillRect(w / 2 - 20, h - 70, 12, 50); c.fillRect(w / 2 + 8, h - 70, 12, 50);
 };
-const drawBoard = (c: CanvasRenderingContext2D, w: number, h: number) => {
+export const drawBoard = (c: CanvasRenderingContext2D, w: number, h: number) => {
   c.fillStyle = "#a87444"; c.fillRect(0, 0, w, h);
   grain(c, w, h, 0.3, 51);
   const r = rnd(53);
@@ -296,8 +296,8 @@ export const Tex: React.FC<{ w: number; h: number; px?: number; k: string; draw:
 };
 
 /* ------------------------------------------------------------ properti */
-const WOOD = "#8a4e2a", WOOD_D = "#5e321a", BRASS = "#d8a640";
-const Desk: React.FC<{ p: Vec3 }> = ({ p }) => (
+export const WOOD = "#8a4e2a", WOOD_D = "#5e321a", BRASS = "#d8a640";
+export const Desk: React.FC<{ p: Vec3; name?: string }> = ({ p, name = "AKUNTANSI" }) => (
   <group position={p}>
     <Box s={[1.9, 0.06, 0.85]} c="#9a5a30" p={[0, 0.78, 0]} />
     <Box s={[0.62, 0.74, 0.8]} c={WOOD} p={[-0.6, 0.38, 0]} />
@@ -310,10 +310,10 @@ const Desk: React.FC<{ p: Vec3 }> = ({ p }) => (
         <Box s={[0.14, 0.03, 0.03]} m={stdMat(BRASS, 0.35, 0.7)} p={[x, y + 0.02, 0.43]} o={1.2} />
       </group>
     )))}
-    <Tex w={0.6} h={0.1} k="papan-akuntansi" draw={label("AKUNTANSI", "#3a2a1a", "#f0d080", "bold 56px Georgia")} p={[0, 0.88, 0.32]} r={[-0.25, 0, 0]} o={1.5} />
+    <Tex w={0.6} h={0.1} k="papan-akuntansi" draw={label(name, "#3a2a1a", "#f0d080", name.length > 10 ? "bold 40px Georgia" : "bold 56px Georgia")} p={[0, 0.88, 0.32]} r={[-0.25, 0, 0]} o={1.5} />
   </group>
 );
-const DeskLamp: React.FC<{ p: Vec3; on: number }> = ({ p, on }) => (
+export const DeskLamp: React.FC<{ p: Vec3; on: number }> = ({ p, on }) => (
   <group position={p}>
     <P g={G.cyl(0.09, 0.11, 0.03, 20)} m={stdMat(BRASS, 0.3, 0.8)} position={[0, 0.015, 0]} />
     <P g={G.cyl(0.012, 0.012, 0.36, 8)} m={stdMat(BRASS, 0.3, 0.8)} position={[0, 0.2, 0]} />
@@ -322,7 +322,7 @@ const DeskLamp: React.FC<{ p: Vec3; on: number }> = ({ p, on }) => (
     <pointLight position={[0.02, 0.3, 0.1]} intensity={on} distance={3} decay={1.6} color="#ffcf80" />
   </group>
 );
-const AddingMachine: React.FC<{ p: Vec3; r?: number }> = ({ p, r = 0 }) => (
+export const AddingMachine: React.FC<{ p: Vec3; r?: number }> = ({ p, r = 0 }) => (
   <group position={p} rotation={[0, r, 0]}>
     <Box s={[0.36, 0.1, 0.3]} c="#d9cdb0" p={[0, 0.05, 0]} />
     <Box s={[0.3, 0.06, 0.16]} c="#c8b890" p={[0, 0.12, -0.06]} r={[-0.3, 0, 0]} />
@@ -331,27 +331,27 @@ const AddingMachine: React.FC<{ p: Vec3; r?: number }> = ({ p, r = 0 }) => (
     <P g={G.cyl(0.02, 0.02, 0.12, 8)} c="#2a2a30" o={1} position={[0.22, 0.12, 0]} rotation={[0, 0, -0.8]} />
   </group>
 );
-const PaperStack: React.FC<{ p: Vec3; n?: number; r?: number }> = ({ p, n = 6, r = 0 }) => (
+export const PaperStack: React.FC<{ p: Vec3; n?: number; r?: number }> = ({ p, n = 6, r = 0 }) => (
   <group position={p} rotation={[0, r, 0]}>
     {Array.from({ length: n }, (_, i) => <Box key={i} s={[0.24, 0.008, 0.32]} c={i % 3 ? "#f6eedb" : "#e8dcc0"} o={1} p={[Math.sin(i * 3.1) * 0.02, 0.004 + i * 0.009, Math.cos(i * 2.3) * 0.015]} r={[0, Math.sin(i) * 0.12, 0]} />)}
     <Box s={[0.26, 0.02, 0.34]} c="#c8803a" p={[0, n * 0.009 + 0.01, 0]} r={[0, 0.08, 0]} o={1.2} />
   </group>
 );
-const Phone: React.FC<{ p: Vec3; r?: number }> = ({ p, r = 0 }) => (
+export const Phone: React.FC<{ p: Vec3; r?: number }> = ({ p, r = 0 }) => (
   <group position={p} rotation={[0, r, 0]}>
     <Box s={[0.2, 0.08, 0.2]} c="#c83a32" p={[0, 0.04, 0]} />
     <P g={G.cyl(0.06, 0.06, 0.012, 18)} c="#f0e6d0" o={1} position={[0, 0.085, 0.02]} rotation={[-0.35, 0, 0]} />
     <P g={G.cap(0.025, 0.2, 8)} c="#c83a32" position={[0, 0.12, -0.05]} rotation={[0, 0, Math.PI / 2]} />
   </group>
 );
-const Mug: React.FC<{ p: Vec3 }> = ({ p }) => (
+export const Mug: React.FC<{ p: Vec3 }> = ({ p }) => (
   <group position={p}>
     <P g={G.cyl(0.04, 0.036, 0.1, 16)} c="#f0e2c0" position={[0, 0.05, 0]} />
     <P g={G.tor(0.028, 0.008, 6, 14)} c="#f0e2c0" o={1} position={[0.045, 0.05, 0]} />
     <mesh position={[0, 0.098, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.035, 16]} /><meshStandardMaterial color="#4a2a14" /></mesh>
   </group>
 );
-const Cabinet: React.FC<{ p: Vec3; r?: number; labels: string[] }> = ({ p, r = 0, labels }) => (
+export const Cabinet: React.FC<{ p: Vec3; r?: number; labels: string[] }> = ({ p, r = 0, labels }) => (
   <group position={p} rotation={[0, r, 0]}>
     <Box s={[0.5, 1.32, 0.6]} c="#7f8f7a" p={[0, 0.66, 0]} />
     {labels.map((t, i) => (
@@ -381,7 +381,7 @@ export const Cactus: React.FC<{ p: Vec3 }> = ({ p }) => (
     <mesh position={[0, 0.215, 0]}><sphereGeometry args={[0.012, 8, 6]} /><meshStandardMaterial color="#ff6a8a" /></mesh>
   </group>
 );
-const WaterCooler: React.FC<{ p: Vec3 }> = ({ p }) => (
+export const WaterCooler: React.FC<{ p: Vec3 }> = ({ p }) => (
   <group position={p}>
     <Box s={[0.34, 0.95, 0.34]} c="#e8e0cc" p={[0, 0.475, 0]} />
     <Box s={[0.1, 0.06, 0.06]} c="#3a6ab0" p={[0, 0.78, 0.19]} o={1.2} />
@@ -389,7 +389,7 @@ const WaterCooler: React.FC<{ p: Vec3 }> = ({ p }) => (
     <mesh position={[0, 1.18, 0]}><cylinderGeometry args={[0.152, 0.152, 0.42, 20]} /><primitive object={outlineMat(1.5, INK)} attach="material" /></mesh>
   </group>
 );
-const CoatRack: React.FC<{ p: Vec3 }> = ({ p }) => (
+export const CoatRack: React.FC<{ p: Vec3 }> = ({ p }) => (
   <group position={p}>
     <P g={G.cyl(0.18, 0.2, 0.04, 16)} c={WOOD_D} position={[0, 0.02, 0]} />
     <P g={G.cyl(0.025, 0.025, 1.75, 8)} c={WOOD_D} position={[0, 0.9, 0]} />
@@ -399,7 +399,7 @@ const CoatRack: React.FC<{ p: Vec3 }> = ({ p }) => (
     <P g={G.cap(0.12, 0.6, 10)} c="#c46a3a" position={[-0.08, 1.3, 0.04]} rotation={[0.08, 0, 0.12]} />
   </group>
 );
-const Chair: React.FC<{ p: Vec3; r?: number }> = ({ p, r = 0 }) => (
+export const Chair: React.FC<{ p: Vec3; r?: number }> = ({ p, r = 0 }) => (
   <group position={p} rotation={[0, r, 0]}>
     <Box s={[0.5, 0.08, 0.5]} c="#2f6f6a" p={[0, 0.48, 0]} />
     <Box s={[0.5, 0.55, 0.08]} c="#2f6f6a" p={[0, 0.8, -0.22]} />
@@ -407,7 +407,7 @@ const Chair: React.FC<{ p: Vec3; r?: number }> = ({ p, r = 0 }) => (
     {[0, 1.25, 2.5, 3.77, 5.02].map((a) => <Box key={a} s={[0.3, 0.025, 0.04]} m={stdMat("#777", 0.3, 0.8)} p={[Math.cos(a) * 0.14, 0.03, Math.sin(a) * 0.14]} r={[0, -a, 0]} o={1} />)}
   </group>
 );
-const PendantLamp: React.FC<{ p: Vec3; on: number }> = ({ p, on }) => (
+export const PendantLamp: React.FC<{ p: Vec3; on: number }> = ({ p, on }) => (
   <group position={p}>
     <P g={G.cyl(0.004, 0.004, 0.6, 4)} c="#222" o={false} position={[0, 0.3, 0]} />
     <P g={G.dome(0.26, Math.PI / 2.2, 24)} c="#e08a3a" position={[0, 0, 0]} />
@@ -415,7 +415,7 @@ const PendantLamp: React.FC<{ p: Vec3; on: number }> = ({ p, on }) => (
     <pointLight position={[0, -0.12, 0]} intensity={on} distance={6} decay={1.4} color="#ffc070" />
   </group>
 );
-const Blinds: React.FC<{ x0: number; x1: number; yTop: number; n: number; z: number }> = ({ x0, x1, yTop, n, z }) => (
+export const Blinds: React.FC<{ x0: number; x1: number; yTop: number; n: number; z: number }> = ({ x0, x1, yTop, n, z }) => (
   <group>
     {Array.from({ length: n }, (_, i) => <Box key={i} s={[x1 - x0 + 0.1, 0.012, 0.06]} c="#efe2c4" p={[(x0 + x1) / 2, yTop - i * 0.06, z]} r={[0.6, 0, 0]} o={1} />)}
     <Box s={[x1 - x0 + 0.16, 0.06, 0.08]} c="#c8a870" p={[(x0 + x1) / 2, yTop + 0.05, z]} o={1.4} />
@@ -497,10 +497,10 @@ const SHOTS: ShotDef[] = [
 ];
 const KEY_DIR: Vec3 = [-9, 7, -14]; // matahari senja rendah dari jendela kiri-belakang
 
-const Sub: React.FC<{ w: string }> = ({ w }) => (
+export const Sub: React.FC<{ w: string }> = ({ w }) => (
   <div style={{ position: "absolute", left: 0, right: 0, top: 1400, textAlign: "center", fontFamily: "Inter, Arial Black, sans-serif", fontWeight: 900, fontSize: 96, color: "#fff", WebkitTextStroke: "6px #2a1a10", paintOrder: "stroke", textShadow: "0 6px 0 rgba(40,20,10,0.6)" }}>{w}</div>
 );
-const Paper: React.FC = () => (
+export const Paper: React.FC = () => (
   <AbsoluteFill style={{ pointerEvents: "none", mixBlendMode: "overlay", opacity: 0.22 }}>
     <svg width="100%" height="100%">
       <filter id="kertas"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="4" /><feColorMatrix values="0 0 0 0 0.5  0 0 0 0 0.4  0 0 0 0 0.3  0 0 0 1.2 -0.2" /></filter>

@@ -8,12 +8,18 @@ import { JONI, WATI, HARYO } from "./UjiGayaRetro";
 const INK = "#22160f";
 const GROUND = 960;
 
-const drawProp = (c: CanvasRenderingContext2D, pr: Prop) => {
+export const drawProp = (c: CanvasRenderingContext2D, pr: Prop) => {
   const [x, y] = pr.at; const z = pr.size ?? 1;
   c.save(); c.translate(x, y); c.rotate(pr.rot ?? 0); c.lineJoin = "round"; c.lineWidth = 8; c.strokeStyle = INK;
   if (pr.kind === "ball") { c.fillStyle = "#e0463a"; c.beginPath(); c.arc(0, -4, 30 * z, 0, 7); c.fill(); c.stroke(); c.strokeStyle = "#f6ead2"; c.lineWidth = 6; c.beginPath(); c.arc(0, -4, 30 * z, -0.9, 0.9); c.stroke(); c.beginPath(); c.arc(0, -4, 30 * z, Math.PI - 0.9, Math.PI + 0.9); c.stroke(); }
   if (pr.kind === "box") { c.fillStyle = "#c8803a"; c.fillRect(-46 * z, -38 * z, 92 * z, 76 * z); c.strokeRect(-46 * z, -38 * z, 92 * z, 76 * z); c.fillStyle = "#e8c890"; c.fillRect(-9 * z, -38 * z, 18 * z, 76 * z); c.lineWidth = 4; c.strokeRect(-9 * z, -38 * z, 18 * z, 76 * z); }
   if (pr.kind === "crate") { c.fillStyle = "#a8683a"; c.fillRect(-52 * z, -52 * z, 104 * z, 104 * z); c.strokeRect(-52 * z, -52 * z, 104 * z, 104 * z); c.lineWidth = 5; c.beginPath(); c.moveTo(-52 * z, -52 * z); c.lineTo(52 * z, 52 * z); c.moveTo(52 * z, -52 * z); c.lineTo(-52 * z, 52 * z); c.stroke(); }
+  if (pr.kind === "crateCut") { const w = 400, h = 320; c.fillStyle = "#c89a62"; c.fillRect(-w / 2, -h, w, h); c.lineWidth = 8; c.strokeRect(-w / 2, -h, w, h); c.lineWidth = 4; [0.2, 0.4, 0.6, 0.8].forEach((f) => { c.beginPath(); c.moveTo(-w / 2, -h * f); c.lineTo(w / 2, -h * f); c.stroke(); }); c.fillStyle = "rgba(40,24,40,0.35)"; c.fillRect(-w / 2, -h, w, h); c.lineWidth = 12; c.strokeStyle = "#8a5a30"; c.strokeRect(-w / 2, -h, w, h); }
+  if (pr.kind === "hammer") { c.strokeStyle = INK; c.lineWidth = 8; c.fillStyle = "#a86a3a"; c.fillRect(-9, 0, 18, 120 * z); c.strokeRect(-9, 0, 18, 120 * z); c.fillStyle = "#8a8e98"; c.fillRect(-34 * z, 112 * z, 68 * z, 30 * z); c.strokeRect(-34 * z, 112 * z, 68 * z, 30 * z); }
+  if (pr.kind === "crowbar") { c.strokeStyle = INK; c.lineWidth = 8; c.fillStyle = "#c8383a"; c.fillRect(-8, -10, 16, 170 * z); c.strokeRect(-8, -10, 16, 170 * z); c.beginPath(); c.moveTo(0, 160 * z); c.lineTo(34 * z, 190 * z); c.lineTo(26 * z, 176 * z); c.stroke(); }
+  if (pr.kind === "paper") { c.fillStyle = "#f4ead8"; c.beginPath(); for (let i = 0; i < 9; i++) { const a = (i / 9) * Math.PI * 2, rr = (22 + (i % 2) * 7) * z; c.lineTo(Math.cos(a) * rr, Math.sin(a) * rr - 4); } c.closePath(); c.fill(); c.stroke(); c.lineWidth = 3; c.beginPath(); c.moveTo(-10, -8); c.lineTo(6, 4); c.stroke(); }
+  if (pr.kind === "flash") { c.fillStyle = "rgba(255,240,150,0.45)"; c.beginPath(); c.moveTo(0, 20); c.lineTo(-90, 230); c.lineTo(90, 230); c.closePath(); c.fill(); c.fillStyle = "#d8483a"; c.fillRect(-14, -26, 28, 56); c.strokeRect(-14, -26, 28, 56); c.fillStyle = "#8a8e98"; c.fillRect(-20, 30, 40, 22); c.strokeRect(-20, 30, 40, 22); }
+  if (pr.kind === "crateOpen") { const w = 380, h = 300; c.fillStyle = "#c89a62"; c.fillRect(-w / 2, -h, w, h); c.strokeRect(-w / 2, -h, w, h); c.lineWidth = 4; [0.33, 0.66].forEach((f) => { c.beginPath(); c.moveTo(-w / 2, -h * f); c.lineTo(w / 2, -h * f); c.stroke(); }); c.fillStyle = "#1c1410"; c.font = "bold 34px Impact, sans-serif"; c.textAlign = "center"; c.fillText("COMPUTER", 0, -h * 0.45); c.save(); c.translate(-w / 2, -h); c.rotate(-0.9); c.fillStyle = "#b8864e"; c.lineWidth = 8; c.fillRect(0, -16, w * 0.9, 16); c.strokeRect(0, -16, w * 0.9, 16); c.restore(); }
   if (pr.kind === "chair") {
     // kursi samping: dudukan, sandaran di BELAKANG (kiri), 4 kaki sampai lantai
     c.fillStyle = "#2f6f6a"; c.fillRect(-52, -10, 112, 22); c.strokeRect(-52, -10, 112, 22);
@@ -24,7 +30,7 @@ const drawProp = (c: CanvasRenderingContext2D, pr: Prop) => {
   c.restore();
 };
 
-const Frame: React.FC<{ act: Action; t: number; who: RetroParams; w: number }> = ({ act, t, who, w }) => {
+export const Frame: React.FC<{ act: Action; t: number; who: RetroParams; w: number }> = ({ act, t, who, w }) => {
   const ref = useRef<HTMLCanvasElement>(null);
   useLayoutEffect(() => {
     const c = ref.current!.getContext("2d")!;

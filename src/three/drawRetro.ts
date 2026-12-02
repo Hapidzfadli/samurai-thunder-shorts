@@ -29,6 +29,7 @@ export type RetroParams = {
   pen?: string;
   badge?: string;
   nametag?: boolean;
+  apron?: string; // celemek kerja (warna)
   belt?: string;
   expr?: RetroExpr;
   look?: number; // -1..1 lirikan
@@ -267,6 +268,14 @@ const drawBody = (c: CanvasRenderingContext2D, p: RetroParams, r: Rig) => {
     for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? 7 : 16; c.lineTo(bx + Math.cos(a) * rr, by + Math.sin(a) * rr); }
     c.closePath(); c.fill(); c.strokeStyle = INK; c.lineWidth = 3; c.stroke();
   }
+    if (p.apron) {
+      const ay = bodyTop + s.bh * 0.34;
+      const ap = new Path2D(); ap.moveTo(cx - s.bw * 0.2, ay); ap.lineTo(cx + s.bw * 0.2, ay); ap.lineTo(cx + s.bw * 0.34, hipY + 20); ap.lineTo(cx - s.bw * 0.34, hipY + 20); ap.closePath();
+      c.fillStyle = p.apron; c.fill(ap);
+      c.save(); c.clip(ap); c.fillStyle = "rgba(40,20,50,0.22)"; c.fillRect(light > 0 ? cx - s.bw : cx, ay, s.bw, s.bh); c.fillStyle = dark(p.apron, 0.2); c.fillRect(cx - s.bw * 0.14, ay + s.bh * 0.28, s.bw * 0.28, s.bh * 0.2); c.restore();
+      c.strokeStyle = INK; c.lineWidth = 6; c.lineJoin = "round"; c.stroke(ap);
+      c.strokeStyle = dark(p.apron, 0.25); c.lineWidth = 7; c.beginPath(); c.moveTo(cx - s.bw * 0.2, ay); c.lineTo(cx - s.bw * 0.1, bodyTop - 6); c.moveTo(cx + s.bw * 0.2, ay); c.lineTo(cx + s.bw * 0.1, bodyTop - 6); c.stroke();
+    }
   }
   // lipatan kain: lengkung putih tipis (seperti sorotan kain di referensi)
   c.strokeStyle = "rgba(255,255,255,0.55)"; c.lineWidth = 5; c.lineCap = "round";
@@ -747,6 +756,7 @@ const drawRetroSide = (c: CanvasRenderingContext2D, p: RetroParams) => {
     c.strokeStyle = INK; c.lineWidth = 5; c.lineJoin = "round"; c.stroke(tp);
   }
   if (p.buttons) for (let i = 0; i < 3; i++) { const t = 0.38 + i * 0.16; c.fillStyle = lite(p.shirt, 0.5); c.beginPath(); c.arc(xr(t) - 9, top + H * t, 6.5, 0, 7); c.fill(); c.strokeStyle = INK; c.lineWidth = 3; c.stroke(); }
+  if (p.apron) { const ap = new Path2D(); ap.rect(xr(0.7) - 30, top + H * 0.36, 40, bot - top - H * 0.36 + 8); c.fillStyle = p.apron; c.fill(ap); c.strokeStyle = INK; c.lineWidth = 5; c.stroke(ap); }
   if (p.badge) { c.fillStyle = p.badge; c.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? 6 : 14; c.lineTo(xr(0.3) - 30 + Math.cos(a) * rr, top + H * 0.3 + Math.sin(a) * rr); } c.closePath(); c.fill(); c.strokeStyle = INK; c.lineWidth = 3; c.stroke(); }
   c.strokeStyle = "rgba(255,255,255,0.55)"; c.lineWidth = 5; c.lineCap = "round";
   [[-0.1, 0.55], [0.0, 0.7]].forEach(([dx, ty], i) => { const x = dx * bd, y = top + H * ty; c.beginPath(); c.moveTo(x - 14, y); c.quadraticCurveTo(x, y + 9 + i * 2, x + 16, y - 2); c.stroke(); });

@@ -77,6 +77,9 @@ import { SheetTarantula } from "./SheetTarantula";
 import { SheetGayaRetro, UjiGayaRetro } from "./UjiGayaRetro";
 import { UjiBangunanRetro } from "./UjiBangunanRetro";
 import { SheetGerakRetro } from "./SheetGerakRetro";
+import { SheetPemeranKotak } from "./SheetPemeranKotak";
+import { SheetAksiKotak } from "./SheetAksiKotak";
+import { LatarKotakA, LatarKotakB, LatarKotakC, LatarKotakD, LatarKotakE, SheetPropsKotak } from "./PratinjauKotak";
 import { VideoUjiRetro, VIDEO_UJI_RETRO_FRAMES } from "./VideoUjiRetro";
 import { UjiLucu, TOTAL_UJI_LUCU } from "./UjiLucu";
 import { SheetWajah } from "./SheetWajah";
@@ -135,6 +138,10 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="SheetGayaRetro" component={SheetGayaRetro} durationInFrames={1} fps={30} width={2400} height={1140} />
       <Composition id="VideoUjiRetro" component={VideoUjiRetro} durationInFrames={VIDEO_UJI_RETRO_FRAMES} fps={30} width={1080} height={1920} />
       {[0, 1, 2, 3].map((i) => <Composition key={i} id={`SheetGerakRetro${i + 1}`} component={SheetGerakRetro} defaultProps={{ part: i }} durationInFrames={1} fps={30} width={2400} height={i < 3 ? 2430 : 980} />)}
+      <Composition id="SheetPemeranKotak" component={SheetPemeranKotak} durationInFrames={1} fps={30} width={2400} height={1140} />
+      {[0, 1, 2].map((i) => <Composition key={i} id={`SheetAksiKotak${i + 1}`} component={SheetAksiKotak} defaultProps={{ part: i }} durationInFrames={1} fps={30} width={2400} height={1960} />)}
+      {[["A", LatarKotakA], ["B", LatarKotakB], ["C", LatarKotakC], ["D", LatarKotakD], ["E", LatarKotakE]].map(([k, C]) => <Composition key={k as string} id={`LatarKotak${k}`} component={C as React.FC} durationInFrames={1} fps={30} width={1080} height={1920} />)}
+      <Composition id="SheetPropsKotak" component={SheetPropsKotak} durationInFrames={1} fps={30} width={2400} height={1560} />
       <Composition id="UjiBangunanRetro" component={UjiBangunanRetro} durationInFrames={3} fps={30} width={1080} height={1920} />
       <Composition id="UjiGayaRetro" component={UjiGayaRetro} durationInFrames={3} fps={30} width={1080} height={1920} />
       <Composition id="SheetTarantula" component={SheetTarantula} durationInFrames={1} fps={30} width={2400} height={1140} />
