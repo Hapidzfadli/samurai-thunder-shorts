@@ -29,12 +29,11 @@ export const CinePost: React.FC<{ look: CineLook }> = ({ look }) => {
     pm.dispose();
     return t;
   }, [gl]);
-  useEffect(() => {
-    gl.toneMapping = THREE.ACESFilmicToneMapping;
-    gl.toneMappingExposure = look.exposure ?? 1.0;
-    scene.environment = (look.env ?? 0) > 0 ? env : null;
-    (scene as THREE.Scene & { environmentIntensity?: number }).environmentIntensity = look.env ?? 0;
-  }, [gl, scene, env, look.exposure, look.env]);
+  gl.toneMapping = THREE.ACESFilmicToneMapping;
+  gl.toneMappingExposure = look.exposure ?? 1.0;
+  scene.environment = (look.env ?? 0) > 0 ? env : null;
+  (scene as THREE.Scene & { environmentIntensity?: number }).environmentIntensity = look.env ?? 0;
+  useEffect(() => () => env.dispose(), [env]);
 
   const composer = useMemo(() => {
     const c = new EffectComposer(gl, { frameBufferType: THREE.HalfFloatType, multisampling: 0 });
@@ -44,9 +43,9 @@ export const CinePost: React.FC<{ look: CineLook }> = ({ look }) => {
       ao.configuration.aoRadius = look.aoRadius ?? 1.2;
       ao.configuration.distanceFalloff = 1.0;
       ao.configuration.intensity = look.ao;
-      ao.configuration.halfRes = false;
-      ao.configuration.aoSamples = 16;
-      ao.configuration.denoiseSamples = 8;
+      ao.configuration.halfRes = true;
+      ao.configuration.aoSamples = 8;
+      ao.configuration.denoiseSamples = 4;
       ao.configuration.denoiseRadius = 12;
       ao.configuration.gammaCorrection = false;
       c.addPass(ao);

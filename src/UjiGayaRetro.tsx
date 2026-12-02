@@ -97,10 +97,33 @@ export const RetroInHand: React.FC<{ p: RetroParams; position: Vec3; height: num
 export const rnd = (s: number) => () => ((s = (s * 16807) % 2147483647) / 2147483647);
 export const grain = (c: CanvasRenderingContext2D, w: number, h: number, a = 0.06, seed = 3) => {
   const r = rnd(seed);
-  for (let i = 0; i < (w * h) / 40; i++) {
-    c.fillStyle = r() > 0.5 ? `rgba(255,255,255,${a * r()})` : `rgba(60,30,10,${a * r()})`;
-    c.fillRect(r() * w, r() * h, 1 + r() * 2, 1 + r() * 2);
+  const img = c.getImageData(0, 0, w, h);
+  const d = img.data;
+  const n = (w * h) / 40;
+  for (let i = 0; i < n; i++) {
+    const light = r() > 0.5;
+    const al = a * r();
+    const x0 = Math.floor(r() * w);
+    const y0 = Math.floor(r() * h);
+    const sw = r() > 0.5 ? 2 : 1;
+    const sh = r() > 0.5 ? 2 : 1;
+    const cr = light ? 255 : 60, cg = light ? 255 : 30, cb = light ? 255 : 10;
+    const inv = 1 - al;
+    for (let dy = 0; dy < sh; dy++) {
+      const y = y0 + dy;
+      if (y >= h) break;
+      const row = y * w;
+      for (let dx = 0; dx < sw; dx++) {
+        const x = x0 + dx;
+        if (x >= w) break;
+        const p = (row + x) << 2;
+        d[p] = d[p] * inv + cr * al;
+        d[p + 1] = d[p + 1] * inv + cg * al;
+        d[p + 2] = d[p + 2] * inv + cb * al;
+      }
+    }
   }
+  c.putImageData(img, 0, 0);
 };
 export const sweep = (c: CanvasRenderingContext2D, w: number, h: number, col: string, n = 60, seed = 5) => {
   const r = rnd(seed);

@@ -821,8 +821,8 @@ export const useCanvasTex = (w: number, h: number, key: string, draw: (ctx: Canv
     draw(ctx, w, h);
     slot.buf.set(ctx.getImageData(0, 0, w, h).data);
     slot.key = key;
+    slot.tex.needsUpdate = true;
   }
-  slot.tex.needsUpdate = true;
   return slot.tex;
 };
 /** bidang bertekstur kanvas (kertas, papan nama, peta, koran) */

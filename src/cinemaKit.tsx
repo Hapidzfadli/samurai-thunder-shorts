@@ -148,8 +148,22 @@ export const GlbWorld: React.FC<{ glb: string; visible: (name: string) => boolea
   useEffect(() => {
     if (!scene) return;
     invalidate();
-    const id = setTimeout(() => { invalidate(); advance(performance.now() / 1000, true); continueRender(h); }, 500);
-    return () => clearTimeout(id);
+    let cancelled = false;
+    const id = requestAnimationFrame(() => {
+      if (cancelled) return;
+      invalidate();
+      advance(performance.now() / 1000, true);
+      requestAnimationFrame(() => {
+        if (cancelled) return;
+        invalidate();
+        advance(performance.now() / 1000, true);
+        continueRender(h);
+      });
+    });
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(id);
+    };
   }, [scene, h, invalidate, advance]);
   const inst = useMemo(() => {
     if (!scene) return null;
