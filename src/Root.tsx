@@ -80,6 +80,7 @@ import { SheetGerakRetro } from "./SheetGerakRetro";
 import { SheetPemeranKotak } from "./SheetPemeranKotak";
 import { Watermark } from "./Watermark";
 import { SubtitelKompleks } from "./SubtitelKompleks";
+import { InsertRindu, INSERT_FRAMES } from "./InsertRindu";
 import { SheetAksiKotak } from "./SheetAksiKotak";
 import { UjiKompleks, KOMPLEKS_FRAMES } from "./KompleksKotak";
 import { LatarKotakA, LatarKotakB, LatarKotakC, LatarKotakD, LatarKotakE, LatarKotakCAtas, SheetPropsKotak, UjiKameraKotak } from "./PratinjauKotak";
@@ -149,6 +150,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="UjiKompleks" component={UjiKompleks} durationInFrames={KOMPLEKS_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="SubtitelKompleks" component={SubtitelKompleks} durationInFrames={1530} fps={30} width={1080} height={1920} />
       <Composition id="WatermarkSaja" component={Watermark} durationInFrames={1} fps={30} width={1080} height={1920} />
+      <Composition id="InsertRindu" component={InsertRindu} durationInFrames={INSERT_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="SheetPropsKotak" component={SheetPropsKotak} durationInFrames={1} fps={30} width={2400} height={1560} />
       <Composition id="UjiBangunanRetro" component={UjiBangunanRetro} durationInFrames={3} fps={30} width={1080} height={1920} />
       <Composition id="UjiGayaRetro" component={UjiGayaRetro} durationInFrames={3} fps={30} width={1080} height={1920} />

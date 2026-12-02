@@ -1,6 +1,6 @@
 {
  "fps": 30,
- "totalFrames": 1179,
+ "totalFrames": 1140,
  "scenes": [
   {
    "scene": "s01_hook",
@@ -17,11 +17,11 @@
       [
        "Priya",
        0.0,
-       0.3
+       0.32
       ],
       [
        "ini",
-       0.3,
+       0.32,
        0.5
       ],
       [
@@ -56,11 +56,11 @@
       {
        "w": "Priya",
        "from": 8,
-       "to": 16
+       "to": 17
       },
       {
        "w": "ini",
-       "from": 16,
+       "from": 17,
        "to": 22
       },
       {
@@ -93,240 +93,200 @@
    ]
   },
   {
-   "scene": "s02_rindu",
+   "scene": "s02_kenapa",
    "from": 112,
-   "to": 212,
+   "to": 225,
    "lines": [
     {
      "style": "narasi",
      "voice": "dodi",
-     "text": "Bryn rindu rumah, tapi tiket pulang terlalu mahal.",
-     "score": 0.964,
-     "file": "out/voice/kotak/s02_rindu_0.wav",
+     "text": "Kenapa? Bryn rindu rumah, tiket pulang terlalu mahal.",
+     "score": 0.977,
+     "file": "out/voice/kotak/s02_kenapa_0.wav",
      "wordsSec": [
       [
-       "Berin",
+       "Kenapa?",
        0.0,
-       0.24
+       0.42
+      ],
+      [
+       "Brin",
+       0.66,
+       1.0
       ],
       [
        "rindu",
-       0.24,
-       0.54
+       1.0,
+       1.28
       ],
       [
-       "rumah",
-       0.54,
-       0.8
-      ],
-      [
-       "tapi",
-       0.8,
-       1.38
+       "rumah,",
+       1.28,
+       1.56
       ],
       [
        "tiket",
-       1.38,
-       1.7
+       1.86,
+       2.08
       ],
       [
        "pulang",
-       1.7,
-       2.02
+       2.08,
+       2.36
       ],
       [
        "terlalu",
-       2.02,
-       2.38
+       2.36,
+       2.74
       ],
       [
        "mahal.",
-       2.38,
-       2.72
+       2.74,
+       3.1
       ]
      ],
      "from": 112,
-     "to": 199,
+     "to": 211,
      "words": [
       {
-       "w": "Berin",
+       "w": "Kenapa?",
        "from": 112,
-       "to": 119
+       "to": 125
+      },
+      {
+       "w": "Brin",
+       "from": 132,
+       "to": 142
       },
       {
        "w": "rindu",
-       "from": 119,
-       "to": 128
+       "from": 142,
+       "to": 151
       },
       {
-       "w": "rumah",
-       "from": 128,
-       "to": 136
-      },
-      {
-       "w": "tapi",
-       "from": 136,
-       "to": 154
+       "w": "rumah,",
+       "from": 151,
+       "to": 159
       },
       {
        "w": "tiket",
-       "from": 154,
-       "to": 163
+       "from": 168,
+       "to": 175
       },
       {
        "w": "pulang",
-       "from": 163,
-       "to": 173
+       "from": 175,
+       "to": 183
       },
       {
        "w": "terlalu",
-       "from": 173,
-       "to": 184
+       "from": 183,
+       "to": 194
       },
       {
        "w": "mahal.",
-       "from": 184,
-       "to": 194
+       "from": 194,
+       "to": 205
       }
      ]
     }
    ]
   },
   {
-   "scene": "s03_ide",
-   "from": 212,
-   "to": 345,
+   "scene": "s03_tukang",
+   "from": 225,
+   "to": 305,
    "lines": [
     {
      "style": "narasi",
      "voice": "dodi",
-     "text": "Idenya nekat: pesan peti kayu, lalu minta temannya memakunya di dalam.",
-     "score": 0.991,
-     "file": "out/voice/kotak/s03_ide_0.wav",
+     "text": "Lalu dua tukang mengangkat peti itu ke bandara.",
+     "score": 1.0,
+     "file": "out/voice/kotak/s03_tukang_0.wav",
      "wordsSec": [
       [
-       "ID",
+       "Lalu",
        0.0,
-       0.18
+       0.24
       ],
       [
-       "nya",
-       0.18,
-       0.34
+       "dua",
+       0.24,
+       0.4
       ],
       [
-       "nekat,",
-       0.34,
-       0.64
+       "tukang",
+       0.4,
+       0.74
       ],
       [
-       "pesan",
-       0.84,
-       1.1
+       "mengangkat",
+       0.74,
+       1.16
       ],
       [
        "peti",
-       1.1,
-       1.32
+       1.16,
+       1.44
       ],
       [
-       "kayu,",
-       1.32,
-       1.68
+       "itu",
+       1.44,
+       1.6
       ],
       [
-       "lalu",
-       1.9,
+       "ke",
+       1.6,
+       1.7
+      ],
+      [
+       "Bandara.",
+       1.7,
        2.1
-      ],
-      [
-       "minta",
-       2.1,
-       2.32
-      ],
-      [
-       "temannya",
-       2.32,
-       2.66
-      ],
-      [
-       "memakunya",
-       2.66,
-       3.18
-      ],
-      [
-       "di",
-       3.18,
-       3.52
-      ],
-      [
-       "dalam.",
-       3.52,
-       3.74
       ]
      ],
-     "from": 212,
-     "to": 332,
+     "from": 225,
+     "to": 292,
      "words": [
       {
-       "w": "ID",
-       "from": 212,
-       "to": 218
+       "w": "Lalu",
+       "from": 225,
+       "to": 232
       },
       {
-       "w": "nya",
-       "from": 218,
-       "to": 222
+       "w": "dua",
+       "from": 232,
+       "to": 237
       },
       {
-       "w": "nekat,",
-       "from": 222,
-       "to": 231
-      },
-      {
-       "w": "pesan",
+       "w": "tukang",
        "from": 237,
-       "to": 245
+       "to": 247
+      },
+      {
+       "w": "mengangkat",
+       "from": 247,
+       "to": 259
       },
       {
        "w": "peti",
-       "from": 245,
-       "to": 252
+       "from": 259,
+       "to": 268
       },
       {
-       "w": "kayu,",
-       "from": 252,
-       "to": 262
+       "w": "itu",
+       "from": 268,
+       "to": 273
       },
       {
-       "w": "lalu",
-       "from": 269,
-       "to": 275
+       "w": "ke",
+       "from": 273,
+       "to": 276
       },
       {
-       "w": "minta",
-       "from": 275,
-       "to": 282
-      },
-      {
-       "w": "temannya",
-       "from": 282,
-       "to": 292
-      },
-      {
-       "w": "memakunya",
-       "from": 292,
-       "to": 308
-      },
-      {
-       "w": "di",
-       "from": 308,
-       "to": 318
-      },
-      {
-       "w": "dalam.",
-       "from": 318,
-       "to": 324
+       "w": "Bandara.",
+       "from": 276,
+       "to": 288
       }
      ]
     }
@@ -334,8 +294,8 @@
   },
   {
    "scene": "s04_loket",
-   "from": 345,
-   "to": 440,
+   "from": 305,
+   "to": 401,
    "lines": [
     {
      "style": "tegas",
@@ -360,23 +320,23 @@
        1.0
       ]
      ],
-     "from": 345,
-     "to": 382,
+     "from": 305,
+     "to": 342,
      "words": [
       {
        "w": "isinya",
-       "from": 345,
-       "to": 358
+       "from": 305,
+       "to": 318
       },
       {
        "w": "apa",
-       "from": 358,
-       "to": 368
+       "from": 318,
+       "to": 328
       },
       {
        "w": "-apa?",
-       "from": 368,
-       "to": 375
+       "from": 328,
+       "to": 335
       }
      ]
     },
@@ -384,22 +344,22 @@
      "style": "santai",
      "voice": "dodi",
      "text": "Komputer!",
-     "score": 1.0,
+     "score": 0.941,
      "file": "out/voice/kotak/s04_loket_1.wav",
      "wordsSec": [
       [
-       "KOMPUTER!",
+       "KOMPIUTER",
        0.0,
-       0.72
+       0.76
       ]
      ],
-     "from": 389,
-     "to": 427,
+     "from": 350,
+     "to": 387,
      "words": [
       {
-       "w": "KOMPUTER!",
-       "from": 389,
-       "to": 411
+       "w": "KOMPIUTER",
+       "from": 350,
+       "to": 373
       }
      ]
     }
@@ -407,8 +367,8 @@
   },
   {
    "scene": "s05_rencana",
-   "from": 440,
-   "to": 567,
+   "from": 401,
+   "to": 527,
    "lines": [
     {
      "style": "narasi",
@@ -463,53 +423,53 @@
        3.54
       ]
      ],
-     "from": 440,
-     "to": 554,
+     "from": 401,
+     "to": 514,
      "words": [
       {
        "w": "Rincananya",
-       "from": 440,
-       "to": 462
+       "from": 401,
+       "to": 422
       },
       {
        "w": "mulus,",
-       "from": 462,
-       "to": 476
+       "from": 422,
+       "to": 436
       },
       {
        "w": "terbang",
-       "from": 479,
-       "to": 486
+       "from": 440,
+       "to": 447
       },
       {
        "w": "langsung",
-       "from": 486,
-       "to": 495
+       "from": 447,
+       "to": 456
       },
       {
        "w": "ke",
-       "from": 495,
-       "to": 499
+       "from": 456,
+       "to": 459
       },
       {
        "w": "London",
-       "from": 499,
-       "to": 506
+       "from": 459,
+       "to": 466
       },
       {
        "w": "sekitar",
-       "from": 506,
-       "to": 521
+       "from": 466,
+       "to": 482
       },
       {
        "w": "36",
-       "from": 521,
-       "to": 534
+       "from": 482,
+       "to": 495
       },
       {
        "w": "jam.",
-       "from": 534,
-       "to": 546
+       "from": 495,
+       "to": 507
       }
      ]
     }
@@ -517,8 +477,8 @@
   },
   {
    "scene": "s06_salah",
-   "from": 567,
-   "to": 676,
+   "from": 527,
+   "to": 636,
    "lines": [
     {
      "style": "tegang",
@@ -573,53 +533,53 @@
        2.74
       ]
      ],
-     "from": 567,
-     "to": 662,
+     "from": 527,
+     "to": 623,
      "words": [
       {
        "w": "Tapi",
-       "from": 567,
-       "to": 574
+       "from": 527,
+       "to": 534
       },
       {
        "w": "pesawatnya",
-       "from": 574,
-       "to": 587
+       "from": 534,
+       "to": 547
       },
       {
        "w": "penuh",
-       "from": 587,
-       "to": 599
+       "from": 547,
+       "to": 560
       },
       {
        "w": "dan",
-       "from": 599,
-       "to": 605
+       "from": 560,
+       "to": 565
       },
       {
        "w": "petinya",
-       "from": 605,
-       "to": 616
+       "from": 565,
+       "to": 577
       },
       {
        "w": "dialihkan",
-       "from": 616,
-       "to": 631
+       "from": 577,
+       "to": 592
       },
       {
        "w": "ke",
-       "from": 631,
-       "to": 635
+       "from": 592,
+       "to": 596
       },
       {
        "w": "Los",
-       "from": 635,
-       "to": 640
+       "from": 596,
+       "to": 600
       },
       {
        "w": "Angeles.",
-       "from": 640,
-       "to": 649
+       "from": 600,
+       "to": 610
       }
      ]
     }
@@ -627,8 +587,8 @@
   },
   {
    "scene": "s07_kotak",
-   "from": 676,
-   "to": 822,
+   "from": 636,
+   "to": 782,
    "lines": [
     {
      "style": "narasi",
@@ -645,11 +605,11 @@
       [
        "4",
        0.32,
-       0.54
+       0.52
       ],
       [
        "hari",
-       0.54,
+       0.52,
        0.8
       ],
       [
@@ -673,43 +633,43 @@
        2.04
       ]
      ],
-     "from": 676,
-     "to": 743,
+     "from": 636,
+     "to": 704,
      "words": [
       {
        "w": "Hampir",
-       "from": 676,
-       "to": 686
+       "from": 636,
+       "to": 646
       },
       {
        "w": "4",
-       "from": 686,
-       "to": 692
+       "from": 646,
+       "to": 652
       },
       {
        "w": "hari",
-       "from": 692,
-       "to": 700
+       "from": 652,
+       "to": 660
       },
       {
        "w": "terkurung",
-       "from": 700,
-       "to": 716
+       "from": 660,
+       "to": 676
       },
       {
        "w": "di",
-       "from": 716,
-       "to": 720
+       "from": 676,
+       "to": 680
       },
       {
        "w": "dalam",
-       "from": 720,
-       "to": 725
+       "from": 680,
+       "to": 686
       },
       {
        "w": "kota.",
-       "from": 725,
-       "to": 737
+       "from": 686,
+       "to": 698
       }
      ]
     },
@@ -751,38 +711,38 @@
        1.64
       ]
      ],
-     "from": 751,
-     "to": 809,
+     "from": 711,
+     "to": 769,
      "words": [
       {
        "w": "dan",
-       "from": 751,
-       "to": 756
+       "from": 711,
+       "to": 716
       },
       {
        "w": "mendarat",
-       "from": 756,
-       "to": 770
+       "from": 716,
+       "to": 731
       },
       {
        "w": "di",
-       "from": 770,
-       "to": 775
+       "from": 731,
+       "to": 735
       },
       {
        "w": "benua",
-       "from": 775,
-       "to": 787
+       "from": 735,
+       "to": 747
       },
       {
        "w": "yang",
-       "from": 787,
-       "to": 793
+       "from": 747,
+       "to": 753
       },
       {
        "w": "salah.",
-       "from": 793,
-       "to": 800
+       "from": 753,
+       "to": 761
       }
      ]
     }
@@ -790,8 +750,8 @@
   },
   {
    "scene": "s08_ketahuan",
-   "from": 822,
-   "to": 1047,
+   "from": 782,
+   "to": 1008,
    "lines": [
     {
      "style": "santai",
@@ -826,33 +786,33 @@
        1.9
       ]
      ],
-     "from": 822,
-     "to": 884,
+     "from": 782,
+     "to": 845,
      "words": [
       {
        "w": "Hai,",
-       "from": 822,
-       "to": 833
+       "from": 782,
+       "to": 794
       },
       {
        "w": "ini",
-       "from": 847,
-       "to": 854
+       "from": 807,
+       "to": 814
       },
       {
        "w": "bukan",
-       "from": 854,
-       "to": 860
+       "from": 814,
+       "to": 820
       },
       {
        "w": "London",
-       "from": 860,
-       "to": 872
+       "from": 820,
+       "to": 832
       },
       {
        "w": "ya?",
-       "from": 872,
-       "to": 879
+       "from": 832,
+       "to": 839
       }
      ]
     },
@@ -886,36 +846,36 @@
       [
        "penumpang",
        1.42,
-       2.0
+       2.02
       ]
      ],
-     "from": 892,
-     "to": 959,
+     "from": 853,
+     "to": 920,
      "words": [
       {
        "w": "kotak",
-       "from": 892,
-       "to": 907
+       "from": 853,
+       "to": 868
       },
       {
        "w": "komputer",
-       "from": 907,
-       "to": 921
+       "from": 868,
+       "to": 881
       },
       {
        "w": "ini",
-       "from": 921,
-       "to": 928
+       "from": 881,
+       "to": 889
       },
       {
        "w": "punya",
-       "from": 928,
-       "to": 935
+       "from": 889,
+       "to": 895
       },
       {
        "w": "penumpang",
-       "from": 935,
-       "to": 952
+       "from": 895,
+       "to": 913
       }
      ]
     },
@@ -933,7 +893,7 @@
       ],
       [
        "Anda",
-       0.88,
+       0.9,
        1.14
       ],
       [
@@ -947,28 +907,28 @@
        2.02
       ]
      ],
-     "from": 967,
-     "to": 1034,
+     "from": 928,
+     "to": 994,
      "words": [
       {
        "w": "FBI,",
-       "from": 967,
-       "to": 985
+       "from": 928,
+       "to": 945
       },
       {
        "w": "Anda",
-       "from": 994,
-       "to": 1001
+       "from": 955,
+       "to": 962
       },
       {
        "w": "kami",
-       "from": 1001,
-       "to": 1013
+       "from": 962,
+       "to": 974
       },
       {
        "w": "periksa.",
-       "from": 1013,
-       "to": 1028
+       "from": 974,
+       "to": 988
       }
      ]
     }
@@ -976,8 +936,8 @@
   },
   {
    "scene": "s09_twist",
-   "from": 1047,
-   "to": 1171,
+   "from": 1008,
+   "to": 1132,
    "lines": [
     {
      "style": "narasi",
@@ -987,7 +947,7 @@
      "file": "out/voice/kotak/s09_twist_0.wav",
      "wordsSec": [
       [
-       "dia",
+       "Dia",
        0.0,
        0.18
       ],
@@ -1027,48 +987,48 @@
        3.52
       ]
      ],
-     "from": 1047,
-     "to": 1158,
+     "from": 1008,
+     "to": 1118,
      "words": [
       {
-       "w": "dia",
-       "from": 1047,
-       "to": 1053
+       "w": "Dia",
+       "from": 1008,
+       "to": 1013
       },
       {
        "w": "ingin",
-       "from": 1053,
-       "to": 1060
+       "from": 1013,
+       "to": 1020
       },
       {
        "w": "pulang,",
-       "from": 1060,
-       "to": 1071
+       "from": 1020,
+       "to": 1032
       },
       {
        "w": "akhirnya",
-       "from": 1075,
-       "to": 1093
+       "from": 1036,
+       "to": 1053
       },
       {
        "w": "dia",
-       "from": 1093,
-       "to": 1104
+       "from": 1053,
+       "to": 1064
       },
       {
        "w": "memang",
-       "from": 1104,
-       "to": 1110
+       "from": 1064,
+       "to": 1071
       },
       {
        "w": "dipulangkan,",
-       "from": 1110,
-       "to": 1128
+       "from": 1071,
+       "to": 1089
       },
       {
        "w": "gratis.",
-       "from": 1136,
-       "to": 1153
+       "from": 1096,
+       "to": 1113
       }
      ]
     }

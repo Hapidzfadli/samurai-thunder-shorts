@@ -32,8 +32,8 @@ VOICE_JSON = ROOT / "src" / "kotak_voice.json"
 TIMING_JSON = ROOT / "src" / "kompleks_timing.json"
 # detik mulai tiap kalimat (mengikuti titik berhenti kamera); (adegan, indeks) -> (detik, pan)
 STARTS = {
-    ("s01_hook", 0): (0.10, 0.0), ("s02_rindu", 0): (3.50, 0.0), ("s03_ide", 0): (7.00, 0.0),
-    ("s04_loket", 0): (12.40, 0.3), ("s04_loket", 1): (13.95, 0.0), ("s05_rencana", 0): (15.20, 0.0),
+    ("s01_hook", 0): (0.10, 0.0), ("s02_kenapa", 0): (4.30, 0.0), ("s03_tukang", 0): (7.40, 0.0),
+    ("s04_loket", 0): (13.25, 0.3), ("s04_loket", 1): (14.50, 0.0), ("s05_rencana", 0): (15.20, 0.0),
     ("s06_salah", 0): (20.00, 0.0), ("s07_kotak", 0): (26.30, 0.0), ("s07_kotak", 1): (30.20, 0.0),
     ("s08_ketahuan", 0): (37.85, 0.0), ("s08_ketahuan", 1): (40.65, -0.2), ("s08_ketahuan", 2): (43.55, 0.2),
     ("s09_twist", 0): (46.50, 0.0),
@@ -74,27 +74,24 @@ def main():
     N = int(SR * TOTAL)
     sfx = np.zeros((N + SR, 2), np.float32)
 
-    # ------------------------------------------------------------ A. KANTOR STASIUN (f0-190)
-    bed(sfx, K.sfx_room(7.5, 40), 0.0, 6.9, 0.30, 0.5)
-    bed(sfx, E.sfx_tick_clock(7.0), 0.0, 6.6, 0.16, 0.4, 0.4)
-    for f, g in [(10, 0.5), (49, 0.45), (88, 0.35), (127, 0.22)]:
-        put(sfx, E.sfx_stamp(10 + f), T(f - 2), g, -0.3)                    # Bryn menstempel (kiri)
-    for k in range(6):
-        put(sfx, E.sfx_tik(2100 + 70 * k, 60 + k, 0.03), T(26 + 5 * k), 0.14, -0.4)   # mesin hitung
-    put(sfx, E.sfx_paper(19), T(60), 0.3, -0.2)
-    put(sfx, E.sfx_door(8), T(172), 0.28)                                     # pintu belakang kantor
-    put(sfx, E.sfx_swoosh(0.7, 21), T(180), 0.35)
-
-    # ------------------------------------------------------------ B. GUDANG (f175-357)
-    bed(sfx, K.sfx_room(7.0, 41), T(172), T(360), 0.28, 0.6)
-    for f in range(180, 345, 24):                                             # Seamus memalu tiap 24 frame (titik bawah ayunan)
-        g = 0.2 + 0.55 * float(np.exp(-(((f - 245) / 62.0) ** 2)))
-        put(sfx, E.sfx_clack(f), T(f), g, 0.15)
-        put(sfx, E.sfx_thump(f, 150)[: int(SR * 0.12)], T(f), g * 0.5, 0.15)
-    for f in (202, 292):
-        put(sfx, K.sfx_squeak(0.35), T(f), 0.22, -0.2)                         # peti berderit (Bryn mengintip)
-    put(sfx, E.sfx_rustle(1.0, 5), T(255), 0.12, -0.5)                          # Dara menstensil
-    put(sfx, E.sfx_swoosh(0.8, 22), T(330), 0.3)                              # lewat pintu hangar
+    # ------------------------------------------------------------ A. GUDANG (f0-340): aksi sesuai narasi
+    bed(sfx, K.sfx_room(7.0, 41), 0.0, T(345), 0.28, 0.4)
+    for f in (12, 26, 40, 54):
+        put(sfx, E.sfx_thump(f, 70)[: int(SR * 0.10)], T(f), 0.18, -0.2)         # langkah Bryn ke peti
+    put(sfx, K.sfx_squeak(0.35), T(84), 0.25, -0.2)                              # Bryn masuk peti, berderit
+    put(sfx, E.sfx_swoosh(0.5, 20), T(94), 0.25)                                 # tutup digeser
+    put(sfx, E.sfx_thump(9, 90), T(112), 0.5)                                    # tutup menutup
+    for k, f in enumerate(range(108, 204, 24)):                                  # Seamus memalu 5 paku
+        put(sfx, E.sfx_clack(f), T(f + 6), 0.55, 0.15)
+        put(sfx, E.sfx_thump(f, 150)[: int(SR * 0.12)], T(f + 6), 0.3, 0.15)
+    put(sfx, E.sfx_paper(19), T(130), 0.3)                                       # insert foto/tiket
+    put(sfx, E.sfx_thump(5, 110), T(196), 0.45)                                  # stempel TERLALU MAHAL
+    put(sfx, E.sfx_swoosh(0.4, 23), T(205), 0.3)                                 # peti diangkat
+    for f in range(214, 400, 24):
+        put(sfx, E.sfx_thump(f, 80)[: int(SR * 0.10)], T(f), 0.2, 0.1)          # langkah tukang membawa peti
+    put(sfx, K.sfx_squeak(0.3), T(262), 0.2, -0.2)
+    put(sfx, E.sfx_swoosh(0.8, 22), T(330), 0.3)                                 # lewat pintu hangar
+    put(sfx, E.sfx_thump(3, 90), T(425), 0.5)   # peti diletakkan
 
     # ------------------------------------------------------------ C. APRON (f330-620)
     bed(sfx, E.sfx_wind(16.0, 3), T(335), T(800), 0.30, 1.0)

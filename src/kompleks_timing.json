@@ -11,16 +11,16 @@
     {
      "w": "Pria",
      "from": 3,
-     "to": 10
+     "to": 11
     },
     {
      "w": "ini",
-     "from": 10,
-     "to": 16
+     "from": 11,
+     "to": 17
     },
     {
      "w": "mengirim",
-     "from": 16,
+     "from": 17,
      "to": 30
     },
     {
@@ -46,149 +46,134 @@
    ]
   },
   {
-   "scene": "s02_rindu",
-   "text": "Bryn rindu rumah, tapi tiket pulang terlalu mahal.",
-   "from": 105,
-   "to": 191,
+   "scene": "s02_kenapa",
+   "text": "Kenapa? Bryn rindu rumah, tiket pulang terlalu mahal.",
+   "from": 129,
+   "to": 228,
    "words": [
     {
+     "w": "Kenapa?",
+     "from": 129,
+     "to": 149
+    },
+    {
      "w": "Bryn",
-     "from": 105,
-     "to": 111
+     "from": 149,
+     "to": 159
     },
     {
      "w": "rindu",
-     "from": 111,
-     "to": 120
+     "from": 159,
+     "to": 167
     },
     {
      "w": "rumah,",
-     "from": 120,
-     "to": 128
-    },
-    {
-     "w": "tapi",
-     "from": 128,
-     "to": 144
+     "from": 167,
+     "to": 185
     },
     {
      "w": "tiket",
-     "from": 144,
-     "to": 155
+     "from": 185,
+     "to": 191
     },
     {
      "w": "pulang",
-     "from": 155,
-     "to": 165
+     "from": 191,
+     "to": 200
     },
     {
      "w": "terlalu",
-     "from": 165,
-     "to": 176
+     "from": 200,
+     "to": 211
     },
     {
      "w": "mahal.",
-     "from": 176,
-     "to": 187
+     "from": 211,
+     "to": 222
     }
    ]
   },
   {
-   "scene": "s03_ide",
-   "text": "Idenya nekat: pesan peti kayu, lalu minta temannya memakunya di dalam.",
-   "from": 210,
-   "to": 329,
+   "scene": "s03_tukang",
+   "text": "Lalu dua tukang mengangkat peti itu ke bandara.",
+   "from": 222,
+   "to": 289,
    "words": [
     {
-     "w": "Idenya",
-     "from": 210,
-     "to": 222
-    },
-    {
-     "w": "nekat:",
+     "w": "Lalu",
      "from": 222,
-     "to": 236
+     "to": 229
     },
     {
-     "w": "pesan",
-     "from": 236,
+     "w": "dua",
+     "from": 229,
+     "to": 234
+    },
+    {
+     "w": "tukang",
+     "from": 234,
      "to": 244
     },
     {
-     "w": "peti",
+     "w": "mengangkat",
      "from": 244,
-     "to": 251
+     "to": 257
     },
     {
-     "w": "kayu,",
-     "from": 251,
-     "to": 268
+     "w": "peti",
+     "from": 257,
+     "to": 265
     },
     {
-     "w": "lalu",
-     "from": 268,
-     "to": 274
+     "w": "itu",
+     "from": 265,
+     "to": 270
     },
     {
-     "w": "minta",
-     "from": 274,
-     "to": 280
+     "w": "ke",
+     "from": 270,
+     "to": 273
     },
     {
-     "w": "temannya",
-     "from": 280,
-     "to": 290
-    },
-    {
-     "w": "memakunya",
-     "from": 290,
-     "to": 306
-    },
-    {
-     "w": "di",
-     "from": 306,
-     "to": 316
-    },
-    {
-     "w": "dalam.",
-     "from": 316,
-     "to": 322
+     "w": "bandara.",
+     "from": 273,
+     "to": 285
     }
    ]
   },
   {
    "scene": "s04_loket",
    "text": "Isinya apa, Pak?",
-   "from": 372,
-   "to": 409,
+   "from": 398,
+   "to": 434,
    "words": [
     {
      "w": "Isinya",
-     "from": 372,
-     "to": 385
+     "from": 398,
+     "to": 410
     },
     {
      "w": "apa,",
-     "from": 385,
-     "to": 395
+     "from": 410,
+     "to": 420
     },
     {
      "w": "Pak?",
-     "from": 395,
-     "to": 402
+     "from": 420,
+     "to": 428
     }
    ]
   },
   {
    "scene": "s04_loket",
    "text": "Komputer!",
-   "from": 418,
-   "to": 456,
+   "from": 435,
+   "to": 472,
    "words": [
     {
      "w": "Komputer!",
-     "from": 418,
-     "to": 440
+     "from": 435,
+     "to": 458
     }
    ]
   },
