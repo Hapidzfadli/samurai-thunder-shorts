@@ -69,7 +69,7 @@ const Ruang: React.FC<{ x0: number; x1: number; z0: number; z1: number; h: numbe
 /* ---------------------------------------------------------------- ruangan */
 const hands = (p: RetroParams, cam: Vec3, pos: Vec3, h: number, hand: "L" | "R", node: React.ReactNode, off: Vec3 = [0, 0, 0.04]) => <RetroInHand p={p} position={pos} height={h} cam={cam} hand={hand} off={off}>{node}</RetroInHand>;
 
-const Kantor: React.FC<{ f: number }> = ({ f }) => {
+const Kantor: React.FC<{ f: number; lit?: boolean }> = ({ f, lit = true }) => {
   // Bryn menstempel lalu menatap foto ibu (lengan mengayun pelan), mata berkedip
   const st = Math.max(0, Math.sin(f * 0.16));
   const bryn: RetroParams = { ...BRYN, ...BASE_FRONT, ...life(f, 1), light: -1, expr: "sedih", armR: [34 + 20 * st, 74 - 30 * st], armL: [-14, 8], headTilt: -3 + 3 * Math.sin(f * 0.05) };
@@ -95,14 +95,14 @@ const Kantor: React.FC<{ f: number }> = ({ f }) => {
       <CoatRack p={[3.0, 0, -1.0]} /><Plant p={[3.0, 0, 1.8]} s={1.5} />
       <group position={[1.6, 0, -2.0]}><P g={G.cyl(0.2, 0.17, 0.42, 14, true)} m={retroMat({ color: "#6a6e78", rough: 0.5, side: THREE.DoubleSide, y0: -0.2, y1: 0.2 })} position={[0, 0.21, 0]} /><P g={G.sph(0.09, 10, 8)} c="#f6f0e0" position={[0.05, 0.12, 0.05]} /></group>
       <PendantLamp p={[0, 2.7, -3.5]} on={0} />
-      <pointLight position={[0, 2.5, -3.5]} intensity={2.6} distance={11} decay={1.4} color="#ffc070" />
-      <pointLight position={[0, 2.5, 0.5]} intensity={1.4} distance={8} decay={1.4} color="#ffd8a0" />
+      {lit && <><pointLight position={[0, 2.5, -3.5]} intensity={2.6} distance={11} decay={1.4} color="#ffc070" />
+      <pointLight position={[0, 2.5, 0.5]} intensity={1.4} distance={8} decay={1.4} color="#ffd8a0" /></>}
       <RetroCard p={bryn} position={[-2.0, 0, -4.9]} height={1.9} card={CARD} />
     </group>
   );
 };
 
-const Gudang: React.FC<{ f: number }> = ({ f }) => {
+const Gudang: React.FC<{ f: number; lit?: boolean }> = ({ f, lit = true }) => {
   const seamus: RetroParams = { ...poseOf("hammer", f % 24, SEAMUS), ...life(f, 2) };
   const peek = 0.5 + 0.5 * Math.sin(f * 0.07); // Bryn naik-turun mengintip dari peti
   const dara: RetroParams = { ...DARA, ...BASE_FRONT, ...life(f, 3), light: -1, turn: 0.4, expr: "datar", armL: [-20, -20], armR: [40 + 8 * Math.sin(f * 0.1), 50] };
@@ -128,8 +128,8 @@ const Gudang: React.FC<{ f: number }> = ({ f }) => {
       <Box s={[1.4, 0.7, 0.8]} c="#d8b860" p={[4.0, 0.35, -15.8]} /><Box s={[1.2, 0.6, 0.8]} c="#c8a850" p={[3.9, 1.0, -15.9]} r={[0, 0.2, 0]} />
       <Trolley p={[3.4, 0, -13.5]} r={0} /><CardboardBox p={[3.3, 0.5, -13.5]} /><CardboardBox p={[3.9, 0, -9.0]} />
       <PendantLamp p={[0, 3.2, -12.5]} on={0} />
-      <pointLight position={[0, 3.0, -12.5]} intensity={2.4} distance={11} decay={1.4} color="#ffc070" />
-      <pointLight position={[-1.0, 2.2, -10.0]} intensity={1.6} distance={7} decay={1.4} color="#ffe0b0" />
+      {lit && <><pointLight position={[0, 3.0, -12.5]} intensity={2.4} distance={11} decay={1.4} color="#ffc070" />
+      <pointLight position={[-1.0, 2.2, -10.0]} intensity={1.6} distance={7} decay={1.4} color="#ffe0b0" /></>}
     </group>
   );
 };
@@ -207,7 +207,7 @@ const Ramp: React.FC = () => (
   </group>
 );
 const clamp = (x: number) => Math.max(0, Math.min(1, x));
-const HoldD: React.FC<{ f: number }> = ({ f }) => {
+const HoldD: React.FC<{ f: number; lit?: boolean }> = ({ f, lit = true }) => {
   const bryn: RetroParams = { ...poseOf("curl", f % 30, BRYN), ...life(f, 1), expr: f % 90 < 45 ? "takut" : "meringis", view: "side", light: -1 };
   const cx = DOOR_X, cz = -34.55, z0 = -35.8, z1 = -32.9, w = 7.6;
   const wallC = "#3a3e4a";
@@ -230,8 +230,8 @@ const HoldD: React.FC<{ f: number }> = ({ f }) => {
       <Crate p={[cx - 2.4, HOLD_FLOOR, -34.6]} s={[1.3, 1.0, 1.1]} r={0} /><Crate p={[cx + 2.5, HOLD_FLOOR, -34.4]} s={[1.2, 0.9, 1.1]} r={0} />
       <CardboardBox p={[cx - 2.0, HOLD_FLOOR, -33.4]} s={[0.7, 0.5, 0.6]} r={0.3} />
       {Array.from({ length: 7 }, (_, i) => <Box key={`n${i}`} s={[0.02, 2.0, 0.02]} c="#c8a860" p={[cx + 3.0, 3.45, z0 + 0.2 + i * 0.22]} o={0.4} cast={false} />)}
-      <pointLight position={[cx, 4.1, -34]} intensity={2.4} distance={7} decay={1.5} color="#ffb070" />
-      <pointLight position={[cx + 0.3, 3.2, -33.4]} intensity={1.6} distance={5} decay={1.5} color="#fff2b0" />
+      {lit && <><pointLight position={[cx, 4.1, -34]} intensity={2.4} distance={7} decay={1.5} color="#ffb070" />
+      <pointLight position={[cx + 0.3, 3.2, -33.4]} intensity={1.6} distance={5} decay={1.5} color="#fff2b0" /></>}
     </group>
   );
 };
@@ -380,10 +380,10 @@ export const Kompleks: React.FC<{ cam: Cam; f: number }> = ({ cam, f }) => {
           <primitive object={target} position={[0, 0, -14]} />
           <directionalLight target={target} position={[-24, 20, -6]} intensity={4.0} color="#fff0d8" castShadow shadow-mapSize-width={4096} shadow-mapSize-height={4096}
             shadow-camera-left={-34} shadow-camera-right={34} shadow-camera-top={40} shadow-camera-bottom={-40} shadow-camera-near={1} shadow-camera-far={120} shadow-bias={-0.0006} shadow-radius={3} />
-          <Kantor f={f} />
-          <Gudang f={f} />
+          <Kantor f={f} lit={cam.pos[2] > -12} />
+          <Gudang f={f} lit={cam.pos[2] < -4 && cam.pos[2] > -21 && cam.pos[1] < 20} />
           <Apron f={f} />
-          <HoldD f={f} />
+          <HoldD f={f} lit={cam.pos[2] < -26 && cam.pos[1] < 20 && cam.pos[0] < 150} />
           <Kota cx={0} z={-110} seed={5} />
           <Palm p={[-9, 0, -20]} h={4} /><Palm p={[12, 0, -19]} h={4.4} />
         </group>
