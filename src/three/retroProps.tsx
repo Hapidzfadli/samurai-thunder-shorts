@@ -120,8 +120,8 @@ export const Clipboard: React.FC<{ p: Vec3; r?: Vec3 }> = ({ p, r = [0, 0, 0] })
     <Box s={[0.1, 0.04, 0.03]} c="#9a9ea8" p={[0, 0.15, 0.015]} o={1.2} />
   </group>
 );
-export const Crowbar: React.FC<{ p: Vec3; r?: Vec3 }> = ({ p, r = [0, 0, 0] }) => (
-  <group position={p} rotation={r}>
+export const Crowbar: React.FC<{ p: Vec3; r?: Vec3; s?: number }> = ({ p, r = [0, 0, 0], s = 1 }) => (
+  <group position={p} rotation={r} scale={[s, s, s]}>
     <P g={G.cyl(0.015, 0.015, 0.5, 8)} c="#c8383a" position={[0, 0, 0]} />
     <P g={G.cyl(0.015, 0.015, 0.14, 8)} c="#c8383a" position={[0.05, 0.27, 0]} rotation={[0, 0, 1.1]} />
     <Box s={[0.05, 0.05, 0.012]} c="#8a1e20" p={[0.11, 0.31, 0]} r={[0, 0, 0.5]} o={1.2} />

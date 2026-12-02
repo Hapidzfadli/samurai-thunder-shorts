@@ -203,8 +203,8 @@ const Aksi1: React.FC<{ f: number }> = ({ f }) => {
       {/* paku di tutup peti: masuk satu per satu tiap pukulan */}
       {f >= 100 && f < 205 && [0, 1, 2, 3, 4].map((i) => <Nail key={i} p={[cx - 0.4 + i * 0.2, 0.9 - (hits > i ? 0.045 : 0), cz + 0.26]} r={[0, 0, 0]} />)}
       {f < 112 && <RetroCard p={bryn} position={[bx, 0.02, -12.45]} height={bh} card={{ ...CARD, flip: true }} />}
-      {f < 205 && <><RetroCard p={seamusSide} position={[-1.95, 0, -12.2]} height={1.75} card={CARD} />
-        {f >= 96 && <RetroInHand p={seamusSide} position={[-1.95, 0, -12.2]} height={1.75} cam={[-0.5, 1.5, -6]} hand="R" off={[0, 0, 0.05]} rot={[0, 0, th]}><Hammer p={[0, 0.14, 0]} s={0.9} /></RetroInHand>}
+      {f < 205 && <><RetroCard p={seamusSide} position={[-2.0, 0, -12.2]} height={1.75} card={CARD} />
+        {f >= 96 && <RetroInHand p={seamusSide} position={[-2.0, 0, -12.2]} height={1.75} cam={[-0.5, 1.5, -6]} hand="R" off={[0, 0, 0.05]} rot={[0, 0, th]}><Hammer p={[0, 0.14, 0]} s={0.9} /></RetroInHand>}
         <RetroCard p={daraSide} position={[-0.35, 0, -13.3]} height={1.85} card={{ ...CARD, flip: true }} /></>}
       {carrying && <><RetroCard p={seamusCarry} position={[cx - 0.85, 0, cz + 0.5]} height={1.75} card={CARD} /><RetroCard p={daraCarry} position={[cx + 0.85, 0, cz + 0.5]} height={1.85} card={CARD} /></>}
       {stopped && <><RetroCard p={seamusStop} position={[0.15, 0, -24.0]} height={1.75} card={CARD} /><RetroCard p={daraStop} position={[1.85, 0, -24.1]} height={1.85} card={CARD} /></>}
@@ -372,7 +372,8 @@ const BeaLA: React.FC<{ f: number }> = ({ f }) => {
   const hPh = phaseOf(Math.max(0, f - 1195) * 0.045, 1.8);
   const startle = f >= 1322 && f < 1400;
   const hank: RetroParams = { ...HANK, ...(hwalk ? walkFront(hPh, false, 0.8) : BASE_FRONT), ...life(f, 5), light: -1, turn: 0.3, expr: startle ? "kaget" : f >= 1265 ? "marah" : "datar",
-    armR: prying ? [58 + 22 * sw, 56] : startle ? [110 + 6 * sw, 70] : [30, 40], armL: prying ? [-58, -56] : startle ? [-110 - 6 * sw, -70] : [-14, 8], squash: startle ? -0.05 * Math.abs(sw) : prying ? 0.04 * sw : 0 };
+    armL: prying ? [-14, 8] : startle ? [-110 - 6 * sw, -70] : [-14, 8],
+    armR: prying ? [84 + 8 * sw, 50] : startle ? [110 + 6 * sw, 70] : [30, 40], squash: startle ? -0.05 * Math.abs(sw) : prying ? 0.04 * sw : 0 };
   // ---- agen 1 (kaca pembesar → mengetuk peti → memotret) & agen 2 (tuas pemindai → catat → blitz)
   const a1x = f < 1195 ? X + 3.0 : CR_X1 + 0.72;
   const tap = f >= 1265 && f < 1322 ? Math.max(0, Math.sin(f * 0.6)) : 0;
@@ -403,7 +404,7 @@ const BeaLA: React.FC<{ f: number }> = ({ f }) => {
       <Cone p={[X + 3.4, 0, -43.0]} /><Palm p={[X - 5.2, 0, -43.6]} h={3.2} />
       <RetroCard p={hank} position={[hx, 0, -44.4]} height={1.8} card={CARD} />
       {!prying && f < 1265 && <RetroInHand p={hank} position={[hx, 0, -44.4]} height={1.8} cam={[X, 1.5, -40]} hand="L" off={[0, 0, 0.05]}><Clipboard p={[0, 0, 0]} /></RetroInHand>}
-      {f >= 1265 && <RetroInHand p={hank} position={[hx, 0, -44.4]} height={1.8} cam={[X, 1.5, -40]} hand="R" off={[0, 0, 0.05]} rot={[0, 0, prying ? 0.9 + 0.25 * sw : 0.2]}><Crowbar p={[0, 0.05, 0]} /></RetroInHand>}
+      {f >= 1265 && <RetroInHand p={hank} position={[hx, 0, -44.4]} height={1.8} cam={[X, 1.5, -40]} hand="R" off={[0, 0, 0.05]} rot={[0, 0, prying ? 0.35 + 0.1 * sw : 0.2]}><Crowbar p={[0, 0.05, 0]} s={1.7} /></RetroInHand>}
       <RetroCard p={agen1} position={[a1x, 0, -44.5]} height={1.8} card={CARD} />
       {f < 1195 && <RetroInHand p={agen1} position={[a1x, 0, -44.5]} height={1.8} cam={[X, 1.5, -40]} hand="R" off={[0, 0, 0.04]}><Magnifier p={[0, 0, 0]} /></RetroInHand>}
       <RetroCard p={agen2} position={[a2x, 0, a2z]} height={1.9} card={CARD} />
@@ -549,7 +550,7 @@ export const KOMPLEKS_OLD = 1633;
 export const KOMPLEKS_FRAMES = 1560;
 export const tauOf = (f: number) => (f < 367 ? (f * 440) / 367 : f + 73);
 const KEYS: [number, number, number, number, number][] = [
-  [0, -1.15, 1.5, -8.4, 62], [100, -1.2, 1.5, -8.6, 62], [130, -1.2, 1.5, -8.6, 62], [200, -1.2, 1.5, -8.6, 62],
+  [0, -1.5, 1.5, -8.4, 62], [100, -1.6, 1.5, -8.6, 62], [130, -1.6, 1.5, -8.6, 62], [200, -1.6, 1.5, -8.6, 62],
   [235, -0.9, 1.5, -8.6, 62], [262, -0.3, 1.5, -8.7, 62], [285, 0.9, 1.5, -10.0, 60], [305, 0.9, 1.5, -13.0, 60], [340, 0.9, 1.5, -17.5, 60],
   [380, 1.3, 1.5, -19.6, 62], [435, 1.3, 1.5, -19.8, 60],
   [470, 0.9, 1.5, -24.0, 56], [520, 0.9, 2.1, -28.0, 58], [570, 0.9, 3.0, -31.2, 60], [605, 0.9, 3.0, -32.3, 60],
