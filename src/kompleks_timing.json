@@ -49,7 +49,7 @@
    "scene": "s02_kenapa",
    "text": "Kenapa? Bryn rindu rumah, tiket pulang terlalu mahal.",
    "from": 106,
-   "to": 205,
+   "to": 206,
    "words": [
     {
      "w": "Kenapa?",
@@ -244,7 +244,7 @@
    "scene": "s06_salah",
    "text": "Tapi pesawatnya penuh, dan petinya dialihkan ke Los Angeles.",
    "from": 528,
-   "to": 623,
+   "to": 624,
    "words": [
     {
      "w": "Tapi",
@@ -297,7 +297,7 @@
    "scene": "s07_kotak",
    "text": "Hampir empat hari terkurung di dalam kotak.",
    "from": 717,
-   "to": 784,
+   "to": 785,
    "words": [
     {
      "w": "Hampir",
@@ -576,7 +576,7 @@
    "scene": "s09_twist",
    "text": "Dia ingin pulang. Akhirnya, dia memang dipulangkan. Gratis.",
    "from": 1446,
-   "to": 1556,
+   "to": 1557,
    "words": [
     {
      "w": "Dia",

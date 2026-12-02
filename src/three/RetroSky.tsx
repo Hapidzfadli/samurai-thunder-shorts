@@ -5,7 +5,8 @@
 /* bayangan lavender di bawah, dasar datar), awan tipis memanjang,      */
 /* matahari + sinar, burung, mesa & bukit berlapis kabut di cakrawala.  */
 /* ================================================================== */
-import React, { useMemo } from "react";
+import React, { useLayoutEffect, useMemo } from "react";
+import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
 type Pal = { zenith: string; mid: string; low: string; horizon: string; sun: string; cloud: string; cloudLit: string; cloudShade: string; mesa: string[]; ground: string };
@@ -99,19 +100,32 @@ export const drawRetroSky = (c: CanvasRenderingContext2D, W: number, H: number, 
 
 /** kubah langit mengikuti posisi kamera */
 export const RetroSky: React.FC<{ at: [number, number, number]; pal?: keyof typeof SKY_PALETTES; sunU?: number; seed?: number }> = ({ at, pal = "senja", sunU = 0.62, seed = 7 }) => {
+  const { gl, scene } = useThree();
   const tex = useMemo(() => {
+    const W = 2048, H = 1024;
     const cv = document.createElement("canvas");
-    cv.width = 4096; cv.height = 2048;
-    drawRetroSky(cv.getContext("2d")!, 4096, 2048, pal, sunU, seed);
-    const t = new THREE.CanvasTexture(cv);
+    cv.width = W; cv.height = H;
+    const ctx = cv.getContext("2d")!;
+    drawRetroSky(ctx, W, H, pal, sunU, seed);
+    const img = ctx.getImageData(0, 0, W, H);
+    const t = new THREE.DataTexture(new Uint8Array(img.data.buffer), W, H, THREE.RGBAFormat);
+    t.flipY = true;
     t.colorSpace = THREE.SRGBColorSpace;
-    t.anisotropy = 8;
+    t.minFilter = THREE.LinearFilter;
+    t.magFilter = THREE.LinearFilter;
+    t.generateMipmaps = false;
+    t.needsUpdate = true;
     return t;
   }, [pal, sunU, seed]);
+  useLayoutEffect(() => {
+    gl.initTexture(tex);
+    scene.background = new THREE.Color(SKY_PALETTES[pal].low);
+    return () => { tex.dispose(); };
+  }, [gl, scene, tex, pal]);
   return (
-    <mesh position={at} renderOrder={-1}>
-      <sphereGeometry args={[400, 64, 32]} />
-      <meshBasicMaterial map={tex} side={THREE.BackSide} toneMapped={false} depthWrite={false} fog={false} />
+    <mesh position={at} renderOrder={-1} frustumCulled={false}>
+      <sphereGeometry args={[850, 64, 32]} />
+      <meshBasicMaterial map={tex} side={THREE.BackSide} toneMapped={false} depthWrite={true} fog={false} />
     </mesh>
   );
 };

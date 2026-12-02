@@ -145,33 +145,36 @@ def main():
     N = int(SR * TOTAL)
     sfx = np.zeros((N + SR, 2), np.float32)
 
-    # ------------------------------------------------------------ A. GUDANG (f0-340): aksi sesuai narasi
+    # ------------------------------------------------------------ A. GUDANG (f0-340): aksi sesuai narasi (v6)
     bed(sfx, K.sfx_room(7.0, 41), 0.0, T(345), 0.28, 0.4)
-    for f in (12, 26, 40, 54):
-        put(sfx, E.sfx_thump(f, 70)[: int(SR * 0.10)], T(f), 0.18, -0.2)         # langkah Bryn ke peti
-    put(sfx, creak(0.5, 380, 700, 7), T(82), 0.85, -0.2)                         # Bryn naik/masuk peti, kayu berderit
-    put(sfx, scrape(0.5, 8), T(92), 0.8)                                          # tutup digeser
-    put(sfx, crate_slam(11), T(112), 1.25)                                       # TUTUP PETI MENUTUP (dentum)
-    for k, f in enumerate(range(108, 204, 24)):                                  # Seamus memalu 5 paku
-        put(sfx, nail_hit(20 + k), T(f + 6), 1.05, 0.15)
-    put(sfx, E.sfx_paper(19), T(130), 0.3)                                       # insert foto/tiket
-    put(sfx, crate_slam(12)[: int(SR * 0.3)], T(196), 0.6)                                  # stempel TERLALU MAHAL
-    put(sfx, creak(0.35, 300, 520, 9), T(205), 0.7)                                 # peti diangkat berderit                                 # peti diangkat
-    for f in range(214, 400, 24):
-        put(sfx, E.sfx_thump(f, 80)[: int(SR * 0.10)], T(f), 0.2, 0.1)          # langkah tukang membawa peti
-    put(sfx, K.sfx_squeak(0.3), T(262), 0.2, -0.2)
-    put(sfx, E.sfx_swoosh(0.8, 22), T(330), 0.3)                                 # lewat pintu hangar
-    put(sfx, crate_slam(13), T(425), 0.9)   # peti diletakkan
+    for f in (6, 16, 28, 42):
+        put(sfx, E.sfx_thump(f, 70)[: int(SR * 0.10)], T(f), 0.18, -0.2)         # langkah Bryn
+    for k, f in enumerate((15, 23, 29)):
+        put(sfx, E.sfx_rustle(0.28, 30 + k), T(f), 0.42, -0.15)                  # bekal dilempar masuk peti
+    put(sfx, creak(0.45, 380, 700, 7), T(54), 0.85, -0.2)                        # Bryn memanjat masuk peti
+    put(sfx, scrape(0.4, 8), T(84), 0.8)                                         # Dara mendorong tutup
+    put(sfx, crate_slam(11), T(96), 1.25)                                        # TUTUP PETI MENUTUP (dentum)
+    for k, f in enumerate((102, 113, 124, 135, 146)):                            # Seamus memalu 5 paku cepat (terlihat semua!)
+        put(sfx, nail_hit(20 + k), T(f), 1.15, 0.15)
+    put(sfx, E.sfx_paper(19), T(156), 0.35)                                      # insert foto/tiket (real f=130)
+    put(sfx, crate_slam(12)[: int(SR * 0.3)], T(211), 0.7)                       # stempel TERLALU MAHAL (real f=176)
+    put(sfx, creak(0.35, 300, 520, 9), T(254), 0.75)                             # peti diangkat bersama
+    for f in range(274, 394, 22):
+        put(sfx, E.sfx_thump(f, 80)[: int(SR * 0.10)], T(f), 0.22, 0.1)          # langkah tukang membawa peti
+    put(sfx, K.sfx_squeak(0.3), T(295), 0.22, -0.2)
+    put(sfx, E.sfx_swoosh(0.8, 22), T(342), 0.3)                                 # lewat pintu hangar
+    put(sfx, crate_slam(13), T(412), 0.9)                                        # peti diletakkan di apron
 
     # ------------------------------------------------------------ C. APRON (f330-620)
     bed(sfx, E.sfx_wind(16.0, 3), T(335), T(800), 0.30, 1.0)
     bed(sfx, E.sfx_engine(10.0, 55.0, 5), T(345), T(660), 0.10, 1.5, 0.4)      # pesawat di kejauhan
-    bed(sfx, E.sfx_engine(10.0, 38.0, 6), T(345), T(520), 0.09, 1.2, -0.5)     # forklift idle
-    put(sfx, E.sfx_paper(23), T(385), 0.22, 0.4)
-    put(sfx, E.sfx_paper(24), T(425), 0.22, 0.4)
-    bed(sfx, E.sfx_fan(4.4), T(440), T(587), 0.36, 0.4)                       # ban berjalan / ramp
-    for k in range(18):
-        put(sfx, E.sfx_tik(1800, 80 + k, 0.03), T(442 + 6 * k), 0.07)
+    bed(sfx, E.sfx_engine(10.0, 38.0, 6), T(345), T(560), 0.16, 1.2, -0.5)     # forklift melaju & mengangkat peti
+    put(sfx, E.sfx_paper(23), T(425), 0.22, 0.4)
+    put(sfx, K.sfx_squeak(0.28), T(452), 0.45, 0.0)                            # peti bergoyang halus saat ditanya Marla
+    put(sfx, crate_slam(14)[: int(SR * 0.25)], T(494), 0.45, 0.4)              # Bu Marla menstempel clipboard
+    bed(sfx, E.sfx_fan(4.4), T(470), T(585), 0.32, 0.4)                        # forklift/ramp naik ke palka
+    for k in range(16):
+        put(sfx, E.sfx_tik(1800, 80 + k, 0.03), T(472 + 6 * k), 0.07)
     put(sfx, E.sfx_thump(7, 80), T(556), 0.55)                                 # peti menggeser masuk palka
     put(sfx, E.sfx_rustle(0.6, 9), T(552), 0.25)
 
@@ -219,12 +222,12 @@ def main():
         put(sfx, E.sfx_tinkle(3, f), T(f), 0.18, 0.3)
     for k in range(14):
         put(sfx, E.sfx_tik(1900 + 40 * (k % 3), 90 + k, 0.03), T(1440 + 4 * k), 0.12, 0.4)   # telex mengetik
-    put(sfx, E.sfx_door(9), T(1452), 0.3, 0.3)                                   # pintu samping ke kabin
-    put(sfx, E.sfx_swoosh(0.9, 27), T(1456), 0.35)
+    put(sfx, E.sfx_door(9), T(1495), 0.3, 0.3)                                   # pintu samping ke kabin
+    put(sfx, E.sfx_swoosh(0.9, 27), T(1499), 0.35)
 
-    # ------------------------------------------------------------ G. KABIN (fo 1490-1620)
-    bed(sfx, E.sfx_engine(6.0, 45.0, 13), T(1470), TOTAL, 0.20, 0.8)
-    bed(sfx, K.sfx_room(6.0, 44), T(1470), TOTAL, 0.18, 0.8)
+    # ------------------------------------------------------------ G. KABIN (fo 1500-1633)
+    bed(sfx, E.sfx_engine(6.0, 45.0, 13), T(1495), TOTAL, 0.20, 0.8)
+    bed(sfx, K.sfx_room(6.0, 44), T(1495), TOTAL, 0.18, 0.8)
     put(sfx, E.sfx_beep(1319, 0.28), T(1525), 0.3)                              # chime kabin
     put(sfx, E.sfx_beep(1047, 0.36), T(1525) + 0.3, 0.3)
     put(sfx, E.sfx_boing(700, 0.22), T(1560), 0.25)                              # Bryn tertawa kecil
@@ -237,12 +240,21 @@ def main():
     mus = E.music_bed(TOTAL, ip_t, ip_v, mutes)
     # ------------------------------------------------------------ voiceover (dodi + ara) + timing subtitle
     V = json.loads(VOICE_JSON.read_text())
+    voice_full = None
     vo = np.zeros((N + SR, 2), np.float32)
     lines = []
     for sc in V["scenes"]:
         for i, ln in enumerate(sc["lines"]):
             t0, pan = STARTS[(sc["scene"], i)]
-            y = E.load_wav(ROOT / ln["file"])
+            fp = ROOT / ln["file"]
+            if fp.exists():
+                y = E.load_wav(fp)
+            else:
+                if voice_full is None:
+                    voice_full = E.load_wav(ROOT / "public" / "audio" / "kotak_voice.wav")
+                a = int(round((ln["from"] / V["fps"]) * SR))
+                b = int(round((ln["to"] / V["fps"]) * SR))
+                y = voice_full[a:b]
             put(vo, y, t0, 1.0, pan)
             d = len(y) / SR
             words = [{"w": w, "from": int(round((t0 + a) * FPS)), "to": int(round((t0 + b) * FPS))} for w, a, b in E.align_script(ln["text"], ln["wordsSec"], d)]

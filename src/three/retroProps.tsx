@@ -196,19 +196,22 @@ export const Truck: React.FC<{ p: Vec3; r?: number }> = ({ p, r = 0 }) => (
     {[[-0.95, 2.0], [0.95, 2.0], [-0.95, -1.8], [0.95, -1.8]].map(([x, z]) => <P key={`${x}${z}`} g={G.cyl(0.45, 0.45, 0.3, 18)} c="#1c1c22" position={[x, 0.45, z]} rotation={[0, 0, Math.PI / 2]} o={1.6}><P g={G.cyl(0.2, 0.2, 0.32, 12)} c="#c8ccd4" o={1} /></P>)}
   </group>
 );
-export const Jet: React.FC<{ p: Vec3; r?: number; s?: number }> = ({ p, r = 0, s = 1 }) => (
+export const Jet: React.FC<{ p: Vec3; r?: number; s?: number; gear?: boolean }> = ({ p, r = 0, s = 1, gear = true }) => (
   <group position={p} rotation={[0, r, 0]} scale={[s, s, s]}>
     <P g={G.cap(1.4, 15, 16)} c="#f0e6d0" position={[0, 3.2, 0]} rotation={[0, 0, Math.PI / 2]} />
     <Box s={[15.6, 0.22, 2.9]} c="#d8483a" p={[0, 2.55, 0]} o={1.4} cast={false} />
-    <Box s={[10, 0.35, 0.12]} c="#2a4a7a" p={[1, 3.6, 1.42]} o={1.2} cast={false} />
-    {Array.from({ length: 18 }, (_, i) => <Box key={i} s={[0.3, 0.3, 0.06]} c="#2a3a58" p={[-3 + i * 0.55, 3.6, 1.43]} o={0.8} cast={false} />)}
-    <mesh position={[-7.4, 3.4, 0]} rotation={[0, 0, Math.PI / 2]} scale={[1, 1, 1]}><sphereGeometry args={[1.4, 20, 12, 0, Math.PI]} /><meshBasicMaterial visible={false} /></mesh>
+    {[-1, 1].map((sd) => (
+      <group key={sd}>
+        <Box s={[10, 0.35, 0.12]} c="#2a4a7a" p={[1, 3.6, sd * 1.42]} o={1.2} cast={false} />
+        {Array.from({ length: 18 }, (_, i) => <Box key={i} s={[0.3, 0.3, 0.06]} c="#2a3a58" p={[-3 + i * 0.55, 3.6, sd * 1.43]} o={0.8} cast={false} />)}
+      </group>
+    ))}
     <Box s={[3.5, 0.2, 14]} c="#e8e0cc" p={[-0.6, 2.3, 0]} r={[0, 0, 0]} />
     {[-1, 1].map((d) => <Box key={d} s={[3.8, 0.18, 6.5]} c="#e8e0cc" p={[-0.3, 2.35, d * 4.4]} r={[0, d * -0.45, 0]} />)}
     <Box s={[0.5, 4.2, 0.2]} c="#d8483a" p={[6.8, 5.2, 0]} r={[0, 0, -0.35]} o={1.6} />
     <Box s={[2.2, 0.14, 5.2]} c="#e8e0cc" p={[7.1, 3.4, 0]} />
     {[-1, 1].map((d) => <P key={d} g={G.cyl(0.5, 0.45, 2.6, 16)} c="#a8aab4" position={[5.6, 3.2, d * 1.6]} rotation={[0, 0, Math.PI / 2]}><mesh position={[1.31, 0, 0]} rotation={[0, 0, Math.PI / 2]}><circleGeometry args={[0.4, 14]} /><meshBasicMaterial color="#1c1c22" /></mesh></P>)}
-    {[[-4, 0], [1, -1.2], [1, 1.2]].map(([x, z]) => <group key={`${x}${z}`}><Box s={[0.18, 1.4, 0.18]} c="#5a5e68" p={[x, 1.3, z]} /><P g={G.cyl(0.4, 0.4, 0.25, 14)} c="#1c1c22" position={[x, 0.45, z]} rotation={[Math.PI / 2, 0, 0]} o={1.4} /></group>)}
+    {gear && [[-4, 0], [1, -1.2], [1, 1.2]].map(([x, z]) => <group key={`${x}${z}`}><Box s={[0.18, 1.4, 0.18]} c="#5a5e68" p={[x, 1.3, z]} /><P g={G.cyl(0.4, 0.4, 0.25, 14)} c="#1c1c22" position={[x, 0.45, z]} rotation={[Math.PI / 2, 0, 0]} o={1.4} /></group>)}
   </group>
 );
 export const Tower: React.FC<{ p: Vec3 }> = ({ p }) => (
