@@ -86,11 +86,11 @@ export const SheetGayaRetro: React.FC = () => (
 export const RetroCard: React.FC<{ p: RetroParams; position: Vec3; height: number; card: object }> = ({ p, position, height, card }) => (
   <BeanCard position={position} height={height} params={{}} drawFn={(c) => drawRetro(c, p)} res={2} {...card} />
 );
-export const RetroInHand: React.FC<{ p: RetroParams; position: Vec3; height: number; cam: Vec3; hand: "L" | "R"; off?: Vec3; children: React.ReactNode }> = ({ p, position, height, cam, hand, off = [0, 0, 0], children }) => {
+export const RetroInHand: React.FC<{ p: RetroParams; position: Vec3; height: number; cam: Vec3; hand: "L" | "R"; off?: Vec3; rot?: Vec3; children: React.ReactNode }> = ({ p, position, height, cam, hand, off = [0, 0, 0], rot = [0, 0, 0], children }) => {
   const [cx, cy] = retroHandCanvas(p, hand);
   const h = beanCanvasToWorld(cx, cy, position, height, cam, false, 0.06);
   const face = Math.atan2(cam[0] - position[0], cam[2] - position[2]);
-  return <group position={[h[0] + off[0], h[1] + off[1], h[2] + off[2]]} rotation={[0, face, 0]}>{children}</group>;
+  return <group position={[h[0] + off[0], h[1] + off[1], h[2] + off[2]]} rotation={[0, face, 0]}><group rotation={rot}>{children}</group></group>;
 };
 
 /* ------------------------------------------------------------ tekstur lukis */
