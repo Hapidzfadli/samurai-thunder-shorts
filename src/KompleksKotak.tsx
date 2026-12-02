@@ -367,7 +367,7 @@ const BeaLA: React.FC<{ f: number }> = ({ f }) => {
   const wave = f >= 1348 ? Math.sin((f - 1348) * 0.4) : 0;
   const bryn: RetroParams = { ...BRYN, ...BASE_FRONT, ...life(f, 1), light: -1, expr: f < 1360 ? "kaget" : "licik", armL: [-24, 8], armR: f >= 1348 ? [150 + 12 * wave, 20 + 14 * wave] : [30, 8] };
   // ---- Hank (clipboard → memegang linggis → kaget)
-  const hx = f < 1195 ? X - 2.2 : f < 1265 ? lerpN(X - 2.2, CR_X1 - 0.5, e01((f - 1195) / 70)) : CR_X1 - 0.5;
+  const hx = f < 1195 ? X - 0.95 : f < 1265 ? lerpN(X - 0.95, CR_X1 - 0.5, e01((f - 1195) / 70)) : CR_X1 - 0.5;
   const hwalk = f >= 1195 && f < 1265;
   const hPh = phaseOf(Math.max(0, f - 1195) * 0.045, 1.8);
   const startle = f >= 1322 && f < 1400;
@@ -375,13 +375,13 @@ const BeaLA: React.FC<{ f: number }> = ({ f }) => {
     armL: prying ? [-14, 8] : startle ? [-110 - 6 * sw, -70] : [-14, 8],
     armR: prying ? [84 + 8 * sw, 50] : startle ? [110 + 6 * sw, 70] : [30, 40], squash: startle ? -0.05 * Math.abs(sw) : prying ? 0.04 * sw : 0 };
   // ---- agen 1 (kaca pembesar → mengetuk peti → memotret) & agen 2 (tuas pemindai → catat → blitz)
-  const a1x = f < 1195 ? X + 3.0 : CR_X1 + 0.72;
+  const a1x = f < 1195 ? X + 3.0 : CR_X1 + 1.3;
   const tap = f >= 1265 && f < 1322 ? Math.max(0, Math.sin(f * 0.6)) : 0;
   const agen1: RetroParams = { ...AGEN1, ...BASE_FRONT, ...life(f, 6), light: -1, turn: -0.3, expr: f >= 1330 ? "kaget" : "datar", armR: f >= 1265 && f < 1322 ? [88 + 6 * tap, 20 + 10 * tap] : [14, 10], armL: [-12, 8] };
   const photo = f >= 1350 && f < 1420;
   const agen2: RetroParams = { ...AGEN2, ...BASE_FRONT, ...life(f, 7), light: -1, turn: -0.2, expr: photo ? "senang" : "datar", armR: photo ? [96, 66] : f >= 1135 && f < 1170 ? [60 - 20 * e01((f - 1135) / 12), 20] : [14, 10], armL: photo ? [-96, -66] : [-14, 8] };
-  const a2x = f < 1195 ? X + 0.8 : CR_X1 + 1.2;
-  const a2z = f < 1195 ? -44.3 : -45.3;
+  const a2x = f < 1195 ? X + 1.0 : CR_X1 + 0.7;
+  const a2z = f < 1195 ? -44.3 : -44.2;
   const flashes = (f >= 1360 && f < 1363) || (f >= 1378 && f < 1381) || (f >= 1396 && f < 1399);
   return (
     <group>
@@ -405,8 +405,8 @@ const BeaLA: React.FC<{ f: number }> = ({ f }) => {
       <RetroCard p={hank} position={[hx, 0, -44.4]} height={1.8} card={CARD} />
       {!prying && f < 1265 && <RetroInHand p={hank} position={[hx, 0, -44.4]} height={1.8} cam={[X, 1.5, -40]} hand="L" off={[0, 0, 0.05]}><Clipboard p={[0, 0, 0]} /></RetroInHand>}
       {f >= 1265 && <RetroInHand p={hank} position={[hx, 0, -44.4]} height={1.8} cam={[X, 1.5, -40]} hand="R" off={[0, 0, 0.05]} rot={[0, 0, prying ? 0.35 + 0.1 * sw : 0.2]}><Crowbar p={[0, 0.05, 0]} s={1.7} /></RetroInHand>}
-      <RetroCard p={agen1} position={[a1x, 0, -44.5]} height={1.8} card={CARD} />
-      {f < 1195 && <RetroInHand p={agen1} position={[a1x, 0, -44.5]} height={1.8} cam={[X, 1.5, -40]} hand="R" off={[0, 0, 0.04]}><Magnifier p={[0, 0, 0]} /></RetroInHand>}
+      <RetroCard p={agen1} position={[a1x, 0, f < 1195 ? -44.5 : -45.25]} height={1.8} card={CARD} />
+      {f < 1195 && <RetroInHand p={agen1} position={[a1x, 0, f < 1195 ? -44.5 : -45.25]} height={1.8} cam={[X, 1.5, -40]} hand="R" off={[0, 0, 0.04]}><Magnifier p={[0, 0, 0]} /></RetroInHand>}
       <RetroCard p={agen2} position={[a2x, 0, a2z]} height={1.9} card={CARD} />
       {photo && <RetroInHand p={agen2} position={[a2x, 0, a2z]} height={1.9} cam={[X, 1.5, -40]} hand="R" off={[0, 0.0, 0.05]}><Box s={[0.2, 0.14, 0.12]} c="#2a2a30" p={[0, 0, 0]} o={1} /><Box s={[0.06, 0.05, 0.02]} c="#fff6c8" p={[0.06, 0.06, 0.07]} o={0.4} cast={false} /></RetroInHand>}
       {flashes && <pointLight position={[a2x - 0.2, 1.6, a2z + 0.5]} intensity={60} distance={9} decay={1.2} color="#ffffff" />}
@@ -557,8 +557,8 @@ const KEYS: [number, number, number, number, number][] = [
   [635, 0.9, 3.0, -32.3, 56], [720, 0.9, 3.0, -32.9, 54],
   [760, 0.9, 3.0, -28.0, 58], [800, 0.9, 3.0, -19.0, 60],
   [880, 0.9, 120, -19.0, 62], [990, 300, 120, -19.0, 62], [1060, 300, 1.6, -19.0, 60],
-  [1105, 300, 1.6, -38.5, 60], [1130, 299.2, 1.35, -40.6, 62], [1190, 299.2, 1.35, -40.6, 62],
-  [1262, 303.0, 1.4, -40.6, 68], [1335, 303.0, 1.4, -41.3, 64], [1420, 303.0, 1.4, -41.0, 66],
+  [1105, 300, 1.6, -38.5, 60], [1130, 299.9, 1.35, -40.6, 66], [1190, 299.9, 1.35, -40.6, 66],
+  [1262, 303.15, 1.4, -40.6, 68], [1335, 303.15, 1.4, -41.3, 64], [1420, 303.15, 1.4, -41.0, 66],
   [1455, 304.0, 1.6, -41.6, 58], [1485, 309, 1.6, -41.6, 60], [1520, 317.1, 1.4, -41.0, 56], [1633, 317.1, 1.4, -41.4, 54],
 ];
 const kAt = (f: number): number[] => { if (f <= KEYS[0][0]) return KEYS[0].slice(1); for (let i = 0; i < KEYS.length - 1; i++) { const a = KEYS[i], b = KEYS[i + 1]; if (f <= b[0]) { const k = (f - a[0]) / (b[0] - a[0]); const e = k * k * (3 - 2 * k) * 0.5 + k * 0.5; return [1, 2, 3, 4].map((j) => lerp(a[j], b[j], e)); } } return KEYS[KEYS.length - 1].slice(1); };
