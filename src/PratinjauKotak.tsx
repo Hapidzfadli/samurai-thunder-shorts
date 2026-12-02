@@ -3,7 +3,7 @@
 /* Komposisi: LatarKotakA..E (1080x1920) dan SheetPropsKotak.           */
 /* ================================================================== */
 import React, { useMemo } from "react";
-import { AbsoluteFill, useVideoConfig } from "remotion";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import * as THREE from "three";
 import { G, ToonRes } from "./three/toon";
@@ -23,6 +23,7 @@ import {
 import { BRYN, SEAMUS, DARA, MARLA, HANK, AGEN1, AGEN2 } from "./CastKotak";
 
 type Vec3 = [number, number, number];
+type KP = { embed?: boolean; cam?: Cam };
 const poseOf = (id: string, t: number, who: RetroParams): RetroParams => {
   const a = ACTIONS.find((x) => x.id === id)!;
   return { ...who, ...(a.view === "side" ? BASE_SIDE : BASE_FRONT), light: -1, ...a.pose(t) } as RetroParams;
@@ -77,11 +78,27 @@ type FrameOpts = {
   focus?: Vec3; pts?: { p: Vec3; i: number; color?: string; dist?: number }[]; gobo?: { pos: Vec3; target: Vec3; angle?: number; intensity?: number; color?: string };
   look?: { exposure?: number; env?: number; ao?: number; aoRadius?: number; bloom?: number }; caption: string; sub?: string; children: React.ReactNode; grade?: string; dust?: { c: Vec3; s: Vec3 }; shadowBox?: number;
 };
-const Scene: React.FC<FrameOpts> = ({ cam, sky, bg = "#f0b080", sun, hemi, focus = [0, 0, 0], pts = [], gobo, look, caption, sub, children, grade = "rgba(255,190,120,0.14)", dust, shadowBox = 8 }) => {
+const Scene: React.FC<FrameOpts & { embed?: boolean }> = ({ embed = false, cam, sky, bg = "#f0b080", sun, hemi, focus = [0, 0, 0], pts = [], gobo, look, caption, sub, children, grade = "rgba(255,190,120,0.14)", dust, shadowBox = 8 }) => {
   const { width, height } = useVideoConfig();
   const target = useMemo(() => new THREE.Object3D(), []);
   const gt = useMemo(() => new THREE.Object3D(), []);
   const tex = useMemo(() => blindsGobo(), []);
+  if (embed) {
+    // mode dunia-tunggal: hanya isi 3D + lampu lokasi ini (kamera, post-proses & overlay diurus DuniaKotak)
+    return (
+      <group>
+        {sky && <RetroSky at={cam.pos} pal={sky} sunU={0.3} />}
+        <hemisphereLight args={[hemi[0], hemi[1], hemi[2]]} />
+        <primitive object={target} position={focus} />
+        <directionalLight target={target} position={[focus[0] + sun.dir[0], focus[1] + sun.dir[1], focus[2] + sun.dir[2]]} intensity={sun.intensity} color={sun.color} castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048}
+          shadow-camera-left={-shadowBox} shadow-camera-right={shadowBox} shadow-camera-top={shadowBox} shadow-camera-bottom={-shadowBox} shadow-camera-near={1} shadow-camera-far={120} shadow-bias={-0.0008} shadow-radius={4} />
+        {gobo && <><primitive object={gt} position={gobo.target} /><spotLight map={tex} castShadow position={gobo.pos} target={gt} angle={gobo.angle ?? 0.3} penumbra={0.2} intensity={gobo.intensity ?? 30} distance={0} decay={0} color={gobo.color ?? "#ffc488"} shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-bias={-0.0006} /></>}
+        {pts.map((q, i) => <pointLight key={i} position={q.p} intensity={q.i} distance={q.dist ?? 8} decay={1.5} color={q.color ?? "#ffc070"} />)}
+        {children}
+        {dust && <Dust center={dust.c} size={dust.s} n={200} frame={0} color="#fff0d0" />}
+      </group>
+    );
+  }
   return (
     <AbsoluteFill style={{ background: bg }}>
       <ThreeCanvas width={width} height={height} shadows camera={{ fov: cam.fov, near: 0.05, far: 800, position: cam.pos }}>
@@ -105,7 +122,7 @@ const Scene: React.FC<FrameOpts> = ({ cam, sky, bg = "#f0b080", sun, hemi, focus
     </AbsoluteFill>
   );
 };
-const CARD = { tint: "#fff0e4", shade: "#e6cfd2", rim: "#ffc890", lightSide: -1, realShadow: true };
+const CARD = { tint: "#fff0e4", shade: "#e6cfd2", rim: "#ffc890", lightSide: -1, realShadow: true, faceCam: false, yaw: 0 }; // kamera selalu lurus (-Z): kartu tetap tegak lurus kamera di lokasi mana pun
 
 /* ------------------------------------------------------------ ruangan dasar */
 type DF = (c: CanvasRenderingContext2D, w: number, h: number) => void;
@@ -129,11 +146,11 @@ const Window3: React.FC<{ p: Vec3; w: number; h: number; view: DF; k: string; r?
 );
 
 /* ================================================================ A. KANTOR STASIUN */
-export const LatarKotakA: React.FC = () => {
-  const cam: Cam = { pos: [-0.45, 1.5, 3.7], look: [-0.45, 1.5, -4], fov: 54, roll: 0 }; // depan lurus
+export const LatarKotakA: React.FC<KP> = ({ embed, cam: camIn }) => {
+  const cam: Cam = camIn ?? { pos: [-0.45, 1.5, 3.7], look: [-0.45, 1.5, -4], fov: 54, roll: 0 }; // depan lurus
   const bryn = { ...poseOf("point", 0, BRYN), view: "front" as const, ...BASE_FRONT, expr: "sedih" as const, armR: [40, 70] as [number, number], armL: [-14, 8] as [number, number], light: -1 as const };
   return (
-    <Scene cam={cam} sun={{ dir: [-12, 8, -10], color: "#ffac6a", intensity: 2.6 }} hemi={["#ffd6b0", "#7a4a5a", 1.15]} focus={[0, 0, -1]} gobo={{ pos: [-2.4, 5.2, -5.6], target: [0.5, 0.2, -0.6], intensity: 30 }}
+    <Scene embed={embed} cam={cam} sun={{ dir: [-12, 8, -10], color: "#ffac6a", intensity: 2.6 }} hemi={["#ffd6b0", "#7a4a5a", 1.15]} focus={[0, 0, -1]} gobo={{ pos: [-2.4, 5.2, -5.6], target: [0.5, 0.2, -0.6], intensity: 30 }}
       pts={[{ p: [0, 2.6, -0.5], i: 2.2 }]} caption="A · KANTOR STASIUN MELBOURNE" sub="Bryn rindu rumah" dust={{ c: [-0.3, 1.7, -2.2], s: [2.4, 1.8, 1.0] }}>
       <Shell w={7} d={8} h={3.4} k="kst" wall={drawWall} floor={drawFloor} wain={drawWainscot} />
       <Window3 p={[-1.4, 2.0, -3.96]} w={2.4} h={1.5} view={drawView} k="kst-view" />
@@ -174,13 +191,13 @@ export const LatarKotakA: React.FC = () => {
 };
 
 /* ================================================================ B. GUDANG */
-export const LatarKotakB: React.FC = () => {
-  const cam: Cam = { pos: [0.2, 1.5, 6.4], look: [0.2, 1.5, -4], fov: 58, roll: 0 }; // depan lurus
+export const LatarKotakB: React.FC<KP> = ({ embed, cam: camIn }) => {
+  const cam: Cam = camIn ?? { pos: [0.2, 1.5, 6.4], look: [0.2, 1.5, -4], fov: 58, roll: 0 }; // depan lurus
   const seamus = poseOf("kneel", 24, SEAMUS);
   const dara: RetroParams = { ...DARA, ...BASE_FRONT, light: -1, turn: 0.4, expr: "datar", armL: [-20, -20], armR: [40, 50] };
   const bryn: RetroParams = { ...BRYN, ...BASE_FRONT, light: -1, expr: "licik", armL: [-110, -60], armR: [40, 40], squash: 0.04 };
   return (
-    <Scene cam={cam} sun={{ dir: [-10, 9, -6], color: "#ffb470", intensity: 2.4 }} hemi={["#e8c8a0", "#5a3a3a", 0.9]} focus={[0, 0, -1]} gobo={{ pos: [-3.0, 5.6, -5.4], target: [0.8, 0.0, -0.4], intensity: 34 }}
+    <Scene embed={embed} cam={cam} sun={{ dir: [-10, 9, -6], color: "#ffb470", intensity: 2.4 }} hemi={["#e8c8a0", "#5a3a3a", 0.9]} focus={[0, 0, -1]} gobo={{ pos: [-3.0, 5.6, -5.4], target: [0.8, 0.0, -0.4], intensity: 34 }}
       pts={[{ p: [0.5, 3.0, -1], i: 2.0 }]} caption="B · GUDANG BELAKANG STASIUN" sub="peti dibuat · Bryn masuk · dipaku" dust={{ c: [-0.5, 1.8, -2.2], s: [3, 2.4, 1.4] }}>
       <Shell w={8} d={9} h={3.8} k="gdg" wall={(c, w, h) => drawPlanks(c, w, h * 2, 17)} floor={(c, w, h) => { c.fillStyle = "#a8845c"; c.fillRect(0, 0, w, h); drawPlanks(c, w, h, 23); c.fillStyle = "rgba(255,230,180,0.18)"; c.fillRect(0, 0, w, h); }} ceil="#7a5a3a" frep={[2, 2]} />
       <Window3 p={[-2.2, 2.3, -4.46]} w={2.2} h={1.7} view={drawView} k="gdg-view" />
@@ -219,12 +236,12 @@ export const LatarKotakB: React.FC = () => {
 };
 
 /* ================================================================ C. APRON BANDARA */
-export const LatarKotakC: React.FC<{ top?: boolean }> = ({ top = false }) => {
-  const cam: Cam = top ? { pos: [-2, 30, -8], look: [-2, 0, -8], fov: 50, roll: 0 } :  { pos: [0.5, 1.5, 13.5], look: [0.5, 1.5, -4], fov: 56, roll: 0 }; // samping lurus (adegan memanjang di sumbu X)
+export const LatarKotakC: React.FC<KP & { top?: boolean }> = ({ top = false, embed, cam: camIn }) => {
+  const cam: Cam = camIn ?? (top ? { pos: [-2, 30, -8], look: [-2, 0, -8], fov: 50, roll: 0 } : { pos: [0.5, 1.5, 13.5], look: [0.5, 1.5, -4], fov: 56, roll: 0 }); // samping lurus (adegan memanjang di sumbu X)
   const marla: RetroParams = { ...MARLA, ...BASE_FRONT, light: -1, turn: 0.4, expr: "datar", armL: [40, 60], armR: [-14, 8] };
   const seamus: RetroParams = { ...SEAMUS, ...BASE_FRONT, light: -1, turn: -0.3, expr: "takut", sweat: true, armR: [20, 10] };
   return (
-    <Scene cam={cam} sky="siang" sun={{ dir: [-14, 24, 12], color: "#fff0d8", intensity: 4.4 }} hemi={["#cfe2ff", "#9a8a7a", 1.2]} focus={[0, 0, -2]} shadowBox={22} grade="rgba(255,230,170,0.1)"
+    <Scene embed={embed} cam={cam} sky="siang" sun={{ dir: [-14, 24, 12], color: "#fff0d8", intensity: 4.4 }} hemi={["#cfe2ff", "#9a8a7a", 1.2]} focus={[0, 0, -2]} shadowBox={22} grade="rgba(255,230,170,0.1)"
       caption={top ? "C · APRON BANDARA, TAMPAK ATAS" : "C · APRON BANDARA (SIANG TERIK)"} sub={top ? "kamera tegak lurus ke bawah" : "peti diangkat forklift, ditimbang, dimuat"} look={{ ao: 1.0, aoRadius: 1.5 }}>
       <Tex w={160} h={120} px={1024} k="apron" draw={drawConcrete} p={[0, 0, -20]} r={[-Math.PI / 2, 0, 0]} rep={[14, 10]} />
       <Jet p={[-6, 0, -14]} r={0} s={1.0} />
@@ -247,11 +264,11 @@ export const LatarKotakC: React.FC<{ top?: boolean }> = ({ top = false }) => {
 };
 
 /* ================================================================ D. PALKA + PENAMPANG PETI */
-export const LatarKotakD: React.FC = () => {
-  const cam: Cam = { pos: [0.0, 0.75, 3.1], look: [0.0, 0.75, -1], fov: 50, roll: 0 }; // depan lurus (penampang)
+export const LatarKotakD: React.FC<KP> = ({ embed, cam: camIn }) => {
+  const cam: Cam = camIn ?? { pos: [0.0, 0.75, 3.1], look: [0.0, 0.75, -1], fov: 50, roll: 0 }; // depan lurus (penampang)
   const bryn: RetroParams = { ...poseOf("curl", 10, BRYN), expr: "takut", view: "side", light: -1 };
   return (
-    <Scene cam={cam} bg="#0e0e18" sun={{ dir: [4, 6, 6], color: "#a8b4ff", intensity: 0.5 }} hemi={["#6a7aaa", "#22203a", 0.7]} focus={[0, 0.6, -0.5]} grade="rgba(120,150,255,0.18)"
+    <Scene embed={embed} cam={cam} bg="#0e0e18" sun={{ dir: [4, 6, 6], color: "#a8b4ff", intensity: 0.5 }} hemi={["#6a7aaa", "#22203a", 0.7]} focus={[0, 0.6, -0.5]} grade="rgba(120,150,255,0.18)"
       pts={[{ p: [0.1, 1.3, 0.8], i: 3.2, color: "#fff2b0", dist: 5 }, { p: [-2, 2.6, -1], i: 1.2, color: "#ff9a6a", dist: 8 }]} look={{ exposure: 1.35, bloom: 0.8 }} caption="D · PALKA PESAWAT + PENAMPANG PETI" sub="gelap, dingin, terbalik, senter menyala">
       {/* dinding palka melengkung (rusuk) */}
       <Shell w={8} d={7} h={3.2} k="plk" wall={(c, w, h) => { c.fillStyle = "#3a3e4a"; c.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 128) { c.fillStyle = "#2a2d38"; c.fillRect(x, 0, 14, h); c.fillStyle = "rgba(255,255,255,0.06)"; c.fillRect(x + 14, 0, 4, h); } c.fillStyle = "#c8c040"; c.fillRect(0, h * 0.7, w, 10); grain(c, w, h, 0.14, 61); }} floor={(c, w, h) => { c.fillStyle = "#4a4e5a"; c.fillRect(0, 0, w, h); c.strokeStyle = "rgba(255,255,255,0.12)"; c.lineWidth = 3; for (let x = 0; x < w; x += 64) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); } grain(c, w, h, 0.16, 63); }} ceil="#2a2d38" />
@@ -277,13 +294,13 @@ export const LatarKotakD: React.FC = () => {
 };
 
 /* ================================================================ E. GUDANG BEA CUKAI LA */
-export const LatarKotakE: React.FC = () => {
-  const cam: Cam = { pos: [0.3, 1.5, 7.2], look: [0.3, 1.5, -4], fov: 56, roll: 0 }; // depan lurus
+export const LatarKotakE: React.FC<KP> = ({ embed, cam: camIn }) => {
+  const cam: Cam = camIn ?? { pos: [0.3, 1.5, 7.2], look: [0.3, 1.5, -4], fov: 56, roll: 0 }; // depan lurus
   const hank: RetroParams = { ...HANK, ...BASE_FRONT, light: -1, turn: 0.35, expr: "kaget", armL: [-110, -70], armR: [110, 70], squash: -0.05 };
   const agen1: RetroParams = { ...AGEN1, ...BASE_FRONT, light: -1, turn: -0.35, armR: [40, 60], armL: [-12, 8] };
   const agen2: RetroParams = { ...AGEN2, ...BASE_FRONT, light: -1, turn: -0.2, armR: [14, 10], armL: [-14, 8] };
   return (
-    <Scene cam={cam} sun={{ dir: [-10, 8, 4], color: "#fff0d0", intensity: 2.6 }} hemi={["#d8e4f0", "#7a6a6a", 1.1]} focus={[0, 0, -1]} gobo={{ pos: [-3.6, 5.4, -3.2], target: [0.4, 0, -0.8], intensity: 24, color: "#fff0d0" }}
+    <Scene embed={embed} cam={cam} sun={{ dir: [-10, 8, 4], color: "#fff0d0", intensity: 2.6 }} hemi={["#d8e4f0", "#7a6a6a", 1.1]} focus={[0, 0, -1]} gobo={{ pos: [-3.6, 5.4, -3.2], target: [0.4, 0, -0.8], intensity: 24, color: "#fff0d0" }}
       pts={[{ p: [0, 3.2, -1], i: 2.4, color: "#e8f4ff", dist: 10 }, { p: [3, 3.2, -2], i: 1.6, color: "#e8f4ff", dist: 8 }]} caption="E · GUDANG BEA CUKAI LOS ANGELES" sub="peti terbuka · Bryn muncul · agen FBI" dust={{ c: [0, 1.8, -1.5], s: [4, 2.6, 2] }}>
       <Shell w={9} d={9} h={4.2} k="lax" wall={drawCorrug} floor={(c, w, h) => { drawConcrete(c, w, h); }} ceil="#a8a49c" frep={[3, 3]} />
       <Window3 p={[-2.6, 2.4, -4.46]} w={2.4} h={1.8} view={drawLAView} k="lax-view" />
@@ -362,3 +379,56 @@ export const SheetPropsKotak: React.FC = () => {
 };
 
 export const LatarKotakCAtas: React.FC = () => <LatarKotakC top />;
+
+/* ================================================================== */
+/* DUNIA TUNGGAL: semua lokasi ada di SATU kanvas 3D (offset X per      */
+/* lokasi, seperti peta game). Kamera bergerak di dalam dunia yang sama */
+/* → stabil, satu pencahayaan per lokasi, tanpa render ulang adegan.    */
+/* ================================================================== */
+export type LokId = "A" | "B" | "C" | "D" | "E";
+const OX: Record<LokId, number> = { A: 0, B: 200, C: 400, D: 600, E: 800 };
+const LOKASI: Record<LokId, { C: React.FC<KP & { top?: boolean }>; look: { exposure?: number; bloom?: number; ao?: number; aoRadius?: number }; grade: string; name: string }> = {
+  A: { C: LatarKotakA, look: {}, grade: "rgba(255,190,120,0.14)", name: "A · KANTOR STASIUN" },
+  B: { C: LatarKotakB, look: {}, grade: "rgba(255,190,120,0.14)", name: "B · GUDANG" },
+  C: { C: LatarKotakC, look: { ao: 1.0, aoRadius: 1.5 }, grade: "rgba(255,230,170,0.1)", name: "C · APRON BANDARA" },
+  D: { C: LatarKotakD, look: { exposure: 1.35, bloom: 0.8 }, grade: "rgba(120,150,255,0.18)", name: "D · PALKA + PENAMPANG" },
+  E: { C: LatarKotakE, look: {}, grade: "rgba(255,190,120,0.14)", name: "E · BEA CUKAI LA" },
+};
+export const DuniaKotak: React.FC<{ loc: LokId; cam: Cam; label?: boolean }> = ({ loc, cam, label = true }) => {
+  const { width, height } = useVideoConfig();
+  const L = LOKASI[loc];
+  const wcam: Cam = { ...cam, pos: [cam.pos[0] + OX[loc], cam.pos[1], cam.pos[2]], look: [cam.look[0] + OX[loc], cam.look[1], cam.look[2]], roll: 0 };
+  return (
+    <AbsoluteFill style={{ background: "#0e0e18" }}>
+      <ThreeCanvas width={width} height={height} shadows camera={{ fov: cam.fov, near: 0.05, far: 800, position: wcam.pos }}>
+        <ToonRes />
+        <Rig cam={wcam} />
+        {(Object.keys(LOKASI) as LokId[]).map((k) => {
+          const C = LOKASI[k].C;
+          return <group key={k} position={[OX[k], 0, 0]} visible={k === loc}><C embed cam={k === loc ? cam : undefined} top={k === "C" && loc === "C" && cam.pos[1] > 20} /></group>;
+        })}
+        <CinePost look={{ exposure: 1.05, env: 0.2, ao: 1.4, aoRadius: 0.7, bloom: 0.5, ...L.look }} />
+      </ThreeCanvas>
+      <AbsoluteFill style={{ background: `radial-gradient(120% 80% at 30% 35%, ${L.grade}, rgba(90,30,60,0.26))`, mixBlendMode: "soft-light" }} />
+      {label && <div style={{ position: "absolute", left: 30, top: 150, padding: "10px 18px", borderRadius: 14, background: "rgba(34,22,15,0.78)", color: "#ffe8c0", fontFamily: "Inter, sans-serif", fontWeight: 900, fontSize: 36 }}>{L.name} · dunia tunggal (offset X {OX[loc]})</div>}
+    </AbsoluteFill>
+  );
+};
+
+/* uji gerak kamera dalam dunia: 6 shot × 60 frame, semua sejajar sumbu, roll 0 */
+const lerpC = (a: Cam, b: Cam, k: number): Cam => { const t = k * k * (3 - 2 * k); const l = (x: number, y: number) => x + (y - x) * t; return { pos: [l(a.pos[0], b.pos[0]), l(a.pos[1], b.pos[1]), l(a.pos[2], b.pos[2])], look: [l(a.look[0], b.look[0]), l(a.look[1], b.look[1]), l(a.look[2], b.look[2])], fov: l(a.fov, b.fov), roll: 0 }; };
+const MOVES: { loc: LokId; a: Cam; b: Cam; name: string }[] = [
+  { loc: "A", name: "dolly-in lurus", a: { pos: [-0.45, 1.5, 4.6], look: [-0.45, 1.5, -4], fov: 54, roll: 0 }, b: { pos: [-0.45, 1.45, 2.6], look: [-0.45, 1.45, -4], fov: 54, roll: 0 } },
+  { loc: "B", name: "truck samping (geser kiri → kanan)", a: { pos: [-1.2, 1.5, 6.4], look: [-1.2, 1.5, -4], fov: 58, roll: 0 }, b: { pos: [1.4, 1.5, 6.4], look: [1.4, 1.5, -4], fov: 58, roll: 0 } },
+  { loc: "C", name: "tampak samping lurus, truck sepanjang apron", a: { pos: [-4, 1.5, 13.5], look: [-4, 1.5, -4], fov: 56, roll: 0 }, b: { pos: [5, 1.5, 13.5], look: [5, 1.5, -4], fov: 56, roll: 0 } },
+  { loc: "D", name: "push-in lurus ke penampang", a: { pos: [0, 0.75, 4.2], look: [0, 0.75, -1], fov: 50, roll: 0 }, b: { pos: [0, 0.75, 2.4], look: [0, 0.75, -1], fov: 50, roll: 0 } },
+  { loc: "E", name: "dolly-out lurus (mengungkap)", a: { pos: [0.3, 1.5, 4.8], look: [0.3, 1.5, -4], fov: 56, roll: 0 }, b: { pos: [0.3, 1.5, 7.6], look: [0.3, 1.5, -4], fov: 56, roll: 0 } },
+  { loc: "C", name: "crane tampak atas lurus (turun)", a: { pos: [-2, 42, -8], look: [-2, 0, -8], fov: 50, roll: 0 }, b: { pos: [-2, 26, -8], look: [-2, 0, -8], fov: 50, roll: 0 } },
+];
+export const UjiKameraKotak: React.FC = () => {
+  const f = useCurrentFrame();
+  const i = Math.min(MOVES.length - 1, Math.floor(f / 60));
+  const m = MOVES[i];
+  return <DuniaKotak loc={m.loc} cam={lerpC(m.a, m.b, (f - i * 60) / 59)} label={false} />;
+};
+export const MOVES_INFO = MOVES.map((m) => m.name);

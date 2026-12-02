@@ -29,6 +29,8 @@ Bahasa komunikasi dengan user: Bahasa Indonesia. Format video: vertikal 1080x192
 - Gerak kamera tetap hidup tapi **sejajar sumbu**: geser kiri-kanan (truck), dolly maju-mundur, crane naik-turun, push-in; bukan orbit diagonal/miring. Ganti sudut = potong (cut) antar tiga jenis di atas.
 - Tinggi kamera boleh diubah (setinggi mata, rendah, tinggi) selama arah pandang tetap horizontal (kecuali shot atas). Contoh: `src/PratinjauKotak.tsx` (latar A-E + `LatarKotakCAtas`).
 
+- **DUNIA TUNGGAL (permintaan user 02-12-2026)**: semua lokasi satu cerita berada di SATU kanvas 3D seperti peta game (offset X per lokasi: 0, 200, 400, ...), kamera bergerak di dalam dunia yang sama (stabil, tanpa memuat ulang adegan). Pola: komponen lokasi menerima `embed` + `cam` (`Scene embed` = hanya isi 3D + lampu), `DuniaKotak` memasang semuanya di `<group position={[ox,0,0]} visible={aktif}>` dan satu `Rig` + `CinePost`. Kartu tokoh wajib `faceCam: false, yaw: 0` (kamera selalu lurus ke -Z). Contoh: `src/PratinjauKotak.tsx` (`DuniaKotak`, `UjiKameraKotak` = 6 gerak kamera lurus).
+
 ## 2b. Kualitas visual sinematik (acuan: video "Prisoner Who Tunneled Into a Bank" + Napoleon)
 Gaya: latar 3D (Blender → GLB) + tokoh kartun 2D datar, tetapi harus terlihat **sinematik**, bukan stiker di ruangan kosong.
 - **Pencahayaan**: tiap latar punya 1 sumber cahaya utama berarah jelas (sorot jendela/lampu) dan sisi lain lebih gelap; palet per adegan (dingin biru = tegang, hangat emas = akrab); adegan malam benar-benar gelap dengan cahaya dari lilin/lampu. Jangan cahaya rata.
