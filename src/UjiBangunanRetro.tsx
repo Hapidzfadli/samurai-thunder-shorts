@@ -13,6 +13,7 @@ import { CinePost, Dust } from "./cinePost";
 import { Watermark } from "./Watermark";
 import { retroMat } from "./three/retroMat";
 import { RetroSky } from "./three/RetroSky";
+import { RetroParams } from "./three/drawRetro";
 import { P, Box, Tex, RetroCard, grain, sweep, rnd, label, JONI, WATI, HARYO } from "./UjiGayaRetro";
 
 type Vec3 = [number, number, number];
@@ -238,11 +239,12 @@ const SHOTS: ShotDef[] = [
 ];
 const SUN: Vec3 = [-30, 14, 22]; // matahari senja rendah dari kiri-depan → fasad terang bergradasi, sisi kanan gelap
 
-export const UjiBangunanRetro: React.FC = () => {
-  const frame = useCurrentFrame();
+export type ExteriorProps = { cam?: Cam; word?: string | null; joni?: { p: Partial<RetroParams>; at: Vec3 }; overlay?: boolean; t?: number };
+export const UjiBangunanRetro: React.FC<ExteriorProps> = (props) => {
+  const frame = props.t ?? useCurrentFrame();
   const { width, height } = useVideoConfig();
   const S = SHOTS[Math.min(frame, SHOTS.length - 1)];
-  const cam = S.cam;
+  const cam = props.cam ?? S.cam;
   const focus: Vec3 = [0, 0, -4];
   const target = useMemo(() => new THREE.Object3D(), []);
   const card = { tint: "#fff0e4", shade: "#e6cfd2", rim: "#ffc890", lightSide: -1, realShadow: true };
@@ -281,7 +283,7 @@ export const UjiBangunanRetro: React.FC = () => {
         <Car p={[-1.5, 0, 6.2]} r={0.05} />
         <Car p={[9, 0, 9.2]} r={Math.PI} c="#6aa8c8" />
         {/* tokoh untuk skala */}
-        <RetroCard p={{ ...JONI, light: -1, expr: "licik", turn: -0.3, armR: [30, 40] }} position={[0.6, 0.12, -2.6]} height={1.95} card={card} />
+        <RetroCard p={{ ...JONI, light: -1, expr: "licik", turn: -0.3, armR: [30, 40], ...props.joni?.p }} position={props.joni?.at ?? [0.6, 0.12, -2.6]} height={1.95} card={card} />
         <RetroCard p={{ ...WATI, light: -1, expr: "datar", turn: 0.4 }} position={[2.6, 0.12, 1.2]} height={1.7} card={card} />
         <RetroCard p={{ ...HARYO, light: -1, expr: "senang" }} position={[-1.6, 0.12, -2.4]} height={1.7} card={card} />
         <Dust center={[0, 2, 4]} size={[20, 4, 10]} n={240} frame={frame} color="#fff0d0" />
@@ -291,8 +293,8 @@ export const UjiBangunanRetro: React.FC = () => {
       <AbsoluteFill style={{ pointerEvents: "none", mixBlendMode: "overlay", opacity: 0.2 }}>
         <svg width="100%" height="100%"><filter id="kertasB"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="7" /><feColorMatrix values="0 0 0 0 0.5  0 0 0 0 0.4  0 0 0 0 0.3  0 0 0 1.2 -0.2" /></filter><rect width="100%" height="100%" filter="url(#kertasB)" /></svg>
       </AbsoluteFill>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 1400, textAlign: "center", fontFamily: "Inter, Arial Black, sans-serif", fontWeight: 900, fontSize: 96, color: "#fff", WebkitTextStroke: "6px #2a1a10", paintOrder: "stroke", textShadow: "0 6px 0 rgba(40,20,10,0.6)" }}>{S.word}</div>
-      <Watermark />
+      {props.word !== null && <div style={{ position: "absolute", left: 0, right: 0, top: 1400, textAlign: "center", fontFamily: "Inter, Arial Black, sans-serif", fontWeight: 900, fontSize: 96, color: "#fff", WebkitTextStroke: "6px #2a1a10", paintOrder: "stroke", textShadow: "0 6px 0 rgba(40,20,10,0.6)" }}>{props.word ?? S.word}</div>}
+      {(props.overlay ?? true) && <Watermark />}
     </AbsoluteFill>
   );
 };

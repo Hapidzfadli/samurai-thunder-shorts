@@ -76,6 +76,7 @@ import { SheetArchimedes } from "./SheetArchimedes";
 import { SheetTarantula } from "./SheetTarantula";
 import { SheetGayaRetro, UjiGayaRetro } from "./UjiGayaRetro";
 import { UjiBangunanRetro } from "./UjiBangunanRetro";
+import { VideoUjiRetro, VIDEO_UJI_RETRO_FRAMES } from "./VideoUjiRetro";
 import { UjiLucu, TOTAL_UJI_LUCU } from "./UjiLucu";
 import { SheetWajah } from "./SheetWajah";
 import { SheetPoseBlob } from "./SheetPoseBlob";
@@ -131,6 +132,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="SheetWajah" component={SheetWajah} durationInFrames={1} fps={30} width={1780} height={1380} />
       <Composition id="UjiLucu" component={UjiLucu} durationInFrames={TOTAL_UJI_LUCU} fps={30} width={1080} height={1920} />
       <Composition id="SheetGayaRetro" component={SheetGayaRetro} durationInFrames={1} fps={30} width={2400} height={1140} />
+      <Composition id="VideoUjiRetro" component={VideoUjiRetro} durationInFrames={VIDEO_UJI_RETRO_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="UjiBangunanRetro" component={UjiBangunanRetro} durationInFrames={3} fps={30} width={1080} height={1920} />
       <Composition id="UjiGayaRetro" component={UjiGayaRetro} durationInFrames={3} fps={30} width={1080} height={1920} />
       <Composition id="SheetTarantula" component={SheetTarantula} durationInFrames={1} fps={30} width={2400} height={1140} />

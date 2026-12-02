@@ -509,20 +509,23 @@ const Paper: React.FC = () => (
   </AbsoluteFill>
 );
 
-export const UjiGayaRetro: React.FC = () => {
-  const frame = useCurrentFrame();
+export type InteriorProps = { cam?: Cam; dof?: Vec3; word?: string | null; joni?: Partial<RetroParams>; wati?: Partial<RetroParams>; haryo?: Partial<RetroParams>; overlay?: boolean; shaft?: boolean; t?: number };
+export const UjiGayaRetro: React.FC<InteriorProps> = (props) => {
+  const frame = props.t ?? useCurrentFrame();
   const { width, height } = useVideoConfig();
   const S = SHOTS[Math.min(frame, SHOTS.length - 1)];
-  const cam = S.cam;
+  const cam = props.cam ?? S.cam;
+  const dofAt = props.cam ? props.dof : S.dof;
+  const overlay = props.overlay ?? true;
   const focus: Vec3 = [0, 0, -0.8];
   const target = useMemo(() => new THREE.Object3D(), []);
   const gobo = useMemo(() => blindsGobo(), []);
   const goboTarget = useMemo(() => new THREE.Object3D(), []);
   const ls = 1; // lampu utama dari kiri layar → rim di kiri
   const card = { tint: "#fff0e4", shade: "#e6cfd2", rim: "#ffc890", lightSide: -ls, realShadow: true };
-  const joni: RetroParams = { ...JONI, light: -1, expr: frame === 2 ? "licik" : "nyengir", armR: [60, 60], armL: [-10, -20], look: frame === 2 ? 0.4 : 0 };
-  const wati: RetroParams = { ...WATI, light: -1, expr: "datar", turn: 0.45, armL: [-40, -70], look: 0.6 };
-  const haryo: RetroParams = { ...HARYO, light: -1, turn: -0.3, armR: [-30, -90] };
+  const joni: RetroParams = { ...JONI, light: -1, expr: frame === 2 ? "licik" : "nyengir", armR: [60, 60], armL: [-10, -20], look: frame === 2 ? 0.4 : 0, ...props.joni };
+  const wati: RetroParams = { ...WATI, light: -1, expr: "datar", turn: 0.45, armL: [-40, -70], look: 0.6, ...props.wati };
+  const haryo: RetroParams = { ...HARYO, light: -1, turn: -0.3, armR: [-30, -90], ...props.haryo };
   const JP: Vec3 = [0.3, 0, -1.15];
   const WP: Vec3 = [-0.42, 0, 1.9];
   const HP: Vec3 = [1.3, 0, -2.15];
@@ -575,15 +578,15 @@ export const UjiGayaRetro: React.FC = () => {
           <P g={G.cyl(0.04, 0.034, 0.08, 14)} c="#f6f2ea" o={1.2} />
         </RetroInHand>
         {/* atmosfer: sorot cahaya jendela + debu */}
-        {frame === 0 && <LightShaft from={[-1.4, 2.6, -3.0]} to={[0.3, 0.0, -0.4]} r0={0.7} r1={1.4} color="#ffcf98" strength={0.32} />}
+        {(props.shaft ?? frame === 0) && <LightShaft from={[-1.4, 2.6, -3.0]} to={[0.3, 0.0, -0.4]} r0={0.7} r1={1.4} color="#ffcf98" strength={0.32} />}
         <Dust center={[-0.5, 1.7, -2.4]} size={[2.4, 1.8, 1.0]} n={220} frame={frame} color="#fff0d0" />
-        <CinePost look={{ exposure: 1.05, env: 0.25, ao: 1.6, aoRadius: 0.6, bloom: 0.55, dof: S.dof ? { focus: S.dof, range: 1.2, blur: 2.2 } : undefined }} />
+        <CinePost look={{ exposure: 1.05, env: 0.25, ao: 1.6, aoRadius: 0.6, bloom: 0.55, dof: dofAt ? { focus: dofAt, range: 1.2, blur: 2.2 } : undefined }} />
       </ThreeCanvas>
       {/* grading hangat + vignette + tekstur kertas */}
       <AbsoluteFill style={{ background: "radial-gradient(120% 80% at 30% 35%, rgba(255,190,120,0.16), rgba(90,30,60,0.28))", mixBlendMode: "soft-light" }} />
       <Paper />
-      <Sub w={S.word} />
-      <Watermark />
+      {props.word !== null && <Sub w={props.word ?? S.word} />}
+      {overlay && <Watermark />}
     </AbsoluteFill>
   );
 };

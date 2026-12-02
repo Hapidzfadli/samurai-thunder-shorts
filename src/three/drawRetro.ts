@@ -33,6 +33,7 @@ export type RetroParams = {
   expr?: RetroExpr;
   look?: number; // -1..1 lirikan
   turn?: number; // -1..1 wajah bergeser (tiga-perempat)
+  back?: boolean; // tampak belakang (berjalan menjauh): tanpa wajah & detail depan
   armL?: [number, number]; // [bahu, siku] derajat; 0 = menggantung, + = ke kanan kanvas
   armR?: [number, number];
   legL?: [number, number];
@@ -212,6 +213,7 @@ const drawBody = (c: CanvasRenderingContext2D, p: RetroParams, r: Rig) => {
     c.strokeStyle = INK; c.lineWidth = 7; c.beginPath(); c.moveTo(cx - s.bw, py); c.quadraticCurveTo(cx, py + 10, cx + s.bw, py); c.stroke();
     if (p.belt) { c.fillStyle = p.belt; c.fillRect(cx - s.bw, py - 2, s.bw * 2, 16); c.fillStyle = "#d8b050"; c.fillRect(cx - 14, py - 2, 28, 16); c.strokeStyle = INK; c.lineWidth = 4; c.strokeRect(cx - 14, py - 2, 28, 16); }
   }
+  if (!p.back) {
   // dalaman V (kemeja di balik rompi/jas)
   if (p.lapel) {
     const v = new Path2D();
@@ -257,6 +259,7 @@ const drawBody = (c: CanvasRenderingContext2D, p: RetroParams, r: Rig) => {
     c.fillStyle = p.badge; c.beginPath();
     for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? 7 : 16; c.lineTo(bx + Math.cos(a) * rr, by + Math.sin(a) * rr); }
     c.closePath(); c.fill(); c.strokeStyle = INK; c.lineWidth = 3; c.stroke();
+  }
   }
   // lipatan kain: lengkung putih tipis (seperti sorotan kain di referensi)
   c.strokeStyle = "rgba(255,255,255,0.55)"; c.lineWidth = 5; c.lineCap = "round";
@@ -465,6 +468,29 @@ const drawHat = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, cy: nu
   }
 };
 
+/** rambut tampak belakang: menutup kepala sampai tengkuk */
+const drawHairBack = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, cy: number, R: number, light: number) => {
+  const st = p.hair ?? "cap";
+  if (st === "bald") return;
+  const col = p.hairColor ?? "#3a2418";
+  const low = st === "bob" ? 0.85 : 0.38;
+  const ky = (-1.03 - 0.25 * low) / 0.75;
+  const h = new Path2D();
+  h.moveTo(cx - R * 1.06, cy + R * low);
+  h.bezierCurveTo(cx - R * 1.25, cy + R * ky, cx + R * 1.25, cy + R * ky, cx + R * 1.06, cy + R * low);
+  h.quadraticCurveTo(cx, cy + R * (low + 0.22), cx - R * 1.06, cy + R * low);
+  h.closePath();
+  if (st === "bun") { const bun = new Path2D(); bun.ellipse(cx, cy - R * 0.95, R * 0.34, R * 0.3, 0, 0, Math.PI * 2); paint(c, bun, col, [cx - R * 0.34, cy - R * 1.25, cx + R * 0.34, cy - R * 0.65], light, { cel: 0.3, rim: false }); ink(c, bun, 12); }
+  paint(c, h, col, [cx - R * 1.1, cy - R * 1.1, cx + R * 1.1, cy + R * (low + 0.25)], light, { cel: 0.3, celCol: dark(col, 0.45), rim: false });
+  c.save(); c.clip(h);
+  c.strokeStyle = lite(col, 0.3); c.globalAlpha = 0.6; c.lineWidth = 11; c.lineCap = "round";
+  c.beginPath(); c.arc(cx + light * R * 0.1, cy, R * 0.8, Math.PI * 1.25, Math.PI * 1.6); c.stroke();
+  c.globalAlpha = 0.7; c.strokeStyle = dark(col, 0.5); c.lineWidth = 4;
+  for (let i = -2; i <= 2; i++) { const x = cx + i * R * 0.3; c.beginPath(); c.moveTo(x, cy - R * 0.9); c.quadraticCurveTo(x + i * 10, cy - R * 0.2, x + i * 16, cy + R * low * 0.9); c.stroke(); }
+  c.restore();
+  ink(c, h, 12);
+};
+
 export const retroHead = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, cy: number, R: number) => {
   const light = p.light ?? 1;
   const head = headPath(cx, cy, R);
@@ -480,9 +506,10 @@ export const retroHead = (c: CanvasRenderingContext2D, p: RetroParams, cx: numbe
   // kilap tepi sisi terang
   c.strokeStyle = "rgba(255,255,255,0.9)"; c.lineWidth = 8; c.beginPath(); c.arc(cx, cy, R * 0.9, light > 0 ? -0.9 : Math.PI + 0.3, light > 0 ? -0.3 : Math.PI + 0.9); c.stroke();
   c.restore();
-  drawFace(c, p, cx, cy, R);
+  if (!p.back) drawFace(c, p, cx, cy, R);
   ink(c, head);
-  drawHair(c, p, cx, cy, R, head, light);
+  if (p.back) drawHairBack(c, p, cx, cy, R, light);
+  else drawHair(c, p, cx, cy, R, head, light);
   drawHat(c, p, cx, cy, R, light);
 };
 
