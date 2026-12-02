@@ -31,8 +31,8 @@ export const InsertXray: React.FC = () => {
         {/* garis pindai */}
         <rect x={bx - 20} y={by + (bh - 8) * scan - 4} width={bw + 40} height={8} fill={g} opacity={scan < 1 ? 0.9 : 0} style={{ filter: `drop-shadow(0 0 18px ${g})` }} />
       </svg>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 1330, textAlign: "center", fontSize: 150, fontWeight: 900, color: "#ff4636", opacity: sil > 0.5 && blink ? 1 : 0.12, textShadow: "0 0 30px #ff4636", transform: `scale(${1 + 0.08 * (1 - sil)})` }}>ALARM!</div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 1540, textAlign: "center", fontSize: 72, opacity: sil }}>TERDETEKSI: 1 ORANG</div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1235, textAlign: "center", fontSize: 120, fontWeight: 900, color: "#ff4636", opacity: sil > 0.5 && blink ? 1 : 0.12, textShadow: "0 0 30px #ff4636", transform: `scale(${1 + 0.08 * (1 - sil)})` }}>ALARM!</div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 345, textAlign: "center", fontSize: 60, opacity: sil }}>TERDETEKSI: 1 ORANG</div>
       <AbsoluteFill style={{ background: "repeating-linear-gradient(0deg, rgba(0,0,0,0.0) 0 6px, rgba(0,0,0,0.22) 6px 8px)", mixBlendMode: "multiply" }} />
     </AbsoluteFill>
   );
