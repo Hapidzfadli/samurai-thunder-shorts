@@ -87,6 +87,39 @@
   ]
  },
  {
+  "scene": "s08a_pindai",
+  "takes": 3,
+  "lines": [
+   [
+    "narasi",
+    "Di Los Angeles, peti itu dipindai sinar-X.",
+    "dodi"
+   ]
+  ]
+ },
+ {
+  "scene": "s08b_layar",
+  "takes": 3,
+  "lines": [
+   [
+    "tegang",
+    "Di layar... ada siluet orang!",
+    "dodi"
+   ]
+  ]
+ },
+ {
+  "scene": "s08c_congkel",
+  "takes": 3,
+  "lines": [
+   [
+    "tegas",
+    "Petugas pun mencongkel tutupnya.",
+    "dodi"
+   ]
+  ]
+ },
+ {
   "scene": "s08_ketahuan",
   "takes": 3,
   "lines": [

@@ -304,13 +304,84 @@ const Awan: React.FC = () => {
 /* ================================================================== */
 const LA_X = 300;
 const drawWinSky: DF = (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#5a9ae0"); g.addColorStop(1, "#d8ecfa"); c.fillStyle = g; c.fillRect(0, 0, w, h); c.fillStyle = "#fff"; [[0.3, 0.6, 40], [0.7, 0.4, 30]].forEach(([x, y, r2]) => { c.beginPath(); c.arc(w * x, h * y, r2, 0, 7); c.arc(w * x + r2, h * y + 6, r2 * 0.8, 0, 7); c.fill(); }); };
+/* ---- Bea cukai LA v2: pindai sinar-X → alarm → buka peti dengan linggis → Bryn muncul → blitz kamera → telex.
+   Frame = frame "garis waktu lama" (fo). Sisipan layar X-ray menutup fo 1185-1265 (kamera & tokoh berpindah tersembunyi). */
+const SC_X = LA_X - 0.8;                       // pusat pemindai
+const CR_X1 = LA_X + 3.0;                      // peti berhenti
+const crateXL = (f: number) => f < 1130 ? LA_X - 3.8 : f < 1175 ? lerpN(LA_X - 3.8, SC_X, e01((f - 1130) / 45)) : f < 1215 ? SC_X : f < 1255 ? lerpN(SC_X, CR_X1, e01((f - 1215) / 40)) : CR_X1;
+const Pemindai: React.FC<{ f: number }> = ({ f }) => {
+  const x = SC_X, z = -46.2, on = f >= 1160 && f < 1262;
+  const flash = on && Math.floor(f / 5) % 2 === 0;
+  const W = (s: [number, number, number], c: string, p: Vec3, o = 1.4) => <Box s={s} c={c} p={p} o={o} />;
+  return (
+    <group>
+      {W([0.34, 2.3, 1.5], "#6a7a8a", [x - 0.77, 1.15, z])}{W([0.34, 2.3, 1.5], "#6a7a8a", [x + 0.77, 1.15, z])}{W([1.88, 0.5, 1.5], "#6a7a8a", [x, 2.05, z])}
+      {[0, 1, 2, 3, 4].map((i) => W([0.34, 0.1, 1.52], i % 2 ? "#e8c030" : "#2a2a30", [x - 0.77, 0.3 + i * 0.1, z], 0.8))}
+      {[0, 1, 2, 3, 4].map((i) => W([0.34, 0.1, 1.52], i % 2 ? "#e8c030" : "#2a2a30", [x + 0.77, 0.3 + i * 0.1, z], 0.8))}
+      {[-0.35, 0, 0.35].map((dz) => W([1.2, 0.04, 0.05], on ? "#8aff9a" : "#2a4a30", [x, 1.85, z + dz], 0.6))}
+      {[-0.5, 0, 0.5].map((dx) => W([0.18, 0.7, 0.03], "#33363e", [x + dx - 0.2, 1.5, z + 0.74], 0.5))}
+      <Sign p={[x, 2.45, z + 0.78]} w={1.3} h={0.34} txt="X-RAY" font="bold 62px Impact" bg="#1a1a20" fg="#8aff9a" />
+      {/* lampu alarm */}
+      <group position={[x + 1.05, 2.45, z + 0.7]}>
+        <Box s={[0.22, 0.22, 0.22]} c={flash ? "#ff3020" : "#5a1a14"} o={1} cast={false} />
+        {flash && <pointLight intensity={5} distance={7} decay={1.5} color="#ff3a2a" position={[0, 0.1, 0.6]} />}
+      </group>
+      {on && <pointLight position={[x, 1.2, z + 0.9]} intensity={3.0} distance={5} decay={1.6} color="#8aff9a" />}
+    </group>
+  );
+};
+const Konsol: React.FC<{ f: number }> = ({ f }) => {
+  const x = LA_X + 1.3, z = -44.9;
+  const lever = f >= 1135 && f < 1165 ? e01((f - 1135) / 12) : f >= 1165 ? 1 : 0;
+  return (
+    <group position={[x, 0, z]}>
+      <Box s={[0.9, 0.9, 0.6]} c="#4a5058" p={[0, 0.45, 0]} o={1.3} />
+      <Box s={[0.9, 0.06, 0.66]} c="#2a2e34" p={[0, 0.93, 0]} o={1} />
+      <Box s={[0.64, 0.5, 0.4]} c="#33363e" p={[0, 1.2, -0.05]} o={1.2} />
+      <Tex w={0.52} h={0.38} px={256} k="xray-mon" draw={(c, W, H) => { c.fillStyle = "#0a2a14"; c.fillRect(0, 0, W, H); c.strokeStyle = "#5aff7a"; c.lineWidth = 3; c.strokeRect(W * 0.18, H * 0.25, W * 0.64, H * 0.5); c.beginPath(); c.arc(W * 0.5, H * 0.42, 14, 0, 7); c.stroke(); c.beginPath(); c.ellipse(W * 0.5, H * 0.6, 22, 16, 0, 0, 7); c.stroke(); c.fillStyle = "#5aff7a"; c.font = "bold 18px monospace"; c.fillText("NO.4471", W * 0.08, H * 0.12); }} basic p={[0, 1.2, 0.16]} />
+      <group position={[0.28, 0.98, 0.1]} rotation={[0, 0, -0.8 + 1.4 * lever]}><P g={G.cyl(0.02, 0.02, 0.3, 8)} c="#c8383a" position={[0, 0.15, 0]} /><P g={G.sph(0.045, 10)} c="#e8d040" position={[0, 0.3, 0]} /></group>
+    </group>
+  );
+};
+const Telex: React.FC<{ f: number }> = ({ f }) => {
+  const x = LA_X + 5.2, z = -45.0, paper = clamp((f - 1440) / 70) * 0.4;
+  return (
+    <group position={[x, 0, z]}>
+      <Box s={[1.1, 0.78, 0.7]} c="#6a5a42" p={[0, 0.39, 0]} o={1.4} />
+      <Box s={[0.6, 0.4, 0.5]} c="#3a3e46" p={[-0.1, 0.98, 0]} o={1.3} />
+      <Box s={[0.5, 0.05, 0.3]} c="#d8d0b8" p={[-0.1, 1.2, -0.12]} o={0.8} />
+      <Box s={[0.34, 0.03 + paper, 0.01]} c="#f8f2e0" p={[-0.1, 1.2 + (0.03 + paper) / 2, -0.28]} o={0.4} />
+      <P g={G.cyl(0.07, 0.07, 0.16, 12)} c="#2a2a30" position={[0.35, 0.86, 0.12]} />
+    </group>
+  );
+};
 const BeaLA: React.FC<{ f: number }> = ({ f }) => {
-  const pop = 0.5 + 0.5 * Math.sin(f * 0.11);
-  const hank: RetroParams = { ...HANK, ...BASE_FRONT, ...life(f, 5), light: -1, turn: 0.3, expr: "kaget", armL: [-110 - 8 * pop, -70], armR: [110 + 8 * pop, 70], squash: -0.05 * pop };
-  const agen1: RetroParams = { ...AGEN1, ...BASE_FRONT, ...life(f, 6), light: -1, turn: -0.3, armR: [40 + 18 * pop, 60 - 20 * pop], armL: [-12, 8] };
-  const agen2: RetroParams = { ...AGEN2, ...BASE_FRONT, ...life(f, 7), light: -1, turn: -0.2, armR: [14, 10], armL: [-14, 8] };
-  const bryn: RetroParams = { ...BRYN, ...BASE_FRONT, ...life(f, 1), light: -1, expr: "licik", armL: [-130 - 10 * pop, -40], armR: [130 + 10 * pop, 40], bob: -20 + 30 * pop };
-  const X = LA_X;
+  const X = LA_X, bz = -46.25;
+  const cx = crateXL(f);
+  const sw = Math.sin(f * 0.55);
+  // ---- fase: lid & Bryn
+  const prying = f >= 1275 && f < 1335;
+  const lid = f < 1275 ? 0 : f < 1305 ? 0.07 + 0.10 * Math.max(0, sw) * e01((f - 1275) / 10) : f < 1335 ? lerpN(0.12, 1.7, e01((f - 1305) / 22)) : 1.7;
+  const open = f >= 1275;
+  const pop = e01((f - 1330) / 18);                 // Bryn naik dari peti
+  const wave = f >= 1348 ? Math.sin((f - 1348) * 0.4) : 0;
+  const bryn: RetroParams = { ...BRYN, ...BASE_FRONT, ...life(f, 1), light: -1, expr: f < 1360 ? "kaget" : "licik", armL: [-24, 8], armR: f >= 1348 ? [150 + 12 * wave, 20 + 14 * wave] : [30, 8] };
+  // ---- Hank (clipboard → memegang linggis → kaget)
+  const hx = f < 1195 ? X - 2.2 : f < 1265 ? lerpN(X - 2.2, CR_X1 - 0.5, e01((f - 1195) / 70)) : CR_X1 - 0.5;
+  const hwalk = f >= 1195 && f < 1265;
+  const hPh = phaseOf(Math.max(0, f - 1195) * 0.045, 1.8);
+  const startle = f >= 1322 && f < 1400;
+  const hank: RetroParams = { ...HANK, ...(hwalk ? walkFront(hPh, false, 0.8) : BASE_FRONT), ...life(f, 5), light: -1, turn: 0.3, expr: startle ? "kaget" : f >= 1265 ? "marah" : "datar",
+    armR: prying ? [58 + 22 * sw, 56] : startle ? [110 + 6 * sw, 70] : [30, 40], armL: prying ? [-58, -56] : startle ? [-110 - 6 * sw, -70] : [-14, 8], squash: startle ? -0.05 * Math.abs(sw) : prying ? 0.04 * sw : 0 };
+  // ---- agen 1 (kaca pembesar → mengetuk peti → memotret) & agen 2 (tuas pemindai → catat → blitz)
+  const a1x = f < 1195 ? X + 3.0 : CR_X1 + 0.72;
+  const tap = f >= 1265 && f < 1322 ? Math.max(0, Math.sin(f * 0.6)) : 0;
+  const agen1: RetroParams = { ...AGEN1, ...BASE_FRONT, ...life(f, 6), light: -1, turn: -0.3, expr: f >= 1330 ? "kaget" : "datar", armR: f >= 1265 && f < 1322 ? [88 + 6 * tap, 20 + 10 * tap] : [14, 10], armL: [-12, 8] };
+  const photo = f >= 1350 && f < 1420;
+  const agen2: RetroParams = { ...AGEN2, ...BASE_FRONT, ...life(f, 7), light: -1, turn: -0.2, expr: photo ? "senang" : "datar", armR: photo ? [96, 66] : f >= 1135 && f < 1170 ? [60 - 20 * e01((f - 1135) / 12), 20] : [14, 10], armL: photo ? [-96, -66] : [-14, 8] };
+  const a2x = f < 1195 ? X + 0.8 : CR_X1 + 1.2;
+  const a2z = f < 1195 ? -44.3 : -45.3;
+  const flashes = (f >= 1360 && f < 1363) || (f >= 1378 && f < 1381) || (f >= 1396 && f < 1399);
   return (
     <group>
       <Tex w={160} h={150} px={1024} k="apron-la" draw={drawConcrete} p={[X, -0.01, -70]} r={[-Math.PI / 2, 0, 0]} rep={[14, 12]} />
@@ -320,17 +391,24 @@ const BeaLA: React.FC<{ f: number }> = ({ f }) => {
       <Sign p={[X + 4.6, 2.2, -51.95]} w={1.5} h={0.5} txt="CUSTOMS" font="bold 70px Impact" bg="#1f3a6a" fg="#fff" />
       <Sign p={[X, 3.6, -39.9]} w={3.0} h={0.45} txt="BEA CUKAI · CUSTOMS" font="bold 52px Georgia" bg="#1f3a6a" fg="#fff" r={Math.PI} />
       {[-2.5, 2.5].map((x) => <Box key={x} s={[0.1, 0.06, 4.4]} m={retroMat({ color: "#f4fcff", emissive: "#e8f4ff", ei: 1.0 })} p={[X + x, 4.1, -46]} o={false} cast={false} />)}
-      <Conveyor p={[X, 0, -46.2]} len={6.0} r={0} />
-      <Crate p={[X, 0.92, -46.2]} open lid={2.0} r={0} />
-      <RetroCard p={bryn} position={[X, 0.95, -46.25]} height={1.5} card={CARD} />
+      <Conveyor p={[X, 0, bz]} len={11.6} r={0} />
+      <Pemindai f={f} /><Konsol f={f} /><Telex f={f} />
+      <group position={[cx, 0.92, bz]}>
+        <Crate p={[0, 0, 0]} open={open} lid={lid} r={0} />
+        {pop > 0 && <RetroCard p={bryn} position={[0, 0.45 * pop, -0.05]} height={0.55 + 1.0 * pop} card={CARD} />}
+      </group>
       <Scale p={[X - 4.4, 0, -49.5]} />
       <group position={[X + 4.2, 0, -50.4]}>{[0.5, 1.3, 2.1].map((y) => <Box key={y} s={[2.2, 0.06, 0.8]} c="#5a5e68" p={[0, y, 0]} />)}{[-1.05, 1.05].map((x) => <Box key={x} s={[0.06, 2.4, 0.8]} c="#5a5e68" p={[x, 1.2, 0]} />)}{[[-0.5, 0.5], [0.4, 0.5], [-0.3, 1.3], [0.6, 1.3], [0, 2.1]].map(([x, y], i) => <CardboardBox key={i} p={[x, y + 0.03, 0]} s={[0.55, 0.45, 0.5]} r={i * 0.1} />)}</group>
-      <Box s={[1.6, 0.06, 0.8]} c="#6a4a2a" p={[X - 3.4, 0.9, -50.6]} /><Stamp p={[X - 3.7, 0.96, -50.6]} /><Clipboard p={[X - 3.0, 1.0, -50.5]} r={[-1.5, 0, 0.2]} />
-      <Crowbar p={[X + 1.6, 0.12, -44.5]} r={[Math.PI / 2, 0, 0.8]} /><Cone p={[X + 3.4, 0, -43.0]} /><Palm p={[X - 5.2, 0, -43.6]} h={3.2} />
-      <RetroCard p={hank} position={[X - 1.0, 0, -44.3]} height={1.8} card={CARD} />
-      <RetroCard p={agen1} position={[X + 1.1, 0, -44.3]} height={1.8} card={CARD} />
-      <RetroInHand p={agen1} position={[X + 1.1, 0, -44.3]} height={1.8} cam={[X, 1.5, -40]} hand="R" off={[0, 0, 0.04]}><Magnifier p={[0, 0, 0]} /></RetroInHand>
-      <RetroCard p={agen2} position={[X + 2.0, 0, -45.7]} height={1.9} card={CARD} />
+      <Box s={[1.6, 0.06, 0.8]} c="#6a4a2a" p={[X - 3.4, 0.9, -50.6]} /><Stamp p={[X - 3.7, 0.96, -50.6]} />
+      <Cone p={[X + 3.4, 0, -43.0]} /><Palm p={[X - 5.2, 0, -43.6]} h={3.2} />
+      <RetroCard p={hank} position={[hx, 0, -44.4]} height={1.8} card={CARD} />
+      {!prying && f < 1265 && <RetroInHand p={hank} position={[hx, 0, -44.4]} height={1.8} cam={[X, 1.5, -40]} hand="L" off={[0, 0, 0.05]}><Clipboard p={[0, 0, 0]} /></RetroInHand>}
+      {f >= 1265 && <RetroInHand p={hank} position={[hx, 0, -44.4]} height={1.8} cam={[X, 1.5, -40]} hand="R" off={[0, 0, 0.05]} rot={[0, 0, prying ? 0.9 + 0.25 * sw : 0.2]}><Crowbar p={[0, 0.05, 0]} /></RetroInHand>}
+      <RetroCard p={agen1} position={[a1x, 0, -44.5]} height={1.8} card={CARD} />
+      {f < 1195 && <RetroInHand p={agen1} position={[a1x, 0, -44.5]} height={1.8} cam={[X, 1.5, -40]} hand="R" off={[0, 0, 0.04]}><Magnifier p={[0, 0, 0]} /></RetroInHand>}
+      <RetroCard p={agen2} position={[a2x, 0, a2z]} height={1.9} card={CARD} />
+      {photo && <RetroInHand p={agen2} position={[a2x, 0, a2z]} height={1.9} cam={[X, 1.5, -40]} hand="R" off={[0, 0.0, 0.05]}><Box s={[0.2, 0.14, 0.12]} c="#2a2a30" p={[0, 0, 0]} o={1} /><Box s={[0.06, 0.05, 0.02]} c="#fff6c8" p={[0.06, 0.06, 0.07]} o={0.4} cast={false} /></RetroInHand>}
+      {flashes && <pointLight position={[a2x - 0.2, 1.6, a2z + 0.5]} intensity={60} distance={9} decay={1.2} color="#ffffff" />}
       <pointLight position={[X, 3.4, -45]} intensity={2.4} distance={12} decay={1.4} color="#e8f4ff" />
       <pointLight position={[X, 3.2, -41.5]} intensity={1.6} distance={7} decay={1.4} color="#fff0d0" />
     </group>
@@ -466,7 +544,10 @@ const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
  *  HOLD 5b (f 1215-1260) truck kiri: Pak Hank kaget · HOLD 5c (f 1300-1345) truck kanan: agen FBI dengan kaca pembesar
  *  E→F   (f 1345-1450) truck menembus pintu samping ke kabin pesawat
  *  HOLD 6 (f 1450-1530) kabin: Bryn duduk kelas satu dikawal agen */
-export const KOMPLEKS_FRAMES = 1530;
+/** Garis waktu lama (fo) 1620 frame; pembuka (fo<440) dipercepat 1,2x agar tempo lebih cepat. Frame render = real. */
+export const KOMPLEKS_OLD = 1633;
+export const KOMPLEKS_FRAMES = 1560;
+export const tauOf = (f: number) => (f < 367 ? (f * 440) / 367 : f + 73);
 const KEYS: [number, number, number, number, number][] = [
   [0, -1.15, 1.5, -8.4, 62], [100, -1.2, 1.5, -8.6, 62], [130, -1.2, 1.5, -8.6, 62], [200, -1.2, 1.5, -8.6, 62],
   [235, -0.9, 1.5, -8.6, 62], [262, -0.3, 1.5, -8.7, 62], [285, 0.9, 1.5, -10.0, 60], [305, 0.9, 1.5, -13.0, 60], [340, 0.9, 1.5, -17.5, 60],
@@ -475,18 +556,16 @@ const KEYS: [number, number, number, number, number][] = [
   [635, 0.9, 3.0, -32.3, 56], [720, 0.9, 3.0, -32.9, 54],
   [760, 0.9, 3.0, -28.0, 58], [800, 0.9, 3.0, -19.0, 60],
   [880, 0.9, 120, -19.0, 62], [990, 300, 120, -19.0, 62], [1060, 300, 1.6, -19.0, 60],
-  [1105, 300, 1.6, -38.5, 60], [1130, 300, 1.6, -41.8, 60], [1180, 300, 1.6, -42.8, 56],
-  [1215, 299.0, 1.6, -40.9, 54], [1260, 299.0, 1.6, -41.4, 52],
-  [1300, 301.1, 1.6, -40.9, 54], [1345, 301.1, 1.6, -41.4, 52],
-  [1385, 304.0, 1.6, -41.6, 58], [1415, 309, 1.6, -41.6, 60],
-  [1450, 317.1, 1.4, -41.0, 56], [1530, 317.1, 1.4, -41.4, 54],
+  [1105, 300, 1.6, -38.5, 60], [1130, 299.2, 1.35, -40.6, 62], [1190, 299.2, 1.35, -40.6, 62],
+  [1262, 303.0, 1.4, -40.6, 68], [1335, 303.0, 1.4, -41.3, 64], [1420, 303.0, 1.4, -41.0, 66],
+  [1455, 304.0, 1.6, -41.6, 58], [1485, 309, 1.6, -41.6, 60], [1520, 317.1, 1.4, -41.0, 56], [1633, 317.1, 1.4, -41.4, 54],
 ];
 const kAt = (f: number): number[] => { if (f <= KEYS[0][0]) return KEYS[0].slice(1); for (let i = 0; i < KEYS.length - 1; i++) { const a = KEYS[i], b = KEYS[i + 1]; if (f <= b[0]) { const k = (f - a[0]) / (b[0] - a[0]); const e = k * k * (3 - 2 * k) * 0.5 + k * 0.5; return [1, 2, 3, 4].map((j) => lerp(a[j], b[j], e)); } } return KEYS[KEYS.length - 1].slice(1); };
 export const kamKompleks = (f: number): Cam => {
   // jendela penghalus lebih lebar di segmen terbang (belokan naik→geser) agar tanpa sentakan
   const rr = f > 830 && f < 1100 ? 24 : 8;
-  const acc = [0, 0, 0, 0]; for (let d = -rr; d <= rr; d++) { const c = kAt(Math.max(0, Math.min(KOMPLEKS_FRAMES - 1, f + d))); for (let j = 0; j < 4; j++) acc[j] += c[j]; }
+  const acc = [0, 0, 0, 0]; for (let d = -rr; d <= rr; d++) { const c = kAt(Math.max(0, Math.min(KOMPLEKS_OLD - 1, f + d))); for (let j = 0; j < 4; j++) acc[j] += c[j]; }
   const [x, y, z, fv] = acc.map((v) => v / (2 * rr + 1));
   return { pos: [x, y, z], look: [x, y, z - 10], fov: fv, roll: 0 };
 };
-export const UjiKompleks: React.FC = () => { const f = useCurrentFrame(); return <Kompleks cam={kamKompleks(f)} f={f} />; };
+export const UjiKompleks: React.FC = () => { const fo = tauOf(useCurrentFrame()); return <Kompleks cam={kamKompleks(fo)} f={fo} />; };

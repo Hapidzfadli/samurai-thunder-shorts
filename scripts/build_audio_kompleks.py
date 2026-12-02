@@ -32,18 +32,23 @@ VOICE_JSON = ROOT / "src" / "kotak_voice.json"
 TIMING_JSON = ROOT / "src" / "kompleks_timing.json"
 # detik mulai tiap kalimat (mengikuti titik berhenti kamera); (adegan, indeks) -> (detik, pan)
 STARTS = {
-    ("s01_hook", 0): (0.10, 0.0), ("s02_kenapa", 0): (4.30, 0.0), ("s03_tukang", 0): (7.40, 0.0),
-    ("s04_loket", 0): (13.25, 0.3), ("s04_loket", 1): (14.50, 0.0), ("s05_rencana", 0): (15.20, 0.0),
-    ("s06_salah", 0): (20.00, 0.0), ("s07_kotak", 0): (26.30, 0.0), ("s07_kotak", 1): (30.20, 0.0),
-    ("s08_ketahuan", 0): (37.85, 0.0), ("s08_ketahuan", 1): (40.65, -0.2), ("s08_ketahuan", 2): (43.55, 0.2),
-    ("s09_twist", 0): (46.50, 0.0),
+    ("s01_hook", 0): (0.10, 0.0), ("s02_kenapa", 0): (3.55, 0.0), ("s03_tukang", 0): (6.70, 0.0),
+    ("s04_loket", 0): (11.85, 0.3), ("s04_loket", 1): (13.10, 0.0), ("s05_rencana", 0): (13.90, 0.0),
+    ("s06_salah", 0): (17.60, 0.0), ("s07_kotak", 0): (23.90, 0.0), ("s07_kotak", 1): (27.80, 0.0),
+    ("s08a_pindai", 0): (34.80, 0.0), ("s08b_layar", 0): (38.30, 0.0), ("s08c_congkel", 0): (40.40, 0.0),
+    ("s08_ketahuan", 1): (42.00, -0.2), ("s08_ketahuan", 0): (44.00, 0.0), ("s08_ketahuan", 2): (46.00, 0.2),
+    ("s09_twist", 0): (48.20, 0.0),
 }
 FPS = 30
-TOTAL = 1530 / FPS
+TOTAL = 1560 / FPS
+
+
+def R(fo):
+    return fo / 1.2 if fo < 440 else fo - 73
 
 
 def T(f):
-    return f / FPS
+    return R(f) / FPS
 
 
 def bed(out, clip, t0, t1, gain, fade=0.8, pan=0.0):
@@ -125,31 +130,43 @@ def main():
     for f, p in ((1075, -0.5), (1100, 0.5)):
         put(sfx, gull(f), T(f), 0.18, p)
 
-    # ------------------------------------------------------------ F. BEA CUKAI LA (f1062-1390)
-    bed(sfx, K.sfx_room(12.0, 43, murmur=True), T(1070), T(1395), 0.30, 1.2)
-    bed(sfx, E.sfx_fan(11.0), T(1090), T(1395), 0.10, 1.0, 0.3)                 # dengung neon
-    put(sfx, stab(), T(1126), 0.42)                                              # sengatan: peti terbuka, Bryn muncul
-    for f in (1099, 1156, 1213, 1270, 1327):
-        put(sfx, E.sfx_boing(520, 0.3), T(f), 0.45)                              # Bryn naik-turun
-    put(sfx, K.sfx_pop(500), T(1216), 0.45, -0.3)                                # Pak Hank terkejut
-    put(sfx, E.sfx_wahwah() * 0.0 if False else K.sfx_pop(380), T(1224), 0.25, -0.3)
-    put(sfx, E.sfx_tinkle(3, 31), T(1305), 0.3, 0.3)                             # kaca pembesar
-    put(sfx, AWAN.sfx_steps(3, 0.42, 71), T(1318), 0.3, 0.4)                     # langkah agen
-    put(sfx, E.sfx_door(9), T(1392), 0.3, 0.3)                                   # pintu samping ke kabin
-    put(sfx, E.sfx_swoosh(0.9, 27), T(1396), 0.35)
+    # ------------------------------------------------------------ F. BEA CUKAI LA (fo 1062-1450): pindai, alarm, congkel, blitz
+    bed(sfx, K.sfx_room(12.0, 43, murmur=True), T(1070), T(1460), 0.30, 1.2)
+    bed(sfx, E.sfx_fan(11.0), T(1090), T(1460), 0.10, 1.0, 0.3)                 # dengung neon
+    bed(sfx, E.sfx_fan(3.2), T(1125), T(1255), 0.34, 0.3, -0.1)                 # ban berjalan + pemindai
+    put(sfx, E.sfx_swoosh(0.5, 28), T(1135), 0.3, 0.3)                           # tuas pemindai ditarik
+    put(sfx, E.sfx_hud(3), T(1165), 0.3)                                         # dengung sinar-X
+    for k, f in enumerate(range(1170, 1262, 10)):
+        put(sfx, E.sfx_beep(1500 if k % 2 == 0 else 1100, 0.12), T(f), 0.30)     # alarm berkedip
+    put(sfx, stab(), T(1214), 0.40)                                              # siluet orang muncul
+    for f in (1278, 1286, 1294):
+        put(sfx, E.sfx_clack(f), T(f), 0.35, 0.2)                                # ketukan agen di peti
+    for f in (1282, 1296, 1310):
+        put(sfx, K.sfx_squeak(0.3), T(f), 0.35, 0.1)                             # paku berderit dicongkel
+    put(sfx, E.sfx_thump(7, 120), T(1318), 0.6)                                  # tutup terlepas
+    put(sfx, K.sfx_pop(500), T(1324), 0.4, -0.3)                                 # Pak Hank terkejut
+    for f in (1348, 1360, 1378, 1396):
+        put(sfx, E.sfx_boing(620 if f % 2 else 520, 0.25), T(f), 0.22)           # Bryn melambai
+    for f in (1360, 1378, 1396):
+        put(sfx, E.sfx_tik(2600, f, 0.02), T(f), 0.45)                           # blitz kamera
+        put(sfx, E.sfx_tinkle(3, f), T(f), 0.18, 0.3)
+    for k in range(14):
+        put(sfx, E.sfx_tik(1900 + 40 * (k % 3), 90 + k, 0.03), T(1440 + 4 * k), 0.12, 0.4)   # telex mengetik
+    put(sfx, E.sfx_door(9), T(1452), 0.3, 0.3)                                   # pintu samping ke kabin
+    put(sfx, E.sfx_swoosh(0.9, 27), T(1456), 0.35)
 
-    # ------------------------------------------------------------ G. KABIN (f1390-1530)
-    bed(sfx, E.sfx_engine(6.0, 45.0, 13), T(1400), TOTAL, 0.20, 0.8)
-    bed(sfx, K.sfx_room(6.0, 44), T(1400), TOTAL, 0.18, 0.8)
-    put(sfx, E.sfx_beep(1319, 0.28), T(1425), 0.3)                              # chime kabin
-    put(sfx, E.sfx_beep(1047, 0.36), T(1425.0 + 0.3 * FPS), 0.3)
-    put(sfx, E.sfx_boing(700, 0.22), T(1478), 0.25)                              # Bryn tertawa kecil
-    put(sfx, E.sfx_tinkle(3, 33), T(1502), 0.3, 0.3)                             # denting gelas
+    # ------------------------------------------------------------ G. KABIN (fo 1490-1620)
+    bed(sfx, E.sfx_engine(6.0, 45.0, 13), T(1470), TOTAL, 0.20, 0.8)
+    bed(sfx, K.sfx_room(6.0, 44), T(1470), TOTAL, 0.18, 0.8)
+    put(sfx, E.sfx_beep(1319, 0.28), T(1525), 0.3)                              # chime kabin
+    put(sfx, E.sfx_beep(1047, 0.36), T(1525) + 0.3, 0.3)
+    put(sfx, E.sfx_boing(700, 0.22), T(1560), 0.25)                              # Bryn tertawa kecil
+    put(sfx, E.sfx_tinkle(3, 33), T(1590), 0.3, 0.3)                             # denting gelas
 
     # ------------------------------------------------------------ musik (march jenaka, intensitas mengikuti cerita)
-    ip_t = [0, 3.3, 6.5, 11, 14.5, 19.5, 20.5, 25.3, 27, 31, 35, 37.5, 44, 46, TOTAL]
+    ip_t = [0, 3.3, 6.5, 10, 12.8, 17.0, 18.0, 23.5, 25.0, 30, 36, 40, 45, 48.5, TOTAL]
     ip_v = [0.45, 0.45, 0.6, 0.6, 0.65, 0.6, 0.2, 0.2, 0.9, 1.0, 0.8, 0.7, 0.7, 0.55, 0.4]
-    mutes = [(20.2, 25.3), (T(1124), T(1130))]
+    mutes = [(17.8, 22.9), (T(1212), T(1218))]
     mus = E.music_bed(TOTAL, ip_t, ip_v, mutes)
     # ------------------------------------------------------------ voiceover (dodi + ara) + timing subtitle
     V = json.loads(VOICE_JSON.read_text())
@@ -163,7 +180,7 @@ def main():
             d = len(y) / SR
             words = [{"w": w, "from": int(round((t0 + a) * FPS)), "to": int(round((t0 + b) * FPS))} for w, a, b in E.align_script(ln["text"], ln["wordsSec"], d)]
             lines.append({"scene": sc["scene"], "text": ln["text"], "from": int(round(t0 * FPS)), "to": int(round((t0 + d) * FPS)), "words": words})
-    TIMING_JSON.write_text(json.dumps({"fps": FPS, "total": 1530, "lines": lines}, ensure_ascii=False, indent=1))
+    TIMING_JSON.write_text(json.dumps({"fps": FPS, "total": 1560, "lines": lines}, ensure_ascii=False, indent=1))
     vo = vo[:N]
     env = np.abs(vo[:, 0]) + np.abs(vo[:, 1])
     win = int(0.08 * SR)
