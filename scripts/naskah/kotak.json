@@ -1,11 +1,121 @@
 [
- {"scene": "s01_hook", "takes": 3, "lines": [["tegang", "Pria ini mengirim dirinya sendiri... sebagai paket.", "dodi"]]},
- {"scene": "s02_rindu", "takes": 3, "lines": [["narasi", "Bryn rindu rumah, tapi tiket pulang terlalu mahal.", "dodi"]]},
- {"scene": "s03_ide", "takes": 3, "lines": [["narasi", "Idenya nekat: pesan peti kayu, lalu minta temannya memakunya di dalam.", "dodi"]]},
- {"scene": "s04_loket", "takes": 3, "lines": [["tegas", "Isinya apa, Pak?", "ara"], ["santai", "Komputer!", "dodi"]]},
- {"scene": "s05_rencana", "takes": 3, "lines": [["narasi", "Rencananya mulus: terbang langsung ke London, sekitar tiga puluh enam jam.", "dodi"]]},
- {"scene": "s06_salah", "takes": 3, "lines": [["tegang", "Tapi pesawatnya penuh, dan petinya dialihkan ke Los Angeles.", "dodi"]]},
- {"scene": "s07_kotak", "takes": 3, "lines": [["narasi", "Hampir empat hari terkurung di dalam kotak.", "dodi"], ["santai", "Dan mendarat di benua yang salah.", "dodi"]]},
- {"scene": "s08_ketahuan", "takes": 3, "lines": [["santai", "Hai... ini bukan London, ya?", "dodi"], ["tegang", "Kotak komputer ini punya penumpang?!", "dodi"], ["tegas", "FBI. Anda kami periksa.", "dodi"]]},
- {"scene": "s09_twist", "takes": 3, "lines": [["narasi", "Dia ingin pulang. Akhirnya, dia memang dipulangkan. Gratis.", "dodi"]]}
+ {
+  "scene": "s01_hook",
+  "takes": 3,
+  "lines": [
+   [
+    "tegang",
+    "Pria ini mengirim dirinya sendiri... sebagai paket.",
+    "dodi"
+   ]
+  ]
+ },
+ {
+  "scene": "s02_kenapa",
+  "takes": 3,
+  "lines": [
+   [
+    "narasi",
+    "Kenapa? Bryn rindu rumah, tiket pulang terlalu mahal.",
+    "dodi"
+   ]
+  ]
+ },
+ {
+  "scene": "s03_tukang",
+  "takes": 3,
+  "lines": [
+   [
+    "narasi",
+    "Lalu dua tukang mengangkat peti itu ke bandara.",
+    "dodi"
+   ]
+  ]
+ },
+ {
+  "scene": "s04_loket",
+  "takes": 3,
+  "lines": [
+   [
+    "tegas",
+    "Isinya apa, Pak?",
+    "ara"
+   ],
+   [
+    "santai",
+    "Komputer!",
+    "dodi"
+   ]
+  ]
+ },
+ {
+  "scene": "s05_rencana",
+  "takes": 3,
+  "lines": [
+   [
+    "narasi",
+    "Rencananya mulus: terbang langsung ke London, sekitar tiga puluh enam jam.",
+    "dodi"
+   ]
+  ]
+ },
+ {
+  "scene": "s06_salah",
+  "takes": 3,
+  "lines": [
+   [
+    "tegang",
+    "Tapi pesawatnya penuh, dan petinya dialihkan ke Los Angeles.",
+    "dodi"
+   ]
+  ]
+ },
+ {
+  "scene": "s07_kotak",
+  "takes": 3,
+  "lines": [
+   [
+    "narasi",
+    "Hampir empat hari terkurung di dalam kotak.",
+    "dodi"
+   ],
+   [
+    "santai",
+    "Dan mendarat di benua yang salah.",
+    "dodi"
+   ]
+  ]
+ },
+ {
+  "scene": "s08_ketahuan",
+  "takes": 3,
+  "lines": [
+   [
+    "santai",
+    "Hai... ini bukan London, ya?",
+    "dodi"
+   ],
+   [
+    "tegang",
+    "Kotak komputer ini punya penumpang?!",
+    "dodi"
+   ],
+   [
+    "tegas",
+    "FBI. Anda kami periksa.",
+    "dodi"
+   ]
+  ]
+ },
+ {
+  "scene": "s09_twist",
+  "takes": 3,
+  "lines": [
+   [
+    "narasi",
+    "Dia ingin pulang. Akhirnya, dia memang dipulangkan. Gratis.",
+    "dodi"
+   ]
+  ]
+ }
 ]

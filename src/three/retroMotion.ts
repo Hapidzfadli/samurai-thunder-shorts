@@ -224,6 +224,10 @@ const hammerSwing = (t: number): PP => {
   const sw = Math.pow((1 + Math.cos((t / 24) * TAU)) / 2, 1.4);
   return { ...BASE_SIDE, pitch: 14, legL: [-10, -88], legR: [86, -86], armL: [40, 40], armR: [58 + 77 * sw, 6 - 41 * sw], headTilt: -6 };
 };
+const hammerStand = (t: number): PP => {
+  const sw = Math.pow((1 + Math.cos((t / 24) * TAU)) / 2, 1.4);
+  return { ...BASE_SIDE, pitch: 16, legL: [14, -6], legR: [-8, -4], armL: [30, 20], armR: [38 + 92 * sw, 6 - 46 * sw], headTilt: -8 };
+};
 const sneeze = (t: number): PP => kf(t, [
   [0, {}],
   [8, { headTilt: -9, squash: -0.05 }],
@@ -247,6 +251,7 @@ const pry = (t: number): PP => kf(t, [
 ], BASE_SIDE);
 const forearm = (P: RetroParams, side: "R" | "L") => { const a = (side === "R" ? P.armR : P.armL) ?? [0, 0]; return -R_(a[0] + a[1] + (P.pitch ?? 0)); };
 ACTIONS.push(
+  { id: "hammerStand", label: "MEMALU PAKU (berdiri)", dur: 24, view: "side", loop: true, pose: hammerStand },
   { id: "sneeze", label: "BERSIN (ha-CIUH!)", dur: 30, view: "front", pose: sneeze },
   { id: "jackbox", label: "MUNCUL DARI PETI SEPERTI KOTAK KEJUTAN", dur: 36, view: "side", pose: jackbox, props: (_t, p) => [{ kind: "crateOpen", at: [p.view === "side" ? 258 : 300, 960], layer: "front", size: 1 }] },
   { id: "curl", label: "MERINGKUK DI DALAM PETI (penampang)", dur: 30, view: "side", loop: true,

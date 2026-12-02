@@ -16,7 +16,7 @@ import { RetroParams } from "./three/drawRetro";
 import { P, Box, Tex, rnd, sweep, grain, RetroCard, RetroInHand, drawWall, drawWainscot, drawFloor, drawView, drawClock, drawCalendar, Desk, DeskLamp, AddingMachine, PaperStack, Mug, Cabinet, Plant, Cactus, CoatRack, Chair, PendantLamp, BRASS, WOOD_D } from "./UjiGayaRetro";
 import { Crate, Hammer, Nail, NailBox, Saw, Flashlight, Pillow, Bottle, Songbook, PaintCan, Clipboard, Crowbar, Magnifier, Stamp, Scale, CardboardBox, Forklift, Trolley, Cone, Truck, Jet, Tower, Conveyor, Sign, Palm, drawPlanks } from "./three/retroProps";
 import { BRYN, SEAMUS, DARA, MARLA, HANK, AGEN1, AGEN2 } from "./CastKotak";
-import { BASE_FRONT, life } from "./three/retroMotion";
+import { BASE_FRONT, BASE_SIDE, ACTIONS, life, mixPose, walkSide, walkFront, phaseOf } from "./three/retroMotion";
 import { CARD, poseOf, Window3, drawTimetable, drawMap, drawPhoto, drawConcrete, drawCorrug, drawLAView, DF } from "./PratinjauKotak";
 
 type Vec3 = [number, number, number];
@@ -103,11 +103,6 @@ const Kantor: React.FC<{ f: number; lit?: boolean }> = ({ f, lit = true }) => {
 };
 
 const Gudang: React.FC<{ f: number; lit?: boolean }> = ({ f, lit = true }) => {
-  const seamus: RetroParams = { ...poseOf("hammer", f % 24, SEAMUS), ...life(f, 2) };
-  const peek = 0.5 + 0.5 * Math.sin(f * 0.07); // Bryn naik-turun mengintip dari peti
-  const dara: RetroParams = { ...DARA, ...BASE_FRONT, ...life(f, 3), light: -1, turn: 0.4, expr: "datar", armL: [-20, -20], armR: [40 + 8 * Math.sin(f * 0.1), 50] };
-  const bryn: RetroParams = { ...BRYN, ...BASE_FRONT, ...life(f, 1), light: -1, expr: peek > 0.6 ? "licik" : "takut", armL: [-110, -60], armR: [40, 40], squash: 0.04, bob: -30 + 36 * peek, headTilt: 5 * Math.sin(f * 0.07) };
-  const th = (() => { const P = seamus; const a = (P.armR ?? [0, 0]); return ((a[0] + a[1] + (P.pitch ?? 0)) * Math.PI) / 180 - Math.PI; })();
   const planks: DF = (c, w, h) => drawPlanks(c, w, h * 2, 17);
   return (
     <group>
@@ -115,14 +110,8 @@ const Gudang: React.FC<{ f: number; lit?: boolean }> = ({ f, lit = true }) => {
       <Box s={[1.6, 3.0, 0.12]} c="#5a3a22" p={[-2.6, 1.5, -16.8]} /><Box s={[1.6, 3.0, 0.12]} c="#5a3a22" p={[2.6, 1.5, -16.8]} />
       <Sign p={[-3.0, 3.35, -16.95]} w={2.4} h={0.5} txt="PENYIMPANAN PERABOT" font="bold 54px Georgia" bg="#3a2a1a" fg="#f0d890" />
       <group position={[3.4, 1.9, -16.95]}><Box s={[1.8, 0.08, 0.14]} c={WOOD_D} p={[0, -0.3, 0]} /><Box s={[1.8, 0.08, 0.14]} c={WOOD_D} p={[0, 0.3, 0]} /><Saw p={[-0.5, 0, 0.1]} r={[0, 0, 0.2]} /><Hammer p={[0.1, 0.05, 0.1]} s={0.9} /><Crowbar p={[0.6, 0, 0.1]} r={[0, 0, 0.1]} /></group>
-      {/* gugus aksi rapat di kiri lorong: peti+Bryn (tengah), Seamus memalu (kanan, dekat), Dara menstensil (belakang-kiri) */}
-      <Crate p={[-1.3, 0, -12.4]} open lid={1.7} r={0} />
-      <RetroCard p={bryn} position={[-1.3, 0.02, -12.45]} height={1.9} card={CARD} />
-      <RetroCard p={seamus} position={[-0.5, 0, -12.0]} height={1.75} card={CARD} />
-      <RetroInHand p={seamus} position={[-0.5, 0, -12.0]} height={1.75} cam={[-0.5, 1.5, -6]} hand="R" off={[0, 0, 0.05]} rot={[0, 0, th]}><Hammer p={[0, 0.14, 0]} s={0.9} /></RetroInHand>
-      <RetroCard p={dara} position={[-2.2, 0, -13.2]} height={1.85} card={CARD} />
-      <Sign p={[-2.2, 0.35, -12.7]} w={1.0} h={0.3} txt="COMPUTER" bg="#f6ead2" fg="#1c1410" font="bold 90px Impact" r={0} />
-      <group position={[-2.6, 0, -11.0]}><Pillow p={[0, 0.07, 0]} r={[0, 0.5, 0]} /><Bottle p={[0.4, 0.1, 0.3]} r={[0, 0, 1.5]} /><Bottle p={[0.55, 0.1, -0.1]} r={[0, 0, 1.4]} water={false} /><Flashlight p={[-0.4, 0.04, 0.2]} r={[Math.PI / 2, 0, 0.7]} on /><Songbook p={[0.1, 0.02, 0.5]} r={[0, 0.5, 0]} /></group>
+      {/* aksi pembuka (Bryn masuk peti, dipaku, diangkat tukang) ada di komponen Aksi1 */}
+      {f < 60 && <group position={[-2.6, 0, -11.0]}><Pillow p={[0, 0.07, 0]} r={[0, 0.5, 0]} /><Bottle p={[0.4, 0.1, 0.3]} r={[0, 0, 1.5]} /><Bottle p={[0.55, 0.1, -0.1]} r={[0, 0, 1.4]} water={false} /><Flashlight p={[-0.4, 0.04, 0.2]} r={[Math.PI / 2, 0, 0.7]} on /><Songbook p={[0.1, 0.02, 0.5]} r={[0, 0.5, 0]} /></group>}
       <group position={[0.7, 0, -10.8]}><NailBox p={[0, 0, 0]} />{[0, 1, 2].map((i) => <Nail key={i} p={[0.25 + i * 0.12, 0.01, 0.1 + (i % 2) * 0.08]} r={[Math.PI / 2, 0, i]} />)}<PaintCan p={[-0.5, 0, 0.3]} /></group>
       {[[-4.0, -15.8], [-3.3, -16.3]].map(([x, z], i) => <P key={i} g={G.cyl(0.4, 0.4, 0.95, 18)} c={i ? "#6a7a8a" : "#9a5a3a"} position={[x, 0.48, z]} />)}
       <Box s={[1.4, 0.7, 0.8]} c="#d8b860" p={[4.0, 0.35, -15.8]} /><Box s={[1.2, 0.6, 0.8]} c="#c8a850" p={[3.9, 1.0, -15.9]} r={[0, 0.2, 0]} />
@@ -150,7 +139,7 @@ const Apron: React.FC<{ f: number }> = ({ f }) => {
       <Tex w={160} h={150} px={1024} k="apron-k" draw={drawConcrete} p={[0, -0.01, -70]} r={[-Math.PI / 2, 0, 0]} rep={[14, 12]} />
       <JetD />
       <Ramp />
-      {f < 580 && <group position={ca.p} rotation={[ca.tilt, 0, 0]}><Crate p={[0, 0, 0]} r={0} /></group>}
+      {f >= 440 && f < 580 && <group position={ca.p} rotation={[ca.tilt, 0, 0]}><Crate p={[0, 0, 0]} r={0} /></group>}
       <Tower p={[-26, 0, -60]} />
       <Truck p={[26, 0, -26]} r={Math.PI / 2} />
       <Forklift p={[-2.6, 0, -26]} r={Math.PI / 2} lift={0.35} />
@@ -160,8 +149,65 @@ const Apron: React.FC<{ f: number }> = ({ f }) => {
       {[[3, -20], [-3, -19.5], [9, -19.5], [-7, -25]].map(([x, z], i) => <Cone key={i} p={[x, 0, z]} />)}
       <Sign p={[-4.5, 1.8, -27]} w={2.6} h={0.6} txt="CARGO · KARGO UDARA" font="bold 58px Georgia" />
       <P g={G.cyl(0.06, 0.06, 1.8, 8)} c="#3a3a40" position={[-4.5, 0.9, -27.05]} />
-      <RetroCard p={marla} position={[2.4, 0, -22.4]} height={1.7} card={CARD} />
-      {hands(marla, [0, 1.5, -10], [2.4, 0, -22.4], 1.7, "L", <Clipboard p={[0, 0, 0]} />)}
+      <RetroCard p={marla} position={[2.5, 0, -22.6]} height={1.7} card={CARD} />
+      {hands(marla, [0, 1.5, -10], [2.5, 0, -22.6], 1.7, "L", <Clipboard p={[0, 0, 0]} />)}
+    </group>
+  );
+};
+
+
+/* ================================================================== */
+/* AKSI 1 (f0-440): Bryn masuk peti → tutup ditutup → dipaku → dua tukang */
+/* mengangkat & membawa peti ke apron. Narasi mengikuti aksi ini.        */
+/* ================================================================== */
+const e01 = (x: number) => { const t = Math.max(0, Math.min(1, x)); return t * t * (3 - 2 * t); };
+const lerpN = (a: number, b: number, k: number) => a + (b - a) * k;
+const CARRY: [number, number, number, number][] = [[205, -1.3, -12.4, 0], [235, -1.3, -12.4, 0.65], [262, -0.3, -13.3, 0.65], [285, 0.9, -14.2, 0.65], [305, 0.9, -17.0, 0.65], [340, 0.9, -21.5, 0.65], [380, 0.9, -24.2, 0.65], [400, 0.9, -24.5, 0.65], [425, 0.9, -24.5, 0], [440, 0.9, -26.0, 0]];
+const crateNow = (f: number): [number, number, number] => {
+  if (f <= CARRY[0][0]) return [CARRY[0][1], CARRY[0][3], CARRY[0][2]];
+  for (let i = 0; i < CARRY.length - 1; i++) { const a = CARRY[i], b = CARRY[i + 1]; if (f <= b[0]) { const k = (f - a[0]) / (b[0] - a[0]); return [lerpN(a[1], b[1], k), lerpN(a[3], b[3], e01(k)), lerpN(a[2], b[2], k)]; } }
+  const l = CARRY[CARRY.length - 1]; return [l[1], l[3], l[2]];
+};
+const walkedTo = (f: number) => { let d = 0, p = crateNow(205); for (let g = 206; g <= f; g++) { const q = crateNow(g); d += Math.hypot(q[0] - p[0], q[2] - p[2]); p = q; } return d; };
+const Aksi1: React.FC<{ f: number }> = ({ f }) => {
+  if (f >= 440) return null;
+  const [cx, cy, cz] = crateNow(f);
+  const lid = f < 92 ? 1.7 : f < 112 ? lerpN(1.7, 0, e01((f - 92) / 20)) : 0;
+  const CROUCH = ACTIONS.find((a) => a.id === "crouch")!.pose(20);
+  // ---- Bryn: berjalan ke peti (hadap kiri), melangkah masuk, jongkok, tenggelam sebelum tutup menutup
+  let bx = 0.9;
+  if (f < 60) bx = lerpN(0.9, -0.75, f / 60); else bx = lerpN(-0.75, -1.25, e01((f - 60) / 32));
+  const wph = phaseOf(Math.abs(0.9 - Math.min(bx, 0.9)) , 1.9);
+  const kc = e01((f - 62) / 26);
+  const bPose = mixPose(walkSide(wph, f < 62 ? 1 : Math.max(0.2, 1 - kc)), { ...BASE_SIDE, ...CROUCH }, kc);
+  const bryn: RetroParams = { ...BRYN, ...BASE_SIDE, ...bPose, ...life(f, 1), light: -1, expr: f < 62 ? "licik" : "takut" };
+  const bh = f < 85 ? 1.9 : lerpN(1.9, 1.1, e01((f - 85) / 24));
+  // ---- Seamus: mengamati, lalu memalu (berdiri), lalu mengangkat
+  const hitsT = (f - 96) % 24;
+  const seamusSide: RetroParams = f < 96 ? { ...SEAMUS, ...BASE_SIDE, ...life(f, 2), light: -1, expr: "takut", pitch: 6 } : { ...SEAMUS, ...poseOf("hammerStand", hitsT, SEAMUS), ...life(f, 2), light: -1, expr: "takut" };
+  const th = (() => { const P = seamusSide; const a = (P.armR ?? [0, 0]); return ((a[0] + a[1] + (P.pitch ?? 0)) * Math.PI) / 180 - Math.PI; })();
+  const carrying = f >= 205 && f < 402;
+  const ph = phaseOf(walkedTo(Math.min(f, 400)), 1.75, false);
+  const walking = f >= 262 && f < 400;
+  const lift = 0.14 * (1 - e01((f - 205) / 30));
+  const seamusCarry: RetroParams = { ...SEAMUS, ...(walking ? walkFront(ph, true, 0.85) : { ...BASE_FRONT, back: true }), ...life(f, 2), back: true, light: -1, armR: [62, 4], armL: [14, -6], squash: lift, expr: "takut" };
+  const daraCarry: RetroParams = { ...DARA, ...(walking ? walkFront(ph + 0.5, true, 0.85) : { ...BASE_FRONT, back: true }), ...life(f, 3), back: true, light: -1, armL: [-62, -4], armR: [-14, 6], squash: lift, expr: "datar" };
+  const stopped = f >= 402;
+  const seamusStop: RetroParams = { ...SEAMUS, ...BASE_FRONT, ...life(f, 2), light: -1, expr: "senang", armR: [-30 - 20 * Math.sin(f * 0.15), 20] };
+  const daraStop: RetroParams = { ...DARA, ...BASE_FRONT, ...life(f, 3), light: -1, expr: "datar" };
+  const daraSide: RetroParams = { ...DARA, ...BASE_SIDE, ...life(f, 3), light: -1, expr: "datar", armR: f >= 92 && f < 118 ? [96, 12] : [8, 8], pitch: f >= 92 && f < 118 ? 10 : 0 };
+  const hits = f < 108 ? 0 : Math.min(5, Math.floor((f - 108) / 24) + 1);
+  return (
+    <group>
+      <group position={[cx, cy, cz]}><Crate p={[0, 0, 0]} open lid={lid} r={0} /></group>
+      {/* paku di tutup peti: masuk satu per satu tiap pukulan */}
+      {f >= 100 && f < 205 && [0, 1, 2, 3, 4].map((i) => <Nail key={i} p={[cx - 0.4 + i * 0.2, 0.9 - (hits > i ? 0.045 : 0), cz + 0.26]} r={[0, 0, 0]} />)}
+      {f < 112 && <RetroCard p={bryn} position={[bx, 0.02, -12.45]} height={bh} card={{ ...CARD, flip: true }} />}
+      {f < 205 && <><RetroCard p={seamusSide} position={[-1.95, 0, -12.2]} height={1.75} card={CARD} />
+        {f >= 96 && <RetroInHand p={seamusSide} position={[-1.95, 0, -12.2]} height={1.75} cam={[-0.5, 1.5, -6]} hand="R" off={[0, 0, 0.05]} rot={[0, 0, th]}><Hammer p={[0, 0.14, 0]} s={0.9} /></RetroInHand>}
+        <RetroCard p={daraSide} position={[-0.35, 0, -13.3]} height={1.85} card={{ ...CARD, flip: true }} /></>}
+      {carrying && <><RetroCard p={seamusCarry} position={[cx - 0.85, 0, cz + 0.5]} height={1.75} card={CARD} /><RetroCard p={daraCarry} position={[cx + 0.85, 0, cz + 0.5]} height={1.85} card={CARD} /></>}
+      {stopped && <><RetroCard p={seamusStop} position={[0.15, 0, -24.0]} height={1.75} card={CARD} /><RetroCard p={daraStop} position={[1.85, 0, -24.1]} height={1.85} card={CARD} /></>}
     </group>
   );
 };
@@ -382,6 +428,7 @@ export const Kompleks: React.FC<{ cam: Cam; f: number }> = ({ cam, f }) => {
             shadow-camera-left={-34} shadow-camera-right={34} shadow-camera-top={40} shadow-camera-bottom={-40} shadow-camera-near={1} shadow-camera-far={120} shadow-bias={-0.0006} shadow-radius={3} />
           <Kantor f={f} lit={cam.pos[2] > -12} />
           <Gudang f={f} lit={cam.pos[2] < -4 && cam.pos[2] > -21 && cam.pos[1] < 20} />
+          <Aksi1 f={f} />
           <Apron f={f} />
           <HoldD f={f} lit={cam.pos[2] < -26 && cam.pos[1] < 20 && cam.pos[0] < 150} />
           <Kota cx={0} z={-110} seed={5} />
@@ -421,11 +468,9 @@ const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
  *  HOLD 6 (f 1450-1530) kabin: Bryn duduk kelas satu dikawal agen */
 export const KOMPLEKS_FRAMES = 1530;
 const KEYS: [number, number, number, number, number][] = [
-  [0, -2.0, 1.5, 1.2, 50], [70, -2.0, 1.5, -0.6, 48], [100, -2.0, 1.5, -0.9, 48],
-  [140, -0.2, 1.5, -2.4, 56], [180, 0.0, 1.5, -7.4, 62],
-  [205, -1.0, 1.5, -8.5, 64], [235, -1.0, 1.5, -8.9, 62], [275, -1.0, 1.5, -9.4, 60],
-  [305, 0.9, 1.5, -11.0, 60], [345, 0.9, 1.5, -17.6, 62],
-  [370, 0.9, 1.5, -19.0, 52], [430, 0.9, 1.5, -19.6, 50],
+  [0, -1.15, 1.5, -8.4, 62], [100, -1.2, 1.5, -8.6, 62], [130, -1.2, 1.5, -8.6, 62], [200, -1.2, 1.5, -8.6, 62],
+  [235, -0.9, 1.5, -8.6, 62], [262, -0.3, 1.5, -8.7, 62], [285, 0.9, 1.5, -10.0, 60], [305, 0.9, 1.5, -13.0, 60], [340, 0.9, 1.5, -17.5, 60],
+  [380, 1.3, 1.5, -19.6, 62], [435, 1.3, 1.5, -19.8, 60],
   [470, 0.9, 1.5, -24.0, 56], [520, 0.9, 2.1, -28.0, 58], [570, 0.9, 3.0, -31.2, 60], [605, 0.9, 3.0, -32.3, 60],
   [635, 0.9, 3.0, -32.3, 56], [720, 0.9, 3.0, -32.9, 54],
   [760, 0.9, 3.0, -28.0, 58], [800, 0.9, 3.0, -19.0, 60],
