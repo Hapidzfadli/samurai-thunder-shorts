@@ -13,9 +13,10 @@ import { G, hullOf, outlineMat, useCanvasTex, ToonRes } from "./three/toon";
 import { Rig, Cam } from "./cinemaKit";
 import { CinePost, LightShaft, Dust } from "./cinePost";
 import { Watermark } from "./Watermark";
+import { retroMat, yRange, blindsGobo } from "./three/retroMat";
 
 type Vec3 = [number, number, number];
-const INK = "#3a2518";
+const INK = "#22160f";
 
 /* ------------------------------------------------------------ pemeran (desain orisinal, render gaya drawRetro) */
 export const JONI: RetroParams = {
@@ -264,17 +265,13 @@ const drawBoard = (c: CanvasRenderingContext2D, w: number, h: number) => {
 const drawCabinetLabel = (t: string) => label(t, "#f4ead0", "#3a2a1a", "bold 40px monospace", "#b08a3a");
 
 /* ------------------------------------------------------------ primitif bergaris tepi */
-const mats = new Map<string, THREE.Material>();
-const stdMat = (c: string, rough = 0.85, metal = 0, emi = "#000000", ei = 0) => {
-  const k = `${c}|${rough}|${metal}|${emi}|${ei}`;
-  if (!mats.has(k)) mats.set(k, new THREE.MeshStandardMaterial({ color: c, roughness: rough, metalness: metal, emissive: emi, emissiveIntensity: ei }));
-  return mats.get(k)!;
-};
+const stdMat = (c: string, rough = 0.85, metal = 0, emi = "#000000", ei = 0) => retroMat({ color: c, rough, metal, emissive: emi, ei });
+const OK = 1.7; // pengali tebal garis tepi (garis tinta tebal seperti referensi)
 type PP = { g: THREE.BufferGeometry; c?: string; m?: THREE.Material; o?: number | false; position?: Vec3; rotation?: Vec3; scale?: Vec3; cast?: boolean };
 const P: React.FC<PP & { children?: React.ReactNode }> = ({ g, c = "#ccc", m, o = 2.5, position, rotation, scale, cast = true, children }) => (
   <group position={position} rotation={rotation} scale={scale}>
-    <mesh geometry={g} material={m ?? stdMat(c)} castShadow={cast} receiveShadow />
-    {o ? <mesh geometry={hullOf(g)} material={outlineMat(o, INK)} /> : null}
+    <mesh geometry={g} material={m ?? (() => { const [y0, y1] = yRange(g); return retroMat({ color: c, y0, y1 }); })()} castShadow={cast} receiveShadow />
+    {o ? <mesh geometry={hullOf(g)} material={outlineMat(o * OK, INK)} /> : null}
     {children}
   </group>
 );
@@ -288,12 +285,12 @@ const Tex: React.FC<{ w: number; h: number; px?: number; k: string; draw: (c: Ca
   const tw = px, th = Math.max(8, Math.round((px * h) / w));
   const tex = useCanvasTex(tw, th, k, draw);
   if (rep) { tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(rep[0], rep[1]); }
-  const mat = useMemo(() => (basic ? new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }) : new THREE.MeshStandardMaterial({ map: tex, roughness: rough })), [tex, basic, rough]);
+  const mat = useMemo(() => (basic ? new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }) : retroMat({ map: tex, rough, y0: -h / 2, y1: h / 2, grad: h > 2 ? 0.3 : undefined })), [tex, basic, rough, h]);
   const g = G.box(w, h, 0.01);
   return (
     <group position={p} rotation={r}>
       <mesh geometry={g} material={mat} receiveShadow castShadow={!basic} />
-      {o ? <mesh geometry={hullOf(g)} material={outlineMat(o, INK)} /> : null}
+      {o ? <mesh geometry={hullOf(g)} material={outlineMat(o * OK, INK)} /> : null}
     </group>
   );
 };
@@ -320,7 +317,7 @@ const DeskLamp: React.FC<{ p: Vec3; on: number }> = ({ p, on }) => (
   <group position={p}>
     <P g={G.cyl(0.09, 0.11, 0.03, 20)} m={stdMat(BRASS, 0.3, 0.8)} position={[0, 0.015, 0]} />
     <P g={G.cyl(0.012, 0.012, 0.36, 8)} m={stdMat(BRASS, 0.3, 0.8)} position={[0, 0.2, 0]} />
-    <P g={G.cyl(0.07, 0.2, 0.14, 24, true)} m={new THREE.MeshStandardMaterial({ color: "#1f7a4a", roughness: 0.4, side: THREE.DoubleSide })} position={[0.02, 0.4, 0.04]} rotation={[0.35, 0, 0]} />
+    <P g={G.cyl(0.07, 0.2, 0.14, 24, true)} m={retroMat({ color: "#1f7a4a", rough: 0.4, side: THREE.DoubleSide, y0: -0.07, y1: 0.07 })} position={[0.02, 0.4, 0.04]} rotation={[0.35, 0, 0]} />
     <mesh position={[0.02, 0.36, 0.06]}><sphereGeometry args={[0.04, 12, 10]} /><meshBasicMaterial color="#fff2c0" toneMapped={false} /></mesh>
     <pointLight position={[0.02, 0.3, 0.1]} intensity={on} distance={3} decay={1.6} color="#ffcf80" />
   </group>
@@ -457,7 +454,7 @@ const Room: React.FC = () => {
       <Tex w={ROOM.zf - zb} h={h} px={1024} k="dind-R" draw={drawWall} p={[x1, h / 2, (zb + ROOM.zf) / 2]} r={[0, -Math.PI / 2, 0]} />
       <Tex w={ROOM.zf - zb} h={0.9} px={1024} k="lis-R" draw={drawWainscot} p={[x1 - 0.02, 0.45, (zb + ROOM.zf) / 2]} r={[0, -Math.PI / 2, 0]} />
       {/* plafon (tidak memberi bayangan) */}
-      <mesh position={[0, h, 0.5]} rotation={[Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[8, 9]} /><meshStandardMaterial color="#f0d6b0" roughness={1} /></mesh>
+      <mesh position={[0, h, 0.5]} rotation={[Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[8, 9]} /><primitive object={retroMat({ color: "#f0d6b0", y0: -4.5, y1: 4.5, grad: 0.35 })} attach="material" /></mesh>
       {/* dekorasi dinding belakang */}
       <group position={[2.15, 2.15, zb + 0.03]}>
         <P g={G.cyl(0.26, 0.26, 0.05, 32)} c="#c88a3a" rotation={[Math.PI / 2, 0, 0]} />
@@ -519,6 +516,8 @@ export const UjiGayaRetro: React.FC = () => {
   const cam = S.cam;
   const focus: Vec3 = [0, 0, -0.8];
   const target = useMemo(() => new THREE.Object3D(), []);
+  const gobo = useMemo(() => blindsGobo(), []);
+  const goboTarget = useMemo(() => new THREE.Object3D(), []);
   const ls = 1; // lampu utama dari kiri layar → rim di kiri
   const card = { tint: "#fff0e4", shade: "#e6cfd2", rim: "#ffc890", lightSide: -ls, realShadow: true };
   const joni: RetroParams = { ...JONI, light: -1, expr: frame === 2 ? "licik" : "nyengir", armR: [60, 60], armL: [-10, -20], look: frame === 2 ? 0.4 : 0 };
@@ -535,8 +534,12 @@ export const UjiGayaRetro: React.FC = () => {
         <hemisphereLight args={["#ffd6b0", "#7a4a5a", 1.15]} />
         <ambientLight intensity={0.25} color="#ffc8a8" />
         <primitive object={target} position={focus} />
-        <directionalLight target={target} position={[focus[0] + KEY_DIR[0], focus[1] + KEY_DIR[1], focus[2] + KEY_DIR[2]]} intensity={4.2} color="#ffac6a"
+        <directionalLight target={target} position={[focus[0] + KEY_DIR[0], focus[1] + KEY_DIR[1], focus[2] + KEY_DIR[2]]} intensity={2.6} color="#ffac6a"
           castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-camera-left={-6} shadow-camera-right={6} shadow-camera-top={6} shadow-camera-bottom={-6} shadow-camera-near={1} shadow-camera-far={40} shadow-bias={-0.0006} shadow-radius={5} />
+        {/* pola cahaya kerai: lampu sorot bertekstur menembus lubang jendela */}
+        <primitive object={goboTarget} position={[0.9, 0.2, -0.6]} />
+        <spotLight map={gobo} castShadow position={[-2.2, 6.2, -7.4]} target={goboTarget} angle={0.3} penumbra={0.2} intensity={32} distance={0} decay={0} color="#ffc488"
+          shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-bias={-0.0006} />
         <Room />
         <PendantLamp p={[0.3, 2.6, -0.4]} on={2.2} />
         <Desk p={[0.25, 0, -0.65]} />
