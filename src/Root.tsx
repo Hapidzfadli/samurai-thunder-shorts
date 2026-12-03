@@ -107,10 +107,14 @@ import { Dantzig, TOTAL_FRAMES_DANTZIG } from "./Dantzig";
 import { Whatsapp, TOTAL_FRAMES_WHATSAPP } from "./Whatsapp";
 import { SheetEmberKarakter, SheetEmberEkspresi, SheetEmberAdegan } from "./SheetEmber";
 import { Ember, TOTAL_FRAMES_EMBER } from "./Ember";
+import { SheetPemeranLubangNasi } from "./SheetLubangNasi";
+import { PratinjauLubangNasi, PRATINJAU_LN_FRAMES } from "./PreviewLubangNasi";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition id="SheetPemeranLubangNasi" component={SheetPemeranLubangNasi} durationInFrames={1} fps={30} width={2400} height={1150} />
+      <Composition id="PratinjauLubangNasi" component={PratinjauLubangNasi} durationInFrames={PRATINJAU_LN_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="Ember" component={Ember} durationInFrames={TOTAL_FRAMES_EMBER} fps={30} width={1080} height={1920} defaultProps={{ withAudio: false }} />
       <Composition id="SheetEmberKarakter" component={SheetEmberKarakter} durationInFrames={1} fps={30} width={2000} height={1150} />
       <Composition id="SheetEmberEkspresi" component={SheetEmberEkspresi} durationInFrames={1} fps={30} width={2000} height={1150} />
