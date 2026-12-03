@@ -898,8 +898,11 @@ const FlightHud: React.FC<{ realF: number }> = ({ realF }) => {
           LONDON
           <div style={{ position: "absolute", left: -10, top: 42, height: 12, width: `${108 * strike}%`, background: "#e23b2e", transform: "rotate(-5deg)" }} />
         </div>
-        <div style={{ fontFamily: "Anton, Impact, sans-serif", fontSize: 90, color: "#ffd35a", opacity: dest, transform: `scale(${0.85 + 0.15 * dest})`, marginTop: 4 }}>
-          ➔ LOS ANGELES
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 18, fontFamily: "Anton, Impact, sans-serif", fontSize: 88, color: "#ffd35a", opacity: dest, transform: `scale(${0.85 + 0.15 * dest})`, marginTop: 6 }}>
+          <svg width="64" height="54" viewBox="0 0 64 54" fill="none" style={{ flexShrink: 0 }}>
+            <path d="M4 27H54M34 9L54 27L34 45" stroke="#ffd35a" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          <span>LOS ANGELES</span>
         </div>
       </div>
     </div>
