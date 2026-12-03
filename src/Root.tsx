@@ -109,10 +109,13 @@ import { SheetEmberKarakter, SheetEmberEkspresi, SheetEmberAdegan } from "./Shee
 import { Ember, TOTAL_FRAMES_EMBER } from "./Ember";
 import { SheetPemeranLubangNasi } from "./SheetLubangNasi";
 import { PratinjauLubangNasi, PRATINJAU_LN_FRAMES } from "./PreviewLubangNasi";
+import { LubangNasi, LUBANG_NASI_FRAMES, PratinjauLubangNasiVideo, LUBANG_NASI_PICKS } from "./LubangNasi";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition id="LubangNasi" component={LubangNasi} durationInFrames={LUBANG_NASI_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
+      <Composition id="PratinjauLubangNasiVideo" component={PratinjauLubangNasiVideo} durationInFrames={LUBANG_NASI_PICKS.length} fps={30} width={1080} height={1920} />
       <Composition id="SheetPemeranLubangNasi" component={SheetPemeranLubangNasi} durationInFrames={1} fps={30} width={2400} height={1150} />
       <Composition id="PratinjauLubangNasi" component={PratinjauLubangNasi} durationInFrames={PRATINJAU_LN_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="Ember" component={Ember} durationInFrames={TOTAL_FRAMES_EMBER} fps={30} width={1080} height={1920} defaultProps={{ withAudio: false }} />
