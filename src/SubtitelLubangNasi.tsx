@@ -17,8 +17,8 @@ export const SUBTITEL_JUDUL_LUBANG_NASI = "KABUR LEWAT LUBANG 15 CM";
 export const SubtitelLubangNasi: React.FC = () => {
   const f = useCurrentFrame();
   const cur = WORDS.find((x) => f >= x.a && f < x.b);
-  const titleOp = interpolate(f, [0, 6, 98, 114], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const titleY = interpolate(f, [0, 10], [22, 0], { extrapolateRight: "clamp" });
+  const titleOp = interpolate(f, [0, 5, 74, 88], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const titleY = interpolate(f, [0, 8], [22, 0], { extrapolateRight: "clamp" });
   const pop = cur ? interpolate(f - cur.a, [0, 3, 6], [0.84, 1.08, 1], { extrapolateRight: "clamp" }) : 1;
 
   return (

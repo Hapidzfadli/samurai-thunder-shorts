@@ -1,84 +1,84 @@
 {
  "fps": 30,
- "total": 3216,
+ "total": 2514,
  "scenes": {
   "s01_hook": {
    "from": 0,
-   "to": 202,
+   "to": 158,
    "t0": 0.0,
-   "t1": 6.74
+   "t1": 5.267
   },
   "s02_profil": {
-   "from": 202,
-   "to": 412,
-   "t0": 6.74,
-   "t1": 13.73
+   "from": 158,
+   "to": 322,
+   "t0": 5.267,
+   "t1": 10.733
   },
   "s03_salep": {
-   "from": 412,
-   "to": 720,
-   "t0": 13.73,
-   "t1": 23.99
+   "from": 322,
+   "to": 562,
+   "t0": 10.733,
+   "t1": 18.733
   },
   "s04_tidur": {
-   "from": 720,
-   "to": 900,
-   "t0": 23.99,
-   "t1": 29.99
+   "from": 562,
+   "to": 703,
+   "t0": 18.733,
+   "t1": 23.433
   },
   "s05_umpan": {
-   "from": 900,
-   "to": 1123,
-   "t0": 29.99,
-   "t1": 37.42
+   "from": 703,
+   "to": 877,
+   "t0": 23.433,
+   "t1": 29.233
   },
   "s06_merayap": {
-   "from": 1123,
-   "to": 1312,
-   "t0": 37.42,
-   "t1": 43.72
+   "from": 877,
+   "to": 1025,
+   "t0": 29.233,
+   "t1": 34.167
   },
   "s07_lolos": {
-   "from": 1312,
-   "to": 1550,
-   "t0": 43.72,
-   "t1": 51.66
+   "from": 1025,
+   "to": 1211,
+   "t0": 34.167,
+   "t1": 40.367
   },
   "s08_jinjit": {
-   "from": 1550,
-   "to": 1778,
-   "t0": 51.66,
-   "t1": 59.27
+   "from": 1211,
+   "to": 1389,
+   "t0": 40.367,
+   "t1": 46.3
   },
   "s09_geger": {
-   "from": 1778,
-   "to": 2021,
-   "t0": 59.27,
-   "t1": 67.381
+   "from": 1389,
+   "to": 1579,
+   "t0": 46.3,
+   "t1": 52.633
   },
   "s10_buru": {
-   "from": 2021,
-   "to": 2200,
-   "t0": 67.381,
-   "t1": 73.321
+   "from": 1579,
+   "to": 1719,
+   "t0": 52.633,
+   "t1": 57.3
   },
   "s11_ramen": {
-   "from": 2200,
-   "to": 2538,
-   "t0": 73.321,
-   "t1": 84.591
+   "from": 1719,
+   "to": 1983,
+   "t0": 57.3,
+   "t1": 66.1
   },
   "s12_atap": {
-   "from": 2538,
-   "to": 2839,
-   "t0": 84.591,
-   "t1": 94.641
+   "from": 1983,
+   "to": 2218,
+   "t0": 66.1,
+   "t1": 73.933
   },
   "s13_epilog": {
-   "from": 2839,
-   "to": 3204,
-   "t0": 94.641,
-   "t1": 106.791
+   "from": 2218,
+   "to": 2506,
+   "t0": 73.933,
+   "t1": 83.533
   }
  },
  "lines": [
@@ -88,97 +88,97 @@
    "voice": "dodi",
    "text": "Pria ini kabur dari sel polisi... lewat lubang nasi setinggi lima belas sentimeter, dalam tiga puluh empat detik.",
    "from": 2,
-   "to": 189,
+   "to": 148,
    "words": [
     {
      "w": "Pria",
      "from": 2,
-     "to": 7
+     "to": 5
     },
     {
      "w": "ini",
-     "from": 7,
-     "to": 10
+     "from": 5,
+     "to": 8
     },
     {
      "w": "kabur",
-     "from": 10,
-     "to": 16
+     "from": 8,
+     "to": 12
     },
     {
      "w": "dari",
-     "from": 16,
-     "to": 22
+     "from": 12,
+     "to": 17
     },
     {
      "w": "sel",
-     "from": 22,
-     "to": 26
+     "from": 17,
+     "to": 20
     },
     {
      "w": "polisi...",
+     "from": 20,
+     "to": 26
+    },
+    {
+     "w": "lewat",
      "from": 26,
      "to": 33
     },
     {
-     "w": "lewat",
-     "from": 33,
-     "to": 42
-    },
-    {
      "w": "lubang",
-     "from": 42,
-     "to": 56
+     "from": 33,
+     "to": 44
     },
     {
      "w": "nasi",
-     "from": 56,
-     "to": 65
+     "from": 44,
+     "to": 51
     },
     {
      "w": "setinggi",
-     "from": 65,
-     "to": 79
+     "from": 51,
+     "to": 62
     },
     {
      "w": "lima",
-     "from": 79,
-     "to": 84
+     "from": 62,
+     "to": 66
     },
     {
      "w": "belas",
-     "from": 84,
-     "to": 92
+     "from": 66,
+     "to": 72
     },
     {
      "w": "sentimeter,",
-     "from": 92,
-     "to": 102
+     "from": 72,
+     "to": 80
     },
     {
      "w": "dalam",
-     "from": 102,
-     "to": 118
+     "from": 80,
+     "to": 92
     },
     {
      "w": "tiga",
-     "from": 118,
-     "to": 137
+     "from": 92,
+     "to": 107
     },
     {
      "w": "puluh",
-     "from": 137,
-     "to": 151
+     "from": 107,
+     "to": 118
     },
     {
      "w": "empat",
-     "from": 151,
-     "to": 174
+     "from": 118,
+     "to": 136
     },
     {
      "w": "detik.",
-     "from": 174,
-     "to": 186
+     "from": 136,
+     "to": 145
     }
    ]
   },
@@ -187,93 +187,93 @@
    "idx": 0,
    "voice": "dodi",
    "text": "Namanya Choi Gap-bok. Usia lima puluh tahun, bertubuh mungil, tapi sudah dua puluh tiga tahun berlatih yoga.",
-   "from": 211,
-   "to": 398,
+   "from": 165,
+   "to": 311,
    "words": [
     {
      "w": "Namanya",
-     "from": 211,
-     "to": 224
+     "from": 165,
+     "to": 175
     },
     {
      "w": "Choi",
-     "from": 224,
-     "to": 235
+     "from": 175,
+     "to": 184
     },
     {
      "w": "Gap-bok.",
-     "from": 235,
-     "to": 249
+     "from": 184,
+     "to": 195
     },
     {
      "w": "Usia",
-     "from": 249,
-     "to": 262
+     "from": 195,
+     "to": 205
     },
     {
      "w": "lima",
-     "from": 262,
-     "to": 271
+     "from": 205,
+     "to": 212
     },
     {
      "w": "puluh",
-     "from": 271,
-     "to": 287
+     "from": 212,
+     "to": 224
     },
     {
      "w": "tahun,",
-     "from": 287,
-     "to": 295
+     "from": 224,
+     "to": 230
     },
     {
      "w": "bertubuh",
-     "from": 295,
-     "to": 310
+     "from": 230,
+     "to": 242
     },
     {
      "w": "mungil,",
-     "from": 310,
-     "to": 320
+     "from": 242,
+     "to": 250
     },
     {
      "w": "tapi",
-     "from": 320,
-     "to": 327
+     "from": 250,
+     "to": 255
     },
     {
      "w": "sudah",
-     "from": 327,
-     "to": 336
+     "from": 255,
+     "to": 262
     },
     {
      "w": "dua",
-     "from": 336,
-     "to": 339
+     "from": 262,
+     "to": 265
     },
     {
      "w": "puluh",
-     "from": 339,
-     "to": 356
+     "from": 265,
+     "to": 278
     },
     {
      "w": "tiga",
-     "from": 356,
-     "to": 365
+     "from": 278,
+     "to": 285
     },
     {
      "w": "tahun",
-     "from": 365,
-     "to": 374
+     "from": 285,
+     "to": 292
     },
     {
      "w": "berlatih",
-     "from": 374,
-     "to": 387
+     "from": 292,
+     "to": 302
     },
     {
      "w": "yoga.",
-     "from": 387,
-     "to": 392
+     "from": 302,
+     "to": 306
     }
    ]
   },
@@ -282,68 +282,68 @@
    "idx": 0,
    "voice": "dodi",
    "text": "Malam sebelum kabur, dia pura-pura kulitnya gatal dan minta salep ke petugas.",
-   "from": 422,
-   "to": 562,
+   "from": 330,
+   "to": 439,
    "words": [
     {
      "w": "Malam",
-     "from": 422,
-     "to": 432
+     "from": 330,
+     "to": 338
     },
     {
      "w": "sebelum",
-     "from": 432,
-     "to": 441
+     "from": 338,
+     "to": 345
     },
     {
      "w": "kabur,",
-     "from": 441,
-     "to": 457
+     "from": 345,
+     "to": 357
     },
     {
      "w": "dia",
-     "from": 457,
-     "to": 461
+     "from": 357,
+     "to": 360
     },
     {
      "w": "pura-pura",
-     "from": 461,
-     "to": 480
+     "from": 360,
+     "to": 375
     },
     {
      "w": "kulitnya",
-     "from": 480,
-     "to": 493
+     "from": 375,
+     "to": 385
     },
     {
      "w": "gatal",
-     "from": 493,
-     "to": 507
+     "from": 385,
+     "to": 396
     },
     {
      "w": "dan",
-     "from": 507,
-     "to": 517
+     "from": 396,
+     "to": 404
     },
     {
      "w": "minta",
-     "from": 517,
-     "to": 526
+     "from": 404,
+     "to": 411
     },
     {
      "w": "salep",
-     "from": 526,
-     "to": 538
+     "from": 411,
+     "to": 420
     },
     {
      "w": "ke",
-     "from": 538,
-     "to": 541
+     "from": 420,
+     "to": 423
     },
     {
      "w": "petugas.",
-     "from": 541,
-     "to": 555
+     "from": 423,
+     "to": 434
     }
    ]
   },
@@ -352,48 +352,48 @@
    "idx": 1,
    "voice": "dodi",
    "text": "Pak, kulit saya gatal sekali, boleh minta salep?",
-   "from": 570,
-   "to": 652,
+   "from": 445,
+   "to": 509,
    "words": [
     {
      "w": "Pak,",
-     "from": 570,
-     "to": 574
+     "from": 445,
+     "to": 448
     },
     {
      "w": "kulit",
-     "from": 574,
-     "to": 592
+     "from": 448,
+     "to": 462
     },
     {
      "w": "saya",
-     "from": 592,
-     "to": 596
+     "from": 462,
+     "to": 466
     },
     {
      "w": "gatal",
-     "from": 596,
-     "to": 609
+     "from": 466,
+     "to": 476
     },
     {
      "w": "sekali,",
-     "from": 609,
-     "to": 626
+     "from": 476,
+     "to": 489
     },
     {
      "w": "boleh",
-     "from": 626,
-     "to": 631
+     "from": 489,
+     "to": 493
     },
     {
      "w": "minta",
-     "from": 631,
-     "to": 640
+     "from": 493,
+     "to": 500
     },
     {
      "w": "salep?",
-     "from": 640,
-     "to": 651
+     "from": 500,
+     "to": 509
     }
    ]
   },
@@ -402,23 +402,23 @@
    "idx": 2,
    "voice": "dodi",
    "text": "Nih, oles saja.",
-   "from": 660,
-   "to": 703,
+   "from": 516,
+   "to": 549,
    "words": [
     {
      "w": "Nih,",
-     "from": 660,
-     "to": 667
+     "from": 516,
+     "to": 521
     },
     {
      "w": "oles",
-     "from": 667,
-     "to": 686
+     "from": 521,
+     "to": 536
     },
     {
      "w": "saja.",
-     "from": 686,
-     "to": 694
+     "from": 536,
+     "to": 542
     }
    ]
   },
@@ -427,63 +427,63 @@
    "idx": 0,
    "voice": "dodi",
    "text": "Jam lima subuh, tiga polisi jaga di luar tertidur pulas semua.",
-   "from": 736,
-   "to": 880,
+   "from": 575,
+   "to": 688,
    "words": [
     {
      "w": "Jam",
-     "from": 736,
-     "to": 743
+     "from": 575,
+     "to": 580
     },
     {
      "w": "lima",
-     "from": 743,
-     "to": 768
+     "from": 580,
+     "to": 600
     },
     {
      "w": "subuh,",
-     "from": 768,
-     "to": 796
+     "from": 600,
+     "to": 622
     },
     {
      "w": "tiga",
-     "from": 796,
-     "to": 807
+     "from": 622,
+     "to": 630
     },
     {
      "w": "polisi",
-     "from": 807,
-     "to": 824
+     "from": 630,
+     "to": 644
     },
     {
      "w": "jaga",
-     "from": 824,
-     "to": 834
+     "from": 644,
+     "to": 652
     },
     {
      "w": "di",
-     "from": 834,
-     "to": 838
+     "from": 652,
+     "to": 655
     },
     {
      "w": "luar",
-     "from": 838,
-     "to": 845
+     "from": 655,
+     "to": 660
     },
     {
      "w": "tertidur",
-     "from": 845,
-     "to": 860
+     "from": 660,
+     "to": 672
     },
     {
      "w": "pulas",
-     "from": 860,
-     "to": 869
+     "from": 672,
+     "to": 679
     },
     {
      "w": "semua.",
-     "from": 869,
-     "to": 877
+     "from": 679,
+     "to": 685
     }
    ]
   },
@@ -492,98 +492,98 @@
    "idx": 0,
    "voice": "dodi",
    "text": "Choi menyusun bantal dan selimut jadi umpan di ranjang, lalu melumuri kepala dan bahunya dengan salep sampai licin.",
-   "from": 916,
-   "to": 1099,
+   "from": 716,
+   "to": 859,
    "words": [
     {
      "w": "Choi",
-     "from": 916,
-     "to": 925
+     "from": 716,
+     "to": 723
     },
     {
      "w": "menyusun",
-     "from": 925,
-     "to": 939
+     "from": 723,
+     "to": 734
     },
     {
      "w": "bantal",
-     "from": 939,
-     "to": 950
+     "from": 734,
+     "to": 742
     },
     {
      "w": "dan",
-     "from": 950,
-     "to": 954
+     "from": 742,
+     "to": 745
     },
     {
      "w": "selimut",
-     "from": 954,
-     "to": 967
+     "from": 745,
+     "to": 755
     },
     {
      "w": "jadi",
-     "from": 967,
-     "to": 974
+     "from": 755,
+     "to": 761
     },
     {
      "w": "umpan",
-     "from": 974,
-     "to": 985
+     "from": 761,
+     "to": 770
     },
     {
      "w": "di",
-     "from": 985,
-     "to": 988
+     "from": 770,
+     "to": 772
     },
     {
      "w": "ranjang,",
-     "from": 988,
-     "to": 1006
+     "from": 772,
+     "to": 786
     },
     {
      "w": "lalu",
-     "from": 1006,
-     "to": 1013
+     "from": 786,
+     "to": 791
     },
     {
      "w": "melumuri",
-     "from": 1013,
-     "to": 1025
+     "from": 791,
+     "to": 801
     },
     {
      "w": "kepala",
-     "from": 1025,
-     "to": 1036
+     "from": 801,
+     "to": 809
     },
     {
      "w": "dan",
-     "from": 1036,
-     "to": 1043
+     "from": 809,
+     "to": 815
     },
     {
      "w": "bahunya",
-     "from": 1043,
-     "to": 1056
+     "from": 815,
+     "to": 825
     },
     {
      "w": "dengan",
-     "from": 1056,
-     "to": 1064
+     "from": 825,
+     "to": 831
     },
     {
      "w": "salep",
-     "from": 1064,
-     "to": 1076
+     "from": 831,
+     "to": 841
     },
     {
      "w": "sampai",
-     "from": 1076,
-     "to": 1084
+     "from": 841,
+     "to": 847
     },
     {
      "w": "licin.",
-     "from": 1084,
-     "to": 1094
+     "from": 847,
+     "to": 855
     }
    ]
   },
@@ -592,73 +592,73 @@
    "idx": 0,
    "voice": "dodi",
    "text": "Stopwatch mulai! Pertama, kepala dan bahunya meliuk masuk ke celah lima belas sentimeter.",
-   "from": 1135,
-   "to": 1297,
+   "from": 887,
+   "to": 1013,
    "words": [
     {
      "w": "Stopwatch",
-     "from": 1135,
-     "to": 1151
+     "from": 887,
+     "to": 899
     },
     {
      "w": "mulai!",
-     "from": 1151,
-     "to": 1161
+     "from": 899,
+     "to": 907
     },
     {
      "w": "Pertama,",
-     "from": 1161,
-     "to": 1182
+     "from": 907,
+     "to": 923
     },
     {
      "w": "kepala",
-     "from": 1182,
-     "to": 1197
+     "from": 923,
+     "to": 935
     },
     {
      "w": "dan",
-     "from": 1197,
-     "to": 1202
+     "from": 935,
+     "to": 939
     },
     {
      "w": "bahunya",
-     "from": 1202,
-     "to": 1211
+     "from": 939,
+     "to": 946
     },
     {
      "w": "meliuk",
-     "from": 1211,
-     "to": 1219
+     "from": 946,
+     "to": 952
     },
     {
      "w": "masuk",
-     "from": 1219,
-     "to": 1226
+     "from": 952,
+     "to": 958
     },
     {
      "w": "ke",
-     "from": 1226,
-     "to": 1229
+     "from": 958,
+     "to": 960
     },
     {
      "w": "celah",
-     "from": 1229,
-     "to": 1237
+     "from": 960,
+     "to": 966
     },
     {
      "w": "lima",
-     "from": 1237,
-     "to": 1242
+     "from": 966,
+     "to": 970
     },
     {
      "w": "belas",
-     "from": 1242,
-     "to": 1250
+     "from": 970,
+     "to": 977
     },
     {
      "w": "sentimeter.",
-     "from": 1250,
-     "to": 1284
+     "from": 977,
+     "to": 1003
     }
    ]
   },
@@ -667,103 +667,103 @@
    "idx": 0,
    "voice": "dodi",
    "text": "Di tengah jalan, pinggulnya nyangkut! Tanpa panik, dia lepas celana pendeknya... lalu meluncur lolos di detik tiga puluh empat!",
-   "from": 1318,
-   "to": 1529,
+   "from": 1030,
+   "to": 1195,
    "words": [
     {
      "w": "Di",
-     "from": 1318,
-     "to": 1322
+     "from": 1030,
+     "to": 1033
     },
     {
      "w": "tengah",
-     "from": 1322,
-     "to": 1329
+     "from": 1033,
+     "to": 1038
     },
     {
      "w": "jalan,",
-     "from": 1329,
-     "to": 1336
+     "from": 1038,
+     "to": 1044
     },
     {
      "w": "pinggulnya",
-     "from": 1336,
-     "to": 1351
+     "from": 1044,
+     "to": 1055
     },
     {
      "w": "nyangkut!",
-     "from": 1351,
-     "to": 1364
+     "from": 1055,
+     "to": 1066
     },
     {
      "w": "Tanpa",
-     "from": 1364,
-     "to": 1377
+     "from": 1066,
+     "to": 1076
     },
     {
      "w": "panik,",
-     "from": 1377,
-     "to": 1394
+     "from": 1076,
+     "to": 1089
     },
     {
      "w": "dia",
-     "from": 1394,
-     "to": 1401
+     "from": 1089,
+     "to": 1095
     },
     {
      "w": "lepas",
-     "from": 1401,
-     "to": 1411
+     "from": 1095,
+     "to": 1102
     },
     {
      "w": "celana",
-     "from": 1411,
-     "to": 1422
+     "from": 1102,
+     "to": 1111
     },
     {
      "w": "pendeknya...",
-     "from": 1422,
-     "to": 1435
+     "from": 1111,
+     "to": 1121
     },
     {
      "w": "lalu",
-     "from": 1435,
-     "to": 1442
+     "from": 1121,
+     "to": 1127
     },
     {
      "w": "meluncur",
-     "from": 1442,
-     "to": 1465
+     "from": 1127,
+     "to": 1145
     },
     {
      "w": "lolos",
-     "from": 1465,
-     "to": 1473
+     "from": 1145,
+     "to": 1151
     },
     {
      "w": "di",
-     "from": 1473,
-     "to": 1475
+     "from": 1151,
+     "to": 1152
     },
     {
      "w": "detik",
-     "from": 1475,
-     "to": 1483
+     "from": 1152,
+     "to": 1159
     },
     {
      "w": "tiga",
-     "from": 1483,
-     "to": 1490
+     "from": 1159,
+     "to": 1164
     },
     {
      "w": "puluh",
-     "from": 1490,
-     "to": 1499
+     "from": 1164,
+     "to": 1171
     },
     {
      "w": "empat!",
-     "from": 1499,
-     "to": 1516
+     "from": 1171,
+     "to": 1184
     }
    ]
   },
@@ -772,93 +772,93 @@
    "idx": 0,
    "voice": "dodi",
    "text": "Dia bahkan sempat berjinjit pelan lewat tepat di depan tiga polisi yang mendengkur, lalu kabur menembus jendela.",
-   "from": 1563,
-   "to": 1760,
+   "from": 1221,
+   "to": 1375,
    "words": [
     {
      "w": "Dia",
-     "from": 1563,
-     "to": 1570
+     "from": 1221,
+     "to": 1227
     },
     {
      "w": "bahkan",
-     "from": 1570,
-     "to": 1587
+     "from": 1227,
+     "to": 1240
     },
     {
      "w": "sempat",
-     "from": 1587,
-     "to": 1598
+     "from": 1240,
+     "to": 1248
     },
     {
      "w": "berjinjit",
-     "from": 1598,
-     "to": 1613
+     "from": 1248,
+     "to": 1260
     },
     {
      "w": "pelan",
-     "from": 1613,
-     "to": 1623
+     "from": 1260,
+     "to": 1268
     },
     {
      "w": "lewat",
-     "from": 1623,
-     "to": 1639
+     "from": 1268,
+     "to": 1280
     },
     {
      "w": "tepat",
-     "from": 1639,
-     "to": 1650
+     "from": 1280,
+     "to": 1289
     },
     {
      "w": "di",
-     "from": 1650,
-     "to": 1658
+     "from": 1289,
+     "to": 1295
     },
     {
      "w": "depan",
-     "from": 1658,
-     "to": 1668
+     "from": 1295,
+     "to": 1303
     },
     {
      "w": "tiga",
-     "from": 1668,
-     "to": 1676
+     "from": 1303,
+     "to": 1309
     },
     {
      "w": "polisi",
-     "from": 1676,
-     "to": 1689
+     "from": 1309,
+     "to": 1320
     },
     {
      "w": "yang",
-     "from": 1689,
-     "to": 1693
+     "from": 1320,
+     "to": 1323
     },
     {
      "w": "mendengkur,",
-     "from": 1693,
-     "to": 1709
+     "from": 1323,
+     "to": 1335
     },
     {
      "w": "lalu",
-     "from": 1709,
-     "to": 1723
+     "from": 1335,
+     "to": 1346
     },
     {
      "w": "kabur",
-     "from": 1723,
-     "to": 1733
+     "from": 1346,
+     "to": 1354
     },
     {
      "w": "menembus",
-     "from": 1733,
-     "to": 1745
+     "from": 1354,
+     "to": 1363
     },
     {
      "w": "jendela.",
-     "from": 1745,
-     "to": 1756
+     "from": 1363,
+     "to": 1372
     }
    ]
   },
@@ -867,43 +867,43 @@
    "idx": 0,
    "voice": "dodi",
    "text": "Hei, bangun! Lho... kok isinya cuma bantal?!",
-   "from": 1793,
-   "to": 1937,
+   "from": 1401,
+   "to": 1513,
    "words": [
     {
      "w": "Hei,",
-     "from": 1793,
-     "to": 1818
+     "from": 1401,
+     "to": 1420
     },
     {
      "w": "bangun!",
-     "from": 1818,
-     "to": 1859
+     "from": 1420,
+     "to": 1452
     },
     {
      "w": "Lho...",
-     "from": 1859,
-     "to": 1882
+     "from": 1452,
+     "to": 1470
     },
     {
      "w": "kok",
-     "from": 1882,
-     "to": 1894
+     "from": 1470,
+     "to": 1480
     },
     {
      "w": "isinya",
-     "from": 1894,
-     "to": 1906
+     "from": 1480,
+     "to": 1489
     },
     {
      "w": "cuma",
-     "from": 1906,
-     "to": 1913
+     "from": 1489,
+     "to": 1495
     },
     {
      "w": "bantal?!",
-     "from": 1913,
-     "to": 1932
+     "from": 1495,
+     "to": 1509
     }
    ]
   },
@@ -912,23 +912,23 @@
    "idx": 1,
    "voice": "ara",
    "text": "Pak! Tahanannya hilang!",
-   "from": 1945,
-   "to": 2002,
+   "from": 1520,
+   "to": 1564,
    "words": [
     {
      "w": "Pak!",
-     "from": 1945,
-     "to": 1970
+     "from": 1520,
+     "to": 1539
     },
     {
      "w": "Tahanannya",
-     "from": 1970,
-     "to": 1987
+     "from": 1539,
+     "to": 1552
     },
     {
      "w": "hilang!",
-     "from": 1987,
-     "to": 1998
+     "from": 1552,
+     "to": 1561
     }
    ]
   },
@@ -937,73 +937,73 @@
    "idx": 0,
    "voice": "dodi",
    "text": "Empat ratus polisi dan helikopter langsung dikerahkan menyisir pegunungan Miryang selama enam hari.",
-   "from": 2038,
-   "to": 2177,
+   "from": 1592,
+   "to": 1701,
    "words": [
     {
      "w": "Empat",
-     "from": 2038,
-     "to": 2051
+     "from": 1592,
+     "to": 1602
     },
     {
      "w": "ratus",
-     "from": 2051,
-     "to": 2065
+     "from": 1602,
+     "to": 1613
     },
     {
      "w": "polisi",
-     "from": 2065,
-     "to": 2075
+     "from": 1613,
+     "to": 1621
     },
     {
      "w": "dan",
-     "from": 2075,
-     "to": 2079
+     "from": 1621,
+     "to": 1624
     },
     {
      "w": "helikopter",
-     "from": 2079,
-     "to": 2092
+     "from": 1624,
+     "to": 1634
     },
     {
      "w": "langsung",
-     "from": 2092,
-     "to": 2101
+     "from": 1634,
+     "to": 1641
     },
     {
      "w": "dikerahkan",
-     "from": 2101,
-     "to": 2114
+     "from": 1641,
+     "to": 1652
     },
     {
      "w": "menyisir",
-     "from": 2114,
-     "to": 2123
+     "from": 1652,
+     "to": 1659
     },
     {
      "w": "pegunungan",
-     "from": 2123,
-     "to": 2136
+     "from": 1659,
+     "to": 1669
     },
     {
      "w": "Miryang",
-     "from": 2136,
-     "to": 2144
+     "from": 1669,
+     "to": 1675
     },
     {
      "w": "selama",
-     "from": 2144,
-     "to": 2153
+     "from": 1675,
+     "to": 1682
     },
     {
      "w": "enam",
-     "from": 2153,
-     "to": 2165
+     "from": 1682,
+     "to": 1691
     },
     {
      "w": "hari.",
-     "from": 2165,
-     "to": 2171
+     "from": 1691,
+     "to": 1696
     }
    ]
   },
@@ -1012,108 +1012,108 @@
    "idx": 0,
    "voice": "dodi",
    "text": "Tapi buronan ini malah santai mampir ke gubuk petani, memasak dua bungkus ramen, lalu meninggalkan surat maaf di robekan kalender.",
-   "from": 2216,
-   "to": 2436,
+   "from": 1731,
+   "to": 1903,
    "words": [
     {
      "w": "Tapi",
-     "from": 2216,
-     "to": 2223
+     "from": 1731,
+     "to": 1737
     },
     {
      "w": "buronan",
-     "from": 2223,
-     "to": 2237
+     "from": 1737,
+     "to": 1748
     },
     {
      "w": "ini",
-     "from": 2237,
-     "to": 2243
+     "from": 1748,
+     "to": 1752
     },
     {
      "w": "malah",
-     "from": 2243,
-     "to": 2253
+     "from": 1752,
+     "to": 1760
     },
     {
      "w": "santai",
-     "from": 2253,
-     "to": 2261
+     "from": 1760,
+     "to": 1766
     },
     {
      "w": "mampir",
-     "from": 2261,
-     "to": 2273
+     "from": 1766,
+     "to": 1776
     },
     {
      "w": "ke",
-     "from": 2273,
-     "to": 2277
+     "from": 1776,
+     "to": 1779
     },
     {
      "w": "gubuk",
-     "from": 2277,
-     "to": 2285
+     "from": 1779,
+     "to": 1785
     },
     {
      "w": "petani,",
-     "from": 2285,
-     "to": 2306
+     "from": 1785,
+     "to": 1802
     },
     {
      "w": "memasak",
-     "from": 2306,
-     "to": 2318
+     "from": 1802,
+     "to": 1811
     },
     {
      "w": "dua",
-     "from": 2318,
-     "to": 2322
+     "from": 1811,
+     "to": 1814
     },
     {
      "w": "bungkus",
-     "from": 2322,
-     "to": 2333
+     "from": 1814,
+     "to": 1823
     },
     {
      "w": "ramen,",
-     "from": 2333,
-     "to": 2355
+     "from": 1823,
+     "to": 1840
     },
     {
      "w": "lalu",
-     "from": 2355,
-     "to": 2361
+     "from": 1840,
+     "to": 1845
     },
     {
      "w": "meninggalkan",
-     "from": 2361,
-     "to": 2377
+     "from": 1845,
+     "to": 1857
     },
     {
      "w": "surat",
-     "from": 2377,
-     "to": 2387
+     "from": 1857,
+     "to": 1865
     },
     {
      "w": "maaf",
-     "from": 2387,
-     "to": 2397
+     "from": 1865,
+     "to": 1873
     },
     {
      "w": "di",
-     "from": 2397,
-     "to": 2400
+     "from": 1873,
+     "to": 1875
     },
     {
      "w": "robekan",
-     "from": 2400,
-     "to": 2415
+     "from": 1875,
+     "to": 1887
     },
     {
      "w": "kalender.",
-     "from": 2415,
-     "to": 2428
+     "from": 1887,
+     "to": 1897
     }
    ]
   },
@@ -1122,38 +1122,38 @@
    "idx": 1,
    "voice": "dodi",
    "text": "Maafkan saya, Pak. Saya cuma difitnah.",
-   "from": 2445,
-   "to": 2517,
+   "from": 1910,
+   "to": 1966,
    "words": [
     {
      "w": "Maafkan",
-     "from": 2445,
-     "to": 2456
+     "from": 1910,
+     "to": 1919
     },
     {
      "w": "saya,",
-     "from": 2456,
-     "to": 2461
+     "from": 1919,
+     "to": 1923
     },
     {
      "w": "Pak.",
-     "from": 2461,
-     "to": 2479
+     "from": 1923,
+     "to": 1937
     },
     {
      "w": "Saya",
-     "from": 2479,
-     "to": 2494
+     "from": 1937,
+     "to": 1948
     },
     {
      "w": "cuma",
-     "from": 2494,
-     "to": 2499
+     "from": 1948,
+     "to": 1952
     },
     {
      "w": "difitnah.",
-     "from": 2499,
-     "to": 2513
+     "from": 1952,
+     "to": 1963
     }
    ]
   },
@@ -1162,88 +1162,88 @@
    "idx": 0,
    "voice": "dodi",
    "text": "Hari keenam, pelariannya tamat. Polisi menemukannya bersembunyi di dalam kardus di balik dispenser air atap apartemen.",
-   "from": 2554,
-   "to": 2756,
+   "from": 1995,
+   "to": 2153,
    "words": [
     {
      "w": "Hari",
-     "from": 2554,
-     "to": 2561
+     "from": 1995,
+     "to": 2001
     },
     {
      "w": "keenam,",
-     "from": 2561,
-     "to": 2581
+     "from": 2001,
+     "to": 2016
     },
     {
      "w": "pelariannya",
-     "from": 2581,
-     "to": 2596
+     "from": 2016,
+     "to": 2028
     },
     {
      "w": "tamat.",
-     "from": 2596,
-     "to": 2613
+     "from": 2028,
+     "to": 2041
     },
     {
      "w": "Polisi",
-     "from": 2613,
-     "to": 2624
+     "from": 2041,
+     "to": 2050
     },
     {
      "w": "menemukannya",
-     "from": 2624,
-     "to": 2642
+     "from": 2050,
+     "to": 2064
     },
     {
      "w": "bersembunyi",
-     "from": 2642,
-     "to": 2662
+     "from": 2064,
+     "to": 2080
     },
     {
      "w": "di",
-     "from": 2662,
-     "to": 2666
+     "from": 2080,
+     "to": 2083
     },
     {
      "w": "dalam",
-     "from": 2666,
-     "to": 2672
+     "from": 2083,
+     "to": 2088
     },
     {
      "w": "kardus",
-     "from": 2672,
-     "to": 2687
+     "from": 2088,
+     "to": 2099
     },
     {
      "w": "di",
-     "from": 2687,
-     "to": 2691
+     "from": 2099,
+     "to": 2102
     },
     {
      "w": "balik",
-     "from": 2691,
-     "to": 2700
+     "from": 2102,
+     "to": 2109
     },
     {
      "w": "dispenser",
-     "from": 2700,
-     "to": 2715
+     "from": 2109,
+     "to": 2121
     },
     {
      "w": "air",
-     "from": 2715,
-     "to": 2722
+     "from": 2121,
+     "to": 2127
     },
     {
      "w": "atap",
-     "from": 2722,
-     "to": 2735
+     "from": 2127,
+     "to": 2137
     },
     {
      "w": "apartemen.",
-     "from": 2735,
-     "to": 2749
+     "from": 2137,
+     "to": 2148
     }
    ]
   },
@@ -1252,28 +1252,28 @@
    "idx": 1,
    "voice": "dodi",
    "text": "Angkat tangan! Jangan bergerak!",
-   "from": 2763,
-   "to": 2820,
+   "from": 2159,
+   "to": 2203,
    "words": [
     {
      "w": "Angkat",
-     "from": 2763,
-     "to": 2774
+     "from": 2159,
+     "to": 2167
     },
     {
      "w": "tangan!",
-     "from": 2774,
-     "to": 2791
+     "from": 2167,
+     "to": 2180
     },
     {
      "w": "Jangan",
-     "from": 2791,
-     "to": 2797
+     "from": 2180,
+     "to": 2185
     },
     {
      "w": "bergerak!",
-     "from": 2797,
-     "to": 2815
+     "from": 2185,
+     "to": 2199
     }
    ]
   },
@@ -1282,83 +1282,83 @@
    "idx": 0,
    "voice": "dodi",
    "text": "Setelah tertangkap, Choi dipindah ke sel khusus tanpa jeruji dengan lubang nasi cuma sebelas sentimeter.",
-   "from": 2856,
-   "to": 3033,
+   "from": 2231,
+   "to": 2370,
    "words": [
     {
      "w": "Setelah",
-     "from": 2856,
-     "to": 2865
+     "from": 2231,
+     "to": 2238
     },
     {
      "w": "tertangkap,",
-     "from": 2865,
-     "to": 2877
+     "from": 2238,
+     "to": 2248
     },
     {
      "w": "Choi",
-     "from": 2877,
-     "to": 2889
+     "from": 2248,
+     "to": 2257
     },
     {
      "w": "dipindah",
-     "from": 2889,
-     "to": 2900
+     "from": 2257,
+     "to": 2266
     },
     {
      "w": "ke",
-     "from": 2900,
-     "to": 2903
+     "from": 2266,
+     "to": 2268
     },
     {
      "w": "sel",
-     "from": 2903,
-     "to": 2907
+     "from": 2268,
+     "to": 2271
     },
     {
      "w": "khusus",
-     "from": 2907,
-     "to": 2916
+     "from": 2271,
+     "to": 2278
     },
     {
      "w": "tanpa",
-     "from": 2916,
-     "to": 2926
+     "from": 2278,
+     "to": 2286
     },
     {
      "w": "jeruji",
-     "from": 2926,
-     "to": 2937
+     "from": 2286,
+     "to": 2295
     },
     {
      "w": "dengan",
-     "from": 2937,
-     "to": 2948
+     "from": 2295,
+     "to": 2303
     },
     {
      "w": "lubang",
-     "from": 2948,
-     "to": 2957
+     "from": 2303,
+     "to": 2310
     },
     {
      "w": "nasi",
-     "from": 2957,
-     "to": 2961
+     "from": 2310,
+     "to": 2313
     },
     {
      "w": "cuma",
-     "from": 2961,
-     "to": 2968
+     "from": 2313,
+     "to": 2319
     },
     {
      "w": "sebelas",
-     "from": 2968,
-     "to": 2982
+     "from": 2319,
+     "to": 2330
     },
     {
      "w": "sentimeter.",
-     "from": 2982,
-     "to": 3020
+     "from": 2330,
+     "to": 2359
     }
    ]
   },
@@ -1367,68 +1367,68 @@
    "idx": 1,
    "voice": "dodi",
    "text": "Dan kali ini, tak ada satu pun polisi yang berani ketiduran lagi.",
-   "from": 3043,
-   "to": 3177,
+   "from": 2377,
+   "to": 2482,
    "words": [
     {
      "w": "Dan",
-     "from": 3043,
-     "to": 3051
+     "from": 2377,
+     "to": 2384
     },
     {
      "w": "kali",
-     "from": 3051,
-     "to": 3060
+     "from": 2384,
+     "to": 2391
     },
     {
      "w": "ini,",
-     "from": 3060,
-     "to": 3082
+     "from": 2391,
+     "to": 2408
     },
     {
      "w": "tak",
-     "from": 3082,
-     "to": 3090
+     "from": 2408,
+     "to": 2414
     },
     {
      "w": "ada",
-     "from": 3090,
-     "to": 3096
+     "from": 2414,
+     "to": 2419
     },
     {
      "w": "satu",
-     "from": 3096,
-     "to": 3108
+     "from": 2419,
+     "to": 2428
     },
     {
      "w": "pun",
-     "from": 3108,
-     "to": 3116
+     "from": 2428,
+     "to": 2434
     },
     {
      "w": "polisi",
-     "from": 3116,
-     "to": 3130
+     "from": 2434,
+     "to": 2445
     },
     {
      "w": "yang",
-     "from": 3130,
-     "to": 3134
+     "from": 2445,
+     "to": 2448
     },
     {
      "w": "berani",
-     "from": 3134,
-     "to": 3146
+     "from": 2448,
+     "to": 2458
     },
     {
      "w": "ketiduran",
-     "from": 3146,
-     "to": 3161
+     "from": 2458,
+     "to": 2470
     },
     {
      "w": "lagi.",
-     "from": 3161,
-     "to": 3170
+     "from": 2470,
+     "to": 2477
     }
    ]
   }
