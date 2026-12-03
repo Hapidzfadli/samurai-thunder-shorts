@@ -120,7 +120,21 @@ function loadWorldGlb(): Promise<THREE.Group> {
   return cachedGlbPromise;
 }
 
-const BlenderWorldMesh: React.FC<{ hideFrontDoor: boolean; hideMiryangHills: boolean }> = ({ hideFrontDoor, hideMiryangHills }) => {
+const isFrontDoorLeaf = (n: string) =>
+  n.startsWith("FrontBar_") ||
+  n.startsWith("FrontSlot_") ||
+  n === "FrontDoor_BotL" ||
+  n === "FrontDoor_BotR" ||
+  n === "FrontDoor_Sill" ||
+  n === "FrontDoor_AboveSlot" ||
+  n === "FrontDoor_Crossbar" ||
+  n === "FrontDoor_Lock";
+
+const BlenderWorldMesh: React.FC<{ hideFrontDoor: boolean; frontDoorOpen: number; hideMiryangHills: boolean }> = ({
+  hideFrontDoor,
+  frontDoorOpen,
+  hideMiryangHills,
+}) => {
   const { invalidate, advance } = useThree();
   const [scene, setScene] = useState<THREE.Group | null>(null);
   const [h] = useState(() => delayRender("load lubang_nasi_world.glb"));
@@ -155,12 +169,25 @@ const BlenderWorldMesh: React.FC<{ hideFrontDoor: boolean; hideMiryangHills: boo
     };
   }, [scene, h, invalidate, advance]);
 
-  const inst = useMemo(() => (scene ? scene.clone(true) : null), [scene]);
+  const inst = useMemo(() => {
+    if (!scene) return null;
+    const cloned = scene.clone(true);
+    cloned.traverse((o) => {
+      o.userData.baseX = o.position.x;
+      o.userData.baseZ = o.position.z;
+    });
+    return cloned;
+  }, [scene]);
+
   if (inst) {
     inst.traverse((o) => {
       const n = o.name;
       if (n.startsWith("FrontCell_") || n.startsWith("FrontDoor_") || n.startsWith("FrontSlot_") || n.startsWith("FrontBar_")) {
         o.visible = !hideFrontDoor;
+        if (isFrontDoorLeaf(n) && typeof o.userData.baseX === "number") {
+          o.position.x = (o.userData.baseX as number) + frontDoorOpen * 1.44;
+          o.position.z = (o.userData.baseZ as number) + (frontDoorOpen > 0.01 ? 0.06 : 0);
+        }
       } else if (n.startsWith("Hill_") || n.startsWith("Pine_")) {
         o.visible = !hideMiryangHills;
       }
@@ -224,11 +251,11 @@ const ActorsDaegu: React.FC<{ f: number; cam: Cam; act: boolean }> = ({ f, cam, 
   const pJin = prog(f, "s08_jinjit");
   const pGeg = prog(f, "s09_geger");
 
-  // Status bantal & selimut di ranjang Sel 04 (benar-benar ditaruh tangan Choi di s05_umpan!)
+  // Status bantal & selimut di ranjang Sel 04 (ditaruh tangan Choi di s05_umpan, disingkap & diangkat Polisi 1 di s09_geger!)
   const hasPil1 = sUmpan ? pUmpan >= 0.21 : f >= SCENES.s05_umpan.to;
-  const hasPil2 = sUmpan ? pUmpan >= 0.37 : f >= SCENES.s05_umpan.to;
+  const hasPil2 = sUmpan ? pUmpan >= 0.37 : sGeger ? pGeg < 0.45 : f >= SCENES.s05_umpan.to;
   const blanketCover = sUmpan ? e01((pUmpan - 0.38) / 0.12) : f >= SCENES.s05_umpan.to ? 1 : 0;
-  const blanketPulled = sGeger ? e01((pGeg - 0.14) / 0.22) : 0;
+  const blanketPulled = sGeger ? e01((pGeg - 0.30) / 0.13) : 0;
 
   // --- 3 Polisi Tidur di Pos Jaga (terlihat menerus saat kamera lewat lorong!)
   const showSleepingGuards = !sGeger && f >= SCENES.s03_salep.to - 12;
@@ -539,29 +566,124 @@ const ActorsDaegu: React.FC<{ f: number; cam: Cam; act: boolean }> = ({ f, cam, 
   }
 
   // =========================================================================
-  // 7. PAGI GEGER DI SEL 04 YANG SAMA!
+  // 7. PAGI GEGER DI SEL 04 — 5 BEAT DRAMATIS:
+  //    0.00..0.24: Polisi 1 jalan dari luar koridor & MENGGESER BUKA PINTU SEL 04!
+  //    0.24..0.43: Berjalan masuk ke tepi kasur -> membungkuk & MENYINGKAP SELIMUT!
+  //    0.43..0.57: Membungkuk lalu MENGANGKAT BANTAL 2 TINGGI-TINGGI di tangannya!
+  //    0.57..0.78: MOTION KAGET DRAMATIS (lompat + squash-stretch + bantal terlempar + sirine merah)!
+  //    0.64..1.00: Polisi 3 berlari masuk ikut kaget & panik!
   // =========================================================================
-  const p1In = e01(pGeg / 0.16);
-  const p3In = e01((pGeg - 0.30) / 0.24);
   const t1 = talkAt("s09_geger", 0, f);
   const t3 = talkAt("s09_geger", 1, f);
-  const flash = 0.5 + 0.5 * Math.sin(f * 0.65);
+  const sirenOn = pGeg >= 0.57;
+  const flash = sirenOn ? 0.5 + 0.5 * Math.sin(f * 0.85) : 0;
 
-  const gPol1X = lerp(0.95, -1.35, p1In);
-  const gPol1: RetroParams = {
-    ...POL1, ...(p1In < 0.96 ? walkSide(phaseOf(0.95 - gPol1X, 1.82)) : BASE_FRONT),
-    ...life(f, 10), light: -1,
-    expr: blanketPulled > 0.45 ? "kaget" : "datar", sweat: blanketPulled > 0.45, mouthOpen: t1,
-    armR: blanketPulled > 0.45 ? [124, 34] : [64, 48], armL: blanketPulled > 0.45 ? [-114, -24] : [-30, -18],
-    headTilt: blanketPulled > 0.45 ? -8 : 4,
-    bob: blanketPulled > 0.45 && blanketPulled < 0.85 ? Math.sin((blanketPulled - 0.45) * 8) * 16 : 0,
-  };
-  const gPol3X = lerp(1.35, -0.12, p3In);
+  let gPol1X = -1.42;
+  let gPol1Y = 0;
+  let gPol1Z = -3.72;
+  let gPol1Flip = true;
+  let gPol1HoldPillow = false;
+  let gPol1: RetroParams = { ...POL1, ...BASE_FRONT, ...life(f, 10), light: -1, expr: "datar" };
+
+  if (pGeg < 0.10) {
+    // Jalan dari koridor kanan ke kunci pintu Sel 04
+    const k = e01(pGeg / 0.10);
+    gPol1X = lerp(0.82, -0.18, k);
+    gPol1Z = -1.55;
+    gPol1Flip = true;
+    gPol1 = { ...POL1, ...walkSide(phaseOf(0.82 - gPol1X, 1.82)), ...life(f, 10), light: -1, expr: "datar", mouthOpen: t1 };
+  } else if (pGeg < 0.24) {
+    // Pegang gagang & geser pintu jeruji baja Sel 04 terbuka lebar ke kanan!
+    const k = e01((pGeg - 0.10) / 0.13);
+    gPol1X = lerp(-0.18, 0.36, k);
+    gPol1Z = -1.58;
+    gPol1Flip = false;
+    gPol1 = {
+      ...POL1, ...BASE_SIDE, ...life(f, 10), light: -1, expr: "datar", mouthOpen: t1,
+      pitch: 8,
+      armR: [lerp(82, 118, k), lerp(36, 12, k)],
+      armL: [lerp(66, 98, k), lerp(30, 14, k)],
+    };
+  } else if (pGeg < 0.31) {
+    // Berjalan masuk melewati pintu sel terbuka langsung menuju tepi kasur
+    const k = e01((pGeg - 0.24) / 0.07);
+    gPol1X = lerp(0.10, -1.36, k);
+    gPol1Z = lerp(-1.85, -3.68, k);
+    gPol1Flip = true;
+    gPol1 = { ...POL1, ...walkSide(phaseOf(Math.hypot(gPol1X - 0.10, gPol1Z + 1.85), 1.82)), ...life(f, 10), light: -1, expr: "datar", mouthOpen: t1 };
+  } else if (pGeg < 0.43) {
+    // Membungkuk & MENYINGKAP SELIMUT biru dari atas kasur!
+    const k = e01((pGeg - 0.31) / 0.12);
+    gPol1X = -1.36;
+    gPol1Z = -3.68;
+    gPol1Flip = true;
+    gPol1 = {
+      ...POL1, ...BASE_SIDE, ...life(f, 10), light: -1, expr: "datar", mouthOpen: t1,
+      pitch: lerp(28, 8, k),
+      armR: [lerp(56, 132, k), lerp(44, 18, k)],
+      armL: [lerp(48, 112, k), lerp(38, 22, k)],
+    };
+  } else if (pGeg < 0.57) {
+    // Meraih & MENGANGKAT BANTAL 2 tinggi-tinggi di depan wajah (kok isinya cuma bantal?!)
+    const reach = e01((pGeg - 0.43) / 0.04);
+    const lift = e01((pGeg - 0.46) / 0.09);
+    gPol1X = lerp(-1.36, -1.24, lift);
+    gPol1Z = -3.62;
+    gPol1Flip = false;
+    gPol1HoldPillow = pGeg >= 0.45;
+    gPol1 = {
+      ...POL1, ...BASE_FRONT, ...life(f, 10), light: -1,
+      expr: lift > 0.65 ? "kaget" : "datar",
+      sweat: lift > 0.72,
+      mouthOpen: t1,
+      headTilt: lerp(12, -8, lift),
+      armR: [lerp(36, 132, lift), lerp(18, 34, lift)],
+      armL: [lerp(-32, -86, lift * reach), lerp(-18, -26, lift)],
+      squash: lerp(0.06, -0.05, lift),
+    };
+  } else {
+    // MOTION KAGET DRAMATIS: LOMPAT TINGGI + SQUASH-STRETCH + TANGAN TERANGKAT + SIRINE MERAH!
+    const shockK = e01((pGeg - 0.57) / 0.16);
+    const panicBounce = pGeg >= 0.73 ? Math.abs(Math.sin((pGeg - 0.73) * 32)) * 0.09 : 0;
+    const jumpArc = Math.sin(Math.PI * shockK) * 0.44;
+    gPol1X = lerp(-1.24, -1.16, shockK);
+    gPol1Y = jumpArc + panicBounce;
+    gPol1Z = -3.55;
+    gPol1Flip = false;
+    const wave = Math.sin(f * 0.85) * 16;
+    gPol1 = {
+      ...POL1, ...BASE_FRONT, ...life(f, 10), light: -1,
+      expr: "kaget", sweat: true,
+      mouthOpen: Math.max(t1, shockK < 0.9 ? 0.95 : 0.45),
+      headTilt: -10 * Math.sin(shockK * Math.PI) + wave * 0.3,
+      armR: [148 + wave, 18],
+      armL: [-148 + wave, -18],
+      legR: shockK < 0.92 ? [36 * Math.sin(Math.PI * shockK), -58 * Math.sin(Math.PI * shockK)] : [8, -8],
+      legL: shockK < 0.92 ? [-36 * Math.sin(Math.PI * shockK), 58 * Math.sin(Math.PI * shockK)] : [-8, 8],
+      squash: shockK < 0.95 ? Math.sin(shockK * Math.PI * 2) * 0.14 : 0,
+    };
+  }
+
+  // Bantal 2 terlempar dramatis melayang ke udara saat Polisi 1 lompat kaget!
+  const pilThrown = sGeger && pGeg >= 0.57;
+  const pilFlyK = e01((pGeg - 0.57) / 0.17);
+  const pilFlyPos: Vec3 = [
+    lerp(-0.95, -1.78, pilFlyK),
+    lerp(1.42, 0.14, pilFlyK) + Math.sin(Math.PI * pilFlyK) * 0.88,
+    lerp(-3.55, -3.15, pilFlyK),
+  ];
+
+  // Polisi 3 berlari masuk dari lorong kanan begitu sirine berbunyi & ikut kaget!
+  const p3In = e01((pGeg - 0.64) / 0.20);
+  const p3ShockK = e01((pGeg - 0.82) / 0.14);
+  const gPol3X = lerp(1.35, -0.14, p3In);
+  const gPol3Y = Math.sin(Math.PI * p3ShockK) * 0.22;
   const gPol3: RetroParams = {
     ...POL3, ...(p3In > 0.02 && p3In < 0.96 ? walkSide(phaseOf(1.35 - gPol3X, 1.72)) : BASE_FRONT),
     ...life(f, 11), light: -1,
-    expr: "kaget", sweat: true, mouthOpen: t3,
-    armR: [96, 12], armL: [-82, -22], turn: -0.25,
+    expr: "kaget", sweat: true, mouthOpen: Math.max(t3, p3ShockK > 0.1 ? 0.8 : 0),
+    armR: [128 + Math.sin(f * 0.8) * 14, 18], armL: [-122 - Math.sin(f * 0.8) * 14, -20], turn: -0.22,
+    squash: Math.sin(p3ShockK * Math.PI * 2) * 0.08,
   };
 
   return (
@@ -662,10 +784,32 @@ const ActorsDaegu: React.FC<{ f: number; cam: Cam; act: boolean }> = ({ f, cam, 
 
       {sGeger && (
         <>
-          <Box s={[0.26, 0.26, 0.26]} m={retroMat({ color: "#ff3020", emissive: "#ff2a1a", ei: 1.0 + 1.8 * flash })} p={[-0.95, 3.05, -5.25]} o={1} cast={false} />
-          <pointLight position={[-0.95, 2.8, -4.4]} intensity={2.2 + 4.8 * flash} distance={9} decay={1.4} color="#ff3a2a" />
-          <RetroCard p={gPol1} position={[gPol1X, 0, -3.55]} height={1.82} card={{ ...cDayFace, flip: p1In < 0.96 }} />
-          <RetroCard p={gPol3} position={[gPol3X, 0, -3.35]} height={1.72} card={{ ...cDayFace, flip: p3In < 0.96 }} />
+          {/* Sirine merah menyala dramatis tepat saat Polisi 1 kaget menemukan bantal! */}
+          <Box s={[0.26, 0.26, 0.26]} m={retroMat({ color: sirenOn ? "#ff3020" : "#5a2220", emissive: "#ff2a1a", ei: sirenOn ? 1.2 + 2.2 * flash : 0.05 })} p={[-0.95, 3.05, -5.25]} o={1} cast={false} />
+          {sirenOn && <pointLight position={[-0.95, 2.8, -4.4]} intensity={2.4 + 5.2 * flash} distance={9} decay={1.4} color="#ff3a2a" />}
+
+          <RetroCard p={gPol1} position={[gPol1X, gPol1Y, gPol1Z]} height={1.82} card={{ ...cDayFace, flip: gPol1Flip }} />
+
+          {/* Kunci perak di tangan saat membuka pintu sel (pGeg < 0.16) */}
+          {pGeg < 0.16 && (
+            <RetroInHand p={gPol1} position={[gPol1X, gPol1Y, gPol1Z]} height={1.82} cam={cam.pos} hand="R" flip={gPol1Flip} off={[0, 0, 0.05]}>
+              <Box s={[0.16, 0.035, 0.025]} c="#e8d068" p={[0.06, 0, 0]} o={0.8} />
+            </RetroInHand>
+          )}
+
+          {/* Bantal 2 benar-benar diangkat tinggi-tinggi oleh tangan Polisi 1! */}
+          {gPol1HoldPillow && (
+            <RetroInHand p={gPol1} position={[gPol1X, gPol1Y, gPol1Z]} height={1.82} cam={cam.pos} hand="R" off={[0.06, 0.04, 0.08]} rot={[0.15, 0.2, 0.25]}>
+              <Pillow p={[0, 0, 0]} />
+            </RetroInHand>
+          )}
+
+          {/* Bantal 2 melayang terlempar ke udara saat Polisi 1 lompat kaget! */}
+          {pilThrown && <Pillow p={pilFlyPos} r={[0.4 + pilFlyK * 3.8, 0.2 + pilFlyK * 2.1, -0.5 + pilFlyK * 2.6]} />}
+
+          {pGeg >= 0.62 && (
+            <RetroCard p={gPol3} position={[gPol3X, gPol3Y, -3.35]} height={1.72} card={{ ...cDayFace, flip: p3In < 0.96 }} />
+          )}
         </>
       )}
     </group>
@@ -879,10 +1023,13 @@ const buildCamKeys = (): CamKey[] => {
     [S("s08_jinjit").from + 150, 7.65,        1.64, 0.35,   X_WIN, 1.62, -5.55, 58],
     [S("s08_jinjit").to - 8,     X_WIN,       1.78, -0.78,  X_WIN, 1.82, -6.20, 58],
 
-    // s09_geger: glide mulus balik kiri ke Sel 04 yang SAMA saat pagi + sirine merah!
-    [S("s09_geger").from + 12,   2.40,        1.48, 2.05,   1.80,  1.25, -3.80, 60],
-    [S("s09_geger").from + 44,  -0.88,        1.36, 0.78,  -0.95,  1.18, -3.65, 58],
-    [S("s09_geger").to - 12,    -0.95,        1.28, 0.38,  -0.95,  1.14, -3.65, 56],
+    // s09_geger: glide ke luar pintu Sel 04 (buka pintu!) -> dolly masuk (singkap selimut & angkat bantal!) -> ZOOM-PUNCH KAGET -> pull-back 2 polisi!
+    [S("s09_geger").from + 8,    2.10,        1.48, 2.25,   0.45,  1.22, -2.50, 60],
+    [S("s09_geger").from + 34,   0.55,        1.38, 1.98,  -0.72,  1.15, -2.10, 58],
+    [S("s09_geger").from + 72,  -0.52,        1.38, 0.92,  -1.52,  1.02, -4.15, 58],
+    [S("s09_geger").from + 124, -1.05,        1.34, 0.42,  -1.25,  1.24, -3.70, 56],
+    [S("s09_geger").from + 146, -1.08,        1.34, -0.18, -1.18,  1.34, -3.55, 48],
+    [S("s09_geger").to - 14,    -0.72,        1.32, 0.62,  -0.78,  1.16, -3.55, 58],
 
     // s10_buru: crane naik tinggi & lebar ke langit biru + bukit pinus Miryang
     [S("s10_buru").from + 26,   X_SKY - 1.2, 12.6,  2.20,   X_SKY, 10.8, -12.5, 58],
@@ -928,8 +1075,74 @@ export const kamLubangNasi = (f: number): Cam => {
     for (let j = 0; j < 7; j++) acc[j] += c[j] * w;
     wSum += w;
   }
-  const [px, py, pz, lx, ly, lz, fov] = acc.map((v) => v / wSum);
+  let [px, py, pz, lx, ly, lz, fov] = acc.map((v) => v / wSum);
+
+  // Getaran kaget dramatis teredam (hanya 1 detik saat Polisi 1 menemukan bantal; roll TETAP 0!)
+  const shStart = SCENES.s09_geger.from + 138;
+  const shEnd = SCENES.s09_geger.from + 172;
+  if (f >= shStart && f <= shEnd) {
+    const u = (f - shStart) / (shEnd - shStart);
+    const amp = Math.sin(Math.PI * Math.min(1, u * 1.4)) * (1 - u) * 0.068;
+    const sx = Math.sin(f * 2.7) * amp;
+    const sy = Math.cos(f * 3.3) * amp * 0.85;
+    px += sx;
+    py += sy;
+    lx += sx * 0.7;
+    ly += sy * 0.7;
+  }
+
   return { pos: [px, py, pz], look: [lx, ly, lz], fov, roll: 0 };
+};
+
+/* Overlay garis kecepatan komik + semburan "?!" saat Polisi 1 melompat kaget (SVG murni!) */
+const ShockBurstOverlay: React.FC<{ k: number }> = ({ k }) => {
+  if (k <= 0.01) return null;
+  const pop = Math.min(1, k * 4.5);
+  const fade = k > 0.75 ? 1 - (k - 0.75) / 0.25 : 1;
+  const op = Math.max(0, Math.min(1, pop * fade));
+  const sc = 0.65 + 0.42 * Math.sin(Math.min(1, k * 3.2) * Math.PI * 0.65);
+  const rays = Array.from({ length: 16 }, (_, i) => (i * 360) / 16);
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none", opacity: op }}>
+      <svg viewBox="0 0 1080 1920" width="100%" height="100%">
+        {/* Garis aksi dramatis dari tepi layar (manga/komik shock lines!) */}
+        <g transform="translate(540, 820)">
+          {rays.map((deg, idx) => (
+            <polygon
+              key={idx}
+              points="-18,-960 18,-960 4,-470 -4,-470"
+              fill={idx % 2 === 0 ? "rgba(255,244,180,0.48)" : "rgba(255,82,52,0.36)"}
+              transform={`rotate(${deg + k * 8})`}
+            />
+          ))}
+        </g>
+        {/* Ledakan tanda "?!" di atas kepala Polisi 1 */}
+        <g transform={`translate(540, 440) scale(${sc.toFixed(3)})`}>
+          <polygon
+            points="0,-128 32,-68 98,-96 68,-34 134,-12 72,26 106,86 38,62 12,126 -24,66 -92,94 -64,30 -132,4 -68,-30 -96,-94 -30,-66"
+            fill="#ffe238"
+            stroke="#1a120c"
+            strokeWidth="12"
+            strokeLinejoin="round"
+          />
+          <text
+            x="0"
+            y="26"
+            textAnchor="middle"
+            fontFamily="Inter, Arial Black, sans-serif"
+            fontWeight="900"
+            fontSize="112"
+            fill="#e01e14"
+            stroke="#1a120c"
+            strokeWidth="10"
+            paintOrder="stroke"
+          >
+            ?!
+          </text>
+        </g>
+      </svg>
+    </AbsoluteFill>
+  );
 };
 
 /* ================================================================== */
@@ -947,10 +1160,16 @@ export const KompleksLubangNasi: React.FC = () => {
   const isGubuk = cx >= 30 && cx <= 42;
   const isSel11 = cx > 55;
 
+  const pGegMain = prog(f, "s09_geger");
+  const frontDoorOpen =
+    f >= SCENES.s09_geger.from && f < SCENES.s10_buru.from
+      ? e01((pGegMain - 0.10) / 0.13)
+      : 0;
+
   const hideFrontDoor =
     (f >= SCENES.s02_profil.from + 4 && f < SCENES.s03_salep.from) ||
     (f >= SCENES.s05_umpan.from + 12 && f < SCENES.s08_jinjit.from) ||
-    (f >= SCENES.s09_geger.from + 10 && f < SCENES.s10_buru.from);
+    (f >= SCENES.s09_geger.from + 60 && f < SCENES.s10_buru.from);
 
   const showZzz = (inScene(f, "s04_tidur", -28, -4) && cx > 5.45 && cx < 6.8) || (inScene(f, "s08_jinjit", -30, -4) && cx > 5.45 && cx < 6.8);
   const showStop = f >= SCENES.s06_merayap.from + 10 && f <= SCENES.s07_lolos.to - 4;
@@ -959,6 +1178,10 @@ export const KompleksLubangNasi: React.FC = () => {
   const showChase = inScene(f, "s10_buru", -14, -4);
   const chaseDay = Math.min(6, Math.floor(prog(f, "s10_buru") * 6) + 1);
   const noteOp = inScene(f, "s11_ramen") ? e01((prog(f, "s11_ramen") - 0.56) / 0.12) : 0;
+  const shockBurstK =
+    inScene(f, "s09_geger") && pGegMain >= 0.57 && pGegMain <= 0.77
+      ? clamp01((pGegMain - 0.57) / 0.20)
+      : 0;
 
   return (
     <AbsoluteFill style={{ background: isDayOutdoor ? "#9ed0f6" : "#181d28" }}>
@@ -1004,7 +1227,7 @@ export const KompleksLubangNasi: React.FC = () => {
         )}
         {isSel11 && <pointLight position={[X_SEL11, 3.3, -2.5]} intensity={3.8} distance={12} decay={1.2} color="#f4faff" />}
 
-        <BlenderWorldMesh hideFrontDoor={hideFrontDoor} hideMiryangHills={cx > 30} />
+        <BlenderWorldMesh hideFrontDoor={hideFrontDoor} frontDoorOpen={frontDoorOpen} hideMiryangHills={cx > 30} />
 
         <ActorsDaegu f={f} cam={cam} act={inDaegu} />
         <ActorsMiryangSky f={f} act={cx > 12 && cx < 32} />
@@ -1020,6 +1243,7 @@ export const KompleksLubangNasi: React.FC = () => {
       {showStop && <StopwatchHud sec={stopSec} highlight={stopSec >= 34} />}
       {showChase && <ChaseHud day={chaseDay} />}
       <ApologyNoteHud opacity={noteOp} />
+      <ShockBurstOverlay k={shockBurstK} />
     </AbsoluteFill>
   );
 };
