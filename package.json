@@ -1,12 +1,16 @@
 {
-  "name": "samurai-thunder",
-  "version": "1.0.0",
+  "name": "pzclip-retro-shorts",
+  "version": "2.0.0",
   "private": true,
-  "description": "YouTube Short: Why Samurai Feared The Flying Thunder — Remotion + Three.js",
+  "description": "Studio produksi YouTube Shorts 3D Retro satu-shot (Remotion + Three.js + Blender GLB + VoxCPM2)",
   "scripts": {
     "studio": "remotion studio",
-    "render": "remotion render SamuraiThunder out/samurai-thunder.mp4 --gl=swangle",
-    "still": "remotion still SamuraiThunder out/still.png --gl=swangle"
+    "typecheck": "tsc --noEmit",
+    "bundle": "remotion bundle src/index.ts",
+    "still:lubang": "remotion still src/index.ts LubangNasi out/lubang-still.png --frame=92 --scale=0.5 --gl=swangle",
+    "still:kotak": "remotion still src/index.ts KotakKomputer out/kotak-still.png --frame=86 --scale=0.5 --gl=swangle",
+    "render:lubang": "remotion render src/index.ts LubangNasi out/lubang-nasi.mp4 --gl=angle-egl --concurrency=4 --crf=18 --x264-preset=fast",
+    "render:kotak": "remotion render src/index.ts KotakKomputer out/kotak-komputer.mp4 --gl=angle-egl --concurrency=4 --crf=18 --x264-preset=fast"
   },
   "dependencies": {
     "@fontsource/anton": "^5.3.0",
