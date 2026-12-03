@@ -361,11 +361,20 @@ def build_daegu_wing():
     # Wainscoting 3D nyata di bagian bawah dinding Pos Jaga (Y = 0 .. 1.02m) + lis kayu atas
     box3("Jaga_Wainscot", (6.9, 0.50, -5.35), (7.45, 1.00, 0.05), M_STEEL_MID, col_main, bevel=0.01)
     box3("Jaga_WainRail", (6.9, 1.02, -5.33), (7.48, 0.06, 0.08), M_STEEL_DARK, col_main, bevel=0.012)
-    bool_cut(jaga_bk, (8.15, 2.28, -5.55), (1.22, 1.04, 0.8))
-    box3("Jaga_WinSill", (8.15, 1.73, -5.44), (1.32, 0.08, 0.44), M_CONCRETE_BEAM, col_main, bevel=0.015)
-    box3("Jaga_WinGlass", (8.15, 2.28, -5.66), (1.20, 1.02, 0.04), M_NIGHT_GLASS, col_main, bevel=0.0)
-    for gx in (7.80, 8.15, 8.50):
-        cyl3(f"Jaga_WinBar_{gx}", (gx, 2.28, -5.50), 0.022, 0.022, 1.04, M_STEEL_DARK, col_main, segs=12)
+    # Jendela keluar koridor terbuka lebar (tempat Choi memanjat & kabur di s08_jinjit!)
+    bool_cut(jaga_bk, (8.35, 2.02, -5.55), (1.30, 1.36, 0.8))
+    box3("Jaga_WinSill", (8.35, 1.31, -5.44), (1.42, 0.08, 0.44), M_CONCRETE_BEAM, col_main, bevel=0.015)
+    box3("Jaga_WinTop", (8.35, 2.73, -5.44), (1.42, 0.08, 0.44), M_CONCRETE_BEAM, col_main, bevel=0.015)
+    # Daun jendela terbuka keluar ke kiri & kanan
+    box3("Jaga_CasementL", (7.66, 2.02, -5.85), (0.06, 1.30, 0.56), M_WOOD_TIMBER, col_main, rot=(0, 0.35, 0), bevel=0.01)
+    box3("Jaga_CasementR", (9.04, 2.02, -5.85), (0.06, 1.30, 0.56), M_WOOD_TIMBER, col_main, rot=(0, -0.35, 0), bevel=0.01)
+    # Latar langit malam + bulan purnama di luar jendela terbuka
+    box3("Jaga_NightSkyOut", (8.35, 2.15, -6.95), (3.8, 3.2, 0.08), M_NIGHT_GLASS, col_main, bevel=0.0)
+    sph3("Jaga_MoonOut", (8.68, 2.42, -6.78), 0.24, M_BULB_WARM, col_main, sub=2)
+    # Bangku pendek di bawah jendela (dipijak Choi saat memanjat keluar!)
+    box3("Jaga_StepTop", (8.35, 0.46, -5.05), (0.95, 0.07, 0.44), M_WOOD_TOP, col_main, bevel=0.012)
+    for sx in (7.96, 8.74):
+        box3(f"Jaga_StepLeg_{sx}", (sx, 0.23, -5.05), (0.07, 0.46, 0.36), M_WOOD_TIMBER, col_main, bevel=0.008)
     # Papan nama, jam dinding 05:00, 2 monitor CRT CCTV hijau, lemari arsip baja!
     sign3("Jaga_Plaque", (5.95, 3.04, -5.33), 2.15, 0.40, M_SIGN_JAGA, col_main, M_STEEL_DARK)
     cyl3("Jaga_ClockFrame", (4.35, 2.38, -5.32), 0.30, 0.30, 0.08, M_WOOD_TIMBER, col_main, segs=28, rot=(math.pi / 2, 0, 0))

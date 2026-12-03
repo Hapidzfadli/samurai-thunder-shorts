@@ -123,6 +123,23 @@ export const OintmentTube: React.FC<{ p?: Vec3; r?: Vec3; s?: number }> = ({ p =
   </group>
 );
 
+export const RiceTrayProp: React.FC<{ p?: Vec3; r?: Vec3; s?: number }> = ({ p = [0, 0, 0], r = [0, 0, 0], s = 1 }) => (
+  <group position={p} rotation={r} scale={[s, s, s]}>
+    {/* Nampan baja tahan karat */}
+    <Box s={[0.42, 0.03, 0.28]} c="#c2cad4" p={[0, 0.015, 0]} o={1.2} />
+    <Box s={[0.44, 0.045, 0.02]} c="#98a2ae" p={[0, 0.025, 0.14]} o={0.8} />
+    <Box s={[0.44, 0.045, 0.02]} c="#98a2ae" p={[0, 0.025, -0.14]} o={0.8} />
+    {/* Mangkuk nasi putih penuh */}
+    <P g={G.cyl(0.085, 0.062, 0.068, 14)} c="#d8dfe8" position={[-0.09, 0.06, 0.02]} o={1.2} />
+    <P g={G.sph(0.080, 12, 8)} c="#fffdf6" position={[-0.09, 0.095, 0.02]} scale={[1, 0.55, 1]} o={0.9} cast={false} />
+    {/* Mangkuk sup / kimchi merah */}
+    <P g={G.cyl(0.072, 0.056, 0.055, 14)} c="#d8dfe8" position={[0.095, 0.052, 0.02]} o={1.2} />
+    <P g={G.cyl(0.064, 0.064, 0.015, 12)} c="#d8422a" position={[0.095, 0.078, 0.02]} o={false} cast={false} />
+    {/* Sendok logam */}
+    <Box s={[0.16, 0.012, 0.022]} c="#e4ebf2" p={[0.02, 0.036, -0.08]} r={[0, 0.12, 0]} o={0.7} />
+  </group>
+);
+
 export const CellCot: React.FC<{
   p: Vec3;
   pil1?: number; // 0..1: 1 = tersusun di ranjang
