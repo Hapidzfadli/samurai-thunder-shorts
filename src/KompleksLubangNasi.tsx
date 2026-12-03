@@ -280,12 +280,13 @@ const ActorsDaegu: React.FC<{ f: number; cam: Cam; act: boolean }> = ({ f, cam, 
   const blanketCover = sUmpan ? e01((pUmpan - 0.38) / 0.12) : f >= SCENES.s05_umpan.to ? 1 : 0;
   const blanketPulled = sGeger ? e01((pGeg - 0.30) / 0.13) : 0;
 
-  // --- 3 Polisi Tidur di Pos Jaga (terlihat menerus saat kamera lewat lorong!)
+  // --- 3 Polisi Tidur di Pos Jaga (terlihat menerus dengan gerak mendengkur & badan naik-turun!)
   const showSleepingGuards = !sGeger && f >= SCENES.s03_salep.to - 12;
-  const nod = (seed: number) => Math.sin(f * 0.11 + seed) * 6;
-  const p1Sleep: RetroParams = { ...POL1, ...BASE_FRONT, expr: "datar", blink: true, headTilt: 20 + nod(0), armR: [42, 86], armL: [-42, -86], light: -1 };
-  const p2Sleep: RetroParams = { ...POL2, ...BASE_FRONT, expr: "datar", blink: true, headTilt: -18 + nod(2), armR: [38, 82], armL: [-38, -82], light: -1 };
-  const p3Sleep: RetroParams = { ...POL3, ...BASE_FRONT, expr: "datar", blink: true, headTilt: 16 + nod(4), armR: [36, 78], armL: [-36, -78], light: -1 };
+  const nod = (seed: number) => Math.sin(f * 0.14 + seed) * 8;
+  const snore = (seed: number) => Math.max(0, Math.sin(f * 0.14 + seed));
+  const p1Sleep: RetroParams = { ...POL1, ...BASE_FRONT, expr: "datar", blink: true, headTilt: 20 + nod(0), mouthOpen: 0.25 + snore(0) * 0.5, squash: snore(0) * 0.05, armR: [42, 86], armL: [-42, -86], light: -1 };
+  const p2Sleep: RetroParams = { ...POL2, ...BASE_FRONT, expr: "datar", blink: true, headTilt: -18 + nod(2), mouthOpen: 0.2 + snore(2) * 0.55, squash: snore(2) * 0.05, armR: [38, 82], armL: [-38, -82], light: -1 };
+  const p3Sleep: RetroParams = { ...POL3, ...BASE_FRONT, expr: "datar", blink: true, headTilt: 16 + nod(4), mouthOpen: 0.2 + snore(4) * 0.45, squash: snore(4) * 0.05, armR: [36, 78], armL: [-36, -78], light: -1 };
 
   // =========================================================================
   // 1. HOOK 3 DETIK PERTAMA PENUH AKSI (LEMBUT & FISIK — NOL KESAN DILEMPAR!):
@@ -340,22 +341,22 @@ const ActorsDaegu: React.FC<{ f: number; cam: Cam; act: boolean }> = ({ f, cam, 
   const trayZ = pHook < 0.46 ? lerp(trayCarryZ, -1.86, hkCrouch) : pHook < 0.68 ? lerp(-1.86, -2.38, hkPush) : lerp(-2.38, -2.76, hkPullIn);
 
   // =========================================================================
-  // 2. PROFIL YOGA (4 gerakan lentur di dalam Sel 04)
+  // 2. PROFIL YOGA (4 gerakan lentur dinamis + bounce energik di dalam Sel 04)
   // =========================================================================
   const yogaPhase = pProf * 4;
   let choiYoga: RetroParams = { ...CHOI, ...BASE_FRONT, ...life(f, 2), light: -1, expr: "senang" };
   if (yogaPhase < 1) {
     const k = Math.sin(yogaPhase * Math.PI);
-    choiYoga = { ...choiYoga, armR: [152 * k + 18, 22], armL: [-152 * k - 18, -22], squash: -0.06 * k, headTilt: -6 * k };
+    choiYoga = { ...choiYoga, armR: [158 * k + 18, 22], armL: [-158 * k - 18, -22], squash: -0.09 * k, headTilt: -9 * k, bob: 14 * k };
   } else if (yogaPhase < 2) {
     const k = Math.sin((yogaPhase - 1) * Math.PI * 2);
-    choiYoga = { ...choiYoga, expr: "licik", headTilt: 18 * k, armR: [95 + 45 * k, 40], armL: [-95 + 45 * k, -40], turn: 0.25 * k };
+    choiYoga = { ...choiYoga, expr: "licik", headTilt: 22 * k, armR: [95 + 52 * k, 44], armL: [-95 + 52 * k, -44], turn: 0.35 * k, bob: 8 * Math.abs(k) };
   } else if (yogaPhase < 3) {
     const k = Math.sin((yogaPhase - 2) * Math.PI);
-    choiYoga = { ...choiYoga, expr: "senang", legL: [68 * k, -108 * k], legR: [-68 * k, 108 * k], armR: [45 * k, 20], armL: [-45 * k, -20], squash: 0.08 * k };
+    choiYoga = { ...choiYoga, expr: "senang", legL: [74 * k, -114 * k], legR: [-74 * k, 114 * k], armR: [54 * k, 24], armL: [-54 * k, -24], squash: 0.11 * k };
   } else {
     const k = Math.sin((yogaPhase - 3) * Math.PI);
-    choiYoga = { ...choiYoga, expr: "licik", armR: [110, 85 * k], armL: [-110, -85 * k], turn: 0.35 * k, headTilt: 10 * k };
+    choiYoga = { ...choiYoga, expr: "licik", armR: [120, 92 * k], armL: [-120, -92 * k], turn: 0.42 * k, headTilt: 14 * k, bob: 12 * k };
   }
 
   // =========================================================================
@@ -501,8 +502,8 @@ const ActorsDaegu: React.FC<{ f: number; cam: Cam; act: boolean }> = ({ f, cam, 
   // 5. MERAYAP & LOLOS 00:34 MENEMBUS PARTISI BAJA 15 CM (X = 1.45, Z = -3.05)
   // =========================================================================
   const inLol = f >= SCENES.s07_lolos.from;
-  let crawlX = lerp(0.42, 0.92, e01(pMer));
-  let crawlY = 0.28;
+  let crawlX = lerp(0.42, 0.94, e01(pMer));
+  let crawlY = 0.28 + Math.abs(Math.sin(f * 0.55)) * 0.02;
   let crawlRotZ = -Math.PI / 2;
   let stuck = false;
   let popped = false;
@@ -511,41 +512,41 @@ const ActorsDaegu: React.FC<{ f: number; cam: Cam; act: boolean }> = ({ f, cam, 
   if (inLol) {
     if (pLol < 0.42) {
       stuck = true;
-      crawlX = 0.94 + Math.sin(f * 1.15) * 0.05;
-      crawlY = 0.28 + Math.abs(Math.sin(f * 0.9)) * 0.03;
+      crawlX = 0.95 + Math.sin(f * 1.45) * 0.075;
+      crawlY = 0.28 + Math.abs(Math.sin(f * 1.1)) * 0.045;
     } else if (pLol < 0.68) {
       const k = e01((pLol - 0.42) / 0.26);
       shortsDropped = true;
-      crawlX = lerp(0.94, 1.65, k);
-      crawlY = 0.28 + Math.sin(Math.PI * k) * 0.08;
-      crawlRotZ = -Math.PI / 2 + 0.14 * k;
+      crawlX = lerp(0.95, 1.72, k);
+      crawlY = 0.28 + Math.sin(Math.PI * k) * 0.14;
+      crawlRotZ = -Math.PI / 2 + 0.18 * k;
     } else {
       const k = e01((pLol - 0.68) / 0.32);
       shortsDropped = true;
       popped = true;
-      crawlX = lerp(1.65, 2.75, k);
-      crawlY = lerp(0.30, 0.0, e01((k - 0.15) / 0.45));
-      crawlRotZ = lerp(-Math.PI / 2 + 0.14, 0, e01((k - 0.15) / 0.45));
+      crawlX = lerp(1.72, 2.82, k);
+      crawlY = lerp(0.32, 0.0, e01((k - 0.12) / 0.42)) + Math.sin(Math.PI * Math.min(1, k * 2.2)) * 0.12;
+      crawlRotZ = lerp(-Math.PI / 2 + 0.18, 0, e01((k - 0.12) / 0.42));
     }
   }
-  const kick = Math.sin(f * (stuck ? 0.95 : 0.45));
+  const kick = Math.sin(f * (stuck ? 1.25 : 0.62));
   const choiCrawl: RetroParams = popped
-    ? { ...CHOI, ...walkSide(phaseOf(Math.max(0, crawlX - 1.65), 1.5)), ...life(f, 7), light: -1, expr: "senang", pitch: 18 }
+    ? { ...CHOI, ...walkSide(phaseOf(Math.max(0, crawlX - 1.72), 1.5)), ...life(f, 7), light: -1, expr: "senang", pitch: 20, bob: 14 * Math.abs(kick) }
     : {
         ...CHOI, ...BASE_SIDE, ...life(f, 6), light: -1,
         expr: stuck ? "meringis" : inLol && pLol >= 0.42 ? "senang" : "licik",
-        sweat: stuck, pitch: 10,
-        armR: [152 + kick * 10, 12], armL: [138 - kick * 10, 18],
-        legR: [-10 + kick * 16, 18], legL: [-24 - kick * 16, 26],
-        squash: stuck ? 0.06 : 0,
+        sweat: stuck, pitch: stuck ? 14 : 10,
+        armR: [152 + kick * 16, 12 + kick * 8], armL: [138 - kick * 16, 18 - kick * 8],
+        legR: [-10 + kick * 24, 18 + kick * 10], legL: [-24 - kick * 24, 26 - kick * 10],
+        squash: stuck ? 0.08 + Math.sin(f * 1.4) * 0.05 : -0.04 * Math.abs(kick),
       };
   const shK = inLol ? e01((pLol - 0.40) / 0.22) : 0;
-  const shPos: Vec3 = [lerp(1.18, 0.78, shK), 0.24 + Math.sin(Math.PI * shK) * 0.34, -2.98];
+  const shPos: Vec3 = [lerp(1.18, 0.72, shK), 0.24 + Math.sin(Math.PI * shK) * 0.42, -2.98];
 
   // =========================================================================
-  // 6. JINJIT LEWAT 3 POLISI -> MEMANJAT & MELOMPAT KELUAR JENDELA TERBUKA!
-  //    0.00..0.52: berjinjit pelan melintas depan meja Pos Jaga (X: 2.7 -> 7.8)
-  //    0.52..0.68: berlari ke bangku bawah jendela terbuka (X: 7.8->8.35, Z: -2.15->-4.95)
+  // 6. JINJIT LEWAT 3 POLISI -> MENOLEH MENGINTIP -> MEMANJAT & LOMPAT JENDELA!
+  //    0.00..0.52: berjinjit pelan melintas depan meja Pos Jaga (sejenak menoleh intip 3 polisi!)
+  //    0.52..0.68: berlari cepat ke bangku bawah jendela terbuka (X: 7.8->8.35, Z: -2.15->-4.95)
   //    0.68..0.82: naik bangku -> memanjat kusen jendela terbuka (Y: 0 -> 1.32)
   //    0.82..1.00: melompat menembus jendela terbuka ke langit malam berbulan!
   // =========================================================================
@@ -557,22 +558,26 @@ const ActorsDaegu: React.FC<{ f: number; cam: Cam; act: boolean }> = ({ f, cam, 
 
   if (pJin < 0.52) {
     const k = e01(pJin / 0.52);
-    const tipStep = Math.sin(f * 0.34);
+    const peeking = pJin > 0.24 && pJin < 0.34;
+    const tipStep = Math.sin(f * 0.44);
     winX = lerp(2.75, 7.85, k);
     winZ = -2.15;
     choiWin = {
       ...CHOI, ...BASE_SIDE, ...life(f, 8), light: -1,
-      expr: "licik", pitch: 20,
-      armR: [76 + tipStep * 10, 48], armL: [-28 - tipStep * 10, 36],
-      legR: [28 * tipStep, -22], legL: [-24 * tipStep, 18],
-      bob: 18 + Math.abs(tipStep) * 14,
+      expr: peeking ? "kaget" : "licik",
+      sweat: peeking,
+      pitch: peeking ? 26 : 22,
+      headTilt: peeking ? -16 : 6 * tipStep,
+      armR: [82 + tipStep * 14, 52], armL: [-34 - tipStep * 14, 40],
+      legR: [34 * tipStep, -26], legL: [-30 * tipStep, 22],
+      bob: 20 + Math.abs(tipStep) * 18,
     };
   } else if (pJin < 0.68) {
     const k = e01((pJin - 0.52) / 0.16);
     winX = lerp(7.85, X_WIN, k);
     winZ = lerp(-2.15, -4.92, k);
     choiWin = {
-      ...CHOI, ...walkSide(phaseOf(k * 2.8, 1.68)), ...life(f, 8), light: -1,
+      ...CHOI, ...walkSide(phaseOf(k * 3.4, 1.68)), ...life(f, 8), light: -1,
       expr: "licik", back: true, view: "front",
     };
   } else if (pJin < 0.83) {
@@ -850,18 +855,18 @@ const ActorsDaegu: React.FC<{ f: number; cam: Cam; act: boolean }> = ({ f, cam, 
 const ActorsMiryangSky: React.FC<{ f: number; act: boolean }> = ({ f, act }) => {
   if (!act) return null;
   const pBuru = prog(f, "s10_buru");
-  const heliX = lerp(-2.2, 0.5, e01(pBuru));
-  const heliY = 11.4 + Math.sin(f * 0.14) * 0.45;
+  const heliX = lerp(-3.6, 2.2, e01(pBuru));
+  const heliY = 11.4 + Math.sin(f * 0.22) * 0.65;
   return (
     <group position={[X_SKY, 0, 0]}>
       {[[-5, 16.5, -18, 2.8], [5.5, 15.2, -20, 3.2], [-2, 9.2, -16, 2.2]].map(([x, y, z, s], i) => (
-        <group key={i} position={[x - pBuru * 2.5, y, z]} scale={[s, s * 0.55, s * 0.65]}>
+        <group key={i} position={[x - pBuru * 3.8, y, z]} scale={[s, s * 0.55, s * 0.65]}>
           <P g={G.sph(1, 14, 10)} c="#fffaf4" o={1.1} cast={false} />
           <P g={G.sph(0.75, 12, 8)} c="#fffaf4" position={[0.9, -0.1, 0]} o={1.1} cast={false} />
           <P g={G.sph(0.7, 12, 8)} c="#fffaf4" position={[-0.85, -0.1, 0]} o={1.1} cast={false} />
         </group>
       ))}
-      <PoliceHelicopter p={[heliX, heliY, -12.5]} rotY={0.18} s={0.76} f={f} />
+      <PoliceHelicopter p={[heliX, heliY, -12.5]} rotY={0.24} s={0.82} f={f} />
     </group>
   );
 };
@@ -875,11 +880,12 @@ const ActorsGubuk: React.FC<{ f: number; cam: Cam; act: boolean }> = ({ f, cam, 
   const noteOnTable = pRam > 0.56;
   const choiLeave = e01((pRam - 0.78) / 0.18);
   const leeEnter = e01((pRam - 0.56) / 0.22);
+  const leeShock = e01((pRam - 0.74) / 0.12);
   const choiTalk = talkAt("s11_ramen", 1, f);
 
-  const stir = Math.sin(f * 0.42);
+  const stir = Math.sin(f * 0.52);
   // Choi memasak (0..0.34) -> berjalan ke kalender & merobek pojoknya (0.34..0.52) -> balik tulis surat (0.52..0.78) -> kabur kiri!
-  let choiX = -0.45;
+  let choiX = -0.35;
   let choiZ = -3.85;
   let choiFlip = false;
   let choiEat: RetroParams = { ...CHOI_SAMAR, ...BASE_FRONT, ...life(f, 12), light: -1, expr: "senang" };
@@ -887,36 +893,40 @@ const ActorsGubuk: React.FC<{ f: number; cam: Cam; act: boolean }> = ({ f, cam, 
   if (pRam < 0.34) {
     choiEat = {
       ...CHOI_SAMAR, ...BASE_FRONT, ...life(f, 12), light: -1, expr: "senang",
-      mouthOpen: 0.55 + 0.25 * Math.abs(stir),
-      armR: [96 + stir * 14, 68 + stir * 10], armL: [-54, -22], headTilt: 6 * stir,
+      mouthOpen: 0.55 + 0.30 * Math.abs(stir),
+      armR: [98 + stir * 18, 68 + stir * 14], armL: [-54, -22], headTilt: 9 * stir,
+      bob: 10 * Math.abs(stir),
     };
   } else if (pRam < 0.52) {
     const goCal = e01((pRam - 0.34) / 0.08);
     const tearBack = e01((pRam - 0.46) / 0.06);
-    choiX = lerp(-0.45, -1.12, goCal * (1 - tearBack));
+    choiX = lerp(-0.35, -1.12, goCal * (1 - tearBack));
     choiZ = lerp(-3.85, -4.45, goCal * (1 - tearBack));
     choiEat = {
       ...CHOI_SAMAR, ...BASE_FRONT, ...life(f, 12), light: -1, expr: "licik",
-      armR: [138, 22], armL: [-122, -24],
+      armR: [142 + Math.sin(f * 0.9) * 10, 22], armL: [-126, -24], headTilt: -8,
     };
   } else if (pRam < 0.78) {
     choiEat = {
       ...CHOI_SAMAR, ...BASE_FRONT, ...life(f, 12), light: -1, expr: "licik",
-      mouthOpen: choiTalk, armR: [82 + stir * 10, 44], armL: [-54, -22],
+      mouthOpen: choiTalk, armR: [84 + stir * 14, 44], armL: [-54, -22], headTilt: 6 * stir,
     };
   } else {
-    choiX = lerp(-0.45, -2.55, choiLeave);
+    choiX = lerp(-0.35, -2.65, choiLeave);
     choiFlip = true;
-    choiEat = { ...CHOI_SAMAR, ...walkSide(phaseOf(Math.abs(choiX + 0.45), 1.78)), ...life(f, 12), light: -1, expr: "licik" };
+    choiEat = { ...CHOI_SAMAR, ...walkSide(phaseOf(Math.abs(choiX + 0.35), 1.78)), ...life(f, 12), light: -1, expr: "licik", pitch: 18 };
   }
 
   const leeX = lerp(2.25, 0.96, leeEnter);
+  const leeY = 0.08 + Math.sin(Math.PI * leeShock) * 0.24;
   const pakLee: RetroParams = {
     ...PAK_LEE, ...(leeEnter > 0.02 && leeEnter < 0.96 ? walkSide(phaseOf(2.25 - leeX, 1.78)) : BASE_FRONT),
     ...life(f, 13), light: -1,
     expr: leeEnter > 0.72 ? "kaget" : "datar", sweat: leeEnter > 0.72,
-    mouthOpen: leeEnter > 0.72 ? 0.75 : 0,
-    armR: leeEnter > 0.72 ? [126, 72] : [22, 14], armL: leeEnter > 0.72 ? [-122, -68] : [-22, -14],
+    mouthOpen: leeEnter > 0.72 ? 0.85 : 0,
+    armR: leeEnter > 0.72 ? [142 + Math.sin(f * 0.8) * 10, 42] : [22, 14],
+    armL: leeEnter > 0.72 ? [-138 - Math.sin(f * 0.8) * 10, -40] : [-22, -14],
+    squash: Math.sin(leeShock * Math.PI * 2) * 0.10,
     turn: -0.25,
   };
 
@@ -933,7 +943,7 @@ const ActorsGubuk: React.FC<{ f: number; cam: Cam; act: boolean }> = ({ f, cam, 
           <Box s={[0.025, 0.34, 0.025]} c="#e0b068" p={[0, 0.1, 0]} o={0.8} />
         </RetroInHand>
       )}
-      <RetroCard p={pakLee} position={[leeX, 0.08, -3.45]} height={1.78} card={{ ...cFace, flip: leeEnter < 0.96 }} />
+      <RetroCard p={pakLee} position={[leeX, leeY, -3.45]} height={1.78} card={{ ...cFace, flip: leeEnter < 0.96 }} />
     </group>
   );
 };
@@ -946,35 +956,36 @@ const ActorsAtap: React.FC<{ f: number; act: boolean }> = ({ f, act }) => {
   const liftK = e01((pAtap - 0.34) / 0.20);
   const talk1 = talkAt("s12_atap", 1, f);
 
-  const shake = liftK < 0.05 ? Math.sin(f * 1.1) * 0.04 : 0;
-  const boxY = lerp(0.0, 1.62, liftK);
-  const boxRot = lerp(shake * 2, 0.22, liftK);
+  const shake = liftK < 0.05 ? Math.sin(f * 1.45) * 0.065 : 0;
+  const boxY = lerp(0.0, 1.72, liftK) + (liftK < 0.05 ? Math.abs(Math.sin(f * 1.2)) * 0.05 : 0);
+  const boxRot = lerp(shake * 2.4, 0.28, liftK);
 
-  const pAX = lerp(-1.85, -1.06, polIn);
-  const pBX = lerp(1.85, 1.06, polIn);
+  const pAX = lerp(-1.95, -1.06, polIn);
+  const pBX = lerp(1.95, 1.06, polIn);
   const polA: RetroParams = {
-    ...POL1, ...(polIn < 0.96 ? walkSide(phaseOf(pAX + 1.85, 1.82)) : BASE_FRONT),
+    ...POL1, ...(polIn < 0.96 ? walkSide(phaseOf(pAX + 1.95, 1.82)) : BASE_FRONT),
     ...life(f, 14), light: -1,
     expr: "marah", mouthOpen: talk1, turn: 0.3,
-    armR: liftK > 0.3 ? [94, 16] : [52, 24], armL: [-28, -12],
+    armR: liftK > 0.3 ? [98, 16] : [54, 24], armL: [-28, -12],
   };
   const polB: RetroParams = {
-    ...POL2, ...(polIn < 0.96 ? walkSide(phaseOf(1.85 - pBX, 1.80)) : BASE_FRONT),
+    ...POL2, ...(polIn < 0.96 ? walkSide(phaseOf(1.95 - pBX, 1.80)) : BASE_FRONT),
     ...life(f, 15), light: -1,
     expr: "marah", turn: -0.3,
-    armL: liftK > 0.3 ? [-96, -16] : [-52, -24], armR: [24, 14],
+    armL: liftK > 0.3 ? [-98, -16] : [-54, -24], armR: [24, 14],
   };
   const handsUp = e01((pAtap - 0.44) / 0.16);
   const choiCaught: RetroParams = {
     ...CHOI_SAMAR, ...BASE_FRONT, ...life(f, 16), light: -1,
     expr: "meringis", sweat: true, mouthOpen: handsUp > 0.3 ? 0.65 : 0.1,
-    armR: [lerp(28, 152, handsUp), 12], armL: [lerp(-28, -152, handsUp), -12],
-    squash: lerp(0.14, 0, handsUp),
+    armR: [lerp(28, 156, handsUp), 12], armL: [lerp(-28, -156, handsUp), -12],
+    squash: lerp(0.16, 0, handsUp),
+    bob: Math.sin(Math.PI * handsUp) * 14,
   };
 
   return (
     <group position={[X_ATAP, 0, 0]}>
-      <PoliceHelicopter p={[1.6, 5.4, -15]} rotY={-0.35} s={0.78} f={f} />
+      <PoliceHelicopter p={[lerp(3.2, -1.4, e01(pAtap)), 5.3 + Math.sin(f * 0.18) * 0.3, -15]} rotY={-0.38} s={0.82} f={f} />
       <CardboardBox p={[-0.05 + shake, boxY, -4.2]} s={[1.05, 0.85, 0.95]} r={boxRot} />
       {liftK > 0.18 && <RetroCard p={choiCaught} position={[-0.05, 0, -4.2]} height={1.72} card={cFace} />}
       <RetroCard p={polA} position={[pAX, 0, -3.55]} height={1.82} card={cFace} />
@@ -986,11 +997,12 @@ const ActorsAtap: React.FC<{ f: number; act: boolean }> = ({ f, act }) => {
 const ActorsSel11: React.FC<{ f: number; cam: Cam; act: boolean }> = ({ f, cam, act }) => {
   if (!act) return null;
   const cFace = CARD;
-  const sip = (seed: number) => Math.max(0, Math.sin(f * 0.18 + seed));
-  const choiPasrah: RetroParams = { ...CHOI, ...BASE_FRONT, ...life(f, 17), light: -1, expr: "sedih", headTilt: -6 + Math.sin(f * 0.08) * 4, armR: [12, 8], armL: [-12, -8] };
-  const p1Awake: RetroParams = { ...POL1, ...BASE_FRONT, expr: "kaget", sweat: true, armR: [76 + sip(0) * 42, 48 + sip(0) * 34], armL: [-42, -24], light: -1 };
-  const p2Awake: RetroParams = { ...POL2, ...BASE_FRONT, expr: "kaget", sweat: true, armR: [74 + sip(2.1) * 42, 46 + sip(2.1) * 34], armL: [-40, -22], light: -1 };
-  const p3Awake: RetroParams = { ...POL3, ...BASE_FRONT, expr: "marah", sweat: true, armR: [74 + sip(4.2) * 42, 46 + sip(4.2) * 34], armL: [-40, -22], light: -1 };
+  const sip = (seed: number) => Math.max(0, Math.sin(f * 0.24 + seed));
+  const jitter = (seed: number) => Math.sin(f * 1.15 + seed) * 3.5;
+  const choiPasrah: RetroParams = { ...CHOI, ...BASE_FRONT, ...life(f, 17), light: -1, expr: "sedih", headTilt: -7 + Math.sin(f * 0.11) * 6, armR: [12, 8], armL: [-12, -8] };
+  const p1Awake: RetroParams = { ...POL1, ...BASE_FRONT, expr: "kaget", sweat: true, headTilt: jitter(0), armR: [76 + sip(0) * 46, 48 + sip(0) * 38], armL: [-42, -24], light: -1 };
+  const p2Awake: RetroParams = { ...POL2, ...BASE_FRONT, expr: "kaget", sweat: true, headTilt: jitter(2), armR: [74 + sip(2.1) * 46, 46 + sip(2.1) * 38], armL: [-40, -22], light: -1 };
+  const p3Awake: RetroParams = { ...POL3, ...BASE_FRONT, expr: "marah", sweat: true, headTilt: jitter(4), armR: [74 + sip(4.2) * 46, 46 + sip(4.2) * 38], armL: [-40, -22], light: -1 };
   return (
     <group position={[X_SEL11, 0, 0]}>
       <RetroCard p={choiPasrah} position={[0, 0.72, -4.96]} height={1.66} card={CARD} />
@@ -1019,67 +1031,84 @@ const atScene = (k: string, frac: number) => {
 // [frame, posX, posY, posZ, lookX, lookY, lookZ, fov]
 type CamKey = [number, number, number, number, number, number, number, number];
 const buildCamKeys = (): CamKey[] => [
-  // s01_hook: mulai POV koridor samping (Polisi 1 bawa nampan) -> push-in rendah saat jongkok taruh & dorong rata masuk lubang 15 CM!
-  [0,                         0.98,         1.34, 2.32,   0.02, 0.86, -1.96, 56],
-  [atScene("s01_hook", 0.36), 0.32,         0.84, 1.48,  -0.84, 0.48, -2.02, 56],
-  [atScene("s01_hook", 0.86),-0.68,         0.78, 1.06,  -1.00, 0.46, -2.28, 54],
+  // s01_hook: low-angle tracking Polisi 1 bawa nampan -> menukik close-up lubang 15 CM -> intip wajah licik Choi!
+  [0,                           1.38,         1.10, 2.24,   0.18, 0.82, -1.88, 56],
+  [atScene("s01_hook", 0.30),   0.46,         0.86, 1.56,  -0.78, 0.54, -1.96, 56],
+  [atScene("s01_hook", 0.60),  -0.18,         0.56, 0.86,  -0.98, 0.34, -2.08, 50],
+  [atScene("s01_hook", 0.86),  -0.76,         0.68, 0.96,  -1.00, 0.44, -2.38, 52],
 
-  // s02_profil: DOLLY LURUS HALUS menembus jeruji ke dalam Sel 04 (tanpa hentakan X & frontWall dissolve mulus!)
-  [atScene("s02_profil", 0.16), -0.94,      1.34, 0.56,  -0.78, 1.15, -3.55, 58],
-  [atScene("s02_profil", 0.86), -0.32,      1.28, 0.42,  -0.78, 1.12, -3.55, 58],
+  // s02_profil: dolly lurus masuk Sel 04 -> LOW-ANGLE HERO kiri ranjang -> ARCING ORBIT 45° melingkar ke kanan!
+  [atScene("s02_profil", 0.14), -1.42,        0.92, 0.64,  -0.78, 1.06, -3.55, 58],
+  [atScene("s02_profil", 0.52), -0.68,        1.48, 0.18,  -0.75, 1.16, -3.55, 54],
+  [atScene("s02_profil", 0.88),  0.34,        1.24, 0.54,  -0.80, 1.10, -3.55, 56],
 
-  // s03_salep: DOLLY MUNDUR HALUS keluar ke koridor -> turun rendah saat Polisi 1 jongkok taruh salep!
-  [atScene("s03_salep", 0.14),   0.82,      1.32, 2.12,  -0.62, 0.96, -2.10, 58],
-  [atScene("s03_salep", 0.52),   0.32,      0.86, 1.56,  -0.85, 0.52, -2.05, 56],
-  [atScene("s03_salep", 0.92),   0.65,      1.26, 2.06,  -0.45, 1.02, -2.20, 58],
+  // s03_salep: OTS dekat Choi menggaruk -> mundur lebar kawal Polisi 1 dari koridor -> menukik close-up celah 15 CM!
+  [atScene("s03_salep", 0.10),  -0.68,        1.26, 1.18,  -1.10, 1.02, -2.65, 54],
+  [atScene("s03_salep", 0.30),   1.48,        1.32, 2.28,  -0.38, 0.94, -2.05, 58],
+  [atScene("s03_salep", 0.56),   0.04,        0.56, 0.84,  -0.96, 0.34, -2.08, 50],
+  [atScene("s03_salep", 0.90),   0.78,        1.30, 2.08,  -0.35, 1.04, -2.25, 58],
 
-  // s04_tidur: GLIDE HALUS WIDE CORRIDOR lewat APAR & papan pengumuman -> high-angle overview Pos Jaga!
-  [atScene("s04_tidur", 0.12),   2.40,      1.60, 2.46,   2.40, 1.32, -3.80, 60],
-  [atScene("s04_tidur", 0.42),   X_JAGA,    1.90, 1.88,   X_JAGA, 1.15, -3.80, 58],
-  [atScene("s04_tidur", 0.80),   X_JAGA,    1.62, 1.52,   X_JAGA, 1.24, -3.80, 56],
+  // s04_tidur: speed-glide koridor -> CRANE-UP tinggi overview Pos Jaga -> menukik menyapu (dolly-pan) 3 polisi tidur!
+  [atScene("s04_tidur", 0.10),   2.35,        1.56, 2.42,   2.45, 1.32, -3.80, 60],
+  [atScene("s04_tidur", 0.34),   X_JAGA,      2.32, 2.05,   X_JAGA, 1.05, -3.85, 60],
+  [atScene("s04_tidur", 0.58),   4.85,        1.38, 0.92,   5.15, 1.18, -4.10, 52],
+  [atScene("s04_tidur", 0.82),   7.05,        1.42, 0.96,   6.85, 1.18, -4.10, 52],
+  [atScene("s04_tidur", 0.98),   2.10,        1.48, 2.14,   1.05, 1.20, -3.80, 60],
 
-  // s05_umpan: glide koridor halus masuk Sel 04 (frontWall dissolve saat lewat!) -> ikuti Choi susun bantal & jalan ke lubang!
-  [atScene("s04_tidur", 0.98),   2.10,      1.50, 2.16,   1.05, 1.20, -3.80, 60],
-  [atScene("s05_umpan", 0.12),  -0.82,      1.38, 0.92,  -1.08, 0.98, -3.95, 58],
-  [atScene("s05_umpan", 0.58),  -0.45,      1.32, 0.54,  -0.55, 1.05, -3.55, 58],
-  [atScene("s05_umpan", 0.95),   0.78,      0.92, 1.12,   1.05, 0.56, -3.05, 58],
+  // s05_umpan: active tracking Choi gotong bantal -> zoom bahu berkilau salep -> MACRO CLOSE-UP LUBANG 15 CM (bersih bebas tiang)!
+  [atScene("s05_umpan", 0.12),  -0.68,        1.38, 0.96,  -1.12, 0.96, -3.95, 58],
+  [atScene("s05_umpan", 0.34),  -1.35,        1.22, 0.45,  -1.25, 0.92, -4.05, 54],
+  [atScene("s05_umpan", 0.58),  -0.28,        1.28, -0.05, -0.35, 1.08, -3.55, 50],
+  [atScene("s05_umpan", 0.80),   0.42,        0.82, 0.35,   0.95, 0.54, -3.05, 54],
+  [atScene("s05_umpan", 0.96),   0.48,        0.48, -1.18,  1.45, 0.30, -3.05, 48],
 
-  // s06_merayap & s07_lolos: LOW-ANGLE dramatis setinggi lantai -> push-in saat nyangkut -> track kanan saat POP!
-  [atScene("s06_merayap", 0.10), X_CUT,     0.78, 1.38,   X_CUT, 0.62, -3.05, 58],
-  [atScene("s07_lolos", 0.24),   X_CUT - 0.08, 0.68, 1.02, X_CUT, 0.54, -3.05, 56],
-  [atScene("s07_lolos", 0.94),   2.12,      0.96, 1.68,   2.20,  0.74, -3.05, 58],
+  // s06_merayap & s07_lolos: TAHAN CLOSE-UP LUBANG -> ORBIT MUNDUR KE SAMPING KORIDOR setinggi ubin -> PUSH-IN NYANGKUT -> WHIP-TRACK POP!
+  [atScene("s06_merayap", 0.18), 0.72,        0.48, -0.82,  1.45, 0.30, -3.05, 48],
+  [atScene("s06_merayap", 0.52), 2.18,        0.54, 0.48,   1.48, 0.42, -3.05, 54],
+  [atScene("s06_merayap", 0.92), 1.56,        0.64, 1.42,   1.48, 0.52, -3.05, 58],
+  [atScene("s07_lolos", 0.24),   1.32,        0.50, 0.42,   1.38, 0.34, -3.05, 48],
+  [atScene("s07_lolos", 0.56),   2.32,        0.62, 1.18,   1.92, 0.48, -3.05, 56],
+  [atScene("s07_lolos", 0.94),   3.05,        1.08, 1.82,   2.78, 0.86, -2.85, 58],
 
-  // s08_jinjit: TRACKING SHOT menyamping mengikuti Choi lewat 3 polisi -> GLIDE ke JENDELA TERBUKA BERBULAN!
-  [atScene("s08_jinjit", 0.10),  3.55,      1.52, 2.08,   4.45,  1.22, -3.55, 60],
-  [atScene("s08_jinjit", 0.44),  X_JAGA,    1.48, 1.62,   6.35,  1.26, -3.65, 58],
-  [atScene("s08_jinjit", 0.68),  7.65,      1.64, 0.35,   X_WIN, 1.62, -5.55, 58],
-  [atScene("s08_jinjit", 0.96),  X_WIN,     1.78, -0.78,  X_WIN, 1.82, -6.20, 58],
+  // s08_jinjit: STEALTH LOW-ANGLE PARALLAX (polisi tidur foreground, Choi jinjit) -> CRANE-UP kusen -> PUSH-IN LOMPAT BULAN!
+  [atScene("s08_jinjit", 0.10),  3.65,        1.18, 1.98,   4.65, 1.12, -3.25, 60],
+  [atScene("s08_jinjit", 0.34),  5.45,        1.12, 1.25,   6.05, 1.16, -3.15, 54],
+  [atScene("s08_jinjit", 0.56),  7.25,        1.32, 1.20,   7.95, 1.28, -4.25, 56],
+  [atScene("s08_jinjit", 0.74),  7.85,        1.76, 0.12,   X_WIN, 1.72, -5.55, 54],
+  [atScene("s08_jinjit", 0.96),  X_WIN,       1.92, -1.28,  X_WIN, 1.90, -6.40, 52],
 
-  // s09_geger: glide ke luar pintu Sel 04 (pintu digeser buka!) -> DOLLY LURUS LEWAT PINTU TERBUKA -> ZOOM-PUNCH KAGET -> pull-back!
-  [atScene("s09_geger", 0.04),   2.10,      1.48, 2.25,   0.45,  1.22, -2.50, 60],
-  [atScene("s09_geger", 0.15),   0.42,      1.38, 1.96,  -0.76,  1.15, -2.10, 58],
-  [atScene("s09_geger", 0.30),  -0.58,      1.38, 0.92,  -1.52,  1.02, -4.15, 58],
-  [atScene("s09_geger", 0.51),  -1.05,      1.34, 0.42,  -1.25,  1.24, -3.70, 56],
-  [atScene("s09_geger", 0.60),  -1.08,      1.34, -0.18, -1.18,  1.34, -3.55, 48],
-  [atScene("s09_geger", 0.94),  -0.72,      1.32, 0.62,  -0.78,  1.16, -3.55, 58],
+  // s09_geger: OTS geser pintu 3D buka -> FAST DOLLY-THROUGH ke kasur -> SNAP ZOOM-PUNCH KAGET -> WHIP-PULLBACK 2 polisi!
+  [atScene("s09_geger", 0.04),   2.15,        1.48, 2.24,   0.45,  1.22, -2.45, 60],
+  [atScene("s09_geger", 0.15),   0.64,        1.28, 1.88,  -0.68,  1.12, -2.10, 56],
+  [atScene("s09_geger", 0.30),  -0.55,        1.36, 0.82,  -1.52,  1.00, -4.15, 58],
+  [atScene("s09_geger", 0.51),  -1.08,        1.32, 0.32,  -1.24,  1.24, -3.70, 54],
+  [atScene("s09_geger", 0.60),  -1.12,        1.36, -0.32, -1.18,  1.38, -3.55, 46],
+  [atScene("s09_geger", 0.94),  -0.68,        1.34, 0.78,  -0.76,  1.16, -3.55, 58],
 
-  // s10_buru: crane naik tinggi & lebar ke langit biru + bukit pinus Miryang
-  [atScene("s10_buru", 0.14),   X_SKY - 1.2, 12.6,  2.20,   X_SKY, 10.8, -12.5, 58],
-  [atScene("s10_buru", 0.92),   X_SKY + 0.8, 11.4,  1.05,   X_SKY, 11.0, -12.5, 56],
+  // s10_buru: AERIAL DRONE SWEEP tinggi dari kiri bukit pinus menukik melintasi helikopter polisi!
+  [atScene("s10_buru", 0.10),   X_SKY - 3.6, 14.2,  3.80,   X_SKY - 1.2, 11.2, -12.5, 60],
+  [atScene("s10_buru", 0.52),   X_SKY - 0.2, 12.0,  0.80,   X_SKY - 0.2, 11.4, -12.5, 54],
+  [atScene("s10_buru", 0.92),   X_SKY + 3.0, 10.6, -1.20,   X_SKY + 1.0, 11.2, -12.5, 50],
 
-  // s11_ramen: crane turun sudut 3/4 dekat kompor ramen -> pull-back lebar ungkap kalender robek & Pak Lee!
-  [atScene("s11_ramen", 0.10),  X_GUBUK - 0.65, 1.44, 0.42, X_GUBUK - 0.35, 1.18, -3.60, 56],
-  [atScene("s11_ramen", 0.94),  X_GUBUK + 0.15, 1.38, 1.06, X_GUBUK + 0.12, 1.24, -3.80, 58],
+  // s11_ramen: CLOSE-UP panci ramen -> GESER NAIK ke kalender SEPT 2012 -> PULL-BACK & PAN KANAN Pak Lee kaget!
+  [atScene("s11_ramen", 0.10),  X_GUBUK + 0.15, 1.48, -0.28, X_GUBUK - 0.10, 1.24, -3.55, 48],
+  [atScene("s11_ramen", 0.36),  X_GUBUK - 1.10, 1.66, -0.18, X_GUBUK - 1.12, 1.64, -4.65, 48],
+  [atScene("s11_ramen", 0.54),  X_GUBUK - 0.52, 1.44,  0.48, X_GUBUK - 0.38, 1.26, -3.65, 54],
+  [atScene("s11_ramen", 0.92),  X_GUBUK + 0.38, 1.42,  1.24, X_GUBUK + 0.26, 1.24, -3.65, 58],
 
-  // s12_atap: HIGH-WIDE establishing rooftop -> turun LOW-ANGLE dramatis saat kardus diangkat!
-  [atScene("s12_atap", 0.10),   X_ATAP - 1.0, 2.38, 2.65,   X_ATAP, 1.12, -4.40, 58],
-  [atScene("s12_atap", 0.42),   X_ATAP,       1.12, 1.48,   X_ATAP, 1.34, -4.20, 58],
-  [atScene("s12_atap", 0.94),   X_ATAP,       1.38, 1.62,   X_ATAP, 1.28, -4.20, 56],
+  // s12_atap: CRANE DROP dari ketinggian helikopter -> MENUKIK TEGANG ke kardus bergetar -> HEROIC LOW-ANGLE REVEAL!
+  [atScene("s12_atap", 0.08),   X_ATAP - 1.35, 3.15, 3.35,   X_ATAP, 1.05, -4.20, 58],
+  [atScene("s12_atap", 0.32),   X_ATAP + 0.22, 0.92, -0.08,  X_ATAP - 0.05, 0.68, -4.20, 46],
+  [atScene("s12_atap", 0.54),   X_ATAP - 0.48, 1.06, 1.62,   X_ATAP, 1.32, -4.20, 58],
+  [atScene("s12_atap", 0.94),   X_ATAP + 0.48, 1.42, 1.82,   X_ATAP, 1.28, -4.20, 56],
 
-  // s13_epilog: TIGHT CLOSE-UP wajah Choi di jendela 11 CM -> PULL-BACK mulus ke 3 polisi melotot minum kopi!
-  [atScene("s13_epilog", 0.08), X_SEL11,      1.72, -1.42,  X_SEL11, 1.66, -4.80, 50],
-  [atScene("s13_epilog", 0.40), X_SEL11,      1.38, 2.38,   X_SEL11, 1.24, -4.50, 56],
-  [LUBANG_NASI_FRAMES,          X_SEL11,      1.36, 2.22,   X_SEL11, 1.24, -4.50, 56],
+  // s13_epilog: EXTREME CLOSE-UP Choi 11 CM -> FAST PULL-BACK -> PANNING KOMEDI 3 polisi melotot -> FINALE WIDE!
+  [atScene("s13_epilog", 0.08), X_SEL11,       1.72, -1.92,  X_SEL11, 1.66, -4.90, 44],
+  [atScene("s13_epilog", 0.34), X_SEL11,       1.42,  1.88,  X_SEL11, 1.28, -4.50, 56],
+  [atScene("s13_epilog", 0.56), X_SEL11 - 0.82, 1.34, 0.96,  X_SEL11 - 0.62, 1.18, -2.65, 52],
+  [atScene("s13_epilog", 0.78), X_SEL11 + 0.82, 1.34, 0.96,  X_SEL11 + 0.62, 1.18, -2.65, 52],
+  [atScene("s13_epilog", 0.95), X_SEL11,       1.40,  2.36,  X_SEL11, 1.26, -4.50, 56],
+  [LUBANG_NASI_FRAMES,          X_SEL11,       1.38,  2.26,  X_SEL11, 1.26, -4.50, 56],
 ];
 const CAM_KEYS = buildCamKeys();
 
@@ -1095,9 +1124,9 @@ const kAtRaw = (f: number): number[] => {
   return CAM_KEYS[CAM_KEYS.length - 1].slice(1);
 };
 
-// Double-smoothed kamera (Gaussian-like triangular kernel) -> perpindahan super halus tanpa hentakan!
+// Double-smoothed freestyle cinema camera + Steadicam breathing organik + tension/shock tremor (roll TETAP 0!)
 export const kamLubangNasi = (f: number): Cam => {
-  const rr = 9;
+  const rr = 7;
   const acc = [0, 0, 0, 0, 0, 0, 0];
   let wSum = 0;
   for (let d = -rr; d <= rr; d++) {
@@ -1108,12 +1137,34 @@ export const kamLubangNasi = (f: number): Cam => {
   }
   let [px, py, pz, lx, ly, lz, fov] = acc.map((v) => v / wSum);
 
+  // Subtle Steadicam breathing organik (kamera selalu hidup, tidak pernah mati seperti tripod!)
+  const bx = Math.sin(f * 0.085) * 0.028;
+  const by = Math.cos(f * 0.115) * 0.022;
+  px += bx;
+  py += by;
+  lx += bx * 0.35;
+  ly += by * 0.35;
+
+  // Getaran ketegangan halus saat pinggul Choi nyangkut di lubang 15 CM (roll TETAP 0!)
+  const stStart = atScene("s07_lolos", 0.08);
+  const stEnd = atScene("s07_lolos", 0.44);
+  if (f >= stStart && f <= stEnd) {
+    const u = (f - stStart) / Math.max(1, stEnd - stStart);
+    const amp = Math.sin(Math.PI * u) * 0.036;
+    const sx = Math.sin(f * 2.3) * amp;
+    const sy = Math.cos(f * 2.9) * amp * 0.8;
+    px += sx;
+    py += sy;
+    lx += sx * 0.6;
+    ly += sy * 0.6;
+  }
+
   // Getaran kaget dramatis teredam (tepat saat Polisi 1 melompat kaget menemukan bantal; roll TETAP 0!)
   const shStart = atScene("s09_geger", 0.57);
   const shEnd = atScene("s09_geger", 0.72);
   if (f >= shStart && f <= shEnd) {
     const u = (f - shStart) / Math.max(1, shEnd - shStart);
-    const amp = Math.sin(Math.PI * Math.min(1, u * 1.4)) * (1 - u) * 0.068;
+    const amp = Math.sin(Math.PI * Math.min(1, u * 1.4)) * (1 - u) * 0.072;
     const sx = Math.sin(f * 2.7) * amp;
     const sy = Math.cos(f * 3.3) * amp * 0.85;
     px += sx;
