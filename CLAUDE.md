@@ -104,7 +104,7 @@ Tokoh digambar dengan gaya **"kepala lentur + bentuk tubuh beragam"** seperti vi
 - Tiap tokoh di adegan: selalu `life(f, seed)` (tidak pernah diam kaku), mulut `viseme: talk(scene, baris, f)` saat bicara, reaksi `pop` + `emote` tepat di kata pemicu, tokoh beraksi pegang benda lewat `BlobInHand`.
 
 ## 2e. RETENSI SHORTS (dari data kanal: video 80-180 dtk mentok ±1k views, bertahan 45-58%, ditonton 40-52%)
-- **Durasi target ±55-60 detik (permintaan user: "jangan terlalu pendek, semenit aja"; maks 60).** Bila naskah kurang dari 55 dtk, tambah dialog lucu/reaksi tokoh atau narasi suasana (tanpa klaim fakta baru), bukan jeda kosong. Jeda antarkalimat ≤0,25 dtk, tempo narasi cepat.
+- **Durasi fleksibel < 2 menit (maks 120 detik; permintaan user: tidak harus dipaksa 60 detik — yang penting alur cerita mudah ditangkap, tempo enak diikuti, dan penuh aksi karakter tuntas).** Tambah beat aksi/dialog/reaksi tokoh agar cerita hidup, bukan jeda kosong. Jeda antarkalimat ≤0,25 dtk.
 - **Detik 0 = hook**: visual paling aneh/lucu + kalimat konflik langsung jalan bersamaan di frame 0 (tanpa fade-in, salam, intro, atau judul kosong). Target bertahan >70%.
 - **Judul**: singkat, satu anomali/angka kontras/kejadian tak masuk akal; teks judul di layar sama dengan judul unggahan.
 - **Akhir**: twist/punchline di kalimat terakhir, tanpa "kesimpulannya", tanpa ajakan subscribe; kartu akhir ≤1 dtk; usahakan frame terakhir menyambung ke frame pertama (loop) agar ditonton ulang.
