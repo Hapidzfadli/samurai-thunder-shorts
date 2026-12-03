@@ -24,23 +24,23 @@ export const LubangNasi: React.FC<{ withAudio?: boolean }> = ({ withAudio = fals
 /** 18 frame kunci aksi mencakup seluruh 13 adegan & semua beat penting untuk QA still lokal */
 export const LUBANG_NASI_PICKS: number[] = [
   at("s01_hook", 0.35),    // 01: Hook close-up lubang 15 CM + judul
-  at("s02_profil", 0.50),  // 02: Choi peregangan yoga di dalam sel
-  at("s03_salep", 0.42),   // 03: Polisi 1 berjalan mendekat bawa tube salep
-  at("s03_salep", 0.65),   // 04: Serah-terima tube salep lewat lubang 15 CM
-  at("s04_tidur", 0.55),   // 05: 3 polisi tertidur pulas 05:00 + CCTV hijau + Zzz
-  at("s05_umpan", 0.36),   // 06: Menyusun 2 bantal umpan di ranjang sel
+  at("s02_profil", 0.50),  // 02: Choi peregangan yoga di dalam sel Blender
+  at("s03_salep", 0.65),   // 03: Serah-terima tube salep lewat lubang 15 CM
+  at("s04_tidur", 0.06),   // 04: TRANSISI LORONG MULUS (Sel -> APAR & papan -> Pos Jaga!)
+  at("s04_tidur", 0.55),   // 05: 3 polisi tertidur pulas 05:00 + 2 CRT CCTV + Zzz
+  at("s05_umpan", 0.36),   // 06: Menyusun 2 bantal umpan di kasur Blender
   at("s05_umpan", 0.78),   // 07: Melumuri bahu & kepala dengan salep berkilau
-  at("s06_merayap", 0.60), // 08: Merayap horizontal tengkurap lewat celah 15 CM + stopwatch
+  at("s06_merayap", 0.60), // 08: Merayap horizontal menembus partisi 15 CM nyata
   at("s07_lolos", 0.28),   // 09: Pinggul nyangkut, meringis berkeringat
-  at("s07_lolos", 0.64),   // 10: Celana pendek lepas mental ke dalam sel + POP 00:34!
-  at("s08_jinjit", 0.52),  // 11: Berjinjit tepat di depan 3 polisi yang mendengkur
-  at("s09_geger", 0.68),   // 12: Pagi sirine merah, Polisi 1 & 3 kaget melihat bantal!
-  at("s10_buru", 0.55),    // 13: Helikopter polisi di langit biru Miryang + HUD 400 POLISI
-  at("s11_ramen", 0.30),   // 14: Choi menyamar masak 2 ramen di Gubuk Pak Lee
-  at("s11_ramen", 0.78),   // 15: Kalender SEPT 2012 robek + surat maaf + Pak Lee kaget
-  at("s12_atap", 0.25),    // 16: Kardus bergetar di balik dispenser air atap Miryang
+  at("s07_lolos", 0.64),   // 10: Celana lepas di dalam sel + meluncur keluar ke lorong!
+  at("s08_jinjit", 0.14),  // 11: TRACKING SHOT LORONG (Choi berjinjit lewat APAR menuju Pos Jaga!)
+  at("s08_jinjit", 0.56),  // 12: Berjinjit tepat di depan 3 polisi yang mendengkur
+  at("s09_geger", 0.68),   // 13: Pagi sirine merah di sel SAMA, Polisi 1 & 3 kaget!
+  at("s10_buru", 0.55),    // 14: Helikopter polisi di bukit pinus Miryang + HUD 400 POLISI
+  at("s11_ramen", 0.78),   // 15: Gubuk Pak Lee Blender (rak onggi, kalender robek, Pak Lee kaget)
+  at("s12_atap", 0.25),    // 16: Atap Miryang Blender (AC outdoor, dispenser, kardus)
   at("s12_atap", 0.72),    // 17: Kardus diangkat -> Choi angkat tangan diapit 2 polisi
-  at("s13_epilog", 0.65),  // 18: Sel Khusus 11 CM + 3 polisi melotot minum 6 kopi!
+  at("s13_epilog", 0.65),  // 18: Sel Khusus 11 CM Blender + 3 polisi melotot minum kopi!
 ];
 
 export const PratinjauLubangNasiVideo: React.FC = () => {
