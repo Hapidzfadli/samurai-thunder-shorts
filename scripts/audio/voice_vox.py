@@ -27,7 +27,7 @@ import numpy as np
 import torch
 
 ROOT = Path(__file__).resolve().parents[2]
-FPS = 30
+FPS = int(os.environ.get("VOX_FPS", "60"))
 WORK = ROOT / "out" / "voice"
 WORK.mkdir(parents=True, exist_ok=True)
 CAST = json.loads((ROOT / "voices" / "pengisi_suara.json").read_text())

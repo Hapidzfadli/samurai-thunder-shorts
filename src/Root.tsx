@@ -40,10 +40,24 @@ import {
   PratinjauBlenderLubangNasi,
   PRATINJAU_BLENDER_FRAMES,
 } from "./videos/lubang-nasi";
+import {
+  KursiBalon,
+  KURSI_BALON_FRAMES,
+  PratinjauKursiBalonVideo,
+  KURSI_BALON_PICKS,
+  SheetPemeranKursiBalon,
+  KartuPutaranPemeranKursiBalon,
+} from "./videos/kursi-balon";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      {/* ================================================================ VIDEO 3: TERBANG 4.900 M PAKAI KURSI TAMAN (v1) */}
+      <Composition id="KursiBalon" component={KursiBalon} durationInFrames={KURSI_BALON_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
+      <Composition id="PratinjauKursiBalonVideo" component={PratinjauKursiBalonVideo} durationInFrames={KURSI_BALON_PICKS.length} fps={30} width={1080} height={1920} />
+      <Composition id="SheetPemeranKursiBalon" component={SheetPemeranKursiBalon} durationInFrames={1} fps={30} width={2400} height={1880} />
+      <Composition id="KartuPutaranPemeranKursiBalon" component={KartuPutaranPemeranKursiBalon} durationInFrames={7} fps={30} width={1400} height={920} />
+
       {/* ================================================================ VIDEO 1: LUBANG NASI 15 CM (v5) */}
       <Composition id="LubangNasi" component={LubangNasi} durationInFrames={LUBANG_NASI_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
       <Composition id="PratinjauLubangNasiVideo" component={PratinjauLubangNasiVideo} durationInFrames={LUBANG_NASI_PICKS.length} fps={30} width={1080} height={1920} />

@@ -7,10 +7,10 @@
   - Gunakan `<RetroCard p={...} position={...} height={...} card={CARD} />` (`res={2}`, `faceCam: false, yaw: 0`).
   - `BeanCard` menggunakan ulang **satu** `DataTexture` + `ShaderMaterial` per instance (jauh lebih hemat VRAM & 2× lebih cepat di GPU).
   - Benda di tangan wajib menggunakan `<RetroInHand>` (berbasis `retroHandCanvas` + `beanCanvasToWorld`) sehingga benda 3D terpisah bisa berpindah tangan secara nyata.
-- **Pustaka Gerakan (`retroMotion.ts`)**:
-  - Semua tokoh aktif wajib memakai `life(f, seed)` (kedip & napas halus — jangan pernah kaku seperti patung).
-  - Gerakan berjalan memakai `walkSide(phaseOf(jarak, tinggi))` / `runSide` / `walkFront` agar kaki tidak pernah meluncur di lantai.
-  - Pose kunci dinamis memakai `kf(t, keys, base)` dan `mixPose`.
+- **Pustaka Gerakan (`retroMotion.ts`, kalibrasi 60 fps)**:
+  - Semua tokoh aktif wajib memakai `life(f, seed, 60)` dan `breathe(f, seed, 60)` pada video 60 fps (kedip & napas tetap natural, jangan pernah kaku seperti patung).
+  - Gerakan berjalan memakai `walkSide(phaseOf(jarak, tinggi))` / `runSide` / `walkFront` berbasis jarak nyata sehingga otomatis mulus pada 60 fps dan kaki tidak pernah meluncur di lantai.
+  - Pose kunci dinamis memakai `kf(t, keys, base)` dan `mixPose` — untuk aksi bawaan berpatokan 30 fps, oper `f * 0.5` (atau pakai progres `0..1` dari `progOf`).
 
 ## 2. Hukum Utama: Semua Aksi Harus Masuk Akal Secara Fisik
 Setiap kejadian yang disebut narasi wajib **terlihat dilakukan langkah demi langkah**, tidak boleh "tiba-tiba sudah terjadi":
@@ -25,10 +25,11 @@ Setiap kejadian yang disebut narasi wajib **terlihat dilakukan langkah demi lang
 - **Aksi Multi-Tahap yang Jelas**:
   - Contoh menyusun umpan bantal: pegang Bantal 1 berjalan ke kasur → letakkan → ambil Bantal 2 → tarik selimut → oles salep → berjalan ke celah → berlutut memasukkan kepala.
   - Contoh pemeriksaan sel dramatis: buka pintu geser 3D → jalan masuk ke kasur → singkap selimut → angkat bantal → **lompat kaget mundur** (ekspresi kaget + keringat + garis kejut komik `? !` + zoom-punch & tremor singkat).
-- **Arah Hadap Konsisten**:
-  - Berjalan menyamping memakai `view: "side"` (plus `flip: true` jika menghadap kiri),
-  - Berjalan menjauh memakai `back: true`,
+- **Arah Hadap Lengkap (4 Arah + 3/4 + 9 Ekspresi)**:
+  - Setiap pemeran utama wajib dicek di lembar putaran 4 arah (`Depan`, `Samping Kanan / sideR`, `Belakang / back`, `Samping Kiri / sideL`, + `3/4 Kiri/Kanan`) beserta 9 ekspresi wajah (`senang`, `nyengir`, `licik`, `datar`, `kaget`, `takut`, `meringis`, `marah`, `sedih`).
+  - Berjalan/beraksi menyamping memakai `view: "sideR"` (menghadap kanan) atau `view: "sideL"` (menghadap kiri),
+  - Memunggungi kamera/menunjuk latar memakai `view: "back"` (`BASE_BACK`),
   - Mendekat/dialog memakai `view: "front"` dengan `turn` halus ke lawan bicara.
-- **Lip-Sync Sinkron Kata**:
-  - Gunakan `talkAt(lines, scene, idx, frame)` dari `src/engine/timing.ts` untuk `mouthOpen` sehingga mulut bergerak tepat sesuai suku kata audio.
-  - Reaksi wajah muncul `0–3 frame` sebelum kata pemicu di narasi.
+- **Lip-Sync Sinkron Kata (60 fps)**:
+  - Gunakan `talkAt(lines, scene, idx, frame, 0.46)` pada video 60 fps (`0.92` untuk arsip 30 fps) dari `src/engine/timing.ts` agar gerak mulut tepat sesuai suku kata audio.
+  - Reaksi wajah muncul `0–6 frame` (pada 60 fps, ~0–0,1 dtk) sebelum kata pemicu di narasi.

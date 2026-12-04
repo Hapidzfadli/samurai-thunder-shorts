@@ -14,8 +14,11 @@ export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 /** smootherstep: kecepatan & percepatan nol di kedua ujung */
 export const ease = (x: number) => { const t = clamp01(x); return t * t * t * (t * (t * 6 - 15) + 10); };
 
-export const BASE_SIDE: PP = { view: "side", pitch: 0, bob: 0, squash: 0, headTilt: 0, armL: [-6, 6], armR: [10, 10], legL: [3, -3], legR: [-3, 3] };
-export const BASE_FRONT: PP = { view: "front", pitch: 0, bob: 0, squash: 0, headTilt: 0, armL: [-16, 8], armR: [16, -8], legL: [4, -2], legR: [-4, 2] };
+export const BASE_SIDE: PP = { view: "side", back: false, pitch: 0, bob: 0, squash: 0, headTilt: 0, armL: [-6, 6], armR: [10, 10], legL: [3, -3], legR: [-3, 3] };
+export const BASE_SIDE_R: PP = { ...BASE_SIDE, view: "sideR" };
+export const BASE_SIDE_L: PP = { view: "sideL", back: false, pitch: 0, bob: 0, squash: 0, headTilt: 0, armL: [10, 10], armR: [-6, 6], legL: [-3, 3], legR: [3, -3] };
+export const BASE_FRONT: PP = { view: "front", back: false, pitch: 0, bob: 0, squash: 0, headTilt: 0, armL: [-16, 8], armR: [16, -8], legL: [4, -2], legR: [-4, 2] };
+export const BASE_BACK: PP = { view: "back", back: true, pitch: 0, bob: 0, squash: 0, headTilt: 0, armL: [-14, 6], armR: [14, -6], legL: [4, -2], legR: [-4, 2] };
 
 const NUM = ["pitch", "bob", "squash", "headTilt", "look", "turn"] as const;
 const ARR = ["armL", "armR", "legL", "legR"] as const;
@@ -40,8 +43,11 @@ export const kf = (t: number, keys: Key[], base: PP): PP => {
 };
 
 /* ------------------------------------------------------------------ hidup (selalu ada) */
-export const life = (f: number, seed = 0): PP => ({ blink: (f + seed * 37) % 97 < 4 });
-export const breathe = (f: number, seed = 0) => Math.sin((f + seed * 11) * 0.09) * 2.2;
+export const life = (f: number, seed = 0, fps = 30): PP => {
+  const f30 = f * (30 / fps);
+  return { blink: (Math.floor(f30) + seed * 37) % 97 < 4 };
+};
+export const breathe = (f: number, seed = 0, fps = 30) => Math.sin((f * (30 / fps) + seed * 11) * 0.09) * 2.2;
 
 /* ------------------------------------------------------------------ siklus jalan / lari */
 const lift = (th: number) => Math.max(0, Math.cos(th));

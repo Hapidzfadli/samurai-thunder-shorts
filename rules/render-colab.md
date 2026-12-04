@@ -7,7 +7,7 @@
    - Cek dan **perbaiki sendiri** setiap cacat: tokoh terpotong, tiang/jeruji menghalangi, benda melayang/dilempar, dinding *pop*, cahaya terlalu gelap, subtitle bertabrakan.
 2. **QA File MP4 Final (Sebelum Kirim ke User)**:
    - Ekstrak 18 frame acuan langsung dari file `.mp4` hasil render Colab menggunakan `ffmpeg` dan gabungkan menjadi lembar kontak `exports/qa/<slug>-qa.jpg`.
-   - Verifikasi visual + cek spesifikasi (`ffprobe`: `1080×1920`, `30 fps`, durasi video & audio cocok, ukuran `< 100 MB` untuk GitHub).
+   - Verifikasi visual + cek spesifikasi (`ffprobe`: **`1080×1920`, `60 fps`** untuk semua video baru, durasi video & audio cocok, loudness `~-14 LUFS`, ukuran `< 100 MB` untuk GitHub).
 
 ## 2. Render GPU Google Colab (Wajib untuk Video MP4)
 - **Semua render video penuh (`.mp4`) dijalankan di Google Colab T4 GPU**, bukan CPU container (kecuali user meminta render lokal lewat `scripts/render/render_lokal.sh`).
@@ -21,13 +21,13 @@ bash scripts/render/colab_setup_gpu.sh
 ```
 sebelum menjalankan Remotion. Tanpa ini, Chromium diam-diam jatuh ke CPU Mesa (`nvidia-smi` = `0%`).
 
-### Perintah Render Optimal (T4 GPU)
+### Perintah Render Optimal (T4 GPU, 60 fps)
 ```bash
 npx remotion render src/index.ts <Komposisi> out/silent.mp4 \
-  --gl=angle-egl --concurrency=4 --muted --crf=18 --x264-preset=fast
+  --gl=angle-egl --concurrency=$(nproc) --muted --crf=19 --x264-preset=fast
 ```
-- **Performa teruji (T4)**: GPU aktif `54–85%` (~820 MiB VRAM), kecepatan `350–470 frame/menit` (`~3–6 menit` untuk video penuh `1.560–2.510` frame).
-- **Sweet spot**: `--concurrency=4` dan `--gl=angle-egl` (lebih cepat 1,7× dibanding `vulkan`; concurrency 6–8 melambat karena antrean GPU).
+- **Performa & Concurrency (T4)**: gunakan `--concurrency=$(nproc)` (2 pada T4 Standard 2 vCPU, 4 pada mesin 4+ vCPU; Remotion menolak angka lebih besar dari jumlah vCPU). Video `60 fps` berdurasi 50–60 dtk berisi `3.000–3.600` frame (~8–15 menit di T4).
+- **Ukuran file `< 100 MB` (GitHub)**: pada `60 fps`, gunakan `--crf=19` (atau `--crf=20` bila durasi > 60 dtk) agar tetap tajam namun nyaman di bawah batas 100 MB GitHub.
 - Setelah selesai, mux dengan audio master memakai `ffmpeg -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart`.
 
 ### Checklist Optimasi Kode agar Render Tetap Cepat
@@ -37,7 +37,7 @@ npx remotion render src/index.ts <Komposisi> out/silent.mp4 \
 - **N8AO**: selalu `halfRes = true`.
 
 ### Keamanan Sesi Colab
-- Jalankan proses render panjang dengan `nohup ... > render.log 2>&1 &` agar tidak terputus.
+- Jalankan proses render panjang dengan `nohup bash render.sh > render.log 2>&1 </dev/null &` agar langsung melepaskan kernel Jupyter; pantau progres lewat `colab download` (HTTPS) daripada menahan loop di `colab exec`.
 - **Jangan** jalankan `pkill -f chrome` atau `pkill -f run.sh` di Colab (dapat mematikan runtime).
 - Jika sesi CLI berstatus *pruned* padahal runtime masih aktif, sambung ulang dengan `python3 scripts/render/colab_reattach.py <nama>`.
 - Setelah hasil `.mp4` diunduh dan diverifikasi, **wajib** jalankan `colab stop` dan pastikan `colab usage` = `0.00/jam`.

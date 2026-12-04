@@ -1,9 +1,10 @@
 # Aturan Produksi Video YouTube Shorts 3D Retro
 
-Panduan standar produksi kanal **PZClip** (`1080×1920`, `30 fps`, Bahasa Indonesia).  
+Panduan standar produksi kanal **PZClip** (`1080×1920`, **`60 fps`** untuk semua video baru, Bahasa Indonesia).  
 Acuan kualitas visual & pipeline:
-- **Kotak Komputer v6** ([`src/videos/kotak-komputer/`](../src/videos/kotak-komputer/)) → [`exports/kotak-komputer-satu-shot-v6.mp4`](../exports/kotak-komputer-satu-shot-v6.mp4)
-- **Lubang Nasi 15 CM v5** ([`src/videos/lubang-nasi/`](../src/videos/lubang-nasi/)) → [`exports/lubang-nasi-15cm-34dtk-v5.mp4`](../exports/lubang-nasi-15cm-34dtk-v5.mp4)
+- **Kotak Komputer v6** ([`src/videos/kotak-komputer/`](../src/videos/kotak-komputer/)) → [`exports/kotak-komputer-satu-shot-v6.mp4`](../exports/kotak-komputer-satu-shot-v6.mp4) *(arsip 30 fps)*
+- **Lubang Nasi 15 CM v5** ([`src/videos/lubang-nasi/`](../src/videos/lubang-nasi/)) → [`exports/lubang-nasi-15cm-34dtk-v5.mp4`](../exports/lubang-nasi-15cm-34dtk-v5.mp4) *(arsip 30 fps)*
+- **Kursi Balon 4.900 M v1** ([`src/videos/kursi-balon/`](../src/videos/kursi-balon/)) → [`exports/kursi-balon-4900m-v1.mp4`](../exports/kursi-balon-4900m-v1.mp4) *(arsip 30 fps, acuan karakter 4 arah + 9 ekspresi)*
 
 ## Daftar Aturan per Topik
 
