@@ -12,7 +12,32 @@
   - Gerakan berjalan memakai `walkSide(phaseOf(jarak, tinggi))` / `runSide` / `walkFront` agar kaki tidak pernah meluncur di lantai.
   - Pose kunci dinamis memakai `kf(t, keys, base)` dan `mixPose`.
 
-## 2. Hukum Utama: Semua Aksi Harus Masuk Akal Secara Fisik
+## 2. Animasi Dasar Wajib (Setiap Tokoh)
+Setiap tokoh yang tampil — termasuk figuran yang bergerak — **wajib bisa** melakukan gerakan dasar berikut dari **segala arah hadap**, tanpa kaki meluncur dan tanpa loncatan pose:
+
+| Gerakan | Arah hadap wajib | Status di `retroMotion.ts` |
+|---|---|---|
+| **Jalan** | samping kanan/kiri, depan (mendekat), belakang (menjauh), **diagonal 3/4** (4 arah) | ✅ `walkSide`, `walkFront(back)` · ⚠️ diagonal 3/4 belum ada |
+| **Lari** | samping, depan, belakang, diagonal | ✅ `runSide` · ⚠️ lari depan/belakang/diagonal belum ada |
+| **Belok/Berbalik** | transisi antar arah hadap (6–8 frame), bukan ganti kartu mendadak | ⚠️ belum ada |
+| **Jongkok** (turun → tahan → berdiri) | samping & depan | ✅ `crouch` (samping) · ⚠️ depan belum ada |
+| **Lompat** (ancang → tolak → melayang → mendarat + *squash*) | samping & depan | ✅ `jump` (samping), `cheer` (depan) |
+| **Duduk** (turun ke kursi/lantai → duduk → **berdiri lagi**) | samping & depan | ✅ `sitDown` (samping) · ⚠️ depan & berdiri-dari-duduk belum ada |
+| Berlutut, ambil barang, bawa, dorong, tunjuk, lambai, kaget | sesuai adegan | ✅ tersedia |
+
+- Gerakan bertanda ⚠️ **wajib dibuat dulu** di `src/characters/retroMotion.ts` (bersama, bukan di modul video) sebelum dipakai, lalu ditampilkan di `MotionSheetRetro` sebagai bukti QA.
+- Arah hadap tokoh harus selalu cocok dengan arah geraknya di dunia 3D (lihat §4 "Arah Hadap Konsisten").
+
+## 3. Tempo Aksi Gesit
+Karakter harus terasa **cekatan dan lincah**, bukan lambat seperti boneka:
+- **Siklus jalan** `≤ 24 frame` per langkah ganda (lari `≤ 16 frame`); jalan biasa default memakai `amp ≥ 1`.
+- **Transisi pose** (berdiri → jongkok, ambil barang, menoleh, berbalik) `6–10 frame`; antisipasi singkat `3–5 frame`, lalu aksi langsung — jangan berlama-lama.
+- **Lompat penuh `≤ 26 frame`**, **duduk `≤ 20 frame`**, **jongkok `≤ 14 frame`** (durasi lama di pustaka saat ini wajib dipercepat lewat parameter kecepatan, bukan disalin ulang).
+- **Overlap aksi**: tokoh boleh mulai aksi berikutnya sebelum aksi sebelumnya selesai penuh (mis. berjalan sambil mulai menoleh/meraih).
+- **Tidak ada diam > 1 dtk**: tokoh yang tidak beraksi tetap `life()` + gerak sekunder (menoleh, menggeser berat badan, gestur tangan saat bicara).
+- Tetap patuhi hukum fisik di §4: gesit ≠ melompat pose; setiap tahap aksi tetap terlihat, hanya lebih cepat.
+
+## 4. Hukum Utama: Semua Aksi Harus Masuk Akal Secara Fisik
 Setiap kejadian yang disebut narasi wajib **terlihat dilakukan langkah demi langkah**, tidak boleh "tiba-tiba sudah terjadi":
 
 - **Benda 3D Terpisah**: nampan nasi, salep, bantal, palu, paku, gelas kopi, senter, dll. adalah objek 3D nyata yang mengikuti posisi tangan karakter.

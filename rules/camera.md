@@ -6,6 +6,7 @@
 
 ## 2. Satu Dunia 3D & Transisi Kamera Mulus (Tanpa Cut Patah)
 - Hubungkan lokasi-lokasi yang berdekatan secara fisik dalam **satu kanvas 3D**.
+- **Kamera Menelusuri Dunia**: manfaatkan dunia yang lengkap (lihat `visual-style.md` §3) — kamera aktif menjelajah: terbang melintasi halaman, menyusuri koridor, naik tangga, menembus jendela, dan mengikuti tokoh berlari. Hindari kamera yang hanya berputar di satu ruangan sepanjang video.
 - Perpindahan antarruangan dilakukan dengan menggerakkan kamera melintasi koridor, pintu, atau jendela — hindari *hard cut* kecuali untuk insert 2D khusus (mis. X-ray atau foto).
 - **Dissolve Dinding Depan (Nol Pop!)**: saat kamera masuk/keluar ruangan yang berdinding depan (mis. pintu/jeruji sel), **jangan** mematikan `visible = false` secara mendadak! Kloning material dinding depan dan animasikan `opacity` `1 → 0` (dan `depthWrite`) secara halus selama 8–15 frame tepat saat lensa melintas (`smoothRamp`).
 
