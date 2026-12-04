@@ -6,15 +6,16 @@
 
 ## 2. Satu Dunia 3D & Transisi Kamera Mulus (Tanpa Cut Patah)
 - Hubungkan lokasi-lokasi yang berdekatan secara fisik dalam **satu kanvas 3D**.
+- **Kamera Menelusuri Dunia**: manfaatkan dunia yang lengkap (lihat `visual-style.md` §3) — kamera aktif menjelajah: terbang melintasi halaman, menyusuri koridor, naik tangga, menembus jendela, dan mengikuti tokoh berlari. Hindari kamera yang hanya berputar di satu ruangan sepanjang video.
 - Perpindahan antarruangan dilakukan dengan menggerakkan kamera melintasi koridor, pintu, atau jendela — hindari *hard cut* kecuali untuk insert 2D khusus (mis. X-ray atau foto).
-- **Dissolve Dinding Depan (Nol Pop!)**: saat kamera masuk/keluar ruangan yang berdinding depan (mis. pintu/jeruji sel), **jangan** mematikan `visible = false` secara mendadak! Kloning material dinding depan dan animasikan `opacity` `1 → 0` (dan `depthWrite`) secara halus selama **16–30 frame (pada 60 fps, ~0,25–0,5 dtk)** tepat saat lensa melintas (`smoothRamp`).
+- **Dissolve Dinding Depan (Nol Pop!)**: saat kamera masuk/keluar ruangan yang berdinding depan (mis. pintu/jeruji sel), **jangan** mematikan `visible = false` secara mendadak! Kloning material dinding depan dan animasikan `opacity` `1 → 0` (dan `depthWrite`) secara halus selama `0,27–0,5 dtk` (16–30 frame @60) tepat saat lensa melintas (`smoothRamp`).
 
 ## 3. Kamera Freestyle Sinematik & Hidup (Kalibrasi 60 fps)
-Gunakan sistem di `src/camera/freestyle.ts` agar kamera tidak pernah terasa kaku/statis seperti tripod. Pada standar **`60 fps`**, selalu skalakan parameter berbasis frame (`×2` durasi frame, `÷2` frekuensi per frame — atau pakai waktu `t = f / 60`):
+Gunakan sistem di `src/camera/freestyle.ts` agar kamera tidak pernah terasa kaku/statis seperti tripod. Di video **`60 fps`**, evaluasi fungsi berbasis 30 fps memakai `t30(frame)` dari `src/engine/fps.ts` (atau skalakan durasi frame `×2` & frekuensi `÷2`):
 
-- **Double-Smoothed Keyframes (`evaluateCamKeys`)**: interpolasi `pos`, `look`, dan `fov` terpisah dengan *smoothstep* lalu dihaluskan ulang memakai kernel segitiga (radius **`14` frame pada 60 fps**, setara ~0,23 dtk) sehingga pergantian sudut super mulus tanpa hentakan.
-- **Steadicam Breathing (`addSteadicamBreathing`)**: osilasi organik sangat halus (`±2–3 cm`) pada posisi & titik pandang agar frame selalu terasa hidup (pada 60 fps pakai `freqX = 0.042, freqY = 0.058`, atau oper `f * 0.5`).
-- **Tremor Teredam (`addTremor`)**: getaran mikro khusus untuk momen ketegangan atau kaget (*roll tetap 0!* — pada 60 fps pakai `freqX = 1.15, freqY = 1.45` agar ritme getar tetap sinematik).
+- **Double-Smoothed Keyframes (`evaluateCamKeys`)**: interpolasi `pos`, `look`, dan `fov` terpisah dengan *smoothstep* lalu dihaluskan ulang memakai kernel segitiga (radius ~0,23 dtk = ~7 frame basis 30 fps via `t30(frame)`, atau radius `14` frame langsung di 60 fps) sehingga pergantian sudut super mulus tanpa hentakan.
+- **Steadicam Breathing (`addSteadicamBreathing`)**: osilasi organik sangat halus (`±2–3 cm`) pada posisi & titik pandang agar frame selalu terasa hidup (pakai `t30(frame)` atau `freqX = 0.042, freqY = 0.058`).
+- **Tremor Teredam (`addTremor`)**: getaran mikro khusus untuk momen ketegangan atau kaget (*roll tetap 0!* — pakai `t30(frame)` atau `freqX = 1.15, freqY = 1.45`).
 - **Variasi POV & Motif Gerak**:
   - Kombinasikan *wide corridor*, sudut samping 3/4, *low-angle* setinggi lantai, *over-the-shoulder* (OTS), *high-angle crane*, dan *macro close-up → orbit pullback*.
   - Contoh pola efektif: untuk aksi masuk celah sempit, **tahan close-up di celah dulu** agar penonton melihat sempitnya lubang, lalu **orbit mundur ke samping koridor** untuk menampakkan keseluruhan badan yang merayap.

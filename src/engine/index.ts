@@ -4,5 +4,6 @@ export * from "./postprocess";
 export * from "./primitives";
 export * from "./glbLoader";
 export * from "./timing";
+export * from "./fps";
 export * from "./ui/Watermark";
 export * from "./ui/Subtitle";

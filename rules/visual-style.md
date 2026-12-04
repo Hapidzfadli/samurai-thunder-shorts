@@ -36,3 +36,15 @@ Untuk dunia arsitektur terhubung (contoh: Sel 04 → Lorong → Pos Jaga di `ble
    - Wajib panggil `invalidate()` dan `advance()` via double `requestAnimationFrame` sebelum `continueRender(handle)` agar frame pertama tidak pernah kosong.
    - Mesh lantai/plafon/bukit: `castShadow = false`, `receiveShadow = true`.
    - Karakter berrangka (*skinned mesh*) dari Blender tidak dipakai di Remotion — selalu gunakan kartu 2D `RetroCard` (`res={2}`) agar ekspresi dan gerakan presisi.
+
+## 3. Dunia 3D Lengkap & Ramai (Wajib)
+Kamera harus bisa **menelusuri dunia 3D secara bebas**, jadi dunia dibangun utuh — bukan set panggung satu sisi:
+- **Tanpa ruang hampa**: setiap arah pandang kamera (termasuk sudut 360° saat orbit, *low-angle*, dan *crane*) wajib menampilkan dinding, langit, bangunan, atau lanskap. Tidak boleh terlihat tepi dunia, latar kosong, atau objek setengah jadi.
+- **Ruang bersambung lengkap**: lokasi cerita disambung lorong, pintu, tangga, halaman, dan jalan sungguhan sehingga kamera bisa berpindah tanpa *cut*. Dari dalam ruangan, jendela/pintu menampakkan dunia luar yang benar-benar dimodelkan.
+- **Ramai & hidup**: setiap area berisi
+  - **figuran** (`RetroCard`) yang beraktivitas sesuai lokasi (berjalan, duduk, bekerja, mengobrol) dengan `life()` — minimal 3–6 figuran di area publik,
+  - **properti padat** khas lokasi (lihat §1 "Ruangan Padat Properti"), plus kendaraan, hewan, pot tanaman, papan, kabel, sampah kecil bila sesuai,
+  - **gerak lingkungan**: asap, debu, daun, kain/bendera, lampu berkedip, burung, air — minimal satu elemen bergerak di setiap frame.
+- **Detail jarak dekat & jauh**: objek dekat kamera bertekstur rapi untuk *close-up*; latar jauh tetap berisi siluet bangunan/bukit/kerumunan, bukan bidang datar.
+- **QA dunia**: sebelum menyusun adegan, render lembar kontak **tur kamera keliling dunia** (min. 12 frame dari berbagai sudut) untuk membuktikan dunia lengkap tanpa celah.
+- **Performa tetap**: figuran & properti jauh memakai culling/LOD sesuai checklist di `render-colab.md`, agar dunia ramai tetap cepat dirender di T4.

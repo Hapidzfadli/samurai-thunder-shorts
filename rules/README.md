@@ -20,9 +20,9 @@ Acuan kualitas visual & pipeline:
 
 ## Alur Produksi Wajib (Jangan Dilompati)
 
-1. **Riset & Konsep** — verifikasi fakta, ciri visual tokoh, arsitektur lokasi, dan daftar properti per ruangan (tidak boleh ada ruangan kosong).
+1. **Riset & Konsep** — verifikasi fakta, ciri visual tokoh, arsitektur lokasi, dan daftar properti per ruangan (tidak boleh ada ruangan kosong). Rancang dunia 3D **lengkap & ramai** yang bisa ditelusuri kamera (lihat `visual-style.md` §3).
 2. **Persetujuan Awal (Satu Paket)** — ajukan sekaligus sebelum menulis adegan:
-   - Lembar pemeran & ekspresi (`SheetPemeran<X>`),
+   - Lembar pemeran & ekspresi (`SheetPemeran<X>`) **plus lembar gerakan dasar** tiap tokoh utama (jalan 8 arah, lari, jongkok, lompat, duduk — lihat `character-action.md` §1),
    - Daftar properti & arsitektur latar,
    - Rancangan adegan lengkap dengan **daftar gerakan fisik (*action beats*)** dan storyboard/pergerakan kamera.
 3. **Naskah & Audio Master** — tulis `scripts/naskah/<slug>.json`, hasilkan suara via `scripts/audio/voice_vox.py`, lalu mix SFX + musik + timing JSON lewat `scripts/audio/build_<slug>.py`.
@@ -33,8 +33,10 @@ Acuan kualitas visual & pipeline:
 
 ## Aturan Retensi YouTube Shorts
 
-- **Durasi fleksibel `< 2 menit` (maks 120 dtk)**: prioritaskan alur cerita yang enak diikuti dan aksi karakter yang tuntas — jangan memangkas aksi penting hanya demi angka 60 detik, tetapi jaga tempo tetap cepat dan padat (jeda antarkalimat `≤ 0,25 dtk`).
-- **Detik 0 = Hook**: langsung tampilkan aksi paling unik/menarik + kalimat konflik di frame 0 (tanpa fade-in, salam, atau layar judul kosong).
+- **Frame Rate `60 fps` (video baru)**: komposisi Remotion `fps={60}`, skrip audio `FPS = 60` (`timing.json` → `"fps": 60`). Pustaka gerakan & kamera tetap berbasis 30 fps — panggil dengan `t30(frame)` dari `src/engine/fps.ts` dan gunakan `talkAt(..., mouthFreq())` agar kecepatan gerak/mulut benar. Video lama 30 fps tidak diubah.
+- **Durasi MAKSIMAL `60 detik` (`≤ 3.600 frame` @60 fps)**: cerita wajib padat dan tuntas dalam 1 menit. Pangkas narasi, bukan aksi kunci; jeda antarkalimat `≤ 0,25 dtk`. Bila draf naskah > 60 dtk, ringkas naskahnya — jangan mengandalkan percepatan audio di atas batas `atempo` di `audio-voice.md`.
+- **3 Detik Pertama Wajib Memikat (frame `0–180` @60 fps)**: frame 0 langsung aksi paling unik/menarik + kalimat konflik (tanpa fade-in, salam, atau layar judul kosong). Dalam 3 detik pertama harus ada **gerakan karakter yang jelas + gerakan kamera + judul anomali/angka kontras** sekaligus. Lembar QA wajib memuat detik `0`, `1,5`, dan `3` (frame `0`, `90`, `180`) untuk dicek khusus.
+- **Tempo Aksi Gesit**: tidak boleh ada momen tanpa gerak (karakter diam + kamera diam) lebih dari `1 dtk`. Detail tempo aksi ada di `character-action.md`.
 - **Judul layar = Judul unggahan**: singkat, berbasis anomali atau angka kontras (mis. *KABUR LEWAT LUBANG 15 CM*).
 - **Akhir**: punchline/twist di kalimat terakhir, tanpa "kesimpulannya" dan tanpa ajakan subscribe.
 - **Topik sensitif/nyata**: tokoh terduga tetap dijaga fiktif bila perlu, gunakan bahasa faktual ("diduga", "menurut laporan").

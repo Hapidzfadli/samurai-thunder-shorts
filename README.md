@@ -1,6 +1,6 @@
 # PZClip — Studio Produksi YouTube Shorts 3D Retro
 
-Repositori produksi video YouTube Shorts vertikal (`1080×1920`, `30 fps`) bergaya **Retro 3D satu-shot** menggunakan **Remotion**, **Three.js / React Three Fiber**, **Blender 4.x (`.glb`)**, dan **VoxCPM2**.
+Repositori produksi video YouTube Shorts vertikal (`1080×1920`, `60 fps` untuk video baru) bergaya **Retro 3D satu-shot** menggunakan **Remotion**, **Three.js / React Three Fiber**, **Blender 4.x (`.glb`)**, dan **VoxCPM2**.
 
 ## Video Final Tersimpan
 

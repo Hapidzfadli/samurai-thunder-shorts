@@ -7,7 +7,7 @@
    - Cek dan **perbaiki sendiri** setiap cacat: tokoh terpotong, tiang/jeruji menghalangi, benda melayang/dilempar, dinding *pop*, cahaya terlalu gelap, subtitle bertabrakan.
 2. **QA File MP4 Final (Sebelum Kirim ke User)**:
    - Ekstrak 18 frame acuan langsung dari file `.mp4` hasil render Colab menggunakan `ffmpeg` dan gabungkan menjadi lembar kontak `exports/qa/<slug>-qa.jpg`.
-   - Verifikasi visual + cek spesifikasi (`ffprobe`: **`1080×1920`, `60 fps`** untuk semua video baru, durasi video & audio cocok, loudness `~-14 LUFS`, ukuran `< 100 MB` untuk GitHub).
+   - Verifikasi visual + cek spesifikasi (`ffprobe`: **`1080×1920`, `60 fps`** untuk video baru, arsip lama `30 fps`, durasi video & audio cocok, loudness `~-14 LUFS`, ukuran `< 100 MB` untuk GitHub — bila 60 fps mendekati/melewati batas, naikkan `--crf` ke `20–22`).
 
 ## 2. Render GPU Google Colab (Wajib untuk Video MP4)
 - **Semua render video penuh (`.mp4`) dijalankan di Google Colab T4 GPU**, bukan CPU container (kecuali user meminta render lokal lewat `scripts/render/render_lokal.sh`).
@@ -26,8 +26,8 @@ sebelum menjalankan Remotion. Tanpa ini, Chromium diam-diam jatuh ke CPU Mesa (`
 npx remotion render src/index.ts <Komposisi> out/silent.mp4 \
   --gl=angle-egl --concurrency=$(nproc) --muted --crf=19 --x264-preset=fast
 ```
-- **Performa & Concurrency (T4)**: gunakan `--concurrency=$(nproc)` (2 pada T4 Standard 2 vCPU, 4 pada mesin 4+ vCPU; Remotion menolak angka lebih besar dari jumlah vCPU). Video `60 fps` berdurasi 50–60 dtk berisi `3.000–3.600` frame (~8–15 menit di T4).
-- **Ukuran file `< 100 MB` (GitHub)**: pada `60 fps`, gunakan `--crf=19` (atau `--crf=20` bila durasi > 60 dtk) agar tetap tajam namun nyaman di bawah batas 100 MB GitHub.
+- **Performa & Concurrency (T4)**: gunakan `--concurrency=$(nproc)` (2 pada T4 Standard 2 vCPU, 4 pada mesin 4+ vCPU; Remotion menolak angka lebih besar dari jumlah vCPU). Video `60 fps` berdurasi 50–60 dtk berisi `3.000–3.600` frame (~8–14 menit di T4).
+- **Ukuran file `< 100 MB` (GitHub)**: pada `60 fps`, gunakan `--crf=19` (atau `--crf=20..22` bila mendekati 100 MB) agar tetap tajam namun nyaman di bawah batas GitHub.
 - Setelah selesai, mux dengan audio master memakai `ffmpeg -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart`.
 
 ### Checklist Optimasi Kode agar Render Tetap Cepat

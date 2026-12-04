@@ -1,6 +1,7 @@
 /* ================================================================== */
 /* retroMotion: pustaka GERAKAN tokoh gaya retro (drawRetro).           */
-/* Setiap aksi = fungsi waktu (frame, 30 fps) → RetroParams parsial.    */
+/* Setiap aksi = fungsi waktu (frame BASIS 30 fps) → RetroParams parsial.*/
+/* Video 60 fps: panggil dengan t30(frame) dari src/engine/fps.ts.     */
 /* Sudut sendi = sudut DUNIA (0 = ke bawah, + = ke depan/kanan).        */
 /* Tampak samping menghadap KANAN (flip kartu untuk kiri).              */
 /* ================================================================== */
