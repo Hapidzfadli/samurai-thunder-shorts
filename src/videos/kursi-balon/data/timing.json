@@ -1,0 +1,998 @@
+{
+ "fps": 30,
+ "total": 1680,
+ "scenes": {
+  "s01_hook": {
+   "from": 0,
+   "to": 151,
+   "t0": 0.0,
+   "t1": 5.036
+  },
+  "s02_putus": {
+   "from": 151,
+   "to": 309,
+   "t0": 5.036,
+   "t1": 10.3
+  },
+  "s03_naik": {
+   "from": 309,
+   "to": 499,
+   "t0": 10.3,
+   "t1": 16.63
+  },
+  "s04_pesawat": {
+   "from": 499,
+   "to": 712,
+   "t0": 16.63,
+   "t1": 23.719
+  },
+  "s05_radio": {
+   "from": 712,
+   "to": 812,
+   "t0": 23.719,
+   "t1": 27.07
+  },
+  "s06_tembak": {
+   "from": 812,
+   "to": 933,
+   "t0": 27.07,
+   "t1": 31.095
+  },
+  "s07_jatuh": {
+   "from": 933,
+   "to": 1072,
+   "t0": 31.095,
+   "t1": 35.722
+  },
+  "s08_kabel": {
+   "from": 1072,
+   "to": 1289,
+   "t0": 35.722,
+   "t1": 42.972
+  },
+  "s09_polisi": {
+   "from": 1289,
+   "to": 1462,
+   "t0": 42.972,
+   "t1": 48.744
+  },
+  "s10_museum": {
+   "from": 1462,
+   "to": 1670,
+   "t0": 48.744,
+   "t1": 55.685
+  }
+ },
+ "lines": [
+  {
+   "scene": "s01_hook",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Pria ini mengikat empat puluh dua balon ke kursi taman.",
+   "from": 1,
+   "to": 74,
+   "words": [
+    {
+     "w": "Pria",
+     "from": 1,
+     "to": 6
+    },
+    {
+     "w": "ini",
+     "from": 6,
+     "to": 10
+    },
+    {
+     "w": "mengikat",
+     "from": 10,
+     "to": 21
+    },
+    {
+     "w": "empat",
+     "from": 21,
+     "to": 27
+    },
+    {
+     "w": "puluh",
+     "from": 27,
+     "to": 44
+    },
+    {
+     "w": "dua",
+     "from": 44,
+     "to": 49
+    },
+    {
+     "w": "balon",
+     "from": 49,
+     "to": 56
+    },
+    {
+     "w": "ke",
+     "from": 56,
+     "to": 59
+    },
+    {
+     "w": "kursi",
+     "from": 59,
+     "to": 64
+    },
+    {
+     "w": "taman.",
+     "from": 64,
+     "to": 68
+    }
+   ]
+  },
+  {
+   "scene": "s01_hook",
+   "idx": 1,
+   "voice": "dodi",
+   "text": "Niatnya cuma melayang sepuluh meter di halaman.",
+   "from": 77,
+   "to": 145,
+   "words": [
+    {
+     "w": "Niatnya",
+     "from": 77,
+     "to": 86
+    },
+    {
+     "w": "cuma",
+     "from": 86,
+     "to": 90
+    },
+    {
+     "w": "melayang",
+     "from": 90,
+     "to": 102
+    },
+    {
+     "w": "sepuluh",
+     "from": 102,
+     "to": 117
+    },
+    {
+     "w": "meter",
+     "from": 117,
+     "to": 127
+    },
+    {
+     "w": "di",
+     "from": 127,
+     "to": 130
+    },
+    {
+     "w": "halaman.",
+     "from": 130,
+     "to": 138
+    }
+   ]
+  },
+  {
+   "scene": "s02_putus",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Begitu talinya dipotong, kursinya langsung melesat bagai roket!",
+   "from": 156,
+   "to": 248,
+   "words": [
+    {
+     "w": "Begitu",
+     "from": 156,
+     "to": 166
+    },
+    {
+     "w": "talinya",
+     "from": 166,
+     "to": 175
+    },
+    {
+     "w": "dipotong,",
+     "from": 175,
+     "to": 194
+    },
+    {
+     "w": "kursinya",
+     "from": 194,
+     "to": 211
+    },
+    {
+     "w": "langsung",
+     "from": 211,
+     "to": 220
+    },
+    {
+     "w": "melesat",
+     "from": 220,
+     "to": 230
+    },
+    {
+     "w": "bagai",
+     "from": 230,
+     "to": 237
+    },
+    {
+     "w": "roket!",
+     "from": 237,
+     "to": 244
+    }
+   ]
+  },
+  {
+   "scene": "s02_putus",
+   "idx": 1,
+   "voice": "ara",
+   "text": "Larry! Kamu ketinggian!",
+   "from": 253,
+   "to": 301,
+   "words": [
+    {
+     "w": "Larry!",
+     "from": 253,
+     "to": 277
+    },
+    {
+     "w": "Kamu",
+     "from": 277,
+     "to": 287
+    },
+    {
+     "w": "ketinggian!",
+     "from": 287,
+     "to": 298
+    }
+   ]
+  },
+  {
+   "scene": "s03_naik",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Bukan sepuluh meter, dia tembus awan sampai empat ribu sembilan ratus meter!",
+   "from": 315,
+   "to": 424,
+   "words": [
+    {
+     "w": "Bukan",
+     "from": 315,
+     "to": 319
+    },
+    {
+     "w": "sepuluh",
+     "from": 319,
+     "to": 331
+    },
+    {
+     "w": "meter,",
+     "from": 331,
+     "to": 337
+    },
+    {
+     "w": "dia",
+     "from": 337,
+     "to": 348
+    },
+    {
+     "w": "tembus",
+     "from": 348,
+     "to": 351
+    },
+    {
+     "w": "awan",
+     "from": 351,
+     "to": 355
+    },
+    {
+     "w": "sampai",
+     "from": 355,
+     "to": 362
+    },
+    {
+     "w": "empat",
+     "from": 362,
+     "to": 367
+    },
+    {
+     "w": "ribu",
+     "from": 367,
+     "to": 370
+    },
+    {
+     "w": "sembilan",
+     "from": 370,
+     "to": 395
+    },
+    {
+     "w": "ratus",
+     "from": 395,
+     "to": 410
+    },
+    {
+     "w": "meter!",
+     "from": 410,
+     "to": 416
+    }
+   ]
+  },
+  {
+   "scene": "s03_naik",
+   "idx": 1,
+   "voice": "dodi",
+   "text": "Dingin sekali... tapi sodanya tetap aman.",
+   "from": 427,
+   "to": 491,
+   "words": [
+    {
+     "w": "Dingin",
+     "from": 427,
+     "to": 434
+    },
+    {
+     "w": "sekali...",
+     "from": 434,
+     "to": 454
+    },
+    {
+     "w": "tapi",
+     "from": 454,
+     "to": 461
+    },
+    {
+     "w": "sodanya",
+     "from": 461,
+     "to": 470
+    },
+    {
+     "w": "tetap",
+     "from": 470,
+     "to": 479
+    },
+    {
+     "w": "aman.",
+     "from": 479,
+     "to": 484
+    }
+   ]
+  },
+  {
+   "scene": "s04_pesawat",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Tiba-tiba dia masuk jalur pesawat bandara Long Beach!",
+   "from": 504,
+   "to": 593,
+   "words": [
+    {
+     "w": "Tiba-tiba",
+     "from": 504,
+     "to": 522
+    },
+    {
+     "w": "dia",
+     "from": 522,
+     "to": 530
+    },
+    {
+     "w": "masuk",
+     "from": 530,
+     "to": 538
+    },
+    {
+     "w": "jalur",
+     "from": 538,
+     "to": 549
+    },
+    {
+     "w": "pesawat",
+     "from": 549,
+     "to": 559
+    },
+    {
+     "w": "bandara",
+     "from": 559,
+     "to": 572
+    },
+    {
+     "w": "Long",
+     "from": 572,
+     "to": 579
+    },
+    {
+     "w": "Beach!",
+     "from": 579,
+     "to": 585
+    }
+   ]
+  },
+  {
+   "scene": "s04_pesawat",
+   "idx": 1,
+   "voice": "dodi",
+   "text": "Menara! Barusan ada pria naik kursi taman di samping sayap!",
+   "from": 598,
+   "to": 704,
+   "words": [
+    {
+     "w": "Menara!",
+     "from": 598,
+     "to": 610
+    },
+    {
+     "w": "Barusan",
+     "from": 610,
+     "to": 635
+    },
+    {
+     "w": "ada",
+     "from": 635,
+     "to": 641
+    },
+    {
+     "w": "pria",
+     "from": 641,
+     "to": 654
+    },
+    {
+     "w": "naik",
+     "from": 654,
+     "to": 660
+    },
+    {
+     "w": "kursi",
+     "from": 660,
+     "to": 668
+    },
+    {
+     "w": "taman",
+     "from": 668,
+     "to": 675
+    },
+    {
+     "w": "di",
+     "from": 675,
+     "to": 679
+    },
+    {
+     "w": "samping",
+     "from": 679,
+     "to": 690
+    },
+    {
+     "w": "sayap!",
+     "from": 690,
+     "to": 698
+    }
+   ]
+  },
+  {
+   "scene": "s05_radio",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Halo darat, bilang bandara, saya baik-baik saja!",
+   "from": 716,
+   "to": 806,
+   "words": [
+    {
+     "w": "Halo",
+     "from": 716,
+     "to": 722
+    },
+    {
+     "w": "darat,",
+     "from": 722,
+     "to": 742
+    },
+    {
+     "w": "bilang",
+     "from": 742,
+     "to": 747
+    },
+    {
+     "w": "bandara,",
+     "from": 747,
+     "to": 770
+    },
+    {
+     "w": "saya",
+     "from": 770,
+     "to": 779
+    },
+    {
+     "w": "baik-baik",
+     "from": 779,
+     "to": 791
+    },
+    {
+     "w": "saja!",
+     "from": 791,
+     "to": 797
+    }
+   ]
+  },
+  {
+   "scene": "s06_tembak",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Supaya bisa turun, dia menembak balonnya satu per satu pakai senapan angin!",
+   "from": 817,
+   "to": 923,
+   "words": [
+    {
+     "w": "Supaya",
+     "from": 817,
+     "to": 827
+    },
+    {
+     "w": "bisa",
+     "from": 827,
+     "to": 834
+    },
+    {
+     "w": "turun,",
+     "from": 834,
+     "to": 852
+    },
+    {
+     "w": "dia",
+     "from": 852,
+     "to": 854
+    },
+    {
+     "w": "menembak",
+     "from": 854,
+     "to": 863
+    },
+    {
+     "w": "balonnya",
+     "from": 863,
+     "to": 876
+    },
+    {
+     "w": "satu",
+     "from": 876,
+     "to": 883
+    },
+    {
+     "w": "per",
+     "from": 883,
+     "to": 888
+    },
+    {
+     "w": "satu",
+     "from": 888,
+     "to": 895
+    },
+    {
+     "w": "pakai",
+     "from": 895,
+     "to": 901
+    },
+    {
+     "w": "senapan",
+     "from": 901,
+     "to": 910
+    },
+    {
+     "w": "angin!",
+     "from": 910,
+     "to": 919
+    }
+   ]
+  },
+  {
+   "scene": "s07_jatuh",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Celakanya, kursi oleng, senapannya malah jatuh ke bawah!",
+   "from": 937,
+   "to": 1031,
+   "words": [
+    {
+     "w": "Celakanya,",
+     "from": 937,
+     "to": 955
+    },
+    {
+     "w": "kursi",
+     "from": 955,
+     "to": 969
+    },
+    {
+     "w": "oleng,",
+     "from": 969,
+     "to": 983
+    },
+    {
+     "w": "senapannya",
+     "from": 983,
+     "to": 998
+    },
+    {
+     "w": "malah",
+     "from": 998,
+     "to": 1009
+    },
+    {
+     "w": "jatuh",
+     "from": 1009,
+     "to": 1017
+    },
+    {
+     "w": "ke",
+     "from": 1017,
+     "to": 1019
+    },
+    {
+     "w": "bawah!",
+     "from": 1019,
+     "to": 1028
+    }
+   ]
+  },
+  {
+   "scene": "s07_jatuh",
+   "idx": 1,
+   "voice": "dodi",
+   "text": "Aduh, senapanku!",
+   "from": 1035,
+   "to": 1064,
+   "words": [
+    {
+     "w": "Aduh,",
+     "from": 1035,
+     "to": 1045
+    },
+    {
+     "w": "senapanku!",
+     "from": 1045,
+     "to": 1060
+    }
+   ]
+  },
+  {
+   "scene": "s08_kabel",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Kursi meluncur turun dan nyangkut di kabel listrik kota!",
+   "from": 1077,
+   "to": 1188,
+   "words": [
+    {
+     "w": "Kursi",
+     "from": 1077,
+     "to": 1090
+    },
+    {
+     "w": "meluncur",
+     "from": 1090,
+     "to": 1101
+    },
+    {
+     "w": "turun",
+     "from": 1101,
+     "to": 1113
+    },
+    {
+     "w": "dan",
+     "from": 1113,
+     "to": 1116
+    },
+    {
+     "w": "nyangkut",
+     "from": 1116,
+     "to": 1130
+    },
+    {
+     "w": "di",
+     "from": 1130,
+     "to": 1138
+    },
+    {
+     "w": "kabel",
+     "from": 1138,
+     "to": 1152
+    },
+    {
+     "w": "listrik",
+     "from": 1152,
+     "to": 1166
+    },
+    {
+     "w": "kota!",
+     "from": 1166,
+     "to": 1177
+    }
+   ]
+  },
+  {
+   "scene": "s08_kabel",
+   "idx": 1,
+   "voice": "dodi",
+   "text": "Satu komplek padam dua puluh menit, tapi Larry turun tanpa lecet!",
+   "from": 1192,
+   "to": 1281,
+   "words": [
+    {
+     "w": "Satu",
+     "from": 1192,
+     "to": 1198
+    },
+    {
+     "w": "komplek",
+     "from": 1198,
+     "to": 1207
+    },
+    {
+     "w": "padam",
+     "from": 1207,
+     "to": 1214
+    },
+    {
+     "w": "dua",
+     "from": 1214,
+     "to": 1223
+    },
+    {
+     "w": "puluh",
+     "from": 1223,
+     "to": 1235
+    },
+    {
+     "w": "menit,",
+     "from": 1235,
+     "to": 1242
+    },
+    {
+     "w": "tapi",
+     "from": 1242,
+     "to": 1246
+    },
+    {
+     "w": "Larry",
+     "from": 1246,
+     "to": 1253
+    },
+    {
+     "w": "turun",
+     "from": 1253,
+     "to": 1261
+    },
+    {
+     "w": "tanpa",
+     "from": 1261,
+     "to": 1270
+    },
+    {
+     "w": "lecet!",
+     "from": 1270,
+     "to": 1278
+    }
+   ]
+  },
+  {
+   "scene": "s09_polisi",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Mau cabut SIM pilot, masalahnya dia nggak punya!",
+   "from": 1294,
+   "to": 1363,
+   "words": [
+    {
+     "w": "Mau",
+     "from": 1294,
+     "to": 1298
+    },
+    {
+     "w": "cabut",
+     "from": 1298,
+     "to": 1310
+    },
+    {
+     "w": "SIM",
+     "from": 1310,
+     "to": 1315
+    },
+    {
+     "w": "pilot,",
+     "from": 1315,
+     "to": 1323
+    },
+    {
+     "w": "masalahnya",
+     "from": 1323,
+     "to": 1339
+    },
+    {
+     "w": "dia",
+     "from": 1339,
+     "to": 1342
+    },
+    {
+     "w": "nggak",
+     "from": 1342,
+     "to": 1347
+    },
+    {
+     "w": "punya!",
+     "from": 1347,
+     "to": 1356
+    }
+   ]
+  },
+  {
+   "scene": "s09_polisi",
+   "idx": 1,
+   "voice": "ara",
+   "text": "Kenapa nekat terbang, Pak?",
+   "from": 1366,
+   "to": 1400,
+   "words": [
+    {
+     "w": "Kenapa",
+     "from": 1366,
+     "to": 1373
+    },
+    {
+     "w": "nekat",
+     "from": 1373,
+     "to": 1381
+    },
+    {
+     "w": "terbang,",
+     "from": 1381,
+     "to": 1390
+    },
+    {
+     "w": "Pak?",
+     "from": 1390,
+     "to": 1396
+    }
+   ]
+  },
+  {
+   "scene": "s09_polisi",
+   "idx": 2,
+   "voice": "dodi",
+   "text": "Pria nggak bisa cuma duduk diam!",
+   "from": 1403,
+   "to": 1455,
+   "words": [
+    {
+     "w": "Pria",
+     "from": 1403,
+     "to": 1412
+    },
+    {
+     "w": "nggak",
+     "from": 1412,
+     "to": 1420
+    },
+    {
+     "w": "bisa",
+     "from": 1420,
+     "to": 1426
+    },
+    {
+     "w": "cuma",
+     "from": 1426,
+     "to": 1431
+    },
+    {
+     "w": "duduk",
+     "from": 1431,
+     "to": 1438
+    },
+    {
+     "w": "diam!",
+     "from": 1438,
+     "to": 1443
+    }
+   ]
+  },
+  {
+   "scene": "s10_museum",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Anehnya, denda pesawat dibatalkan karena kursi taman bukan pesawat.",
+   "from": 1468,
+   "to": 1565,
+   "words": [
+    {
+     "w": "Anehnya,",
+     "from": 1468,
+     "to": 1488
+    },
+    {
+     "w": "denda",
+     "from": 1488,
+     "to": 1495
+    },
+    {
+     "w": "pesawat",
+     "from": 1495,
+     "to": 1504
+    },
+    {
+     "w": "dibatalkan",
+     "from": 1504,
+     "to": 1520
+    },
+    {
+     "w": "karena",
+     "from": 1520,
+     "to": 1527
+    },
+    {
+     "w": "kursi",
+     "from": 1527,
+     "to": 1536
+    },
+    {
+     "w": "taman",
+     "from": 1536,
+     "to": 1541
+    },
+    {
+     "w": "bukan",
+     "from": 1541,
+     "to": 1548
+    },
+    {
+     "w": "pesawat.",
+     "from": 1548,
+     "to": 1560
+    }
+   ]
+  },
+  {
+   "scene": "s10_museum",
+   "idx": 1,
+   "voice": "dodi",
+   "text": "Dan kursinya kini malah dipajang di Museum Smithsonian!",
+   "from": 1569,
+   "to": 1659,
+   "words": [
+    {
+     "w": "Dan",
+     "from": 1569,
+     "to": 1575
+    },
+    {
+     "w": "kursinya",
+     "from": 1575,
+     "to": 1590
+    },
+    {
+     "w": "kini",
+     "from": 1590,
+     "to": 1602
+    },
+    {
+     "w": "malah",
+     "from": 1602,
+     "to": 1610
+    },
+    {
+     "w": "dipajang",
+     "from": 1610,
+     "to": 1622
+    },
+    {
+     "w": "di",
+     "from": 1622,
+     "to": 1625
+    },
+    {
+     "w": "Museum",
+     "from": 1625,
+     "to": 1635
+    },
+    {
+     "w": "Smithsonian!",
+     "from": 1635,
+     "to": 1645
+    }
+   ]
+  }
+ ]
+}
