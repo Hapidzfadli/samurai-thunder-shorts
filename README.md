@@ -1,43 +1,91 @@
-# 3D YouTube Shorts — Remotion + Three.js + Neural Voice Cloning
+# PZClip — Studio Produksi YouTube Shorts 3D Retro
 
-Proyek pembuatan video **YouTube Shorts 3D vertikal (`1080×1920`, `30 fps`, `30 detik / 900 frame`)** menggunakan **Remotion 4**, **Three.js / React Three Fiber (`@remotion/three`)**, **Pocket-TTS Indonesian** (Zero-Shot Voice Cloning Bahasa Indonesia), dan **Kokoro-82M v1.0** (English Documentary Voiceover).
+Repositori produksi video YouTube Shorts vertikal (`1080×1920`, `60 fps` untuk video baru) bergaya **Retro 3D satu-shot** menggunakan **Remotion**, **Three.js / React Three Fiber**, **Blender 4.x (`.glb`)**, dan **VoxCPM2**.
 
-## Daftar Komposisi Video (`src/Root.tsx`)
+## Video Final Tersimpan
 
-1. **`WeweGombel` (Bahasa Indonesia)** — *"Jangan Main Saat Magrib! Mitos Wewe Gombel"*
-   - Visual 3D: Suasana kampung senja Magrib (`18.00 WIB`), pohon beringin tua raksasa dengan akar gantung bergoyang, siluet Wewe Gombel bermata merah menyala, dan warga kampung membawa obor sambil memukul kentongan bambu.
-   - Audio & Voice Cloning: `scripts/build_audio_wewe.py` menggunakan **Pocket-TTS Indonesian** (`anak10thn/pocket-tts-indonesian`) + musik **Gamelan Pelog Barang** horor, Gong Ageng, dan efek kentongan bambu.
-2. **`SamuraiThunder` (Part 1 - English)** — *"Why Samurai Feared The Flying Thunder (1274)"*
-   - Visual 3D: Invasi Mongol di Teluk Hakata (1274), penampang 3D bom besi *Tetsuhō*, dan hujan ledakan di garis pantai.
-3. **`SamuraiThunderPart2` (Part 2 - English)** — *"How The Divine Wind Crushed 4,400 Warships (1281)"*
-   - Visual 3D: Tembok pertahanan batu Hakata (*Genkō Bōrui*), armada raksasa Mongol yang dirantai, dan terpaan badai topan *Kamikaze*.
+| Video | Komposisi | Durasi | File Final | Lembar QA |
+|---|---|---:|---|---|
+| **KOTAK KOMPUTER ITU BERSIN** *(kirim paket diri sendiri)* | `KotakKomputer` | 52,0 dtk (`1.560f`) | [`exports/kotak-komputer-satu-shot-v6.mp4`](./exports/kotak-komputer-satu-shot-v6.mp4) | [`exports/qa/kotak-komputer-v6-qa.jpg`](./exports/qa/kotak-komputer-v6-qa.jpg) |
+| **KABUR LEWAT LUBANG 15 CM** *(kabur dari penjara 34 detik)* | `LubangNasi` | 83,7 dtk (`2.510f`) | [`exports/lubang-nasi-15cm-34dtk-v5.mp4`](./exports/lubang-nasi-15cm-34dtk-v5.mp4) | [`exports/qa/lubang-nasi-v5-qa.jpg`](./exports/qa/lubang-nasi-v5-qa.jpg) |
 
 ---
 
-## Cara Menjalankan Proyek
+## Struktur Repositori
 
-### 1. Instalasi Dependensi Node.js
+```text
+.
+├── CLAUDE.md                        # Indeks cepat aturan produksi → rules/
+├── rules/                           # Dokumentasi aturan produksi modular
+│   ├── README.md                    #   Alur kerja wajib & retensi Shorts
+│   ├── visual-style.md              #   Gaya Retro 3D & pipeline Blender GLB
+│   ├── camera.md                    #   Aturan roll=0, satu-shot, freestyle + Steadicam
+│   ├── character-action.md          #   Sistem karakter drawRetro, aksi fisik & lip-sync
+│   ├── audio-voice.md               #   VoxCPM2 (dodi+ara), SFX & mastering -14 LUFS
+│   └── render-colab.md              #   QA still/MP4 & render cepat Colab T4 GPU
+│
+├── src/
+│   ├── index.ts                     # Entrypoint Remotion
+│   ├── Root.tsx                     # Registrasi komposisi video & sheet acuan
+│   ├── engine/                      # Core 3D engine (toon, primitives, postprocess, glbLoader, timing, UI)
+│   ├── camera/                      # CameraRig (roll=0), freestyle + Steadicam, cinemaShots
+│   ├── style/                       # retroMat, RetroSky, tekstur lukis, perabot & properti Retro
+│   ├── characters/                  # drawRetro, CharacterCard (BeanCard/RetroCard/RetroInHand), retroMotion, sheets/
+│   └── videos/                      # Modul mandiri per video
+│       ├── kotak-komputer/          #   cast, inserts, world, sheets, previewLocations, data/
+│       └── lubang-nasi/             #   cast, props, world, sheets, previewScenes, previewBlender, data/
+│
+├── blender/                         # Skrip arsitektur dunia 3D Blender → GLB
+│   ├── common/helpers.py            #   Helper koordinat Three.js↔Blender, box3/cyl3/sph3/bool_cut, material
+│   └── lubang-nasi/                 #   Generator tekstur & pembangun dunia 8 zona terhubung
+│
+├── scripts/
+│   ├── audio/                       #   sfx_engine.py, voice_vox.py, build_kotak_komputer.py, build_lubang_nasi.py
+│   ├── naskah/                      #   Naskah JSON per video
+│   └── render/                      #   colab_setup_gpu.sh, colab_reattach.py, render_lokal.sh
+│
+├── colab/render_remotion.ipynb      # Notebook render otomatis Google Colab T4 GPU
+├── voices/                          # pengisi_suara.json + 5 suara referensi bersih (dodi, ara, nadia, butini)
+├── public/                          # Aset statis aktif (audio master MP3 & model GLB)
+└── exports/                         # Hasil video final MP4 + lembar kontak QA
+```
+
+---
+
+## Panduan Cepat
+
+### 1. Verifikasi Tipe & Pratinjau Lokal
 ```bash
 npm install
-npx remotion studio
+npm run typecheck      # cek TypeScript (0 error)
+npm run studio         # buka Remotion Studio
+npm run still:lubang   # uji still cepat Lubang Nasi
+npm run still:kotak    # uji still cepat Kotak Komputer
 ```
 
-### 2. Render Video MP4
+### 2. Bangun Dunia Blender → GLB (Contoh: Lubang Nasi)
 ```bash
-# Render cerita Wewe Gombel (Bahasa Indonesia)
-npx remotion render src/index.ts WeweGombel out/wewe-gombel.mp4 --gl=swangle
-
-# Render Samurai Part 1 & Part 2
-npx remotion render src/index.ts SamuraiThunder out/samurai-thunder.mp4 --gl=swangle
-npx remotion render src/index.ts SamuraiThunderPart2 out/samurai-thunder-part2.mp4 --gl=swangle
+python3 blender/lubang-nasi/textures.py
+blender -b -noaudio --python blender/lubang-nasi/build_world.py -- public/models/lubang_nasi_world.glb
 ```
 
-### 3. Voice Cloning Bahasa Indonesia (`Pocket-TTS Indonesian`)
+### 3. Produksi Suara & Audio Master
 ```bash
-# Gunakan salah satu dari 4 karakter suara asli Indonesia:
-# pria_bariton | pria_hangat | wanita_storyteller | wanita_cerah
-.venv/bin/python scripts/build_audio_wewe.py --voice wanita_storyteller
+# 1. Buat suara dialog & narasi (VoxCPM2 + Whisper alignment)
+.venv/bin/python scripts/audio/voice_vox.py scripts/naskah/lubang_nasi.json lubang_nasi
 
-# Atau kloning suara dari file audio/video apa pun (.wav / .mp3):
-.venv/bin/python scripts/build_audio_wewe.py --voice /path/ke/sampel_suara.wav
+# 2. Mix SFX sinkron + musik ducking (-14 LUFS) + timing JSON
+python3 scripts/audio/build_lubang_nasi.py
 ```
+
+### 4. Render Final Cepat di Google Colab T4 GPU
+Gunakan [`colab/render_remotion.ipynb`](./colab/render_remotion.ipynb) atau lewat CLI:
+```bash
+# Wajib aktifkan NVIDIA EGL/Vulkan ICD dulu di Colab T4!
+bash scripts/render/colab_setup_gpu.sh
+
+# Render GPU super cepat (350–470 frame/menit di T4)
+npx remotion render src/index.ts LubangNasi out/silent.mp4 \
+  --gl=angle-egl --concurrency=4 --muted --crf=18 --x264-preset=fast
+```
+Detail lengkap aturan produksi tersedia di [`rules/README.md`](./rules/README.md).
