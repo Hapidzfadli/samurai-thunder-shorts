@@ -105,3 +105,38 @@ export const blindsGobo = (slats = 9, gap = 0.45) => {
   BLINDS.colorSpace = THREE.SRGBColorSpace;
   return BLINDS;
 };
+
+/** Material PBR semi-realistis untuk dunia 3D Hybrid (logam/kuningan mengilap, rel basah, aspal bertekstur) dipadukan dengan karakter 2D RetroCard. */
+const pbrCache = new Map<string, THREE.MeshStandardMaterial>();
+export type PbrMatOpts = {
+  color?: string;
+  map?: THREE.Texture | null;
+  rough?: number;
+  metal?: number;
+  emissive?: string;
+  ei?: number;
+  envIntensity?: number;
+  side?: THREE.Side;
+  transparent?: boolean;
+  opacity?: number;
+};
+export const pbrMat = (o: PbrMatOpts = {}): THREE.MeshStandardMaterial => {
+  const k = o.map
+    ? null
+    : `pbr|${o.color}|${o.rough}|${o.metal}|${o.emissive}|${o.ei}|${o.envIntensity}|${o.side}|${o.transparent}|${o.opacity}`;
+  if (k && pbrCache.has(k)) return pbrCache.get(k)!;
+  const m = new THREE.MeshStandardMaterial({
+    color: o.color ?? "#ffffff",
+    map: o.map ?? null,
+    roughness: o.rough ?? 0.45,
+    metalness: o.metal ?? 0.15,
+    emissive: o.emissive ?? "#000000",
+    emissiveIntensity: o.ei ?? 0,
+    envMapIntensity: o.envIntensity ?? 1.25,
+    side: o.side ?? THREE.FrontSide,
+    transparent: o.transparent ?? false,
+    opacity: o.opacity ?? 1,
+  });
+  if (k) pbrCache.set(k, m);
+  return m;
+};

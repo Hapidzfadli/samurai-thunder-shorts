@@ -4,8 +4,8 @@
 /* Menggunakan ulang satu DataTexture + ShaderMaterial per instance   */
 /* demi efisiensi VRAM & kecepatan render GPU Colab T4.               */
 /* ================================================================== */
-import React, { useEffect, useMemo } from "react";
-import { useThree } from "@react-three/fiber";
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import type { Vec3 } from "../engine/types";
 import { RetroParams, drawRetro, retroHandCanvas } from "./drawRetro";
@@ -41,7 +41,7 @@ export type BeanCardProps = {
   res?: number;
 };
 
-/** Kartu karakter 2D di ruang 3D dengan dukungan bayangan nyata (customDepthMaterial) & rim light. */
+/** Kartu karakter 2D di ruang 3D dengan dukungan bayangan nyata (customDepthMaterial), rim light, & billboard Y dunia anti-gepeng. */
 export const BeanCard: React.FC<BeanCardProps> = ({
   position,
   height = 2.0,
@@ -59,6 +59,7 @@ export const BeanCard: React.FC<BeanCardProps> = ({
   res = 1,
 }) => {
   const camera = useThree((s) => s.camera);
+  const groupRef = useRef<THREE.Group>(null);
   const { ctx, tex, buf } = useMemo(() => {
     const cv = document.createElement("canvas");
     cv.width = BW * res;
@@ -132,10 +133,25 @@ export const BeanCard: React.FC<BeanCardProps> = ({
   buf.set(ctx.getImageData(0, 0, BW * res, BH * res).data);
   tex.needsUpdate = true;
 
+  // Billboard tegak lurus Y-dunia menghadap posisi kamera aktual (bekerja akurat meski di dalam kereta bergerak/menanjak!)
+  const orientToCam = useCallback(() => {
+    const g = groupRef.current;
+    if (!g || !faceCam) return;
+    g.updateWorldMatrix(true, false);
+    const wp = new THREE.Vector3();
+    g.getWorldPosition(wp);
+    const worldYaw = Math.atan2(camera.position.x - wp.x, camera.position.z - wp.z);
+    const parentQ = new THREE.Quaternion();
+    if (g.parent) g.parent.getWorldQuaternion(parentQ);
+    const targetQ = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), worldYaw);
+    g.quaternion.copy(parentQ.invert().multiply(targetQ));
+  }, [faceCam, camera]);
+  useLayoutEffect(orientToCam);
+  useFrame(orientToCam);
+
   const w = (height * BW) / BH;
-  const face = faceCam ? Math.atan2(camera.position.x - position[0], camera.position.z - position[2]) : yaw;
   return (
-    <group position={position} rotation={[0, face, 0]}>
+    <group ref={groupRef} position={position} rotation={[0, faceCam ? 0 : yaw, 0]}>
       <group rotation={[0, 0, roll]}>
         <mesh position={[0, height / 2 - height * 0.025, 0]} scale={[flip ? -1 : 1, 1, 1]} castShadow={realShadow} customDepthMaterial={depthMat ?? undefined}>
           <planeGeometry args={[w, height]} />

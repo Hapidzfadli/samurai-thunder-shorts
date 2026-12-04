@@ -12,7 +12,7 @@ import * as THREE from "three";
 type Pal = { zenith: string; mid: string; low: string; horizon: string; sun: string; cloud: string; cloudLit: string; cloudShade: string; mesa: string[]; ground: string };
 export const SKY_PALETTES: Record<"senja" | "siang" | "malam", Pal> = {
   senja: { zenith: "#3e3a8e", mid: "#a466b0", low: "#f4888c", horizon: "#ffd28a", sun: "#fff6d8", cloud: "#f2a2b4", cloudLit: "#ffe0b0", cloudShade: "#a8709e", mesa: ["#e0948a", "#c87680", "#a85e74"], ground: "#9a5a6e" },
-  siang: { zenith: "#3a7ad8", mid: "#6aa8e8", low: "#a8d4f4", horizon: "#f4ecd0", sun: "#ffffff", cloud: "#ffffff", cloudLit: "#ffffff", cloudShade: "#b8c8e8", mesa: ["#e8b088", "#d09878", "#b88068"], ground: "#c89070" },
+  siang: { zenith: "#4c8ec9", mid: "#87BDDD", low: "#94BEE0", horizon: "#e8dcc2", sun: "#fff8e4", cloud: "#f7ead2", cloudLit: "#fff6df", cloudShade: "#aebbd0", mesa: ["#8eaac4", "#7492b0", "#5f7e9c"], ground: "#6f7a64" },
   malam: { zenith: "#070b22", mid: "#141c48", low: "#26306a", horizon: "#4a4a88", sun: "#f4f0d8", cloud: "#3a4278", cloudLit: "#7a86c0", cloudShade: "#1e2450", mesa: ["#2a2c5a", "#20224a", "#181a3a"], ground: "#12142c" },
 };
 

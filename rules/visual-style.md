@@ -3,20 +3,25 @@
 ## 1. Standar Gaya Utama: Retro 3D
 Semua video baru menggunakan gaya **Retro 3D** (acuan: `src/style/` + `src/characters/sheets/StyleGuideRetro.tsx`):
 
-- **Material Bangunan & Properti (`src/style/retroMat.ts`)**:
-  - Gunakan `retroMat({ color, map, y0, y1 })` untuk gradasi vertikal per benda, bayangan cel lembut berwarna (bukan hitam pekat), kilap tepi hangat (*fresnel*), dan butiran kertas halus.
-  - Palet tersedia di `RETRO_LOOKS`: `senja`, `siang`, `malam`.
+- **Material Lingkungan Hybrid PBR + Retro (`src/style/retroMat.ts`)**:
+  - Karakter tetap ilustrasi 2D bertinta tebal (`RetroCard` / `drawRetro`, `res={2}`), sementara **lingkungan & kendaraan 3D menggunakan `pbrMat()` (Hybrid PBR)** agar logam/kuningan memantulkan cahaya (`metalness 0.7–0.92`, `roughness 0.16–0.32`), rel/aspal basah berkilau, dan tekstur kerikil/kayu tampak nyata — dipadukan dengan `retroMat()` untuk properti bergaya cel.
+  - Palet tersedia di `RETRO_LOOKS`: `senja`, `siang`, `malam`, plus pergantian **mood pencahayaan dinamis per babak** (*golden hour* hangat → siang cerah → musim gugur berkabut → mendung/hujan gelap agar percikan api & lampu meledak kontrasnya).
   - Garis tepi tinta cokelat gelap `#22160f` (`INK`) dengan pengali tebal `OK = 1.7` lewat komponen primitif `P`, `Box`, `Tex` (`src/engine/primitives.tsx`).
+- **Lampu 3 Lapis, X-Ray 3D, Partikel & Transisi Uap (`src/engine/fx.tsx`)**:
+  - Lampu kendaraan/kereta/sorot wajib memakai **`<HeadlightRig>` (3 lapis)**: (1) inti emisif over-bright pemicu Bloom, (2) kerucut cahaya volumetrik + halo aditif, (3) `pointLight` nyata menyinari rel/jalan.
+  - Penjelasan mekanisme/isi objek memakai **`<XRayBox>` & `<XRayPipe>`** (wireframe cyan menyala langsung di dalam model 3D, bukan slide datar) + badge pil diegetik & HUD progres di atas layar.
+  - Transisi antar babak/lokasi besar memakai **`<SteamWipe>`** (kepulan uap/awan 3D melintas lensa ~0,35 dtk), bukan hard cut kasar.
+  - Tambahkan **`<SparkStream>`** & **`<RainStreaks>`** untuk interaksi fisik nyata (percikan logam, hujan, debu).
 - **Langit Luar Ruangan (`src/style/RetroSky.tsx`)**:
   - Wajib pakai `<RetroSky at={cam.pos} pal="senja|siang|malam" sunU={...} />` (kubah equirectangular lukis lengkap dengan awan kumulus, matahari, burung, dan mesa berkabut). Jangan memakai langit polos.
 - **Ruangan Padat Properti**:
   - Setiap latar wajib memiliki dinding bertekstur, lantai berpola, lis bawah/wainscoting, papan nama/kalender/jam, lampu, perabot, serta detail kotor/retak/noda agar tidak tampak kosong atau "plastik 3D".
 - **Pencahayaan Berarah**:
-  - Gunakan 1 sumber cahaya utama berarah jelas + `hemisphereLight` bernuansa kontras + `pointLight` praktis (lampu gantung/meja/monitor).
+  - Gunakan 1 sumber cahaya utama berarah jelas (*golden hour* hangat) + `hemisphereLight` bernuansa dingin-kontras agar bayangan panjang tajam (warna biru-indigo gelap) membumi di bawah tiap kaki karakter & properti.
   - Untuk interior berjendela, gunakan `spotLight` dengan `map={blindsGobo()}` untuk pola belang cahaya kerai.
-  - Adegan malam benar-benar gelap dengan pencahayaan dramatis dari lampu praktis/bulan/sirine.
+  - Adegan malam/hujan benar-benar gelap dengan pencahayaan dramatis dari lampu praktis/lampu kendaraan/percikan api.
 - **Pasca-Proses (`src/engine/postprocess.tsx`)**:
-  - Pasang `<CinePost look={{ exposure, env, ao, aoRadius, bloom, dof }} />` (ACES Filmic, IBL `RoomEnvironment`, `N8AO halfRes=true`, Bloom, SMAA, Vignette).
+  - Pasang `<CinePost look={{ exposure, env: 0.7–1.1, ao: 1.4, aoRadius: 1.0, bloom: 0.55–0.85, dof }} />` (ACES Filmic, IBL `RoomEnvironment`, `N8AO halfRes=true`, Bloom, SMAA, Vignette).
   - Tambahkan `<LightShaft>` dan `<Dust>` untuk kedalaman atmosfer bila sesuai suasana.
 - **Watermark Wajib (`src/engine/ui/Watermark.tsx`)**:
   - Pasang `<Watermark />` ("PZClip") di pojok kanan atas pada setiap komposisi video final (di atas grading, di bawah subtitle).

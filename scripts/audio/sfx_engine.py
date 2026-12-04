@@ -117,6 +117,97 @@ def bed(out: np.ndarray, clip: np.ndarray, t0: float, t1: float, gain: float, fa
     put(out, c * env.astype(np.float32), t0, gain, pan)
 
 
+def put_sweep(out: np.ndarray, clip: np.ndarray, t: float, gain: float = 1.0, pan_from: float = -0.85, pan_to: float = 0.85):
+    """Menempatkan klip dengan sapuan stereo dinamis (mis. kereta/pesawat melintas kiri -> kanan)."""
+    i0 = int(round(t * SR))
+    if i0 >= len(out) or len(clip) == 0:
+        return
+    if i0 < 0:
+        clip = clip[-i0:]
+        i0 = 0
+    n = min(len(clip), len(out) - i0)
+    pan = np.linspace(pan_from, pan_to, n, dtype=np.float32)
+    l = np.sqrt(0.5 * (1.0 - pan)) * 1.414
+    r = np.sqrt(0.5 * (1.0 + pan)) * 1.414
+    out[i0 : i0 + n, 0] += clip[:n] * gain * l
+    out[i0 : i0 + n, 1] += clip[:n] * gain * r
+
+
+def bed_stereo(out: np.ndarray, clip_l: np.ndarray, clip_r: np.ndarray, t0: float, t1: float, gain: float, fade: float = 0.8):
+    """Suasana stereo lebar sejati (dua kanal dekorelasi untuk hujan, angin, uap, keramaian)."""
+    if t1 <= t0:
+        return
+    n = int((t1 - t0) * SR)
+    tt = np.arange(n) / SR
+    env = (np.minimum(1.0, tt / max(fade, 1e-3)) * np.minimum(1.0, (t1 - t0 - tt) / max(fade, 1e-3))).astype(np.float32)
+    cl = np.resize(clip_l, n).astype(np.float32) * env * gain
+    cr = np.resize(clip_r, n).astype(np.float32) * env * gain
+    i0 = max(0, int(round(t0 * SR)))
+    m = min(n, len(out) - i0)
+    if m > 0:
+        out[i0 : i0 + m, 0] += cl[:m]
+        out[i0 : i0 + m, 1] += cr[:m]
+
+
+def sfx_sub_drop(dur: float = 0.65, f0: float = 95.0, f1: float = 30.0) -> np.ndarray:
+    """Hantaman sub-bass sinematik (25–95 Hz) untuk hook frame 0, freeze, atau klimaks."""
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    f = f1 + (f0 - f1) * np.exp(-t * 8.0)
+    sub = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.minimum(1.0, t / 0.008) * np.exp(-t * 3.8)
+    punch = lp(nz(n, 701), 220) * np.exp(-t * 28.0) * 0.45
+    return norm((sub + punch).astype(np.float32), 0.96)
+
+
+def sfx_train_pass(dur: float = 2.8, seed: int = 801) -> np.ndarray:
+    """Kereta uap melintas 3 lapis: sub-bass gemuruh rel + deru chug Doppler + desis uap 8-16 kHz."""
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    bell = np.sin(np.pi * t / dur) ** 1.25
+    dopp = 1.22 - 0.44 * (t / dur)
+    sub_rumble = lp(nz(n, seed), 110) * 1.35 + np.sin(2 * np.pi * np.cumsum(52 * dopp) / SR) * 0.55
+    chug_rate = 6.5 * dopp
+    chug_env = 0.45 + 0.55 * (np.sin(2 * np.pi * np.cumsum(chug_rate) / SR) > 0).astype(np.float32)
+    body = bp(nz(n, seed + 1), 260, 2200) * chug_env * 0.8
+    steam_air = hp(nz(n, seed + 2), 4500) * (0.4 + 0.6 * chug_env) * 0.55
+    return norm(((sub_rumble + body + steam_air) * bell).astype(np.float32), 0.94)
+
+
+def sfx_sparks_screech(dur: float = 1.6, seed: int = 811) -> np.ndarray:
+    """Roda baja selip + percikan api: decit logam melengking + letupan api renyah 6-15 kHz."""
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    env = np.minimum(1.0, t / 0.08) * np.minimum(1.0, (dur - t) / 0.18)
+    screech = (
+        np.sin(2 * np.pi * (2450 + 280 * np.sin(2 * np.pi * 4.5 * t)) * t) * 0.35
+        + np.sin(2 * np.pi * (3820 + 190 * np.sin(2 * np.pi * 6.2 * t)) * t) * 0.25
+    )
+    grit = bp(nz(n, seed), 3200, 12000) * (0.35 + 0.65 * (np.abs(nz(n, seed + 1)) > 1.35)) * 0.95
+    low_grind = bp(nz(n, seed + 2), 90, 420) * 0.55
+    return norm(((screech + grit + low_grind) * env).astype(np.float32), 0.92)
+
+
+def sfx_sand_pour(dur: float = 1.8, seed: int = 821) -> np.ndarray:
+    """Pasir halus dituang ke tangki logam: tekstur butiran tinggi 3.5-15 kHz."""
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    env = np.minimum(1.0, t / 0.12) * np.minimum(1.0, (dur - t) / 0.25)
+    grit = bp(nz(n, seed), 3000, 14500) * (0.7 + 0.3 * np.sin(2 * np.pi * 11 * t))
+    ting = bp(nz(n, seed + 1), 800, 2200) * 0.22
+    return norm(((grit + ting) * env).astype(np.float32), 0.78)
+
+
+def sfx_steam_wipe(dur: float = 0.55, seed: int = 831) -> np.ndarray:
+    """Semburan uap tekan tinggi untuk transisi SteamWipe antar babak."""
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    bell = np.sin(np.pi * t / dur) ** 0.85
+    body = bp(nz(n, seed), 500, 3500) * 0.75
+    air = hp(nz(n, seed + 1), 5000) * 0.9
+    sub = lp(nz(n, seed + 2), 140) * 0.55
+    return norm(((body + air + sub) * bell).astype(np.float32), 0.90)
+
+
 # ---------------------------------------------------------------------------
 # Pustaka SFX Sintetis
 # ---------------------------------------------------------------------------

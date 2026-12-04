@@ -48,10 +48,21 @@ import {
   SheetPemeranKursiBalon,
   KartuPutaranPemeranKursiBalon,
 } from "./videos/kursi-balon";
+import {
+  KeretaPasir,
+  KERETA_PASIR_FPS,
+  KERETA_PASIR_FRAMES,
+  PratinjauKeretaPasir,
+  KERETA_PASIR_PICKS,
+} from "./videos/kereta-pasir";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      {/* ================================================================ VIDEO 4: KENAPA KERETA BAWA PASIR? (60 fps Hybrid PBR) */}
+      <Composition id="KeretaPasir" component={KeretaPasir} durationInFrames={KERETA_PASIR_FRAMES} fps={KERETA_PASIR_FPS} width={1080} height={1920} defaultProps={{ withAudio: true }} />
+      <Composition id="PratinjauKeretaPasir" component={PratinjauKeretaPasir} durationInFrames={KERETA_PASIR_PICKS.length} fps={KERETA_PASIR_FPS} width={1080} height={1920} />
+
       {/* ================================================================ VIDEO 3: TERBANG 4.900 M PAKAI KURSI TAMAN (v1) */}
       <Composition id="KursiBalon" component={KursiBalon} durationInFrames={KURSI_BALON_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
       <Composition id="PratinjauKursiBalonVideo" component={PratinjauKursiBalonVideo} durationInFrames={KURSI_BALON_PICKS.length} fps={30} width={1080} height={1920} />

@@ -35,7 +35,11 @@ export const CinePost: React.FC<{ look: CineLook }> = ({ look }) => {
   (scene as THREE.Scene & { environmentIntensity?: number }).environmentIntensity = look.env ?? 0;
   useEffect(() => () => env.dispose(), [env]);
 
-  const composer = useMemo(() => {
+  const lookRef = React.useRef(look);
+  lookRef.current = look;
+  const hasDof = Boolean(look.dof);
+
+  const { composer, dofEffect } = useMemo(() => {
     const c = new EffectComposer(gl, { frameBufferType: THREE.HalfFloatType, multisampling: 0 });
     c.addPass(new RenderPass(scene, camera));
     if ((look.ao ?? 0) > 0) {
@@ -52,9 +56,14 @@ export const CinePost: React.FC<{ look: CineLook }> = ({ look }) => {
     }
     const fx: unknown[] = [];
     if ((look.bloom ?? 0) > 0) fx.push(new BloomEffect({ intensity: look.bloom, luminanceThreshold: 0.82, luminanceSmoothing: 0.25, mipmapBlur: true, radius: 0.7 }));
-    if (look.dof) {
-      const d = new DepthOfFieldEffect(camera, { worldFocusRange: look.dof.range ?? 2.5, bokehScale: look.dof.blur ?? 3.0, height: 720 });
-      d.target = new THREE.Vector3(...look.dof.focus);
+    let d: DepthOfFieldEffect | null = null;
+    if (hasDof) {
+      d = new DepthOfFieldEffect(camera, {
+        worldFocusRange: lookRef.current.dof?.range ?? 5.0,
+        bokehScale: lookRef.current.dof?.blur ?? 3.6,
+        height: 360,
+      });
+      d.target = new THREE.Vector3(...(lookRef.current.dof?.focus ?? [0, 0, 0]));
       fx.push(d);
     }
     fx.push(new SMAAEffect());
@@ -62,11 +71,18 @@ export const CinePost: React.FC<{ look: CineLook }> = ({ look }) => {
     // @ts-expect-error spread efek
     c.addPass(new EffectPass(camera, ...fx));
     c.setSize(size.width, size.height);
-    return c;
+    return { composer: c, dofEffect: d };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [gl, scene, camera, size.width, size.height, look.ao, look.aoRadius, look.bloom, look.dof?.range, look.dof?.blur]);
+  }, [gl, scene, camera, size.width, size.height, look.ao, look.aoRadius, look.bloom, hasDof]);
   useEffect(() => () => composer.dispose(), [composer]);
   useFrame(() => {
+    const curDof = lookRef.current.dof;
+    if (dofEffect && curDof) {
+      if (!dofEffect.target) dofEffect.target = new THREE.Vector3();
+      dofEffect.target.set(curDof.focus[0], curDof.focus[1], curDof.focus[2]);
+      dofEffect.cocMaterial.worldFocusRange = curDof.range ?? 5.0;
+      dofEffect.bokehScale = curDof.blur ?? 3.6;
+    }
     composer.render();
   }, 1);
   return null;
