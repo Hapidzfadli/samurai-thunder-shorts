@@ -7,7 +7,7 @@
    - Cek dan **perbaiki sendiri** setiap cacat: tokoh terpotong, tiang/jeruji menghalangi, benda melayang/dilempar, dinding *pop*, cahaya terlalu gelap, subtitle bertabrakan.
 2. **QA File MP4 Final (Sebelum Kirim ke User)**:
    - Ekstrak 18 frame acuan langsung dari file `.mp4` hasil render Colab menggunakan `ffmpeg` dan gabungkan menjadi lembar kontak `exports/qa/<slug>-qa.jpg`.
-   - Verifikasi visual + cek spesifikasi (`ffprobe`: `1080×1920`, `30 fps`, durasi video & audio cocok, ukuran `< 100 MB` untuk GitHub).
+   - Verifikasi visual + cek spesifikasi (`ffprobe`: `1080×1920`, `60 fps` (video lama `30 fps`), durasi video & audio cocok, ukuran `< 100 MB` untuk GitHub — bila 60 fps melewati batas, naikkan `--crf` ke `20–22`).
 
 ## 2. Render GPU Google Colab (Wajib untuk Video MP4)
 - **Semua render video penuh (`.mp4`) dijalankan di Google Colab T4 GPU**, bukan CPU container (kecuali user meminta render lokal lewat `scripts/render/render_lokal.sh`).
@@ -26,7 +26,7 @@ sebelum menjalankan Remotion. Tanpa ini, Chromium diam-diam jatuh ke CPU Mesa (`
 npx remotion render src/index.ts <Komposisi> out/silent.mp4 \
   --gl=angle-egl --concurrency=4 --muted --crf=18 --x264-preset=fast
 ```
-- **Performa teruji (T4)**: GPU aktif `54–85%` (~820 MiB VRAM), kecepatan `350–470 frame/menit` (`~3–6 menit` untuk video penuh `1.560–2.510` frame).
+- **Performa teruji (T4)**: GPU aktif `54–85%` (~820 MiB VRAM), kecepatan `350–470 frame/menit` (`~3–6 menit` untuk video penuh `1.560–2.510` frame @30 fps). Video 60 fps berdurasi 60 dtk = `3.600` frame → perkirakan `~8–11 menit` render dan ±2× pemakaian unit Colab.
 - **Sweet spot**: `--concurrency=4` dan `--gl=angle-egl` (lebih cepat 1,7× dibanding `vulkan`; concurrency 6–8 melambat karena antrean GPU).
 - Setelah selesai, mux dengan audio master memakai `ffmpeg -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart`.
 

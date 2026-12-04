@@ -8,12 +8,12 @@
 - Hubungkan lokasi-lokasi yang berdekatan secara fisik dalam **satu kanvas 3D**.
 - **Kamera Menelusuri Dunia**: manfaatkan dunia yang lengkap (lihat `visual-style.md` §3) — kamera aktif menjelajah: terbang melintasi halaman, menyusuri koridor, naik tangga, menembus jendela, dan mengikuti tokoh berlari. Hindari kamera yang hanya berputar di satu ruangan sepanjang video.
 - Perpindahan antarruangan dilakukan dengan menggerakkan kamera melintasi koridor, pintu, atau jendela — hindari *hard cut* kecuali untuk insert 2D khusus (mis. X-ray atau foto).
-- **Dissolve Dinding Depan (Nol Pop!)**: saat kamera masuk/keluar ruangan yang berdinding depan (mis. pintu/jeruji sel), **jangan** mematikan `visible = false` secara mendadak! Kloning material dinding depan dan animasikan `opacity` `1 → 0` (dan `depthWrite`) secara halus selama 8–15 frame tepat saat lensa melintas (`smoothRamp`).
+- **Dissolve Dinding Depan (Nol Pop!)**: saat kamera masuk/keluar ruangan yang berdinding depan (mis. pintu/jeruji sel), **jangan** mematikan `visible = false` secara mendadak! Kloning material dinding depan dan animasikan `opacity` `1 → 0` (dan `depthWrite`) secara halus selama `0,27–0,5 dtk` (16–30 frame @60) tepat saat lensa melintas (`smoothRamp`).
 
 ## 3. Kamera Freestyle Sinematik & Hidup
 Gunakan sistem di `src/camera/freestyle.ts` agar kamera tidak pernah terasa kaku/statis seperti tripod:
 
-- **Double-Smoothed Keyframes (`evaluateCamKeys`)**: interpolasi `pos`, `look`, dan `fov` terpisah dengan *smoothstep* lalu dihaluskan ulang memakai kernel segitiga (radius ~7 frame) sehingga pergantian sudut bebas hentakan.
+- **Double-Smoothed Keyframes (`evaluateCamKeys`)**: interpolasi `pos`, `look`, dan `fov` terpisah dengan *smoothstep* lalu dihaluskan ulang memakai kernel segitiga (radius ~0,23 dtk = ~7 frame basis 30 fps; di video 60 fps evaluasi kamera dengan `t30(frame)`) sehingga pergantian sudut bebas hentakan.
 - **Steadicam Breathing (`addSteadicamBreathing`)**: osilasi organik sangat halus (`±2–3 cm`) pada posisi & titik pandang agar frame selalu terasa hidup.
 - **Tremor Teredam (`addTremor`)**: getaran mikro khusus untuk momen ketegangan atau kaget (*roll tetap 0!*).
 - **Variasi POV & Motif Gerak**:

@@ -1,6 +1,6 @@
 # Aturan Produksi Video YouTube Shorts 3D Retro
 
-Panduan standar produksi kanal **PZClip** (`1080×1920`, `30 fps`, Bahasa Indonesia).  
+Panduan standar produksi kanal **PZClip** (`1080×1920`, `60 fps`, Bahasa Indonesia).  
 Acuan kualitas visual & pipeline:
 - **Kotak Komputer v6** ([`src/videos/kotak-komputer/`](../src/videos/kotak-komputer/)) → [`exports/kotak-komputer-satu-shot-v6.mp4`](../exports/kotak-komputer-satu-shot-v6.mp4)
 - **Lubang Nasi 15 CM v5** ([`src/videos/lubang-nasi/`](../src/videos/lubang-nasi/)) → [`exports/lubang-nasi-15cm-34dtk-v5.mp4`](../exports/lubang-nasi-15cm-34dtk-v5.mp4)
@@ -32,8 +32,9 @@ Acuan kualitas visual & pipeline:
 
 ## Aturan Retensi YouTube Shorts
 
-- **Durasi MAKSIMAL `60 detik` (`≤ 1.800 frame`)**: cerita wajib padat dan tuntas dalam 1 menit. Pangkas narasi, bukan aksi kunci; jeda antarkalimat `≤ 0,25 dtk`. Bila draf naskah > 60 dtk, ringkas naskahnya — jangan mengandalkan percepatan audio di atas batas `atempo` di `audio-voice.md`.
-- **3 Detik Pertama Wajib Memikat (frame `0–90`)**: frame 0 langsung aksi paling unik/menarik + kalimat konflik (tanpa fade-in, salam, atau layar judul kosong). Dalam 3 detik pertama harus ada **gerakan karakter yang jelas + gerakan kamera + judul anomali/angka kontras** sekaligus. Lembar QA wajib memuat frame `0`, `45`, dan `90` untuk dicek khusus.
+- **Frame Rate `60 fps` (video baru)**: komposisi Remotion `fps={60}`, skrip audio `FPS = 60` (`timing.json` → `"fps": 60`). Pustaka gerakan & kamera tetap berbasis 30 fps — panggil dengan `t30(frame)` dari `src/engine/fps.ts` dan gunakan `talkAt(..., mouthFreq())` agar kecepatan gerak/mulut benar. Video lama 30 fps tidak diubah.
+- **Durasi MAKSIMAL `60 detik` (`≤ 3.600 frame` @60 fps)**: cerita wajib padat dan tuntas dalam 1 menit. Pangkas narasi, bukan aksi kunci; jeda antarkalimat `≤ 0,25 dtk`. Bila draf naskah > 60 dtk, ringkas naskahnya — jangan mengandalkan percepatan audio di atas batas `atempo` di `audio-voice.md`.
+- **3 Detik Pertama Wajib Memikat (frame `0–180` @60 fps)**: frame 0 langsung aksi paling unik/menarik + kalimat konflik (tanpa fade-in, salam, atau layar judul kosong). Dalam 3 detik pertama harus ada **gerakan karakter yang jelas + gerakan kamera + judul anomali/angka kontras** sekaligus. Lembar QA wajib memuat detik `0`, `1,5`, dan `3` (frame `0`, `90`, `180`) untuk dicek khusus.
 - **Tempo Aksi Gesit**: tidak boleh ada momen tanpa gerak (karakter diam + kamera diam) lebih dari `1 dtk`. Detail tempo aksi ada di `character-action.md`.
 - **Judul layar = Judul unggahan**: singkat, berbasis anomali atau angka kontras (mis. *KABUR LEWAT LUBANG 15 CM*).
 - **Akhir**: punchline/twist di kalimat terakhir, tanpa "kesimpulannya" dan tanpa ajakan subscribe.
