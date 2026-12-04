@@ -1,37 +1,37 @@
 # Panduan Produksi YouTube Shorts — PZClip
 
-Bahasa komunikasi: **Bahasa Indonesia**. Format standar video baru: **`1080×1920`, `60 fps`** (arsip Kotak Komputer, Lubang Nasi & Kursi Balon tetap `30 fps`), gaya **Retro 3D satu-shot**.
+Bahasa komunikasi: **Bahasa Indonesia**. Format standar utama semua video baru: **`1080×1920`, `60 fps`**, **Gaya Utama "Kereta Pasir" (Hybrid PBR 3D + DoF Bokeh + Karakter 2D Bulat `faceCam` + Kaya Efek FX + Storytelling Visual Sinkron Narasi)**.  
+Acuan emas utama: **[`src/videos/kereta-pasir/`](./src/videos/kereta-pasir/)** → [`exports/kereta-pasir-60fps-v1.mp4`](./exports/kereta-pasir-60fps-v1.mp4) *(arsip 30 fps lama: Kotak Komputer, Lubang Nasi & Kursi Balon tidak diubah)*.
 
 > **Satuan waktu = detik.** Semua batas di `rules/` ditulis dalam detik, angka frame dalam kurung dihitung pada `60 fps`. Di kode pakai `sec()`, `t30()`, `mouthFreq()` dari `src/engine/fps.ts`.
 
-Seluruh aturan produksi kini disusun modular di folder **`rules/`**:
+Seluruh aturan produksi disusun modular di folder **`rules/`**:
 
-- [`rules/README.md`](./rules/README.md) — Alur kerja wajib (riset → persetujuan → naskah/audio → dunia 3D → QA → render) & aturan retensi Shorts.
-- [`rules/visual-style.md`](./rules/visual-style.md) — Standar gaya Retro (`retroMat`, `RetroSky`, pencahayaan, watermark) & pipeline Blender → `.glb`.
-- [`rules/camera.md`](./rules/camera.md) — Aturan keras `roll = 0`, dunia tunggal tanpa cut, kamera freestyle + Steadicam (kalibrasi 60 fps), dan dissolve dinding halus.
-- [`rules/character-action.md`](./rules/character-action.md) — Mesin karakter `drawRetro`/`RetroCard` (lengkap 4 arah + 3/4 + 9 ekspresi), pustaka gerakan `retroMotion`, hukum aksi fisik masuk akal, & lip-sync.
-- [`rules/audio-voice.md`](./rules/audio-voice.md) — Pengisi suara standar VoxCPM2 (`dodi` + `ara`), SFX sinkron (`sfx_engine.py`, default `FPS = 60`), & mastering `-14 LUFS`.
+- [`rules/README.md`](./rules/README.md) — Alur kerja wajib, **pola storytelling 5 babak & pembawaan narator gaya Kereta Pasir**, serta aturan retensi Shorts.
+- [`rules/visual-style.md`](./rules/visual-style.md) — **Standar Utama Hybrid PBR 3D + DoF Bokeh Dinamis + Kaya Efek (`fx.tsx`)**, palet terkalibrasi, & pipeline Blender → `.glb`.
+- [`rules/camera.md`](./rules/camera.md) — Aturan keras `roll = 0`, kamera freestyle + Steadicam (kalibrasi 60 fps) yang mengikuti tiap klausa narasi, & variasi POV dramatis.
+- [`rules/character-action.md`](./rules/character-action.md) — Mesin karakter `drawRetro`/`RetroCard` (`res={2}`, **wajib `faceCam: true` Y-dunia anti-gepeng**, 4 arah + 9 ekspresi), `retroMotion`, aksi fisik nyata, & lip-sync.
+- [`rules/audio-voice.md`](./rules/audio-voice.md) — Narator VoxCPM2 (`dodi` multi-emosi + `ara`), **3-lapis spatial stereo SFX (`sfx_engine.py`, `FPS = 60`)**, jeda bedah `0,45 dtk`, & mastering `-14 LUFS`.
 - [`rules/render-colab.md`](./rules/render-colab.md) — QA lembar kontak still & MP4 (`60 fps`), aktivasi GPU NVIDIA Colab T4 (`scripts/render/colab_setup_gpu.sh`), & optimasi render.
 
 ## Peta Cepat Kode
 
 | Folder | Tanggung Jawab |
 |---|---|
-| `src/engine/` | Inti 3D (`toon`, `primitives`, `postprocess`, `glbLoader`, `timing`, `fps`, `ui/Watermark`, `ui/Subtitle`) |
+| `src/engine/` | Inti 3D (`fx.tsx` efek sinematik, `postprocess.tsx` ACES+IBL+N8AO+Bloom+DoF dinamis, `toon`, `primitives`, `glbLoader`, `timing`, `fps`, `ui/Watermark`, `ui/Subtitle`) |
 | `src/camera/` | `CameraRig` (`roll = 0`), kamera freestyle + Steadicam (`freestyle.ts`), helper sinematik (`cinemaShots.tsx`) |
-| `src/style/` | `retroMat`, `RetroSky`, tekstur kanvas (`textures.ts`), perabot (`furniture.tsx`), properti Retro (`props.tsx`) |
-| `src/characters/` | `drawRetro` (4 arah + 9 ekspresi), `CharacterCard` (`BeanCard`/`RetroCard`/`RetroInHand`), `retroMotion`, lembar acuan (`sheets/`) |
-| `src/videos/` | Modul mandiri per video (`kotak-komputer/`, `lubang-nasi/`, `kursi-balon/`) beserta data timing & suara |
-| `blender/` | Helper bersama (`common/helpers.py`) & skrip pembangunan dunia 3D per video |
-| `scripts/` | Pipeline audio (`audio/`), naskah (`naskah/`), & skrip render Colab/lokal (`render/`) |
+| `src/style/` | `pbrMat` & `retroMat`, `RetroSky` (palet pegunungan biru + awan krem), tekstur kanvas (`textures.ts`), perabot & properti |
+| `src/characters/` | `drawRetro` (4 arah + 9 ekspresi), `CharacterCard` (`BeanCard` billboard Y-dunia anti-gepeng / `RetroCard` / `RetroInHand`), `retroMotion`, lembar acuan |
+| `src/videos/` | Modul mandiri per video — **acuan utama: `kereta-pasir/`** (60 fps) + arsip 30 fps (`kotak-komputer/`, `lubang-nasi/`, `kursi-balon/`) |
+| `blender/` | Helper bersama (`common/helpers.py`) & skrip pembangunan dunia 3D PBR per video |
+| `scripts/` | Pipeline audio (`audio/sfx_engine.py`, `voice_vox.py`, `build_<slug>.py`), naskah (`naskah/`), & skrip render Colab/lokal (`render/`) |
 | `exports/` | Video MP4 final & lembar QA (`exports/qa/`) |
 
-## Ringkasan Aturan Emas
-1. **Gaya Retro 3D + Dunia Terhubung (60 fps)**: `drawRetro` (`res={2}`, 4 arah + 9 ekspresi) + `retroMat` + `RetroSky` + arsitektur Blender GLB menyatu; semua video baru wajib **`60 fps`** memakai `src/engine/fps.ts`.
-2. **Kamera `roll = 0` & Freestyle Halus**: tidak pernah miring; gunakan double-smoothed curve (`t30(frame)` atau radius 14f @60) + Steadicam breathing + dissolve dinding (nol *pop*).
-3. **Aksi Fisik Nyata**: semua benda penting 3D terpisah di tangan (`RetroInHand`), serah-terima halus (tidak dilempar), lip-sync sinkron kata (`mouthFreq()`), karakter selalu `life(f, seed, 60)`.
-4. **Suara Standar**: VoxCPM2 kalimat utuh memakai **`dodi`** (narator/pria) + **`ara`** (wanita), SFX sinkron, musik ducking `-14 LUFS`, `timing.json` berformat `fps: 60`.
-5. **Durasi ≤ 60 dtk & Hook 3 Detik**: video maksimal 1 menit; detik 0–3 (frame `0–180` @60 fps) wajib berisi aksi + gerak kamera + judul anomali yang langsung memikat.
-6. **Animasi Dasar & Gesit**: setiap tokoh punya 4 arah + 3/4 + 9 ekspresi dan bisa jalan dari segala arah, lari, berbalik, jongkok, lompat, duduk & berdiri lagi — dengan tempo cepat (`rules/character-action.md` §2–3).
-7. **Dunia 3D Lengkap & Ramai**: dunia utuh tanpa ruang hampa, penuh figuran, properti, dan gerak lingkungan, sehingga kamera bebas menelusuri (`rules/visual-style.md` §3).
-8. **QA Ketat & Render Colab T4 GPU**: cek lembar kontak still lokal & MP4 final (`1080×1920`, `60 fps`, `< 100 MB`); di Colab wajib `bash scripts/render/colab_setup_gpu.sh` + `--gl=angle-egl --concurrency=$(nproc)`, lalu `colab stop`.
+## Ringkasan Aturan Emas (Gaya Utama "Kereta Pasir")
+1. **Storytelling 5 Babak + Pembawaan Narator Keren**: Hook anomali detik 0 → Konflik/rival + *running gag* → Eskalasi 3 tahap (HUD progres + 4 mood cahaya) → *Pattern interrupt* analogi 3 dtk berlatar kontras terang → Klimaks payoff + *callback* punchline. Narasi pendek-mengalir (`dodi` multi-emosi `tegang`/`narasi`/`tegas`/`santai`) dengan 2 jeda bedah `0,45 dtk`.
+2. **Visual Hybrid PBR + Bokeh Depth-of-Field + Kaya Efek (60 fps)**: Lingkungan & kendaraan memakai `pbrMat()` terkalibrasi + `<CinePost>` dengan **DoF bokeh dinamis (`focus: cam.look`)** + Bloom + N8AO + efek lengkap `src/engine/fx.tsx` (lampu 3 lapis `HeadlightRig`, cutaway Fresnel lokal `XRayCylinder`/`XRayBox`/`XRayPipe`, `SteamWipe` 3D, kipas percikan `SparkStream`, `RainStreaks`, asap/debu sprite radial lembut).
+3. **Karakter 2D Bulat Anti-Gepeng & Aksi Fisik Nyata**: `RetroCard` (`res={2}`) wajib memakai **`faceCam: true`** (billboard Y-dunia sejati di `BeanCard`) pada adegan kamera diagonal/freestyle agar tidak pernah gepeng; lengkap 4 arah + 9 ekspresi, properti 3D nyata di tangan (`RetroInHand`), `life(f, seed, 60)`, dan lip-sync `talkAt(..., mouthFreq())`.
+4. **Kamera `roll = 0` Mengikuti Tiap Klausa Narasi**: sudut dinamis kaya variasi (diagonal tinggi, makro 1 objek besar, rendah setinggi rel/lantai, aerial, close-up ekspresi) + Steadicam breathing + tremor fisik saat objek melesat/bergetar.
+5. **Audio 3-Lapis Spatial Stereo (`-14 LUFS`)**: VoxCPM2 GPU (`VOX_FPS=60`, skor Whisper ≥ 0,95) + sub-bass hook detik 0 + sapuan stereo (`put_sweep`) & ruang stereo lebar (`bed_stereo`) + musik ducking.
+6. **Durasi ≤ 60 dtk & Hook 3 Detik**: target 50–58 detik (`≤ 3.600 frame` @60 fps); frame 0 langsung aksi utama + judul anomali + sub-bass punch tanpa intro/salam.
+7. **QA Ketat & Render Colab T4 GPU**: wajib cek lembar kontak still lokal & MP4 final (`1080×1920`, `60 fps`, `< 100 MB`); di Colab wajib `bash scripts/render/colab_setup_gpu.sh` + `--gl=angle-egl --concurrency=$(nproc)`, lalu `colab stop` (`0.00/hr`).

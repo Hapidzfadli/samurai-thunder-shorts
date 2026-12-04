@@ -1,42 +1,48 @@
-# Aturan Produksi Video YouTube Shorts 3D Retro
+# Aturan Produksi Video YouTube Shorts 3D — Standar Utama "Kereta Pasir"
 
 Panduan standar produksi kanal **PZClip** (`1080×1920`, **`60 fps`** untuk semua video baru, Bahasa Indonesia).  
-Acuan kualitas visual & pipeline:
-- **Kotak Komputer v6** ([`src/videos/kotak-komputer/`](../src/videos/kotak-komputer/)) → [`exports/kotak-komputer-satu-shot-v6.mp4`](../exports/kotak-komputer-satu-shot-v6.mp4) *(arsip 30 fps)*
-- **Lubang Nasi 15 CM v5** ([`src/videos/lubang-nasi/`](../src/videos/lubang-nasi/)) → [`exports/lubang-nasi-15cm-34dtk-v5.mp4`](../exports/lubang-nasi-15cm-34dtk-v5.mp4) *(arsip 30 fps)*
-- **Kursi Balon 4.900 M v1** ([`src/videos/kursi-balon/`](../src/videos/kursi-balon/)) → [`exports/kursi-balon-4900m-v1.mp4`](../exports/kursi-balon-4900m-v1.mp4) *(arsip 30 fps, acuan karakter 4 arah + 9 ekspresi)*
+**Acuan Utama (Standar Emas Wajib untuk Semua Video Berikutnya):**
+- ⭐ **Kenapa Kereta Bawa Pasir? v1 (60 fps)** ([`src/videos/kereta-pasir/`](../src/videos/kereta-pasir/)) → [`exports/kereta-pasir-60fps-v1.mp4`](../exports/kereta-pasir-60fps-v1.mp4) *(acuan utama alur cerita 5 babak, narator multi-emosi, Hybrid PBR + DoF bokeh dinamis, cutaway lokal, kaya efek FX, & karakter bulat `faceCam: true`)*
+
+*Arsip 30 fps sebelumnya (tidak diubah):*
+- Kotak Komputer v6 ([`src/videos/kotak-komputer/`](../src/videos/kotak-komputer/)) · Lubang Nasi 15 CM v5 ([`src/videos/lubang-nasi/`](../src/videos/lubang-nasi/)) · Kursi Balon 4.900 M v1 ([`src/videos/kursi-balon/`](../src/videos/kursi-balon/))
 
 ## Daftar Aturan per Topik
 
 | Modul | File | Cakupan |
 |---|---|---|
-| **Gaya Visual & Blender** | [`visual-style.md`](./visual-style.md) | `retroMat`, `RetroSky`, pencahayaan berarah, Blender → GLB, post-process, watermark |
-| **Kamera & Komposisi** | [`camera.md`](./camera.md) | Wajib `roll=0`, dunia tunggal satu-shot, freestyle curve + Steadicam, dissolve dinding |
-| **Karakter & Aksi** | [`character-action.md`](./character-action.md) | `drawRetro`, `BeanCard`, aksi fisik masuk akal, serah-terima, lip-sync, `retroMotion` |
-| **Suara & Audio** | [`audio-voice.md`](./audio-voice.md) | VoxCPM2 (`dodi` + `ara`), Whisper alignment, SFX sinkron, musik ducking `-14 LUFS` |
+| **Gaya Visual & Blender** | [`visual-style.md`](./visual-style.md) | Hybrid PBR `pbrMat`, DoF bokeh dinamis, cutaway lokal, FX (`fx.tsx`), `RetroSky`, Blender → GLB |
+| **Kamera & Komposisi** | [`camera.md`](./camera.md) | Wajib `roll=0`, sudut mengikuti tiap klausa narasi, freestyle curve + Steadicam, variasi makro/low-angle |
+| **Karakter & Aksi** | [`character-action.md`](./character-action.md) | `drawRetro`, `BeanCard` **wajib `faceCam: true` anti-gepeng**, aksi fisik nyata, lip-sync, `retroMotion` |
+| **Suara & Audio** | [`audio-voice.md`](./audio-voice.md) | VoxCPM2 (`dodi` multi-emosi + `ara`), Whisper ≥ 0,95, 3-lapis spatial stereo SFX, `-14 LUFS` |
 | **QA & Render Colab** | [`render-colab.md`](./render-colab.md) | Lembar kontak QA still & MP4, render GPU T4 Colab (`angle-egl`), optimasi VRAM/kecepatan |
+
+---
+
+## Alur Cerita & Pembawaan Narator Utama (Pola Wajib 5 Babak)
+Setiap video baru wajib mengikuti pola storytelling + visual + narasi gaya **Kereta Pasir**:
+1. **Babak 1 — Hook Anomali Instan (0–4 dtk):** langsung aksi aneh/penasaran + judul anomali singkat + *sub-bass punch* + kamera menukik ke detail kunci (tanpa intro/salam).
+2. **Babak 2 — Konteks X-Ray + Rival + *Running Gag* (4–15 dtk):** jelaskan mekanisme atau taruhan lewat **cutaway X-Ray 3D lokal** + badge pil diegetik; perkenalkan tokoh rival/pembanding yang meremehkan + sisipkan 1 *running gag* visual mungil (mis. hewan/benda tak terduga) untuk *callback* di akhir.
+3. **Babak 3 — Eskalasi 3 Tahap + HUD Progres + Pergantian Mood (15–35 dtk):** uji konflik dalam 3 tingkat kesulitan dengan **HUD progres di atas layar**, pergantian cuaca/pencahayaan dramatis (*golden hour* → cerah → mendung/hujan/malam), serta efek fisik nyata (percikan api, uap, hujan, getaran kamera).
+4. **Babak 4 — *Pattern Interrupt* Analogi 3 Detik + Macro Fisika (35–43 dtk):** beri **jeda bedah `0,45 dtk`**, lompat ke set analogi sehari-hari yang kontras cerah (~3–3,5 dtk) agar penonton langsung paham prinsip sains/logikanya, lalu kembali tajam ke *macro close-up* masalah utama.
+5. **Babak 5 — Klimaks Payoff + *Callback* Punchline (43–58 dtk):** elemen yang tadinya diremehkan bekerja penuh dengan visual X-Ray/efek memukau, membalikkan keadaan telak, lalu **jeda bedah `0,35–0,45 dtk`** → kalimat penutup pendek berupa *callback* lucu (tanpa "kesimpulannya" dan tanpa ajakan subscribe).
+- **Pembawaan Narator (`dodi` VoxCPM2):** kombinasikan gaya dinamis **`tegang`**, **`narasi`**, **`tegas`**, dan **`santai`** per baris naskah agar intonasi hidup seperti pencerita dokumenter ringan; kalimat padat 7–15 kata, jeda rapat `0,06–0,14 dtk` (kecuali 2 jeda bedah `0,45 dtk`), dan **setiap klausa narasi harus langsung terlihat aksi/efek/perubahan kameranya di layar**.
 
 ---
 
 ## Alur Produksi Wajib (Jangan Dilompati)
 
-1. **Riset & Konsep** — verifikasi fakta, ciri visual tokoh, arsitektur lokasi, dan daftar properti per ruangan (tidak boleh ada ruangan kosong). Rancang dunia 3D **lengkap & ramai** yang bisa ditelusuri kamera (lihat `visual-style.md` §3).
-2. **Persetujuan Awal (Satu Paket)** — ajukan sekaligus sebelum menulis adegan:
-   - Lembar pemeran & ekspresi (`SheetPemeran<X>`) **plus lembar gerakan dasar** tiap tokoh utama (jalan 8 arah, lari, jongkok, lompat, duduk — lihat `character-action.md` §1),
-   - Daftar properti & arsitektur latar,
-   - Rancangan adegan lengkap dengan **daftar gerakan fisik (*action beats*)** dan storyboard/pergerakan kamera.
-3. **Naskah & Audio Master** — tulis `scripts/naskah/<slug>.json`, hasilkan suara via `scripts/audio/voice_vox.py`, lalu mix SFX + musik + timing JSON lewat `scripts/audio/build_<slug>.py`.
-4. **Bangun Dunia 3D** — bangun arsitektur Blender terhubung di `blender/<slug>/` → ekspor ke `public/models/<slug>_world.glb` (atau bangun ruang 3D Retro terhubung), lalu susun aktor & kamera di `src/videos/<slug>/`.
-5. **QA Still Lokal (Perbaiki Sendiri)** — render lembar kontak `Pratinjau<X>` (18–24 frame kunci, `--scale=0.5`, `--gl=swangle`), cek semua kekurangan (tokoh terpotong, tiang menghalangi, gerakan terasa melayang/dilempar, dinding *pop*), perbaiki langsung, lalu verifikasi ulang.
-6. **Render Final di Google Colab T4 GPU** — wajib aktifkan NVIDIA EGL/Vulkan ICD (`scripts/render/colab_setup_gpu.sh`), render `--gl=angle-egl`, mux audio, lalu cek lembar kontak dari **file MP4 final** sebelum dikirim ke user.
-7. **Hentikan Runtime & Push** — pastikan `colab usage` = `0.00/jam`, lalu commit dan push rapi ke `main`.
+1. **Riset & Konsep** — verifikasi fakta, ciri visual tokoh, arsitektur lokasi 3–4 zona terhubung, daftar efek visual per babak, dan properti per ruangan.
+2. **Persetujuan Awal (Satu Paket)** — ajukan konsep cerita 5 babak, pemeran, lokasi & daftar efek sebelum membangun adegan.
+3. **Bangun Dunia 3D & Pratinjau Visual** — bangun dunia Blender PBR (`blender/<slug>/`) → `public/models/<slug>_world.glb`, susun adegan 60 fps (`src/videos/<slug>/`) lengkap dengan DoF bokeh + FX + karakter `faceCam: true`, lalu cek lembar kontak `Pratinjau<X>` (18 frame) & perbaiki sampai presisi.
+4. **Naskah & Audio Master (Colab T4 GPU)** — jalankan `VOX_DEVICE=cuda VOX_FPS=60 python3 scripts/audio/voice_vox.py`, verifikasi skor Whisper (≥ 0,95), lalu mix 3-lapis spatial stereo + `-14 LUFS` lewat `scripts/audio/build_<slug>.py`.
+5. **Render Final di Google Colab T4 GPU** — aktifkan NVIDIA EGL/Vulkan ICD (`scripts/render/colab_setup_gpu.sh`), render `--gl=angle-egl --concurrency=$(nproc) --crf=19`, mux audio, lalu cek lembar kontak 18 frame **langsung dari file MP4 final** + `ffprobe` & `ebur128`.
+6. **Hentikan Runtime & Push** — pastikan `colab usage` = `0.00/jam`, lalu commit, push ke `main`, dan kirim link download + rekomendasi judul.
 
 ## Aturan Retensi YouTube Shorts
 
-- **Frame Rate `60 fps` (video baru)**: komposisi Remotion `fps={60}`, skrip audio `FPS = 60` (`timing.json` → `"fps": 60`). Pustaka gerakan & kamera tetap berbasis 30 fps — panggil dengan `t30(frame)` dari `src/engine/fps.ts` dan gunakan `talkAt(..., mouthFreq())` agar kecepatan gerak/mulut benar. Video lama 30 fps tidak diubah.
-- **Durasi MAKSIMAL `60 detik` (`≤ 3.600 frame` @60 fps)**: cerita wajib padat dan tuntas dalam 1 menit. Pangkas narasi, bukan aksi kunci; jeda antarkalimat `≤ 0,25 dtk`. Bila draf naskah > 60 dtk, ringkas naskahnya — jangan mengandalkan percepatan audio di atas batas `atempo` di `audio-voice.md`.
-- **3 Detik Pertama Wajib Memikat (frame `0–180` @60 fps)**: frame 0 langsung aksi paling unik/menarik + kalimat konflik (tanpa fade-in, salam, atau layar judul kosong). Dalam 3 detik pertama harus ada **gerakan karakter yang jelas + gerakan kamera + judul anomali/angka kontras** sekaligus. Lembar QA wajib memuat detik `0`, `1,5`, dan `3` (frame `0`, `90`, `180`) untuk dicek khusus.
-- **Tempo Aksi Gesit**: tidak boleh ada momen tanpa gerak (karakter diam + kamera diam) lebih dari `1 dtk`. Detail tempo aksi ada di `character-action.md`.
-- **Judul layar = Judul unggahan**: singkat, berbasis anomali atau angka kontras (mis. *KABUR LEWAT LUBANG 15 CM*).
-- **Akhir**: punchline/twist di kalimat terakhir, tanpa "kesimpulannya" dan tanpa ajakan subscribe.
+- **Frame Rate `60 fps` (video baru)**: komposisi Remotion `fps={60}`, skrip audio `FPS = 60` (`timing.json` → `"fps": 60`), `t30(frame)` & `mouthFreq()` dari `src/engine/fps.ts`.
+- **Durasi MAKSIMAL `60 detik` (`≤ 3.600 frame` @60 fps, target 50–58 dtk)**: cerita wajib padat dan tuntas dalam 1 menit.
+- **3 Detik Pertama Wajib Memikat (frame `0–180` @60 fps)**: frame 0 langsung aksi paling unik + gerak kamera + judul anomali + sub-bass punch.
+- **Tempo Aksi & Visual Selalu Hidup**: tidak boleh ada momen diam > `1 dtk`; gunakan transisi `SteamWipe` 3D antar babak besar.
 - **Topik sensitif/nyata**: tokoh terduga tetap dijaga fiktif bila perlu, gunakan bahasa faktual ("diduga", "menurut laporan").

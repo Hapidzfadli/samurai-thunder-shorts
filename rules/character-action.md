@@ -4,9 +4,9 @@
 - **Mesin Gambar (`drawRetro.ts`)**: kepala bulat putih dengan bayangan cel lavender satu sisi, rambut bergradasi + kilap, mata ekspresif (`senang`, `licik`, `datar`, `kaget`, `marah`, `takut`, `meringis`, `sedih`, `nyengir`), pakaian berdetail (`lapel`, `collar`, `tie`, `pocket`, `pen`, `badge`, `nametag`, `apron`, `belt`, `hat`, `glasses`), garis tinta tebal.
 - **Keragaman Bentuk Tubuh (`build`)**: dalam satu video, bedakan siluet antar tokoh memakai `kurus`, `sedang`, `gendut`, `pir`, `kekar`.
 - **Kartu 3D (`CharacterCard.tsx`)**:
-  - Gunakan `<RetroCard p={...} position={...} height={...} card={CARD} />` (`res={2}`, `faceCam: false, yaw: 0`).
+  - Gunakan `<RetroCard p={...} position={...} height={...} card={CARD_PBR} />` dengan **`res={2}` dan wajib `faceCam: true`** pada semua adegan kamera diagonal/freestyle 3D (`BeanCard` menggunakan billboard Y-dunia sejati dengan kompensasi rotasi parent, sehingga karakter **selalu bulat proporsional dan tidak pernah gepeng** meski dilihat dari sudut 45°–60° atau di atas kendaraan bergerak/menanjak!).
   - `BeanCard` menggunakan ulang **satu** `DataTexture` + `ShaderMaterial` per instance (jauh lebih hemat VRAM & 2× lebih cepat di GPU).
-  - Benda di tangan wajib menggunakan `<RetroInHand>` (berbasis `retroHandCanvas` + `beanCanvasToWorld`) sehingga benda 3D terpisah bisa berpindah tangan secara nyata.
+  - Benda di tangan wajib menggunakan `<RetroInHand>` (berbasis `retroHandCanvas` + `beanCanvasToWorld`) sehingga benda 3D terpisah bisa berpindah tangan secara nyata dan tetap sejajar dengan karakter `faceCam: true`.
 - **Pustaka Gerakan (`retroMotion.ts`, kalibrasi 60 fps)**:
   - Semua tokoh aktif wajib memakai `life(f, seed, 60)` dan `breathe(f, seed, 60)` pada video 60 fps (kedip & napas tetap natural, jangan pernah kaku seperti patung).
   - Gerakan berjalan memakai `walkSide(phaseOf(jarak, tinggi))` / `runSide` / `walkFront` berbasis jarak nyata sehingga otomatis mulus pada 60 fps dan kaki tidak pernah meluncur di lantai.

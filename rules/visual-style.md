@@ -1,30 +1,28 @@
-# Gaya Visual Retro 3D & Pipeline Blender
+# Gaya Visual Utama: Hybrid PBR + Bokeh DoF + Kaya Efek (Acuan: Kereta Pasir 60 fps)
 
-## 1. Standar Gaya Utama: Retro 3D
-Semua video baru menggunakan gaya **Retro 3D** (acuan: `src/style/` + `src/characters/sheets/StyleGuideRetro.tsx`):
+## 1. Standar Gaya Utama Semua Video Baru
+Semua video baru wajib mengikuti gaya visual **Kereta Pasir (`src/videos/kereta-pasir/`)**:
 
-- **Material Lingkungan Hybrid PBR + Retro (`src/style/retroMat.ts`)**:
-  - Karakter tetap ilustrasi 2D bertinta tebal (`RetroCard` / `drawRetro`, `res={2}`), sementara **lingkungan & kendaraan 3D menggunakan `pbrMat()` (Hybrid PBR)** agar logam/kuningan memantulkan cahaya (`metalness 0.7–0.92`, `roughness 0.16–0.32`), rel/aspal basah berkilau, dan tekstur kerikil/kayu tampak nyata — dipadukan dengan `retroMat()` untuk properti bergaya cel.
-  - Palet tersedia di `RETRO_LOOKS`: `senja`, `siang`, `malam`, plus pergantian **mood pencahayaan dinamis per babak** (*golden hour* hangat → siang cerah → musim gugur berkabut → mendung/hujan gelap agar percikan api & lampu meledak kontrasnya).
-  - Garis tepi tinta cokelat gelap `#22160f` (`INK`) dengan pengali tebal `OK = 1.7` lewat komponen primitif `P`, `Box`, `Tex` (`src/engine/primitives.tsx`).
-- **Lampu 3 Lapis, X-Ray 3D, Partikel & Transisi Uap (`src/engine/fx.tsx`)**:
-  - Lampu kendaraan/kereta/sorot wajib memakai **`<HeadlightRig>` (3 lapis)**: (1) inti emisif over-bright pemicu Bloom, (2) kerucut cahaya volumetrik + halo aditif, (3) `pointLight` nyata menyinari rel/jalan.
-  - Penjelasan mekanisme/isi objek memakai **`<XRayBox>` & `<XRayPipe>`** (wireframe cyan menyala langsung di dalam model 3D, bukan slide datar) + badge pil diegetik & HUD progres di atas layar.
-  - Transisi antar babak/lokasi besar memakai **`<SteamWipe>`** (kepulan uap/awan 3D melintas lensa ~0,35 dtk), bukan hard cut kasar.
-  - Tambahkan **`<SparkStream>`** & **`<RainStreaks>`** untuk interaksi fisik nyata (percikan logam, hujan, debu).
+- **Material Lingkungan Hybrid PBR Terkalibrasi (`src/style/retroMat.ts`)**:
+  - Karakter tetap ilustrasi 2D bertinta tebal (`RetroCard` / `drawRetro`, `res={2}`, `faceCam: true`), sementara **lingkungan, kendaraan, & mesin 3D memakai `pbrMat()` (Hybrid PBR)**.
+  - **Kontrol `envIntensity` agar warna cat tidak pucat**: cat enamel/logam dicat pakai `metal: 0.30–0.44, rough: 0.24–0.34, envIntensity: 0.45–0.65` (global `env: 0.52–0.62`) agar warna gelap/teal/hitam tetap kaya & dalam, sementara kuningan/baja/rel memakai `metal: 0.86–0.92, rough: 0.16–0.22, envIntensity: 0.95–1.15` untuk pantulan specular sempit dan tajam.
+  - **Pergantian 4-Mood Pencahayaan Dinamis** mengikuti alur cerita (*golden hour* hangat → siang pegunungan biru `#87BDDD–#94BEE0` + awan krem → gugur berkabut → mendung/hujan gelap agar lampu & percikan meledak kontrasnya, plus 1 babak *pattern interrupt* terang kontras tinggi).
+  - **Alam & Tekstur Tidak Datar**: pepohonan dibentuk gugusan tajuk berlapis berbayangan dengan variasi warna (hijau zaitun `#606556–#8F9571` atau gugur multi-nada), kerikil/ballast berbutir tajam dingin (`#50515C–#605E67`), bukan bidang warna polos.
+- **Efek Sinematik Kaya Wajib (`src/engine/fx.tsx`)**:
+  - **Lampu 3 Lapis (`<HeadlightRig>`)**: lensa pipih mengilap + sprite flare radial lembut + kerucut cahaya volumetrik + `pointLight` nyata menyinari jalan/rel.
+  - **Cutaway X-Ray Transparan Lokal & Bergradasi (`<XRayCylinder>`, `<XRayBox>`, `<XRayPipe>`)**: jaga sebagian besar bodi luar tetap **padat**, fokuskan transparansi kaca Fresnel bergradasi (`#1E628D → #40A0AB → #77D0D2`) dengan cincin kontur tipis (tanpa wireframe segitiga poligon!) hanya pada komponen yang sedang dijelaskan; pipa/jalur aliran dibuat melengkung organik (`smooth={true}`) dengan inti kuning-krem hangat & halo lembut.
+  - **Transisi Uap 3D (`<SteamWipe>`)**: kepulan uap sprite radial lembut melintas lensa (~0,35 dtk) untuk perpindahan babak besar — bukan hard cut kasar.
+  - **Partikel Fisik Realistis**: `<SparkStream>` kipas garis panjang-rapat emas pucat + inti putih panas di titik kontak (tekan `pointLight` tanah agar tidak jadi genangan oranye), `<RainStreaks>` tipis atmosferik, asap cerobong & debu memakai sprite gradasi radial (`getSoftPuffTex`), bukan bola poligon, serta blur putar roda lembut tanpa cincin target putih.
+  - **HUD Diegetik & Badge Pil Sinkron Klausa**: grafik progres di atas layar (mis. 3 tahap/bukit) + badge pil berwarna kontras yang ditempatkan rapi tanpa menutupi aksi utama.
 - **Langit Luar Ruangan (`src/style/RetroSky.tsx`)**:
-  - Wajib pakai `<RetroSky at={cam.pos} pal="senja|siang|malam" sunU={...} />` (kubah equirectangular lukis lengkap dengan awan kumulus, matahari, burung, dan mesa berkabut). Jangan memakai langit polos.
-- **Ruangan Padat Properti**:
-  - Setiap latar wajib memiliki dinding bertekstur, lantai berpola, lis bawah/wainscoting, papan nama/kalender/jam, lampu, perabot, serta detail kotor/retak/noda agar tidak tampak kosong atau "plastik 3D".
-- **Pencahayaan Berarah**:
-  - Gunakan 1 sumber cahaya utama berarah jelas (*golden hour* hangat) + `hemisphereLight` bernuansa dingin-kontras agar bayangan panjang tajam (warna biru-indigo gelap) membumi di bawah tiap kaki karakter & properti.
-  - Untuk interior berjendela, gunakan `spotLight` dengan `map={blindsGobo()}` untuk pola belang cahaya kerai.
-  - Adegan malam/hujan benar-benar gelap dengan pencahayaan dramatis dari lampu praktis/lampu kendaraan/percikan api.
-- **Pasca-Proses (`src/engine/postprocess.tsx`)**:
-  - Pasang `<CinePost look={{ exposure, env: 0.7–1.1, ao: 1.4, aoRadius: 1.0, bloom: 0.55–0.85, dof }} />` (ACES Filmic, IBL `RoomEnvironment`, `N8AO halfRes=true`, Bloom, SMAA, Vignette).
-  - Tambahkan `<LightShaft>` dan `<Dust>` untuk kedalaman atmosfer bila sesuai suasana.
+  - Wajib pakai `<RetroSky at={cam.pos} pal="senja|siang|malam" sunU={...} />` (palet `siang` sudah dikalibrasi biru pegunungan `#87BDDD–#94BEE0` + awan krem hangat).
+- **Pasca-Proses Sinematik + Bokeh Depth-of-Field Dinamis (`src/engine/postprocess.tsx`)**:
+  - **WAJIB aktifkan `dof`** pada `<CinePost look={{ exposure, env: 0.52–0.62, ao: 1.35, aoRadius: 1.0, bloom: 0.35–0.48, dof: { focus: cam.look, range, blur } }} />` (`height: 360` bokeh buffer, fokus otomatis mengikuti `cam.look` tiap frame tanpa rebuild composer):
+    - *Macro / close-up*: `range: 2.6–3.4, blur: 4.5–4.8`
+    - *Hero 3/4*: `range: 4.6–5.0, blur: 4.0–4.4`
+    - *Wide / aerial*: `range: 12–14, blur: 2.4–2.6`
 - **Watermark Wajib (`src/engine/ui/Watermark.tsx`)**:
-  - Pasang `<Watermark />` ("PZClip") di pojok kanan atas pada setiap komposisi video final (di atas grading, di bawah subtitle).
+  - Pasang `<Watermark />` ("PZClip") di pojok kanan atas pada setiap komposisi video final.
 
 ## 2. Pipeline Dunia 3D Blender → GLB → Remotion
 Untuk dunia arsitektur terhubung (contoh: Sel 04 → Lorong → Pos Jaga di `blender/lubang-nasi/`):
