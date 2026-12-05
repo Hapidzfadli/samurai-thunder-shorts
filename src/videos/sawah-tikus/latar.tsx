@@ -15,10 +15,10 @@ import type { Vec3 } from "../../engine";
 import { RetroSky } from "../../style";
 import { BurungHantu, Gubuk, Kentongan, OrangOrangan, Rubuha, Tikus } from "./props";
 
-export type Mood = "senja" | "malam";
+export type Mood = "senja" | "malam" | "siang";
 
 type Pal = {
-  sky: "kabut" | "malamKabut"; fog: string; fogN: number; fogF: number;
+  sky: "kabut" | "malamKabut" | "siang"; fog: string; fogN: number; fogF: number;
   sun: string; sunI: number; sunPos: Vec3; rim: string; rimI: number; hemiSky: string; hemiGround: string; hemiI: number; bounce: string;
   mount: string[]; hill: string; ripe: string; ripe2: string; green: string; green2: string; water: string; dike: string; leaf: string; exposure: number; bloom: number;
 };
@@ -28,10 +28,15 @@ const PAL: Record<Mood, Pal> = {
     sun: "#ffd9a0", sunI: 2.5, sunPos: [-50, 15, -90], rim: "#bcd4f0", rimI: 0.55, hemiSky: "#efe6d4", hemiGround: "#6a7a4a", hemiI: 1.0, bounce: "#a8b86a",
     mount: ["#7d9484", "#8aa090", "#96a898"], hill: "#6a8a3e", ripe: "#cfb04a", ripe2: "#b8963a", green: "#86a844", green2: "#6a9238", water: "#d6dfd4", dike: "#7a5a3a", leaf: "#4a8038", exposure: 1.06, bloom: 0.45,
   },
+  siang: {
+    sky: "siang", fog: "#e4eef2", fogN: 120, fogF: 520,
+    sun: "#fff4e0", sunI: 3.2, sunPos: [-30, 50, 20], rim: "#bcd4f0", rimI: 0.4, hemiSky: "#eaf4ff", hemiGround: "#9ab070", hemiI: 1.4, bounce: "#b8c880",
+    mount: ["#8fb0c8", "#9ab8d0", "#a8c2d8"], hill: "#7aa84a", ripe: "#e0c050", ripe2: "#c8a640", green: "#8ec040", green2: "#74ac38", water: "#bfe0ee", dike: "#9a7048", leaf: "#52a040", exposure: 1.05, bloom: 0.35,
+  },
   malam: {
     sky: "malamKabut", fog: "#3a4668", fogN: 60, fogF: 400,
     sun: "#c8d4ff", sunI: 2.4, sunPos: [40, 30, -70], rim: "#9ab4f0", rimI: 1.2, hemiSky: "#6a7ca8", hemiGround: "#2a3a48", hemiI: 1.3, bounce: "#3a5a6a",
-    mount: ["#3e4c7a", "#38466f", "#4a5280"], hill: "#2f5a4e", ripe: "#a89a60", ripe2: "#8a7c4c", green: "#4a7a68", green2: "#3a6a58", water: "#8a9cc8", dike: "#3a3a4a", leaf: "#2a5a48", exposure: 1.1, bloom: 0.6,
+    mount: ["#3e4c7a", "#38466f", "#4a5280"], hill: "#3a6a5c", ripe: "#a89a60", ripe2: "#8a7c4c", green: "#4a7a68", green2: "#3a6a58", water: "#8a9cc8", dike: "#5a5470", leaf: "#2a5a48", exposure: 1.1, bloom: 0.6,
   },
 };
 
@@ -128,7 +133,8 @@ const Rice: React.FC<{ pal: Pal; f: number; mood: Mood }> = ({ pal, f, mood }) =
       const w = Math.sin(t * 1.6 + c.x * 0.22 + c.z * 0.12) * 0.14 + Math.sin(t * 3.1 + c.ph) * 0.03;
       d.position.set(c.x, c.y, c.z);
       d.rotation.set(0.05 + Math.sin(t * 1.3 + c.z * 0.2) * 0.05, 0, -0.08 - w);
-      d.scale.set(1.15, c.k === "ripe" ? c.h * 1.25 : c.h, 1.15);
+      const clr = c.k !== "water" && c.z > -1.8 && Math.abs(c.x) < 16 ? 0.28 : 1; // jalur pematang depan dipangkas agar tokoh terlihat
+      d.scale.set(1.15, (c.k === "ripe" ? c.h * 1.25 : c.h) * clr, 1.15);
       d.updateMatrix(); m.setMatrixAt(i, d.matrix);
     });
     m.instanceMatrix.needsUpdate = true;
@@ -279,7 +285,7 @@ const Kunang: React.FC<{ f: number }> = ({ f }) => {
 };
 
 /* ---------------- adegan lengkap ---------------- */
-export const LatarSawah: React.FC<{ mood: Mood; f: number; cam: Cam; focusRange?: number; blur?: number }> = ({ mood, f, cam, focusRange = 9, blur = 3.2 }) => {
+export const LatarSawah: React.FC<{ mood: Mood; f: number; cam: Cam; focusRange?: number; blur?: number; showStory?: boolean; children?: React.ReactNode }> = ({ mood, f, cam, focusRange = 9, blur = 3.2, showStory = true, children }) => {
   const pal = PAL[mood];
   const night = mood === "malam";
   const z0 = terrZ(0), y0 = terrY(0);
@@ -308,6 +314,8 @@ export const LatarSawah: React.FC<{ mood: Mood; f: number; cam: Cam; focusRange?
       <Bambu p={[-60, terrY(1), terrZ(1)]} n={11} f={f} leaf={pal.leaf} />
       <Bambu p={[64, terrY(2), terrZ(2)]} n={10} f={f} leaf={pal.leaf} />
 
+      {children}
+      {showStory && <>
       {/* cerita: gubuk, orang-orangan, kentongan, rubuha */}
       <Gubuk p={[-8, y0 + 0.2, z0 + 3]} r={[0, 0.5, 0]} s={1.5} />
       <OrangOrangan p={[8, y0 + 0.1, z0 - 4]} r={[0, -0.3, 0]} s={1.1} sway={Math.sin(f / 60 * 1.4)} />
@@ -321,6 +329,7 @@ export const LatarSawah: React.FC<{ mood: Mood; f: number; cam: Cam; focusRange?
         <Tikus key={i} p={[x + Math.sin(f / 60 * 0.8 + i) * 0.8, y0 + 0.05, z0 + dz]} r={[0, -0.5 + i, 0]} s={0.7} mouth={Math.max(0, Math.sin(f / 60 * 9 + i))} />
       ))}
       {night && <BurungHantu p={[16, y0 + 5.9, z0 - 10]} r={[0, 0.3, 0]} s={0.55} wings={0.1} />}
+      </>}
 
 
       {/* ===== aset kit CC0: hutan di bukit, pohon di tepi teras, rumput/bunga/tanaman rapat, batu ===== */}
@@ -345,7 +354,7 @@ export const LatarSawah: React.FC<{ mood: Mood; f: number; cam: Cam; focusRange?
       {[-26, -20, -3, 10, 22, 30].map((x, k) => <Kit key={`r${k}`} n={`Rock_Medium_${(k % 3) + 1}`} p={[x, y0 - 0.15, z0 + TD / 2 + 5.2]} s={0.35 + (k % 3) * 0.15} r={k * 1.7} />)}
       {[-40, 30, 50, -60, 62].filter((x) => far(x, z0 + 8)).map((x, k) => <Kit key={`fe${k}`} n={k % 2 ? "Plant_7_Big" : "Plant_1_Big"} p={[x, y0 + 0.1, z0 + 9 - k * 1.5]} s={2.4} r={k * 2} />)}
 
-      {!night && <Burung f={f} />}
+      {!night && mood === "senja" && <Burung f={f} />}
       {night && <Kunang f={f} />}
 
       <CinePost look={{ exposure: pal.exposure, env: 0.34, ao: 1.3, aoRadius: 1.2, bloom: pal.bloom, ink: { strength: 0, contrast: 1.05, saturation: 1.12 }, dof: { focus: cam.look, range: focusRange, blur } }} />
