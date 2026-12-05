@@ -550,7 +550,7 @@ const drawFace = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, cy: n
     c.beginPath(); c.moveTo(fx - sep + R * 0.19, ey - 4); c.quadraticCurveTo(fx, ey - 14, fx + sep - R * 0.19, ey - 4); c.stroke();
   }
   if (p.sweat) {
-    const sx = cx + R * 0.72, sy = cy - R * 0.45;
+    const sx = cx + R * (p.dizzy ? 0.8 : 0.72), sy = cy - R * (p.dizzy ? 0.05 : 0.45);
     const d = new Path2D(); d.moveTo(sx, sy - 30); d.quadraticCurveTo(sx + 22, sy + 6, sx, sy + 14); d.quadraticCurveTo(sx - 22, sy + 6, sx, sy - 30);
     c.fillStyle = "#8ac8f0"; c.fill(d); c.fillStyle = "rgba(255,255,255,0.7)"; c.beginPath(); c.arc(sx - 5, sy + 2, 4, 0, 7); c.fill(); c.strokeStyle = INK; c.lineWidth = 4.5; c.stroke(d);
   }
@@ -728,17 +728,22 @@ const drawRetroFront = (c: CanvasRenderingContext2D, p: RetroParams) => {
   drawLegs(c, p, r);
   drawBody(c, p, r);
   if (p.belly && p.belly > 0.01) {
-    const b = Math.min(1, p.belly), { s, cx, bodyTop } = r;
-    const bx = cx, by = bodyTop + s.bh * (0.6 + 0.04 * b), rx = s.bw * (0.5 + 0.43 * b), ry = s.bh * (0.2 + 0.3 * b);
+    const b = Math.min(1.1, p.belly), { s, cx, bodyTop, hipY } = r;
+    const bx = cx, by = bodyTop + s.bh * (0.62 + 0.1 * b), rx = s.bw * (0.5 + 0.5 * b), ry = s.bh * (0.2 + 0.34 * b);
     c.save();
     c.beginPath(); c.ellipse(bx, by, rx, ry, 0, 0, Math.PI * 2);
     c.fillStyle = p.apron ?? "#cfcfd6"; c.fill();
     c.save(); c.clip();
-    c.fillStyle = "rgba(60,40,80,0.2)"; c.beginPath(); c.ellipse(bx - (p.light ?? 1) * rx * 0.35, by + ry * 0.15, rx * 0.75, ry * 1.05, 0, 0, 7); c.fill();
-    c.fillStyle = "rgba(255,255,255,0.35)"; c.beginPath(); c.ellipse(bx + (p.light ?? 1) * rx * 0.38, by - ry * 0.35, rx * 0.22, ry * 0.3, -0.5, 0, 7); c.fill();
+    // garis kaus bergaris merah melengkung mengikuti bola perut
+    c.strokeStyle = "rgba(200,69,58,0.45)"; c.lineWidth = 12;
+    for (let i = -3; i <= 3; i++) { c.beginPath(); c.ellipse(bx, by + i * ry * 0.3, rx * (1 - Math.abs(i) * 0.06), ry * 0.12, 0, 0.1, Math.PI - 0.1); c.stroke(); }
+    c.fillStyle = "rgba(60,40,80,0.22)"; c.beginPath(); c.ellipse(bx - (p.light ?? 1) * rx * 0.4, by + ry * 0.2, rx * 0.8, ry * 1.1, 0, 0, 7); c.fill();
+    c.fillStyle = "rgba(255,255,255,0.4)"; c.beginPath(); c.ellipse(bx + (p.light ?? 1) * rx * 0.4, by - ry * 0.4, rx * 0.2, ry * 0.28, -0.5, 0, 7); c.fill();
     c.restore();
-    c.strokeStyle = INK; c.lineWidth = 8; c.stroke();
-    c.lineWidth = 5; c.beginPath(); c.arc(bx + rx * 0.08, by + ry * 0.12, 9, 0.3, Math.PI * 1.7); c.stroke();
+    c.strokeStyle = INK; c.lineWidth = 9; c.stroke();
+    c.lineWidth = 6; c.beginPath(); c.arc(bx + rx * 0.06, by + ry * 0.1, 10, 0.3, Math.PI * 1.7); c.stroke();
+    c.beginPath(); c.moveTo(bx - rx * 0.62, by + ry * 0.35); c.quadraticCurveTo(bx - rx * 0.45, by + ry * 0.7, bx - rx * 0.2, by + ry * 0.78); c.stroke();
+    void hipY;
     c.restore();
   }
   drawArm(c, p, r, "L");

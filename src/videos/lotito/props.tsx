@@ -21,13 +21,19 @@ export const Cessna: React.FC<PR & { cut?: number; spin?: number }> = ({ cut = 0
       <P g={G.cyl(0.62, 0.45, len, 20)} c="#f2f2ee" position={[(4.2 - len) / 2 * -0.5, 1.5, 0]} rotation={[0, 0, Math.PI / 2]} />
       <Box s={[len * 0.96, 0.12, 1.26]} c="#c8453a" p={[(4.2 - len) / 2 * -0.5, 1.45, 0]} o={false} />
       {nose && <P g={G.cone(0.62, 0.9, 18)} c="#dcdcd6" position={[2.5, 1.5, 0]} rotation={[0, 0, -Math.PI / 2]} />}
-      {nose && (
-        <group position={[2.98, 1.5, 0]} rotation={[spin, 0, 0]}>
+      {nose && spin === 0 && (
+        <group position={[2.98, 1.5, 0]}>
           <Box s={[0.1, 1.8, 0.16]} c="#3a3a3e" p={[0, 0, 0]} />
           <Box s={[0.1, 0.16, 1.8]} c="#3a3a3e" p={[0, 0, 0]} />
         </group>
       )}
-      <P g={G.box(1.9, 0.9, 0.55)} c="#9fc4e0" position={[0.55, 1.95, 0]} />
+      {nose && spin !== 0 && (
+        <group position={[2.98, 1.5, 0]}>
+          <mesh rotation={[0, Math.PI / 2, 0]}><circleGeometry args={[0.95, 28]} /><meshBasicMaterial color="#5a5a62" transparent opacity={0.22} side={2} depthWrite={false} /></mesh>
+          <P g={G.cone(0.2, 0.34, 12)} c="#c8453a" position={[0.16, 0, 0]} rotation={[0, 0, -Math.PI / 2]} />
+        </group>
+      )}
+      <P g={G.box(1.9, 0.9, 0.55)} c="#bfe0f4" position={[0.55, 1.95, 0]} />
       {wingL && <Box s={[1.1, 0.14, 3.4]} c="#e8e8e2" p={[0.3, 2.62, -1.9]} />}
       {wingR && <Box s={[1.1, 0.14, 3.4]} c="#e8e8e2" p={[0.3, 2.62, 1.9]} />}
       {tail && <Box s={[0.9, 1.1, 0.12]} c="#c8453a" p={[-1.9, 2.15, 0]} />}

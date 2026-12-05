@@ -162,6 +162,29 @@ const Hancur: React.FC<{ f: number; m: Vec3; face: number; px: number }> = ({ f,
   return <>{parts}</>;
 };
 
+/** potongan besar pesawat yang terlempar saat digigit (sayap kiri/kanan, ekor, roda) */
+const POTONGAN: { t: number; k: "sayap" | "ekor" | "roda"; vx: number; vy: number; vz: number }[] = [
+  { t: 46, k: "sayap", vx: 2.6, vy: 3.4, vz: 0.4 }, { t: 52, k: "sayap", vx: -2.8, vy: 3.0, vz: 0.4 },
+  { t: 68, k: "ekor", vx: 1.2, vy: 4.4, vz: 0.3 }, { t: 80, k: "roda", vx: -1.6, vy: 2.6, vz: 0.5 },
+];
+const Potongan: React.FC<{ f: number; m: Vec3; face: number }> = ({ f, m, face }) => {
+  const right: Vec3 = [Math.cos(face), 0, -Math.sin(face)], fwd: Vec3 = [Math.sin(face), 0, Math.cos(face)];
+  return <>{POTONGAN.map((q, i) => {
+    const age = (f - q.t) / 60;
+    if (age < 0 || age > 1.1) return null;
+    const x = q.vx * age, y = 0.2 + q.vy * age - 4.8 * age * age, z = 0.35 + q.vz * age;
+    const pos: Vec3 = [m[0] + right[0] * x + fwd[0] * z, m[1] + y, m[2] + right[2] * x + fwd[2] * z];
+    const rot: [number, number, number] = [age * 7 + i, age * 5, age * 9 * (i % 2 ? 1 : -1)];
+    return (
+      <mesh key={i} position={pos} rotation={rot}>
+        {q.k === "sayap" ? <boxGeometry args={[0.33, 0.045, 1.0]} /> : q.k === "ekor" ? <boxGeometry args={[0.27, 0.34, 0.05]} /> : <cylinderGeometry args={[0.1, 0.1, 0.06, 12]} />}
+        <meshStandardMaterial color={q.k === "sayap" ? "#e8e8e2" : q.k === "ekor" ? "#c8453a" : "#2a2a2e"} flatShading />
+      </mesh>
+    );
+  })}</>;
+};
+const cessnaGulpCut = (f: number) => (f < 46 ? 0 : f < 52 ? 0.34 : f < 68 ? 0.52 : f < 80 ? 0.7 : 0.84);
+
 const PesawatMulut: React.FC<{ p: RetroParams; pos: Vec3; h: number; cam: Vec3; f: number }> = ({ p, pos, h, cam, f }) => {
   const gl = useThree((x) => x.gl);
   const grp = useRef<THREE.Group>(null);
@@ -202,10 +225,11 @@ const PesawatMulut: React.FC<{ p: RetroParams; pos: Vec3; h: number; cam: Vec3; 
         </group>
       )}
       <Hancur f={f} m={m} face={face} px={px} />
+      <Potongan f={f} m={m} face={face} />
       {show && (
         <group ref={grp} position={nose} rotation={[0, face, 0]}>
-          <group rotation={[0, 0, th]}>
-            <group scale={S}><Cessna p={[-2.98, -1.5, 0]} s={1} cut={0} spin={f * 0.9} /></group>
+          <group rotation={[0, 0, th + 0.07 * Math.sin(f * 1.3) * e01((f - 24) / 8) * (1 - e01((f - 80) / 10))]}>
+            <group scale={S}><Cessna p={[-2.98, -1.5, 0]} s={1} cut={cessnaGulpCut(f)} spin={f * 0.9 + 1} /></group>
           </group>
         </group>
       )}
