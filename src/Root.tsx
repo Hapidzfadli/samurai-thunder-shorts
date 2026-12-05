@@ -16,6 +16,7 @@ import { PratinjauLatarLotito } from "./videos/lotito/latar";
 import { KatalogKarakter, KatalogKit, KIT_LIST } from "./kit/katalog";
 import { Lotito, PratinjauLotito, StripLotito, LOTITO_FRAMES, LOTITO_PICKS } from "./videos/lotito";
 import { SheetPemeranLotito, SheetGerakLotito, SheetPropertiLotito } from "./videos/lotito/sheets";
+import { RoySullivan, PratinjauRoy, PratinjauCepatRoy, PRATINJAU_STEP, ROY_PICKS, ROY_FRAMES } from "./videos/roy-sullivan";
 import { SheetGerakRetro } from "./characters/sheets/MotionSheetRetro";
 import {
   KotakKomputer,
@@ -98,6 +99,9 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="SheetPropertiLotito" component={SheetPropertiLotito} durationInFrames={1} fps={60} width={2400} height={1500} />
       <Composition id="Lotito" component={Lotito} durationInFrames={LOTITO_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="PratinjauLotito" component={PratinjauLotito} durationInFrames={LOTITO_PICKS.length} fps={60} width={1080} height={1920} />
+      <Composition id="RoySullivan" component={RoySullivan} durationInFrames={ROY_FRAMES} fps={60} width={1080} height={1920} defaultProps={{ withAudio: false }} />
+      <Composition id="PratinjauCepatRoy" component={PratinjauCepatRoy} durationInFrames={Math.ceil(ROY_FRAMES / PRATINJAU_STEP)} fps={60 / PRATINJAU_STEP} width={1080} height={1920} />
+      <Composition id="PratinjauRoy" component={PratinjauRoy} durationInFrames={ROY_PICKS.length} fps={60} width={1080} height={1920} />
       <Composition id="StripLotito" component={StripLotito} durationInFrames={12} fps={60} width={1080} height={1920} defaultProps={{ start: 0, step: 6 }} />
       {KIT_LIST.map((k) => <Composition key={k} id={`Katalog-${k}`} component={KatalogKit} defaultProps={{ kit: k }} durationInFrames={1} fps={60} width={1080} height={1920} />)}
       <Composition id="KatalogKarakter" component={KatalogKarakter} durationInFrames={240} fps={60} width={1080} height={1920} />

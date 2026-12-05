@@ -37,7 +37,7 @@ export type RetroParams = {
   pantsFrac?: number;
   hair?: "cap" | "bun" | "bob" | "side" | "bald" | "flat";
   hairColor?: string;
-  hat?: "none" | "bowler" | "fedora" | "police" | "cap" | "caping";
+  hat?: "none" | "bowler" | "fedora" | "police" | "cap" | "caping" | "ranger";
   hatColor?: string;
   glasses?: "none" | "round";
   mustache?: boolean;
@@ -65,6 +65,7 @@ export type RetroParams = {
   legR?: [number, number];
   light?: 1 | -1; // sisi datang cahaya di kanvas (+1 kanan)
   sweat?: boolean;
+  soot?: number; // 0..1 noda jelaga di wajah (habis tersambar petir)
   dizzy?: boolean; // mata spiral (pusing/kekenyangan)
   belly?: number; // 0..1 perut membuncit bulat (tampak depan)
   blink?: boolean;
@@ -549,6 +550,11 @@ const drawFace = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, cy: n
     [-1, 1].forEach((d) => { c.beginPath(); c.arc(fx + d * sep, ey, R * 0.19, 0, 7); c.fillStyle = "rgba(170,160,200,0.25)"; c.fill(); c.stroke(); });
     c.beginPath(); c.moveTo(fx - sep + R * 0.19, ey - 4); c.quadraticCurveTo(fx, ey - 14, fx + sep - R * 0.19, ey - 4); c.stroke();
   }
+  if (p.soot && p.soot > 0.01) {
+    c.save(); c.globalAlpha = Math.min(1, p.soot) * 0.55; c.fillStyle = "#2a2422";
+    ([[-0.45, 0.25, 0.2, 0.12], [0.5, 0.3, 0.16, 0.1], [0.1, -0.35, 0.22, 0.09], [-0.15, 0.55, 0.12, 0.07]] as const).forEach(([dx, dy, rx, ry], i) => { c.beginPath(); c.ellipse(fx + dx * R, cy + dy * R, rx * R, ry * R, i * 0.7, 0, Math.PI * 2); c.fill(); });
+    c.restore();
+  }
   if (p.sweat) {
     const sx = cx + R * (p.dizzy ? 0.8 : 0.72), sy = cy - R * (p.dizzy ? 0.05 : 0.45);
     const d = new Path2D(); d.moveTo(sx, sy - 30); d.quadraticCurveTo(sx + 22, sy + 6, sx, sy + 14); d.quadraticCurveTo(sx - 22, sy + 6, sx, sy - 30);
@@ -596,6 +602,26 @@ const drawHat = (
     paint(c, crown, col, [cx - R * 0.7, cy - R * 1.4, cx + R * 0.7, cy - R * 0.6], light, { cel: 0.3 });
     c.save(); c.clip(crown); c.fillStyle = dark(col, 0.6); c.fillRect(cx - R, cy - R * 0.86, R * 2, R * 0.2); c.restore();
     c.beginPath(); c.moveTo(cx + offX, cy - R * 1.2); c.lineTo(cx + offX, cy - R * 1.0); c.strokeStyle = dark(col, 0.45); c.lineWidth = 5; c.stroke();
+    ink(c, crown, 11);
+  } else if (hat === "ranger") {
+    // Topi ranger (campaign hat "Montana peak"): pinggiran datar sangat lebar, kubah runcing 4 cubitan, pita kulit
+    const offX = mode === "side" ? -R * 0.03 : 0;
+    const brim = new Path2D();
+    brim.ellipse(cx + offX, cy - R * 0.6, R * 1.42, R * 0.15, 0, 0, Math.PI * 2);
+    const crown = new Path2D();
+    crown.moveTo(cx + offX - R * 0.62, cy - R * 0.6);
+    crown.quadraticCurveTo(cx + offX - R * 0.58, cy - R * 1.05, cx + offX - R * 0.22, cy - R * 1.36);
+    crown.lineTo(cx + offX, cy - R * 1.5);
+    crown.lineTo(cx + offX + R * 0.22, cy - R * 1.36);
+    crown.quadraticCurveTo(cx + offX + R * 0.58, cy - R * 1.05, cx + offX + R * 0.62, cy - R * 0.6);
+    crown.closePath();
+    paint(c, brim, col, [cx - R * 1.4, cy - R * 0.76, cx + R * 1.4, cy - R * 0.44], light, { cel: 0.3 }); ink(c, brim, 11);
+    paint(c, crown, col, [cx - R * 0.62, cy - R * 1.5, cx + R * 0.62, cy - R * 0.6], light, { cel: 0.3 });
+    c.save(); c.clip(crown);
+    c.fillStyle = "#5a3a22"; c.fillRect(cx - R, cy - R * 0.8, R * 2, R * 0.16);
+    c.strokeStyle = dark(col, 0.4); c.lineWidth = 5;
+    [-1, 1].forEach((d) => { c.beginPath(); c.moveTo(cx + offX + d * R * 0.12, cy - R * 1.4); c.quadraticCurveTo(cx + offX + d * R * 0.32, cy - R * 1.12, cx + offX + d * R * 0.3, cy - R * 0.86); c.stroke(); });
+    c.restore();
     ink(c, crown, 11);
   } else if (hat === "police") {
     const crown = new Path2D();
