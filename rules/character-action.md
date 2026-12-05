@@ -38,6 +38,9 @@ Karakter harus terasa **cekatan dan lincah**, bukan lambat seperti boneka:
 - **Tidak ada diam > 1 dtk**: tokoh yang tidak beraksi tetap `life()` + gerak sekunder (menoleh, menggeser berat badan, gestur tangan saat bicara).
 - Tetap patuhi hukum fisik di §4: gesit ≠ melompat pose; setiap tahap aksi tetap terlihat, hanya lebih cepat.
 
+## 3b. Penghalusan Pose @60 fps
+Pustaka `retroMotion` berbasis 30 fps; sampel mentah di 60 fps terlihat patah. Fungsi `act()` di modul video wajib **menghaluskan temporal**: ambil pose di `t−Δ`, `t`, `t+Δ` (Δ = 1 frame @60 = `30/fps`) lalu campur kernel 1-2-1 lewat `mixPose(mixPose(pm, pp, 0.5), pc, 0.5)`; waktu aksi dijepit/dibungkus sesuai `loop`. Tambahkan *anticipation* dan *overshoot* ringan pada aksi besar (lempar, jatuh, lompat). `life()` (kedip) tetap ditimpa terakhir.
+
 ## 4. Hukum Utama: Semua Aksi Harus Masuk Akal Secara Fisik
 Setiap kejadian yang disebut narasi wajib **terlihat dilakukan langkah demi langkah**, tidak boleh "tiba-tiba sudah terjadi":
 

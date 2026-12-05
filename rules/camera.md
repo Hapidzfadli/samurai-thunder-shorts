@@ -14,6 +14,8 @@
 Gunakan sistem di `src/camera/freestyle.ts` agar kamera tidak pernah terasa kaku/statis seperti tripod. Di video **`60 fps`**, evaluasi fungsi berbasis 30 fps memakai `t30(frame)` dari `src/engine/fps.ts` (atau skalakan durasi frame `×2` & frekuensi `÷2`):
 
 - **Double-Smoothed Keyframes (`evaluateCamKeys`)**: interpolasi `pos`, `look`, dan `fov` terpisah dengan *smoothstep* lalu dihaluskan ulang memakai kernel segitiga (radius ~0,23 dtk = ~7 frame basis 30 fps via `t30(frame)`, atau radius `14` frame langsung di 60 fps) sehingga pergantian sudut super mulus tanpa hentakan.
+- **Penghalusan Per-Shot (`evaluateCamShots`)**: untuk video dengan potongan (cut) keras, beri daftar `cuts` (awal adegan + cut di dalam adegan). Tiap shot dihaluskan sendiri (kernel dijepit di batas shot, radius `16–18` frame @60) sehingga **tidak ada gerakan "whip" palsu** dan tidak ada lompatan akibat radius yang berganti-ganti di sekitar cut. Jangan memakai radius `1` ↔ `12` bergantian.
+- **Kalibrasi 60 fps wajib**: frekuensi `addTremor` yang ditulis untuk 30 fps (mis. `1,3`) harus dibagi dua (`≈ 0,55–0,85`) agar tidak berubah jadi getar ±12 Hz yang terlihat patah; amplitudo `≤ 0,05`.
 - **Steadicam Breathing (`addSteadicamBreathing`)**: osilasi organik sangat halus (`±2–3 cm`) pada posisi & titik pandang agar frame selalu terasa hidup (pakai `t30(frame)` atau `freqX = 0.042, freqY = 0.058`).
 - **Tremor Teredam (`addTremor`)**: getaran mikro khusus untuk momen ketegangan atau kaget (*roll tetap 0!* — pakai `t30(frame)` atau `freqX = 1.15, freqY = 1.45`).
 - **Variasi POV & Motif Gerak**:

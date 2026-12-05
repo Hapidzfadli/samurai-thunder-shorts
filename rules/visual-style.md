@@ -40,6 +40,22 @@ Untuk dunia arsitektur terhubung (contoh: Sel 04 → Lorong → Pos Jaga di `ble
    - Mesh lantai/plafon/bukit: `castShadow = false`, `receiveShadow = true`.
    - Karakter berrangka (*skinned mesh*) dari Blender tidak dipakai di Remotion — selalu gunakan kartu 2D `RetroCard` (`res={2}`) agar ekspresi dan gerakan presisi.
 
+## 2b. Pencahayaan Berlapis yang Terasa (Wajib, Blender & R3F)
+Satu matahari + hemisphere = datar. Setiap adegan wajib punya **4 lapis cahaya**, dibangun di Blender (lampu `SUN`/`AREA` + bake lightmap) **dan** diulang di R3F (`world.tsx`):
+1. **Key** (matahari/lampu utama): sudut **rendah** (elevasi ~25–35°) agar bayangan panjang; warna hangat (`#ffd9a8`–`#fff0cc`) untuk cerah, dingin & redup (`#c4d3e0`) untuk badai/mendung. `castShadow`, shadow map maks `2048`, `shadow-radius ≈ 4` (tepi lembut).
+2. **Rim** (cahaya tepi): `directionalLight` dingin (`#a8d0ff`) dari belakang-atas, tanpa bayangan, intensitas `0,5–1,5` (naik saat gelap) → siluet tokoh/objek utama terpisah dari latar.
+3. **Fill** (hemisphere/ambient): **dikurangi** (`≈ 0,85`, turun saat badai) supaya kontras key↔bayangan terasa; jangan dinaikkan untuk "menerangkan" adegan.
+4. **Bounce** (pantulan lantai/air/rumput): `directionalLight` lemah (`≈ 0,3`) dari bawah dengan warna permukaan (hijau-air, hijau rumput).
+- **Mood per adegan** (fungsi `MOOD(f)`): hook hangat-emas → tegang dingin → badai biru-abu → taman cerah kontras → klimaks abu-dramatis. Ubah warna & intensitas key/rim/fog bersama-sama, bukan satu-satu.
+- **Lampu diegetik** (lampu meja, lampu depan, tiang lampu) = `pointLight` + material `emissive` (memicu bloom); tambah `LightShaft` untuk jendela/celah awan.
+- **Pasca-proses**: `CinePost` dengan `env ≈ 0,34`, `ao ≈ 1,3`, `aoRadius ≈ 1,2`, `bloom ≈ 0,5`; exposure per mood.
+- **QA cahaya**: bandingkan lembar kontak sebelum/sesudah; cahaya harus **terasa** (arah jelas, bayangan terbaca, tepi tokoh bercahaya) di semua 18 frame.
+
+## 2c. Perhalus Animasi (Blender & Kode)
+- **Di Blender** (bila animasi dibuat di sana): scene `fps = 60`; interpolasi keyframe **Bezier/Auto-Clamped** (bukan Linear/Constant); pakai *ease in/out*, *anticipation*, *overshoot* & *follow-through* pada aksi besar; sub-frame bake (`bake_anim` step 1 pada 60 fps); aktifkan *motion blur* hanya untuk objek/kamera cepat. Cek di *Graph Editor* tidak ada kurva patah.
+- **Di kode** (dunia prosedural R3F, tanpa Blender): lihat `character-action.md` §3b (penghalusan pose) dan `camera.md` §3 (kamera per-shot). Parameter jembatan/benda bergerak antar-tahap memakai **smoothstep** (`e01`), bukan `lerp` linear.
+- **Ketersediaan Blender**: kontainer cloud tidak punya Blender/`bpy`. Bila tidak tersedia, **jangan mengaku sudah diperhalus di Blender** — kerjakan aturan di atas di kode dan katakan terus terang.
+
 ## 3. Dunia 3D Lengkap & Ramai (Wajib)
 Kamera harus bisa **menelusuri dunia 3D secara bebas**, jadi dunia dibangun utuh — bukan set panggung satu sisi:
 - **Tanpa ruang hampa**: setiap arah pandang kamera (termasuk sudut 360° saat orbit, *low-angle*, dan *crane*) wajib menampilkan dinding, langit, bangunan, atau lanskap. Tidak boleh terlihat tepi dunia, latar kosong, atau objek setengah jadi.
