@@ -276,7 +276,90 @@ def batu():
     export("batu")
 
 
-# ------------------------------------------------------------------ buatan sendiri
+# ------------------------------------------------------------------ buatan sendiri (CC0 / milik sendiri)
+KENNEY = os.path.join(ROOT, "public", "models", "kit", "kenney")
+
+
+def truk_kenney():
+    """pikap Kenney Car Kit (CC0) → truk ranger: skala nyata, sedikit digelapkan ke hijau zaitun"""
+    reset()
+    bpy.ops.import_scene.gltf(filepath=os.path.join(KENNEY, "car-kit", "truck.glb"))
+    normalize(length=4.8)
+    export("truk")
+    glb_material("truk", "", rgb=(0.62, 0.78, 0.55))
+
+
+def ellip(name, loc, scale, m, sub=2):
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=sub, radius=1, location=loc)
+    o = bpy.context.object
+    o.name = name
+    o.scale = scale
+    o.data.materials.append(m)
+    bpy.ops.object.shade_flat()
+    return o
+
+
+def beruang_low():
+    """beruang hitam low-poly (dibuat dari primitif): kepala ke -Y Blender (= +Z three)"""
+    reset()
+    bulu = mat("bulu", srgb("#2b2522"), 0.95)
+    moncong = mat("moncong", srgb("#a08a6e"), 0.9)
+    hitam = mat("mata", srgb("#0c0a0a"), 0.3)
+    ellip("badan", (0, 0.1, 0.72), (0.42, 0.78, 0.42), bulu)
+    ellip("punuk", (0, 0.35, 0.95), (0.36, 0.42, 0.28), bulu)
+    ellip("pantat", (0, 0.62, 0.7), (0.38, 0.32, 0.36), bulu)
+    ellip("kepala", (0, -0.72, 0.92), (0.27, 0.3, 0.25), bulu)
+    ellip("moncong", (0, -1.0, 0.86), (0.13, 0.14, 0.1), moncong)
+    ellip("hidung", (0, -1.13, 0.9), (0.05, 0.04, 0.035), hitam, 1)
+    for sx in (-1, 1):
+        ellip("telinga", (sx * 0.17, -0.66, 1.15), (0.08, 0.05, 0.08), bulu, 1)
+        ellip("mata", (sx * 0.11, -0.93, 0.99), (0.03, 0.02, 0.03), hitam, 1)
+        for sy in (-0.42, 0.55):
+            bpy.ops.mesh.primitive_cylinder_add(vertices=7, radius=0.12, depth=0.62, location=(sx * 0.22, sy, 0.33))
+            o = bpy.context.object
+            o.data.materials.append(bulu)
+            bpy.ops.object.shade_flat()
+            ellip("kaki", (sx * 0.22, sy - 0.05, 0.05), (0.13, 0.17, 0.06), bulu, 1)
+    normalize(height=1.1)
+    export("beruang")
+
+
+def tiang_kayu():
+    """tiang listrik kayu + palang + isolator + trafo (sisi -X, setinggi ±7,8 m)"""
+    reset()
+    kayu = mat("kayu_tiang", srgb("#6a5038"), 0.9)
+    besi = mat("trafo", srgb("#8b9196"), 0.45, 0.6)
+    kaca = mat("isolator", srgb("#5c8a6a"), 0.3)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=10, radius=0.15, depth=11, location=(0, 0, 5.5))
+    bpy.context.object.data.materials.append(kayu)
+    box("palang", (2.6, 0.14, 0.14), (0, 0, 10.2), kayu)
+    for x in (-1.15, -0.4, 0.4, 1.15):
+        bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=0.06, depth=0.2, location=(x, 0, 10.37))
+        bpy.context.object.data.materials.append(kaca)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=14, radius=0.36, depth=1.0, location=(-0.55, 0, 7.8))
+    bpy.context.object.data.materials.append(besi)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=14, radius=0.4, depth=0.07, location=(-0.55, 0, 8.33))
+    bpy.context.object.data.materials.append(besi)
+    box("braket", (0.4, 0.1, 0.1), (-0.25, 0, 7.6), besi)
+    normalize()
+    export("tiang-trafo")
+
+
+def pancing_low():
+    """joran pancing meruncing + gulungan + pegangan gabus (panjang 2,3 m sepanjang Y)"""
+    reset()
+    joran = mat("joran", srgb("#2a4a8a"), 0.4, 0.2)
+    gabus = mat("gabus", srgb("#b08a5a"), 0.9)
+    besi = mat("gulungan", srgb("#b8bcc4"), 0.35, 0.8)
+    bpy.ops.mesh.primitive_cone_add(vertices=8, radius1=0.022, radius2=0.004, depth=1.9, location=(0, 0.2, 0), rotation=(-math.pi / 2, 0, 0))
+    bpy.context.object.data.materials.append(joran)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=10, radius=0.028, depth=0.42, location=(0, -0.95, 0), rotation=(math.pi / 2, 0, 0))
+    bpy.context.object.data.materials.append(gabus)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.06, depth=0.05, location=(0, -0.62, -0.07), rotation=(0, math.pi / 2, 0))
+    bpy.context.object.data.materials.append(besi)
+    normalize(length=2.3)
+    export("pancing")
+
 def menara():
     """menara pengawas kebakaran kayu (gaya 1940-an): 4 kaki miring, palang silang, kabin berjendela, atap limas"""
     reset()
@@ -321,7 +404,8 @@ def menara():
 
 if __name__ == "__main__":
     only = os.environ.get("ONLY")
-    for fn in (menara, beruang, truk, kabin, pinus, tiang, kaleng, pancing, batu):
+    # aset BlenderKit "royalty_free" (beruang, truk, pinus, tiang, pancing) TIDAK dipakai: repo publik → diganti CC0/buatan sendiri
+    for fn in (menara, beruang_low, truk_kenney, kabin, tiang_kayu, kaleng, pancing_low, batu):
         if only and fn.__name__ not in only.split(","):
             continue
         try:

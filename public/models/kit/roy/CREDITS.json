@@ -1,17 +1,14 @@
 {
   "beruang": {
-    "judul": "Low Poly Bear",
-    "pembuat": "chroma 3D",
-    "lisensi": "royalty_free",
-    "assetBaseId": "6484c3e9-ac1e-444f-9368-641344a67174",
-    "sumber": "Blendkit (BlenderKit), diubah di blender/roy-sullivan/siapkan_aset.py"
+    "judul": "Beruang hitam low-poly",
+    "pembuat": "buatan sendiri (prosedural, blender/roy-sullivan/siapkan_aset.py)",
+    "lisensi": "-"
   },
   "truk": {
-    "judul": "80 Ramcharger",
-    "pembuat": "Ermia J",
-    "lisensi": "royalty_free",
-    "assetBaseId": "184fc1da-45fb-4b29-ae56-e2e827bdec5f",
-    "sumber": "Blendkit (BlenderKit), diubah di blender/roy-sullivan/siapkan_aset.py"
+    "judul": "Truck (Car Kit)",
+    "pembuat": "Kenney",
+    "lisensi": "cc_zero",
+    "sumber": "public/models/kit/kenney/car-kit/truck.glb, diwarnai ulang di blender/roy-sullivan/siapkan_aset.py"
   },
   "rumah": {
     "judul": "Forest Cabin",
@@ -20,19 +17,10 @@
     "assetBaseId": "a1b23c3e-5e04-4ee5-8dc5-ce4016d0e90a",
     "sumber": "Blendkit (BlenderKit), diubah di blender/roy-sullivan/siapkan_aset.py"
   },
-  "pinus": {
-    "judul": "Pine Tree",
-    "pembuat": "Redouane Naouri",
-    "lisensi": "royalty_free",
-    "assetBaseId": "a8d4ed28-e06a-4aff-9220-a413c219c3ad",
-    "sumber": "Blendkit (BlenderKit), diubah di blender/roy-sullivan/siapkan_aset.py"
-  },
   "tiang-trafo": {
-    "judul": "Utility pole",
-    "pembuat": "ARYON ",
-    "lisensi": "royalty_free",
-    "assetBaseId": "1a47d700-0177-4d30-a08e-6bd1d18c6db6",
-    "sumber": "Blendkit (BlenderKit), diubah di blender/roy-sullivan/siapkan_aset.py"
+    "judul": "Tiang listrik kayu + trafo",
+    "pembuat": "buatan sendiri (prosedural, blender/roy-sullivan/siapkan_aset.py)",
+    "lisensi": "-"
   },
   "kaleng": {
     "judul": "Watering Can Metal 01",
@@ -42,11 +30,9 @@
     "sumber": "Blendkit (BlenderKit), diubah di blender/roy-sullivan/siapkan_aset.py"
   },
   "pancing": {
-    "judul": "Fishing Rod",
-    "pembuat": "Sebastian Villanueva",
-    "lisensi": "royalty_free",
-    "assetBaseId": "d9a1b75a-d661-47b0-88f4-5628df6e9a4a",
-    "sumber": "Blendkit (BlenderKit), diubah di blender/roy-sullivan/siapkan_aset.py"
+    "judul": "Joran pancing",
+    "pembuat": "buatan sendiri (prosedural, blender/roy-sullivan/siapkan_aset.py)",
+    "lisensi": "-"
   },
   "batu": {
     "judul": "Rock Moss Set 02",

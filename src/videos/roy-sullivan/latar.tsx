@@ -19,7 +19,7 @@ export const at3 = (s: SetId, p: Vec3): Vec3 => [SET_ORIGIN[s][0] + p[0], SET_OR
 
 const R = "roy/", KN = "kenney/nature-kit/", QN = "nature/";
 export const ROY_KIT = [
-  `${R}menara`, `${R}beruang`, `${R}truk`, `${R}rumah`, `${R}pinus`, `${R}tiang-trafo`, `${R}kaleng`, `${R}pancing`, `${R}batu`,
+  `${R}menara`, `${R}beruang`, `${R}truk`, `${R}rumah`,`${R}tiang-trafo`, `${R}kaleng`, `${R}pancing`, `${R}batu`,
   `${KN}tree_pineDefaultA`, `${KN}tree_pineDefaultB`, `${KN}tree_pineRoundA`, `${KN}tree_pineRoundC`, `${KN}tree_pineRoundE`,
   `${QN}Grass_Common_Tall.gltf`, `${QN}Grass_Wispy_Tall.gltf`, `${QN}Bush_Common.gltf`, `${QN}Fern_1.gltf`, `${QN}Rock_Medium_1.gltf`, `${QN}Rock_Medium_2.gltf`, `${QN}Flower_3_Group.gltf`, `${QN}Clover_1.gltf`,
 ];
@@ -51,10 +51,10 @@ const Bukit: React.FC<{ z?: number }> = ({ z = -70 }) => (
     })}
   </group>
 );
-/** hutan pinus: pinus BlenderKit di dekat (rinci) + pinus Kenney di belakang (massa) */
+/** hutan pinus (Kenney CC0): pohon dekat lebih besar + massa pohon di belakang */
 const Hutan: React.FC<{ near: Vec3[]; far?: number; seed?: number; keep?: (p: Vec3) => boolean }> = ({ near, far = 40, seed = 1, keep }) => (
   <group>
-    {near.map((p, i) => <KitProp key={`n${i}`} name={`${R}pinus`} p={p} r={[0, rnd(i, seed) * 6, 0]} s={0.55 + rnd(i, seed + 2) * 0.2} />)}
+    {near.map((p, i) => <KitProp key={`n${i}`} name={[`${KN}tree_pineDefaultA`, `${KN}tree_pineRoundC`, `${KN}tree_pineDefaultB`][i % 3]} p={p} r={[0, rnd(i, seed) * 6, 0]} s={4.2 + rnd(i, seed + 2) * 1.4} />)}
     {Array.from({ length: far }, (_, i) => {
       const a = rnd(i, seed + 5) * Math.PI * 2, d = 26 + rnd(i, seed + 6) * 40;
       const p: Vec3 = [Math.cos(a) * d, 0, Math.sin(a) * d - 10];
