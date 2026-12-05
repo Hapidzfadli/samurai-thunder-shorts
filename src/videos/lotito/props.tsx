@@ -14,6 +14,7 @@ const INKC = "#1b1410";
 
 /** Cessna 150 toon: badan putih + garis merah, sayap tinggi, ekor, baling-baling. cut: 0 utuh → 1 tinggal rangka */
 export const Cessna: React.FC<PR & { cut?: number; spin?: number }> = ({ cut = 0, spin = 0, ...pr }) => {
+  if (cut >= 0.97) return <RongsokanCessna {...pr} />;
   const nose = cut < 0.18, wingL = cut < 0.32, wingR = cut < 0.5, tail = cut < 0.68, wheels = cut < 0.82;
   const len = cut < 0.9 ? 4.2 : 2.2;
   return (
@@ -178,3 +179,44 @@ export const GarpuRaksasa: React.FC<PR> = (pr) => (
 );
 
 void INKC;
+
+/** sisa pesawat yang sudah "habis": hanya roda, baut & serpihan di lantai */
+export const RongsokanCessna: React.FC<PR> = (pr) => (
+  <W {...pr}>
+    <P g={G.cyl(0.32, 0.32, 0.18, 14)} c="#2a2a2e" position={[0.6, 0.18, 0.7]} rotation={[0.2, 0, Math.PI / 2 - 0.3]} />
+    <P g={G.cyl(0.2, 0.2, 0.14, 12)} c="#2a2a2e" position={[-0.9, 0.1, -0.4]} rotation={[Math.PI / 2, 0, 0.4]} />
+    {[[-0.3, 0.6], [0.4, -0.5], [1.2, 0.1], [-1.2, 0.4], [0.1, 1.1]].map(([x, z], i) => (
+      <Box key={i} s={[0.35 - i * 0.04, 0.05, 0.22]} c={i % 2 ? "#e8e8e2" : "#c8453a"} p={[x, 0.03, z]} r={[0, i * 1.3, 0]} />
+    ))}
+  </W>
+);
+
+/** peti mati kayu (toon) */
+export const PetiMati: React.FC<PR> = (pr) => (
+  <W {...pr}>
+    <Box s={[0.75, 0.5, 2.0]} c="#6b4226" p={[0, 0.25, 0]} />
+    <Box s={[0.8, 0.12, 2.06]} c="#8a5a34" p={[0, 0.56, 0]} />
+    <Box s={[0.1, 0.02, 0.7]} c="#e8c660" p={[0, 0.63, -0.3]} o={false} />
+    <Box s={[0.45, 0.02, 0.1]} c="#e8c660" p={[0, 0.63, -0.45]} o={false} />
+  </W>
+);
+
+/** galon air biru */
+export const Galon: React.FC<PR> = (pr) => (
+  <W {...pr}>
+    <P g={G.cyl(0.32, 0.32, 0.9, 18)} c="#7fc0ea" position={[0, 0.45, 0]} />
+    <P g={G.cyl(0.12, 0.3, 0.22, 14)} c="#7fc0ea" position={[0, 1.0, 0]} />
+    <P g={G.cyl(0.1, 0.1, 0.1, 10)} c="#2f6fb0" position={[0, 1.16, 0]} />
+  </W>
+);
+
+/** piring berisi potongan logam sekecil kerikil */
+export const PiringKerikil: React.FC<PR & { n?: number }> = ({ n = 14, ...pr }) => (
+  <W {...pr}>
+    <P g={G.cyl(0.5, 0.38, 0.08, 24)} c="#f4f1ea" position={[0, 0.04, 0]} />
+    {Array.from({ length: n }, (_, i) => {
+      const a = i * 2.4, r = 0.08 + (i % 5) * 0.06;
+      return <Box key={i} s={[0.08, 0.05, 0.07]} c={["#9aa0ab", "#c8453a", "#e8e8e2", "#6d7380"][i % 4]} p={[Math.cos(a) * r, 0.11 + (i % 3) * 0.02, Math.sin(a) * r]} r={[i, i * 0.7, 0]} o={false} />;
+    })}
+  </W>
+);
