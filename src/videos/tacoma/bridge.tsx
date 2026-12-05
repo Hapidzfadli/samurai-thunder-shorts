@@ -242,7 +242,7 @@ uniform float uT; varying vec3 vW; varying vec2 vUv;
 void main(){ vec3 p = position; float w = sin(p.x*0.09+uT*1.1)*0.5+sin(p.y*0.13-uT*0.9)*0.4+sin((p.x+p.y)*0.21+uT*1.7)*0.25;
   vW = (modelMatrix*vec4(p.x,p.y,w*0.55,1.0)).xyz; vUv=uv; gl_Position = projectionMatrix*viewMatrix*vec4(vW,1.0); }`;
 const WATER_FS = `
-uniform float uT; uniform vec3 uDeep; uniform vec3 uShallow; uniform vec3 uFoam; uniform vec3 uSplash;  uniform float uSplashT;
+uniform float uT; uniform float uWind; uniform vec3 uDeep; uniform vec3 uShallow; uniform vec3 uFoam; uniform vec3 uSplash;  uniform float uSplashT;
 varying vec3 vW; varying vec2 vUv;
 float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
 float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
@@ -250,20 +250,23 @@ float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
 void main(){ vec2 q = vW.xz*0.22; float a = n(q+vec2(uT*0.3,0.))*0.6 + n(q*2.1-vec2(0.,uT*0.4))*0.4;
   vec3 col = mix(uDeep, uShallow, smoothstep(0.25,0.85,a));
   float crest = smoothstep(0.86,0.99,n(q*3.0+uT*0.5)); col = mix(col, uFoam, crest*0.18);
+  float st = smoothstep(0.74,0.96, n(vec2(vW.x*0.045 - uT*3.2*uWind, vW.z*0.8))*0.6 + n(vec2(vW.x*0.11 - uT*4.5*uWind, vW.z*1.7))*0.4); col = mix(col, uFoam, st*0.42*uWind);
+  float cap = smoothstep(0.9,0.99, n(q*5.0+vec2(-uT*2.0*uWind,0.))) * uWind; col = mix(col, uFoam, cap*0.5);
   float d = length(vW.xz - vec2(uSplash.x, uSplash.z)); float ring = exp(-pow((d - uSplashT*14.0)*0.35,2.0))*step(0.01,uSplashT)*exp(-uSplashT*0.7);
   col = mix(col, uFoam, clamp(ring,0.,1.)*0.9);
   gl_FragColor = vec4(col,1.0); }`;
 
-export const Strait: React.FC<{ t: number; splashT?: number; splashAt?: Vec3; deep?: string; shallow?: string }> = ({ t, splashT = 0, splashAt = [40, 0, 0], deep = "#3b5658", shallow = "#7d9d98" }) => {
+export const Strait: React.FC<{ t: number; wind?: number; splashT?: number; splashAt?: Vec3; deep?: string; shallow?: string }> = ({ t, wind = 0.3, splashT = 0, splashAt = [40, 0, 0], deep = "#3b5658", shallow = "#7d9d98" }) => {
   const mat = useMemo(
     () => new THREE.ShaderMaterial({
       vertexShader: WATER_VS, fragmentShader: WATER_FS,
-      uniforms: { uT: { value: 0 }, uDeep: { value: new THREE.Color(deep) }, uShallow: { value: new THREE.Color(shallow) }, uFoam: { value: new THREE.Color("#e8f0ee") }, uSplash: { value: new THREE.Vector3(...splashAt) }, uSplashT: { value: 0 } },
+      uniforms: { uT: { value: 0 }, uWind: { value: 0.3 }, uDeep: { value: new THREE.Color(deep) }, uShallow: { value: new THREE.Color(shallow) }, uFoam: { value: new THREE.Color("#e8f0ee") }, uSplash: { value: new THREE.Vector3(...splashAt) }, uSplashT: { value: 0 } },
     }),
     [deep, shallow],
   );
   mat.uniforms.uT.value = t;
   mat.uniforms.uSplashT.value = splashT;
+  mat.uniforms.uWind.value = Math.min(1, wind);
   mat.uniforms.uSplash.value.set(splashAt[0], splashAt[1], splashAt[2]);
   mat.uniforms.uDeep.value.set(deep);
   mat.uniforms.uShallow.value.set(shallow);
@@ -275,7 +278,8 @@ export const Strait: React.FC<{ t: number; splashT?: number; splashAt?: Vec3; de
 };
 
 /* ------------------------------------------------------------------ tepi darat berbukit hutan */
-export const Shores: React.FC<{ pos?: Vec3; dark?: number }> = ({ pos = [0, 0, 0], dark = 0 }) => {
+export const Shores: React.FC<{ pos?: Vec3; dark?: number; t?: number; wind?: number }> = ({ pos = [0, 0, 0], dark = 0, t = 0, wind = 0.3 }) => {
+  const tt = t;
   const trees = useMemo(() => Array.from({ length: 170 }, (_, i) => {
     const east = i % 2 === 0;
     return { x: (east ? 1 : -1) * (112 + rng(i) * 160), z: (rng(i + 40) - 0.5) * 220, s: 3 + rng(i + 80) * 4.5, c: ["#2c4a34", "#355a3c", "#26402e"][i % 3] };
@@ -291,7 +295,7 @@ export const Shores: React.FC<{ pos?: Vec3; dark?: number }> = ({ pos = [0, 0, 0
         </group>
       ))}
       {trees.map((t, i) => (
-        <group key={i} position={[t.x, -2, t.z]}>
+        <group key={i} position={[t.x, -2, t.z]} rotation={[0, 0, Math.sin(tt * (1.4 + rng(i + 9) * 0.8) + i) * 0.035 * wind + 0.03 * wind]}>
           <P g={G.cyl(0.25 * t.s * 0.3, 0.35 * t.s * 0.3, t.s * 0.7, 6)} c="#4a3524" position={[0, t.s * 0.35, 0]} o={false} />
           <P g={G.cone(t.s * 0.62, t.s * 1.5, 7)} c={mix(t.c)} position={[0, t.s * 1.1, 0]} o={false} />
           <P g={G.cone(t.s * 0.48, t.s * 1.2, 7)} c={mix(t.c)} position={[0, t.s * 1.8, 0]} o={false} />
@@ -302,7 +306,7 @@ export const Shores: React.FC<{ pos?: Vec3; dark?: number }> = ({ pos = [0, 0, 0
       {Array.from({ length: 40 }, (_, i) => {
         const sg = i % 2 ? 1 : -1; const x = sg * (108 + rng(i + 200) * 90); const z = (rng(i + 240) - 0.5) * 150; const r = 2.4 + rng(i + 280) * 2.2;
         return (
-          <group key={`d${i}`} position={[x, -2, z]}>
+          <group key={`d${i}`} position={[x, -2, z]} rotation={[0, 0, Math.sin(tt * 1.7 + i) * 0.04 * wind + 0.04 * wind]}>
             <P g={G.cyl(0.35, 0.5, r * 1.1, 6)} c="#5a4028" position={[0, r * 0.55, 0]} o={false} />
             <P g={G.sph(r, 10, 8)} c={mix(["#7a9a3c", "#c8963c", "#4f8a46", "#a8a040"][i % 4])} position={[0, r * 1.6, 0]} o={false} />
           </group>

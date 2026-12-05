@@ -9,7 +9,7 @@ import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { Rig, addSteadicamBreathing, addTremor, evaluateCamKeys } from "../../camera";
 import type { CamKey } from "../../camera";
-import { CinePost, RainStreaks, atSceneOf, clamp01, e01, getSoftPuffTex, mouthFreq, progOf, t30, talkAt, toSec, P, Box, G } from "../../engine";
+import { CinePost, LightShaft, RainStreaks, atSceneOf, clamp01, e01, getSoftPuffTex, mouthFreq, progOf, t30, talkAt, toSec, P, Box, G } from "../../engine";
 import type { SceneSpan, TimingLine, Vec3 } from "../../engine";
 import { RetroCard, RetroInHand, CARD, life, ACTIONS, poseOf } from "../../characters";
 import type { RetroParams } from "../../characters";
@@ -62,7 +62,7 @@ const bridgeState = (f: number): BridgeState => {
 const MOOD = (f: number): { dark: number; sunInt: number; fog: string; fogN: number; fogF: number; wind: number; rain: number } => {
   if (f < SC.s05_puntir.from) return { dark: 0.0, sunInt: 2.5, fog: "#cfd9dc", fogN: 90, fogF: 420, wind: 0.5, rain: 0 };
   if (f < SC.s06_kacau.from) return { dark: 0.35, sunInt: 1.7, fog: "#aab6ba", fogN: 70, fogF: 330, wind: 0.9, rain: 0 };
-  if (f < SC.s07_ayunan.from) return { dark: 0.7, sunInt: 1.0, fog: "#7f8c92", fogN: 50, fogF: 240, wind: 1.1, rain: 0.9 };
+  if (f < SC.s07_ayunan.from) return { dark: 0.7, sunInt: 1.0, fog: "#7a878d", fogN: 32, fogF: 190, wind: 1.1, rain: 0.9 };
   if (f < SC.s08_makro.from) return { dark: 0.0, sunInt: 2.8, fog: "#dfe9f0", fogN: 120, fogF: 520, wind: 0.2, rain: 0 };
   if (f < SC.s10_topi.from) return { dark: 0.6, sunInt: 1.2, fog: "#74848b", fogN: 60, fogF: 520, wind: 1.1, rain: 0.7 };
   return { dark: 0.0, sunInt: 2.8, fog: "#dfe9f0", fogN: 120, fogF: 520, wind: 0.2, rain: 0 };
@@ -98,6 +98,7 @@ const Office: React.FC<{ f: number; sec: number }> = ({ f, sec }) => {
 /* ------------------------------------------------------------------ taman ayunan cerah */
 const Park: React.FC<{ f: number; sec: number }> = ({ f }) => {
   const t = f / TACOMA_FPS;
+  const sway = (i: number, a: number) => Math.sin(t * 2.1 + i * 1.3) * a + a * 0.9;
   const trees = useMemo(() => Array.from({ length: 46 }, (_, i) => ({ x: -34 + (i % 12) * 6.2 + Math.sin(i * 3.1) * 1.6, z: -10 - Math.floor(i / 12) * 4.6 - Math.abs(Math.sin(i * 1.7)) * 2, s: 2.2 + ((i * 7) % 5) * 0.5 })), []);
   const flowers = useMemo(() => Array.from({ length: 70 }, (_, i) => ({ x: -16 + ((i * 37) % 100) * 0.32, z: -9 + ((i * 53) % 100) * 0.1 - 0.2, c: ["#f0d040", "#e86a8a", "#f4f0e8", "#c070d8", "#f08a3c"][i % 5] })), []);
   const butterflies = [0, 1, 2, 3, 4];
@@ -111,7 +112,7 @@ const Park: React.FC<{ f: number; sec: number }> = ({ f }) => {
         <P key={`hl${i}`} g={G.sph(1, 16, 10)} c={c as string} position={[x as number, -1, z as number]} scale={[22, h as number, 14]} o={false} />
       ))}
       {trees.map((tr, i) => (
-        <group key={i} position={[tr.x, 0, tr.z]}>
+        <group key={i} position={[tr.x, 0, tr.z]} rotation={[0, 0, sway(i, 0.03)]}>
           <P g={G.cyl(0.25, 0.32, tr.s * 0.8, 8)} c="#6a4a2c" position={[0, tr.s * 0.4, 0]} o={1} />
           <P g={G.sph(tr.s * 0.75, 14, 10)} c={["#4f9a4a", "#5aa84e", "#6cb04a", "#3f8a44"][i % 4]} position={[0, tr.s * 1.25, 0]} o={1.2} />
           <P g={G.sph(tr.s * 0.5, 12, 8)} c={["#5aa84e", "#7cc058", "#4f9a4a"][i % 3]} position={[tr.s * 0.4, tr.s * 1.6, 0.3]} o={1.2} />
@@ -121,7 +122,7 @@ const Park: React.FC<{ f: number; sec: number }> = ({ f }) => {
       {/* semak & bunga */}
       {[-14, -9.5, -6, 7, 10.5, 13.5, 16].map((x, i) => <P key={`s${i}`} g={G.sph(0.9 + (i % 3) * 0.25, 10, 8)} c={["#3f8a44", "#4f9a4a", "#5aa84e"][i % 3]} position={[x, 0.55, -3.6 + (i % 2) * -1.2]} scale={[1.3, 0.8, 1]} o={1} />)}
       {flowers.map((fl, i) => (
-        <group key={`f${i}`} position={[fl.x, 0, fl.z]}>
+        <group key={`f${i}`} position={[fl.x, 0, fl.z]} rotation={[0, 0, sway(i, 0.18)]}>
           <P g={G.cyl(0.02, 0.02, 0.32, 4)} c="#3f8a44" position={[0, 0.16, 0]} o={false} />
           <P g={G.sph(0.11, 6, 5)} c={fl.c} position={[0, 0.34, 0]} o={false} />
         </group>
@@ -203,6 +204,110 @@ const ConcreteChunks: React.FC<{ s: BridgeState; t0: number; sec: number }> = ({
       })}
     </>
   );
+};
+
+
+/** daun & percikan tertiup angin (barat daya → timur), jumlah naik mengikuti kekuatan angin */
+const WindParticles: React.FC<{ center: Vec3; t: number; amt: number; leaves?: boolean }> = ({ center, t, amt, leaves = true }) => {
+  if (amt <= 0.05) return null;
+  const n = Math.round(16 + 60 * Math.min(1, amt));
+  const cols = ["#c8963c", "#a8782c", "#7a9a3c", "#d0602c", "#8a6a2c"];
+  return (
+    <group position={center}>
+      {Array.from({ length: n }, (_, i) => {
+        const h = (a: number) => { const v = Math.sin((i + 1) * a) * 43758.5453; return v - Math.floor(v); };
+        const sp = 0.25 + h(2.3) * 0.35 + amt * 0.25;
+        const k = (t * sp + h(7.7)) % 1;
+        const x = (k - 0.5) * 34;
+        const y = (h(3.1) - 0.45) * 9 + Math.sin(t * 2.2 + i) * 0.5 * amt;
+        const z = (h(5.3) - 0.5) * 16 + k * 3;
+        const spray = !leaves || i % 3 === 0;
+        return (
+          <mesh key={i} position={[x, y, z]} rotation={[t * (2 + h(1.1) * 5), t * (1 + h(4.4) * 4), t * 3 * h(8.8)]}>
+            {spray ? <sphereGeometry args={[0.09 + h(9.9) * 0.07, 6, 5]} /> : <boxGeometry args={[0.4, 0.02, 0.26]} />}
+            <meshBasicMaterial color={spray ? "#eaf4f4" : cols[i % cols.length]} transparent opacity={0.85 * Math.sin(k * Math.PI)} toneMapped={false} depthWrite={false} />
+          </mesh>
+        );
+      })}
+    </group>
+  );
+};
+
+/** kawanan camar yang terbang menjauh sebelum jembatan memuntir */
+const Gulls: React.FC<{ t: number; k: number; base: Vec3 }> = ({ t, k, base }) => {
+  if (k <= 0 || k >= 1) return null;
+  return (
+    <group>
+      {Array.from({ length: 7 }, (_, i) => {
+        const fl = Math.sin(t * 9 + i * 1.7) * 0.7;
+        const x = base[0] + 12 - k * 70 - i * 2.8;
+        const y = base[1] + 2 + i * 0.9 + k * 12 + Math.sin(t * 1.6 + i) * 0.5;
+        const z = base[2] + 5 - i * 1.4 - k * 6;
+        return (
+          <group key={i} position={[x, y, z]} rotation={[0, Math.PI, 0]}>
+            <mesh position={[0, 0, 0.55]} rotation={[fl, 0, 0]}><boxGeometry args={[0.35, 0.04, 1.1]} /><meshBasicMaterial color="#f4f4f0" toneMapped={false} /></mesh>
+            <mesh position={[0, 0, -0.55]} rotation={[-fl, 0, 0]}><boxGeometry args={[0.35, 0.04, 1.1]} /><meshBasicMaterial color="#f4f4f0" toneMapped={false} /></mesh>
+            <mesh><boxGeometry args={[0.7, 0.14, 0.14]} /><meshBasicMaterial color="#e8e8e2" toneMapped={false} /></mesh>
+          </group>
+        );
+      })}
+    </group>
+  );
+};
+
+
+/** debu & serpihan halus yang rontok dari dek saat bergetar */
+const DeckDust: React.FC<{ s: BridgeState; center: number; t: number; amt: number }> = ({ s, center, t, amt }) => {
+  const tex = useMemo(() => getSoftPuffTex(), []);
+  if (amt <= 0.02) return null;
+  return (
+    <>
+      {Array.from({ length: 16 }, (_, i) => {
+        const k = (t * (0.3 + (i % 5) * 0.06) + i * 0.173) % 1;
+        const x = center - 22 + ((i * 37) % 44);
+        const p = deckPoint(x, (i % 2 ? 1 : -1) * (2 + (i % 3)), 0.1, s);
+        return (
+          <sprite key={i} position={[p[0] + k * 2.2, p[1] - k * 3.2, p[2] + (i % 2 ? 1 : -1) * k * 1.4]} scale={[0.7 + k * 1.6, 0.7 + k * 1.6, 1]} renderOrder={14}>
+            <spriteMaterial map={tex} color="#c8c0b0" transparent opacity={0.5 * amt * Math.sin(k * Math.PI)} depthWrite={false} />
+          </sprite>
+        );
+      })}
+    </>
+  );
+};
+
+/** kilau matahari di air + bayangan awan yang bergerak (hanya saat cerah) */
+const SunGlints: React.FC<{ center: Vec3; t: number; amt: number }> = ({ center, t, amt }) => {
+  const tex = useMemo(() => getSoftPuffTex(), []);
+  if (amt <= 0.05) return null;
+  return (
+    <group>
+      {Array.from({ length: 60 }, (_, i) => {
+        const h = (a: number) => { const v = Math.sin((i + 1) * a) * 43758.5453; return v - Math.floor(v); };
+        const tw = Math.max(0, Math.sin(t * (3 + h(3.3) * 5) + h(7.1) * 6.28));
+        return (
+          <mesh key={i} position={[center[0] + (h(1.7) - 0.5) * 90, BR.water + 0.5, center[2] + (h(2.9) - 0.5) * 90]} rotation={[-Math.PI / 2, 0, 0]}>
+            <planeGeometry args={[0.7 + h(5.5) * 0.9, 0.12]} />
+            <meshBasicMaterial color="#fffbe8" transparent opacity={0.85 * tw * amt} toneMapped={false} depthWrite={false} />
+          </mesh>
+        );
+      })}
+      {[0, 1, 2].map((i) => (
+        <mesh key={`cs${i}`} position={[((t * 3.2 + i * 90) % 280) - 140, BR.water + 0.35, -50 + i * 55]} rotation={[-Math.PI / 2, 0, 0]} renderOrder={2}>
+          <planeGeometry args={[80, 42]} />
+          <meshBasicMaterial map={tex} color="#16222a" transparent opacity={0.22 * amt} depthWrite={false} />
+        </mesh>
+      ))}
+    </group>
+  );
+};
+
+/** kilat samar: kilatan putih singkat di adegan badai */
+const lightning = (f: number) => {
+  const marks = [at("s06_kacau", 0.18), at("s06_kacau", 0.62), at("s09_runtuh", 0.08), at("s09_runtuh", 0.34)];
+  let v = 0;
+  for (const m of marks) { const d = f - m; if (d >= 0 && d < 16) v = Math.max(v, (d < 3 ? 1 : d < 6 ? 0.25 : d < 9 ? 0.7 : 0) * (1 - d / 16)); }
+  return v;
 };
 
 /** garis angin horizontal untuk macro / adegan badai */
@@ -301,6 +406,12 @@ const SceneTacoma3D: React.FC<{ f: number }> = ({ f }) => {
     const sx = -Math.sin(Math.sin(sec * 3.1) * (0.18 + 0.78 * prog(f, "s07_ayunan"))) * 1.7;
     cam = { ...cam, pos: [cam.pos[0] + sx * 0.6, cam.pos[1], cam.pos[2]], look: [cam.look[0] + sx * 0.6, cam.look[1], cam.look[2]] };
   }
+  const gA = at("s04_naikturun", 0.6), gB = SC.s05_puntir.from + (SC.s05_puntir.to - SC.s05_puntir.from) * 0.7;
+  const swayAmp = (f >= SC.s05_puntir.from && f < SC.s07_ayunan.from) || (f >= SC.s08_makro.from && f < SC.s10_topi.from) ? 0.07 * Math.min(1.3, m.wind) : 0;
+  if (swayAmp > 0) {
+    const sw = swayAmp * (Math.sin(sec * 2.3) + 0.5 * Math.sin(sec * 3.9 + 1));
+    cam = { ...cam, pos: [cam.pos[0] + sw, cam.pos[1] + sw * 0.4, cam.pos[2]], look: [cam.look[0] + sw, cam.look[1] + sw * 0.4, cam.look[2]] };
+  }
   const skyPal = "siang" as const;
   const sunPos: Vec3 = [cam.look[0] + 22, cam.look[1] + 30, cam.look[2] + 18];
 
@@ -316,7 +427,7 @@ const SceneTacoma3D: React.FC<{ f: number }> = ({ f }) => {
   return (
     <>
       <Rig cam={cam} />
-      <RetroSky at={cam.pos} pal={skyPal} sunU={0.18} />
+      <group position={cam.pos} rotation={[0, sec * (0.004 + 0.016 * m.wind), 0]}><RetroSky at={[0, 0, 0]} pal={skyPal} sunU={0.18} /></group>
       <fog attach="fog" args={[m.fog, m.fogN, m.fogF]} />
       <hemisphereLight args={[inPark ? "#e8f4ff" : "#d6e2ea", inPark ? "#8aa878" : "#6a7c78", inPark ? 1.5 : 1.15 - m.dark * 0.4]} />
       <directionalLight position={sunPos} color={inPark ? "#fff4d8" : "#fff0dc"} intensity={m.sunInt} castShadow shadow-mapSize={[2048, 2048]}
@@ -325,8 +436,8 @@ const SceneTacoma3D: React.FC<{ f: number }> = ({ f }) => {
       {/* ===== ZONA B: jembatan Tacoma Narrows ===== */}
       {!inNew && (
         <>
-          <Strait t={sec} splashT={splashT} splashAt={[32, BR.water, 0]} deep={m.dark > 0.4 ? "#2b3f42" : "#3b5658"} shallow={m.dark > 0.4 ? "#617a78" : "#7d9d98"} />
-          <Shores dark={m.dark} />
+          <Strait t={sec} wind={m.wind} splashT={splashT} splashAt={[32, BR.water, 0]} deep={m.dark > 0.4 ? "#2b3f42" : "#3b5658"} shallow={m.dark > 0.4 ? "#617a78" : "#7d9d98"} />
+          <Shores dark={m.dark} t={sec} wind={m.wind} />
           <TacomaBridge s={s} lampBroken={f >= SC.s09_runtuh.from ? clamp01(s.breakT / 2) : 0} />
           <TollBooth p={[-98, -0.2, -5.6]} r={[0, 0, 0]} s={2.2} barrierOpen={f > SC.s05_puntir.from + 160 ? 0 : 1} />
           <BridgeSign p={[-101, 0, 6.8]} r={[0, 0.4, 0]} s={2.0} />
@@ -338,6 +449,10 @@ const SceneTacoma3D: React.FC<{ f: number }> = ({ f }) => {
           {m.rain > 0 && <RainStreaks center={[cam.pos[0], cam.pos[1] + 2, cam.pos[2] - 6]} spread={[30, 18, 28]} count={220} time={sec} intensity={m.rain} />}
           <WindLines center={add(cam.look, [0, 0, 0])} t={sec} amt={f >= SC.s05_puntir.from && f < SC.s07_ayunan.from ? 1 : f >= SC.s08_makro.from && f < SC.s10_topi.from ? 1 : 0.0} />
           <ConcreteChunks s={s} t0={chunkT0} sec={sec} />
+          {!inOffice && !inXray && f < SC.s10_topi.from && !(f >= SC.s07_ayunan.from && f < SC.s08_makro.from) && <WindParticles center={add(cam.look, [0, 1, 0])} t={sec} amt={m.wind} />}
+          <DeckDust s={s} center={cam.look[0]} t={sec} amt={f >= SC.s05_puntir.from && f < SC.s07_ayunan.from ? 1 : f >= SC.s08_makro.from && f < SC.s10_topi.from ? 1 : 0} />
+          {!inOffice && !inXray && m.dark < 0.4 && f < SC.s10_topi.from && <SunGlints center={[cam.look[0], 0, cam.look[2]]} t={sec} amt={1 - m.dark * 1.5} />}
+          <Gulls base={cam.look} t={sec} k={(f - gA) / (gB - gA)} />
 
           {/* -- s01: Bowo berpegangan pagar, topi tertiup angin, sedan naik-turun -- */}
           {f < SC.s02_proyek.from && (
@@ -428,6 +543,8 @@ const SceneTacoma3D: React.FC<{ f: number }> = ({ f }) => {
         return (
           <>
             <Park f={f} sec={sec} />
+            <LightShaft from={add(K, [-8, 16, -6])} to={add(K, [-2.5, 0, 2.5])} r0={0.8} r1={4.2} color="#fff1cc" strength={0.2} />
+            <WindParticles center={add(cam.look, [0, 1, 0])} t={sec} amt={0.45} />
             <group position={add(K, [0, 0, 0])} rotation={[0, Math.PI / 2, 0]}><SwingSet s={1} angle={phi} p={[0, 0, 0]} /></group>
             <RetroCard p={{ ...act(ANAK_AYUNAN, "swing", f, SC.s07_ayunan.from, 6), view: "sideR" }} position={add(K, [seat[0] - 0.05, seat[1] - 0.86, 0.1])} height={CH * 0.78} card={CARD_PBR} />
             <RetroCard p={act(DEWI, "point", f, SC.s07_ayunan.from + 20, 9)} position={add(K, [-3.4, 0.0, 0.9])} height={CH * 0.97} card={CARD_PBR} />
@@ -446,7 +563,7 @@ const SceneTacoma3D: React.FC<{ f: number }> = ({ f }) => {
             <Strait t={sec * 0.5} deep="#4d7476" shallow="#9cc6c2" />
             <group position={N}>
               <TacomaBridge s={CALM} />
-              <Shores dark={0} />
+              <Shores dark={0} t={sec} wind={0.3} />
             </group>
             <RetroCard p={act(BOWO.hat ? { ...BOWO, hat: "none" } : BOWO, "catchhat", f, SC.s10_topi.from, 3)} position={[N[0], 0.14, N[2]]} height={CH} card={CARD_PBR} />
             {k < catchF + 30 ? <BowoCap p={[N[0] + 0.3 * (1 - kk), handY + (1 - kk) * 6 + clamp01((k - catchF) / 30) * 0.5, N[2] + 0.2]} s={0.9} r={[k * 0.4, k * 0.25, k * 0.3]} /> : <BowoCap p={[N[0] + 0.02, 1.8, N[2] + 0.04]} s={0.9} r={[-0.1, 0, 0]} />}
@@ -510,6 +627,7 @@ export const KompleksTacoma: React.FC = () => {
         <SceneTacoma3D f={f} />
       </ThreeCanvas>
       <HudTacoma f={f} />
+      {lightning(f) > 0 && <AbsoluteFill style={{ background: "#e8f2ff", opacity: 0.55 * lightning(f), mixBlendMode: "screen", pointerEvents: "none" }} />}
     </AbsoluteFill>
   );
 };
