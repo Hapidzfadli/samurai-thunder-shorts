@@ -1,0 +1,120 @@
+import "@fontsource/anton/400.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/inter/800.css";
+import React from "react";
+import { Composition } from "remotion";
+import { Watermark } from "./engine";
+import { Tacoma, PratinjauTacoma, TACOMA_PICKS, TACOMA_FPS, TACOMA_FRAMES } from "./videos/tacoma";
+import { SheetPemeranTacoma, SheetPropertiTacoma, SheetGerakTacoma } from "./videos/tacoma/sheets";
+import { SheetGayaRetro, UjiGayaRetro } from "./characters/sheets/StyleGuideRetro";
+import { UjiBangunanRetro } from "./characters/sheets/BuildingStyleRetro";
+import { SheetGerakRetro } from "./characters/sheets/MotionSheetRetro";
+import {
+  KotakKomputer,
+  KOMPLEKS_FRAMES,
+  UjiKompleks,
+  PratinjauKotakV6,
+  KOTAK_V6_PICKS,
+  SubtitelKompleks,
+  InsertRindu,
+  INSERT_FRAMES,
+  InsertXray,
+  XRAY_FRAMES,
+  SheetPemeranKotak,
+  SheetAksiKotak,
+  SheetPropsKotak,
+  LatarKotakA,
+  LatarKotakB,
+  LatarKotakC,
+  LatarKotakD,
+  LatarKotakE,
+  LatarKotakCAtas,
+  UjiKameraKotak,
+} from "./videos/kotak-komputer";
+import {
+  LubangNasi,
+  LUBANG_NASI_FRAMES,
+  PratinjauLubangNasiVideo,
+  LUBANG_NASI_PICKS,
+  SheetPemeranLubangNasi,
+  PratinjauLubangNasi,
+  PRATINJAU_LN_FRAMES,
+  PratinjauBlenderLubangNasi,
+  PRATINJAU_BLENDER_FRAMES,
+} from "./videos/lubang-nasi";
+import {
+  KursiBalon,
+  KURSI_BALON_FRAMES,
+  PratinjauKursiBalonVideo,
+  KURSI_BALON_PICKS,
+  SheetPemeranKursiBalon,
+  KartuPutaranPemeranKursiBalon,
+} from "./videos/kursi-balon";
+import {
+  KeretaPasir,
+  KERETA_PASIR_FPS,
+  KERETA_PASIR_FRAMES,
+  PratinjauKeretaPasir,
+  KERETA_PASIR_PICKS,
+} from "./videos/kereta-pasir";
+
+export const RemotionRoot: React.FC = () => {
+  return (
+    <>
+      {/* ================================================================ VIDEO 4: KENAPA KERETA BAWA PASIR? (60 fps Hybrid PBR) */}
+      <Composition id="KeretaPasir" component={KeretaPasir} durationInFrames={KERETA_PASIR_FRAMES} fps={KERETA_PASIR_FPS} width={1080} height={1920} defaultProps={{ withAudio: true }} />
+      <Composition id="PratinjauKeretaPasir" component={PratinjauKeretaPasir} durationInFrames={KERETA_PASIR_PICKS.length} fps={KERETA_PASIR_FPS} width={1080} height={1920} />
+
+      {/* ================================================================ VIDEO 3: TERBANG 4.900 M PAKAI KURSI TAMAN (v1) */}
+      <Composition id="KursiBalon" component={KursiBalon} durationInFrames={KURSI_BALON_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
+      <Composition id="PratinjauKursiBalonVideo" component={PratinjauKursiBalonVideo} durationInFrames={KURSI_BALON_PICKS.length} fps={30} width={1080} height={1920} />
+      <Composition id="SheetPemeranKursiBalon" component={SheetPemeranKursiBalon} durationInFrames={1} fps={30} width={2400} height={1880} />
+      <Composition id="KartuPutaranPemeranKursiBalon" component={KartuPutaranPemeranKursiBalon} durationInFrames={7} fps={30} width={1400} height={920} />
+
+      {/* ================================================================ VIDEO 1: LUBANG NASI 15 CM (v5) */}
+      <Composition id="LubangNasi" component={LubangNasi} durationInFrames={LUBANG_NASI_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
+      <Composition id="PratinjauLubangNasiVideo" component={PratinjauLubangNasiVideo} durationInFrames={LUBANG_NASI_PICKS.length} fps={30} width={1080} height={1920} />
+      <Composition id="PratinjauBlenderLubangNasi" component={PratinjauBlenderLubangNasi} durationInFrames={PRATINJAU_BLENDER_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="PratinjauLubangNasi" component={PratinjauLubangNasi} durationInFrames={PRATINJAU_LN_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="Tacoma" component={Tacoma} durationInFrames={TACOMA_FRAMES} fps={TACOMA_FPS} width={1080} height={1920} defaultProps={{ withAudio: true }} />
+      <Composition id="PratinjauTacoma" component={PratinjauTacoma} durationInFrames={TACOMA_PICKS.length} fps={TACOMA_FPS} width={1080} height={1920} />
+      <Composition id="SheetPemeranTacoma" component={SheetPemeranTacoma} durationInFrames={1} fps={60} width={2400} height={1620} />
+      <Composition id="SheetPropertiTacoma" component={SheetPropertiTacoma} durationInFrames={1} fps={60} width={2400} height={1600} />
+      <Composition id="SheetGerakTacoma" component={SheetGerakTacoma} durationInFrames={1} fps={60} width={2400} height={2200} />
+      <Composition id="SheetPemeranLubangNasi" component={SheetPemeranLubangNasi} durationInFrames={1} fps={30} width={2400} height={1150} />
+
+      {/* ================================================================ VIDEO 2: KOTAK KOMPUTER ITU BERSIN (v6) */}
+      <Composition id="KotakKomputer" component={KotakKomputer} durationInFrames={KOMPLEKS_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
+      <Composition id="UjiKompleks" component={UjiKompleks} durationInFrames={KOMPLEKS_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="PratinjauKotakV6" component={PratinjauKotakV6} durationInFrames={KOTAK_V6_PICKS.length} fps={30} width={1080} height={1920} />
+      <Composition id="SubtitelKompleks" component={SubtitelKompleks} durationInFrames={KOMPLEKS_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="InsertRindu" component={InsertRindu} durationInFrames={INSERT_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="InsertXray" component={InsertXray} durationInFrames={XRAY_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="SheetPemeranKotak" component={SheetPemeranKotak} durationInFrames={1} fps={30} width={2400} height={1140} />
+      {[0, 1, 2].map((i) => (
+        <Composition key={i} id={`SheetAksiKotak${i + 1}`} component={SheetAksiKotak} defaultProps={{ part: i }} durationInFrames={1} fps={30} width={2400} height={1960} />
+      ))}
+      <Composition id="SheetPropsKotak" component={SheetPropsKotak} durationInFrames={1} fps={30} width={2400} height={1560} />
+      {[
+        ["A", LatarKotakA],
+        ["B", LatarKotakB],
+        ["C", LatarKotakC],
+        ["D", LatarKotakD],
+        ["E", LatarKotakE],
+      ].map(([k, C]) => (
+        <Composition key={k as string} id={`LatarKotak${k}`} component={C as React.FC} durationInFrames={1} fps={30} width={1080} height={1920} />
+      ))}
+      <Composition id="LatarKotakCAtas" component={LatarKotakCAtas} durationInFrames={1} fps={30} width={1080} height={1920} />
+      <Composition id="UjiKameraKotak" component={UjiKameraKotak} durationInFrames={360} fps={30} width={1080} height={1920} />
+
+      {/* ================================================================ PANDUAN GAYA & GERAKAN RETRO */}
+      <Composition id="SheetGayaRetro" component={SheetGayaRetro} durationInFrames={1} fps={30} width={2400} height={1140} />
+      <Composition id="UjiGayaRetro" component={UjiGayaRetro} durationInFrames={3} fps={30} width={1080} height={1920} />
+      <Composition id="UjiBangunanRetro" component={UjiBangunanRetro} durationInFrames={3} fps={30} width={1080} height={1920} />
+      {[0, 1, 2, 3].map((i) => (
+        <Composition key={i} id={`SheetGerakRetro${i + 1}`} component={SheetGerakRetro} defaultProps={{ part: i }} durationInFrames={1} fps={30} width={2400} height={i < 3 ? 2430 : 980} />
+      ))}
+      <Composition id="WatermarkSaja" component={Watermark} durationInFrames={1} fps={30} width={1080} height={1920} />
+    </>
+  );
+};

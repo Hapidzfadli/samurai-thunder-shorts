@@ -1,0 +1,624 @@
+{
+ "fps": 30,
+ "total": 1560,
+ "lines": [
+  {
+   "scene": "s01_hook",
+   "text": "Pria ini mengirim dirinya sendiri... sebagai paket.",
+   "from": 3,
+   "to": 94,
+   "words": [
+    {
+     "w": "Pria",
+     "from": 3,
+     "to": 11
+    },
+    {
+     "w": "ini",
+     "from": 11,
+     "to": 17
+    },
+    {
+     "w": "mengirim",
+     "from": 17,
+     "to": 30
+    },
+    {
+     "w": "dirinya",
+     "from": 30,
+     "to": 43
+    },
+    {
+     "w": "sendiri...",
+     "from": 43,
+     "to": 56
+    },
+    {
+     "w": "sebagai",
+     "from": 56,
+     "to": 74
+    },
+    {
+     "w": "paket.",
+     "from": 74,
+     "to": 91
+    }
+   ]
+  },
+  {
+   "scene": "s02_kenapa",
+   "text": "Kenapa? Bryn rindu rumah, tiket pulang terlalu mahal.",
+   "from": 106,
+   "to": 206,
+   "words": [
+    {
+     "w": "Kenapa?",
+     "from": 106,
+     "to": 127
+    },
+    {
+     "w": "Bryn",
+     "from": 127,
+     "to": 134
+    },
+    {
+     "w": "rindu",
+     "from": 134,
+     "to": 144
+    },
+    {
+     "w": "rumah,",
+     "from": 144,
+     "to": 152
+    },
+    {
+     "w": "tiket",
+     "from": 152,
+     "to": 168
+    },
+    {
+     "w": "pulang",
+     "from": 168,
+     "to": 177
+    },
+    {
+     "w": "terlalu",
+     "from": 177,
+     "to": 189
+    },
+    {
+     "w": "mahal.",
+     "from": 189,
+     "to": 200
+    }
+   ]
+  },
+  {
+   "scene": "s03_tukang",
+   "text": "Lalu dua tukang mengangkat peti itu ke bandara.",
+   "from": 201,
+   "to": 268,
+   "words": [
+    {
+     "w": "Lalu",
+     "from": 201,
+     "to": 208
+    },
+    {
+     "w": "dua",
+     "from": 208,
+     "to": 214
+    },
+    {
+     "w": "tukang",
+     "from": 214,
+     "to": 223
+    },
+    {
+     "w": "mengangkat",
+     "from": 223,
+     "to": 236
+    },
+    {
+     "w": "peti",
+     "from": 236,
+     "to": 244
+    },
+    {
+     "w": "itu",
+     "from": 244,
+     "to": 249
+    },
+    {
+     "w": "ke",
+     "from": 249,
+     "to": 252
+    },
+    {
+     "w": "bandara.",
+     "from": 252,
+     "to": 264
+    }
+   ]
+  },
+  {
+   "scene": "s04_loket",
+   "text": "Isinya apa, Pak?",
+   "from": 356,
+   "to": 392,
+   "words": [
+    {
+     "w": "Isinya",
+     "from": 356,
+     "to": 368
+    },
+    {
+     "w": "apa,",
+     "from": 368,
+     "to": 378
+    },
+    {
+     "w": "Pak?",
+     "from": 378,
+     "to": 386
+    }
+   ]
+  },
+  {
+   "scene": "s04_loket",
+   "text": "Komputer!",
+   "from": 393,
+   "to": 430,
+   "words": [
+    {
+     "w": "Komputer!",
+     "from": 393,
+     "to": 415
+    }
+   ]
+  },
+  {
+   "scene": "s05_rencana",
+   "text": "Rencananya mulus: terbang langsung ke London, sekitar tiga puluh enam jam.",
+   "from": 417,
+   "to": 530,
+   "words": [
+    {
+     "w": "Rencananya",
+     "from": 417,
+     "to": 435
+    },
+    {
+     "w": "mulus:",
+     "from": 435,
+     "to": 445
+    },
+    {
+     "w": "terbang",
+     "from": 445,
+     "to": 459
+    },
+    {
+     "w": "langsung",
+     "from": 459,
+     "to": 466
+    },
+    {
+     "w": "ke",
+     "from": 466,
+     "to": 468
+    },
+    {
+     "w": "London,",
+     "from": 468,
+     "to": 474
+    },
+    {
+     "w": "sekitar",
+     "from": 474,
+     "to": 481
+    },
+    {
+     "w": "tiga",
+     "from": 481,
+     "to": 487
+    },
+    {
+     "w": "puluh",
+     "from": 487,
+     "to": 496
+    },
+    {
+     "w": "enam",
+     "from": 496,
+     "to": 513
+    },
+    {
+     "w": "jam.",
+     "from": 513,
+     "to": 523
+    }
+   ]
+  },
+  {
+   "scene": "s06_salah",
+   "text": "Tapi pesawatnya penuh, dan petinya dialihkan ke Los Angeles.",
+   "from": 528,
+   "to": 624,
+   "words": [
+    {
+     "w": "Tapi",
+     "from": 528,
+     "to": 534
+    },
+    {
+     "w": "pesawatnya",
+     "from": 534,
+     "to": 548
+    },
+    {
+     "w": "penuh,",
+     "from": 548,
+     "to": 560
+    },
+    {
+     "w": "dan",
+     "from": 560,
+     "to": 566
+    },
+    {
+     "w": "petinya",
+     "from": 566,
+     "to": 577
+    },
+    {
+     "w": "dialihkan",
+     "from": 577,
+     "to": 592
+    },
+    {
+     "w": "ke",
+     "from": 592,
+     "to": 596
+    },
+    {
+     "w": "Los",
+     "from": 596,
+     "to": 601
+    },
+    {
+     "w": "Angeles.",
+     "from": 601,
+     "to": 610
+    }
+   ]
+  },
+  {
+   "scene": "s07_kotak",
+   "text": "Hampir empat hari terkurung di dalam kotak.",
+   "from": 717,
+   "to": 785,
+   "words": [
+    {
+     "w": "Hampir",
+     "from": 717,
+     "to": 725
+    },
+    {
+     "w": "empat",
+     "from": 725,
+     "to": 738
+    },
+    {
+     "w": "hari",
+     "from": 738,
+     "to": 744
+    },
+    {
+     "w": "terkurung",
+     "from": 744,
+     "to": 758
+    },
+    {
+     "w": "di",
+     "from": 758,
+     "to": 761
+    },
+    {
+     "w": "dalam",
+     "from": 761,
+     "to": 766
+    },
+    {
+     "w": "kotak.",
+     "from": 766,
+     "to": 778
+    }
+   ]
+  },
+  {
+   "scene": "s07_kotak",
+   "text": "Dan mendarat di benua yang salah.",
+   "from": 834,
+   "to": 892,
+   "words": [
+    {
+     "w": "Dan",
+     "from": 834,
+     "to": 839
+    },
+    {
+     "w": "mendarat",
+     "from": 839,
+     "to": 853
+    },
+    {
+     "w": "di",
+     "from": 853,
+     "to": 858
+    },
+    {
+     "w": "benua",
+     "from": 858,
+     "to": 870
+    },
+    {
+     "w": "yang",
+     "from": 870,
+     "to": 876
+    },
+    {
+     "w": "salah.",
+     "from": 876,
+     "to": 883
+    }
+   ]
+  },
+  {
+   "scene": "s08a_pindai",
+   "text": "Di Los Angeles, peti itu dipindai sinar-X.",
+   "from": 1044,
+   "to": 1145,
+   "words": [
+    {
+     "w": "Di",
+     "from": 1044,
+     "to": 1049
+    },
+    {
+     "w": "Los",
+     "from": 1049,
+     "to": 1055
+    },
+    {
+     "w": "Angeles,",
+     "from": 1055,
+     "to": 1079
+    },
+    {
+     "w": "peti",
+     "from": 1079,
+     "to": 1089
+    },
+    {
+     "w": "itu",
+     "from": 1089,
+     "to": 1096
+    },
+    {
+     "w": "dipindai",
+     "from": 1096,
+     "to": 1115
+    },
+    {
+     "w": "sinar-X.",
+     "from": 1115,
+     "to": 1133
+    }
+   ]
+  },
+  {
+   "scene": "s08b_layar",
+   "text": "Di layar... ada siluet orang!",
+   "from": 1149,
+   "to": 1211,
+   "words": [
+    {
+     "w": "Di",
+     "from": 1149,
+     "to": 1153
+    },
+    {
+     "w": "layar...",
+     "from": 1153,
+     "to": 1168
+    },
+    {
+     "w": "ada",
+     "from": 1168,
+     "to": 1180
+    },
+    {
+     "w": "siluet",
+     "from": 1180,
+     "to": 1195
+    },
+    {
+     "w": "orang!",
+     "from": 1195,
+     "to": 1202
+    }
+   ]
+  },
+  {
+   "scene": "s08c_congkel",
+   "text": "Petugas pun mencongkel tutupnya.",
+   "from": 1212,
+   "to": 1268,
+   "words": [
+    {
+     "w": "Petugas",
+     "from": 1212,
+     "to": 1228
+    },
+    {
+     "w": "pun",
+     "from": 1228,
+     "to": 1233
+    },
+    {
+     "w": "mencongkel",
+     "from": 1233,
+     "to": 1249
+    },
+    {
+     "w": "tutupnya.",
+     "from": 1249,
+     "to": 1262
+    }
+   ]
+  },
+  {
+   "scene": "s08_ketahuan",
+   "text": "Hai... ini bukan London, ya?",
+   "from": 1320,
+   "to": 1382,
+   "words": [
+    {
+     "w": "Hai...",
+     "from": 1320,
+     "to": 1345
+    },
+    {
+     "w": "ini",
+     "from": 1345,
+     "to": 1352
+    },
+    {
+     "w": "bukan",
+     "from": 1352,
+     "to": 1358
+    },
+    {
+     "w": "London,",
+     "from": 1358,
+     "to": 1370
+    },
+    {
+     "w": "ya?",
+     "from": 1370,
+     "to": 1377
+    }
+   ]
+  },
+  {
+   "scene": "s08_ketahuan",
+   "text": "Kotak komputer ini punya penumpang?!",
+   "from": 1260,
+   "to": 1327,
+   "words": [
+    {
+     "w": "Kotak",
+     "from": 1260,
+     "to": 1275
+    },
+    {
+     "w": "komputer",
+     "from": 1275,
+     "to": 1289
+    },
+    {
+     "w": "ini",
+     "from": 1289,
+     "to": 1296
+    },
+    {
+     "w": "punya",
+     "from": 1296,
+     "to": 1303
+    },
+    {
+     "w": "penumpang?!",
+     "from": 1303,
+     "to": 1321
+    }
+   ]
+  },
+  {
+   "scene": "s08_ketahuan",
+   "text": "FBI. Anda kami periksa.",
+   "from": 1380,
+   "to": 1447,
+   "words": [
+    {
+     "w": "FBI.",
+     "from": 1380,
+     "to": 1407
+    },
+    {
+     "w": "Anda",
+     "from": 1407,
+     "to": 1414
+    },
+    {
+     "w": "kami",
+     "from": 1414,
+     "to": 1426
+    },
+    {
+     "w": "periksa.",
+     "from": 1426,
+     "to": 1441
+    }
+   ]
+  },
+  {
+   "scene": "s09_twist",
+   "text": "Dia ingin pulang. Akhirnya, dia memang dipulangkan. Gratis.",
+   "from": 1446,
+   "to": 1557,
+   "words": [
+    {
+     "w": "Dia",
+     "from": 1446,
+     "to": 1451
+    },
+    {
+     "w": "ingin",
+     "from": 1451,
+     "to": 1459
+    },
+    {
+     "w": "pulang.",
+     "from": 1459,
+     "to": 1474
+    },
+    {
+     "w": "Akhirnya,",
+     "from": 1474,
+     "to": 1492
+    },
+    {
+     "w": "dia",
+     "from": 1492,
+     "to": 1502
+    },
+    {
+     "w": "memang",
+     "from": 1502,
+     "to": 1509
+    },
+    {
+     "w": "dipulangkan.",
+     "from": 1509,
+     "to": 1535
+    },
+    {
+     "w": "Gratis.",
+     "from": 1535,
+     "to": 1552
+    }
+   ]
+  }
+ ]
+}

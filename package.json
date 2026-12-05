@@ -1,0 +1,34 @@
+{
+  "name": "pzclip-retro-shorts",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Studio produksi YouTube Shorts 3D Retro satu-shot (Remotion + Three.js + Blender GLB + VoxCPM2)",
+  "scripts": {
+    "studio": "remotion studio",
+    "typecheck": "tsc --noEmit",
+    "bundle": "remotion bundle src/index.ts",
+    "still:lubang": "remotion still src/index.ts LubangNasi out/lubang-still.png --frame=92 --scale=0.5 --gl=swangle",
+    "still:kotak": "remotion still src/index.ts KotakKomputer out/kotak-still.png --frame=86 --scale=0.5 --gl=swangle",
+    "render:lubang": "remotion render src/index.ts LubangNasi out/lubang-nasi.mp4 --gl=angle-egl --concurrency=4 --crf=18 --x264-preset=fast",
+    "render:kotak": "remotion render src/index.ts KotakKomputer out/kotak-komputer.mp4 --gl=angle-egl --concurrency=4 --crf=18 --x264-preset=fast"
+  },
+  "dependencies": {
+    "@fontsource/anton": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/noto-serif-jp": "^5.3.1",
+    "@react-three/fiber": "^9.0.0",
+    "@remotion/cli": "^4.0.0",
+    "@remotion/three": "^4.0.0",
+    "n8ao": "^1.9.4",
+    "postprocessing": "^6.36.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.0",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/three": "^0.170.0",
+    "typescript": "^5.6.0"
+  }
+}
