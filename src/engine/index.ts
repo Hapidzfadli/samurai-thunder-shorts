@@ -8,3 +8,4 @@ export * from "./fps";
 export * from "./fx";
 export * from "./ui/Watermark";
 export * from "./ui/Subtitle";
+export * from "./kit3d";
