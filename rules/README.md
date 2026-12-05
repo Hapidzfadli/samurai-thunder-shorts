@@ -1,5 +1,7 @@
 # Aturan Produksi Video YouTube Shorts 3D — Standar Utama "Kereta Pasir"
 
+> **Dua acuan emas (keduanya 60 fps):** `kereta-pasir/` untuk cerita fakta/teknik (Hybrid PBR) dan **`sawah-tikus/`** untuk cerita fiksi/alam (dunia toon tanpa garis + kit CC0): lihat [`dunia-toon-kit.md`](./dunia-toon-kit.md). Pola 5 babak berlaku untuk keduanya.
+
 Panduan standar produksi kanal **PZClip** (`1080×1920`, **`60 fps`** untuk semua video baru, Bahasa Indonesia).  
 **Acuan Utama (Standar Emas Wajib untuk Semua Video Berikutnya):**
 - ⭐ **Kenapa Kereta Bawa Pasir? v1 (60 fps)** ([`src/videos/kereta-pasir/`](../src/videos/kereta-pasir/)) → [`exports/kereta-pasir-60fps-v1.mp4`](../exports/kereta-pasir-60fps-v1.mp4) *(acuan utama alur cerita 5 babak, narator multi-emosi, Hybrid PBR + DoF bokeh dinamis, cutaway lokal, kaya efek FX, & karakter bulat `faceCam: true`)*
