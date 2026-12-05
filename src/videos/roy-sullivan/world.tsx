@@ -120,9 +120,9 @@ const SHOTS: Shot[] = [
   // MANCING: tepi kolam, sambaran ke-7
   SH(bS("mancing"), bE("mancing"), [2.2, 1.5, 4.6], [-1.2, 1.6, -1.8], 46, [1.6, 1.4, 4.0], [-1.2, 1.5, -1.4], 44),
   // BERUANG: beruang datang dari kanan
-  SH(bS("beruang"), bE("beruang"), [1.0, 1.5, 6.6], [-0.2, 1.0, -1.0], 54, [0.8, 1.5, 6.0], [-0.3, 1.0, -1.0], 52),
+  SH(bS("beruang"), bE("beruang"), [1.6, 1.6, 7.6], [0.5, 1.0, -1.2], 56, [1.3, 1.6, 7.0], [0.3, 1.0, -1.2], 54),
   // PUKUL: lebar dua tokoh, hold akhir
-  SH(bS("pukul"), ROY_FRAMES, [1.0, 1.6, 6.2], [-0.2, 1.1, -1.0], 54, [0.4, 1.7, 5.4], [-0.6, 1.3, -0.9], 50),
+  SH(bS("pukul"), ROY_FRAMES, [1.4, 1.7, 7.4], [0.4, 1.1, -1.0], 56, [1.0, 1.7, 6.6], [0.1, 1.2, -0.9], 52),
 ];
 const KEYS: CamKey[] = SHOTS.flatMap((s) => [[s.a, ...s.pa, ...s.la, s.fa] as CamKey, [Math.max(s.a + 1, s.b - 1), ...s.pb, ...s.lb, s.fb] as CamKey]);
 const CUTS = [...new Set(SHOTS.map((s) => s.b))].filter((x) => x < ROY_FRAMES);

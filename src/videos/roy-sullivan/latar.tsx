@@ -69,7 +69,7 @@ const Rumput: React.FC<{ n?: number; r?: number; c?: Vec3; seed?: number; avoid?
     {Array.from({ length: n }, (_, i) => {
       const p: Vec3 = [c[0] + (rnd(i, seed) - 0.5) * 2 * r, 0, c[2] + (rnd(i, seed + 1) - 0.5) * 2 * r];
       if (avoid && avoid(p)) return null;
-      const nm = [`${QN}Grass_Common_Tall.gltf`, `${QN}Grass_Wispy_Tall.gltf`, `${QN}Fern_1.gltf`, `${QN}Clover_1.gltf`, `${QN}Bush_Common.gltf`, `${QN}Grass_Common_Tall.gltf`][i % 6];
+      const nm = [`${QN}Grass_Common_Tall.gltf`, `${QN}Grass_Wispy_Tall.gltf`, `${QN}Fern_1.gltf`, `${QN}Clover_1.gltf`, `${QN}Fern_1.gltf`, `${QN}Grass_Common_Tall.gltf`][i % 6];
       return <KitProp key={i} name={nm} p={p} r={[0, rnd(i, 9) * 6, 0]} s={0.5 + rnd(i, 7) * 0.35} noShadow />;
     })}
   </group>
