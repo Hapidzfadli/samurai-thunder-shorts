@@ -1,0 +1,92 @@
+[
+ {
+  "scene": "s01_hook",
+  "lines": [
+   [
+    "tegang",
+    "Pria ini mengaku makan satu pesawat... sampai habis.",
+    "dodi"
+   ]
+  ]
+ },
+ {
+  "scene": "s02_dokter",
+  "lines": [
+   [
+    "narasi",
+    "Namanya Michel Lotito. Julukannya, Tuan Makan-Semua.",
+    "dodi"
+   ],
+   [
+    "tegas",
+    "Kok perutmu tidak bolong?",
+    "ara"
+   ],
+   [
+    "santai",
+    "Kata dokter, dinding perutnya memang lebih tebal.",
+    "dodi"
+   ]
+  ]
+ },
+ {
+  "scene": "s03_eskalasi",
+  "lines": [
+   [
+    "tegang",
+    "Katanya, satu sepeda habis dalam dua belas hari.",
+    "dodi"
+   ],
+   [
+    "tegang",
+    "Lalu lima belas troli belanja.",
+    "dodi"
+   ],
+   [
+    "tegas",
+    "Tujuh televisi, enam lampu gantung, dua ranjang.",
+    "dodi"
+   ],
+   [
+    "tegas",
+    "Sampai akhirnya... satu pesawat kecil.",
+    "dodi"
+   ]
+  ]
+ },
+ {
+  "scene": "s04_analogi",
+  "lines": [
+   [
+    "santai",
+    "Bayangkan menghabiskan gunung nasi... sesendok demi sesendok.",
+    "dodi"
+   ],
+   [
+    "santai",
+    "Dia potong logamnya sekecil kerikil, telan dengan minyak dan air. Sekitar satu kilo sehari.",
+    "dodi"
+   ]
+  ]
+ },
+ {
+  "scene": "s05_klimaks",
+  "lines": [
+   [
+    "tegas",
+    "Dua tahun kemudian, katanya, pesawatnya habis.",
+    "dodi"
+   ],
+   [
+    "narasi",
+    "Tapi pemeriksa fakta tidak bisa memastikan.",
+    "dodi"
+   ],
+   [
+    "santai",
+    "Dan plakat rekornya? ...katanya dimakan juga.",
+    "dodi"
+   ]
+  ]
+ }
+]

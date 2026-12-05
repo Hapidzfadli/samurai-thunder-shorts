@@ -45,3 +45,11 @@ Michel besar di tengah (≥50% tinggi layar), mengunyah sepotong sayap pesawat k
 
 ## F. Gerakan baru yang dibutuhkan (`retroMotion.ts` + `MotionSheetRetro`)
 mengunyah berat (rahang), menelan (leher), minum air, menggosok perut puas, dokter mengetuk perut/menempel stetoskop, tukang gerinda (percikan), mengangkat garpu raksasa, mengangguk puas.
+
+## A2. Verifikasi Snopes (7 Mar 2022, dibaca penuh) — koreksi fakta
+- **Jangan pakai "18 sepeda"**: kutipan Guinness di Snopes menulis "8 bicycles", Wikipedia "18" → bertentangan. Pakai detail koran **Leader-Post 7 Sep 1978**: ia makan ±15 pon (±7 kg) sepeda yang dipotong "1–2 cm³" **dalam 12 hari**, plus ±10 botol minyak mineral dan ±25 galon air; Madison Courier 1980: ia membatasi ±3 sepeda per tahun.
+- Konsisten di kedua sumber (aman): 15 troli belanja, 7 televisi, 6 lampu gantung, 2 ranjang, sepasang ski, 1 komputer, peti mati lengkap dengan pegangannya.
+- Guinness: gelar "Strangest Diet"; juru bicara Guinness: makan logam & kaca "sejak 1959" (usia mulai: Wikipedia 16 th vs Snopes "usia 9" → **jangan sebut usia**). Dokter yang menyinar-X perutnya konon menyatakan sanggup ±2 pon (±0,9 kg)/hari (Snopes: dokumen X-ray tidak bisa diverifikasi) → narasi "sekitar satu kilo sehari" + "katanya".
+- Cessna 150 1978–1980: sumber Ripley's; Ben Sherwood (penulis novel *The Man Who Ate the 747*) mewawancarai Lotito 1999: ia "mengaku" makan Cessna, tapi tak bisa memverifikasi. Snopes: **tidak bisa mengonfirmasi satu pesawat utuh, bahkan sebagian**.
+- Plakat kuningan Guinness: Academy of Aviation menyebut ia memakannya juga (dikutip Snopes) → punchline aman dengan "katanya".
+- Bahaya (jangan ditiru): keracunan logam berat, robek saluran cerna; Lotito melumasi sistem dengan minyak mineral, memotong logam jadi butiran, banyak air.
