@@ -35,7 +35,7 @@ const add = (a: Vec3, o: Vec3): Vec3 => [a[0] + o[0], a[1] + o[1], a[2] + o[2]];
 
 /* ------------------------------------------------------------------ jadwal aksi */
 type Sched = [number, string][];
-const ACT_S01: Sched = [[0, "chew"], [at("s01_hook", 0.5), "forkUp"], [at("s01_hook", 0.72), "swallow"], [at("s01_hook", 0.88), "chew"]];
+const ACT_S01: Sched = [[-28, "gulp"], [112, "swallow"], [at("s01_hook", 0.72), "rubBelly"]];
 const S02 = (i: number) => lineOf("s02_dokter", i).from;
 const S03 = (i: number) => lineOf("s03_eskalasi", i).from;
 const S04 = (i: number) => lineOf("s04_analogi", i).from;
@@ -117,6 +117,12 @@ const Hand: React.FC<{ id: string; f0: number; p: RetroParams; pos: Vec3; h: num
   if (!a) return null;
   const t0 = Math.max(0, f - f0) * 0.5, t = a.loop ? t0 % a.dur : Math.min(a.dur, t0);
   const k = eatLift(id, t);
+  if (id === "gulp") {
+    const u = e01((f - 10) / 90); // pesawat utuh masuk ke mulut: mengecil dari hidung
+    const sc = 0.13 * (1 - u);
+    if (sc < 0.004) return null;
+    return <RetroInHand p={p} position={pos} height={h} cam={cam} hand="R" off={[0, 0.02, 0.08]} rot={[0, 0, Math.PI - 0.75 * k]}><group scale={sc}><Cessna p={[-3.0, -1.5, 0]} s={1} cut={0} spin={f * 0.9} /></group></RetroInHand>;
+  }
   if (id === "chew" || id === "forkUp") return <RetroInHand p={p} position={pos} height={h} cam={cam} hand="R" off={[0, 0, 0.05]} rot={[0, 0, 0.35 + 1.0 * k]}><GarpuRaksasa s={0.32} p={[0, -0.55, 0]} /></RetroInHand>;
   if (id === "drink") return <RetroInHand p={p} position={pos} height={h} cam={cam} hand="R" off={[0, 0, 0.05]} rot={[0, 0, 0.6 * k]}><Gelas s={0.55} p={[0, -0.25, 0]} /></RetroInHand>;
   return null;
@@ -157,12 +163,11 @@ const Story: React.FC<{ f: number; camL: Vec3 }> = ({ f, camL }) => {
     <>
       {hasM && <RetroCard p={pm} position={mpos} height={mh} card={CARD_PBR} />}
       {hasM && <Hand id={mr.id} f0={mr.f0} p={pm} pos={mpos} h={mh} cam={camL} f={f} />}
-      {isHook && <Crumbs f={f} at={[mpos[0], mpos[1] + 1.2, mpos[2]]} />}
+      {isHook && f > 40 && f < 150 && <Crumbs f={f} at={[mpos[0], mpos[1] + 1.2, mpos[2]]} />}
       {dokterP && <RetroCard p={dokterP} position={dkPos} height={2.2} card={CARD_PBR} />}
       {tr && <RetroCard p={tr.p} position={[2.4, 0.05, -2.0]} height={2.2} card={CARD_PBR} />}
       {sc === "s05_klimaks" && <Plakat p={[0.75, 0, -0.5]} r={[0, -0.4, 0]} s={0.95} />}
       {set === "hangar" && sc === "s03_eskalasi" && <><BotolMinyak p={[-3.0, 0, -0.4]} s={1.4} /><Gelas p={[-2.2, 0, -0.4]} s={1.2} /></>}
-      {isHook && <Cessna p={[2.9, 0.4, -3.0]} r={[0, 0.9, 0]} s={0.85} cut={cessnaCut} />}
       {/* panggung: tumpukan benda yang menyusut tiap tahap */}
       {set === "panggung" && sc === "s03_eskalasi" && (() => {
         const sep = 1 - eatK(f, S03(0), S03(1) + 60), tro = 1 - eatK(f, S03(1) + 80, S03(3)), tv = 1 - eatK(f, S03(2), S03(4)), ran = 1 - eatK(f, S03(3), S03(4) + 60), kom = 1 - eatK(f, S03(4), S03(5));

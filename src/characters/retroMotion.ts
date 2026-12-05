@@ -412,11 +412,13 @@ const bump = (t: number, a: number, b: number, c: number, d: number) => (t < a ?
 const rigOf = (who: RetroParams | undefined, extra: PP) => retroRigInfo({ build: "pir", ...(who ?? {}), ...BASE_FRONT, ...extra } as RetroParams);
 const EAT_N = 56;
 /** 0..1: seberapa tinggi tangan/garpu terangkat ke mulut (dipakai pose & properti 3D) */
-export const eatLift = (id: string, t: number) => (id === "drink" ? bump(t, 0, 14, 32, 46) : bump(t, 0, 14, 21, 36));
+export const GULP_N = 80;
+export const eatLift = (id: string, t: number) => (id === "drink" ? bump(t, 0, 14, 32, 46) : id === "gulp" ? bump(t, 0, 14, 58, 70) : bump(t, 0, 14, 21, 36));
 /** siklus makan realistis: tangan turun ke perut → naik ke mulut → mulut menganga → gigit → turun sambil mengunyah */
-const eatPose = (t: number, who: RetroParams | undefined, N: number): PP => {
-  const lift = bump(t, 0, 14, 21, 36);
-  const chewAmp = ease((t - 19) / 3) * (1 - ease((t - (N - 4)) / 4));
+const eatPose = (t: number, who: RetroParams | undefined, N: number, id = "chew"): PP => {
+  const lift = eatLift(id, t);
+  const c = id === "gulp" ? 58 : 21; // saat tangan mulai turun
+  const chewAmp = ease((t - (c - 2)) / 3) * (1 - ease((t - (N - 4)) / 4));
   const bob = 2.2 * lift + 1.4 * Math.abs(sinT(t, 8)) * chewAmp;
   const info = rigOf(who, { bob });
   const hx = info.head[0], hy = info.head[1], R = info.R;
@@ -424,8 +426,8 @@ const eatPose = (t: number, who: RetroParams | undefined, N: number): PP => {
   const mouthR: Pt = [hx + R * 0.5, hy + R * 0.78];
   const armR = lerp2(ik2(info.shR, restR, info.seg, 1), ik2(info.shR, mouthR, info.seg, 1), lift); // interpolasi di ruang sendi → busur mulus, tanpa ayunan bahu
   const tgL: Pt = [info.cx - info.bw * 0.46 - 6, info.bodyTop + info.bh * (0.6 - 0.1 * lift)];
-  const pre = t < 8 ? 0.1 : t < 15 ? 0.1 + 0.85 * ease((t - 8) / 7) : t < 19 ? 0.95 * (1 - ease((t - 15) / 4)) : 0.1;
-  const chew = 0.5 + 0.3 * sinT(t - 19, 8);
+  const pre = t < 8 ? 0.1 : t < 15 ? 0.1 + 0.85 * ease((t - 8) / 7) : t < c - 6 ? 0.95 : t < c - 2 ? 0.95 * (1 - ease((t - (c - 6)) / 4)) : 0.1;
+  const chew = 0.5 + 0.3 * sinT(t - (c - 2), 8);
   return {
     ...BASE_FRONT, bob, armR, armL: ik2(info.shL, tgL, info.seg, -1),
     mouthOpen: pre * (1 - chewAmp) + chew * chewAmp, headTilt: 4.5 * lift + 2 * sinT(t, 8) * chewAmp, squash: 0.01 * sinT(t, 8) * chewAmp, expr: "senang",
@@ -433,6 +435,7 @@ const eatPose = (t: number, who: RetroParams | undefined, N: number): PP => {
 };
 const chew = (t: number, who?: RetroParams): PP => eatPose(t, who, EAT_N);
 const forkUp = (t: number, who?: RetroParams): PP => eatPose(t, who, 48);
+const gulp = (t: number, who?: RetroParams): PP => eatPose(t, who, GULP_N, "gulp");
 /** minum: tangan membawa gelas ke mulut, kepala tengadah, minum, lalu turun */
 const drink = (t: number, who?: RetroParams): PP => {
   const lift = bump(t, 0, 14, 32, 46);
@@ -483,6 +486,7 @@ const handBelly = (p: RetroParams): Pt => handR(p);
 ACTIONS.push(
   { id: "chew", label: "MAKAN: SUAP GARPU → MULUT → KUNYAH", dur: EAT_N, view: "front", loop: true, pose: chew,
     props: (t, p) => { const k = eatLift("chew", t); return [{ kind: "fork", at: handR(p), rot: -0.55 - 0.9 * k, size: 0.7 }]; } },
+  { id: "gulp", label: "MASUKKAN SATU PESAWAT UTUH KE MULUT (tahan di mulut)", dur: GULP_N, view: "front", pose: gulp },
   { id: "swallow", label: "MENELAN (dagu naik, bahu naik)", dur: 30, view: "front", pose: swallow },
   { id: "drink", label: "MINUM AIR DARI GELAS BESAR", dur: 48, view: "front", pose: drink,
     props: (t, p) => { const k = eatLift("drink", t); return [{ kind: "glass", at: [handR(p)[0], handR(p)[1] - 24], rot: -0.5 * k, size: 1 }]; } },
