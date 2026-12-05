@@ -17,3 +17,12 @@ public/audio/*_voice.mp3
 voices/*.onnx
 voices/*.bin
 voices/yt_*.wav
+
+# Aset BlenderKit berlisensi Royalty Free: boleh dipakai di video, TIDAK boleh disebar ulang (repo publik).
+# Buat ulang: scripts/kit/blendkit_get.py + blender/roy-sullivan/siapkan_aset.py
+/public/models/kit/roy/beruang.glb
+/public/models/kit/roy/truk.glb
+/public/models/kit/roy/pinus.glb
+/public/models/kit/roy/tiang-trafo.glb
+/public/models/kit/roy/pancing.glb
+/public/models/kit/blendkit/pesawat-kartun.glb
