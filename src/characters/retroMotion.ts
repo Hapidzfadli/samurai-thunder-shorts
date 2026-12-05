@@ -381,13 +381,22 @@ ACTIONS.push(
 
 
 /* ---------------------------------------------------------------- aksi khusus "Dia Makan Satu Pesawat" (Lotito) */
+/** kf khusus Lotito: seperti `kf` tetapi `mouthOpen` ikut di-interpolasi (tidak loncat di titik tengah) */
+const kfM = (t: number, keys: Key[], base: PP): PP => {
+  const o = kf(t, keys, base);
+  const full = keys.map(([f, p]) => [f, ((p.mouthOpen ?? (base.mouthOpen as number | undefined) ?? 0) as number)] as [number, number]);
+  if (t <= full[0][0]) { o.mouthOpen = full[0][1]; return o; }
+  for (let i = 0; i < full.length - 1; i++) { const [t0, m0] = full[i], [t1, m1] = full[i + 1]; if (t <= t1) { o.mouthOpen = m0 + (m1 - m0) * ease((t - t0) / Math.max(1e-6, t1 - t0)); return o; } }
+  o.mouthOpen = full[full.length - 1][1];
+  return o;
+};
 /** mengunyah berat: rahang naik-turun, kepala miring, bahu ikut bergoyang (garpu di tangan kanan) */
 const chew = (t: number): PP => ({
-  ...BASE_FRONT, mouthOpen: 0.45 + 0.45 * Math.max(0, sinT(t, 14)), headTilt: 3.5 * sinT(t, 28), bob: 3 * Math.abs(sinT(t, 14)),
+  ...BASE_FRONT, mouthOpen: 0.675 + 0.225 * sinT(t, 14), headTilt: 3.5 * sinT(t, 28), bob: 3 * Math.abs(sinT(t, 14)),
   squash: 0.012 * sinT(t, 14), armL: [-18, 10], armR: [26, -50], expr: "senang",
 });
 /** menelan: dagu naik, tenggorokan turun, bahu naik, lega */
-const swallow = (t: number): PP => kf(t, [
+const swallow = (t: number): PP => kfM(t, [
   [0, { mouthOpen: 0.1 }],
   [8, { mouthOpen: 0, headTilt: -7, bob: 3 }],
   [15, { mouthOpen: 0, headTilt: -9, bob: 6, squash: -0.03 }],
@@ -395,10 +404,10 @@ const swallow = (t: number): PP => kf(t, [
   [30, { mouthOpen: 0.15, expr: "senang" }],
 ], BASE_FRONT);
 /** minum: gelas besar ke mulut, kepala tengadah, lalu turunkan */
-const drink = (t: number): PP => kf(t, [
+const drink = (t: number): PP => kfM(t, [
   [0, { armR: [20, -20], armL: [-18, 10] }],
   [14, { armR: [118, -112], armL: [-18, 10], headTilt: -3 }],
-  [32, { armR: [124, -118], armL: [-18, 10], headTilt: -12, bob: 3 }],
+  [28, { armR: [124, -118], armL: [-18, 10], headTilt: -12, bob: 3 }],
   [44, { armR: [20, -20], armL: [-18, 10], headTilt: 0, expr: "senang" }],
 ], BASE_FRONT);
 /** menepuk perut puas: telapak mengusap lingkaran, badan sedikit membusung */
@@ -407,34 +416,34 @@ const rubBelly = (t: number): PP => ({
   headTilt: 2 * sinT(t, 36), expr: "senang", mouthOpen: 0.15,
 });
 /** garpu ke mulut: angkat garpu raksasa lalu gigit (mulut membuka saat garpu tiba) */
-const forkUp = (t: number): PP => kf(t, [
+const forkUp = (t: number): PP => kfM(t, [
   [0, { armR: [34, -64], armL: [-18, 10] }],
   [14, { armR: [108, -118], armL: [-18, 10], mouthOpen: 0.7, headTilt: 3 }],
-  [22, { armR: [112, -120], armL: [-18, 10], mouthOpen: 0.9, headTilt: 5 }],
-  [30, { armR: [104, -112], armL: [-18, 10], mouthOpen: 0.1, headTilt: 0, expr: "senang" }],
+  [20, { armR: [112, -120], armL: [-18, 10], mouthOpen: 0.9, headTilt: 5 }],
+  [26, { armR: [104, -112], armL: [-18, 10], mouthOpen: 0.1, headTilt: 0, expr: "senang" }],
   [40, { armR: [34, -64], armL: [-18, 10], mouthOpen: 0.3 }],
 ], BASE_FRONT);
 /** dokter menempelkan stetoskop ke perut lalu menggeleng takjub */
-const stetho = (t: number): PP => kf(t, [
+const stetho = (t: number): PP => kfM(t, [
   [0, { armR: [20, -20], armL: [-18, 10], expr: "datar" }],
-  [10, { armR: [28, -96], armL: [-18, 10], expr: "datar", headTilt: 4 }],
-  [22, { armR: [28, -96], armL: [-18, 10], expr: "kaget", headTilt: -3 }],
-  [32, { armR: [28, -96], armL: [-18, 10], expr: "kaget", headTilt: 5 }],
-  [44, { armR: [28, -96], armL: [-18, 10], expr: "kaget", headTilt: -5 }],
+  [16, { armR: [28, -96], armL: [-18, 10], expr: "datar", headTilt: 4 }],
+  [26, { armR: [28, -96], armL: [-18, 10], expr: "kaget", headTilt: -3 }],
+  [36, { armR: [28, -96], armL: [-18, 10], expr: "kaget", headTilt: 5 }],
+  [46, { armR: [28, -96], armL: [-18, 10], expr: "kaget", headTilt: -5 }],
 ], BASE_FRONT);
 /** menggerinda: dua tangan ke depan menahan gerinda, badan sedikit membungkuk, getar halus */
 const grind = (t: number): PP => ({
   ...BASE_SIDE, pitch: 7 + 1.5 * sinT(t, 4), armL: [74, 28], armR: [78, 22], legL: [16, -14], legR: [-10, -8], bob: 0.8 * sinT(t, 4), expr: "datar",
 });
 /** mengangguk puas */
-const nodHappy = (t: number): PP => ({ ...BASE_FRONT, pitch: 2 + 4 * sinT(t, 30), headTilt: 2 * sinT(t, 60), bob: 2 * Math.abs(sinT(t, 30)), expr: "nyengir", armL: [-18, 10], armR: [18, -10] });
+const nodHappy = (t: number): PP => ({ ...BASE_FRONT, pitch: 2 + 4 * sinT(t, 30), headTilt: 2 * sinT(t, 30), bob: 2 * Math.abs(sinT(t, 30)), expr: "nyengir", armL: [-18, 10], armR: [18, -10] });
 const handBelly = (p: RetroParams): Pt => handR(p);
 ACTIONS.push(
   { id: "chew", label: "MENGUNYAH BERAT (garpu di tangan)", dur: 28, view: "front", loop: true, pose: chew,
     props: (_t, p) => [{ kind: "fork", at: handR(p), rot: -0.55, size: 0.7 }, { kind: "wing", at: [handR(p)[0] - 62, handR(p)[1] - 92], rot: -0.4, size: 0.5 }] },
   { id: "swallow", label: "MENELAN (dagu naik, bahu naik)", dur: 30, view: "front", pose: swallow },
   { id: "drink", label: "MINUM AIR DARI GELAS BESAR", dur: 44, view: "front", pose: drink,
-    props: (t, p) => [{ kind: "glass", at: [handR(p)[0] - (t > 10 ? 36 : 0), handR(p)[1] - (t > 10 ? 26 : 0)], rot: t > 10 ? -0.55 : 0, size: 1 }] },
+    props: (t, p) => { const k = ease((t - 6) / 10); return [{ kind: "glass", at: [handR(p)[0] - 36 * k, handR(p)[1] - 26 * k], rot: -0.55 * k, size: 1 }]; } },
   { id: "rubBelly", label: "MENGUSAP PERUT PUAS", dur: 36, view: "front", loop: true, pose: rubBelly },
   { id: "forkUp", label: "GARPU RAKSASA KE MULUT (gigit)", dur: 40, view: "front", pose: forkUp,
     props: (_t, p) => [{ kind: "fork", at: handR(p), rot: -1.0, size: 0.62 }, { kind: "wing", at: [handR(p)[0] - 112, handR(p)[1] - 72], rot: -0.7, size: 0.5 }] },
