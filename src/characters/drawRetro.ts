@@ -37,7 +37,7 @@ export type RetroParams = {
   pantsFrac?: number;
   hair?: "cap" | "bun" | "bob" | "side" | "bald" | "flat";
   hairColor?: string;
-  hat?: "none" | "bowler" | "fedora" | "police" | "cap";
+  hat?: "none" | "bowler" | "fedora" | "police" | "cap" | "caping";
   hatColor?: string;
   glasses?: "none" | "round";
   mustache?: boolean;
@@ -614,6 +614,22 @@ const drawHat = (
       const visor = new Path2D(); visor.ellipse(cx + turnShift * 0.6, cy - R * 0.5, R * 0.8, R * 0.12, 0, 0, Math.PI); c.fillStyle = INK; c.fill(visor);
       c.fillStyle = "#e8c050"; c.beginPath(); c.arc(cx + turnShift, cy - R * 0.78, 13, 0, 7); c.fill(); c.strokeStyle = INK; c.lineWidth = 4; c.stroke();
     }
+  } else if (hat === "caping") {
+    // Caping petani: kerucut lebar landai + anyaman + tali dagu (simetris di semua arah)
+    const offX = mode === "side" ? -R * 0.03 : 0;
+    const apex = cy - R * 1.62;
+    const cone = new Path2D();
+    cone.moveTo(cx + offX - R * 1.55, cy - R * 0.52);
+    cone.quadraticCurveTo(cx + offX - R * 0.6, cy - R * 0.92, cx + offX, apex);
+    cone.quadraticCurveTo(cx + offX + R * 0.6, cy - R * 0.92, cx + offX + R * 1.55, cy - R * 0.52);
+    cone.quadraticCurveTo(cx + offX, cy - R * 0.36, cx + offX - R * 1.55, cy - R * 0.52);
+    cone.closePath();
+    paint(c, cone, col, [cx - R * 1.6, apex, cx + R * 1.6, cy - R * 0.34], light, { cel: 0.3 }); ink(c, cone, 11);
+    c.save(); c.clip(cone); c.strokeStyle = dark(col, 0.32); c.lineWidth = 3.5;
+    for (let k = 1; k <= 5; k++) { const yy = apex + (cy - R * 0.5 - apex) * (k / 5.4); c.beginPath(); c.moveTo(cx - R * 2, yy + R * 0.05 * k); c.quadraticCurveTo(cx + offX, yy - R * 0.13 + R * 0.05 * k, cx + R * 2, yy + R * 0.05 * k); c.stroke(); }
+    for (let k = -4; k <= 4; k++) { c.beginPath(); c.moveTo(cx + offX, apex); c.lineTo(cx + offX + k * R * 0.42, cy - R * 0.34); c.stroke(); }
+    c.restore();
+    if (mode !== "back") { c.strokeStyle = dark(col, 0.55); c.lineWidth = 4; c.beginPath(); c.moveTo(cx + offX - R * 0.7, cy - R * 0.45); c.quadraticCurveTo(cx + offX - R * 0.72, cy + R * 0.55, cx + offX - R * 0.2, cy + R * 0.95); c.moveTo(cx + offX + R * 0.7, cy - R * 0.45); c.quadraticCurveTo(cx + offX + R * 0.72, cy + R * 0.55, cx + offX + R * 0.2, cy + R * 0.95); c.stroke(); }
   } else if (hat === "cap") {
     // Topi pekerja (flat cap/baret): kubah rendah lebar + tombol di puncak + visor pendek
     const crown = new Path2D();
