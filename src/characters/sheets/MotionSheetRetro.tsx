@@ -169,6 +169,33 @@ export const drawProp = (c: CanvasRenderingContext2D, pr: Prop) => {
     c.lineTo(56, fl);
     c.stroke();
   }
+  if (pr.kind === "railing") {
+    c.fillStyle = "#cfcabb";
+    c.fillRect(-8 * z, -180 * z, 16 * z, 190 * z); c.strokeRect(-8 * z, -180 * z, 16 * z, 190 * z);
+    c.fillRect(-90 * z, -176 * z, 180 * z, 14 * z); c.strokeRect(-90 * z, -176 * z, 180 * z, 14 * z);
+    c.fillRect(-90 * z, -110 * z, 180 * z, 10 * z); c.strokeRect(-90 * z, -110 * z, 180 * z, 10 * z);
+  }
+  if (pr.kind === "hat") {
+    c.fillStyle = "#e2c44e";
+    c.beginPath(); c.ellipse(0, 0, 44 * z, 30 * z, 0, Math.PI, 0); c.fill(); c.stroke();
+    c.fillStyle = "#c9aa36"; c.fillRect(0, -2 * z, 60 * z, 12 * z); c.strokeRect(0, -2 * z, 60 * z, 12 * z);
+  }
+  if (pr.kind === "camera") {
+    c.fillStyle = "#2a2a28"; c.fillRect(-40 * z, -28 * z, 80 * z, 56 * z); c.strokeRect(-40 * z, -28 * z, 80 * z, 56 * z);
+    c.fillStyle = "#d8d8d0"; c.beginPath(); c.arc(44 * z, 0, 20 * z, 0, 7); c.fill(); c.stroke();
+    c.fillStyle = "#c8c8c0"; c.fillRect(-14 * z, -48 * z, 36 * z, 20 * z); c.strokeRect(-14 * z, -48 * z, 36 * z, 20 * z);
+    if (pr.on) {
+      c.fillStyle = "#fffbe0"; c.beginPath();
+      for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2, r = (i % 2 ? 60 : 130) * z; c.lineTo(Math.cos(a) * r, -38 * z + Math.sin(a) * r); }
+      c.closePath(); c.fill();
+    }
+  }
+  if (pr.kind === "swing") {
+    c.strokeStyle = "#6a6a64"; c.lineWidth = 5;
+    c.beginPath(); c.moveTo(-26 * z, -500 * z); c.lineTo(-26 * z, 0); c.moveTo(26 * z, -500 * z); c.lineTo(26 * z, 0); c.stroke();
+    c.strokeStyle = INK; c.lineWidth = 8; c.fillStyle = "#d4803a";
+    c.fillRect(-48 * z, 0, 96 * z, 14 * z); c.strokeRect(-48 * z, 0, 96 * z, 14 * z);
+  }
   c.restore();
 };
 

@@ -179,3 +179,43 @@ export const SheetPropertiTacoma: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+/* ================================================================== */
+/* Lembar GERAKAN Tacoma: 12 aksi baru × 6 frame (2 aksi per baris)    */
+/* ================================================================== */
+import { ACTIONS } from "../../characters/retroMotion";
+import { Frame } from "../../characters/sheets/MotionSheetRetro";
+
+const MOTION_CAST: [string, RetroParams][] = [
+  ["grab", BOWO], ["crawl", PENGEMUDI], ["nausea", PENGEMUDI], ["shoot", WARTAWAN], ["pat", DARMO], ["swing", ANAK_AYUNAN],
+  ["catchhat", { ...BOWO, hat: "none" }], ["standup", DEWI], ["runfront", DEWI], ["runback", PETUGAS_TOL], ["turn", DARMO], ["walk3q", DEWI],
+];
+
+export const SheetGerakTacoma: React.FC = () => {
+  const N = 6, FW = 188;
+  return (
+    <AbsoluteFill style={{ background: "linear-gradient(#c9dbe0, #efe4cf 70%, #d6bf98)", fontFamily: "Inter, sans-serif", color: INK }}>
+      <div style={{ position: "absolute", top: 10, left: 30, fontSize: 34, fontWeight: 900 }}>"JEMBATAN INI MENARI SAMPAI RUNTUH" · Gerakan baru (12 aksi × 6 frame)</div>
+      {MOTION_CAST.map(([id, who], i) => {
+        const a = ACTIONS.find((x) => x.id === id)!;
+        const col = i % 2, row = Math.floor(i / 2);
+        return (
+          <div key={id} style={{ position: "absolute", left: 24 + col * 1186, top: 64 + row * 355, width: 1150 }}>
+            <div style={{ fontSize: 22, fontWeight: 900 }}>{a.label} <span style={{ fontSize: 15, fontWeight: 600, opacity: 0.7 }}>· {a.dur} frame{a.loop ? " (siklus)" : ""}</span></div>
+            <div style={{ display: "flex" }}>
+              {Array.from({ length: N }, (_, k) => {
+                const t = a.loop ? (k / N) * a.dur : (k / (N - 1)) * a.dur;
+                return (
+                  <div key={k} style={{ position: "relative" }}>
+                    <Frame act={a} t={t} who={who} w={FW} />
+                    <div style={{ position: "absolute", left: 4, bottom: 2, fontSize: 14, fontWeight: 700, opacity: 0.7 }}>{Math.round(t)}f</div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};

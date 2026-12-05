@@ -4,7 +4,7 @@ import "@fontsource/inter/800.css";
 import React from "react";
 import { Composition } from "remotion";
 import { Watermark } from "./engine";
-import { SheetPemeranTacoma, SheetPropertiTacoma } from "./videos/tacoma/sheets";
+import { SheetPemeranTacoma, SheetPropertiTacoma, SheetGerakTacoma } from "./videos/tacoma/sheets";
 import { SheetGayaRetro, UjiGayaRetro } from "./characters/sheets/StyleGuideRetro";
 import { UjiBangunanRetro } from "./characters/sheets/BuildingStyleRetro";
 import { SheetGerakRetro } from "./characters/sheets/MotionSheetRetro";
@@ -77,6 +77,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="PratinjauLubangNasi" component={PratinjauLubangNasi} durationInFrames={PRATINJAU_LN_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="SheetPemeranTacoma" component={SheetPemeranTacoma} durationInFrames={1} fps={60} width={2400} height={1620} />
       <Composition id="SheetPropertiTacoma" component={SheetPropertiTacoma} durationInFrames={1} fps={60} width={2400} height={1600} />
+      <Composition id="SheetGerakTacoma" component={SheetGerakTacoma} durationInFrames={1} fps={60} width={2400} height={2200} />
       <Composition id="SheetPemeranLubangNasi" component={SheetPemeranLubangNasi} durationInFrames={1} fps={30} width={2400} height={1150} />
 
       {/* ================================================================ VIDEO 2: KOTAK KOMPUTER ITU BERSIN (v6) */}

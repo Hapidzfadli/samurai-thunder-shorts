@@ -88,7 +88,7 @@ export const walkFront = (ph: number, back = false, amp = 1): PP => {
 export const phaseOf = (dist: number, h: number, run = false) => dist / (h * (run ? 1.7 : 1.15));
 
 /* ------------------------------------------------------------------ aksi berbasis pose kunci */
-export type Prop = { kind: "ball" | "box" | "crate" | "chair" | "bag" | "hammer" | "crowbar" | "paper" | "flash" | "crateOpen" | "crateCut"; at: Pt; rot?: number; layer?: "back" | "front"; size?: number };
+export type Prop = { kind: "ball" | "box" | "crate" | "chair" | "bag" | "hammer" | "crowbar" | "paper" | "flash" | "crateOpen" | "crateCut" | "camera" | "hat" | "railing" | "swing"; at: Pt; rot?: number; layer?: "back" | "front"; size?: number; on?: boolean };
 export type Action = { id: string; label: string; dur: number; view: "side" | "front"; pose: (t: number) => PP; props?: (t: number, p: RetroParams) => Prop[]; loop?: boolean };
 
 const mid = (a: Pt, b: Pt): Pt => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
@@ -278,6 +278,105 @@ ACTIONS.push(
       const k = t - THROW_AT;
       return [{ kind: "paper", at: [hp[0] + 9 * k, hp[1] - 6 * k + 0.35 * k * k], rot: k * 0.5, size: 0.9 }];
     } },
+);
+
+
+/* ---------------------------------------------------------------- aksi khusus "Jembatan Tacoma" */
+const sinT = (t: number, per: number) => Math.sin((t / per) * TAU);
+const cosT = (t: number, per: number) => Math.cos((t / per) * TAU);
+/** berpegangan pagar jembatan yang bergoyang: kedua tangan ke depan, lutut ditekuk, badan menyerap getaran */
+const grab = (t: number): PP => ({
+  ...BASE_SIDE, pitch: 16 + 4 * sinT(t, 30), legL: [26, -34], legR: [-6, -22],
+  armL: [64 + 4 * sinT(t, 30), 36], armR: [72 + 4 * sinT(t, 30), 30], bob: -6 + 4 * cosT(t, 30), headTilt: 4 * sinT(t, 30), squash: 0.03 * sinT(t, 15), expr: "kaget",
+});
+/** merangkak: telapak & lutut bergantian (tubuh hampir mendatar) */
+const crawl = (t: number): PP => {
+  const th = (t / 36) * TAU, s = Math.sin(th);
+  return {
+    ...BASE_SIDE, pitch: 78, bob: -30 + 4 * Math.abs(s),
+    armL: [14 + 26 * s, -4], armR: [14 - 26 * s, -4], legL: [30 - 18 * s, -118], legR: [30 + 18 * s, -118],
+    headTilt: -30, expr: "takut",
+  };
+};
+/** mual: bungkuk, kedua tangan di perut, tubuh bergetar */
+const nausea = (t: number): PP => ({
+  ...BASE_FRONT, pitch: 20 + 4 * sinT(t, 20), armL: [-22, 112], armR: [22, -112], legL: [6, -10], legR: [-6, 10],
+  squash: 0.04 + 0.03 * sinT(t, 20), headTilt: 5 * sinT(t, 40), sweat: true, expr: "meringis",
+});
+/** memotret: angkat kamera pers ke wajah → kilat (f20-24) → turunkan */
+const SHOOT_AT = 20;
+const shoot = (t: number): PP => kf(t, [
+  [0, { armL: [30, 60], armR: [34, 58] }],
+  [14, { armL: [104, 96], armR: [112, 90], pitch: 4 }],
+  [30, { armL: [104, 96], armR: [112, 90], pitch: 6 }],
+  [44, { armL: [30, 60], armR: [34, 58], pitch: 0 }],
+], BASE_SIDE);
+/** menepuk bahu: lengan kanan mengayun ke depan-atas, dua tepukan */
+const pat = (t: number): PP => kf(t, [
+  [0, { armR: [10, 10], armL: [-6, 6] }],
+  [8, { armR: [86, 20], pitch: 4 }],
+  [13, { armR: [76, 8], pitch: 8 }],
+  [18, { armR: [88, 20], pitch: 4 }],
+  [23, { armR: [76, 8], pitch: 8 }],
+  [36, { armR: [10, 10], pitch: 0 }],
+], BASE_SIDE);
+/** mengayun sendiri (pumping): menekuk lutut ke belakang saat ayunan ke belakang, meluruskan ke depan saat ke depan */
+const SWING_P = 48;
+const swingSwing = (t: number): PP => {
+  const a = sinT(t, SWING_P);              // +1 = ayunan di depan
+  const k = (a + 1) / 2;                   // 0..1
+  return {
+    ...BASE_SIDE, pitch: -10 + 22 * (1 - k), armL: [24, 12], armR: [30, 10],
+    legL: [88 - 70 * k + 0, -88 + 80 * k], legR: [92 - 70 * k, -92 + 82 * k], bob: 0, expr: "senang", headTilt: 4 * a,
+  };
+};
+/** menangkap topi dari atas: dua tangan terangkat → menutup → memakai → girang kecil */
+const CATCH_AT = 22;
+const catchHat = (t: number): PP => kf(t, [
+  [0, { armL: [-10, 8], armR: [10, -8], legL: [4, -2], legR: [-4, 2] }],
+  [10, { armL: [-150, -12], armR: [150, 12], legL: [-8, 8], legR: [8, -8], bob: 16, squash: -0.05, expr: "kaget" }],
+  [22, { armL: [-146, -40], armR: [146, 40], legL: [-4, 4], legR: [4, -4], bob: 36, squash: -0.07, expr: "kaget" }],
+  [30, { armL: [-60, 100], armR: [60, -100], legL: [10, -30], legR: [-10, 30], bob: 4, squash: 0.08, expr: "senang" }],
+  [38, { armL: [-30, 20], armR: [30, -20], bob: 0, squash: -0.02, expr: "nyengir" }],
+  [46, { armL: [-16, 8], armR: [16, -8], bob: 0, expr: "nyengir" }],
+], BASE_FRONT);
+const standUp = (t: number): PP => sitDown(36 - t * (36 / 30));
+const runFront = (t: number, back = false): PP => {
+  const th = (t / 20) * TAU, s = Math.sin(th), k = back ? -1 : 1;
+  return {
+    view: "front", back, pitch: back ? 6 : 10,
+    legL: [-6 + 18 * s * k, -85 * lift(th)], legR: [6 - 18 * s * k, -85 * lift(th + Math.PI)],
+    armL: [-26 - 40 * s, 60], armR: [26 - 40 * s, -60], bob: 20 * Math.abs(Math.cos(th)) + 4, headTilt: 3 * s,
+  };
+};
+/** berbalik di tempat: depan → 3/4 → menghadap samping (turn) lalu kembali, kaki menggeser */
+const turnAround = (t: number): PP => {
+  const k = ease(Math.min(1, t / 24));
+  return { ...BASE_FRONT, turn: Math.sin(k * Math.PI) * 1.0 * (t < 24 ? 1 : 0), look: 0.8 * Math.sin(k * Math.PI), legL: [4 + 8 * k, -2], legR: [-4 - 8 * k, 2], headTilt: -4 * Math.sin(k * Math.PI) };
+};
+const walk3q = (t: number): PP => ({ ...walkFront(t / 30, false, 0.95), turn: 0.7, look: 0.6 });
+const handsMid = (p: RetroParams): Pt => mid(handR(p), handL(p));
+ACTIONS.push(
+  { id: "grab", label: "BERPEGANGAN PAGAR (jembatan bergoyang)", dur: 30, view: "side", loop: true, pose: grab,
+    props: (_t, p) => [{ kind: "railing", at: [handR(p)[0] + 14, handR(p)[1] + 168], size: 1 }] },
+  { id: "crawl", label: "MERANGKAK MENJAUH", dur: 36, view: "side", loop: true, pose: crawl },
+  { id: "nausea", label: "MUAL: PEGANG PERUT (depan)", dur: 40, view: "front", loop: true, pose: nausea },
+  { id: "shoot", label: "ANGKAT KAMERA PERS & MEMOTRET (kilat f20)", dur: 44, view: "side", pose: shoot,
+    props: (t, p) => [{ kind: "camera", at: handsMid(p), size: 1, on: t >= SHOOT_AT && t <= SHOOT_AT + 4 }] },
+  { id: "pat", label: "MENEPUK BAHU", dur: 36, view: "side", pose: pat },
+  { id: "swing", label: "MENGAYUN SENDIRI (menekuk lutut tepat waktu)", dur: SWING_P, view: "side", loop: true, pose: swingSwing,
+    props: (_t, p) => { const j = retroJoints(p); return [{ kind: "swing", at: [j.hip[0] - 6, j.hip[1] + 14], layer: "back", size: 1 }]; } },
+  { id: "catchhat", label: "MENANGKAP TOPI DARI ATAS (depan)", dur: 46, view: "front", pose: catchHat,
+    props: (t, p) => {
+      if (t < CATCH_AT) return [{ kind: "hat", at: [300 + 60 * Math.sin(t * 0.3), 160 + (t / CATCH_AT) * 360], rot: t * 0.35, size: 1.2 }];
+      return [{ kind: "hat", at: t < 36 ? handsMid(p) : [300, handsMid(p)[1] - 130 + Math.min(1, (t - 36) / 8) * 20], size: 1.2 }];
+    } },
+  { id: "standup", label: "BERDIRI DARI DUDUK", dur: 30, view: "side", pose: standUp,
+    props: (_t, p) => { const j = retroJoints({ ...p, ...SIT_FULL({}) } as RetroParams); return [{ kind: "chair", at: [j.hip[0] - 6, j.hip[1] + 18], layer: "back" }]; } },
+  { id: "runfront", label: "LARI MENDEKAT (depan)", dur: 20, view: "front", loop: true, pose: (t) => runFront(t, false) },
+  { id: "runback", label: "LARI MENJAUH (belakang)", dur: 20, view: "front", loop: true, pose: (t) => runFront(t, true) },
+  { id: "turn", label: "BERBALIK (depan → 3/4 → kembali)", dur: 48, view: "front", pose: turnAround },
+  { id: "walk3q", label: "JALAN DIAGONAL 3/4", dur: 30, view: "front", loop: true, pose: walk3q },
 );
 
 /** Mengambil pose siap pakai dari pustaka `ACTIONS` berdasarkan id dan frame `t`. */
