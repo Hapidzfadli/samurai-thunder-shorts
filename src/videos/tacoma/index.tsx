@@ -45,13 +45,13 @@ const EndCard: React.FC = () => {
   );
 };
 
-export const Tacoma: React.FC<{ withAudio?: boolean }> = ({ withAudio = false }) => (
+export const Tacoma: React.FC<{ withAudio?: boolean; clean?: boolean }> = ({ withAudio = false, clean = false }) => (
   <AbsoluteFill style={{ background: "#000" }}>
     {withAudio && <Audio src={staticFile("audio/tacoma_master.mp3")} />}
     <KompleksTacoma />
     <Watermark />
-    <SubtitelTacoma />
-    <EndCard />
+    {!clean && <SubtitelTacoma />}
+    {!clean && <EndCard />}
   </AbsoluteFill>
 );
 
