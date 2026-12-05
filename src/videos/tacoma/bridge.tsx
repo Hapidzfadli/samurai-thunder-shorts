@@ -276,7 +276,7 @@ export const Strait: React.FC<{ t: number; splashT?: number; splashAt?: Vec3; de
 
 /* ------------------------------------------------------------------ tepi darat berbukit hutan */
 export const Shores: React.FC<{ pos?: Vec3; dark?: number }> = ({ pos = [0, 0, 0], dark = 0 }) => {
-  const trees = useMemo(() => Array.from({ length: 150 }, (_, i) => {
+  const trees = useMemo(() => Array.from({ length: 170 }, (_, i) => {
     const east = i % 2 === 0;
     return { x: (east ? 1 : -1) * (112 + rng(i) * 160), z: (rng(i + 40) - 0.5) * 220, s: 3 + rng(i + 80) * 4.5, c: ["#2c4a34", "#355a3c", "#26402e"][i % 3] };
   }), []);
@@ -291,7 +291,51 @@ export const Shores: React.FC<{ pos?: Vec3; dark?: number }> = ({ pos = [0, 0, 0
         </group>
       ))}
       {trees.map((t, i) => (
-        <P key={i} g={G.cone(t.s * 0.55, t.s * 2.2, 6)} c={mix(t.c)} position={[t.x, -2 + t.s * 1.0, t.z]} o={false} />
+        <group key={i} position={[t.x, -2, t.z]}>
+          <P g={G.cyl(0.25 * t.s * 0.3, 0.35 * t.s * 0.3, t.s * 0.7, 6)} c="#4a3524" position={[0, t.s * 0.35, 0]} o={false} />
+          <P g={G.cone(t.s * 0.62, t.s * 1.5, 7)} c={mix(t.c)} position={[0, t.s * 1.1, 0]} o={false} />
+          <P g={G.cone(t.s * 0.48, t.s * 1.2, 7)} c={mix(t.c)} position={[0, t.s * 1.8, 0]} o={false} />
+          <P g={G.cone(t.s * 0.32, t.s * 0.9, 7)} c={mix("#3f6a45")} position={[0, t.s * 2.4, 0]} o={false} />
+        </group>
+      ))}
+      {/* pohon daun lebar sebagai selingan warna */}
+      {Array.from({ length: 40 }, (_, i) => {
+        const sg = i % 2 ? 1 : -1; const x = sg * (108 + rng(i + 200) * 90); const z = (rng(i + 240) - 0.5) * 150; const r = 2.4 + rng(i + 280) * 2.2;
+        return (
+          <group key={`d${i}`} position={[x, -2, z]}>
+            <P g={G.cyl(0.35, 0.5, r * 1.1, 6)} c="#5a4028" position={[0, r * 0.55, 0]} o={false} />
+            <P g={G.sph(r, 10, 8)} c={mix(["#7a9a3c", "#c8963c", "#4f8a46", "#a8a040"][i % 4])} position={[0, r * 1.6, 0]} o={false} />
+          </group>
+        );
+      })}
+      {/* batu pantai di tepi air */}
+      {Array.from({ length: 36 }, (_, i) => {
+        const sg = i % 2 ? 1 : -1; const x = sg * (104 + rng(i + 300) * 10); const z = (rng(i + 320) - 0.5) * 120; const r = 1.2 + rng(i + 340) * 2.4;
+        return <P key={`r${i}`} g={G.sph(r, 7, 5)} c={mix(["#7a7a72", "#8a8478", "#68685f"][i % 3])} position={[x, BR.water + 0.8, z]} scale={[1.4, 0.7, 1]} o={false} />;
+      })}
+      {/* rumah kecil di tebing */}
+      {[[-1, 140, 40, "#c8503c"], [-1, 165, -30, "#d6c08a"], [1, 150, 50, "#c8503c"], [1, 178, -45, "#8a6a4a"], [1, 128, -70, "#d6c08a"]].map(([sg, x, z, rc], i) => (
+        <group key={`h${i}`} position={[(sg as number) * (x as number), BR.water + 35, z as number]}>
+          <P g={G.box(7, 4.5, 6)} c={mix("#e8dfc8")} position={[0, 2.25, 0]} o={false} />
+          <P g={G.cone(5.6, 3.2, 4)} c={mix(rc as string)} position={[0, 6.1, 0]} rotation={[0, Math.PI / 4, 0]} o={false} />
+          <P g={G.box(1.2, 2.2, 0.2)} c="#6a4a2c" position={[0, 1.1, 3.05]} o={false} />
+        </group>
+      ))}
+      {/* perahu nelayan & layar di selat */}
+      {[[-55, 70, 0.3, "#c8503c"], [60, -75, -0.5, "#2c4a6a"], [-22, -85, 1.2, "#e8dfc8"], [95, 40, 0.8, "#c8963c"]].map(([x, z, ry, c], i) => (
+        <group key={`b${i}`} position={[x as number, BR.water + 0.4, z as number]} rotation={[0, ry as number, 0]}>
+          <P g={G.box(7, 1.4, 2.4)} c={mix(c as string)} position={[0, 0.5, 0]} o={false} />
+          <P g={G.box(2.4, 1.6, 1.8)} c={mix("#e8dfc8")} position={[-1, 1.8, 0]} o={false} />
+          <P g={G.cyl(0.12, 0.12, 5, 5)} c="#5a4028" position={[1.6, 3.5, 0]} o={false} />
+          <P g={G.box(0.08, 3.4, 2.2)} c="#f2ece0" position={[1.6, 3.6, 0.1]} o={false} />
+        </group>
+      ))}
+      {/* dermaga kayu kecil */}
+      <P g={G.box(18, 0.5, 3)} c="#6a4a2c" position={[-124, BR.water + 3, 52]} o={false} />
+      {[-130, -124, -118].map((x) => <P key={x} g={G.cyl(0.3, 0.3, 5, 6)} c="#4a3524" position={[x, BR.water + 1, 52]} o={false} />)}
+      {/* bukit jauh berlapis kabut */}
+      {[[-380, -330, 70, "#5a7684"], [-140, -420, 85, "#668290"], [180, -410, 75, "#5a7684"], [420, -320, 65, "#668290"], [-430, 200, 60, "#668290"], [450, 190, 62, "#5a7684"]].map(([x, z, h, c], i) => (
+        <P key={`m${i}`} g={G.cone(130, h as number, 6)} c={c as string} position={[x as number, BR.water + (h as number) / 2 - 4, z as number]} scale={[1.8, 1, 1.2]} o={false} />
       ))}
     </group>
   );

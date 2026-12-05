@@ -64,7 +64,7 @@ const MOOD = (f: number): { dark: number; sunInt: number; fog: string; fogN: num
   if (f < SC.s06_kacau.from) return { dark: 0.35, sunInt: 1.7, fog: "#aab6ba", fogN: 70, fogF: 330, wind: 0.9, rain: 0 };
   if (f < SC.s07_ayunan.from) return { dark: 0.7, sunInt: 1.0, fog: "#7f8c92", fogN: 50, fogF: 240, wind: 1.1, rain: 0.9 };
   if (f < SC.s08_makro.from) return { dark: 0.0, sunInt: 2.8, fog: "#dfe9f0", fogN: 120, fogF: 520, wind: 0.2, rain: 0 };
-  if (f < SC.s10_topi.from) return { dark: 0.6, sunInt: 1.2, fog: "#8b979d", fogN: 55, fogF: 260, wind: 1.1, rain: 0.7 };
+  if (f < SC.s10_topi.from) return { dark: 0.6, sunInt: 1.2, fog: "#74848b", fogN: 60, fogF: 520, wind: 1.1, rain: 0.7 };
   return { dark: 0.0, sunInt: 2.8, fog: "#dfe9f0", fogN: 120, fogF: 520, wind: 0.2, rain: 0 };
 };
 
@@ -97,19 +97,70 @@ const Office: React.FC<{ f: number; sec: number }> = ({ f, sec }) => {
 
 /* ------------------------------------------------------------------ taman ayunan cerah */
 const Park: React.FC<{ f: number; sec: number }> = ({ f }) => {
-  const trees = useMemo(() => Array.from({ length: 18 }, (_, i) => ({ x: -16 + (i % 6) * 6.4 + Math.sin(i * 3.1) * 1.4, z: -12 - Math.floor(i / 6) * 4.2, s: 2.4 + ((i * 7) % 5) * 0.4 })), []);
+  const t = f / TACOMA_FPS;
+  const trees = useMemo(() => Array.from({ length: 46 }, (_, i) => ({ x: -34 + (i % 12) * 6.2 + Math.sin(i * 3.1) * 1.6, z: -10 - Math.floor(i / 12) * 4.6 - Math.abs(Math.sin(i * 1.7)) * 2, s: 2.2 + ((i * 7) % 5) * 0.5 })), []);
+  const flowers = useMemo(() => Array.from({ length: 70 }, (_, i) => ({ x: -16 + ((i * 37) % 100) * 0.32, z: -9 + ((i * 53) % 100) * 0.1 - 0.2, c: ["#f0d040", "#e86a8a", "#f4f0e8", "#c070d8", "#f08a3c"][i % 5] })), []);
+  const butterflies = [0, 1, 2, 3, 4];
   return (
     <group position={K}>
-      <mesh position={[0, -0.6, -4]} receiveShadow><boxGeometry args={[70, 1.2, 40]} /><meshStandardMaterial color="#7ea866" roughness={0.95} /></mesh>
-      {trees.map((t, i) => (
-        <group key={i} position={[t.x, 0, t.z]}>
-          <P g={G.cyl(0.25, 0.32, t.s * 0.8, 8)} c="#6a4a2c" position={[0, t.s * 0.4, 0]} o={1} />
-          <P g={G.sph(t.s * 0.75, 14, 10)} c={i % 2 ? "#4f9a4a" : "#5aa84e"} position={[0, t.s * 1.25, 0]} o={1.2} />
+      <mesh position={[0, -0.6, -4]} receiveShadow><boxGeometry args={[110, 1.2, 50]} /><meshStandardMaterial color="#7ea866" roughness={0.95} /></mesh>
+      {/* jalan setapak */}
+      <mesh position={[0, -0.01, 3.2]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[60, 2.4]} /><meshStandardMaterial color="#d8c8a0" roughness={1} /></mesh>
+      {/* bukit hijau berlapis + langit jauh */}
+      {[[-40, -24, 12, "#6fa05a"], [-5, -30, 16, "#5f9250"], [34, -26, 13, "#7aaa62"], [60, -20, 9, "#6fa05a"], [-62, -18, 9, "#7aaa62"]].map(([x, z, h, c], i) => (
+        <P key={`hl${i}`} g={G.sph(1, 16, 10)} c={c as string} position={[x as number, -1, z as number]} scale={[22, h as number, 14]} o={false} />
+      ))}
+      {trees.map((tr, i) => (
+        <group key={i} position={[tr.x, 0, tr.z]}>
+          <P g={G.cyl(0.25, 0.32, tr.s * 0.8, 8)} c="#6a4a2c" position={[0, tr.s * 0.4, 0]} o={1} />
+          <P g={G.sph(tr.s * 0.75, 14, 10)} c={["#4f9a4a", "#5aa84e", "#6cb04a", "#3f8a44"][i % 4]} position={[0, tr.s * 1.25, 0]} o={1.2} />
+          <P g={G.sph(tr.s * 0.5, 12, 8)} c={["#5aa84e", "#7cc058", "#4f9a4a"][i % 3]} position={[tr.s * 0.4, tr.s * 1.6, 0.3]} o={1.2} />
+          {i % 5 === 0 && <P g={G.sph(0.18, 8, 6)} c="#e84a3c" position={[tr.s * 0.5, tr.s * 1.3, tr.s * 0.5]} o={1} />}
         </group>
       ))}
+      {/* semak & bunga */}
+      {[-14, -9.5, -6, 7, 10.5, 13.5, 16].map((x, i) => <P key={`s${i}`} g={G.sph(0.9 + (i % 3) * 0.25, 10, 8)} c={["#3f8a44", "#4f9a4a", "#5aa84e"][i % 3]} position={[x, 0.55, -3.6 + (i % 2) * -1.2]} scale={[1.3, 0.8, 1]} o={1} />)}
+      {flowers.map((fl, i) => (
+        <group key={`f${i}`} position={[fl.x, 0, fl.z]}>
+          <P g={G.cyl(0.02, 0.02, 0.32, 4)} c="#3f8a44" position={[0, 0.16, 0]} o={false} />
+          <P g={G.sph(0.11, 6, 5)} c={fl.c} position={[0, 0.34, 0]} o={false} />
+        </group>
+      ))}
+      {/* pagar kayu rendah di belakang */}
+      {Array.from({ length: 24 }, (_, i) => <Box key={`fn${i}`} s={[0.12, 0.9, 0.12]} c="#c8b48a" p={[-20 + i * 1.7, 0.45, -6.8]} />)}
+      <Box s={[40, 0.1, 0.08]} c="#c8b48a" p={[0, 0.75, -6.8]} /><Box s={[40, 0.1, 0.08]} c="#c8b48a" p={[0, 0.4, -6.8]} />
+      {/* bangku */}
       <Box s={[2.2, 0.12, 0.6]} c="#8a5a32" p={[-3.6, 0.55, 0.6]} />
       <Box s={[2.2, 0.7, 0.1]} c="#8a5a32" p={[-3.6, 0.95, 0.3]} />
       {[-4.5, -2.7].map((x) => <Box key={x} s={[0.1, 0.55, 0.5]} c="#4a4a48" p={[x, 0.27, 0.6]} />)}
+      {/* tikar piknik + keranjang */}
+      <Box s={[2.2, 0.04, 1.6]} c="#d8504a" p={[-9.5, 0.03, 1.8]} /><Box s={[1.0, 0.04, 0.8]} c="#f4f0e8" p={[-9.9, 0.06, 1.7]} />
+      <Box s={[0.6, 0.38, 0.45]} c="#b08040" p={[-8.8, 0.22, 1.9]} />
+      {/* kolam kecil + bebek */}
+      <mesh position={[11, 0.02, 1.2]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[2.8, 28]} /><meshStandardMaterial color="#7fb8c8" roughness={0.15} metalness={0.2} /></mesh>
+      <P g={G.sph(0.3, 8, 6)} c="#f4f0e8" position={[10.4 + Math.sin(t) * 0.5, 0.2, 1.4]} scale={[1.4, 0.8, 1]} o={false} />
+      <P g={G.sph(0.18, 8, 6)} c="#f0d040" position={[10.8 + Math.sin(t) * 0.5, 0.38, 1.4]} o={false} />
+      {/* balon warna-warni melayang */}
+      {[[-12, 5.6, -5, "#e8503c"], [-11.2, 6.2, -5.2, "#f0d040"], [-12.8, 5.2, -4.8, "#4a8ae8"]].map(([x, y, z, c], i) => (
+        <group key={`bl${i}`} position={[x as number + Math.sin(t * 0.8 + i) * 0.2, y as number + Math.sin(t * 1.1 + i * 2) * 0.15, z as number]}>
+          <P g={G.sph(0.42, 10, 8)} c={c as string} position={[0, 0, 0]} scale={[1, 1.2, 1]} o={false} />
+          <Box s={[0.01, 2.2, 0.01]} c="#555" p={[0, -1.3, 0]} />
+        </group>
+      ))}
+      {/* kupu-kupu */}
+      {butterflies.map((i) => (
+        <group key={`bf${i}`} position={[-6 + i * 3.2 + Math.sin(t * 1.3 + i) * 1.4, 1.5 + Math.sin(t * 2 + i * 1.7) * 0.5, -1.5 + Math.cos(t * 0.9 + i) * 1.2]}>
+          <P g={G.box(0.14, 0.01, 0.1)} c={["#f0a030", "#e86a8a", "#f4f0e8"][i % 3]} position={[0, 0, 0.1]} rotation={[Math.sin(t * 22 + i) * 0.8, 0, 0]} o={false} />
+          <P g={G.box(0.14, 0.01, 0.1)} c={["#f0a030", "#e86a8a", "#f4f0e8"][i % 3]} position={[0, 0, -0.1]} rotation={[-Math.sin(t * 22 + i) * 0.8, 0, 0]} o={false} />
+        </group>
+      ))}
+      {/* rumah di kejauhan */}
+      {[[-30, -16], [26, -18], [44, -14]].map(([x, z], i) => (
+        <group key={`hs${i}`} position={[x, 0, z]}>
+          <P g={G.box(5, 3.2, 4)} c="#efe4cc" position={[0, 1.6, 0]} o={false} />
+          <P g={G.cone(4.2, 2.4, 4)} c={["#c8503c", "#8a5a3c", "#b0503c"][i]} position={[0, 4.4, 0]} rotation={[0, Math.PI / 4, 0]} o={false} />
+        </group>
+      ))}
     </group>
   );
 };
