@@ -5,6 +5,7 @@ import React from "react";
 import { Composition } from "remotion";
 import { Watermark } from "./engine";
 import { Tacoma, PratinjauTacoma, TACOMA_PICKS, TACOMA_FPS, TACOMA_FRAMES } from "./videos/tacoma";
+import { PratinjauLatarSawah, LATAR_PICKS } from "./videos/sawah-tikus/latar";
 import { SheetPemeranSawah, SheetPropertiSawah } from "./videos/sawah-tikus/sheets";
 import { SheetPemeranTacoma, SheetPropertiTacoma, SheetGerakTacoma } from "./videos/tacoma/sheets";
 import { OmbakLiar, OMBAK_FPS, OMBAK_FRAMES } from "./videos/ombak-liar";
@@ -83,6 +84,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="PratinjauTacoma" component={PratinjauTacoma} durationInFrames={TACOMA_PICKS.length} fps={TACOMA_FPS} width={1080} height={1920} />
       <Composition id="SheetPemeranTacoma" component={SheetPemeranTacoma} durationInFrames={1} fps={60} width={2400} height={1620} />
       <Composition id="SheetPropertiTacoma" component={SheetPropertiTacoma} durationInFrames={1} fps={60} width={2400} height={1600} />
+      <Composition id="PratinjauLatarSawah" component={PratinjauLatarSawah} durationInFrames={LATAR_PICKS} fps={60} width={1080} height={1920} />
       <Composition id="SheetPemeranSawah" component={SheetPemeranSawah} durationInFrames={1} fps={60} width={2400} height={1000} />
       <Composition id="SheetPropertiSawah" component={SheetPropertiSawah} durationInFrames={1} fps={60} width={2400} height={1400} />
       <Composition id="SheetGerakTacoma" component={SheetGerakTacoma} durationInFrames={1} fps={60} width={2400} height={2200} />
