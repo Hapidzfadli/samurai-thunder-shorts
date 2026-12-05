@@ -37,7 +37,7 @@ export type RetroParams = {
   pantsFrac?: number;
   hair?: "cap" | "bun" | "bob" | "side" | "bald" | "flat";
   hairColor?: string;
-  hat?: "none" | "bowler" | "police";
+  hat?: "none" | "bowler" | "fedora" | "police" | "cap";
   hatColor?: string;
   glasses?: "none" | "round";
   mustache?: boolean;
@@ -570,6 +570,23 @@ const drawHat = (
     paint(c, dome, col, [cx - R * 0.8, cy - R * 1.4, cx + R * 0.8, cy - R * 0.6], light, { cel: 0.3 });
     c.save(); c.clip(dome); c.fillStyle = dark(col, 0.45); c.fillRect(cx - R, cy - R * 0.84, R * 2, R * 0.16); c.restore();
     ink(c, dome, 11);
+  } else if (hat === "fedora") {
+    // Fedora: kubah trapesium tinggi dengan lekuk cubitan di puncak, pita gelap, pinggiran lebar melengkung
+    const offX = mode === "side" ? -R * 0.04 : 0;
+    const crown = new Path2D();
+    crown.moveTo(cx + offX - R * 0.7, cy - R * 0.6);
+    crown.lineTo(cx + offX - R * 0.6, cy - R * 1.28);
+    crown.quadraticCurveTo(cx + offX - R * 0.3, cy - R * 1.4, cx + offX, cy - R * 1.2);
+    crown.quadraticCurveTo(cx + offX + R * 0.3, cy - R * 1.4, cx + offX + R * 0.6, cy - R * 1.28);
+    crown.lineTo(cx + offX + R * 0.7, cy - R * 0.6);
+    crown.closePath();
+    const brim = new Path2D();
+    brim.ellipse(cx + offX, cy - R * 0.6, R * (mode === "side" ? 1.22 : 1.18), R * 0.17, mode === "side" ? 0.06 : -0.04, 0, Math.PI * 2);
+    paint(c, brim, col, [cx - R * 1.2, cy - R * 0.78, cx + R * 1.2, cy - R * 0.44], light, { cel: 0.3 }); ink(c, brim, 11);
+    paint(c, crown, col, [cx - R * 0.7, cy - R * 1.4, cx + R * 0.7, cy - R * 0.6], light, { cel: 0.3 });
+    c.save(); c.clip(crown); c.fillStyle = dark(col, 0.6); c.fillRect(cx - R, cy - R * 0.86, R * 2, R * 0.2); c.restore();
+    c.beginPath(); c.moveTo(cx + offX, cy - R * 1.2); c.lineTo(cx + offX, cy - R * 1.0); c.strokeStyle = dark(col, 0.45); c.lineWidth = 5; c.stroke();
+    ink(c, crown, 11);
   } else if (hat === "police") {
     const crown = new Path2D();
     crown.moveTo(cx - R * 0.9, cy - R * 0.5);
@@ -597,6 +614,27 @@ const drawHat = (
       const visor = new Path2D(); visor.ellipse(cx + turnShift * 0.6, cy - R * 0.5, R * 0.8, R * 0.12, 0, 0, Math.PI); c.fillStyle = INK; c.fill(visor);
       c.fillStyle = "#e8c050"; c.beginPath(); c.arc(cx + turnShift, cy - R * 0.78, 13, 0, 7); c.fill(); c.strokeStyle = INK; c.lineWidth = 4; c.stroke();
     }
+  } else if (hat === "cap") {
+    // Topi pekerja (flat cap/baret): kubah rendah lebar + tombol di puncak + visor pendek
+    const crown = new Path2D();
+    crown.moveTo(cx - R * 0.86, cy - R * 0.5);
+    crown.bezierCurveTo(cx - R * 1.0, cy - R * 1.12, cx + R * 1.0, cy - R * 1.12, cx + R * 0.86, cy - R * 0.5);
+    crown.closePath();
+    paint(c, crown, col, [cx - R, cy - R * 1.1, cx + R, cy - R * 0.5], light, { cel: 0.3 }); ink(c, crown, 11);
+    c.save(); c.clip(crown); c.fillStyle = dark(col, 0.5); c.fillRect(cx - R, cy - R * 0.62, R * 2, R * 0.12); c.restore();
+    if (mode === "side") {
+      const visor = new Path2D();
+      visor.moveTo(cx + R * 0.4, cy - R * 0.52);
+      visor.quadraticCurveTo(cx + R * 1.1, cy - R * 0.5, cx + R * 1.04, cy - R * 0.38);
+      visor.quadraticCurveTo(cx + R * 0.7, cy - R * 0.4, cx + R * 0.3, cy - R * 0.46);
+      visor.closePath();
+      paint(c, visor, col, [cx, cy - R * 0.6, cx + R * 1.1, cy - R * 0.36], light, { cel: 0.3 }); ink(c, visor, 9);
+    } else if (mode === "front") {
+      const turnShift = (p.turn ?? 0) * R * 0.22;
+      const visor = new Path2D(); visor.ellipse(cx + turnShift * 0.6, cy - R * 0.5, R * 0.62, R * 0.1, 0, 0, Math.PI);
+      paint(c, visor, col, [cx - R * 0.7, cy - R * 0.6, cx + R * 0.7, cy - R * 0.4], light, { cel: 0.3 }); ink(c, visor, 9);
+    }
+    if (mode !== "back") { c.fillStyle = dark(col, 0.55); c.beginPath(); c.arc(cx + (mode === "side" ? -R * 0.04 : 0), cy - R * 1.02, 9, 0, 7); c.fill(); c.strokeStyle = INK; c.lineWidth = 3.5; c.stroke(); }
   }
 };
 
