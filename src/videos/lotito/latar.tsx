@@ -12,7 +12,8 @@ import { CinePost, Box, P, G, OutlineCtx, Tex, label } from "../../engine";
 import type { Vec3 } from "../../engine";
 import { RetroSky } from "../../style";
 import { RetroCard, CARD } from "../../characters";
-import { MICHEL, DOKTER, TUKANG } from "./cast";
+import { MICHEL, DOKTER, TUKANG, PENONTON_A, PENONTON_B } from "./cast";
+import { Kit, KitProvider } from "./kit";
 import { Cessna, Troli, Televisi, Ranjang, LampuGantung, Komputer, BotolMinyak, Gelas, Plakat, GunungNasi, Sendok, MejaPeriksa, GarpuRaksasa, Sepeda } from "./props";
 
 export type SetId = "panggung" | "periksa" | "dapur" | "hangar";
@@ -27,10 +28,16 @@ const LT: Record<SetId, Lt> = {
   hangar: { bg: "#8a8478", fog: "#b8ae98", fogN: 36, fogF: 120, hemiSky: "#e8dcc0", hemiGround: "#5a5448", hemiI: 0.9, sun: "#ffd890", sunI: 2.8, sunPos: [10, 10, 14], rim: "#9fbce8", rimI: 0.8, bounce: "#c8a060", exposure: 1.05, bloom: 0.45 },
 };
 
-const Room: React.FC<{ w?: number; d?: number; h?: number; floor: string; wall: string; trim?: string; open?: boolean }> = ({ w = 22, d = 16, h = 9, floor, wall, trim = "#00000000" }) => (
+const Room: React.FC<{ w?: number; d?: number; h?: number; floor: string; wall: string; trim?: string; gap?: number }> = ({ w = 22, d = 16, h = 9, floor, wall, trim = "#00000000", gap = 0 }) => (
   <group>
     <Box s={[w, 0.4, d]} c={floor} p={[0, -0.2, -d / 2 + 5]} o={false} />
-    <Box s={[w, h, 0.4]} c={wall} p={[0, h / 2, -d + 5]} o={false} />
+    {gap === 0 ? <Box s={[w, h, 0.4]} c={wall} p={[0, h / 2, -d + 5]} o={false} /> : (
+      <group>
+        <Box s={[(w - gap) / 2, h, 0.4]} c={wall} p={[-(w + gap) / 4, h / 2, -d + 5]} o={false} />
+        <Box s={[(w - gap) / 2, h, 0.4]} c={wall} p={[(w + gap) / 4, h / 2, -d + 5]} o={false} />
+        <Box s={[gap, h - 8, 0.4]} c={wall} p={[0, 8 + (h - 8) / 2, -d + 5]} o={false} />
+      </group>
+    )}
     <Box s={[0.4, h, d]} c={wall} p={[-w / 2, h / 2, -d / 2 + 5]} o={false} />
     <Box s={[0.4, h, d]} c={wall} p={[w / 2, h / 2, -d / 2 + 5]} o={false} />
     {trim !== "#00000000" && <Box s={[w, 0.5, 0.2]} c={trim} p={[0, 0.25, -d + 5.3]} o={false} />}
@@ -51,6 +58,12 @@ const Panggung: React.FC<{ f: number }> = ({ f }) => (
     <Box s={[7.5, 0.18, 1.5]} c="#f4efe0" p={[0, 1.55, -4.2]} o={false} />
     {[-3.4, 3.4].map((x) => <Box key={x} s={[0.2, 1.4, 1.3]} c="#7a5230" p={[x, 0.85, -4.2]} o={false} />)}
     <Box s={[7.4, 0.5, 0.06]} c="#c8453a" p={[0, 1.3, -3.44]} o={false} />
+    {[-8.5, 8.5].map((x, k) => <Kit key={`pl${k}`} n={k ? "Plant_7_Big" : "Plant_1_Big"} p={[x, 0.4, -4]} s={1.8} r={k} />)}
+    {[-6.5, 6.5].map((x, k) => <Kit key={`bs${k}`} n="Bush_Common_Flowers" p={[x, 0.4, 0.2]} s={1.1} r={k} />)}
+    {/* bangku penonton + penonton */}
+    {[-4.5, -1.5, 1.5, 4.5].map((x, k) => <group key={`bk${k}`}><Box s={[2.2, 0.3, 0.8]} c="#7a4a2a" p={[x, 0.55, 6.2]} o={false} /><Box s={[2.2, 0.9, 0.12]} c="#7a4a2a" p={[x, 1.0, 6.6]} o={false} /></group>)}
+    <RetroCard p={{ ...PENONTON_A, expr: "kaget" }} position={[-4.4, 0.7, 6.0]} height={1.5} card={CARD_PBR} />
+    <RetroCard p={{ ...PENONTON_B, expr: "senang" }} position={[1.6, 0.7, 6.0]} height={1.5} card={CARD_PBR} />
     <GarpuRaksasa p={[-2.8, 1.64, -4.0]} r={[0, 0.3, -1.45]} s={0.55} />
     {/* lampu sorot */}
     <spotLight position={[0, 12, 6]} angle={0.5} penumbra={0.7} intensity={260} color="#ffd8a0" distance={40} castShadow target-position={[0, 0, -1]} />
@@ -75,6 +88,11 @@ const Periksa: React.FC<{ f: number }> = ({ f }) => (
     <P g={G.sph(0.8, 14, 10)} c="#e08a8a" position={[2, 5.2, -10.6]} scale={[1.2, 1.5, 0.2]} />
     <MejaPeriksa p={[0, 0, -4]} r={[0, 0.0, 0]} s={1.5} />
     <Box s={[7, 0.1, 0.9]} c="#a8b0b4" p={[7.6, 3.2, -10.2]} o={false} />
+    <Kit n="Plant_1_Big" p={[-8.5, 0, -8.5]} s={2.2} r={1} />
+    <Kit n="Fern_1" p={[8.8, 0, -7]} s={2.4} r={2} />
+    {Array.from({ length: 5 }, (_, i) => <Kit key={`o${i}`} n={["CommonTree_1", "CommonTree_2", "Bush_Common", "CommonTree_3", "Bush_Common_Flowers"][i]} p={[-11 + i * 1.8, -1, -14.5]} s={2.4} r={i} />)}
+    <Box s={[1.6, 2.4, 0.5]} c="#f2f2ee" p={[-9.2, 1.2, -9.4]} o={false} />
+    <Box s={[0.5, 1.4, 0.4]} c="#7fb39a" p={[8.4, 0.7, -9.5]} o={false} />
     <pointLight position={[0, 8, -2]} intensity={60} distance={30} color="#f0fff8" />
   </group>
 );
@@ -94,6 +112,10 @@ const Dapur: React.FC<{ f: number }> = ({ f }) => {
       <Box s={[0.5, 4, 0.2]} c="#ffc8d8" p={[-2, 5, -10.6]} o={false} />
       <GunungNasi p={[0, 0.6, -3]} s={1.15} />
       <Sendok p={[2.8, 0.1, -2]} r={[0, 0.2, 0.5]} s={1.25} />
+      <Kit n="Plant_7_Big" p={[8.4, 0, -8.2]} s={2.0} r={2} />
+      <Kit n="Fern_1" p={[-8.6, 0, -7]} s={2.2} r={1} />
+      {Array.from({ length: 4 }, (_, i) => <Kit key={`o${i}`} n={["CommonTree_2", "Bush_Common_Flowers", "CommonTree_4", "Bush_Common"][i]} p={[-7.4 + i * 1.5, -1, -13.6]} s={2.0} r={i} />)}
+      {[-7, -5, 4, 6.5].map((x, i) => <group key={`j${i}`}><P g={G.cyl(0.28, 0.28, 0.6, 12)} c={["#e8a8b8", "#a8d8e8", "#f6d27a", "#c8e0a0"][i]} position={[x, 2.2, -9.4]} /><Box s={[0.1, 0.1, 0.1]} c="#ffffff" p={[x, 2.55, -9.4]} o={false} /></group>)}
       {/* uap */}
       {Array.from({ length: 7 }, (_, i) => <mesh key={i} position={[Math.sin(t * 1.3 + i) * 0.7, 3.8 + ((t * 0.9 + i * 0.4) % 2.4), -3 + Math.cos(t + i) * 0.5]}><sphereGeometry args={[0.35 + i * 0.03, 10, 8]} /><meshBasicMaterial color="#ffffff" transparent opacity={0.28 * (1 - ((t * 0.9 + i * 0.4) % 2.4) / 2.4)} depthWrite={false} toneMapped={false} /></mesh>)}
     </group>
@@ -103,12 +125,15 @@ const Dapur: React.FC<{ f: number }> = ({ f }) => {
 /* ---------------- HANGAR ---------------- */
 const Hangar: React.FC<{ f: number; cut: number }> = ({ f, cut }) => (
   <group>
-    <Room w={26} d={22} h={11} floor="#8a8478" wall="#a09886" />
-    {/* pintu besar terbuka -> langit */}
-    <Box s={[10, 8, 0.2]} c="#f4e2b0" p={[0, 4, -16.7]} o={false} />
+    <Room w={26} d={22} h={11} floor="#8a8478" wall="#a09886" gap={10} />
     <Box s={[1.2, 9, 0.7]} c="#5a5448" p={[-5.6, 4.5, -16.4]} o={false} />
     <Box s={[1.2, 9, 0.7]} c="#5a5448" p={[5.6, 4.5, -16.4]} o={false} />
-    <Box s={[12, 1.0, 0.7]} c="#5a5448" p={[0, 9, -16.4]} o={false} />
+    <Box s={[12, 1.0, 0.7]} c="#5a5448" p={[0, 8.5, -16.4]} o={false} />
+    {/* padang di luar pintu: tanah + pohon + rumput + batu (kit CC0) */}
+    <Box s={[140, 0.4, 120]} c="#86a844" p={[0, -0.25, -82]} o={false} />
+    {Array.from({ length: 14 }, (_, i) => <Kit key={`t${i}`} n={`CommonTree_${(i % 4) + 1}`} p={[-30 + i * 4.6 + ((i * 7) % 3), 0, -30 - ((i * 5) % 9)]} s={2.6 + (i % 3) * 0.5} r={i * 1.3} sway={0.01} f={f} />)}
+    {Array.from({ length: 22 }, (_, i) => <Kit key={`g${i}`} n={["Grass_Common_Tall", "Grass_Wispy_Tall", "Clover_1", "Flower_3_Group", "Bush_Common"][i % 5]} p={[-5 + (i % 11) * 1.0, 0, -17.8 - Math.floor(i / 11) * 1.5]} s={1.4 + (i % 3) * 0.3} r={i} sway={0.05} f={f} />)}
+    {[-4.4, 4.6].map((x, k) => <Kit key={`r${k}`} n={`Rock_Medium_${k + 1}`} p={[x, 0, -18.6]} s={0.8} r={k * 2} />)}
     {/* kasau atap */}
     {[-8, -2.7, 2.7, 8].map((x) => <Box key={x} s={[0.5, 0.5, 22]} c="#6a6458" p={[x, 10.6, -6]} o={false} />)}
     {/* marka lantai */}
@@ -127,6 +152,7 @@ export const LatarLotito: React.FC<{ set: SetId; f: number; cam: Cam; cut?: numb
   const l = LT[set], o = SET_ORIGIN[set];
   return (
     <OutlineCtx.Provider value={false}>
+      <KitProvider>
       <Rig cam={cam} />
       <color attach="background" args={[l.bg]} />
       <fog attach="fog" args={[l.fog, l.fogN, l.fogF]} />
@@ -142,6 +168,7 @@ export const LatarLotito: React.FC<{ set: SetId; f: number; cam: Cam; cut?: numb
         {children}
       </group>
       <CinePost look={{ exposure: l.exposure, env: 0.3, ao: 1.2, aoRadius: 1.1, bloom: l.bloom, ink: { strength: 0, contrast: 1.05, saturation: 1.1 }, dof: { focus: cam.look, range: focusRange, blur } }} />
+      </KitProvider>
     </OutlineCtx.Provider>
   );
 };
@@ -152,11 +179,11 @@ type Shot = { set: SetId; name: string; cam: Cam; range: number; blur: number; c
 const SHOTS: Shot[] = [
   { set: "panggung", name: "Panggung: Michel besar (hook)", cam: { pos: [0.3, 1.7, 3.8], look: [0, 1.4, -1], fov: 38, roll: 0 }, range: 6, blur: 3.2,
     node: <><RetroCard p={{ ...MICHEL, expr: "senang", mouthOpen: 0.5 }} position={[0, 0.4, -1]} height={2.3} card={CARD_PBR} /><Cessna p={[3.2, 0.4, -4.5]} r={[0, 0.9, 0]} s={0.6} cut={0.3} /></> },
-  { set: "panggung", name: "Panggung: lebar + tumpukan benda", cam: { pos: [-3.5, 2.8, 8.5], look: [0, 1.6, -2], fov: 48, roll: 0 }, range: 14, blur: 2.4,
+  { set: "panggung", name: "Panggung: lebar + tumpukan benda", cam: { pos: [-2, 3.4, 11], look: [0, 1.6, -3], fov: 56, roll: 0 }, range: 20, blur: 1.8,
     node: <><RetroCard p={MICHEL} position={[0.2, 0.4, -0.6]} height={2.3} card={CARD_PBR} /><Troli p={[-4, 0.4, -1.5]} r={[0, 0.5, 0]} s={1.3} /><Televisi p={[-5.5, 0.4, 0.5]} s={1.3} /><Ranjang p={[4.5, 0.4, -1.5]} r={[0, -0.4, 0]} s={1.2} /><Komputer p={[-2.6, 0.4, -3.4]} s={1.2} /><Sepeda p={[3.4, 0.4, 1.0]} r={[0, -0.7, 0]} s={1.5} /><LampuGantung p={[-6.5, 3, -2]} s={1.1} /></> },
   { set: "periksa", name: "Ruang periksa: dokter + Michel", cam: { pos: [0.2, 2.0, 2.6], look: [0.2, 1.8, -3], fov: 46, roll: 0 }, range: 8, blur: 3.0,
     node: <><RetroCard p={{ ...MICHEL, expr: "datar" }} position={[-0.5, 1.55, -4]} height={2.1} card={CARD_PBR} /><RetroCard p={{ ...DOKTER, expr: "kaget" }} position={[0.8, 0.05, -1.2]} height={2.2} card={CARD_PBR} /></> },
-  { set: "dapur", name: "Dapur terang: gunung nasi", cam: { pos: [0, 2.6, 8], look: [0, 1.8, -3], fov: 46, roll: 0 }, range: 12, blur: 2.6 },
+  { set: "dapur", name: "Dapur terang: gunung nasi", cam: { pos: [1.5, 3.0, 12.5], look: [0, 2.0, -4], fov: 56, roll: 0 }, range: 20, blur: 1.8 },
   { set: "hangar", name: "Hangar: pesawat utuh + tukang", cam: { pos: [-5, 3.0, 9], look: [0, 1.8, -6], fov: 50, roll: 0 }, range: 14, blur: 2.2,
     node: <><RetroCard p={{ ...TUKANG, expr: "datar" }} position={[2.2, 0.05, -2.2]} height={2.2} card={CARD_PBR} /><BotolMinyak p={[-2.2, 0, 0]} s={1.3} /><Gelas p={[-1.4, 0, 0]} s={1.1} /></> },
   { set: "hangar", name: "Hangar: tinggal rangka + plakat", cam: { pos: [1.5, 2.4, 7], look: [0, 1.6, -5], fov: 46, roll: 0 }, range: 12, blur: 2.8, cut: 0.95,
