@@ -1,0 +1,49 @@
+{
+  "beruang": {
+    "judul": "Beruang hitam low-poly",
+    "pembuat": "buatan sendiri (prosedural, blender/roy-sullivan/siapkan_aset.py)",
+    "lisensi": "-"
+  },
+  "truk": {
+    "judul": "Truck (Car Kit)",
+    "pembuat": "Kenney",
+    "lisensi": "cc_zero",
+    "sumber": "public/models/kit/kenney/car-kit/truck.glb, diwarnai ulang di blender/roy-sullivan/siapkan_aset.py"
+  },
+  "rumah": {
+    "judul": "Forest Cabin",
+    "pembuat": "3dquads blender",
+    "lisensi": "cc_zero",
+    "assetBaseId": "a1b23c3e-5e04-4ee5-8dc5-ce4016d0e90a",
+    "sumber": "Blendkit (BlenderKit), diubah di blender/roy-sullivan/siapkan_aset.py"
+  },
+  "tiang-trafo": {
+    "judul": "Tiang listrik kayu + trafo",
+    "pembuat": "buatan sendiri (prosedural, blender/roy-sullivan/siapkan_aset.py)",
+    "lisensi": "-"
+  },
+  "kaleng": {
+    "judul": "Watering Can Metal 01",
+    "pembuat": "Poly Haven ",
+    "lisensi": "cc_zero",
+    "assetBaseId": "1cecf8ac-8b4a-4a1b-95d2-e6e6c3bcd536",
+    "sumber": "Blendkit (BlenderKit), diubah di blender/roy-sullivan/siapkan_aset.py"
+  },
+  "pancing": {
+    "judul": "Joran pancing",
+    "pembuat": "buatan sendiri (prosedural, blender/roy-sullivan/siapkan_aset.py)",
+    "lisensi": "-"
+  },
+  "batu": {
+    "judul": "Rock Moss Set 02",
+    "pembuat": "Poly Haven ",
+    "lisensi": "cc_zero",
+    "assetBaseId": "a7094891-62b0-4a55-801e-c9c41f69ac16",
+    "sumber": "Blendkit (BlenderKit), diubah di blender/roy-sullivan/siapkan_aset.py"
+  },
+  "menara": {
+    "judul": "Menara pengawas kebakaran",
+    "pembuat": "buatan sendiri (prosedural)",
+    "lisensi": "-"
+  }
+}
