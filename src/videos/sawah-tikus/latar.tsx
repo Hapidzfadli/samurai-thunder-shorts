@@ -1,0 +1,313 @@
+/* ================================================================== */
+/* LATAR 3D "SAWAH INI DIRAMPOK TIAP MALAM" — toon / cel-shaded        */
+/*  Sawah terasering, gunung berlapis, kelapa, bambu, irigasi, gubuk,  */
+/*  orang-orangan, padi instancing bergoyang. Dua suasana: senja/malam */
+/* ================================================================== */
+import React, { useLayoutEffect, useMemo, useRef } from "react";
+import * as THREE from "three";
+import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { ThreeCanvas } from "@remotion/three";
+import { Rig } from "../../camera";
+import type { Cam } from "../../camera";
+import { CinePost, P, Box, G } from "../../engine";
+import type { Vec3 } from "../../engine";
+import { RetroSky } from "../../style";
+import { BurungHantu, Gubuk, Kentongan, OrangOrangan, Rubuha, Tikus } from "./props";
+
+export type Mood = "senja" | "malam";
+
+type Pal = {
+  sky: "senja" | "malam"; fog: string; fogN: number; fogF: number;
+  sun: string; sunI: number; sunPos: Vec3; rim: string; rimI: number; hemiSky: string; hemiGround: string; hemiI: number; bounce: string;
+  mount: string[]; hill: string; ripe: string; ripe2: string; green: string; green2: string; water: string; dike: string; leaf: string; exposure: number; bloom: number;
+};
+const PAL: Record<Mood, Pal> = {
+  senja: {
+    sky: "senja", fog: "#f0b08c", fogN: 60, fogF: 420,
+    sun: "#ffc07a", sunI: 3.0, sunPos: [-60, 26, -40], rim: "#a8c8ff", rimI: 0.9, hemiSky: "#ffd2b0", hemiGround: "#6f7a4a", hemiI: 0.8, bounce: "#9ab05a",
+    mount: ["#6d6aa8", "#5a5c98", "#8e78a8"], hill: "#5f7a3f", ripe: "#e8b93c", ripe2: "#c98a2a", green: "#8fb83a", green2: "#5f9a34", water: "#f6b79a", dike: "#9a6a3c", leaf: "#3f8a3a", exposure: 1.05, bloom: 0.6,
+  },
+  malam: {
+    sky: "malam", fog: "#2c3c78", fogN: 60, fogF: 380,
+    sun: "#9fb8ff", sunI: 3.2, sunPos: [40, 34, -60], rim: "#7fa6ff", rimI: 1.6, hemiSky: "#5a6cb0", hemiGround: "#2a3a48", hemiI: 1.5, bounce: "#2a4a5a",
+    mount: ["#3a4a8a", "#34427c", "#46467e"], hill: "#2a5a50", ripe: "#c8b266", ripe2: "#a48e50", green: "#58a080", green2: "#3f8068", water: "#6f8ad0", dike: "#3a3040", leaf: "#1f4a3a", exposure: 1.25, bloom: 0.7,
+  },
+};
+
+/* gradient toon 4 tingkat dipakai semua material instancing */
+const GRAD = (() => {
+  const t = new THREE.DataTexture(new Uint8Array([60, 120, 190, 255]), 4, 1, THREE.RedFormat);
+  t.minFilter = THREE.NearestFilter; t.magFilter = THREE.NearestFilter; t.needsUpdate = true;
+  return t;
+})();
+const toonMat = (color: string) => new THREE.MeshToonMaterial({ color, gradientMap: GRAD });
+const rng = (s: number) => () => ((s = (s * 16807) % 2147483647) / 2147483647);
+
+/* ---------------- teras sawah ---------------- */
+const NT = 6;           // jumlah teras
+const TD = 15;          // kedalaman teras
+const terrZ = (i: number) => -i * TD - 4;
+const terrY = (i: number) => i * 1.05;
+const wob = (x: number, i: number) => Math.sin(x * 0.07 + i * 1.7) * 2.2 + Math.sin(x * 0.19 + i) * 0.6;
+const kind = (i: number): "ripe" | "green" | "water" => (["ripe", "green", "ripe", "water", "green", "ripe"] as const)[i % 6];
+
+const Terraces: React.FC<{ pal: Pal; f: number; mood: Mood }> = ({ pal, f, mood }) => {
+  const soil = useMemo(() => {
+    const a: { p: Vec3; s: Vec3; c: string }[] = [];
+    for (let i = 0; i < NT; i++) {
+      const k = kind(i);
+      for (let x = -90; x < 90; x += 1.5) {
+        const zc = terrZ(i) + wob(x, i);
+        a.push({ p: [x, terrY(i) - 0.45, zc], s: [1.52, 0.9, TD], c: k === "water" ? pal.water : pal.hill });
+        a.push({ p: [x, terrY(i) + 0.04, zc + TD / 2 - 0.35], s: [1.52, 0.34, 0.9], c: pal.dike }); // pematang depan
+        // tebing tanah antar teras
+        a.push({ p: [x, terrY(i) - 0.9 - 0.1, zc + TD / 2 + 0.1], s: [1.52, 1.2, 0.5], c: pal.dike });
+      }
+    }
+    return a;
+  }, [pal]);
+  const ref = useRef<THREE.InstancedMesh>(null);
+  useLayoutEffect(() => {
+    const m = ref.current!, d = new THREE.Object3D(), col = new THREE.Color();
+    soil.forEach((s, i) => { d.position.set(...s.p); d.scale.set(...s.s); d.rotation.set(0, 0, 0); d.updateMatrix(); m.setMatrixAt(i, d.matrix); m.setColorAt(i, col.set(s.c)); });
+    m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true;
+  }, [soil]);
+  const mat = useMemo(() => toonMat("#ffffff"), []);
+  const geo = useMemo(() => new THREE.BoxGeometry(1, 1, 1), []);
+  return <instancedMesh ref={ref} args={[geo, mat, soil.length]} castShadow receiveShadow />;
+};
+
+/* padi: tuft cone dengan goyang angin per frame */
+const Rice: React.FC<{ pal: Pal; f: number; mood: Mood }> = ({ pal, f, mood }) => {
+  const clumps = useMemo(() => {
+    const r = rng(11), a: { x: number; y: number; z: number; k: string; h: number; ph: number }[] = [];
+    for (let i = 0; i < NT; i++) {
+      const k = kind(i);
+      if (k === "water") continue;
+      for (let x = -62; x < 62; x += 0.62) {
+        for (let row = 0; row < 24; row++) {
+          const z = terrZ(i) + wob(x, i) - TD / 2 + 1.4 + row * 0.55 + (r() - 0.5) * 0.18;
+          a.push({ x: x + (r() - 0.5) * 0.22 + (row % 2) * 0.31, y: terrY(i), z, k, h: 0.8 + r() * 0.35, ph: r() * 6.28 });
+        }
+      }
+    }
+    return a;
+  }, []);
+  const ref = useRef<THREE.InstancedMesh>(null);
+  const geo = useMemo(() => {
+    const parts: THREE.BufferGeometry[] = [];
+    for (let b = 0; b < 5; b++) {
+      const g = new THREE.ConeGeometry(0.055, 1, 4, 1); g.translate(0, 0.5, 0);
+      const a = (b / 5) * Math.PI * 2;
+      g.rotateZ(Math.cos(a) * 0.28); g.rotateX(Math.sin(a) * 0.28);
+      parts.push(g);
+    }
+    let n = 0; parts.forEach((g) => (n += g.attributes.position.count));
+    const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), idx: number[] = []; let o = 0;
+    parts.forEach((g) => {
+      pos.set(g.attributes.position.array as Float32Array, o * 3); nor.set(g.attributes.normal.array as Float32Array, o * 3);
+      (g.index as THREE.BufferAttribute).array.forEach((v) => idx.push(v + o)); o += g.attributes.position.count;
+    });
+    const m = new THREE.BufferGeometry();
+    m.setAttribute("position", new THREE.BufferAttribute(pos, 3)); m.setAttribute("normal", new THREE.BufferAttribute(nor, 3)); m.setIndex(idx);
+    return m;
+  }, []);
+  const mat = useMemo(() => toonMat("#ffffff"), []);
+  useLayoutEffect(() => {
+    const m = ref.current!, col = new THREE.Color();
+    clumps.forEach((c, i) => {
+      const ripe = c.k === "ripe";
+      m.setColorAt(i, col.set(ripe ? (c.ph > 3.1 ? pal.ripe : pal.ripe2) : (c.ph > 3.1 ? pal.green : pal.green2)));
+    });
+    if (m.instanceColor) m.instanceColor.needsUpdate = true;
+  }, [clumps, pal]);
+  useLayoutEffect(() => {
+    const m = ref.current!, d = new THREE.Object3D(), t = f / 60;
+    clumps.forEach((c, i) => {
+      const w = Math.sin(t * 1.6 + c.x * 0.22 + c.z * 0.12) * 0.14 + Math.sin(t * 3.1 + c.ph) * 0.03;
+      d.position.set(c.x, c.y, c.z);
+      d.rotation.set(0.05 + Math.sin(t * 1.3 + c.z * 0.2) * 0.05, 0, -0.08 - w);
+      d.scale.set(1.15, c.k === "ripe" ? c.h * 1.25 : c.h, 1.15);
+      d.updateMatrix(); m.setMatrixAt(i, d.matrix);
+    });
+    m.instanceMatrix.needsUpdate = true;
+  }, [f, clumps]);
+  return <instancedMesh ref={ref} args={[geo, mat, clumps.length]} castShadow receiveShadow />;
+};
+
+/* ---------------- gunung & bukit berlapis ---------------- */
+const Mountains: React.FC<{ pal: Pal }> = ({ pal }) => (
+  <group>
+    <P g={G.cyl(10, 150, 120, 36)} c={pal.mount[0]} position={[45, 55, -340]} o={false} />
+    <P g={G.cyl(0.1, 12, 6, 24)} c={pal.mount[1]} position={[45, 118, -340]} o={false} />
+    <P g={G.sph(1, 28, 16)} c={pal.mount[1]} position={[-110, 5, -300]} scale={[130, 70, 70]} o={false} />
+    <P g={G.sph(1, 28, 16)} c={pal.mount[2]} position={[170, 0, -280]} scale={[110, 55, 60]} o={false} />
+    <P g={G.sph(1, 28, 16)} c={pal.hill} position={[-40, -8, -210]} scale={[110, 30, 40]} o={false} />
+    <P g={G.sph(1, 28, 16)} c={pal.hill} position={[100, -10, -200]} scale={[90, 28, 36]} o={false} />
+    <P g={G.sph(1, 28, 16)} c={pal.hill} position={[-150, -10, -190]} scale={[100, 30, 36]} o={false} />
+  </group>
+);
+
+/* ---------------- pohon kelapa ---------------- */
+const Kelapa: React.FC<{ p: Vec3; h?: number; lean?: number; f: number; seed?: number; leaf: string }> = ({ p, h = 11, lean = 0.2, f, seed = 0, leaf }) => {
+  const segs = 8;
+  return (
+    <group position={p} rotation={[0, seed, 0]}>
+      {Array.from({ length: segs }, (_, i) => {
+        const u = i / segs, x = Math.sin(u * lean * 2.2) * h * u * 0.5 * (lean * 4);
+        return <P key={i} g={G.cyl(0.38 - u * 0.14, 0.44 - u * 0.14, h / segs + 0.08, 8)} c={i % 2 ? "#8a6a48" : "#7a5a3a"} position={[x, (u + 0.5 / segs) * h, 0]} rotation={[0, 0, -lean * (0.3 + u) * 0.5]} o={1.5} />;
+      })}
+      <group position={[Math.sin(lean * 2.2) * h * 0.5 * lean * 4, h, 0]}>
+        {Array.from({ length: 9 }, (_, i) => {
+          const a = (i / 9) * Math.PI * 2, sway = Math.sin(f / 60 * 1.4 + i + seed) * 0.05;
+          return (
+            <group key={i} rotation={[0, a, 0]}>
+              <group rotation={[0.35 + sway, 0, 0]}>
+                <P g={G.box(0.8, 0.1, 4.6)} c={leaf} position={[0, 0, 2.3]} rotation={[0.35, 0, 0]} o={1.5} />
+                <P g={G.box(0.6, 0.08, 2.4)} c={leaf} position={[0, -1.3, 5.2]} rotation={[0.9, 0, 0]} o={1.5} />
+              </group>
+            </group>
+          );
+        })}
+        {[[-0.25, -0.2, 0.2], [0.25, -0.25, -0.15], [0, -0.3, 0.35]].map((q, i) => <P key={i} g={G.sph(0.3, 10, 8)} c="#7a8a2a" position={q as Vec3} o={1.5} />)}
+      </group>
+    </group>
+  );
+};
+
+const Bambu: React.FC<{ p: Vec3; n?: number; f: number; leaf: string }> = ({ p, n = 9, f, leaf }) => {
+  const r = rng(Math.abs(Math.floor(p[0] * 7 + p[2])) + 3);
+  return (
+    <group position={p}>
+      {Array.from({ length: n }, (_, i) => {
+        const h = 8 + r() * 5, a = r() * 6.28, d = r() * 1.6, bend = 0.06 + r() * 0.08, sw = Math.sin(f / 60 * 1.2 + i) * 0.02;
+        return (
+          <group key={i} position={[Math.cos(a) * d, 0, Math.sin(a) * d]} rotation={[sw, 0, -bend]}>
+            <P g={G.cyl(0.1, 0.13, h, 6)} c="#9aa84a" position={[0, h / 2, 0]} o={1.5} />
+            {[0.3, 0.55, 0.8].map((u) => <P key={u} g={G.cyl(0.14, 0.14, 0.06, 6)} c="#6a7a2a" position={[0, h * u, 0]} o={false} />)}
+            {[0, 1, 2].map((k) => <P key={k} g={G.cone(0.3, 1.8, 4)} c={leaf} position={[Math.cos(k * 2.1) * 0.5, h - 0.2 - k * 0.5, Math.sin(k * 2.1) * 0.5]} rotation={[Math.sin(k * 2.1) * 1.1, 0, -Math.cos(k * 2.1) * 1.1]} o={1.5} />)}
+          </group>
+        );
+      })}
+    </group>
+  );
+};
+
+/* ---------------- parit irigasi + air ---------------- */
+const Parit: React.FC<{ pal: Pal; f: number }> = ({ pal, f }) => (
+  <group position={[-9, terrY(0) + 0.02, terrZ(0) + TD / 2 + 3.5]}>
+    <Box s={[80, 0.5, 2.4]} c={pal.dike} p={[0, -0.1, 0]} />
+    <Box s={[80, 0.12, 1.7]} c={pal.water} p={[0, 0.2, 0]} o={false} />
+    {Array.from({ length: 14 }, (_, i) => {
+      const x = ((i * 6 + f * 0.05) % 80) - 40;
+      return <Box key={i} s={[1.8, 0.04, 0.12]} c="#ffffff" p={[x, 0.27, Math.sin(i * 2.3) * 0.5]} o={false} />;
+    })}
+  </group>
+);
+
+/* ---------------- serangga/burung/kunang-kunang ---------------- */
+const Burung: React.FC<{ f: number }> = ({ f }) => (
+  <group>
+    {Array.from({ length: 7 }, (_, i) => {
+      const t = f / 60 * 0.6 + i * 0.7, x = -60 + ((t * 18) % 160), y = 26 + Math.sin(t * 2 + i) * 2 + i * 1.3, flap = Math.sin(f / 60 * 9 + i) * 0.7;
+      return (
+        <group key={i} position={[x, y, -80 - i * 6]}>
+          {[-1, 1].map((s) => <P key={s} g={G.box(1.6, 0.05, 0.42)} c="#2a2230" position={[s * 0.8, 0, 0]} rotation={[0, 0, s * flap]} o={false} />)}
+        </group>
+      );
+    })}
+  </group>
+);
+
+const Kunang: React.FC<{ f: number }> = ({ f }) => {
+  const pts = useMemo(() => Array.from({ length: 90 }, (_, i) => { const r = rng(i + 5); return { x: -40 + r() * 80, y: 0.6 + r() * 4, z: -60 + r() * 60, ph: r() * 6.28 }; }), []);
+  return (
+    <group>
+      {pts.map((p, i) => {
+        const t = f / 60, k = 0.5 + 0.5 * Math.sin(t * 2.2 + p.ph);
+        return <mesh key={i} position={[p.x + Math.sin(t * 0.7 + p.ph) * 1.4, p.y + Math.sin(t * 1.1 + p.ph) * 0.5, p.z + Math.cos(t * 0.6 + p.ph) * 1.4]}>
+          <sphereGeometry args={[0.07 + k * 0.05, 6, 5]} />
+          <meshBasicMaterial color="#f2ff9a" transparent opacity={0.35 + k * 0.65} toneMapped={false} />
+        </mesh>;
+      })}
+    </group>
+  );
+};
+
+/* ---------------- adegan lengkap ---------------- */
+export const LatarSawah: React.FC<{ mood: Mood; f: number; cam: Cam; focusRange?: number; blur?: number }> = ({ mood, f, cam, focusRange = 9, blur = 3.2 }) => {
+  const pal = PAL[mood];
+  const night = mood === "malam";
+  const z0 = terrZ(0), y0 = terrY(0);
+  return (
+    <>
+      <Rig cam={cam} />
+      <RetroSky at={cam.pos} pal={pal.sky} sunU={night ? 0.7 : 0.25} />
+      <fog attach="fog" args={[pal.fog, pal.fogN, pal.fogF]} />
+      <hemisphereLight args={[pal.hemiSky, pal.hemiGround, pal.hemiI]} />
+      <directionalLight position={pal.sunPos} intensity={pal.sunI} color={pal.sun} castShadow shadow-mapSize={[2048, 2048]} shadow-radius={4} shadow-camera-left={-60} shadow-camera-right={60} shadow-camera-top={50} shadow-camera-bottom={-50} shadow-camera-near={1} shadow-camera-far={260} shadow-bias={-0.0006} />
+      <directionalLight position={[40, 18, -60]} intensity={pal.rimI} color={pal.rim} />
+      <directionalLight position={[0, -8, 10]} intensity={0.3} color={pal.bounce} />
+
+      <Mountains pal={pal} />
+      <Terraces pal={pal} f={f} mood={mood} />
+      <Rice pal={pal} f={f} mood={mood} />
+      <Parit pal={pal} f={f} />
+
+      {/* tepi dunia: tanah depan agar tak terlihat ujung */}
+      <Box s={[300, 1, 40]} c={pal.hill} p={[0, y0 - 1.2, z0 + 40]} o={false} />
+
+      {/* pohon & bambu */}
+      <Kelapa p={[-18, y0, z0 + 2]} h={12} lean={0.28} f={f} seed={0.3} leaf={pal.leaf} />
+      <Kelapa p={[24, terrY(1), terrZ(1) + 4]} h={14} lean={-0.22} f={f} seed={1.2} leaf={pal.leaf} />
+      <Kelapa p={[-44, terrY(2), terrZ(2) + 5]} h={13} lean={0.2} f={f} seed={2.4} leaf={pal.leaf} />
+      <Kelapa p={[48, terrY(3), terrZ(3) + 3]} h={12} lean={0.3} f={f} seed={0.9} leaf={pal.leaf} />
+      <Kelapa p={[6, terrY(4), terrZ(4) + 4]} h={11} lean={-0.2} f={f} seed={3.3} leaf={pal.leaf} />
+      <Bambu p={[34, y0, z0 - 6]} f={f} leaf={pal.leaf} />
+      <Bambu p={[-60, terrY(1), terrZ(1)]} n={11} f={f} leaf={pal.leaf} />
+      <Bambu p={[64, terrY(2), terrZ(2)]} n={10} f={f} leaf={pal.leaf} />
+
+      {/* cerita: gubuk, orang-orangan, kentongan, rubuha */}
+      <Gubuk p={[-8, y0 + 0.2, z0 + 3]} r={[0, 0.5, 0]} s={1.5} />
+      <OrangOrangan p={[8, y0 + 0.1, z0 - 4]} r={[0, -0.3, 0]} s={1.1} sway={Math.sin(f / 60 * 1.4)} />
+      <Kentongan p={[-14, y0 + 0.1, z0 + 5]} r={[0, 0.4, 0]} s={1.3} />
+      <Rubuha p={[16, y0 + 0.1, z0 - 10]} r={[0, -0.5, 0]} s={1.2} />
+      {night && <pointLight position={[-8, y0 + 3.4, z0 + 3]} color="#ffb060" intensity={40} distance={20} decay={2} />}
+      {night && <mesh position={[-8.3, y0 + 3.3, z0 + 4.2]}><sphereGeometry args={[0.22, 10, 8]} /><meshBasicMaterial color="#ffc880" toneMapped={false} /></mesh>}
+
+      {/* tikus merayap di barisan padi + burung hantu */}
+      {night && [[-3, -2], [2, -5], [6, -2.5], [-1.5, -8]].map(([x, dz], i) => (
+        <Tikus key={i} p={[x + Math.sin(f / 60 * 0.8 + i) * 0.8, y0 + 0.05, z0 + dz]} r={[0, -0.5 + i, 0]} s={0.7} mouth={Math.max(0, Math.sin(f / 60 * 9 + i))} />
+      ))}
+      {night && <BurungHantu p={[16, y0 + 5.9, z0 - 10]} r={[0, 0.3, 0]} s={0.55} wings={0.1} />}
+
+      {!night && <Burung f={f} />}
+      {night && <Kunang f={f} />}
+
+      <CinePost look={{ exposure: pal.exposure, env: 0.34, ao: 1.3, aoRadius: 1.2, bloom: pal.bloom, ink: { strength: 0.45, contrast: 1.06, saturation: 1.25 }, dof: { focus: cam.look, range: focusRange, blur } }} />
+    </>
+  );
+};
+
+/* ---------------- pratinjau 6 sudut kamera ---------------- */
+const SHOTS: { mood: Mood; cam: Cam; range: number; blur: number; name: string }[] = [
+  { mood: "senja", name: "Senja: lebar teras + gunung", cam: { pos: [-6, 9, 22], look: [8, 5, -40], fov: 52, roll: 0 }, range: 40, blur: 2.2 },
+  { mood: "senja", name: "Senja: rendah di antara padi", cam: { pos: [2, 1.6, 6], look: [0, 1.4, -14], fov: 48, roll: 0 }, range: 8, blur: 4.2 },
+  { mood: "senja", name: "Senja: gubuk + orang-orangan", cam: { pos: [14, 3.2, 18], look: [-2, 3.4, -4], fov: 46, roll: 0 }, range: 12, blur: 3.4 },
+  { mood: "senja", name: "Senja: udara (aerial)", cam: { pos: [-30, 38, 30], look: [4, 3, -40], fov: 50, roll: 0 }, range: 60, blur: 1.8 },
+  { mood: "malam", name: "Malam: wide, kunang-kunang", cam: { pos: [-4, 6.5, 20], look: [6, 3.5, -30], fov: 52, roll: 0 }, range: 30, blur: 2.4 },
+  { mood: "malam", name: "Malam: tikus + burung hantu", cam: { pos: [6, 1.4, 6], look: [3, 2.0, -6], fov: 46, roll: 0 }, range: 7, blur: 4.4 },
+];
+export const LATAR_PICKS = SHOTS.length;
+
+export const PratinjauLatarSawah: React.FC = () => {
+  const f = useCurrentFrame();
+  const s = SHOTS[Math.min(SHOTS.length - 1, f)];
+  return (
+    <AbsoluteFill style={{ background: "#101830" }}>
+      <ThreeCanvas width={1080} height={1920} shadows dpr={1} gl={{ antialias: true, powerPreference: "high-performance" }} camera={{ fov: s.cam.fov, near: 0.15, far: 1200, position: s.cam.pos }}>
+        <LatarSawah mood={s.mood} f={f * 40} cam={s.cam} focusRange={s.range} blur={s.blur} />
+      </ThreeCanvas>
+    </AbsoluteFill>
+  );
+};
