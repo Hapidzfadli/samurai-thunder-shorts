@@ -1,0 +1,172 @@
+[
+ {
+  "scene": "s01_hook",
+  "takes": 4,
+  "lines": [
+   [
+    "tegang",
+    "Tiap malam, sawah ini dirampok.",
+    "dodi"
+   ],
+   [
+    "tegas",
+    "Pelakunya... seribu tikus!",
+    "dodi"
+   ]
+  ]
+ },
+ {
+  "scene": "s02_konflik",
+  "takes": 4,
+  "lines": [
+   [
+    "narasi",
+    "Pak Karto sudah tiga musim gagal panen.",
+    "dodi"
+   ],
+   [
+    "tegas",
+    "Tenang, orang-orangan ini cukup!",
+    "dodi"
+   ],
+   [
+    "tegang",
+    "Pak, tikusnya makin banyak.",
+    "ara"
+   ]
+  ]
+ },
+ {
+  "scene": "s03_jebakan",
+  "takes": 4,
+  "lines": [
+   [
+    "narasi",
+    "Percobaan pertama, jebakan jepit.",
+    "dodi"
+   ],
+   [
+    "santai",
+    "Tikusnya cuma lewat, lalu makan.",
+    "dodi"
+   ]
+  ]
+ },
+ {
+  "scene": "s04_orangorangan",
+  "takes": 4,
+  "lines": [
+   [
+    "narasi",
+    "Percobaan kedua, orang-orangan sawah.",
+    "dodi"
+   ],
+   [
+    "santai",
+    "Tikusnya malah pinjam topinya.",
+    "dodi"
+   ]
+  ]
+ },
+ {
+  "scene": "s05_kentongan",
+  "takes": 4,
+  "lines": [
+   [
+    "tegang",
+    "Percobaan ketiga, begadang pukul kentongan.",
+    "dodi"
+   ],
+   [
+    "tegas",
+    "Tikusnya makin banyak. Sawah makin botak!",
+    "dodi"
+   ]
+  ]
+ },
+ {
+  "scene": "s06_analogi",
+  "takes": 4,
+  "lines": [
+   [
+    "santai",
+    "Bayangkan toko kue tanpa penjaga.",
+    "dodi"
+   ],
+   [
+    "narasi",
+    "Pencurinya pasti datang. Penjaganya harus yang paling ditakuti.",
+    "dodi"
+   ]
+  ]
+ },
+ {
+  "scene": "s07_rubuha",
+  "takes": 4,
+  "lines": [
+   [
+    "tegas",
+    "Pak, penjaga alaminya burung hantu!",
+    "ara"
+   ],
+   [
+    "narasi",
+    "Satu ekor memangsa sekitar seribu tikus per tahun.",
+    "dodi"
+   ],
+   [
+    "narasi",
+    "Rumah kayunya bernama rubuha.",
+    "dodi"
+   ]
+  ]
+ },
+ {
+  "scene": "s08_klimaks",
+  "takes": 4,
+  "lines": [
+   [
+    "tegang",
+    "Malam itu, Pak Karto memasang rubuha.",
+    "dodi"
+   ],
+   [
+    "tegas",
+    "Burung hantu datang, tikusnya kabur!",
+    "dodi"
+   ]
+  ]
+ },
+ {
+  "scene": "s09_panen",
+  "takes": 4,
+  "lines": [
+   [
+    "santai",
+    "Musim panen, sawahnya penuh padi emas.",
+    "dodi"
+   ]
+  ]
+ },
+ {
+  "scene": "s10_topi",
+  "takes": 4,
+  "lines": [
+   [
+    "tegas",
+    "Orang-orangan ini memang pahlawan!",
+    "dodi"
+   ],
+   [
+    "tegang",
+    "Pak, itu burung hantunya.",
+    "ara"
+   ],
+   [
+    "santai",
+    "Pahlawannya... burung hantu bertopi.",
+    "dodi"
+   ]
+  ]
+ }
+]
