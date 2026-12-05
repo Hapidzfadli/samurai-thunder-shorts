@@ -626,6 +626,7 @@ const SceneTacoma3D: React.FC<{ f: number }> = ({ f }) => {
           ao: 1.3,
           aoRadius: 1.2,
           bloom: 0.5,
+          ink: { strength: 0.95, contrast: 1.06, saturation: 1.25 },
           dof: (() => {
             if (f >= SC.s08_makro.from && f < SC.s09_runtuh.from) return { focus: cam.look, range: 2.8, blur: 4.6 };
             if (f >= SC.s09_runtuh.from && f < SC.s10_topi.from) return { focus: cam.look, range: 22, blur: 2.2 };

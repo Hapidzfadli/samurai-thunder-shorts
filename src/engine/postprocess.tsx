@@ -7,7 +7,7 @@ import React, { useEffect, useMemo } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { BloomEffect, DepthOfFieldEffect, EffectComposer, EffectPass, RenderPass, SMAAEffect, VignetteEffect } from "postprocessing";
+import { BlendFunction, BloomEffect, DepthOfFieldEffect, Effect, EffectAttribute, EffectComposer, EffectPass, RenderPass, SMAAEffect, VignetteEffect } from "postprocessing";
 // @ts-expect-error n8ao tanpa deklarasi tipe
 import { N8AOPostPass } from "n8ao";
 import type { Vec3 } from "./types";
@@ -19,7 +19,43 @@ export type CineLook = {
   aoRadius?: number;      // meter
   bloom?: number;         // intensitas bloom (0 = mati)
   dof?: { focus: Vec3; range?: number; blur?: number }; // fokus pada titik dunia
+  ink?: { strength?: number; contrast?: number; saturation?: number }; // gaya ilustrasi: garis tinta + kontras/saturasi
 };
+
+/** Garis tinta dari deteksi tepi kedalaman + grading kontras/saturasi (gaya ilustrasi tegas). */
+const INK_FRAG = `
+uniform float uStr; uniform float uCon; uniform float uSat;
+void mainImage(const in vec4 inputColor, const in vec2 uv, const in float depth, out vec4 outputColor) {
+  float zc = abs(getViewZ(readDepth(uv)));
+  vec2 px = texelSize * 2.6;
+  float e = 0.0;
+  float z1 = abs(getViewZ(readDepth(uv + vec2(px.x, 0.0))));
+  float z2 = abs(getViewZ(readDepth(uv - vec2(px.x, 0.0))));
+  float z3 = abs(getViewZ(readDepth(uv + vec2(0.0, px.y))));
+  float z4 = abs(getViewZ(readDepth(uv - vec2(0.0, px.y))));
+  float m = max(max(abs(z1 - zc), abs(z2 - zc)), max(abs(z3 - zc), abs(z4 - zc)));
+  e = smoothstep(0.006, 0.03, m / max(zc, 0.001));
+  vec3 c = inputColor.rgb;
+  float l = dot(c, vec3(0.299, 0.587, 0.114));
+  c = mix(vec3(l), c, uSat);
+  c = (c - 0.5) * uCon + 0.5;
+  vec3 ink = vec3(0.07, 0.10, 0.16);
+  c = mix(c, ink, e * uStr);
+  outputColor = vec4(c, inputColor.a);
+}`;
+class InkEffect extends Effect {
+  constructor(o: { strength: number; contrast: number; saturation: number }) {
+    super("InkEffect", INK_FRAG, {
+      blendFunction: BlendFunction.NORMAL,
+      attributes: EffectAttribute.DEPTH,
+      uniforms: new Map<string, THREE.Uniform>([
+        ["uStr", new THREE.Uniform(o.strength)],
+        ["uCon", new THREE.Uniform(o.contrast)],
+        ["uSat", new THREE.Uniform(o.saturation)],
+      ]),
+    });
+  }
+}
 
 export const CinePost: React.FC<{ look: CineLook }> = ({ look }) => {
   const { gl, scene, camera, size } = useThree();
@@ -66,6 +102,7 @@ export const CinePost: React.FC<{ look: CineLook }> = ({ look }) => {
       d.target = new THREE.Vector3(...(lookRef.current.dof?.focus ?? [0, 0, 0]));
       fx.push(d);
     }
+    if (lookRef.current.ink) fx.push(new InkEffect({ strength: lookRef.current.ink.strength ?? 0.85, contrast: lookRef.current.ink.contrast ?? 1.1, saturation: lookRef.current.ink.saturation ?? 1.15 }));
     fx.push(new SMAAEffect());
     fx.push(new VignetteEffect({ offset: 0.3, darkness: 0.35 }));
     // @ts-expect-error spread efek
@@ -73,7 +110,7 @@ export const CinePost: React.FC<{ look: CineLook }> = ({ look }) => {
     c.setSize(size.width, size.height);
     return { composer: c, dofEffect: d };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [gl, scene, camera, size.width, size.height, look.ao, look.aoRadius, look.bloom, hasDof]);
+  }, [gl, scene, camera, size.width, size.height, look.ao, look.aoRadius, look.bloom, hasDof, Boolean(look.ink)]);
   useEffect(() => () => composer.dispose(), [composer]);
   useFrame(() => {
     const curDof = lookRef.current.dof;
