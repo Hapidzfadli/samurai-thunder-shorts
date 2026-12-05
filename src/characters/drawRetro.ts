@@ -727,6 +727,12 @@ const drawRetroFront = (c: CanvasRenderingContext2D, p: RetroParams) => {
   c.restore();
 };
 
+/** geometri tampak depan (kanvas 600x1000) untuk IK lengan: bahu, kepala, badan. Tidak bergantung pada sudut lengan. */
+export const retroRigInfo = (p: RetroParams) => {
+  const r = rig(p);
+  return { shL: r.shL, shR: r.shR, head: [r.headCx, r.headCy] as Pt, R: r.R, cx: r.cx, bodyTop: r.bodyTop, hipY: r.hipY, bw: r.s.bw, bh: r.s.bh, seg: r.s.arm / 2 };
+};
+
 /** sendi penting (koordinat kanvas 600x1000) untuk menempelkan properti/kursi */
 export const retroJoints = (p: RetroParams) => {
   if (isSideRight(p)) {

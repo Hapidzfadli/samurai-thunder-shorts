@@ -10,7 +10,7 @@ import { addSteadicamBreathing, addTremor, evaluateCamShots } from "../../camera
 import type { Cam, CamKey } from "../../camera";
 import { atSceneOf, e01, mouthFreq, talkAt } from "../../engine";
 import type { SceneSpan, TimingLine, Vec3 } from "../../engine";
-import { RetroCard, RetroInHand, CARD } from "../../characters";
+import { RetroCard, RetroInHand, CARD, ACTIONS, eatLift } from "../../characters";
 import type { RetroParams } from "../../characters";
 import { LatarLotito, SET_ORIGIN } from "./latar";
 import type { SetId } from "./latar";
@@ -78,12 +78,12 @@ const mWalk = (f: number): { x: number; moving: boolean } => {
   }
   return { x, moving };
 };
-const run = (who: RetroParams, sched: Sched | undefined, f: number, seed: number): { p: RetroParams; id: string } => {
+const run = (who: RetroParams, sched: Sched | undefined, f: number, seed: number): { p: RetroParams; id: string; f0: number } => {
   const s = sched ?? [];
   let i = -1; for (let k = 0; k < s.length; k++) if (f >= s[k][0]) i = k;
-  if (i < 0) return { p: actL(who, "nodHappy", f, 0, seed), id: "nodHappy" };
+  if (i < 0) return { p: actL(who, "nodHappy", f, 0, seed), id: "nodHappy", f0: 0 };
   const prev = i > 0 ? { id: s[i - 1][1], f0: s[i - 1][0] } : undefined;
-  return { p: actL(who, s[i][1], f, s[i][0], seed, prev), id: s[i][1] };
+  return { p: actL(who, s[i][1], f, s[i][0], seed, prev), id: s[i][1], f0: s[i][0] };
 };
 
 /* ------------------------------------------------------------------ kamera (koordinat lokal set) */
@@ -112,10 +112,13 @@ const CUTS = [...new Set(SHOTS.map((s) => s.b))].filter((x) => x < LOTITO_FRAMES
 const shotAt = (f: number) => { let r = SHOTS[0]; for (const s of SHOTS) if (f >= s.a) r = s; return r; };
 
 /* ------------------------------------------------------------------ isi dunia */
-const Hand: React.FC<{ id: string; p: RetroParams; pos: Vec3; h: number; cam: Vec3; f: number }> = ({ id, p, pos, h, cam, f }) => {
-  if (id === "chew" || id === "forkUp") return <RetroInHand p={p} position={pos} height={h} cam={cam} hand="R" off={[0, 0, 0.05]} rot={[0, 0, id === "forkUp" ? 0.9 : 0.4]}><GarpuRaksasa s={0.42} p={[0, -0.7, 0]} /></RetroInHand>;
-  if (id === "drink") return <RetroInHand p={p} position={pos} height={h} cam={cam} hand="R" off={[0, 0, 0.05]} rot={[0, 0, 0]}><Gelas s={0.55} p={[0, -0.25, 0]} /></RetroInHand>;
-  void f;
+const Hand: React.FC<{ id: string; f0: number; p: RetroParams; pos: Vec3; h: number; cam: Vec3; f: number }> = ({ id, f0, p, pos, h, cam, f }) => {
+  const a = ACTIONS.find((x) => x.id === id);
+  if (!a) return null;
+  const t0 = Math.max(0, f - f0) * 0.5, t = a.loop ? t0 % a.dur : Math.min(a.dur, t0);
+  const k = eatLift(id, t);
+  if (id === "chew" || id === "forkUp") return <RetroInHand p={p} position={pos} height={h} cam={cam} hand="R" off={[0, 0, 0.05]} rot={[0, 0, 0.35 + 1.0 * k]}><GarpuRaksasa s={0.32} p={[0, -0.55, 0]} /></RetroInHand>;
+  if (id === "drink") return <RetroInHand p={p} position={pos} height={h} cam={cam} hand="R" off={[0, 0, 0.05]} rot={[0, 0, 0.6 * k]}><Gelas s={0.55} p={[0, -0.25, 0]} /></RetroInHand>;
   return null;
 };
 
@@ -141,7 +144,7 @@ const Story: React.FC<{ f: number; camL: Vec3 }> = ({ f, camL }) => {
   const wk = sc === "s03_eskalasi" && set === "panggung" ? mWalk(f) : null;
   const mr0 = run(MICHEL, M_SCHED[sc], f, 1);
   const mpos: Vec3 = [mpos0[0] + (wk ? wk.x : 0) + Math.sin(f * 0.035) * 0.06, mpos0[1], mpos0[2]];
-  const mr = wk?.moving ? { p: actL(MICHEL, "walk3q", f, 0, 1), id: "walk3q" } : mr0;
+  const mr = wk?.moving ? { p: actL(MICHEL, "walk3q", f, 0, 1), id: "walk3q", f0: 0 } : mr0;
   const dr = D_SCHED[sc] ? run(DOKTER, D_SCHED[sc], f, 2) : null;
   const tr = set === "hangar" && sc === "s03_eskalasi" ? run(TUKANG, T_SCHED, f, 3) : null;
   const pm: RetroParams = sc === "s02_dokter" ? { ...mr.p, expr: "datar" } : mr.p;
@@ -153,7 +156,7 @@ const Story: React.FC<{ f: number; camL: Vec3 }> = ({ f, camL }) => {
   return (
     <>
       {hasM && <RetroCard p={pm} position={mpos} height={mh} card={CARD_PBR} />}
-      {hasM && <Hand id={mr.id} p={pm} pos={mpos} h={mh} cam={camL} f={f} />}
+      {hasM && <Hand id={mr.id} f0={mr.f0} p={pm} pos={mpos} h={mh} cam={camL} f={f} />}
       {isHook && <Crumbs f={f} at={[mpos[0], mpos[1] + 1.2, mpos[2]]} />}
       {dokterP && <RetroCard p={dokterP} position={dkPos} height={2.2} card={CARD_PBR} />}
       {tr && <RetroCard p={tr.p} position={[2.4, 0.05, -2.0]} height={2.2} card={CARD_PBR} />}
