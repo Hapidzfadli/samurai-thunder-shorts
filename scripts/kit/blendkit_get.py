@@ -18,7 +18,7 @@ import uuid
 
 API = "https://www.blendkit.com/api/v1"
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, "public", "models", "kit", "blendkit")
+OUT = os.environ.get("BK_OUT") or os.path.join(ROOT, "public", "models", "kit", "blendkit")
 
 
 def key() -> str:
