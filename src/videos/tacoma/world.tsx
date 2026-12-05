@@ -10,7 +10,7 @@ import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { Rig, addSteadicamBreathing, addTremor, evaluateCamKeys } from "../../camera";
 import type { CamKey } from "../../camera";
-import { CinePost, LightShaft, RainStreaks, XRayBox, atSceneOf, clamp01, e01, getSoftPuffTex, mouthFreq, progOf, t30, talkAt, toSec, P, Box, G } from "../../engine";
+import { CinePost, LightShaft, RainStreaks, XRayBox, atSceneOf, clamp01, e01, getSoftPuffTex, mouthFreq, progOf, t30, talkAt, toSec, P, Box, G, Tex, label } from "../../engine";
 import type { SceneSpan, TimingLine, Vec3 } from "../../engine";
 import { RetroCard, RetroInHand, CARD, life, ACTIONS, poseOf } from "../../characters";
 import type { RetroParams } from "../../characters";
@@ -196,12 +196,14 @@ const XRayZone: React.FC<{ p: number; s: BridgeState }> = ({ p, s }) => {
   return (
     <group position={[x, d[1], d[2]]}>
       {/* gelagar pelat 8 ft yang dipakai: hologram cyan transparan di sisi dek */}
-      <XRayBox position={[0, -0.9, 0.1]} size={[10, 2.1, 0.55]} opacity={pl} fillColor="#4aa8d8" wireColor="#18e0ff" fillRatio={1} />
+      <XRayBox position={[0, -0.9, 0.1]} size={[8, 2.1, 0.55]} opacity={pl} fillColor="#4aa8d8" wireColor="#18e0ff" fillRatio={1} />
       {/* rangka 25 ft yang ditolak: wireframe oranye menjulang di atasnya */}
       <group position={[0, 2.35, 0.1]}>
-        <XRayBox size={[10, 6.5, 0.55]} opacity={tr * 0.55} fillColor="#ffb04a" wireColor="#ff9a2e" fillRatio={0.05} />
-        <TrussWire len={10} h={6.5} z={0} color="#ffb04a" opacity={tr * 0.95} />
+        <XRayBox size={[8, 6.5, 0.55]} opacity={tr * 0.55} fillColor="#ffb04a" wireColor="#ff9a2e" fillRatio={0.05} />
+        <TrussWire len={8} h={6.5} z={0} color="#ffb04a" opacity={tr * 0.95} />
       </group>
+      <Tex w={2.2} h={0.95} k="lbl8" px={512} draw={label("8 FT", "#0a5a78", "#e8fbff", "bold 120px Georgia", "#18e0ff")} p={[0, -0.9, -0.45]} r={[0, Math.PI, 0]} o={false} />
+      <Tex w={2.2} h={0.95} k="lbl25" px={512} draw={label("25 FT", "#7a4410", "#fff2dc", "bold 120px Georgia", "#ffb04a")} p={[0, 5.0, -0.45]} r={[0, Math.PI, 0]} o={false} />
     </group>
   );
 };
@@ -376,8 +378,8 @@ const SceneTacoma3D: React.FC<{ f: number }> = ({ f }) => {
   /* ---- kamera ---- */
   const camKeys: CamKey[] = [
     // s01 hook: sumbu dek → crane ke Bowo yang berpegangan pagar; topi terbang
-    [SC.s01_hook.from,           -64, 5.0, 11,   10, 0.5, 0, 46],
-    [at("s01_hook", 0.30),       -34, 3.6, 12,   -9, 1.2, 1.6, 45],
+    [SC.s01_hook.from,           -19, 2.8, 7.0,  -8, 1.7, 2.7, 44],
+    [at("s01_hook", 0.30),       -16, 2.5, 6.2,  -8, 1.7, 2.7, 43],
     [at("s01_hook", 0.62),       -12.5, 2.2, 3.6, -7.6, 1.9, 2.75, 42],
     [SC.s01_hook.to,             -11.5, 2.0, 3.0, -7.6, 2.0, 2.75, 40],
     // s02 kantor: wide → X-ray gelagar
@@ -406,8 +408,8 @@ const SceneTacoma3D: React.FC<{ f: number }> = ({ f }) => {
     [at("s06_kacau", 0.48),      34, 3.0, 9.0,   46, 7.0, 4.1, 50],
     [SC.s06_kacau.to,            35, 3.0, 8.6,   46, 7.0, 4.1, 48],
     // s07 ayunan: depan rendah
-    [SC.s07_ayunan.from,         K[0] + 3.0, 1.5, 4.8, K[0] + 0.3, 1.6, 0, 46],
-    [at("s07_ayunan", 0.55),     K[0] + 2.6, 1.4, 4.4, K[0] + 0.3, 1.6, 0, 44],
+    [SC.s07_ayunan.from,         K[0] + 2.4, 1.2, 3.9, K[0] + 0.2, 1.15, 0, 42],
+    [at("s07_ayunan", 0.55),     K[0] + 2.1, 1.1, 3.5, K[0] + 0.2, 1.15, 0, 40],
     [SC.s07_ayunan.to,           K[0] + 2.2, 1.4, 4.2, K[0] + 0.2, 1.6, 0, 43],
     // s08 makro: gelagar tipis memuntir + garis angin
     [SC.s08_makro.from,          26, 2.5, 13,   38, 3.5, 3.0, 46],
@@ -578,7 +580,7 @@ const SceneTacoma3D: React.FC<{ f: number }> = ({ f }) => {
             <LightShaft from={add(K, [-8, 16, -6])} to={add(K, [-2.5, 0, 2.5])} r0={0.8} r1={4.2} color="#fff1cc" strength={0.2} />
             <WindParticles center={add(cam.look, [0, 1, 0])} t={sec} amt={0.45} />
             <group position={add(K, [0, 0, 0])} rotation={[0, Math.PI / 2, 0]}><SwingSet s={1} angle={phi} p={[0, 0, 0]} /></group>
-            <RetroCard p={{ ...act(ANAK_AYUNAN, "swing", f, SC.s07_ayunan.from, 6), view: "sideR" }} position={add(K, [seat[0] - 0.05, seat[1] - 0.86, 0.1])} height={CH * 0.78} card={CARD_PBR} />
+            <RetroCard p={{ ...act(ANAK_AYUNAN, "swing", f, SC.s07_ayunan.from, 6), view: "sideR" }} position={add(K, [seat[0] - 0.05, seat[1] - 0.86, 0.1])} height={CH * 0.95} card={CARD_PBR} />
             <RetroCard p={act(DEWI, "point", f, SC.s07_ayunan.from + 20, 9)} position={add(K, [-3.4, 0.0, 0.9])} height={CH * 0.97} card={CARD_PBR} />
           </>
         );
@@ -598,7 +600,7 @@ const SceneTacoma3D: React.FC<{ f: number }> = ({ f }) => {
               <Shores dark={0} t={sec} wind={0.3} />
             </group>
             <RetroCard p={act(BOWO.hat ? { ...BOWO, hat: "none" } : BOWO, "catchhat", f, SC.s10_topi.from, 3)} position={[N[0], 0.14, N[2]]} height={CH} card={CARD_PBR} />
-            {k < catchF + 30 ? <BowoCap p={[N[0] + 0.3 * (1 - kk), handY + (1 - kk) * 6 + clamp01((k - catchF) / 30) * 0.5, N[2] + 0.2]} s={0.9} r={[k * 0.4, k * 0.25, k * 0.3]} /> : <BowoCap p={[N[0] + 0.02, 1.8, N[2] + 0.04]} s={0.9} r={[-0.1, 0, 0]} />}
+            {k < catchF + 30 ? <BowoCap p={[N[0] + 0.3 * (1 - kk), handY + (1 - kk) * 6 + clamp01((k - catchF) / 30) * 0.32, N[2] + 0.2]} s={0.9} r={[k * 0.4, k * 0.25, k * 0.3]} /> : <BowoCap p={[N[0] + 0.02, 1.62, N[2] + 0.04]} s={0.9} r={[-0.1, 0, 0]} />}
           </>
         );
       })()}

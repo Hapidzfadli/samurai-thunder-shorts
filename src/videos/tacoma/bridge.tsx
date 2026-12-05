@@ -289,7 +289,9 @@ export const Shores: React.FC<{ pos?: Vec3; dark?: number; t?: number; wind?: nu
     <group position={pos}>
       {[-1, 1].map((sg) => (
         <group key={sg}>
-          <P g={G.box(300, 36, 260)} c={mix("#34493a")} position={[sg * (BR.L / 2 + 150 - 2), BR.water + 16, 0]} o={false} />
+          <P g={G.box(300, 36, 260)} c={mix("#4b4f42")} position={[sg * (BR.L / 2 + 150 - 2), BR.water + 16, 0]} o={false} />
+          <P g={G.box(300, 5, 250)} c={mix("#3f6a3c")} position={[sg * (BR.L / 2 + 150 - 2), BR.water + 36.5, 0]} o={false} />
+          <P g={G.box(300, 1.2, 260)} c={mix("#8a8a7c")} position={[sg * (BR.L / 2 + 150 - 2), BR.water + 0.2, 0]} o={false} />
           <P g={G.cone(80, 60, 7)} c={mix("#3b5640")} position={[sg * 230, BR.water + 30, -90]} scale={[1.6, 1, 1.1]} o={false} />
           <P g={G.cone(60, 46, 7)} c={mix("#324c38")} position={[sg * 280, BR.water + 22, 60]} scale={[1.4, 1, 1.2]} o={false} />
         </group>
