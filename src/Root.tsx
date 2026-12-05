@@ -13,6 +13,7 @@ import { OmbakLiar, OMBAK_FPS, OMBAK_FRAMES } from "./videos/ombak-liar";
 import { SheetGayaRetro, UjiGayaRetro } from "./characters/sheets/StyleGuideRetro";
 import { UjiBangunanRetro } from "./characters/sheets/BuildingStyleRetro";
 import { PratinjauLatarLotito } from "./videos/lotito/latar";
+import { Lotito, PratinjauLotito, StripLotito, LOTITO_FRAMES, LOTITO_PICKS } from "./videos/lotito";
 import { SheetPemeranLotito, SheetGerakLotito, SheetPropertiLotito } from "./videos/lotito/sheets";
 import { SheetGerakRetro } from "./characters/sheets/MotionSheetRetro";
 import {
@@ -94,6 +95,9 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="SheetPropertiSawah" component={SheetPropertiSawah} durationInFrames={1} fps={60} width={2400} height={1400} />
       <Composition id="SheetPemeranLotito" component={SheetPemeranLotito} durationInFrames={1} fps={60} width={2400} height={1160} />
       <Composition id="SheetPropertiLotito" component={SheetPropertiLotito} durationInFrames={1} fps={60} width={2400} height={1500} />
+      <Composition id="Lotito" component={Lotito} durationInFrames={LOTITO_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="PratinjauLotito" component={PratinjauLotito} durationInFrames={LOTITO_PICKS.length} fps={60} width={1080} height={1920} />
+      <Composition id="StripLotito" component={StripLotito} durationInFrames={12} fps={60} width={1080} height={1920} defaultProps={{ start: 0, step: 6 }} />
       <Composition id="PratinjauLatarLotito" component={PratinjauLatarLotito} durationInFrames={6} fps={60} width={1080} height={1920} />
       <Composition id="SheetGerakLotito" component={SheetGerakLotito} durationInFrames={1} fps={60} width={2400} height={2200} />
       <Composition id="SheetGerakTacoma" component={SheetGerakTacoma} durationInFrames={1} fps={60} width={2400} height={2200} />

@@ -98,7 +98,7 @@ const Periksa: React.FC<{ f: number }> = ({ f }) => (
 );
 
 /* ---------------- DAPUR TERANG ---------------- */
-const Dapur: React.FC<{ f: number }> = ({ f }) => {
+const Dapur: React.FC<{ f: number; eaten: number }> = ({ f, eaten }) => {
   const t = f / 60;
   return (
     <group>
@@ -110,8 +110,8 @@ const Dapur: React.FC<{ f: number }> = ({ f }) => {
       <P g={G.cyl(0.9, 0.9, 0.2, 24)} c="#fff8ec" position={[5.5, 6, -10.6]} rotation={[Math.PI / 2, 0, 0]} />
       <Box s={[0.1, 0.7, 0.05]} c="#2a2a2e" p={[5.5, 6.25, -10.45]} r={[0, 0, -t * 0.9]} o={false} />
       <Box s={[0.5, 4, 0.2]} c="#ffc8d8" p={[-2, 5, -10.6]} o={false} />
-      <GunungNasi p={[0, 0.6, -3]} s={1.15} />
-      <Sendok p={[2.8, 0.1, -2]} r={[0, 0.2, 0.5]} s={1.25} />
+      <GunungNasi p={[1.0, 0.6, -2.4]} s={0.7} eaten={eaten} />
+      <Sendok p={[3.0, 0.1, -1.4]} r={[0, 0.2, 0.5]} s={1.1} />
       <Kit n="Plant_7_Big" p={[8.4, 0, -8.2]} s={2.0} r={2} />
       <Kit n="Fern_1" p={[-8.6, 0, -7]} s={2.2} r={1} />
       {Array.from({ length: 4 }, (_, i) => <Kit key={`o${i}`} n={["CommonTree_2", "Bush_Common_Flowers", "CommonTree_4", "Bush_Common"][i]} p={[-7.4 + i * 1.5, -1, -13.6]} s={2.0} r={i} />)}
@@ -148,7 +148,7 @@ const Hangar: React.FC<{ f: number; cut: number }> = ({ f, cut }) => (
 );
 
 /* ---------------- pembungkus ---------------- */
-export const LatarLotito: React.FC<{ set: SetId; f: number; cam: Cam; cut?: number; focusRange?: number; blur?: number; children?: React.ReactNode }> = ({ set, f, cam, cut = 0, focusRange = 9, blur = 3.2, children }) => {
+export const LatarLotito: React.FC<{ set: SetId; f: number; cam: Cam; cut?: number; eaten?: number; focusRange?: number; blur?: number; children?: React.ReactNode }> = ({ set, f, cam, cut = 0, eaten = 0, focusRange = 9, blur = 3.2, children }) => {
   const l = LT[set], o = SET_ORIGIN[set];
   return (
     <OutlineCtx.Provider value={false}>
@@ -163,7 +163,7 @@ export const LatarLotito: React.FC<{ set: SetId; f: number; cam: Cam; cut?: numb
       <group position={o}>
         {set === "panggung" && <Panggung f={f} />}
         {set === "periksa" && <Periksa f={f} />}
-        {set === "dapur" && <Dapur f={f} />}
+        {set === "dapur" && <Dapur f={f} eaten={eaten} />}
         {set === "hangar" && <Hangar f={f} cut={cut} />}
         {children}
       </group>
