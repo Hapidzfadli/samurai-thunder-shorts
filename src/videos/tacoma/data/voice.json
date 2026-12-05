@@ -1,0 +1,1667 @@
+{
+ "fps": 60,
+ "totalFrames": 3993,
+ "scenes": [
+  {
+   "scene": "s01_hook",
+   "from": 15,
+   "to": 359,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Jembatan baja raksasa ini menari di atas laut.",
+     "score": 0.987,
+     "file": "out/voice/tacoma/s01_hook_0.wav",
+     "wordsSec": [
+      [
+       "jembatan",
+       0.0,
+       0.54
+      ],
+      [
+       "bajar",
+       0.54,
+       0.9
+      ],
+      [
+       "raksasa",
+       0.9,
+       1.22
+      ],
+      [
+       "ini",
+       1.22,
+       1.46
+      ],
+      [
+       "menari",
+       1.46,
+       2.1
+      ],
+      [
+       "di",
+       2.1,
+       2.3
+      ],
+      [
+       "atas",
+       2.3,
+       2.56
+      ],
+      [
+       "laut.",
+       2.56,
+       2.78
+      ]
+     ],
+     "from": 15,
+     "to": 194,
+     "words": [
+      {
+       "w": "jembatan",
+       "from": 15,
+       "to": 47
+      },
+      {
+       "w": "bajar",
+       "from": 47,
+       "to": 69
+      },
+      {
+       "w": "raksasa",
+       "from": 69,
+       "to": 88
+      },
+      {
+       "w": "ini",
+       "from": 88,
+       "to": 103
+      },
+      {
+       "w": "menari",
+       "from": 103,
+       "to": 141
+      },
+      {
+       "w": "di",
+       "from": 141,
+       "to": 153
+      },
+      {
+       "w": "atas",
+       "from": 153,
+       "to": 169
+      },
+      {
+       "w": "laut.",
+       "from": 169,
+       "to": 182
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "dodi",
+     "text": "Empat bulan kemudian, dia jatuh!",
+     "score": 1.0,
+     "file": "out/voice/tacoma/s01_hook_1.wav",
+     "wordsSec": [
+      [
+       "empat",
+       0.0,
+       0.26
+      ],
+      [
+       "bulan",
+       0.26,
+       0.5
+      ],
+      [
+       "kemudian",
+       0.5,
+       1.0
+      ],
+      [
+       "dia",
+       1.0,
+       1.34
+      ],
+      [
+       "jatuh",
+       1.34,
+       1.86
+      ]
+     ],
+     "from": 209,
+     "to": 332,
+     "words": [
+      {
+       "w": "empat",
+       "from": 209,
+       "to": 225
+      },
+      {
+       "w": "bulan",
+       "from": 225,
+       "to": 239
+      },
+      {
+       "w": "kemudian",
+       "from": 239,
+       "to": 269
+      },
+      {
+       "w": "dia",
+       "from": 269,
+       "to": 290
+      },
+      {
+       "w": "jatuh",
+       "from": 290,
+       "to": 321
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s02_proyek",
+   "from": 359,
+   "to": 1030,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Tahun seribu sembilan ratus empat puluh, Amerika membangun jembatan gantung Tacoma Narrows,",
+     "score": 0.902,
+     "file": "out/voice/tacoma/s02_proyek_0.wav",
+     "wordsSec": [
+      [
+       "Tahun",
+       0.0,
+       0.28
+      ],
+      [
+       "1940,",
+       0.28,
+       1.1
+      ],
+      [
+       "Amerika",
+       1.94,
+       2.28
+      ],
+      [
+       "membangun",
+       2.28,
+       2.76
+      ],
+      [
+       "jembatan",
+       2.76,
+       3.2
+      ],
+      [
+       "gantung",
+       3.2,
+       3.58
+      ],
+      [
+       "Takoman",
+       3.58,
+       4.0
+      ],
+      [
+       "Aros.",
+       4.0,
+       4.34
+      ]
+     ],
+     "from": 359,
+     "to": 632,
+     "words": [
+      {
+       "w": "Tahun",
+       "from": 359,
+       "to": 376
+      },
+      {
+       "w": "1940,",
+       "from": 376,
+       "to": 425
+      },
+      {
+       "w": "Amerika",
+       "from": 475,
+       "to": 496
+      },
+      {
+       "w": "membangun",
+       "from": 496,
+       "to": 524
+      },
+      {
+       "w": "jembatan",
+       "from": 524,
+       "to": 551
+      },
+      {
+       "w": "gantung",
+       "from": 551,
+       "to": 574
+      },
+      {
+       "w": "Takoman",
+       "from": 574,
+       "to": 599
+      },
+      {
+       "w": "Aros.",
+       "from": 599,
+       "to": 619
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "dan insinyurnya mengganti rangka tebal dengan gelagar tipis. Lebih ramping, lebih hemat!",
+     "score": 1.0,
+     "file": "out/voice/tacoma/s02_proyek_1.wav",
+     "wordsSec": [
+      [
+       "dan",
+       0.0,
+       0.28
+      ],
+      [
+       "insinyurnya",
+       0.28,
+       1.38
+      ],
+      [
+       "mengganti",
+       1.38,
+       1.92
+      ],
+      [
+       "rangka",
+       1.92,
+       2.26
+      ],
+      [
+       "tebal",
+       2.26,
+       2.66
+      ],
+      [
+       "dengan",
+       2.66,
+       2.94
+      ],
+      [
+       "gelagar",
+       2.94,
+       3.44
+      ],
+      [
+       "tipis,",
+       3.44,
+       3.98
+      ],
+      [
+       "lebih",
+       4.24,
+       4.44
+      ],
+      [
+       "ramping,",
+       4.44,
+       5.04
+      ],
+      [
+       "lebih",
+       5.3,
+       5.44
+      ],
+      [
+       "hemat.",
+       5.44,
+       5.92
+      ]
+     ],
+     "from": 641,
+     "to": 1003,
+     "words": [
+      {
+       "w": "dan",
+       "from": 641,
+       "to": 658
+      },
+      {
+       "w": "insinyurnya",
+       "from": 658,
+       "to": 724
+      },
+      {
+       "w": "mengganti",
+       "from": 724,
+       "to": 756
+      },
+      {
+       "w": "rangka",
+       "from": 756,
+       "to": 776
+      },
+      {
+       "w": "tebal",
+       "from": 776,
+       "to": 800
+      },
+      {
+       "w": "dengan",
+       "from": 800,
+       "to": 817
+      },
+      {
+       "w": "gelagar",
+       "from": 817,
+       "to": 847
+      },
+      {
+       "w": "tipis,",
+       "from": 847,
+       "to": 880
+      },
+      {
+       "w": "lebih",
+       "from": 895,
+       "to": 907
+      },
+      {
+       "w": "ramping,",
+       "from": 907,
+       "to": 943
+      },
+      {
+       "w": "lebih",
+       "from": 959,
+       "to": 967
+      },
+      {
+       "w": "hemat.",
+       "from": 967,
+       "to": 996
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s03_rival",
+   "from": 1030,
+   "to": 1358,
+   "lines": [
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Tenang saja, anginnya cuma angin!",
+     "score": 1.0,
+     "file": "out/voice/tacoma/s03_rival_0.wav",
+     "wordsSec": [
+      [
+       "Tenang",
+       0.0,
+       0.4
+      ],
+      [
+       "saja,",
+       0.4,
+       0.7
+      ],
+      [
+       "anginnya",
+       1.0,
+       1.52
+      ],
+      [
+       "cuma",
+       1.52,
+       1.7
+      ],
+      [
+       "angin",
+       1.7,
+       2.1
+      ]
+     ],
+     "from": 1030,
+     "to": 1165,
+     "words": [
+      {
+       "w": "Tenang",
+       "from": 1030,
+       "to": 1054
+      },
+      {
+       "w": "saja,",
+       "from": 1054,
+       "to": 1072
+      },
+      {
+       "w": "anginnya",
+       "from": 1090,
+       "to": 1121
+      },
+      {
+       "w": "cuma",
+       "from": 1121,
+       "to": 1132
+      },
+      {
+       "w": "angin",
+       "from": 1132,
+       "to": 1156
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "ara",
+     "text": "Pak, jembatannya terlalu lentur!",
+     "score": 1.0,
+     "file": "out/voice/tacoma/s03_rival_1.wav",
+     "wordsSec": [
+      [
+       "Pak,",
+       0.0,
+       0.14
+      ],
+      [
+       "jembatannya",
+       0.74,
+       1.28
+      ],
+      [
+       "terlalu",
+       1.28,
+       1.86
+      ],
+      [
+       "lentur.",
+       1.86,
+       2.4
+      ]
+     ],
+     "from": 1180,
+     "to": 1331,
+     "words": [
+      {
+       "w": "Pak,",
+       "from": 1180,
+       "to": 1189
+      },
+      {
+       "w": "jembatannya",
+       "from": 1225,
+       "to": 1257
+      },
+      {
+       "w": "terlalu",
+       "from": 1257,
+       "to": 1292
+      },
+      {
+       "w": "lentur.",
+       "from": 1292,
+       "to": 1324
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s04_naikturun",
+   "from": 1358,
+   "to": 1852,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Sejak bulan Mei jembatan sudah naik turun seperti ombak, dan para pekerja menjulukinya Galloping Gertie.",
+     "score": 0.983,
+     "file": "out/voice/tacoma/s04_naikturun_0.wav",
+     "wordsSec": [
+      [
+       "Sejak",
+       0.0,
+       0.3
+      ],
+      [
+       "bulan",
+       0.3,
+       0.58
+      ],
+      [
+       "Mei,",
+       0.58,
+       0.74
+      ],
+      [
+       "jembatan",
+       0.86,
+       1.24
+      ],
+      [
+       "sudah",
+       1.24,
+       1.44
+      ],
+      [
+       "naik",
+       1.44,
+       1.74
+      ],
+      [
+       "turun",
+       1.74,
+       2.12
+      ],
+      [
+       "seperti",
+       2.12,
+       2.36
+      ],
+      [
+       "omba,",
+       2.36,
+       3.08
+      ],
+      [
+       "dan",
+       3.16,
+       3.26
+      ],
+      [
+       "para",
+       3.26,
+       3.54
+      ],
+      [
+       "pekerja",
+       3.54,
+       3.98
+      ],
+      [
+       "menjulukinya",
+       3.98,
+       4.6
+      ],
+      [
+       "galoping",
+       4.6,
+       5.08
+      ],
+      [
+       "gerti.",
+       5.08,
+       5.54
+      ]
+     ],
+     "from": 1358,
+     "to": 1694,
+     "words": [
+      {
+       "w": "Sejak",
+       "from": 1358,
+       "to": 1376
+      },
+      {
+       "w": "bulan",
+       "from": 1376,
+       "to": 1393
+      },
+      {
+       "w": "Mei,",
+       "from": 1393,
+       "to": 1402
+      },
+      {
+       "w": "jembatan",
+       "from": 1409,
+       "to": 1432
+      },
+      {
+       "w": "sudah",
+       "from": 1432,
+       "to": 1444
+      },
+      {
+       "w": "naik",
+       "from": 1444,
+       "to": 1462
+      },
+      {
+       "w": "turun",
+       "from": 1462,
+       "to": 1485
+      },
+      {
+       "w": "seperti",
+       "from": 1485,
+       "to": 1499
+      },
+      {
+       "w": "omba,",
+       "from": 1499,
+       "to": 1543
+      },
+      {
+       "w": "dan",
+       "from": 1547,
+       "to": 1553
+      },
+      {
+       "w": "para",
+       "from": 1553,
+       "to": 1570
+      },
+      {
+       "w": "pekerja",
+       "from": 1570,
+       "to": 1597
+      },
+      {
+       "w": "menjulukinya",
+       "from": 1597,
+       "to": 1634
+      },
+      {
+       "w": "galoping",
+       "from": 1634,
+       "to": 1663
+      },
+      {
+       "w": "gerti.",
+       "from": 1663,
+       "to": 1690
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Pengemudi sampai mual di atasnya.",
+     "score": 0.982,
+     "file": "out/voice/tacoma/s04_naikturun_1.wav",
+     "wordsSec": [
+      [
+       "Penggemudi",
+       0.0,
+       0.46
+      ],
+      [
+       "sampai",
+       0.46,
+       0.78
+      ],
+      [
+       "mual",
+       0.78,
+       1.22
+      ],
+      [
+       "di",
+       1.22,
+       1.34
+      ],
+      [
+       "atasnya",
+       1.34,
+       1.78
+      ]
+     ],
+     "from": 1709,
+     "to": 1825,
+     "words": [
+      {
+       "w": "Penggemudi",
+       "from": 1709,
+       "to": 1737
+      },
+      {
+       "w": "sampai",
+       "from": 1737,
+       "to": 1756
+      },
+      {
+       "w": "mual",
+       "from": 1756,
+       "to": 1783
+      },
+      {
+       "w": "di",
+       "from": 1783,
+       "to": 1790
+      },
+      {
+       "w": "atasnya",
+       "from": 1790,
+       "to": 1816
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s05_puntir",
+   "from": 1852,
+   "to": 2332,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Pagi itu anginnya cuma enam puluhan kilometer per jam.",
+     "score": 0.976,
+     "file": "out/voice/tacoma/s05_puntir_0.wav",
+     "wordsSec": [
+      [
+       "Pagi",
+       0.0,
+       0.26
+      ],
+      [
+       "itu",
+       0.26,
+       0.46
+      ],
+      [
+       "anginnya",
+       0.46,
+       0.86
+      ],
+      [
+       "cuma",
+       0.86,
+       1.12
+      ],
+      [
+       "ampuluhan",
+       1.12,
+       1.74
+      ],
+      [
+       "kilometer",
+       1.74,
+       2.16
+      ],
+      [
+       "per",
+       2.16,
+       2.44
+      ],
+      [
+       "jam.",
+       2.44,
+       2.64
+      ]
+     ],
+     "from": 1852,
+     "to": 2024,
+     "words": [
+      {
+       "w": "Pagi",
+       "from": 1852,
+       "to": 1867
+      },
+      {
+       "w": "itu",
+       "from": 1867,
+       "to": 1879
+      },
+      {
+       "w": "anginnya",
+       "from": 1879,
+       "to": 1903
+      },
+      {
+       "w": "cuma",
+       "from": 1903,
+       "to": 1919
+      },
+      {
+       "w": "ampuluhan",
+       "from": 1919,
+       "to": 1956
+      },
+      {
+       "w": "kilometer",
+       "from": 1956,
+       "to": 1981
+      },
+      {
+       "w": "per",
+       "from": 1981,
+       "to": 1998
+      },
+      {
+       "w": "jam.",
+       "from": 1998,
+       "to": 2010
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Pukul sepuluh lewat tiga menit, gerakannya berubah: jembatan mulai memuntir!",
+     "score": 1.0,
+     "file": "out/voice/tacoma/s05_puntir_1.wav",
+     "wordsSec": [
+      [
+       "Pukul",
+       0.0,
+       0.26
+      ],
+      [
+       "10",
+       0.26,
+       0.54
+      ],
+      [
+       "lewat",
+       0.54,
+       0.84
+      ],
+      [
+       "3",
+       0.84,
+       1.04
+      ],
+      [
+       "menit,",
+       1.04,
+       1.46
+      ],
+      [
+       "gerakannya",
+       1.68,
+       2.12
+      ],
+      [
+       "berubah,",
+       2.12,
+       2.58
+      ],
+      [
+       "jembatan",
+       2.84,
+       3.4
+      ],
+      [
+       "mulai",
+       3.4,
+       3.7
+      ],
+      [
+       "memuntir.",
+       3.7,
+       4.28
+      ]
+     ],
+     "from": 2040,
+     "to": 2305,
+     "words": [
+      {
+       "w": "Pukul",
+       "from": 2040,
+       "to": 2056
+      },
+      {
+       "w": "10",
+       "from": 2056,
+       "to": 2072
+      },
+      {
+       "w": "lewat",
+       "from": 2072,
+       "to": 2090
+      },
+      {
+       "w": "3",
+       "from": 2090,
+       "to": 2102
+      },
+      {
+       "w": "menit,",
+       "from": 2102,
+       "to": 2128
+      },
+      {
+       "w": "gerakannya",
+       "from": 2141,
+       "to": 2167
+      },
+      {
+       "w": "berubah,",
+       "from": 2167,
+       "to": 2195
+      },
+      {
+       "w": "jembatan",
+       "from": 2210,
+       "to": 2244
+      },
+      {
+       "w": "mulai",
+       "from": 2244,
+       "to": 2262
+      },
+      {
+       "w": "memuntir.",
+       "from": 2262,
+       "to": 2297
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s06_kacau",
+   "from": 2332,
+   "to": 2676,
+   "lines": [
+    {
+     "style": "tegas",
+     "voice": "dodi",
+     "text": "Jalannya miring empat puluh lima derajat, beton berjatuhan, dan penggantungnya putus satu per satu!",
+     "score": 0.984,
+     "file": "out/voice/tacoma/s06_kacau_0.wav",
+     "wordsSec": [
+      [
+       "Yalannya",
+       0.0,
+       0.36
+      ],
+      [
+       "miring",
+       0.36,
+       0.74
+      ],
+      [
+       "45",
+       0.74,
+       1.18
+      ],
+      [
+       "derajat,",
+       1.18,
+       1.86
+      ],
+      [
+       "beton",
+       2.14,
+       2.38
+      ],
+      [
+       "berjatuhan,",
+       2.38,
+       3.04
+      ],
+      [
+       "dan",
+       3.38,
+       3.4
+      ],
+      [
+       "penggantungnya",
+       3.4,
+       4.02
+      ],
+      [
+       "putus",
+       4.02,
+       4.4
+      ],
+      [
+       "satu",
+       4.4,
+       4.64
+      ],
+      [
+       "per",
+       4.64,
+       4.8
+      ],
+      [
+       "satu.",
+       4.8,
+       5.12
+      ]
+     ],
+     "from": 2332,
+     "to": 2649,
+     "words": [
+      {
+       "w": "Yalannya",
+       "from": 2332,
+       "to": 2354
+      },
+      {
+       "w": "miring",
+       "from": 2354,
+       "to": 2377
+      },
+      {
+       "w": "45",
+       "from": 2377,
+       "to": 2403
+      },
+      {
+       "w": "derajat,",
+       "from": 2403,
+       "to": 2444
+      },
+      {
+       "w": "beton",
+       "from": 2461,
+       "to": 2475
+      },
+      {
+       "w": "berjatuhan,",
+       "from": 2475,
+       "to": 2515
+      },
+      {
+       "w": "dan",
+       "from": 2535,
+       "to": 2536
+      },
+      {
+       "w": "penggantungnya",
+       "from": 2536,
+       "to": 2574
+      },
+      {
+       "w": "putus",
+       "from": 2574,
+       "to": 2596
+      },
+      {
+       "w": "satu",
+       "from": 2596,
+       "to": 2611
+      },
+      {
+       "w": "per",
+       "from": 2611,
+       "to": 2620
+      },
+      {
+       "w": "satu.",
+       "from": 2620,
+       "to": 2640
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s07_ayunan",
+   "from": 2676,
+   "to": 3076,
+   "lines": [
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Pernah main ayunan? Kamu menekuk lutut tepat saat ayunan bergerak,",
+     "score": 0.991,
+     "file": "out/voice/tacoma/s07_ayunan_0.wav",
+     "wordsSec": [
+      [
+       "Pernah",
+       0.0,
+       0.32
+      ],
+      [
+       "main",
+       0.32,
+       0.48
+      ],
+      [
+       "ayunan,",
+       0.48,
+       0.92
+      ],
+      [
+       "kamu",
+       1.22,
+       1.46
+      ],
+      [
+       "menekuk",
+       1.46,
+       1.92
+      ],
+      [
+       "lutu",
+       1.92,
+       2.2
+      ],
+      [
+       "tepat",
+       2.2,
+       2.5
+      ],
+      [
+       "saat",
+       2.5,
+       2.66
+      ],
+      [
+       "ayunan",
+       2.66,
+       3.06
+      ],
+      [
+       "bergerak.",
+       3.06,
+       3.44
+      ]
+     ],
+     "from": 2676,
+     "to": 2887,
+     "words": [
+      {
+       "w": "Pernah",
+       "from": 2676,
+       "to": 2695
+      },
+      {
+       "w": "main",
+       "from": 2695,
+       "to": 2705
+      },
+      {
+       "w": "ayunan,",
+       "from": 2705,
+       "to": 2731
+      },
+      {
+       "w": "kamu",
+       "from": 2749,
+       "to": 2764
+      },
+      {
+       "w": "menekuk",
+       "from": 2764,
+       "to": 2791
+      },
+      {
+       "w": "lutu",
+       "from": 2791,
+       "to": 2808
+      },
+      {
+       "w": "tepat",
+       "from": 2808,
+       "to": 2826
+      },
+      {
+       "w": "saat",
+       "from": 2826,
+       "to": 2836
+      },
+      {
+       "w": "ayunan",
+       "from": 2836,
+       "to": 2860
+      },
+      {
+       "w": "bergerak.",
+       "from": 2860,
+       "to": 2883
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "dan ayunannya makin tinggi tanpa ada yang mendorong!",
+     "score": 1.0,
+     "file": "out/voice/tacoma/s07_ayunan_1.wav",
+     "wordsSec": [
+      [
+       "dan",
+       0.0,
+       0.16
+      ],
+      [
+       "ayunannya",
+       0.16,
+       0.7
+      ],
+      [
+       "makin",
+       0.7,
+       1.04
+      ],
+      [
+       "tinggi",
+       1.04,
+       1.32
+      ],
+      [
+       "tanpa",
+       1.32,
+       1.6
+      ],
+      [
+       "ada",
+       1.6,
+       1.76
+      ],
+      [
+       "yang",
+       1.76,
+       1.9
+      ],
+      [
+       "mendorong.",
+       1.9,
+       2.4
+      ]
+     ],
+     "from": 2896,
+     "to": 3049,
+     "words": [
+      {
+       "w": "dan",
+       "from": 2896,
+       "to": 2905
+      },
+      {
+       "w": "ayunannya",
+       "from": 2905,
+       "to": 2938
+      },
+      {
+       "w": "makin",
+       "from": 2938,
+       "to": 2958
+      },
+      {
+       "w": "tinggi",
+       "from": 2958,
+       "to": 2975
+      },
+      {
+       "w": "tanpa",
+       "from": 2975,
+       "to": 2992
+      },
+      {
+       "w": "ada",
+       "from": 2992,
+       "to": 3001
+      },
+      {
+       "w": "yang",
+       "from": 3001,
+       "to": 3010
+      },
+      {
+       "w": "mendorong.",
+       "from": 3010,
+       "to": 3040
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s08_makro",
+   "from": 3076,
+   "to": 3334,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Jembatan itu sama: geraknya sendiri terus memperkuat dorongan angin.",
+     "score": 1.0,
+     "file": "out/voice/tacoma/s08_makro_0.wav",
+     "wordsSec": [
+      [
+       "Jembatan",
+       0.0,
+       0.44
+      ],
+      [
+       "itu",
+       0.44,
+       0.56
+      ],
+      [
+       "sama,",
+       0.56,
+       0.84
+      ],
+      [
+       "geraknya",
+       1.08,
+       1.66
+      ],
+      [
+       "sendiri",
+       1.66,
+       2.02
+      ],
+      [
+       "terus",
+       2.02,
+       2.34
+      ],
+      [
+       "memperkuat",
+       2.34,
+       2.98
+      ],
+      [
+       "dorongan",
+       2.98,
+       3.36
+      ],
+      [
+       "angin.",
+       3.36,
+       3.66
+      ]
+     ],
+     "from": 3076,
+     "to": 3307,
+     "words": [
+      {
+       "w": "Jembatan",
+       "from": 3076,
+       "to": 3103
+      },
+      {
+       "w": "itu",
+       "from": 3103,
+       "to": 3110
+      },
+      {
+       "w": "sama,",
+       "from": 3110,
+       "to": 3127
+      },
+      {
+       "w": "geraknya",
+       "from": 3141,
+       "to": 3176
+      },
+      {
+       "w": "sendiri",
+       "from": 3176,
+       "to": 3198
+      },
+      {
+       "w": "terus",
+       "from": 3198,
+       "to": 3217
+      },
+      {
+       "w": "memperkuat",
+       "from": 3217,
+       "to": 3255
+      },
+      {
+       "w": "dorongan",
+       "from": 3255,
+       "to": 3278
+      },
+      {
+       "w": "angin.",
+       "from": 3278,
+       "to": 3296
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s09_runtuh",
+   "from": 3334,
+   "to": 3770,
+   "lines": [
+    {
+     "style": "tegas",
+     "voice": "dodi",
+     "text": "Satu jam kemudian, enam ratus kaki jalan patah dan jatuh ke selat!",
+     "score": 1.0,
+     "file": "out/voice/tacoma/s09_runtuh_0.wav",
+     "wordsSec": [
+      [
+       "Satu",
+       0.0,
+       0.36
+      ],
+      [
+       "jam",
+       0.36,
+       0.52
+      ],
+      [
+       "kemudian,",
+       0.52,
+       1.1
+      ],
+      [
+       "600",
+       1.24,
+       1.72
+      ],
+      [
+       "kaki",
+       1.72,
+       2.34
+      ],
+      [
+       "jalan",
+       2.34,
+       2.68
+      ],
+      [
+       "patah",
+       2.68,
+       3.04
+      ],
+      [
+       "dan",
+       3.04,
+       3.22
+      ],
+      [
+       "jatuh",
+       3.22,
+       3.6
+      ],
+      [
+       "keselat.",
+       3.6,
+       3.98
+      ]
+     ],
+     "from": 3334,
+     "to": 3574,
+     "words": [
+      {
+       "w": "Satu",
+       "from": 3334,
+       "to": 3355
+      },
+      {
+       "w": "jam",
+       "from": 3355,
+       "to": 3365
+      },
+      {
+       "w": "kemudian,",
+       "from": 3365,
+       "to": 3400
+      },
+      {
+       "w": "600",
+       "from": 3408,
+       "to": 3437
+      },
+      {
+       "w": "kaki",
+       "from": 3437,
+       "to": 3474
+      },
+      {
+       "w": "jalan",
+       "from": 3474,
+       "to": 3495
+      },
+      {
+       "w": "patah",
+       "from": 3495,
+       "to": 3516
+      },
+      {
+       "w": "dan",
+       "from": 3516,
+       "to": 3527
+      },
+      {
+       "w": "jatuh",
+       "from": 3527,
+       "to": 3550
+      },
+      {
+       "w": "keselat.",
+       "from": 3550,
+       "to": 3573
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Bajanya kuat, gelagarnya terlalu ramping.",
+     "score": 1.0,
+     "file": "out/voice/tacoma/s09_runtuh_1.wav",
+     "wordsSec": [
+      [
+       "Bajanya",
+       0.0,
+       0.46
+      ],
+      [
+       "kuat,",
+       0.46,
+       0.9
+      ],
+      [
+       "gelagarnya",
+       1.1,
+       1.56
+      ],
+      [
+       "terlalu",
+       1.56,
+       2.0
+      ],
+      [
+       "ramping.",
+       2.0,
+       2.42
+      ]
+     ],
+     "from": 3589,
+     "to": 3743,
+     "words": [
+      {
+       "w": "Bajanya",
+       "from": 3589,
+       "to": 3617
+      },
+      {
+       "w": "kuat,",
+       "from": 3617,
+       "to": 3643
+      },
+      {
+       "w": "gelagarnya",
+       "from": 3655,
+       "to": 3683
+      },
+      {
+       "w": "terlalu",
+       "from": 3683,
+       "to": 3709
+      },
+      {
+       "w": "ramping.",
+       "from": 3709,
+       "to": 3735
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s10_topi",
+   "from": 3770,
+   "to": 3985,
+   "lines": [
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Pemenangnya... topi Bowo.",
+     "score": 0.923,
+     "file": "out/voice/tacoma/s10_topi_0.wav",
+     "wordsSec": [
+      [
+       "Pemenangnya...",
+       0.0,
+       1.54
+      ],
+      [
+       "Topi",
+       1.54,
+       2.5
+      ],
+      [
+       "Buwok",
+       2.5,
+       3.0
+      ]
+     ],
+     "from": 3770,
+     "to": 3958,
+     "words": [
+      {
+       "w": "Pemenangnya...",
+       "from": 3770,
+       "to": 3862
+      },
+      {
+       "w": "Topi",
+       "from": 3862,
+       "to": 3920
+      },
+      {
+       "w": "Buwok",
+       "from": 3920,
+       "to": 3950
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
