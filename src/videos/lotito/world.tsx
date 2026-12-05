@@ -3,14 +3,16 @@
 /* 5 adegan: hook panggung → ruang periksa → eskalasi (panggung→hangar) */
 /* → analogi dapur → klimaks hangar. Karakter selalu bergerak (actL).   */
 /* ================================================================== */
-import React from "react";
+import React, { useLayoutEffect, useRef } from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
+import { useThree } from "@react-three/fiber";
+import * as THREE from "three";
 import { addSteadicamBreathing, addTremor, evaluateCamShots } from "../../camera";
 import type { Cam, CamKey } from "../../camera";
 import { atSceneOf, e01, mouthFreq, talkAt } from "../../engine";
 import type { SceneSpan, TimingLine, Vec3 } from "../../engine";
-import { RetroCard, RetroInHand, CARD, ACTIONS, eatLift } from "../../characters";
+import { RetroCard, RetroInHand, CARD, ACTIONS, eatLift, retroRigInfo, beanCanvasToWorld, BH } from "../../characters";
 import type { RetroParams } from "../../characters";
 import { LatarLotito, SET_ORIGIN } from "./latar";
 import type { SetId } from "./latar";
@@ -117,15 +119,67 @@ const Hand: React.FC<{ id: string; f0: number; p: RetroParams; pos: Vec3; h: num
   if (!a) return null;
   const t0 = Math.max(0, f - f0) * 0.5, t = a.loop ? t0 % a.dur : Math.min(a.dur, t0);
   const k = eatLift(id, t);
-  if (id === "gulp") {
-    const u = e01((f - 10) / 90); // pesawat utuh masuk ke mulut: mengecil dari hidung
-    const sc = 0.13 * (1 - u);
-    if (sc < 0.004) return null;
-    return <RetroInHand p={p} position={pos} height={h} cam={cam} hand="R" off={[0, 0.02, 0.08]} rot={[0, 0, Math.PI - 0.75 * k]}><group scale={sc}><Cessna p={[-3.0, -1.5, 0]} s={1} cut={0} spin={f * 0.9} /></group></RetroInHand>;
-  }
+  if (id === "gulp") return null;
   if (id === "chew" || id === "forkUp") return <RetroInHand p={p} position={pos} height={h} cam={cam} hand="R" off={[0, 0, 0.05]} rot={[0, 0, 0.35 + 1.0 * k]}><GarpuRaksasa s={0.32} p={[0, -0.55, 0]} /></RetroInHand>;
   if (id === "drink") return <RetroInHand p={p} position={pos} height={h} cam={cam} hand="R" off={[0, 0, 0.05]} rot={[0, 0, 0.6 * k]}><Gelas s={0.55} p={[0, -0.25, 0]} /></RetroInHand>;
   return null;
+};
+
+/** HOOK: mulut Michel melebar raksasa, satu pesawat utuh (besar) meluncur masuk hidung-dulu (dipotong bidang di mulut).
+ *  Hanya dipakai di panggung (origin dunia [0,0,0]) karena bidang potong memakai koordinat dunia. */
+const GULP_F0 = 6, GULP_DUR = 92;
+const gulpMouth = (f: number) => {
+  const grow = e01(f / 40), shrink = e01((f - 104) / 20);
+  return Math.max(0, (0.3 + 0.7 * grow) * (1 - shrink) - (f > 126 ? 1 : 0));
+};
+const PesawatMulut: React.FC<{ p: RetroParams; pos: Vec3; h: number; cam: Vec3; f: number }> = ({ p, pos, h, cam, f }) => {
+  const gl = useThree((x) => x.gl);
+  const grp = useRef<THREE.Group>(null);
+  const plane = useRef(new THREE.Plane(new THREE.Vector3(1, 0, 0), 0));
+  const info = retroRigInfo(p);
+  const mC: [number, number] = [info.head[0], info.head[1] + info.R * 0.42];
+  const m = beanCanvasToWorld(mC[0], mC[1], pos, h, cam, false, 0.07);
+  const face = Math.atan2(cam[0] - pos[0], cam[2] - pos[2]);
+  const px = h / BH; // dunia per piksel kanvas
+  const th = Math.PI / 2 + 0.5, S = 0.3;
+  const dl: Vec3 = [Math.cos(th), Math.sin(th), 0];
+  const dir: Vec3 = [dl[0] * Math.cos(face), dl[1], -dl[0] * Math.sin(face)];
+  const u = e01((f - GULP_F0) / GULP_DUR);
+  const sOff = -0.4 + u * (5.9 * S + 0.4 + 0.1); // jarak hidung dari bidang mulut (negatif = masih di luar)
+  const nose: Vec3 = [m[0] + dir[0] * sOff, m[1] + dir[1] * sOff, m[2] + dir[2] * sOff];
+  const g = gulpMouth(f), rw = info.R * 0.95 * px * g, rh = info.R * 0.7 * px * g;
+  plane.current.normal.set(-dir[0], -dir[1], -dir[2]);
+  plane.current.constant = dir[0] * m[0] + dir[1] * m[1] + dir[2] * m[2];
+  gl.localClippingEnabled = true;
+  useLayoutEffect(() => {
+    grp.current?.traverse((o) => {
+      const me = o as THREE.Mesh;
+      if (!me.isMesh || me.userData.clipDone) return;
+      me.material = (me.material as THREE.Material).clone();
+      (me.material as THREE.Material).clippingPlanes = [plane.current];
+      me.userData.clipDone = true;
+    });
+  });
+  const show = f < 130;
+  return (
+    <>
+      {g > 0.02 && (
+        <group position={[m[0], m[1] - rh * 0.1, m[2]]} rotation={[0, face, 0]}>
+          <mesh scale={[rw * 1.08, rh * 1.08, 1]}><circleGeometry args={[1, 40]} /><meshBasicMaterial color="#1b1410" /></mesh>
+          <mesh position={[0, 0, 0.004]} scale={[rw, rh, 1]}><circleGeometry args={[1, 40]} /><meshBasicMaterial color="#3a0f16" /></mesh>
+          <mesh position={[0, -rh * 0.45, 0.008]} scale={[rw * 0.55, rh * 0.32, 1]}><circleGeometry args={[1, 32]} /><meshBasicMaterial color="#e06a78" /></mesh>
+          <mesh position={[0, rh * 0.78, 0.008]}><planeGeometry args={[rw * 1.1, rh * 0.18]} /><meshBasicMaterial color="#fbf7f0" /></mesh>
+        </group>
+      )}
+      {show && (
+        <group ref={grp} position={nose} rotation={[0, face, 0]}>
+          <group rotation={[0, 0, th]}>
+            <group scale={S}><Cessna p={[-2.98, -1.5, 0]} s={1} cut={0} spin={f * 0.9} /></group>
+          </group>
+        </group>
+      )}
+    </>
+  );
 };
 
 const Crumbs: React.FC<{ f: number; at: Vec3 }> = ({ f, at: o }) => (
@@ -163,7 +217,8 @@ const Story: React.FC<{ f: number; camL: Vec3 }> = ({ f, camL }) => {
     <>
       {hasM && <RetroCard p={pm} position={mpos} height={mh} card={CARD_PBR} />}
       {hasM && <Hand id={mr.id} f0={mr.f0} p={pm} pos={mpos} h={mh} cam={camL} f={f} />}
-      {isHook && f > 40 && f < 150 && <Crumbs f={f} at={[mpos[0], mpos[1] + 1.2, mpos[2]]} />}
+      {isHook && <PesawatMulut p={pm} pos={mpos} h={mh} cam={camL} f={f} />}
+      {isHook && f > 60 && f < 150 && <Crumbs f={f} at={[mpos[0], mpos[1] + 1.2, mpos[2]]} />}
       {dokterP && <RetroCard p={dokterP} position={dkPos} height={2.2} card={CARD_PBR} />}
       {tr && <RetroCard p={tr.p} position={[2.4, 0.05, -2.0]} height={2.2} card={CARD_PBR} />}
       {sc === "s05_klimaks" && <Plakat p={[0.75, 0, -0.5]} r={[0, -0.4, 0]} s={0.95} />}
