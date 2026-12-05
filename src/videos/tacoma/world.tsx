@@ -5,11 +5,12 @@
 /*  (0,0,-400). Dek prosedural (bridge.tsx), tokoh RetroCard faceCam.  */
 /* ================================================================== */
 import React, { useMemo } from "react";
+import * as THREE from "three";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import { Rig, addSteadicamBreathing, addTremor, evaluateCamKeys } from "../../camera";
 import type { CamKey } from "../../camera";
-import { CinePost, LightShaft, RainStreaks, atSceneOf, clamp01, e01, getSoftPuffTex, mouthFreq, progOf, t30, talkAt, toSec, P, Box, G } from "../../engine";
+import { CinePost, LightShaft, RainStreaks, XRayBox, atSceneOf, clamp01, e01, getSoftPuffTex, mouthFreq, progOf, t30, talkAt, toSec, P, Box, G } from "../../engine";
 import type { SceneSpan, TimingLine, Vec3 } from "../../engine";
 import { RetroCard, RetroInHand, CARD, life, ACTIONS, poseOf } from "../../characters";
 import type { RetroParams } from "../../characters";
@@ -166,13 +167,44 @@ const Park: React.FC<{ f: number; sec: number }> = ({ f }) => {
   );
 };
 
-/* ------------------------------------------------------------------ cutaway X-ray gelagar */
-const XRayZone: React.FC<{ p: number }> = ({ p }) => (
-  <group position={XR}>
-    <mesh position={[0, 2.5, -6]}><planeGeometry args={[80, 50]} /><meshBasicMaterial color="#0d1830" toneMapped={false} /></mesh>
-    <group scale={3.4} position={[0, 2.0 + (1 - clamp01(p)) * 0.4, 0]}><GirderCompare p={[0, 0, 0]} s={1} r={[0, 0.25, 0]} /></group>
-  </group>
-);
+/* ------------------------------------------------------------------ cutaway X-ray gelagar (hologram transparan di jembatan asli) */
+const TrussWire: React.FC<{ len: number; h: number; z: number; color: string; opacity: number }> = ({ len, h, z, color, opacity }) => {
+  const geo = useMemo(() => {
+    const pts: number[] = [];
+    const n = 14;
+    for (let i = 0; i < n; i++) {
+      const x0 = -len / 2 + (len / n) * i, x1 = x0 + len / n;
+      const up = i % 2 === 0;
+      pts.push(x0, up ? -h / 2 : h / 2, z, x1, up ? h / 2 : -h / 2, z);
+      pts.push(x0, -h / 2, z, x1, -h / 2, z, x0, h / 2, z, x1, h / 2, z);
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+    return g;
+  }, [len, h, z]);
+  return (
+    <lineSegments geometry={geo} renderOrder={15}>
+      <lineBasicMaterial color={new THREE.Color(color).multiplyScalar(1.6)} transparent opacity={opacity} toneMapped={false} depthTest={false} />
+    </lineSegments>
+  );
+};
+
+const XRayZone: React.FC<{ p: number; s: BridgeState }> = ({ p, s }) => {
+  const x = -10;
+  const d = deckPoint(x, -BR.halfW, 0, s);
+  const pl = clamp01(p * 1.6), tr = clamp01(p * 1.6 - 0.6);
+  return (
+    <group position={[x, d[1], d[2]]}>
+      {/* gelagar pelat 8 ft yang dipakai: hologram cyan transparan di sisi dek */}
+      <XRayBox position={[0, -0.9, 0.1]} size={[10, 2.1, 0.55]} opacity={pl} fillColor="#4aa8d8" wireColor="#18e0ff" fillRatio={1} />
+      {/* rangka 25 ft yang ditolak: wireframe oranye menjulang di atasnya */}
+      <group position={[0, 2.35, 0.1]}>
+        <XRayBox size={[10, 6.5, 0.55]} opacity={tr * 0.55} fillColor="#ffb04a" wireColor="#ff9a2e" fillRatio={0.05} />
+        <TrussWire len={10} h={6.5} z={0} color="#ffb04a" opacity={tr * 0.95} />
+      </group>
+    </group>
+  );
+};
 
 /* ------------------------------------------------------------------ tokoh di dek (mengikuti gerak dek) */
 const OnDeck: React.FC<{ s: BridgeState; x: number; z: number; pose: RetroParams; flip?: boolean; pos?: Vec3; h?: number; dy?: number }> = ({ s, x, z, pose, flip = false, pos = [0, 0, 0], h = CH, dy = 0 }) => {
@@ -351,8 +383,8 @@ const SceneTacoma3D: React.FC<{ f: number }> = ({ f }) => {
     // s02 kantor: wide → X-ray gelagar
     [SC.s02_proyek.from,         O[0] + 0.5, 1.8, 3.0,  O[0] + 0.0, 1.25, -1.4, 44],
     [at("s02_proyek", 0.44),     O[0] + 0.2, 1.65, 2.2,  O[0] + 0.0, 1.3, -1.4, 40],
-    [at("s02_proyek", 0.47),     XR[0], 2.4, 21, XR[0], 2.2, 0, 46],
-    [SC.s02_proyek.to,           XR[0] + 0.4, 2.4, 18, XR[0], 2.2, 0, 44],
+    [at("s02_proyek", 0.47),     -15, 2.2, -25, -10, 1.3, -3.4, 46],
+    [SC.s02_proyek.to,           -13, 2.6, -23, -10, 1.3, -3.4, 44],
     // s03 rival: dua orang bergantian (OTS)
     [SC.s03_rival.from,          O[0] + 1.7, 1.6, 1.0,  O[0] - 0.7, 1.3, -1.4, 38],
     [at("s03_rival", 0.52),      O[0] + 1.6, 1.6, 1.0,  O[0] - 0.7, 1.3, -1.4, 38],
@@ -398,7 +430,7 @@ const SceneTacoma3D: React.FC<{ f: number }> = ({ f }) => {
   cam = addTremor(cam, f, SC.s05_puntir.from, SC.s06_kacau.to, { amp: 0.04, freqX: 1.3, freqY: 1.6 });
   cam = addTremor(cam, f, SC.s09_runtuh.from, at("s09_runtuh", 0.5), { amp: 0.06, freqX: 1.4, freqY: 1.8 });
 
-  if (f < SC.s02_proyek.from || (f >= SC.s04_naikturun.from && f < SC.s07_ayunan.from) || (f >= SC.s08_makro.from && f < SC.s09_runtuh.from)) {
+  if (f < SC.s02_proyek.from || (f >= at("s02_proyek", 0.46) && f < SC.s03_rival.from) || (f >= SC.s04_naikturun.from && f < SC.s07_ayunan.from) || (f >= SC.s08_makro.from && f < SC.s09_runtuh.from)) {
     const dy = (x: number) => deckAt(Math.max(-100, Math.min(100, x)), s).y;
     cam = { ...cam, pos: [cam.pos[0], cam.pos[1] + dy(cam.pos[0]), cam.pos[2]], look: [cam.look[0], cam.look[1] + dy(cam.look[0]), cam.look[2]] };
   }
@@ -533,7 +565,7 @@ const SceneTacoma3D: React.FC<{ f: number }> = ({ f }) => {
       )}
 
       {/* ===== ZONA X: cutaway X-ray ===== */}
-      {inXray && <XRayZone p={clamp01((f - at("s02_proyek", 0.46)) / 40)} />}
+      {inXray && <XRayZone p={clamp01((f - at("s02_proyek", 0.46)) / 60)} s={s} />}
 
       {/* ===== ZONA K: taman ayunan ===== */}
       {inPark && (() => {
