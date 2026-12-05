@@ -238,20 +238,34 @@ export const TacomaBridge: React.FC<{ s: BridgeState; pos?: Vec3; lampBroken?: n
 
 /* ------------------------------------------------------------------ air selat */
 const WATER_VS = `
-uniform float uT; varying vec3 vW; varying vec2 vUv;
-void main(){ vec3 p = position; float w = sin(p.x*0.09+uT*1.1)*0.5+sin(p.y*0.13-uT*0.9)*0.4+sin((p.x+p.y)*0.21+uT*1.7)*0.25;
-  vW = (modelMatrix*vec4(p.x,p.y,w*0.55,1.0)).xyz; vUv=uv; gl_Position = projectionMatrix*viewMatrix*vec4(vW,1.0); }`;
+uniform float uT; uniform float uWind; varying vec3 vW; varying vec2 vUv; varying float vH;
+void main(){ vec3 p = position; float amp = 0.55 + 1.9*uWind;
+  float w = sin(p.x*0.07+uT*1.1)*0.5+sin(p.y*0.11-uT*0.9)*0.45+sin((p.x+p.y)*0.17+uT*1.7)*0.3+sin((p.x-p.y)*0.31+uT*2.3)*0.12*uWind;
+  vH = w; vW = (modelMatrix*vec4(p.x,p.y,w*amp,1.0)).xyz; vUv=uv; gl_Position = projectionMatrix*viewMatrix*vec4(vW,1.0); }`;
 const WATER_FS = `
 uniform float uT; uniform float uWind; uniform vec3 uDeep; uniform vec3 uShallow; uniform vec3 uFoam; uniform vec3 uSplash;  uniform float uSplashT;
-varying vec3 vW; varying vec2 vUv;
+varying vec3 vW; varying vec2 vUv; varying float vH;
 float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
 float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
   return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }
-void main(){ vec2 q = vW.xz*0.22; float a = n(q+vec2(uT*0.3,0.))*0.6 + n(q*2.1-vec2(0.,uT*0.4))*0.4;
-  vec3 col = mix(uDeep, uShallow, smoothstep(0.25,0.85,a));
-  float crest = smoothstep(0.86,0.99,n(q*3.0+uT*0.5)); col = mix(col, uFoam, crest*0.18);
-  float st = smoothstep(0.74,0.96, n(vec2(vW.x*0.045 - uT*3.2*uWind, vW.z*0.8))*0.6 + n(vec2(vW.x*0.11 - uT*4.5*uWind, vW.z*1.7))*0.4); col = mix(col, uFoam, st*0.42*uWind);
-  float cap = smoothstep(0.9,0.99, n(q*5.0+vec2(-uT*2.0*uWind,0.))) * uWind; col = mix(col, uFoam, cap*0.5);
+void main(){ vec2 q = vW.xz*0.16;
+  float a = n(q+vec2(uT*0.3,0.))*0.6 + n(q*2.1-vec2(0.,uT*0.4))*0.4;
+  float hh = clamp(vH*0.5+0.5, 0.0, 1.0);
+  float lvl = a*0.55 + hh*0.45;
+  /* pita warna toon (4 tingkat) → tampak dilukis */
+  float band = floor(lvl*4.0)/4.0;
+  vec3 col = mix(uDeep*0.75, uShallow*1.05, smoothstep(0.15,0.85,band));
+  col = mix(col, col*vec3(0.85,1.05,1.12), 0.35);
+  /* garis kontur buih mengikuti lereng ombak */
+  float ln = abs(fract(lvl*7.0 + uT*0.25)-0.5);
+  float line = (1.0-smoothstep(0.0,0.07,ln)) * smoothstep(0.35,0.8,lvl);
+  col = mix(col, uFoam, line*(0.35+0.4*uWind));
+  /* puncak ombak berbuih tebal */
+  float crest = smoothstep(0.66 - 0.12*uWind, 0.8, lvl + (n(q*4.0+uT*0.6)-0.5)*0.25);
+  col = mix(col, uFoam, crest*(0.55+0.4*uWind));
+  /* coretan buih tertiup angin */
+  float st = smoothstep(0.74,0.96, n(vec2(vW.x*0.045 - uT*3.2*uWind, vW.z*0.8))*0.6 + n(vec2(vW.x*0.11 - uT*4.5*uWind, vW.z*1.7))*0.4); col = mix(col, uFoam, st*0.5*uWind);
+  float cap = smoothstep(0.9,0.99, n(q*5.0+vec2(-uT*2.0*uWind,0.))) * uWind; col = mix(col, uFoam, cap*0.6);
   float d = length(vW.xz - vec2(uSplash.x, uSplash.z)); float ring = exp(-pow((d - uSplashT*14.0)*0.35,2.0))*step(0.01,uSplashT)*exp(-uSplashT*0.7);
   col = mix(col, uFoam, clamp(ring,0.,1.)*0.9);
   gl_FragColor = vec4(col,1.0); }`;
@@ -272,7 +286,7 @@ export const Strait: React.FC<{ t: number; wind?: number; splashT?: number; spla
   mat.uniforms.uShallow.value.set(shallow);
   return (
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, BR.water, 0]} material={mat} receiveShadow>
-      <planeGeometry args={[900, 900, 60, 60]} />
+      <planeGeometry args={[900, 900, 150, 150]} />
     </mesh>
   );
 };
