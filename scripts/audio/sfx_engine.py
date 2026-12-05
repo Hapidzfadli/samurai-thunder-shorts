@@ -437,6 +437,38 @@ def sfx_car_horn(dur: float = 0.6) -> np.ndarray:
     return norm(x.astype(np.float32), 0.6)
 
 
+def sfx_hoot(dur: float = 0.9) -> np.ndarray:
+    """Hu-huu burung hantu: dua nada rendah bernapas."""
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    env = np.exp(-((t - 0.18) / 0.10) ** 2) * 0.7 + np.exp(-((t - 0.52) / 0.16) ** 2)
+    f = 330 - 40 * t
+    x = (np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.3 * np.sin(4 * np.pi * np.cumsum(f) / SR)) * env
+    return norm(lp(x.astype(np.float32), 1200), 0.5)
+
+
+def sfx_wood_knock(n_hits: int = 4, gap: float = 0.16) -> np.ndarray:
+    """Kentongan bambu: ketukan kayu berongga beruntun."""
+    total = int(SR * (n_hits * gap + 0.4))
+    out = np.zeros(total, np.float32)
+    for i in range(n_hits):
+        m = int(SR * 0.28)
+        t = np.arange(m) / SR
+        x = (np.sin(2 * np.pi * 420 * t) + 0.5 * np.sin(2 * np.pi * 780 * t)) * np.exp(-t * 22)
+        a = int(SR * gap * i)
+        out[a:a + m] += x.astype(np.float32)
+    return norm(out, 0.7)
+
+
+def sfx_crickets(dur: float, seed: int = 61) -> np.ndarray:
+    """Jangkrik malam: denyut nada tinggi 4,6 kHz."""
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    gate = (np.sin(2 * np.pi * 14 * t) > 0.3) * (np.sin(2 * np.pi * 1.7 * t + seed) > -0.2)
+    x = np.sin(2 * np.pi * 4600 * t) * gate
+    return norm(bp(x.astype(np.float32), 3800, 5400), 0.3)
+
+
 def music_bed(total: float, ip_t, ip_v, mutes) -> np.ndarray:
     N = int(SR * total) + SR
     out = np.zeros((N, 2), np.float32)

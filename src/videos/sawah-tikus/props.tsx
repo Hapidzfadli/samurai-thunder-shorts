@@ -53,8 +53,16 @@ export const BurungHantu: React.FC<PR & { wings?: number }> = ({ wings = 0, ...p
   </W>
 );
 
+/* ---- topi bowler lepas (running gag) ---- */
+export const BowlerHat: React.FC<PR> = (pr) => (
+  <W {...pr}>
+    <P g={G.cyl(0.34, 0.34, 0.3, 14)} c="#6a4a2a" position={[0, 0.14, 0]} />
+    <P g={G.cyl(0.52, 0.52, 0.05, 18)} c="#6a4a2a" position={[0, 0, 0]} />
+  </W>
+);
+
 /* ---- orang-orangan sawah (tiang + palang; badan dari kartu 2D bila perlu) ---- */
-export const OrangOrangan: React.FC<PR & { sway?: number }> = ({ sway = 0, ...pr }) => (
+export const OrangOrangan: React.FC<PR & { sway?: number; hat?: boolean }> = ({ sway = 0, hat = true, ...pr }) => (
   <W {...pr}>
     <Box s={[0.14, 3.4, 0.14]} c="#7a5a34" p={[0, 1.7, 0]} />
     <group rotation={[0, 0, sway * 0.06]} position={[0, 0, 0]}>
@@ -63,8 +71,7 @@ export const OrangOrangan: React.FC<PR & { sway?: number }> = ({ sway = 0, ...pr
       <P g={G.sph(0.38, 16, 12)} c="#e8d4a0" position={[0, 3.0, 0]} />
       {[-1, 1].map((x) => <P key={x} g={G.sph(0.05, 8, 6)} c={INKC} position={[x * 0.14, 3.05, 0.34]} o={false} />)}
       <Box s={[0.26, 0.04, 0.04]} c={INKC} p={[0, 2.88, 0.36]} o={false} />
-      <P g={G.cyl(0.34, 0.34, 0.3, 14)} c="#6a4a2a" position={[0, 3.46, 0]} />
-      <P g={G.cyl(0.52, 0.52, 0.05, 18)} c="#6a4a2a" position={[0, 3.32, 0]} />
+      {hat && <BowlerHat p={[0, 3.32, 0]} />}
       {[-1, 1].map((x) => <P key={`s${x}`} g={G.cone(0.14, 0.5, 6)} c="#e0bc54" position={[x * 1.45, 2.35, 0]} rotation={[0, 0, -x * Math.PI / 2]} o={1.5} />)}
     </group>
   </W>
