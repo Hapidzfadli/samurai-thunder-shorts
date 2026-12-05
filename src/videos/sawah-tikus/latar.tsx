@@ -301,11 +301,6 @@ export const LatarSawah: React.FC<{ mood: Mood; f: number; cam: Cam; focusRange?
       <Box s={[300, 1, 40]} c={pal.hill} p={[0, y0 - 1.2, z0 + 40]} o={false} />
 
       {/* pohon & bambu */}
-      <Kelapa p={[-18, y0, z0 + 2]} h={12} lean={0.28} f={f} seed={0.3} leaf={pal.leaf} />
-      <Kelapa p={[24, terrY(1), terrZ(1) + 4]} h={14} lean={-0.22} f={f} seed={1.2} leaf={pal.leaf} />
-      <Kelapa p={[-44, terrY(2), terrZ(2) + 5]} h={13} lean={0.2} f={f} seed={2.4} leaf={pal.leaf} />
-      <Kelapa p={[48, terrY(3), terrZ(3) + 3]} h={12} lean={0.3} f={f} seed={0.9} leaf={pal.leaf} />
-      <Kelapa p={[6, terrY(4), terrZ(4) + 4]} h={11} lean={-0.2} f={f} seed={3.3} leaf={pal.leaf} />
       <Bambu p={[34, y0, z0 - 6]} f={f} leaf={pal.leaf} />
       <Bambu p={[-60, terrY(1), terrZ(1)]} n={11} f={f} leaf={pal.leaf} />
       <Bambu p={[64, terrY(2), terrZ(2)]} n={10} f={f} leaf={pal.leaf} />
@@ -325,20 +320,25 @@ export const LatarSawah: React.FC<{ mood: Mood; f: number; cam: Cam; focusRange?
       {night && <BurungHantu p={[16, y0 + 5.9, z0 - 10]} r={[0, 0.3, 0]} s={0.55} wings={0.1} />}
 
 
-      {/* aset kit: pohon di bukit, semak/rumput di pematang, batu parit, bunga */}
-      {[[-70, 1, -150], [-52, 1, -165], [60, 1, -160], [82, 1, -150], [-92, 1, -140], [100, 1, -170], [-30, 2, -190], [30, 3, -185]].map(([x, q, z], i) => (
-        <Kit key={`t${i}`} n={`CommonTree_${(i % 4) + 1}`} p={[x, 2 + (q - 1) * 2, z]} s={3.2 + (i % 3) * 0.6} r={i * 1.3} sway={0.012} f={f} />
-      ))}
-      {Array.from({ length: NT }, (_, i) => [-52, -34, -16, 14, 36, 54].map((x, k) => (
-        <Kit key={`b${i}-${k}`} n={(i + k) % 2 === 0 ? "Plant_1_Big" : "Plant_7_Big"} p={[x + (k % 2) * 3, terrY(i) + 0.1, terrZ(i) + TD / 2 + 0.2 + wob(x, i)]} s={1.6 + ((i + k) % 3) * 0.3} r={i + k} />
-      )))}
-      {Array.from({ length: NT }, (_, i) => Array.from({ length: 16 }, (_, k) => {
-        const x = -58 + k * 7.6 + (i % 2) * 3;
-        return <Kit key={`g${i}-${k}`} n={["Grass_Common_Tall", "Grass_Wispy_Tall", "Grass_Common_Short", "Clover_1"][(i + k) % 4]} p={[x, terrY(i) + 0.15, terrZ(i) + TD / 2 + 0.55 + wob(x, i)]} s={1.6} r={k * 0.9} sway={0.05} f={f} />;
+      {/* ===== aset kit CC0: hutan di bukit, pohon di tepi teras, rumput/bunga/tanaman rapat, batu ===== */}
+      {Array.from({ length: 26 }, (_, i) => {
+        const x = -150 + i * 11.5 + ((i * 7) % 5), z = -150 - ((i * 13) % 40);
+        return <Kit key={`h${i}`} n={`CommonTree_${(i % 4) + 1}`} p={[x, 1 + (i % 3) * 1.5, z]} s={3.4 + (i % 4) * 0.7} r={i * 1.3} sway={0.01} f={f} />;
+      })}
+      {Array.from({ length: NT }, (_, i) => [-1, 1].flatMap((sd) => [0, 1, 2].map((k) => (
+        <Kit key={`s${i}-${sd}-${k}`} n={`CommonTree_${((i + k) % 4) + 1}`} p={[sd * (50 + k * 9 + (i % 2) * 4), terrY(i), terrZ(i) + 1 - k * 3]} s={4.2 + ((i + k) % 3) * 0.8} r={i + k + sd} sway={0.012} f={f} />
+      ))))}
+      {Array.from({ length: NT }, (_, i) => Array.from({ length: 34 }, (_, k) => {
+        const x = -62 + k * 3.7 + (i % 2) * 1.8;
+        const names = ["Grass_Common_Tall", "Grass_Wispy_Tall", "Grass_Common_Short", "Clover_1", "Plant_1_Big", "Grass_Common_Tall"];
+        return <Kit key={`g${i}-${k}`} n={names[(i + k) % names.length]} p={[x, terrY(i) + 0.12, terrZ(i) + TD / 2 + 0.5 + wob(x, i)]} s={1.5 + ((i * 3 + k) % 3) * 0.35} r={k * 0.9} sway={0.05} f={f} />;
+      }))}
+      {Array.from({ length: NT }, (_, i) => Array.from({ length: 9 }, (_, k) => {
+        const x = -58 + k * 14 + (i % 3) * 3;
+        return <Kit key={`fl${i}-${k}`} n={k % 2 ? "Flower_3_Group" : "Flower_4_Group"} p={[x, terrY(i) + 0.14, terrZ(i) + TD / 2 + 0.1 + wob(x, i)]} s={0.75} r={k} />;
       }))}
       {[-26, -20, -3, 10, 22, 30].map((x, k) => <Kit key={`r${k}`} n={`Rock_Medium_${(k % 3) + 1}`} p={[x, y0 - 0.15, z0 + TD / 2 + 5.2]} s={0.35 + (k % 3) * 0.15} r={k * 1.7} />)}
-      {[-36, -12, 4, 20, 40].map((x, k) => <Kit key={`fl${k}`} n={k % 2 ? "Flower_3_Group" : "Flower_4_Group"} p={[x, y0 + 0.15, z0 + TD / 2 - 0.2]} s={0.6} r={k} />)}
-      {[-40, 30, 50].map((x, k) => <Kit key={`fe${k}`} n={k % 2 ? "Plant_7_Big" : "Plant_1_Big"} p={[x, y0 + 0.1, z0 + 9]} s={2.2} r={k * 2} />)}
+      {[-40, 30, 50, -60, 62].map((x, k) => <Kit key={`fe${k}`} n={k % 2 ? "Plant_7_Big" : "Plant_1_Big"} p={[x, y0 + 0.1, z0 + 9 - k * 1.5]} s={2.4} r={k * 2} />)}
 
       {!night && <Burung f={f} />}
       {night && <Kunang f={f} />}
