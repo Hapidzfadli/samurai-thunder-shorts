@@ -120,3 +120,62 @@ export const SheetPemeranTacoma: React.FC = () => (
     </div>
   </AbsoluteFill>
 );
+
+/* ================================================================== */
+/* Lembar Properti & Latar 3D (2400×1500): 12 properti dalam kisi 4×3  */
+/* ================================================================== */
+import { ThreeCanvas } from "@remotion/three";
+import { ToonRes } from "../../engine";
+import { Rig } from "../../camera";
+import {
+  TowerPortal, DeckSegment, TollBooth, BridgeSign, Sedan1940, PressCamera, BowoCap, WindTunnel, DraftingTable, SwingSet, Windsock, GirderCompare, ClosedBarrier, LampPost,
+} from "./props";
+
+type Cell = [string, string, React.ReactNode];
+const CELLS: Cell[] = [
+  ["Menara portal Art Deco", "pelat baja silang, 4 strut (2 atas dek, 2 bawah), lampu merah puncak", <TowerPortal p={[0, -1.8, 0]} r={[0, -0.5, 0]} s={0.45} />],
+  ["Segmen dek + gelagar pelat", "jalan 2 lajur, trotoar 5 ft, pagar pipa, gelagar 8 ft, penggantung tiap 50 ft", <DeckSegment p={[0, -1.3, 0]} r={[0.35, -0.7, 0]} s={0.62} length={3.6} />],
+  ["Pos tol + palang", "pos krem atap hijau, palang belang merah-putih", <TollBooth p={[-0.9, -1.3, 0]} r={[0, -0.6, 0]} s={1.25} />],
+  ["Papan gerbang", "\"TACOMA NARROWS BRIDGE\" hijau-abu", <BridgeSign p={[0, -1.6, 0]} r={[0, -0.3, 0]} s={0.9} />],
+  ["Sedan 1940", "lampu depan menyala, spatbor melengkung (dua warna: biru tua & marun)", <group><Sedan1940 p={[0.3, -0.8, 0]} r={[0, -0.7, 0]} s={1.8} /></group>],
+  ["Kamera pers (Speed Graphic)", "kilat sinkron, dipegang wartawan (RetroInHand); kanan = saat flash", <group><PressCamera p={[-1.3, -0.2, 0]} r={[0, -0.6, 0]} s={4.5} /><PressCamera p={[1.4, -0.2, 0]} r={[0, -0.6, 0]} s={4.5} flash /></group>],
+  ["Topi Bowo (running gag)", "prop 3D terpisah: terbang, jatuh, ditangkap", <group><BowoCap p={[-1.3, -0.6, 0]} r={[0.3, -0.6, 0]} s={4.5} /><BowoCap p={[1.3, -0.3, 0]} r={[0.9, 0.8, 0.6]} s={4.5} /></group>],
+  ["Terowongan angin + model 1:20", "kaca, kipas besar, pita asap, anemometer", <WindTunnel p={[0, -0.9, 0]} r={[0.2, -0.5, 0]} s={0.8} fanAngle={0.5} />],
+  ["Meja gambar + cetak biru", "gelagar pelat 8 ft, penggaris geser, lampu meja, gulungan", <DraftingTable p={[0, -1.5, 0]} r={[0, -0.6, 0]} s={1.4} />],
+  ["Ayunan kayu (analogi)", "taman cerah, kursi jingga, rantai", <SwingSet p={[0, -1.8, 0]} r={[0, -0.7, 0]} s={1.2} angle={0.35} />],
+  ["Cutaway: pelat 8 ft vs rangka 25 ft", "hologram biru Fresnel (XRayBox/XRayPipe)", <GirderCompare p={[0, -0.1, 0]} r={[0, -0.5, 0]} s={1.9} />],
+  ["Windsock, tiang lampu, barikade", "indikator angin, tiang lampu (6 patah saat runtuh), \"JEMBATAN DITUTUP\"", <group><Windsock p={[-2.2, -1.8, 0]} s={1.5} wind={1} /><LampPost p={[-0.1, -1.8, 0.4]} s={1.4} /><ClosedBarrier p={[1.7, -1.8, -0.3]} r={[0, -0.5, 0]} s={0.65} /></group>],
+];
+
+export const SheetPropertiTacoma: React.FC = () => {
+  const W = 2400, H = 1600;
+  const cam = { pos: [0, 0, 27] as [number, number, number], look: [0, 0, 0] as [number, number, number], fov: 33, roll: 0 };
+  const cw = 6, ch = 4.9, pxu = H / (2 * 27 * Math.tan((33 * Math.PI) / 360));
+  const cyOf = (row: number) => ch * (1 - row) - 0.3;
+  return (
+    <AbsoluteFill style={{ background: "#cfdde0", fontFamily: "Inter, sans-serif", color: INK }}>
+      <ThreeCanvas width={W} height={H} shadows camera={{ fov: cam.fov, near: 0.05, far: 400, position: cam.pos }}>
+        <color attach="background" args={["#cfdde0"]} />
+        <ToonRes />
+        <Rig cam={cam} />
+        <hemisphereLight args={["#ffffff", "#8fa0a0", 1.4]} />
+        <directionalLight position={[-6, 12, 14]} intensity={2.4} color="#fff0d8" castShadow />
+        {CELLS.map(([, , node], i) => (
+          <group key={i} position={[(i % 4) * cw - 1.5 * cw, cyOf(Math.floor(i / 4)), 0]}>{node}</group>
+        ))}
+      </ThreeCanvas>
+      <div style={{ position: "absolute", top: 12, left: 30, fontSize: 34, fontWeight: 900 }}>
+        "JEMBATAN INI MENARI SAMPAI RUNTUH" · Properti & latar (palet Narrows Green)
+      </div>
+      {CELLS.map(([n, d], i) => {
+        const col = i % 4, row = Math.floor(i / 4);
+        return (
+          <div key={n} style={{ position: "absolute", left: 20 + col * 590, top: H / 2 - cyOf(row) * pxu + 195, width: 570, ...card, padding: "6px 12px", background: "rgba(250,248,240,0.92)" }}>
+            <div style={{ fontSize: 22, fontWeight: 900 }}>{String(i + 1).padStart(2, "0")} · {n}</div>
+            <div style={{ fontSize: 14, opacity: 0.85 }}>{d}</div>
+          </div>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
