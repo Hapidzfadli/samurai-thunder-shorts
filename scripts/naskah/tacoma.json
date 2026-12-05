@@ -1,0 +1,79 @@
+[
+  {
+    "scene": "s01_hook",
+    "takes": 4,
+    "lines": [
+      ["tegang", "Jembatan baja raksasa ini menari di atas laut.", "dodi"],
+      ["tegas", "Empat bulan kemudian, dia jatuh!", "dodi"]
+    ]
+  },
+  {
+    "scene": "s02_proyek",
+    "takes": 4,
+    "lines": [
+      ["narasi", "Tahun seribu sembilan ratus empat puluh, Amerika membangun jembatan gantung Tacoma Narrows,", "dodi"],
+      ["narasi", "dan insinyurnya mengganti rangka tebal dengan gelagar tipis. Lebih ramping, lebih hemat!", "dodi"]
+    ]
+  },
+  {
+    "scene": "s03_rival",
+    "takes": 4,
+    "lines": [
+      ["santai", "Tenang saja, anginnya cuma angin!", "dodi"],
+      ["tegang", "Pak, jembatannya terlalu lentur!", "ara"]
+    ]
+  },
+  {
+    "scene": "s04_naikturun",
+    "takes": 4,
+    "lines": [
+      ["narasi", "Sejak bulan Mei jembatan sudah naik turun seperti ombak, dan para pekerja menjulukinya Galloping Gertie.", "dodi"],
+      ["santai", "Pengemudi sampai mual di atasnya.", "dodi"]
+    ]
+  },
+  {
+    "scene": "s05_puntir",
+    "takes": 4,
+    "lines": [
+      ["tegang", "Pagi itu anginnya cuma enam puluhan kilometer per jam.", "dodi"],
+      ["tegang", "Pukul sepuluh lewat tiga menit, gerakannya berubah: jembatan mulai memuntir!", "dodi"]
+    ]
+  },
+  {
+    "scene": "s06_kacau",
+    "takes": 4,
+    "lines": [
+      ["tegas", "Jalannya miring empat puluh lima derajat, beton berjatuhan, dan penggantungnya putus satu per satu!", "dodi"]
+    ]
+  },
+  {
+    "scene": "s07_ayunan",
+    "takes": 4,
+    "lines": [
+      ["santai", "Pernah main ayunan? Kamu menekuk lutut tepat saat ayunan bergerak,", "dodi"],
+      ["narasi", "dan ayunannya makin tinggi tanpa ada yang mendorong!", "dodi"]
+    ]
+  },
+  {
+    "scene": "s08_makro",
+    "takes": 4,
+    "lines": [
+      ["narasi", "Jembatan itu sama: geraknya sendiri terus memperkuat dorongan angin.", "dodi"]
+    ]
+  },
+  {
+    "scene": "s09_runtuh",
+    "takes": 4,
+    "lines": [
+      ["tegas", "Satu jam kemudian, enam ratus kaki jalan patah dan jatuh ke selat!", "dodi"],
+      ["narasi", "Bajanya kuat, gelagarnya terlalu ramping.", "dodi"]
+    ]
+  },
+  {
+    "scene": "s10_topi",
+    "takes": 4,
+    "lines": [
+      ["santai", "Pemenangnya... topi Bowo.", "dodi"]
+    ]
+  }
+]

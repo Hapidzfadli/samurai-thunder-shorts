@@ -4,6 +4,7 @@ import "@fontsource/inter/800.css";
 import React from "react";
 import { Composition } from "remotion";
 import { Watermark } from "./engine";
+import { Tacoma, PratinjauTacoma, TACOMA_PICKS, TACOMA_FPS, TACOMA_FRAMES } from "./videos/tacoma";
 import { SheetPemeranTacoma, SheetPropertiTacoma, SheetGerakTacoma } from "./videos/tacoma/sheets";
 import { SheetGayaRetro, UjiGayaRetro } from "./characters/sheets/StyleGuideRetro";
 import { UjiBangunanRetro } from "./characters/sheets/BuildingStyleRetro";
@@ -75,6 +76,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="PratinjauLubangNasiVideo" component={PratinjauLubangNasiVideo} durationInFrames={LUBANG_NASI_PICKS.length} fps={30} width={1080} height={1920} />
       <Composition id="PratinjauBlenderLubangNasi" component={PratinjauBlenderLubangNasi} durationInFrames={PRATINJAU_BLENDER_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="PratinjauLubangNasi" component={PratinjauLubangNasi} durationInFrames={PRATINJAU_LN_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="Tacoma" component={Tacoma} durationInFrames={TACOMA_FRAMES} fps={TACOMA_FPS} width={1080} height={1920} defaultProps={{ withAudio: true }} />
+      <Composition id="PratinjauTacoma" component={PratinjauTacoma} durationInFrames={TACOMA_PICKS.length} fps={TACOMA_FPS} width={1080} height={1920} />
       <Composition id="SheetPemeranTacoma" component={SheetPemeranTacoma} durationInFrames={1} fps={60} width={2400} height={1620} />
       <Composition id="SheetPropertiTacoma" component={SheetPropertiTacoma} durationInFrames={1} fps={60} width={2400} height={1600} />
       <Composition id="SheetGerakTacoma" component={SheetGerakTacoma} durationInFrames={1} fps={60} width={2400} height={2200} />

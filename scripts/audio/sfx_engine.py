@@ -351,6 +351,92 @@ def sfx_drone(dur: float) -> np.ndarray:
 # ---------------------------------------------------------------------------
 # Musik latar: mars jenaka (snare + tuba oom-pah + glockenspiel)
 # ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
+# SFX khusus "JEMBATAN INI MENARI SAMPAI RUNTUH" (Tacoma)
+# ---------------------------------------------------------------------------
+def sfx_metal_groan(dur: float = 2.2, seed: int = 901) -> np.ndarray:
+    """Derit rangka baja: dua nada rendah meluncur + gesekan."""
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    f = 70 + 38 * np.sin(2 * np.pi * 0.55 * t) + 30 * t / dur
+    tone = np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.5 * np.sin(2 * np.pi * np.cumsum(f * 2.01) / SR)
+    scrape = bp(nz(n, seed), 400, 2200) * (0.3 + 0.7 * np.abs(np.sin(2 * np.pi * 1.7 * t)))
+    env = np.minimum(1.0, t / 0.25) * np.minimum(1.0, (dur - t) / 0.4)
+    return norm(((tone * 0.6 + scrape * 0.45) * env).astype(np.float32), 0.8)
+
+
+def sfx_cable_twang(dur: float = 1.3, f0: float = 190.0) -> np.ndarray:
+    """Kabel baja putus: denting tajam + dengung menurun."""
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    x = np.sin(2 * np.pi * f0 * (1 - 0.18 * (1 - np.exp(-t * 3))) * t) * np.exp(-t * 4.2)
+    x += 0.5 * np.sin(2 * np.pi * f0 * 2.76 * t) * np.exp(-t * 7.0)
+    crack = hp(nz(n, 911), 3000) * np.exp(-t * 90) * 0.9
+    return norm((x + crack).astype(np.float32), 0.9)
+
+
+def sfx_bolt_pop(seed: int = 921) -> np.ndarray:
+    n = int(SR * 0.22)
+    t = np.arange(n) / SR
+    x = bp(nz(n, seed), 1800, 7000) * np.exp(-t * 55) + np.sin(2 * np.pi * 900 * t) * np.exp(-t * 60) * 0.5
+    return norm(x.astype(np.float32), 0.85)
+
+
+def sfx_concrete_crash(dur: float = 1.6, seed: int = 931) -> np.ndarray:
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    rumble = lp(nz(n, seed), 260) * np.exp(-t * 2.2)
+    grit = bp(nz(n, seed + 1), 600, 4500) * np.exp(-t * 3.6)
+    hits = np.zeros(n, np.float32)
+    rng = np.random.default_rng(seed + 2)
+    for k in range(18):
+        i = int(rng.uniform(0, 0.8) * SR)
+        m = min(int(0.08 * SR), n - i)
+        if m > 0:
+            hits[i:i + m] += (rng.standard_normal(m) * np.exp(-np.arange(m) / SR * 60) * rng.uniform(0.3, 1.0)).astype(np.float32)
+    return norm((rumble * 1.2 + grit * 0.5 + hits * 0.7).astype(np.float32), 0.95)
+
+
+def sfx_waves(dur: float, seed: int = 941) -> np.ndarray:
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    x = lp(nz(n, seed), 900) * (0.55 + 0.45 * np.sin(2 * np.pi * t / 5.0 + 1.0) ** 2)
+    return norm(x.astype(np.float32), 0.45)
+
+
+def sfx_big_splash(dur: float = 2.4, seed: int = 951) -> np.ndarray:
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    body = bp(nz(n, seed), 120, 2400) * np.exp(-t * 2.4) * np.minimum(1.0, t / 0.03)
+    boom = np.sin(2 * np.pi * (52 + 40 * np.exp(-t * 6)) * t) * np.exp(-t * 3.2)
+    spray = hp(nz(n, seed + 1), 4000) * np.exp(-t * 3.0) * 0.4
+    return norm((body + boom * 0.9 + spray).astype(np.float32), 0.97)
+
+
+def sfx_camera_snap(seed: int = 961) -> np.ndarray:
+    """Jepret kamera pers + kilat sinkron."""
+    n = int(SR * 0.45)
+    t = np.arange(n) / SR
+    click = bp(nz(n, seed), 1500, 6000) * np.exp(-t * 70)
+    flash = hp(nz(n, seed + 1), 2500) * np.exp(-(t - 0.06) ** 2 * 1800) * (t > 0.05) * 0.8
+    return norm((click + flash).astype(np.float32), 0.8)
+
+
+def sfx_swing_creak(dur: float = 1.4) -> np.ndarray:
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    f = 520 + 90 * np.sin(2 * np.pi * 1.4 * t)
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * (0.35 + 0.65 * np.abs(np.sin(2 * np.pi * 1.4 * t)))
+    return norm((lp(x.astype(np.float32), 1800) * np.minimum(1.0, (dur - t) / 0.2)), 0.4)
+
+
+def sfx_car_horn(dur: float = 0.6) -> np.ndarray:
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    x = (np.sin(2 * np.pi * 420 * t) + np.sin(2 * np.pi * 530 * t) * 0.8) * np.minimum(1.0, t / 0.01) * np.minimum(1.0, (dur - t) / 0.05)
+    return norm(x.astype(np.float32), 0.6)
+
+
 def music_bed(total: float, ip_t, ip_v, mutes) -> np.ndarray:
     N = int(SR * total) + SR
     out = np.zeros((N, 2), np.float32)
