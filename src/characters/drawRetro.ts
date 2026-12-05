@@ -65,6 +65,8 @@ export type RetroParams = {
   legR?: [number, number];
   light?: 1 | -1; // sisi datang cahaya di kanvas (+1 kanan)
   sweat?: boolean;
+  dizzy?: boolean; // mata spiral (pusing/kekenyangan)
+  belly?: number; // 0..1 perut membuncit bulat (tampak depan)
   blink?: boolean;
   mouthOpen?: number;
   bob?: number;
@@ -455,6 +457,14 @@ const drawFace = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, cy: n
   c.restore();
   [-1, 1].forEach((d) => {
     const x = fx + d * sep;
+    if (p.dizzy) {
+      c.fillStyle = "#fff"; c.beginPath(); c.arc(x, ey, R * 0.17, 0, 7); c.fill();
+      c.strokeStyle = INK; c.lineWidth = 5; c.stroke();
+      c.lineWidth = 4.5; c.lineCap = "round"; c.beginPath();
+      for (let i = 0; i <= 44; i++) { const a = i * 0.45 * d, rr = (i / 44) * R * 0.14; const px = x + Math.cos(a) * rr, py = ey + Math.sin(a) * rr; if (i === 0) c.moveTo(px, py); else c.lineTo(px, py); }
+      c.stroke();
+      return;
+    }
     const big = e === "kaget" || e === "takut";
     if (e === "senang" && !p.blink) {
       // mata tertutup senang: busur tebal
@@ -717,6 +727,20 @@ const drawRetroFront = (c: CanvasRenderingContext2D, p: RetroParams) => {
   const light = p.light ?? 1;
   drawLegs(c, p, r);
   drawBody(c, p, r);
+  if (p.belly && p.belly > 0.01) {
+    const b = Math.min(1, p.belly), { s, cx, bodyTop } = r;
+    const bx = cx, by = bodyTop + s.bh * (0.6 + 0.04 * b), rx = s.bw * (0.5 + 0.43 * b), ry = s.bh * (0.2 + 0.3 * b);
+    c.save();
+    c.beginPath(); c.ellipse(bx, by, rx, ry, 0, 0, Math.PI * 2);
+    c.fillStyle = p.apron ?? "#cfcfd6"; c.fill();
+    c.save(); c.clip();
+    c.fillStyle = "rgba(60,40,80,0.2)"; c.beginPath(); c.ellipse(bx - (p.light ?? 1) * rx * 0.35, by + ry * 0.15, rx * 0.75, ry * 1.05, 0, 0, 7); c.fill();
+    c.fillStyle = "rgba(255,255,255,0.35)"; c.beginPath(); c.ellipse(bx + (p.light ?? 1) * rx * 0.38, by - ry * 0.35, rx * 0.22, ry * 0.3, -0.5, 0, 7); c.fill();
+    c.restore();
+    c.strokeStyle = INK; c.lineWidth = 8; c.stroke();
+    c.lineWidth = 5; c.beginPath(); c.arc(bx + rx * 0.08, by + ry * 0.12, 9, 0.3, Math.PI * 1.7); c.stroke();
+    c.restore();
+  }
   drawArm(c, p, r, "L");
   drawArm(c, p, r, "R");
   c.save();

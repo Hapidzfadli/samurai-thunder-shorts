@@ -1,6 +1,7 @@
 /* Komposisi 60 fps "DIA MAKAN SATU PESAWAT" (Michel Lotito, kisah nyata) */
 import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame } from "remotion";
+import { KomikLotito } from "./komik";
 import { Watermark, WordSubtitle, buildWordTrack } from "../../engine";
 import type { TimingWord } from "../../engine";
 import { KompleksLotito, LOTITO_FPS, LOTITO_FRAMES, LOTITO_SCENES, lotitoAt as at } from "./world";
@@ -41,6 +42,7 @@ export const Lotito: React.FC<{ withAudio?: boolean; clean?: boolean }> = ({ wit
   <AbsoluteFill style={{ background: "#000" }}>
     {withAudio && <Audio src={staticFile("audio/lotito_master.mp3")} />}
     <KompleksLotito />
+    <KomikLotito />
     <Watermark />
     {!clean && <Hud />}
     {!clean && <SubtitelLotito />}

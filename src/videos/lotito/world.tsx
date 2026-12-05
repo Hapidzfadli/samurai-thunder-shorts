@@ -37,7 +37,7 @@ const add = (a: Vec3, o: Vec3): Vec3 => [a[0] + o[0], a[1] + o[1], a[2] + o[2]];
 
 /* ------------------------------------------------------------------ jadwal aksi */
 type Sched = [number, string][];
-const ACT_S01: Sched = [[-28, "gulp"], [112, "swallow"], [at("s01_hook", 0.72), "rubBelly"]];
+const ACT_S01: Sched = [[-28, "gulp"], [112, "swallow"], [142, "rubBelly"]];
 const S02 = (i: number) => lineOf("s02_dokter", i).from;
 const S03 = (i: number) => lineOf("s03_eskalasi", i).from;
 const S04 = (i: number) => lineOf("s04_analogi", i).from;
@@ -132,6 +132,36 @@ const gulpMouth = (f: number) => {
   const grow = e01(f / 40), shrink = e01((f - 104) / 20);
   return Math.max(0, (0.3 + 0.7 * grow) * (1 - shrink) - (f > 126 ? 1 : 0));
 };
+const rnd = (a: number, b: number) => { const x = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453; return x - Math.floor(x); };
+const BURSTS = [30, 48, 66, 84];
+/** serpihan baut & logam yang menyembur dari mulut tiap gigitan + asap abu di sisi kanan */
+const Hancur: React.FC<{ f: number; m: Vec3; face: number; px: number }> = ({ f, m, face, px }) => {
+  const right: Vec3 = [Math.cos(face), 0, -Math.sin(face)], fwd: Vec3 = [Math.sin(face), 0, Math.cos(face)];
+  const at3 = (x: number, y: number, z: number): Vec3 => [m[0] + right[0] * x + fwd[0] * z, m[1] + y, m[2] + right[2] * x + fwd[2] * z];
+  const parts: React.ReactNode[] = [];
+  BURSTS.forEach((b, bi) => {
+    const age = (f - b) / 60;
+    if (age < 0 || age > 1) return;
+    for (let i = 0; i < 14; i++) {
+      const r1 = rnd(i, b), r2 = rnd(i + 9, b), r3 = rnd(i + 21, b), r4 = rnd(i + 33, b);
+      const pos = at3((r1 - 0.5) * 6 * age, 0.6 * (r2 - 0.3) + (1.2 + r2 * 3.4) * age - 4.8 * age * age, 0.3 + (0.8 + r3 * 1.4) * age);
+      const sz = 0.025 + r4 * 0.04;
+      const col = ["#e8e8ee", "#b9bcc6", "#c8453a", "#8a8d99"][(i + bi) % 4];
+      parts.push(i % 3 === 0
+        ? <mesh key={`${b}-${i}`} position={pos} rotation={[age * 9 + i, age * 7, i]}><cylinderGeometry args={[sz * 0.45, sz * 0.45, sz * 1.8, 6]} /><meshBasicMaterial color="#8a8d99" /></mesh>
+        : <mesh key={`${b}-${i}`} position={pos} rotation={[age * 8 + i, age * 6 + r1 * 3, i * 2]}><boxGeometry args={[sz * 1.6, sz * 0.5, sz]} /><meshBasicMaterial color={col} /></mesh>);
+    }
+  });
+  for (let i = 0; i < 9; i++) {
+    const t = (f - 40 - i * 7) / 80;
+    if (t < 0 || t > 1) continue;
+    const pos = at3(0.55 + 0.22 * (i % 3) + t * 0.35, -0.55 + t * 1.0 + 0.08 * i, 0.25);
+    parts.push(<mesh key={`s${i}`} position={pos} scale={(0.12 + 0.3 * t) * (1 + 0.15 * (i % 2))}><sphereGeometry args={[1, 14, 12]} /><meshBasicMaterial color="#9c9ca4" transparent opacity={0.5 * (1 - t)} depthWrite={false} /></mesh>);
+  }
+  void px;
+  return <>{parts}</>;
+};
+
 const PesawatMulut: React.FC<{ p: RetroParams; pos: Vec3; h: number; cam: Vec3; f: number }> = ({ p, pos, h, cam, f }) => {
   const gl = useThree((x) => x.gl);
   const grp = useRef<THREE.Group>(null);
@@ -171,6 +201,7 @@ const PesawatMulut: React.FC<{ p: RetroParams; pos: Vec3; h: number; cam: Vec3; 
           <mesh position={[0, rh * 0.78, 0.008]}><planeGeometry args={[rw * 1.1, rh * 0.18]} /><meshBasicMaterial color="#fbf7f0" /></mesh>
         </group>
       )}
+      <Hancur f={f} m={m} face={face} px={px} />
       {show && (
         <group ref={grp} position={nose} rotation={[0, face, 0]}>
           <group rotation={[0, 0, th]}>
@@ -180,6 +211,23 @@ const PesawatMulut: React.FC<{ p: RetroParams; pos: Vec3; h: number; cam: Vec3; 
       )}
     </>
   );
+};
+
+/** tubuh Michel di hook: marah → mengunyah bergetar → perut buncit → pusing kekenyangan */
+const hookBody = (p: RetroParams, f: number): RetroParams => {
+  const shake = e01((f - 24) / 8) * (1 - e01((f - 96) / 14));
+  const belly = e01((f - 100) / 46) * (1 + 0.035 * Math.sin(f * 0.45));
+  return {
+    ...p,
+    expr: f < 112 ? "marah" : p.expr,
+    headTilt: (p.headTilt ?? 0) + 4 * shake * Math.sin(f * 1.35),
+    squash: (p.squash ?? 0) + 0.03 * shake * Math.sin(f * 1.9),
+    legL: shake > 0.02 ? [-10 + 2 * shake * Math.sin(f * 1.6), 4] : p.legL,
+    legR: shake > 0.02 ? [10 - 2 * shake * Math.sin(f * 1.6), -4] : p.legR,
+    belly: Math.min(1.04, belly),
+    dizzy: f >= 120,
+    sweat: f >= 104,
+  };
 };
 
 const Crumbs: React.FC<{ f: number; at: Vec3 }> = ({ f, at: o }) => (
@@ -207,7 +255,8 @@ const Story: React.FC<{ f: number; camL: Vec3 }> = ({ f, camL }) => {
   const mr = wk?.moving ? { p: actL(MICHEL, "walk3q", f, 0, 1), id: "walk3q", f0: 0 } : mr0;
   const dr = D_SCHED[sc] ? run(DOKTER, D_SCHED[sc], f, 2) : null;
   const tr = set === "hangar" && sc === "s03_eskalasi" ? run(TUKANG, T_SCHED, f, 3) : null;
-  const pm: RetroParams = sc === "s02_dokter" ? { ...mr.p, expr: "datar" } : mr.p;
+  const pm0: RetroParams = sc === "s02_dokter" ? { ...mr.p, expr: "datar" } : mr.p;
+  const pm: RetroParams = sc === "s01_hook" ? hookBody(pm0, f) : pm0;
   const sD = lineOf("s02_dokter", 2);
   const dokterP = dr ? { ...dr.p, mouthOpen: f >= sD.from && f <= sD.to ? talk(f, "s02_dokter", 2) : (dr.p as RetroParams).mouthOpen } : null;
   const dkPos: Vec3 = sc === "s02_dokter" ? [0.5, 0.05, -1.6] : [1.6, 0.05, -1.0];
@@ -218,7 +267,7 @@ const Story: React.FC<{ f: number; camL: Vec3 }> = ({ f, camL }) => {
       {hasM && <RetroCard p={pm} position={mpos} height={mh} card={CARD_PBR} />}
       {hasM && <Hand id={mr.id} f0={mr.f0} p={pm} pos={mpos} h={mh} cam={camL} f={f} />}
       {isHook && <PesawatMulut p={pm} pos={mpos} h={mh} cam={camL} f={f} />}
-      {isHook && f > 60 && f < 150 && <Crumbs f={f} at={[mpos[0], mpos[1] + 1.2, mpos[2]]} />}
+      
       {dokterP && <RetroCard p={dokterP} position={dkPos} height={2.2} card={CARD_PBR} />}
       {tr && <RetroCard p={tr.p} position={[2.4, 0.05, -2.0]} height={2.2} card={CARD_PBR} />}
       {sc === "s05_klimaks" && <Plakat p={[0.75, 0, -0.5]} r={[0, -0.4, 0]} s={0.95} />}
@@ -249,6 +298,7 @@ export const KompleksLotito: React.FC = () => {
   const sh = shotAt(f), set = setAt(f), o = SET_ORIGIN[set];
   let cam: Cam = evaluateCamShots(KEYS, f, LOTITO_FRAMES, CUTS, 17);
   cam = addSteadicamBreathing(cam, f, 0.028, 0.022, 0.042, 0.058, 0.35);
+  if (sceneAt(f) === "s01_hook") cam = addTremor(cam, f, 28, 100, { amp: 0.035, freqX: 0.9, freqY: 1.1, lookFactor: 0.5 });
   if (set === "hangar" && sc3(f)) cam = addTremor(cam, f, S03(5) + 30, S03(5) + 150, { amp: 0.03, freqX: 0.7, freqY: 0.85, lookFactor: 0.5 });
   void sh;
   if (sc3(f) && set === "panggung") { const dx = mWalk(f).x * 0.85; cam = { ...cam, pos: [cam.pos[0] + dx, cam.pos[1], cam.pos[2]], look: [cam.look[0] + dx, cam.look[1], cam.look[2]] }; }
