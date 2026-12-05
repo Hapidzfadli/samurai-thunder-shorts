@@ -1,0 +1,839 @@
+{
+ "fps": 60,
+ "total": 3449,
+ "provisional": false,
+ "scenes": {
+  "s01_hook": {
+   "from": 0,
+   "to": 319,
+   "t0": 0.0,
+   "t1": 5.317
+  },
+  "s02_konflik": {
+   "from": 319,
+   "to": 698,
+   "t0": 5.317,
+   "t1": 11.64
+  },
+  "s03_jebakan": {
+   "from": 698,
+   "to": 927,
+   "t0": 11.64,
+   "t1": 15.447
+  },
+  "s04_orangorangan": {
+   "from": 927,
+   "to": 1188,
+   "t0": 15.447,
+   "t1": 19.803
+  },
+  "s05_kentongan": {
+   "from": 1188,
+   "to": 1528,
+   "t0": 19.803,
+   "t1": 25.46
+  },
+  "s06_analogi": {
+   "from": 1528,
+   "to": 1875,
+   "t0": 25.46,
+   "t1": 31.247
+  },
+  "s07_rubuha": {
+   "from": 1875,
+   "to": 2420,
+   "t0": 31.247,
+   "t1": 40.337
+  },
+  "s08_klimaks": {
+   "from": 2420,
+   "to": 2737,
+   "t0": 40.337,
+   "t1": 45.613
+  },
+  "s09_panen": {
+   "from": 2737,
+   "to": 2932,
+   "t0": 45.613,
+   "t1": 48.863
+  },
+  "s10_topi": {
+   "from": 2932,
+   "to": 3434,
+   "t0": 48.863,
+   "t1": 57.23
+  }
+ },
+ "lines": [
+  {
+   "scene": "s01_hook",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Tiap malam, sawah ini dirampok.",
+   "from": 1,
+   "to": 164,
+   "words": [
+    {
+     "w": "Tiap",
+     "from": 1,
+     "to": 18
+    },
+    {
+     "w": "malam,",
+     "from": 18,
+     "to": 44
+    },
+    {
+     "w": "sawah",
+     "from": 44,
+     "to": 85
+    },
+    {
+     "w": "ini",
+     "from": 85,
+     "to": 102
+    },
+    {
+     "w": "dirampok.",
+     "from": 102,
+     "to": 156
+    }
+   ]
+  },
+  {
+   "scene": "s01_hook",
+   "idx": 1,
+   "voice": "dodi",
+   "text": "Pelakunya... seribu tikus!",
+   "from": 168,
+   "to": 312,
+   "words": [
+    {
+     "w": "Pelakunya...",
+     "from": 168,
+     "to": 231
+    },
+    {
+     "w": "seribu",
+     "from": 231,
+     "to": 265
+    },
+    {
+     "w": "tikus!",
+     "from": 265,
+     "to": 303
+    }
+   ]
+  },
+  {
+   "scene": "s02_konflik",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Pak Karto sudah tiga musim gagal panen.",
+   "from": 325,
+   "to": 450,
+   "words": [
+    {
+     "w": "Pak",
+     "from": 325,
+     "to": 333
+    },
+    {
+     "w": "Karto",
+     "from": 333,
+     "to": 351
+    },
+    {
+     "w": "sudah",
+     "from": 351,
+     "to": 362
+    },
+    {
+     "w": "tiga",
+     "from": 362,
+     "to": 385
+    },
+    {
+     "w": "musim",
+     "from": 385,
+     "to": 402
+    },
+    {
+     "w": "gagal",
+     "from": 402,
+     "to": 418
+    },
+    {
+     "w": "panen.",
+     "from": 418,
+     "to": 439
+    }
+   ]
+  },
+  {
+   "scene": "s02_konflik",
+   "idx": 1,
+   "voice": "dodi",
+   "text": "Tenang, orang-orangan ini cukup!",
+   "from": 456,
+   "to": 577,
+   "words": [
+    {
+     "w": "Tenang,",
+     "from": 456,
+     "to": 493
+    },
+    {
+     "w": "orang-orangan",
+     "from": 493,
+     "to": 522
+    },
+    {
+     "w": "ini",
+     "from": 522,
+     "to": 534
+    },
+    {
+     "w": "cukup!",
+     "from": 534,
+     "to": 569
+    }
+   ]
+  },
+  {
+   "scene": "s02_konflik",
+   "idx": 2,
+   "voice": "ara",
+   "text": "Pak, tikusnya makin banyak.",
+   "from": 583,
+   "to": 690,
+   "words": [
+    {
+     "w": "Pak,",
+     "from": 583,
+     "to": 618
+    },
+    {
+     "w": "tikusnya",
+     "from": 618,
+     "to": 644
+    },
+    {
+     "w": "makin",
+     "from": 644,
+     "to": 665
+    },
+    {
+     "w": "banyak.",
+     "from": 665,
+     "to": 679
+    }
+   ]
+  },
+  {
+   "scene": "s03_jebakan",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Percobaan pertama, jebakan jepit.",
+   "from": 704,
+   "to": 807,
+   "words": [
+    {
+     "w": "Percobaan",
+     "from": 704,
+     "to": 730
+    },
+    {
+     "w": "pertama,",
+     "from": 730,
+     "to": 768
+    },
+    {
+     "w": "jebakan",
+     "from": 768,
+     "to": 781
+    },
+    {
+     "w": "jepit.",
+     "from": 781,
+     "to": 797
+    }
+   ]
+  },
+  {
+   "scene": "s03_jebakan",
+   "idx": 1,
+   "voice": "dodi",
+   "text": "Tikusnya cuma lewat, lalu makan.",
+   "from": 813,
+   "to": 918,
+   "words": [
+    {
+     "w": "Tikusnya",
+     "from": 813,
+     "to": 834
+    },
+    {
+     "w": "cuma",
+     "from": 834,
+     "to": 843
+    },
+    {
+     "w": "lewat,",
+     "from": 843,
+     "to": 867
+    },
+    {
+     "w": "lalu",
+     "from": 867,
+     "to": 885
+    },
+    {
+     "w": "makan.",
+     "from": 885,
+     "to": 899
+    }
+   ]
+  },
+  {
+   "scene": "s04_orangorangan",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Percobaan kedua, orang-orangan sawah.",
+   "from": 933,
+   "to": 1058,
+   "words": [
+    {
+     "w": "Percobaan",
+     "from": 933,
+     "to": 963
+    },
+    {
+     "w": "kedua,",
+     "from": 963,
+     "to": 984
+    },
+    {
+     "w": "orang-orangan",
+     "from": 984,
+     "to": 1027
+    },
+    {
+     "w": "sawah.",
+     "from": 1027,
+     "to": 1046
+    }
+   ]
+  },
+  {
+   "scene": "s04_orangorangan",
+   "idx": 1,
+   "voice": "dodi",
+   "text": "Tikusnya malah pinjam topinya.",
+   "from": 1064,
+   "to": 1180,
+   "words": [
+    {
+     "w": "Tikusnya",
+     "from": 1064,
+     "to": 1099
+    },
+    {
+     "w": "malah",
+     "from": 1099,
+     "to": 1124
+    },
+    {
+     "w": "pinjam",
+     "from": 1124,
+     "to": 1142
+    },
+    {
+     "w": "topinya.",
+     "from": 1142,
+     "to": 1168
+    }
+   ]
+  },
+  {
+   "scene": "s05_kentongan",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Percobaan ketiga, begadang pukul kentongan.",
+   "from": 1194,
+   "to": 1346,
+   "words": [
+    {
+     "w": "Percobaan",
+     "from": 1194,
+     "to": 1223
+    },
+    {
+     "w": "ketiga,",
+     "from": 1223,
+     "to": 1263
+    },
+    {
+     "w": "begadang",
+     "from": 1263,
+     "to": 1290
+    },
+    {
+     "w": "pukul",
+     "from": 1290,
+     "to": 1313
+    },
+    {
+     "w": "kentongan.",
+     "from": 1313,
+     "to": 1338
+    }
+   ]
+  },
+  {
+   "scene": "s05_kentongan",
+   "idx": 1,
+   "voice": "dodi",
+   "text": "Tikusnya makin banyak. Sawah makin botak!",
+   "from": 1352,
+   "to": 1519,
+   "words": [
+    {
+     "w": "Tikusnya",
+     "from": 1352,
+     "to": 1382
+    },
+    {
+     "w": "makin",
+     "from": 1382,
+     "to": 1399
+    },
+    {
+     "w": "banyak.",
+     "from": 1399,
+     "to": 1446
+    },
+    {
+     "w": "Sawah",
+     "from": 1446,
+     "to": 1475
+    },
+    {
+     "w": "makin",
+     "from": 1475,
+     "to": 1491
+    },
+    {
+     "w": "botak!",
+     "from": 1491,
+     "to": 1513
+    }
+   ]
+  },
+  {
+   "scene": "s06_analogi",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Bayangkan toko kue tanpa penjaga.",
+   "from": 1555,
+   "to": 1670,
+   "words": [
+    {
+     "w": "Bayangkan",
+     "from": 1555,
+     "to": 1579
+    },
+    {
+     "w": "toko",
+     "from": 1579,
+     "to": 1597
+    },
+    {
+     "w": "kue",
+     "from": 1597,
+     "to": 1611
+    },
+    {
+     "w": "tanpa",
+     "from": 1611,
+     "to": 1630
+    },
+    {
+     "w": "penjaga.",
+     "from": 1630,
+     "to": 1658
+    }
+   ]
+  },
+  {
+   "scene": "s06_analogi",
+   "idx": 1,
+   "voice": "dodi",
+   "text": "Pencurinya pasti datang. Penjaganya harus yang paling ditakuti.",
+   "from": 1676,
+   "to": 1868,
+   "words": [
+    {
+     "w": "Pencurinya",
+     "from": 1676,
+     "to": 1706
+    },
+    {
+     "w": "pasti",
+     "from": 1706,
+     "to": 1720
+    },
+    {
+     "w": "datang.",
+     "from": 1720,
+     "to": 1758
+    },
+    {
+     "w": "Penjaganya",
+     "from": 1758,
+     "to": 1786
+    },
+    {
+     "w": "harus",
+     "from": 1786,
+     "to": 1797
+    },
+    {
+     "w": "yang",
+     "from": 1797,
+     "to": 1808
+    },
+    {
+     "w": "paling",
+     "from": 1808,
+     "to": 1823
+    },
+    {
+     "w": "ditakuti.",
+     "from": 1823,
+     "to": 1853
+    }
+   ]
+  },
+  {
+   "scene": "s07_rubuha",
+   "idx": 0,
+   "voice": "ara",
+   "text": "Pak, penjaga alaminya burung hantu!",
+   "from": 1881,
+   "to": 2073,
+   "words": [
+    {
+     "w": "Pak,",
+     "from": 1881,
+     "to": 1928
+    },
+    {
+     "w": "penjaga",
+     "from": 1928,
+     "to": 1965
+    },
+    {
+     "w": "alaminya",
+     "from": 1965,
+     "to": 1996
+    },
+    {
+     "w": "burung",
+     "from": 1996,
+     "to": 2013
+    },
+    {
+     "w": "hantu!",
+     "from": 2013,
+     "to": 2039
+    }
+   ]
+  },
+  {
+   "scene": "s07_rubuha",
+   "idx": 1,
+   "voice": "dodi",
+   "text": "Satu ekor memangsa sekitar seribu tikus per tahun.",
+   "from": 2079,
+   "to": 2256,
+   "words": [
+    {
+     "w": "Satu",
+     "from": 2079,
+     "to": 2099
+    },
+    {
+     "w": "ekor",
+     "from": 2099,
+     "to": 2117
+    },
+    {
+     "w": "memangsa",
+     "from": 2117,
+     "to": 2153
+    },
+    {
+     "w": "sekitar",
+     "from": 2153,
+     "to": 2177
+    },
+    {
+     "w": "seribu",
+     "from": 2177,
+     "to": 2201
+    },
+    {
+     "w": "tikus",
+     "from": 2201,
+     "to": 2220
+    },
+    {
+     "w": "per",
+     "from": 2220,
+     "to": 2228
+    },
+    {
+     "w": "tahun.",
+     "from": 2228,
+     "to": 2241
+    }
+   ]
+  },
+  {
+   "scene": "s07_rubuha",
+   "idx": 2,
+   "voice": "dodi",
+   "text": "Rumah kayunya bernama rubuha.",
+   "from": 2262,
+   "to": 2412,
+   "words": [
+    {
+     "w": "Rumah",
+     "from": 2262,
+     "to": 2291
+    },
+    {
+     "w": "kayunya",
+     "from": 2291,
+     "to": 2317
+    },
+    {
+     "w": "bernama",
+     "from": 2317,
+     "to": 2358
+    },
+    {
+     "w": "rubuha.",
+     "from": 2358,
+     "to": 2401
+    }
+   ]
+  },
+  {
+   "scene": "s08_klimaks",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Malam itu, Pak Karto memasang rubuha.",
+   "from": 2426,
+   "to": 2577,
+   "words": [
+    {
+     "w": "Malam",
+     "from": 2426,
+     "to": 2447
+    },
+    {
+     "w": "itu,",
+     "from": 2447,
+     "to": 2465
+    },
+    {
+     "w": "Pak",
+     "from": 2465,
+     "to": 2491
+    },
+    {
+     "w": "Karto",
+     "from": 2491,
+     "to": 2518
+    },
+    {
+     "w": "memasang",
+     "from": 2518,
+     "to": 2546
+    },
+    {
+     "w": "rubuha.",
+     "from": 2546,
+     "to": 2567
+    }
+   ]
+  },
+  {
+   "scene": "s08_klimaks",
+   "idx": 1,
+   "voice": "dodi",
+   "text": "Burung hantu datang, tikusnya kabur!",
+   "from": 2584,
+   "to": 2728,
+   "words": [
+    {
+     "w": "Burung",
+     "from": 2584,
+     "to": 2604
+    },
+    {
+     "w": "hantu",
+     "from": 2604,
+     "to": 2617
+    },
+    {
+     "w": "datang,",
+     "from": 2617,
+     "to": 2660
+    },
+    {
+     "w": "tikusnya",
+     "from": 2660,
+     "to": 2686
+    },
+    {
+     "w": "kabur!",
+     "from": 2686,
+     "to": 2719
+    }
+   ]
+  },
+  {
+   "scene": "s09_panen",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Musim panen, sawahnya penuh padi emas.",
+   "from": 2743,
+   "to": 2914,
+   "words": [
+    {
+     "w": "Musim",
+     "from": 2743,
+     "to": 2761
+    },
+    {
+     "w": "panen,",
+     "from": 2761,
+     "to": 2787
+    },
+    {
+     "w": "sawahnya",
+     "from": 2787,
+     "to": 2836
+    },
+    {
+     "w": "penuh",
+     "from": 2836,
+     "to": 2857
+    },
+    {
+     "w": "padi",
+     "from": 2857,
+     "to": 2877
+    },
+    {
+     "w": "emas.",
+     "from": 2877,
+     "to": 2899
+    }
+   ]
+  },
+  {
+   "scene": "s10_topi",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Orang-orangan ini memang pahlawan!",
+   "from": 2950,
+   "to": 3072,
+   "words": [
+    {
+     "w": "Orang-orangan",
+     "from": 2950,
+     "to": 2983
+    },
+    {
+     "w": "ini",
+     "from": 2983,
+     "to": 2994
+    },
+    {
+     "w": "memang",
+     "from": 2994,
+     "to": 3007
+    },
+    {
+     "w": "pahlawan!",
+     "from": 3007,
+     "to": 3061
+    }
+   ]
+  },
+  {
+   "scene": "s10_topi",
+   "idx": 1,
+   "voice": "ara",
+   "text": "Pak, itu burung hantunya.",
+   "from": 3078,
+   "to": 3193,
+   "words": [
+    {
+     "w": "Pak,",
+     "from": 3078,
+     "to": 3111
+    },
+    {
+     "w": "itu",
+     "from": 3111,
+     "to": 3123
+    },
+    {
+     "w": "burung",
+     "from": 3123,
+     "to": 3152
+    },
+    {
+     "w": "hantunya.",
+     "from": 3152,
+     "to": 3179
+    }
+   ]
+  },
+  {
+   "scene": "s10_topi",
+   "idx": 2,
+   "voice": "dodi",
+   "text": "Pahlawannya... burung hantu bertopi.",
+   "from": 3199,
+   "to": 3350,
+   "words": [
+    {
+     "w": "Pahlawannya...",
+     "from": 3199,
+     "to": 3241
+    },
+    {
+     "w": "burung",
+     "from": 3241,
+     "to": 3285
+    },
+    {
+     "w": "hantu",
+     "from": 3285,
+     "to": 3307
+    },
+    {
+     "w": "bertopi.",
+     "from": 3307,
+     "to": 3339
+    }
+   ]
+  }
+ ]
+}
