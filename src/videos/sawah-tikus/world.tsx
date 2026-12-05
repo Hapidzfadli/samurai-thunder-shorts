@@ -109,7 +109,7 @@ const KEYS: CamKey[] = [
   K("s01_hook", 0.52, [-8, 6, 14], [2, 1.2, -8], 56), K("s01_hook", 1, [-4, 8, 16], [2, 1, -10], 56),
   K("s02_konflik", 0, [0.1, 1.7, 6.2], [0.1, 1.45, 1.4], 58), K("s02_konflik", 0.5, [0.1, 1.7, 5.8], [0.1, 1.5, 1.4], 55),
   K("s02_konflik", 0.52, [1.6, 1.7, 4.6], [1.0, 1.7, 1.6], 36), K("s02_konflik", 1, [1.5, 1.7, 4.4], [1.0, 1.7, 1.6], 35),
-  K("s03_jebakan", 0, [1.0, 0.9, 2.8], [-0.1, 0.15, 0.7], 38), K("s03_jebakan", 0.55, [0.8, 0.8, 2.6], [-0.2, 0.15, 0.7], 32),
+  K("s03_jebakan", 0, [0.9, 0.9, 2.9], [-0.7, 0.15, 0.8], 46), K("s03_jebakan", 0.55, [0.7, 0.8, 2.7], [-0.7, 0.15, 0.8], 42),
   K("s03_jebakan", 0.56, [-0.2, 1.8, 7.2], [-0.1, 0.9, 1.1], 44), K("s03_jebakan", 1, [0.1, 1.7, 6.4], [-0.1, 0.9, 1.1], 42),
   K("s04_orangorangan", 0, [4.4, 2.0, 8], [5.2, 1.8, 0.6], 44), K("s04_orangorangan", 0.5, [5.2, 2.4, 3.8], [5.8, 2.4, -1.5], 36),
   K("s04_orangorangan", 0.52, [8.4, 3.4, 3], [6, 3.3, -1.5], 30), K("s04_orangorangan", 1, [8, 3.4, 2.4], [6, 3.3, -1.5], 28),
@@ -145,7 +145,7 @@ const Story: React.FC<{ f: number; camX: number }> = ({ f, camX }) => {
   /* terbang: dari kiri-atas ke atap rubuha */
   const fl = e01((prog(f, "s08_klimaks") - 0.3) / 0.32);
   const flying = sc === "s08_klimaks" && !owlLanded && fl > 0;
-  const owlP: Vec3 = flying ? [lerp(-38, 10, fl), lerp(15, 5.62, fl) + Math.sin(fl * 9) * 0.4, lerp(-30, -2, fl)] : [10, 5.62, -2];
+  const owlP: Vec3 = flying ? [lerp(-38, 10, fl), lerp(15, 5.74, fl) + Math.sin(fl * 9) * 0.4, lerp(-30, -2, fl)] : [10, 5.74, -2];
   const showOwl = (f >= at("s08_klimaks", 0.3)) || sc === "s09_panen" || sc === "s10_topi";
   const wings = flying ? 0.5 + 0.5 * Math.sin(t * 14) : 0.1;
   const trapSnap = e01((prog(f, "s03_jebakan") - 0.3) / 0.06);
@@ -175,7 +175,7 @@ const Story: React.FC<{ f: number; camX: number }> = ({ f, camX }) => {
           <OrangOrangan p={[6, 0.1, -1.5]} r={[0, -0.3, 0]} s={1.1} sway={Math.sin(t * 1.4)} hat={!hatStolen} />
           {rub > 0 && <Rubuha p={[10, 0.1, -2]} r={[0, 0, 0]} s={1.2 * rub} />}
           {showOwl && <group><BurungHantu p={owlP} r={[0, flying ? 0.9 : 0, 0]} s={OWL_S} wings={wings} />{owlHat && <BowlerHat p={[owlP[0], owlP[1] + 2.28 * OWL_S, owlP[2]]} s={0.24} />}</group>}
-          {sc === "s03_jebakan" && (() => { const k = prog(f, sc), ap = e01(k / 0.28), fl = Math.max(0, (k - 0.3) / 0.1); const x = fl > 0 ? 0.1 + fl * fl * 14 : lerp(3.5, 0.1, ap); return <Tikus p={[x, 0.08, 0.7]} r={[0, fl > 0 ? 0 : Math.PI, 0]} s={0.24} mouth={Math.max(0, Math.sin(t * 9))} />; })()}
+          {sc === "s03_jebakan" && (() => { const k = prog(f, sc), ap = e01(k / 0.28), fl = Math.max(0, (k - 0.38) / 0.2); const x = fl > 0 ? -0.95 - fl * fl * 6 : lerp(-1.5, -0.95, ap); return <Tikus p={[x, 0.08, 0.9]} r={[0, fl > 0 ? Math.PI : 0, 0]} s={0.24} mouth={Math.max(0, Math.sin(t * 9))} />; })()}
           {sc === "s03_jebakan" && <group position={[-0.3, 0.12, 0.7]}><Box s={[1.0, 0.08, 0.5]} c="#8a6a3a" p={[0, 0, 0]} o={false} /><Box s={[0.08, 0.04, 0.46]} c="#9aa0a8" p={[0.3 - trapSnap * 0.5, 0.06 + (1 - trapSnap) * 0.12, 0]} r={[0, 0, (1 - trapSnap) * 0.9]} o={false} /></group>}
           {sc === "s04_orangorangan" && tp > 0.55 && <group><Tikus p={[6.9, 2.78, -1.5]} r={[0, 0, 0]} s={0.2} mouth={Math.max(0, Math.sin(t * 8))} /><BowlerHat p={[6.88, 3.02, -1.5]} s={0.26} /></group>}
           {crowd > 0 && <Swarm f={f} n={crowd} seed={sc === "s01_hook" ? 3 : 9} camX={camX} fleeFrom={sc === "s08_klimaks" ? at(sc, 0.62) : undefined} zr={sc === "s01_hook" ? [0.6, 1.8] : [-1.6, 3.4]} />}
