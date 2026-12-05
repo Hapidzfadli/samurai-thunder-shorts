@@ -3,13 +3,14 @@
 /*  Sawah terasering, gunung berlapis, kelapa, bambu, irigasi, gubuk,  */
 /*  orang-orangan, padi instancing bergoyang. Dua suasana: senja/malam */
 /* ================================================================== */
-import React, { useLayoutEffect, useMemo, useRef } from "react";
+import React, { useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
-import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { AbsoluteFill, continueRender, delayRender, useCurrentFrame } from "remotion";
+import { useThree } from "@react-three/fiber";
 import { ThreeCanvas } from "@remotion/three";
 import { Rig } from "../../camera";
 import type { Cam } from "../../camera";
-import { CinePost, P, Box, G } from "../../engine";
+import { CinePost, P, Box, G, OutlineCtx, loadGlbCached } from "../../engine";
 import type { Vec3 } from "../../engine";
 import { RetroSky } from "../../style";
 import { BurungHantu, Gubuk, Kentongan, OrangOrangan, Rubuha, Tikus } from "./props";
@@ -148,6 +149,47 @@ const Mountains: React.FC<{ pal: Pal }> = ({ pal }) => (
   </group>
 );
 
+/* ---------------- aset kit CC0 (Quaternius Stylized Nature MegaKit) ---------------- */
+const KIT_NAMES = ["CommonTree_1", "CommonTree_2", "CommonTree_3", "CommonTree_4", "Bush_Common", "Bush_Common_Flowers", "Grass_Common_Short", "Grass_Common_Tall", "Grass_Wispy_Tall", "Clover_1", "Rock_Medium_1", "Rock_Medium_2", "Rock_Medium_3", "Flower_3_Group", "Flower_4_Group", "Plant_1_Big", "Plant_7_Big"];
+const KitCtx = React.createContext<Record<string, THREE.Group>>({});
+
+/** Memuat semua aset kit SEKALI (satu delayRender) lalu membagikannya lewat context. */
+const KitProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { invalidate, advance } = useThree();
+  const [lib, setLib] = useState<Record<string, THREE.Group>>({});
+  const [handle] = useState(() => delayRender("kit nature"));
+  useEffect(() => {
+    Promise.all(KIT_NAMES.map((n) => loadGlbCached(`models/kit/nature/${n}.gltf`).then((g) => [n, g] as const)))
+      .then((e) => setLib(Object.fromEntries(e)))
+      .catch((err) => { console.error(err); continueRender(handle); });
+  }, [handle]);
+  useEffect(() => {
+    if (!Object.keys(lib).length) return;
+    invalidate();
+    const id = requestAnimationFrame(() => { invalidate(); advance(performance.now() / 1000, true); requestAnimationFrame(() => { invalidate(); advance(performance.now() / 1000, true); continueRender(handle); }); });
+    return () => cancelAnimationFrame(id);
+  }, [lib, handle, invalidate, advance]);
+  return <KitCtx.Provider value={lib}>{children}</KitCtx.Provider>;
+};
+
+const Kit: React.FC<{ n: string; p: Vec3; s?: number; r?: number; sway?: number; f?: number }> = ({ n, p, s = 1, r = 0, sway = 0, f = 0 }) => {
+  const sc = useContext(KitCtx)[n];
+  const obj = useMemo(() => {
+    if (!sc) return null;
+    const c = sc.clone(true);
+    c.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (!m.isMesh) return;
+      m.castShadow = true; m.receiveShadow = true;
+      const x = (m.material as THREE.MeshStandardMaterial);
+      x.roughness = 1; x.metalness = 0;
+    });
+    return c;
+  }, [sc]);
+  if (!obj) return null;
+  return <group position={p} rotation={[Math.sin(f / 60 * 1.3 + p[0]) * sway, r, 0]} scale={s}><primitive object={obj} /></group>;
+};
+
 /* ---------------- pohon kelapa ---------------- */
 const Kelapa: React.FC<{ p: Vec3; h?: number; lean?: number; f: number; seed?: number; leaf: string }> = ({ p, h = 11, lean = 0.2, f, seed = 0, leaf }) => {
   const segs = 8;
@@ -240,7 +282,8 @@ export const LatarSawah: React.FC<{ mood: Mood; f: number; cam: Cam; focusRange?
   const night = mood === "malam";
   const z0 = terrZ(0), y0 = terrY(0);
   return (
-    <>
+    <OutlineCtx.Provider value={false}>
+     <KitProvider>
       <Rig cam={cam} />
       <RetroSky at={cam.pos} pal={pal.sky} sunU={night ? 0.7 : 0.25} />
       <fog attach="fog" args={[pal.fog, pal.fogN, pal.fogF]} />
@@ -281,11 +324,28 @@ export const LatarSawah: React.FC<{ mood: Mood; f: number; cam: Cam; focusRange?
       ))}
       {night && <BurungHantu p={[16, y0 + 5.9, z0 - 10]} r={[0, 0.3, 0]} s={0.55} wings={0.1} />}
 
+
+      {/* aset kit: pohon di bukit, semak/rumput di pematang, batu parit, bunga */}
+      {[[-70, 1, -150], [-52, 1, -165], [60, 1, -160], [82, 1, -150], [-92, 1, -140], [100, 1, -170], [-30, 2, -190], [30, 3, -185]].map(([x, q, z], i) => (
+        <Kit key={`t${i}`} n={`CommonTree_${(i % 4) + 1}`} p={[x, 2 + (q - 1) * 2, z]} s={3.2 + (i % 3) * 0.6} r={i * 1.3} sway={0.012} f={f} />
+      ))}
+      {Array.from({ length: NT }, (_, i) => [-52, -34, -16, 14, 36, 54].map((x, k) => (
+        <Kit key={`b${i}-${k}`} n={(i + k) % 2 === 0 ? "Plant_1_Big" : "Plant_7_Big"} p={[x + (k % 2) * 3, terrY(i) + 0.1, terrZ(i) + TD / 2 + 0.2 + wob(x, i)]} s={1.6 + ((i + k) % 3) * 0.3} r={i + k} />
+      )))}
+      {Array.from({ length: NT }, (_, i) => Array.from({ length: 16 }, (_, k) => {
+        const x = -58 + k * 7.6 + (i % 2) * 3;
+        return <Kit key={`g${i}-${k}`} n={["Grass_Common_Tall", "Grass_Wispy_Tall", "Grass_Common_Short", "Clover_1"][(i + k) % 4]} p={[x, terrY(i) + 0.15, terrZ(i) + TD / 2 + 0.55 + wob(x, i)]} s={1.6} r={k * 0.9} sway={0.05} f={f} />;
+      }))}
+      {[-26, -20, -3, 10, 22, 30].map((x, k) => <Kit key={`r${k}`} n={`Rock_Medium_${(k % 3) + 1}`} p={[x, y0 - 0.15, z0 + TD / 2 + 5.2]} s={0.35 + (k % 3) * 0.15} r={k * 1.7} />)}
+      {[-36, -12, 4, 20, 40].map((x, k) => <Kit key={`fl${k}`} n={k % 2 ? "Flower_3_Group" : "Flower_4_Group"} p={[x, y0 + 0.15, z0 + TD / 2 - 0.2]} s={0.6} r={k} />)}
+      {[-40, 30, 50].map((x, k) => <Kit key={`fe${k}`} n={k % 2 ? "Plant_7_Big" : "Plant_1_Big"} p={[x, y0 + 0.1, z0 + 9]} s={2.2} r={k * 2} />)}
+
       {!night && <Burung f={f} />}
       {night && <Kunang f={f} />}
 
-      <CinePost look={{ exposure: pal.exposure, env: 0.34, ao: 1.3, aoRadius: 1.2, bloom: pal.bloom, ink: { strength: 0.45, contrast: 1.06, saturation: 1.25 }, dof: { focus: cam.look, range: focusRange, blur } }} />
-    </>
+      <CinePost look={{ exposure: pal.exposure, env: 0.34, ao: 1.3, aoRadius: 1.2, bloom: pal.bloom, ink: { strength: 0, contrast: 1.06, saturation: 1.25 }, dof: { focus: cam.look, range: focusRange, blur } }} />
+     </KitProvider>
+    </OutlineCtx.Provider>
   );
 };
 
