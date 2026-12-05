@@ -2,17 +2,18 @@ node_modules/
 .venv/
 dist/
 build/
+out/
 .DS_Store
 *.log
+__pycache__/
+*.pyc
 
-# Large downloaded model weights and raw YouTube full-length WAVs
+# Tekstur sementara Blender (sudah ter-pack di dalam public/models/*.glb)
+blender/tex_*/
+
+# Klip suara mentah sementara & bobot model TTS berukuran besar
+public/audio/*_voice.wav
+public/audio/*_voice.mp3
 voices/*.onnx
 voices/*.bin
 voices/yt_*.wav
-
-# Intermediate partial video renders
-out/*-part1.mp4
-out/*-part2.mp4
-out/concat*.txt
-out/wewe-video-only.mp4
-__pycache__/

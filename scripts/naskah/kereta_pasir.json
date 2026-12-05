@@ -1,0 +1,84 @@
+[
+  {
+    "scene": "s01_tuang",
+    "takes": 4,
+    "lines": [
+      ["tegang", "Masinis ini menuang satu ton pasir ke lokomotif baru,", "dodi"],
+      ["narasi", "lalu memasang pipa langsung mengarah ke rodanya sendiri.", "dodi"]
+    ]
+  },
+  {
+    "scene": "s02_gratis",
+    "takes": 4,
+    "lines": [
+      ["narasi", "Padahal masinis dibayar per ton muatan,", "dodi"],
+      ["tegas", "dan satu ton pasir itu dia angkut gratis!", "dodi"]
+    ]
+  },
+  {
+    "scene": "s03_ejek",
+    "takes": 4,
+    "lines": [
+      ["narasi", "Raja jalur dari lokomotif terbesar melongok sambil mengejek.", "dodi"],
+      ["santai", "Itu lokomotif, atau kotak pasir kucing?", "dodi"]
+    ]
+  },
+  {
+    "scene": "s04_panas",
+    "takes": 4,
+    "lines": [
+      ["narasi", "Keretanya cuma bawa batu bara dan air, jadi sepanjang musim panas dia selalu menang,", "dodi"],
+      ["santai", "sementara si pembawa pasir diam saja.", "dodi"]
+    ]
+  },
+  {
+    "scene": "s05_bukit1",
+    "takes": 4,
+    "lines": [
+      ["tegang", "Suatu pagi musim gugur, keduanya dapat rute sama: empat puluh gerbong menanjak tiga bukit.", "dodi"],
+      ["narasi", "Bukit pertama masih kering, kereta raksasa melesat jauh di depan!", "dodi"]
+    ]
+  },
+  {
+    "scene": "s06_bukit2",
+    "takes": 4,
+    "lines": [
+      ["tegang", "Di bukit kedua mulai gerimis, rodanya selip memercikkan api!", "dodi"],
+      ["santai", "Tapi dia malah nyengir, merasa tenaganya terlalu kuat untuk rel.", "dodi"]
+    ]
+  },
+  {
+    "scene": "s07_bukit3",
+    "takes": 4,
+    "lines": [
+      ["tegang", "Di bukit ketiga, daun basah menutupi rel,", "dodi"],
+      ["tegas", "rodanya berputar makin kencang tapi keretanya tak bergerak!", "dodi"]
+    ]
+  },
+  {
+    "scene": "s08_dapur",
+    "takes": 4,
+    "lines": [
+      ["santai", "Pernah lari di lantai dapur pakai kaus kaki?", "dodi"],
+      ["narasi", "Kakimu ngebut, tapi badanmu diam di tempat!", "dodi"]
+    ]
+  },
+  {
+    "scene": "s09_fisika",
+    "takes": 4,
+    "lines": [
+      ["tegang", "Begitulah roda baja di rel baja basah:", "dodi"],
+      ["tegas", "tenaga raksasa tanpa cengkeraman sama sekali!", "dodi"]
+    ]
+  },
+  {
+    "scene": "s10_menang",
+    "takes": 4,
+    "lines": [
+      ["narasi", "Di belakangnya, si masinis pasir menarik tuas.", "dodi"],
+      ["tegas", "Pasir mengalir di depan tiap roda, keretanya melenggang naik sementara rivalnya meluncur mundur!", "dodi"],
+      ["tegang", "Tolong, lempar sedikit pasirnya!", "dodi"],
+      ["santai", "Maaf, pasirnya buat kucing.", "dodi"]
+    ]
+  }
+]

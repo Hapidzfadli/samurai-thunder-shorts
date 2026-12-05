@@ -1,0 +1,81 @@
+[
+  {
+    "scene": "s01_hook",
+    "takes": 4,
+    "lines": [
+      ["tegang", "Pria ini mengikat empat puluh dua balon ke kursi taman.", "dodi"],
+      ["santai", "Niatnya cuma melayang sepuluh meter di halaman.", "dodi"]
+    ]
+  },
+  {
+    "scene": "s02_putus",
+    "takes": 4,
+    "lines": [
+      ["tegas", "Begitu talinya dipotong, kursinya langsung melesat bagai roket!", "dodi"],
+      ["tegang", "Larry! Kamu ketinggian!", "ara"]
+    ]
+  },
+  {
+    "scene": "s03_naik",
+    "takes": 4,
+    "lines": [
+      ["tegang", "Bukan sepuluh meter, dia tembus awan sampai empat ribu sembilan ratus meter!", "dodi"],
+      ["bisik", "Dingin sekali... tapi sodanya tetap aman.", "dodi"]
+    ]
+  },
+  {
+    "scene": "s04_pesawat",
+    "takes": 4,
+    "lines": [
+      ["tegang", "Tiba-tiba dia masuk jalur pesawat bandara Long Beach!", "dodi"],
+      ["tegas", "Menara! Barusan ada pria naik kursi taman di samping sayap!", "dodi"]
+    ]
+  },
+  {
+    "scene": "s05_radio",
+    "takes": 4,
+    "lines": [
+      ["tegang", "Halo darat, bilang bandara, saya baik-baik saja!", "dodi"]
+    ]
+  },
+  {
+    "scene": "s06_tembak",
+    "takes": 4,
+    "lines": [
+      ["narasi", "Supaya bisa turun, dia menembak balonnya satu per satu pakai senapan angin!", "dodi"]
+    ]
+  },
+  {
+    "scene": "s07_jatuh",
+    "takes": 4,
+    "lines": [
+      ["tegang", "Celakanya, kursi oleng, senapannya malah jatuh ke bawah!", "dodi"],
+      ["tegas", "Aduh, senapanku!", "dodi"]
+    ]
+  },
+  {
+    "scene": "s08_kabel",
+    "takes": 4,
+    "lines": [
+      ["tegang", "Kursi meluncur turun dan nyangkut di kabel listrik kota!", "dodi"],
+      ["narasi", "Satu komplek padam dua puluh menit, tapi Larry turun tanpa lecet!", "dodi"]
+    ]
+  },
+  {
+    "scene": "s09_polisi",
+    "takes": 4,
+    "lines": [
+      ["tegang", "Mau cabut SIM pilot, masalahnya dia nggak punya!", "dodi"],
+      ["santai", "Kenapa nekat terbang, Pak?", "ara"],
+      ["santai", "Pria nggak bisa cuma duduk diam!", "dodi"]
+    ]
+  },
+  {
+    "scene": "s10_museum",
+    "takes": 4,
+    "lines": [
+      ["narasi", "Anehnya, denda pesawat dibatalkan karena kursi taman bukan pesawat.", "dodi"],
+      ["santai", "Dan kursinya kini malah dipajang di Museum Smithsonian!", "dodi"]
+    ]
+  }
+]
