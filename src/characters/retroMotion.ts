@@ -88,7 +88,7 @@ export const walkFront = (ph: number, back = false, amp = 1): PP => {
 export const phaseOf = (dist: number, h: number, run = false) => dist / (h * (run ? 1.7 : 1.15));
 
 /* ------------------------------------------------------------------ aksi berbasis pose kunci */
-export type Prop = { kind: "ball" | "box" | "crate" | "chair" | "bag" | "hammer" | "crowbar" | "paper" | "flash" | "crateOpen" | "crateCut" | "camera" | "hat" | "railing" | "swing"; at: Pt; rot?: number; layer?: "back" | "front"; size?: number; on?: boolean };
+export type Prop = { kind: "ball" | "box" | "crate" | "chair" | "bag" | "hammer" | "crowbar" | "paper" | "flash" | "crateOpen" | "crateCut" | "camera" | "hat" | "railing" | "swing" | "fork" | "stetho" | "glass" | "grinder" | "wing"; at: Pt; rot?: number; layer?: "back" | "front"; size?: number; on?: boolean };
 export type Action = { id: string; label: string; dur: number; view: "side" | "front"; pose: (t: number) => PP; props?: (t: number, p: RetroParams) => Prop[]; loop?: boolean };
 
 const mid = (a: Pt, b: Pt): Pt => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
@@ -377,6 +377,72 @@ ACTIONS.push(
   { id: "runback", label: "LARI MENJAUH (belakang)", dur: 20, view: "front", loop: true, pose: (t) => runFront(t, true) },
   { id: "turn", label: "BERBALIK (depan → 3/4 → kembali)", dur: 48, view: "front", pose: turnAround },
   { id: "walk3q", label: "JALAN DIAGONAL 3/4", dur: 30, view: "front", loop: true, pose: walk3q },
+);
+
+
+/* ---------------------------------------------------------------- aksi khusus "Dia Makan Satu Pesawat" (Lotito) */
+/** mengunyah berat: rahang naik-turun, kepala miring, bahu ikut bergoyang (garpu di tangan kanan) */
+const chew = (t: number): PP => ({
+  ...BASE_FRONT, mouthOpen: 0.45 + 0.45 * Math.max(0, sinT(t, 14)), headTilt: 3.5 * sinT(t, 28), bob: 3 * Math.abs(sinT(t, 14)),
+  squash: 0.012 * sinT(t, 14), armL: [-18, 10], armR: [26, -50], expr: "senang",
+});
+/** menelan: dagu naik, tenggorokan turun, bahu naik, lega */
+const swallow = (t: number): PP => kf(t, [
+  [0, { mouthOpen: 0.1 }],
+  [8, { mouthOpen: 0, headTilt: -7, bob: 3 }],
+  [15, { mouthOpen: 0, headTilt: -9, bob: 6, squash: -0.03 }],
+  [22, { mouthOpen: 0, headTilt: 0, bob: 0, squash: 0.04, expr: "senang" }],
+  [30, { mouthOpen: 0.15, expr: "senang" }],
+], BASE_FRONT);
+/** minum: gelas besar ke mulut, kepala tengadah, lalu turunkan */
+const drink = (t: number): PP => kf(t, [
+  [0, { armR: [20, -20], armL: [-18, 10] }],
+  [14, { armR: [118, -112], armL: [-18, 10], headTilt: -3 }],
+  [32, { armR: [124, -118], armL: [-18, 10], headTilt: -12, bob: 3 }],
+  [44, { armR: [20, -20], armL: [-18, 10], headTilt: 0, expr: "senang" }],
+], BASE_FRONT);
+/** menepuk perut puas: telapak mengusap lingkaran, badan sedikit membusung */
+const rubBelly = (t: number): PP => ({
+  ...BASE_FRONT, armR: [26 + 4 * sinT(t, 36), -112 + 6 * cosT(t, 36)], armL: [-16, 10], squash: -0.02 + 0.01 * sinT(t, 18),
+  headTilt: 2 * sinT(t, 36), expr: "senang", mouthOpen: 0.15,
+});
+/** garpu ke mulut: angkat garpu raksasa lalu gigit (mulut membuka saat garpu tiba) */
+const forkUp = (t: number): PP => kf(t, [
+  [0, { armR: [34, -64], armL: [-18, 10] }],
+  [14, { armR: [108, -118], armL: [-18, 10], mouthOpen: 0.7, headTilt: 3 }],
+  [22, { armR: [112, -120], armL: [-18, 10], mouthOpen: 0.9, headTilt: 5 }],
+  [30, { armR: [104, -112], armL: [-18, 10], mouthOpen: 0.1, headTilt: 0, expr: "senang" }],
+  [40, { armR: [34, -64], armL: [-18, 10], mouthOpen: 0.3 }],
+], BASE_FRONT);
+/** dokter menempelkan stetoskop ke perut lalu menggeleng takjub */
+const stetho = (t: number): PP => kf(t, [
+  [0, { armR: [20, -20], armL: [-18, 10], expr: "datar" }],
+  [10, { armR: [28, -96], armL: [-18, 10], expr: "datar", headTilt: 4 }],
+  [22, { armR: [28, -96], armL: [-18, 10], expr: "kaget", headTilt: -3 }],
+  [32, { armR: [28, -96], armL: [-18, 10], expr: "kaget", headTilt: 5 }],
+  [44, { armR: [28, -96], armL: [-18, 10], expr: "kaget", headTilt: -5 }],
+], BASE_FRONT);
+/** menggerinda: dua tangan ke depan menahan gerinda, badan sedikit membungkuk, getar halus */
+const grind = (t: number): PP => ({
+  ...BASE_SIDE, pitch: 7 + 1.5 * sinT(t, 4), armL: [74, 28], armR: [78, 22], legL: [16, -14], legR: [-10, -8], bob: 0.8 * sinT(t, 4), expr: "datar",
+});
+/** mengangguk puas */
+const nodHappy = (t: number): PP => ({ ...BASE_FRONT, pitch: 2 + 4 * sinT(t, 30), headTilt: 2 * sinT(t, 60), bob: 2 * Math.abs(sinT(t, 30)), expr: "nyengir", armL: [-18, 10], armR: [18, -10] });
+const handBelly = (p: RetroParams): Pt => handR(p);
+ACTIONS.push(
+  { id: "chew", label: "MENGUNYAH BERAT (garpu di tangan)", dur: 28, view: "front", loop: true, pose: chew,
+    props: (_t, p) => [{ kind: "fork", at: handR(p), rot: -0.55, size: 0.7 }, { kind: "wing", at: [handR(p)[0] - 62, handR(p)[1] - 92], rot: -0.4, size: 0.5 }] },
+  { id: "swallow", label: "MENELAN (dagu naik, bahu naik)", dur: 30, view: "front", pose: swallow },
+  { id: "drink", label: "MINUM AIR DARI GELAS BESAR", dur: 44, view: "front", pose: drink,
+    props: (t, p) => [{ kind: "glass", at: [handR(p)[0] - (t > 10 ? 36 : 0), handR(p)[1] - (t > 10 ? 26 : 0)], rot: t > 10 ? -0.55 : 0, size: 1 }] },
+  { id: "rubBelly", label: "MENGUSAP PERUT PUAS", dur: 36, view: "front", loop: true, pose: rubBelly },
+  { id: "forkUp", label: "GARPU RAKSASA KE MULUT (gigit)", dur: 40, view: "front", pose: forkUp,
+    props: (_t, p) => [{ kind: "fork", at: handR(p), rot: -1.0, size: 0.62 }, { kind: "wing", at: [handR(p)[0] - 112, handR(p)[1] - 72], rot: -0.7, size: 0.5 }] },
+  { id: "stetho", label: "DOKTER: STETOSKOP DI PERUT, MENGGELENG TAKJUB", dur: 46, view: "front", pose: stetho,
+    props: (_t, p) => [{ kind: "stetho", at: handBelly(p), size: 1 }] },
+  { id: "grind", label: "MENGGERINDA LOGAM (percikan)", dur: 20, view: "side", loop: true, pose: grind,
+    props: (_t, p) => [{ kind: "grinder", at: mid(handR(p), handL(p)), size: 1, on: true }] },
+  { id: "nodHappy", label: "MENGANGGUK PUAS", dur: 30, view: "front", loop: true, pose: nodHappy },
 );
 
 /** Mengambil pose siap pakai dari pustaka `ACTIONS` berdasarkan id dan frame `t`. */
