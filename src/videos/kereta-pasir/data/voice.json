@@ -1,0 +1,2132 @@
+{
+ "fps": 60,
+ "totalFrames": 4443,
+ "scenes": [
+  {
+   "scene": "s01_tuang",
+   "from": 15,
+   "to": 373,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Masinis ini menuang satu ton pasir ke lokomotif baru,",
+     "score": 1.0,
+     "file": "out/voice/kereta_pasir/s01_tuang_0.wav",
+     "wordsSec": [
+      [
+       "Masinis",
+       0.0,
+       0.36
+      ],
+      [
+       "ini",
+       0.36,
+       0.56
+      ],
+      [
+       "menuang",
+       0.56,
+       0.88
+      ],
+      [
+       "1",
+       0.88,
+       1.06
+      ],
+      [
+       "ton",
+       1.06,
+       1.24
+      ],
+      [
+       "pasir",
+       1.24,
+       1.6
+      ],
+      [
+       "ke",
+       1.6,
+       1.74
+      ],
+      [
+       "lokomotif",
+       1.74,
+       2.2
+      ],
+      [
+       "baru.",
+       2.2,
+       2.4
+      ]
+     ],
+     "from": 15,
+     "to": 165,
+     "words": [
+      {
+       "w": "Masinis",
+       "from": 15,
+       "to": 37
+      },
+      {
+       "w": "ini",
+       "from": 37,
+       "to": 49
+      },
+      {
+       "w": "menuang",
+       "from": 49,
+       "to": 68
+      },
+      {
+       "w": "1",
+       "from": 68,
+       "to": 79
+      },
+      {
+       "w": "ton",
+       "from": 79,
+       "to": 89
+      },
+      {
+       "w": "pasir",
+       "from": 89,
+       "to": 111
+      },
+      {
+       "w": "ke",
+       "from": 111,
+       "to": 119
+      },
+      {
+       "w": "lokomotif",
+       "from": 119,
+       "to": 147
+      },
+      {
+       "w": "baru.",
+       "from": 147,
+       "to": 159
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "lalu memasang pipa langsung mengarah ke rodanya sendiri.",
+     "score": 1.0,
+     "file": "out/voice/kereta_pasir/s01_tuang_1.wav",
+     "wordsSec": [
+      [
+       "Lalu",
+       0.0,
+       0.28
+      ],
+      [
+       "memasang",
+       0.28,
+       0.72
+      ],
+      [
+       "pipa",
+       0.72,
+       1.06
+      ],
+      [
+       "langsung",
+       1.06,
+       1.46
+      ],
+      [
+       "mengarah",
+       1.46,
+       1.82
+      ],
+      [
+       "kerodanya",
+       1.82,
+       2.32
+      ],
+      [
+       "sendiri.",
+       2.32,
+       2.6
+      ]
+     ],
+     "from": 173,
+     "to": 346,
+     "words": [
+      {
+       "w": "Lalu",
+       "from": 173,
+       "to": 190
+      },
+      {
+       "w": "memasang",
+       "from": 190,
+       "to": 217
+      },
+      {
+       "w": "pipa",
+       "from": 217,
+       "to": 237
+      },
+      {
+       "w": "langsung",
+       "from": 237,
+       "to": 261
+      },
+      {
+       "w": "mengarah",
+       "from": 261,
+       "to": 283
+      },
+      {
+       "w": "kerodanya",
+       "from": 283,
+       "to": 313
+      },
+      {
+       "w": "sendiri.",
+       "from": 313,
+       "to": 329
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s02_gratis",
+   "from": 373,
+   "to": 683,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Padahal masinis dibayar per ton muatan,",
+     "score": 1.0,
+     "file": "out/voice/kereta_pasir/s02_gratis_0.wav",
+     "wordsSec": [
+      [
+       "Padahal",
+       0.0,
+       0.46
+      ],
+      [
+       "masinis",
+       0.46,
+       0.9
+      ],
+      [
+       "dibayar",
+       0.9,
+       1.3
+      ],
+      [
+       "perton",
+       1.3,
+       1.64
+      ],
+      [
+       "muatan?",
+       1.64,
+       2.04
+      ]
+     ],
+     "from": 373,
+     "to": 514,
+     "words": [
+      {
+       "w": "Padahal",
+       "from": 373,
+       "to": 401
+      },
+      {
+       "w": "masinis",
+       "from": 401,
+       "to": 427
+      },
+      {
+       "w": "dibayar",
+       "from": 427,
+       "to": 451
+      },
+      {
+       "w": "perton",
+       "from": 451,
+       "to": 472
+      },
+      {
+       "w": "muatan?",
+       "from": 472,
+       "to": 496
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "dodi",
+     "text": "dan satu ton pasir itu dia angkut gratis!",
+     "score": 1.0,
+     "file": "out/voice/kereta_pasir/s02_gratis_1.wav",
+     "wordsSec": [
+      [
+       "Dan",
+       0.0,
+       0.22
+      ],
+      [
+       "satu",
+       0.22,
+       0.48
+      ],
+      [
+       "ton",
+       0.48,
+       0.66
+      ],
+      [
+       "pasir",
+       0.66,
+       1.0
+      ],
+      [
+       "itu",
+       1.0,
+       1.16
+      ],
+      [
+       "dia",
+       1.16,
+       1.32
+      ],
+      [
+       "angkut",
+       1.32,
+       1.62
+      ],
+      [
+       "gratis.",
+       1.62,
+       2.1
+      ]
+     ],
+     "from": 522,
+     "to": 656,
+     "words": [
+      {
+       "w": "Dan",
+       "from": 522,
+       "to": 535
+      },
+      {
+       "w": "satu",
+       "from": 535,
+       "to": 551
+      },
+      {
+       "w": "ton",
+       "from": 551,
+       "to": 562
+      },
+      {
+       "w": "pasir",
+       "from": 562,
+       "to": 582
+      },
+      {
+       "w": "itu",
+       "from": 582,
+       "to": 592
+      },
+      {
+       "w": "dia",
+       "from": 592,
+       "to": 601
+      },
+      {
+       "w": "angkut",
+       "from": 601,
+       "to": 619
+      },
+      {
+       "w": "gratis.",
+       "from": 619,
+       "to": 648
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s03_ejek",
+   "from": 683,
+   "to": 1075,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Raja jalur dari lokomotif terbesar melongok sambil mengejek.",
+     "score": 0.981,
+     "file": "out/voice/kereta_pasir/s03_ejek_0.wav",
+     "wordsSec": [
+      [
+       "Raja",
+       0.0,
+       0.38
+      ],
+      [
+       "jalur",
+       0.38,
+       0.78
+      ],
+      [
+       "dari",
+       0.78,
+       0.98
+      ],
+      [
+       "lokomotif",
+       0.98,
+       1.6
+      ],
+      [
+       "terbesar",
+       1.6,
+       2.08
+      ],
+      [
+       "melongok",
+       2.08,
+       2.52
+      ],
+      [
+       "sambil",
+       2.52,
+       2.84
+      ],
+      [
+       "mengecek.",
+       2.84,
+       3.28
+      ]
+     ],
+     "from": 683,
+     "to": 891,
+     "words": [
+      {
+       "w": "Raja",
+       "from": 683,
+       "to": 706
+      },
+      {
+       "w": "jalur",
+       "from": 706,
+       "to": 730
+      },
+      {
+       "w": "dari",
+       "from": 730,
+       "to": 742
+      },
+      {
+       "w": "lokomotif",
+       "from": 742,
+       "to": 779
+      },
+      {
+       "w": "terbesar",
+       "from": 779,
+       "to": 808
+      },
+      {
+       "w": "melongok",
+       "from": 808,
+       "to": 835
+      },
+      {
+       "w": "sambil",
+       "from": 835,
+       "to": 854
+      },
+      {
+       "w": "mengecek.",
+       "from": 854,
+       "to": 880
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Itu lokomotif, atau kotak pasir kucing?",
+     "score": 1.0,
+     "file": "out/voice/kereta_pasir/s03_ejek_1.wav",
+     "wordsSec": [
+      [
+       "itu",
+       0.0,
+       0.22
+      ],
+      [
+       "lokomotif",
+       0.22,
+       0.86
+      ],
+      [
+       "atau",
+       0.86,
+       1.2
+      ],
+      [
+       "kotak",
+       1.2,
+       1.5
+      ],
+      [
+       "pasir",
+       1.5,
+       1.8
+      ],
+      [
+       "kucing.",
+       1.8,
+       2.26
+      ]
+     ],
+     "from": 907,
+     "to": 1048,
+     "words": [
+      {
+       "w": "itu",
+       "from": 907,
+       "to": 920
+      },
+      {
+       "w": "lokomotif",
+       "from": 920,
+       "to": 958
+      },
+      {
+       "w": "atau",
+       "from": 958,
+       "to": 979
+      },
+      {
+       "w": "kotak",
+       "from": 979,
+       "to": 997
+      },
+      {
+       "w": "pasir",
+       "from": 997,
+       "to": 1015
+      },
+      {
+       "w": "kucing.",
+       "from": 1015,
+       "to": 1042
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s04_panas",
+   "from": 1075,
+   "to": 1484,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Keretanya cuma bawa batu bara dan air, jadi sepanjang musim panas dia selalu menang,",
+     "score": 0.993,
+     "file": "out/voice/kereta_pasir/s04_panas_0.wav",
+     "wordsSec": [
+      [
+       "Keretanya",
+       0.0,
+       0.46
+      ],
+      [
+       "cuma",
+       0.46,
+       0.66
+      ],
+      [
+       "bawa",
+       0.66,
+       0.96
+      ],
+      [
+       "batu",
+       0.96,
+       1.22
+      ],
+      [
+       "barat",
+       1.22,
+       1.48
+      ],
+      [
+       "dan",
+       1.48,
+       1.6
+      ],
+      [
+       "air,",
+       1.6,
+       1.88
+      ],
+      [
+       "jadi",
+       2.12,
+       2.3
+      ],
+      [
+       "sepanjang",
+       2.3,
+       2.74
+      ],
+      [
+       "musim",
+       2.74,
+       3.0
+      ],
+      [
+       "panas",
+       3.0,
+       3.32
+      ],
+      [
+       "dia",
+       3.32,
+       3.48
+      ],
+      [
+       "selalu",
+       3.48,
+       3.84
+      ],
+      [
+       "menang.",
+       3.84,
+       4.14
+      ]
+     ],
+     "from": 1075,
+     "to": 1333,
+     "words": [
+      {
+       "w": "Keretanya",
+       "from": 1075,
+       "to": 1103
+      },
+      {
+       "w": "cuma",
+       "from": 1103,
+       "to": 1115
+      },
+      {
+       "w": "bawa",
+       "from": 1115,
+       "to": 1133
+      },
+      {
+       "w": "batu",
+       "from": 1133,
+       "to": 1149
+      },
+      {
+       "w": "barat",
+       "from": 1149,
+       "to": 1164
+      },
+      {
+       "w": "dan",
+       "from": 1164,
+       "to": 1171
+      },
+      {
+       "w": "air,",
+       "from": 1171,
+       "to": 1188
+      },
+      {
+       "w": "jadi",
+       "from": 1203,
+       "to": 1213
+      },
+      {
+       "w": "sepanjang",
+       "from": 1213,
+       "to": 1240
+      },
+      {
+       "w": "musim",
+       "from": 1240,
+       "to": 1255
+      },
+      {
+       "w": "panas",
+       "from": 1255,
+       "to": 1275
+      },
+      {
+       "w": "dia",
+       "from": 1275,
+       "to": 1284
+      },
+      {
+       "w": "selalu",
+       "from": 1284,
+       "to": 1306
+      },
+      {
+       "w": "menang.",
+       "from": 1306,
+       "to": 1324
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "sementara si pembawa pasir diam saja.",
+     "score": 0.984,
+     "file": "out/voice/kereta_pasir/s04_panas_1.wav",
+     "wordsSec": [
+      [
+       "sementara",
+       0.0,
+       0.5
+      ],
+      [
+       "asipem",
+       0.5,
+       0.82
+      ],
+      [
+       "bawa",
+       0.82,
+       0.96
+      ],
+      [
+       "pasir",
+       0.96,
+       1.22
+      ],
+      [
+       "diam",
+       1.22,
+       1.42
+      ],
+      [
+       "saja.",
+       1.42,
+       1.68
+      ]
+     ],
+     "from": 1342,
+     "to": 1457,
+     "words": [
+      {
+       "w": "sementara",
+       "from": 1342,
+       "to": 1372
+      },
+      {
+       "w": "asipem",
+       "from": 1372,
+       "to": 1391
+      },
+      {
+       "w": "bawa",
+       "from": 1391,
+       "to": 1399
+      },
+      {
+       "w": "pasir",
+       "from": 1399,
+       "to": 1415
+      },
+      {
+       "w": "diam",
+       "from": 1415,
+       "to": 1427
+      },
+      {
+       "w": "saja.",
+       "from": 1427,
+       "to": 1443
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s05_bukit1",
+   "from": 1484,
+   "to": 2061,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Suatu pagi musim gugur, keduanya dapat rute sama: empat puluh gerbong menanjak tiga bukit.",
+     "score": 1.0,
+     "file": "out/voice/kereta_pasir/s05_bukit1_0.wav",
+     "wordsSec": [
+      [
+       "Suatu",
+       0.0,
+       0.34
+      ],
+      [
+       "pagi",
+       0.34,
+       0.68
+      ],
+      [
+       "musim",
+       0.68,
+       0.96
+      ],
+      [
+       "gugur,",
+       0.96,
+       1.42
+      ],
+      [
+       "keduanya",
+       1.68,
+       2.12
+      ],
+      [
+       "dapat",
+       2.12,
+       2.36
+      ],
+      [
+       "rute",
+       2.36,
+       2.72
+      ],
+      [
+       "sama,",
+       2.72,
+       3.02
+      ],
+      [
+       "40",
+       3.38,
+       3.8
+      ],
+      [
+       "gerbong",
+       3.8,
+       4.36
+      ],
+      [
+       "menanjak",
+       4.36,
+       4.82
+      ],
+      [
+       "3",
+       4.82,
+       5.06
+      ],
+      [
+       "bukit.",
+       5.06,
+       5.38
+      ]
+     ],
+     "from": 1484,
+     "to": 1817,
+     "words": [
+      {
+       "w": "Suatu",
+       "from": 1484,
+       "to": 1504
+      },
+      {
+       "w": "pagi",
+       "from": 1504,
+       "to": 1525
+      },
+      {
+       "w": "musim",
+       "from": 1525,
+       "to": 1542
+      },
+      {
+       "w": "gugur,",
+       "from": 1542,
+       "to": 1569
+      },
+      {
+       "w": "keduanya",
+       "from": 1585,
+       "to": 1611
+      },
+      {
+       "w": "dapat",
+       "from": 1611,
+       "to": 1626
+      },
+      {
+       "w": "rute",
+       "from": 1626,
+       "to": 1647
+      },
+      {
+       "w": "sama,",
+       "from": 1647,
+       "to": 1665
+      },
+      {
+       "w": "40",
+       "from": 1687,
+       "to": 1712
+      },
+      {
+       "w": "gerbong",
+       "from": 1712,
+       "to": 1746
+      },
+      {
+       "w": "menanjak",
+       "from": 1746,
+       "to": 1773
+      },
+      {
+       "w": "3",
+       "from": 1773,
+       "to": 1788
+      },
+      {
+       "w": "bukit.",
+       "from": 1788,
+       "to": 1807
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Bukit pertama masih kering, kereta raksasa melesat jauh di depan!",
+     "score": 1.0,
+     "file": "out/voice/kereta_pasir/s05_bukit1_1.wav",
+     "wordsSec": [
+      [
+       "Bukit",
+       0.0,
+       0.26
+      ],
+      [
+       "pertama",
+       0.26,
+       0.54
+      ],
+      [
+       "masih",
+       0.54,
+       0.78
+      ],
+      [
+       "kering,",
+       0.78,
+       1.16
+      ],
+      [
+       "kereta",
+       1.38,
+       1.66
+      ],
+      [
+       "Raksasa",
+       1.66,
+       2.08
+      ],
+      [
+       "melesat",
+       2.08,
+       2.48
+      ],
+      [
+       "jauh",
+       2.48,
+       2.8
+      ],
+      [
+       "di",
+       2.8,
+       2.84
+      ],
+      [
+       "depan.",
+       2.84,
+       3.16
+      ]
+     ],
+     "from": 1832,
+     "to": 2034,
+     "words": [
+      {
+       "w": "Bukit",
+       "from": 1832,
+       "to": 1848
+      },
+      {
+       "w": "pertama",
+       "from": 1848,
+       "to": 1865
+      },
+      {
+       "w": "masih",
+       "from": 1865,
+       "to": 1879
+      },
+      {
+       "w": "kering,",
+       "from": 1879,
+       "to": 1902
+      },
+      {
+       "w": "kereta",
+       "from": 1915,
+       "to": 1932
+      },
+      {
+       "w": "Raksasa",
+       "from": 1932,
+       "to": 1957
+      },
+      {
+       "w": "melesat",
+       "from": 1957,
+       "to": 1981
+      },
+      {
+       "w": "jauh",
+       "from": 1981,
+       "to": 2000
+      },
+      {
+       "w": "di",
+       "from": 2000,
+       "to": 2003
+      },
+      {
+       "w": "depan.",
+       "from": 2003,
+       "to": 2022
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s06_bukit2",
+   "from": 2061,
+   "to": 2545,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Di bukit kedua mulai gerimis, rodanya selip memercikkan api!",
+     "score": 0.98,
+     "file": "out/voice/kereta_pasir/s06_bukit2_0.wav",
+     "wordsSec": [
+      [
+       "Dibukit",
+       0.0,
+       0.44
+      ],
+      [
+       "kedua",
+       0.44,
+       0.88
+      ],
+      [
+       "mulai",
+       0.88,
+       1.28
+      ],
+      [
+       "grimis,",
+       1.28,
+       1.88
+      ],
+      [
+       "rodanya",
+       2.18,
+       2.6
+      ],
+      [
+       "selip",
+       2.6,
+       2.98
+      ],
+      [
+       "memercikan",
+       2.98,
+       3.5
+      ],
+      [
+       "api.",
+       3.5,
+       3.88
+      ]
+     ],
+     "from": 2061,
+     "to": 2301,
+     "words": [
+      {
+       "w": "Dibukit",
+       "from": 2061,
+       "to": 2087
+      },
+      {
+       "w": "kedua",
+       "from": 2087,
+       "to": 2114
+      },
+      {
+       "w": "mulai",
+       "from": 2114,
+       "to": 2138
+      },
+      {
+       "w": "grimis,",
+       "from": 2138,
+       "to": 2174
+      },
+      {
+       "w": "rodanya",
+       "from": 2192,
+       "to": 2217
+      },
+      {
+       "w": "selip",
+       "from": 2217,
+       "to": 2240
+      },
+      {
+       "w": "memercikan",
+       "from": 2240,
+       "to": 2271
+      },
+      {
+       "w": "api.",
+       "from": 2271,
+       "to": 2294
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Tapi dia malah nyengir, merasa tenaganya terlalu kuat untuk rel.",
+     "score": 0.991,
+     "file": "out/voice/kereta_pasir/s06_bukit2_1.wav",
+     "wordsSec": [
+      [
+       "Tapi",
+       0.0,
+       0.18
+      ],
+      [
+       "dia",
+       0.18,
+       0.36
+      ],
+      [
+       "malah",
+       0.36,
+       0.64
+      ],
+      [
+       "nyengir,",
+       0.64,
+       0.98
+      ],
+      [
+       "merasa",
+       1.16,
+       1.52
+      ],
+      [
+       "tenaganya",
+       1.52,
+       2.04
+      ],
+      [
+       "terlalu",
+       2.04,
+       2.4
+      ],
+      [
+       "kuat",
+       2.4,
+       2.68
+      ],
+      [
+       "untuk",
+       2.68,
+       2.86
+      ],
+      [
+       "real.",
+       2.86,
+       3.1
+      ]
+     ],
+     "from": 2316,
+     "to": 2518,
+     "words": [
+      {
+       "w": "Tapi",
+       "from": 2316,
+       "to": 2327
+      },
+      {
+       "w": "dia",
+       "from": 2327,
+       "to": 2338
+      },
+      {
+       "w": "malah",
+       "from": 2338,
+       "to": 2355
+      },
+      {
+       "w": "nyengir,",
+       "from": 2355,
+       "to": 2375
+      },
+      {
+       "w": "merasa",
+       "from": 2386,
+       "to": 2408
+      },
+      {
+       "w": "tenaganya",
+       "from": 2408,
+       "to": 2439
+      },
+      {
+       "w": "terlalu",
+       "from": 2439,
+       "to": 2460
+      },
+      {
+       "w": "kuat",
+       "from": 2460,
+       "to": 2477
+      },
+      {
+       "w": "untuk",
+       "from": 2477,
+       "to": 2488
+      },
+      {
+       "w": "real.",
+       "from": 2488,
+       "to": 2502
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s07_bukit3",
+   "from": 2545,
+   "to": 2939,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Di bukit ketiga, daun basah menutupi rel,",
+     "score": 1.0,
+     "file": "out/voice/kereta_pasir/s07_bukit3_0.wav",
+     "wordsSec": [
+      [
+       "Di",
+       0.0,
+       0.18
+      ],
+      [
+       "bukit",
+       0.18,
+       0.46
+      ],
+      [
+       "ketiga,",
+       0.46,
+       0.9
+      ],
+      [
+       "daun",
+       1.18,
+       1.42
+      ],
+      [
+       "basah",
+       1.42,
+       1.74
+      ],
+      [
+       "menutupi",
+       1.74,
+       2.2
+      ],
+      [
+       "rel.",
+       2.2,
+       2.36
+      ]
+     ],
+     "from": 2545,
+     "to": 2699,
+     "words": [
+      {
+       "w": "Di",
+       "from": 2545,
+       "to": 2556
+      },
+      {
+       "w": "bukit",
+       "from": 2556,
+       "to": 2573
+      },
+      {
+       "w": "ketiga,",
+       "from": 2573,
+       "to": 2599
+      },
+      {
+       "w": "daun",
+       "from": 2616,
+       "to": 2630
+      },
+      {
+       "w": "basah",
+       "from": 2630,
+       "to": 2649
+      },
+      {
+       "w": "menutupi",
+       "from": 2649,
+       "to": 2677
+      },
+      {
+       "w": "rel.",
+       "from": 2677,
+       "to": 2687
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "dodi",
+     "text": "rodanya berputar makin kencang tapi keretanya tak bergerak!",
+     "score": 1.0,
+     "file": "out/voice/kereta_pasir/s07_bukit3_1.wav",
+     "wordsSec": [
+      [
+       "Rodanya",
+       0.0,
+       0.56
+      ],
+      [
+       "berputar",
+       0.56,
+       1.12
+      ],
+      [
+       "makin",
+       1.12,
+       1.4
+      ],
+      [
+       "kencang",
+       1.4,
+       1.78
+      ],
+      [
+       "tapi",
+       1.78,
+       2.0
+      ],
+      [
+       "keretanya",
+       2.0,
+       2.56
+      ],
+      [
+       "tak",
+       2.56,
+       2.76
+      ],
+      [
+       "bergerak",
+       2.76,
+       3.3
+      ]
+     ],
+     "from": 2707,
+     "to": 2912,
+     "words": [
+      {
+       "w": "Rodanya",
+       "from": 2707,
+       "to": 2741
+      },
+      {
+       "w": "berputar",
+       "from": 2741,
+       "to": 2774
+      },
+      {
+       "w": "makin",
+       "from": 2774,
+       "to": 2791
+      },
+      {
+       "w": "kencang",
+       "from": 2791,
+       "to": 2814
+      },
+      {
+       "w": "tapi",
+       "from": 2814,
+       "to": 2827
+      },
+      {
+       "w": "keretanya",
+       "from": 2827,
+       "to": 2861
+      },
+      {
+       "w": "tak",
+       "from": 2861,
+       "to": 2873
+      },
+      {
+       "w": "bergerak",
+       "from": 2873,
+       "to": 2905
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s08_dapur",
+   "from": 2939,
+   "to": 3251,
+   "lines": [
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Pernah lari di lantai dapur pakai kaus kaki?",
+     "score": 0.972,
+     "file": "out/voice/kereta_pasir/s08_dapur_0.wav",
+     "wordsSec": [
+      [
+       "Pernah",
+       0.0,
+       0.32
+      ],
+      [
+       "lari",
+       0.32,
+       0.56
+      ],
+      [
+       "di",
+       0.56,
+       0.66
+      ],
+      [
+       "lantai",
+       0.66,
+       0.98
+      ],
+      [
+       "dapur",
+       0.98,
+       1.34
+      ],
+      [
+       "pakai",
+       1.34,
+       1.54
+      ],
+      [
+       "kaos",
+       1.54,
+       1.84
+      ],
+      [
+       "kaki.",
+       1.84,
+       2.12
+      ]
+     ],
+     "from": 2939,
+     "to": 3079,
+     "words": [
+      {
+       "w": "Pernah",
+       "from": 2939,
+       "to": 2958
+      },
+      {
+       "w": "lari",
+       "from": 2958,
+       "to": 2973
+      },
+      {
+       "w": "di",
+       "from": 2973,
+       "to": 2979
+      },
+      {
+       "w": "lantai",
+       "from": 2979,
+       "to": 2998
+      },
+      {
+       "w": "dapur",
+       "from": 2998,
+       "to": 3019
+      },
+      {
+       "w": "pakai",
+       "from": 3019,
+       "to": 3031
+      },
+      {
+       "w": "kaos",
+       "from": 3031,
+       "to": 3049
+      },
+      {
+       "w": "kaki.",
+       "from": 3049,
+       "to": 3066
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Kakimu ngebut, tapi badanmu diam di tempat!",
+     "score": 0.971,
+     "file": "out/voice/kereta_pasir/s08_dapur_1.wav",
+     "wordsSec": [
+      [
+       "Kaki",
+       0.0,
+       0.26
+      ],
+      [
+       "mu",
+       0.26,
+       0.4
+      ],
+      [
+       "ngebet",
+       0.4,
+       0.68
+      ],
+      [
+       "tapi",
+       0.68,
+       0.94
+      ],
+      [
+       "badan",
+       0.94,
+       1.26
+      ],
+      [
+       "mu",
+       1.26,
+       1.34
+      ],
+      [
+       "diam",
+       1.34,
+       1.52
+      ],
+      [
+       "di",
+       1.52,
+       1.66
+      ],
+      [
+       "tempat.",
+       1.66,
+       1.96
+      ]
+     ],
+     "from": 3095,
+     "to": 3224,
+     "words": [
+      {
+       "w": "Kaki",
+       "from": 3095,
+       "to": 3111
+      },
+      {
+       "w": "mu",
+       "from": 3111,
+       "to": 3119
+      },
+      {
+       "w": "ngebet",
+       "from": 3119,
+       "to": 3136
+      },
+      {
+       "w": "tapi",
+       "from": 3136,
+       "to": 3151
+      },
+      {
+       "w": "badan",
+       "from": 3151,
+       "to": 3171
+      },
+      {
+       "w": "mu",
+       "from": 3171,
+       "to": 3175
+      },
+      {
+       "w": "diam",
+       "from": 3175,
+       "to": 3186
+      },
+      {
+       "w": "di",
+       "from": 3186,
+       "to": 3195
+      },
+      {
+       "w": "tempat.",
+       "from": 3195,
+       "to": 3213
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s09_fisika",
+   "from": 3251,
+   "to": 3658,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Begitulah roda baja di rel baja basah:",
+     "score": 0.984,
+     "file": "out/voice/kereta_pasir/s09_fisika_0.wav",
+     "wordsSec": [
+      [
+       "Begitulah",
+       0.0,
+       0.78
+      ],
+      [
+       "Roda",
+       0.78,
+       1.2
+      ],
+      [
+       "Baja",
+       1.2,
+       1.64
+      ],
+      [
+       "di",
+       1.64,
+       2.04
+      ],
+      [
+       "Real",
+       2.04,
+       2.32
+      ],
+      [
+       "Baja",
+       2.32,
+       2.6
+      ],
+      [
+       "Basah",
+       2.6,
+       3.0
+      ]
+     ],
+     "from": 3251,
+     "to": 3443,
+     "words": [
+      {
+       "w": "Begitulah",
+       "from": 3251,
+       "to": 3298
+      },
+      {
+       "w": "Roda",
+       "from": 3298,
+       "to": 3323
+      },
+      {
+       "w": "Baja",
+       "from": 3323,
+       "to": 3350
+      },
+      {
+       "w": "di",
+       "from": 3350,
+       "to": 3374
+      },
+      {
+       "w": "Real",
+       "from": 3374,
+       "to": 3390
+      },
+      {
+       "w": "Baja",
+       "from": 3390,
+       "to": 3407
+      },
+      {
+       "w": "Basah",
+       "from": 3407,
+       "to": 3431
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "dodi",
+     "text": "tenaga raksasa tanpa cengkeraman sama sekali!",
+     "score": 1.0,
+     "file": "out/voice/kereta_pasir/s09_fisika_1.wav",
+     "wordsSec": [
+      [
+       "tenaga",
+       0.0,
+       0.32
+      ],
+      [
+       "raksasa",
+       0.32,
+       0.9
+      ],
+      [
+       "tanpa",
+       0.9,
+       1.5
+      ],
+      [
+       "cengkeraman",
+       1.5,
+       2.02
+      ],
+      [
+       "sama",
+       2.02,
+       2.26
+      ],
+      [
+       "sekali.",
+       2.26,
+       2.58
+      ]
+     ],
+     "from": 3459,
+     "to": 3631,
+     "words": [
+      {
+       "w": "tenaga",
+       "from": 3459,
+       "to": 3478
+      },
+      {
+       "w": "raksasa",
+       "from": 3478,
+       "to": 3513
+      },
+      {
+       "w": "tanpa",
+       "from": 3513,
+       "to": 3549
+      },
+      {
+       "w": "cengkeraman",
+       "from": 3549,
+       "to": 3580
+      },
+      {
+       "w": "sama",
+       "from": 3580,
+       "to": 3594
+      },
+      {
+       "w": "sekali.",
+       "from": 3594,
+       "to": 3614
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s10_menang",
+   "from": 3658,
+   "to": 4435,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Di belakangnya, si masinis pasir menarik tuas.",
+     "score": 1.0,
+     "file": "out/voice/kereta_pasir/s10_menang_0.wav",
+     "wordsSec": [
+      [
+       "Di",
+       0.0,
+       0.18
+      ],
+      [
+       "belakangnya,",
+       0.18,
+       0.76
+      ],
+      [
+       "si",
+       0.96,
+       1.1
+      ],
+      [
+       "masinis",
+       1.1,
+       1.52
+      ],
+      [
+       "pasir",
+       1.52,
+       1.9
+      ],
+      [
+       "menarik",
+       1.9,
+       2.24
+      ],
+      [
+       "tuas.",
+       2.24,
+       2.62
+      ]
+     ],
+     "from": 3658,
+     "to": 3827,
+     "words": [
+      {
+       "w": "Di",
+       "from": 3658,
+       "to": 3669
+      },
+      {
+       "w": "belakangnya,",
+       "from": 3669,
+       "to": 3704
+      },
+      {
+       "w": "si",
+       "from": 3716,
+       "to": 3724
+      },
+      {
+       "w": "masinis",
+       "from": 3724,
+       "to": 3749
+      },
+      {
+       "w": "pasir",
+       "from": 3749,
+       "to": 3772
+      },
+      {
+       "w": "menarik",
+       "from": 3772,
+       "to": 3793
+      },
+      {
+       "w": "tuas.",
+       "from": 3793,
+       "to": 3815
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "dodi",
+     "text": "Pasir mengalir di depan tiap roda, keretanya melenggang naik sementara rivalnya meluncur mundur!",
+     "score": 1.0,
+     "file": "out/voice/kereta_pasir/s10_menang_1.wav",
+     "wordsSec": [
+      [
+       "Pasir",
+       0.0,
+       0.32
+      ],
+      [
+       "mengalir",
+       0.32,
+       0.72
+      ],
+      [
+       "di",
+       0.72,
+       0.84
+      ],
+      [
+       "depan",
+       0.84,
+       1.12
+      ],
+      [
+       "tiap",
+       1.12,
+       1.36
+      ],
+      [
+       "roda,",
+       1.36,
+       1.68
+      ],
+      [
+       "keretanya",
+       1.94,
+       2.34
+      ],
+      [
+       "melenggang",
+       2.34,
+       2.74
+      ],
+      [
+       "naik",
+       2.74,
+       2.96
+      ],
+      [
+       "sementara,",
+       2.96,
+       3.48
+      ],
+      [
+       "rivalnya",
+       3.66,
+       4.08
+      ],
+      [
+       "meluncur",
+       4.08,
+       4.42
+      ],
+      [
+       "mundur.",
+       4.42,
+       4.84
+      ]
+     ],
+     "from": 3843,
+     "to": 4141,
+     "words": [
+      {
+       "w": "Pasir",
+       "from": 3843,
+       "to": 3862
+      },
+      {
+       "w": "mengalir",
+       "from": 3862,
+       "to": 3886
+      },
+      {
+       "w": "di",
+       "from": 3886,
+       "to": 3893
+      },
+      {
+       "w": "depan",
+       "from": 3893,
+       "to": 3910
+      },
+      {
+       "w": "tiap",
+       "from": 3910,
+       "to": 3925
+      },
+      {
+       "w": "roda,",
+       "from": 3925,
+       "to": 3944
+      },
+      {
+       "w": "keretanya",
+       "from": 3959,
+       "to": 3983
+      },
+      {
+       "w": "melenggang",
+       "from": 3983,
+       "to": 4007
+      },
+      {
+       "w": "naik",
+       "from": 4007,
+       "to": 4021
+      },
+      {
+       "w": "sementara,",
+       "from": 4021,
+       "to": 4052
+      },
+      {
+       "w": "rivalnya",
+       "from": 4063,
+       "to": 4088
+      },
+      {
+       "w": "meluncur",
+       "from": 4088,
+       "to": 4108
+      },
+      {
+       "w": "mundur.",
+       "from": 4108,
+       "to": 4133
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Tolong, lempar sedikit pasirnya!",
+     "score": 1.0,
+     "file": "out/voice/kereta_pasir/s10_menang_2.wav",
+     "wordsSec": [
+      [
+       "Tolong",
+       0.0,
+       0.58
+      ],
+      [
+       "lempar",
+       0.58,
+       1.14
+      ],
+      [
+       "sedikit",
+       1.14,
+       1.46
+      ],
+      [
+       "pasirnya",
+       1.46,
+       1.96
+      ]
+     ],
+     "from": 4156,
+     "to": 4281,
+     "words": [
+      {
+       "w": "Tolong",
+       "from": 4156,
+       "to": 4191
+      },
+      {
+       "w": "lempar",
+       "from": 4191,
+       "to": 4225
+      },
+      {
+       "w": "sedikit",
+       "from": 4225,
+       "to": 4244
+      },
+      {
+       "w": "pasirnya",
+       "from": 4244,
+       "to": 4274
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Maaf, pasirnya buat kucing.",
+     "score": 1.0,
+     "file": "out/voice/kereta_pasir/s10_menang_3.wav",
+     "wordsSec": [
+      [
+       "Maaf,",
+       0.0,
+       0.42
+      ],
+      [
+       "pasirnya",
+       0.54,
+       1.06
+      ],
+      [
+       "buat",
+       1.06,
+       1.22
+      ],
+      [
+       "kucing",
+       1.22,
+       1.66
+      ]
+     ],
+     "from": 4297,
+     "to": 4408,
+     "words": [
+      {
+       "w": "Maaf,",
+       "from": 4297,
+       "to": 4322
+      },
+      {
+       "w": "pasirnya",
+       "from": 4329,
+       "to": 4360
+      },
+      {
+       "w": "buat",
+       "from": 4360,
+       "to": 4370
+      },
+      {
+       "w": "kucing",
+       "from": 4370,
+       "to": 4396
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

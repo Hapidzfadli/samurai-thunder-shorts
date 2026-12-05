@@ -1,0 +1,1268 @@
+{
+ "fps": 30,
+ "totalFrames": 1399,
+ "scenes": [
+  {
+   "scene": "s01_hook",
+   "from": 8,
+   "to": 112,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Pria ini mengirim dirinya sendiri... sebagai paket.",
+     "score": 0.988,
+     "file": "out/voice/kotak/s01_hook_0.wav",
+     "wordsSec": [
+      [
+       "Priya",
+       0.0,
+       0.32
+      ],
+      [
+       "ini",
+       0.32,
+       0.5
+      ],
+      [
+       "mengirim",
+       0.5,
+       0.92
+      ],
+      [
+       "dirinya",
+       0.92,
+       1.38
+      ],
+      [
+       "sendiri",
+       1.38,
+       1.8
+      ],
+      [
+       "sebagai",
+       1.8,
+       2.38
+      ],
+      [
+       "paket.",
+       2.38,
+       2.92
+      ]
+     ],
+     "from": 8,
+     "to": 99,
+     "words": [
+      {
+       "w": "Priya",
+       "from": 8,
+       "to": 17
+      },
+      {
+       "w": "ini",
+       "from": 17,
+       "to": 22
+      },
+      {
+       "w": "mengirim",
+       "from": 22,
+       "to": 35
+      },
+      {
+       "w": "dirinya",
+       "from": 35,
+       "to": 49
+      },
+      {
+       "w": "sendiri",
+       "from": 49,
+       "to": 61
+      },
+      {
+       "w": "sebagai",
+       "from": 61,
+       "to": 79
+      },
+      {
+       "w": "paket.",
+       "from": 79,
+       "to": 95
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s02_kenapa",
+   "from": 112,
+   "to": 225,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Kenapa? Bryn rindu rumah, tiket pulang terlalu mahal.",
+     "score": 0.966,
+     "file": "out/voice/kotak/s02_kenapa_0.wav",
+     "wordsSec": [
+      [
+       "Kenapa?",
+       0.0,
+       0.42
+      ],
+      [
+       "Berin",
+       0.66,
+       0.98
+      ],
+      [
+       "rindu",
+       0.98,
+       1.28
+      ],
+      [
+       "rumah,",
+       1.28,
+       1.56
+      ],
+      [
+       "tiket",
+       1.86,
+       2.08
+      ],
+      [
+       "pulang",
+       2.08,
+       2.36
+      ],
+      [
+       "terlalu",
+       2.36,
+       2.74
+      ],
+      [
+       "mahal.",
+       2.74,
+       3.1
+      ]
+     ],
+     "from": 112,
+     "to": 211,
+     "words": [
+      {
+       "w": "Kenapa?",
+       "from": 112,
+       "to": 125
+      },
+      {
+       "w": "Berin",
+       "from": 132,
+       "to": 142
+      },
+      {
+       "w": "rindu",
+       "from": 142,
+       "to": 151
+      },
+      {
+       "w": "rumah,",
+       "from": 151,
+       "to": 159
+      },
+      {
+       "w": "tiket",
+       "from": 168,
+       "to": 175
+      },
+      {
+       "w": "pulang",
+       "from": 175,
+       "to": 183
+      },
+      {
+       "w": "terlalu",
+       "from": 183,
+       "to": 194
+      },
+      {
+       "w": "mahal.",
+       "from": 194,
+       "to": 205
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s03_tukang",
+   "from": 225,
+   "to": 305,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Lalu dua tukang mengangkat peti itu ke bandara.",
+     "score": 1.0,
+     "file": "out/voice/kotak/s03_tukang_0.wav",
+     "wordsSec": [
+      [
+       "Lalu",
+       0.0,
+       0.24
+      ],
+      [
+       "dua",
+       0.24,
+       0.42
+      ],
+      [
+       "tukang",
+       0.42,
+       0.74
+      ],
+      [
+       "mengangkat",
+       0.74,
+       1.16
+      ],
+      [
+       "peti",
+       1.16,
+       1.44
+      ],
+      [
+       "itu",
+       1.44,
+       1.6
+      ],
+      [
+       "ke",
+       1.6,
+       1.7
+      ],
+      [
+       "Bandara.",
+       1.7,
+       2.1
+      ]
+     ],
+     "from": 225,
+     "to": 292,
+     "words": [
+      {
+       "w": "Lalu",
+       "from": 225,
+       "to": 232
+      },
+      {
+       "w": "dua",
+       "from": 232,
+       "to": 237
+      },
+      {
+       "w": "tukang",
+       "from": 237,
+       "to": 247
+      },
+      {
+       "w": "mengangkat",
+       "from": 247,
+       "to": 259
+      },
+      {
+       "w": "peti",
+       "from": 259,
+       "to": 268
+      },
+      {
+       "w": "itu",
+       "from": 268,
+       "to": 273
+      },
+      {
+       "w": "ke",
+       "from": 273,
+       "to": 276
+      },
+      {
+       "w": "Bandara.",
+       "from": 276,
+       "to": 288
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s04_loket",
+   "from": 305,
+   "to": 401,
+   "lines": [
+    {
+     "style": "tegas",
+     "voice": "ara",
+     "text": "Isinya apa, Pak?",
+     "score": 0.917,
+     "file": "out/voice/kotak/s04_loket_0.wav",
+     "wordsSec": [
+      [
+       "Isinya",
+       0.0,
+       0.42
+      ],
+      [
+       "apa",
+       0.42,
+       0.76
+      ],
+      [
+       "-apa?",
+       0.76,
+       1.0
+      ]
+     ],
+     "from": 305,
+     "to": 342,
+     "words": [
+      {
+       "w": "Isinya",
+       "from": 305,
+       "to": 318
+      },
+      {
+       "w": "apa",
+       "from": 318,
+       "to": 328
+      },
+      {
+       "w": "-apa?",
+       "from": 328,
+       "to": 335
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Komputer!",
+     "score": 0.875,
+     "file": "out/voice/kotak/s04_loket_1.wav",
+     "wordsSec": [
+      [
+       "COMPUTER!",
+       0.0,
+       0.72
+      ]
+     ],
+     "from": 350,
+     "to": 387,
+     "words": [
+      {
+       "w": "COMPUTER!",
+       "from": 350,
+       "to": 371
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s05_rencana",
+   "from": 401,
+   "to": 527,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Rencananya mulus: terbang langsung ke London, sekitar tiga puluh enam jam.",
+     "score": 0.979,
+     "file": "out/voice/kotak/s05_rencana_0.wav",
+     "wordsSec": [
+      [
+       "Rincananya",
+       0.0,
+       0.72
+      ],
+      [
+       "mulus,",
+       0.72,
+       1.18
+      ],
+      [
+       "terbang",
+       1.3,
+       1.54
+      ],
+      [
+       "langsung",
+       1.54,
+       1.84
+      ],
+      [
+       "ke",
+       1.84,
+       1.96
+      ],
+      [
+       "London",
+       1.96,
+       2.18
+      ],
+      [
+       "sekitar",
+       2.18,
+       2.7
+      ],
+      [
+       "36",
+       2.7,
+       3.14
+      ],
+      [
+       "jam.",
+       3.14,
+       3.54
+      ]
+     ],
+     "from": 401,
+     "to": 514,
+     "words": [
+      {
+       "w": "Rincananya",
+       "from": 401,
+       "to": 422
+      },
+      {
+       "w": "mulus,",
+       "from": 422,
+       "to": 436
+      },
+      {
+       "w": "terbang",
+       "from": 440,
+       "to": 447
+      },
+      {
+       "w": "langsung",
+       "from": 447,
+       "to": 456
+      },
+      {
+       "w": "ke",
+       "from": 456,
+       "to": 459
+      },
+      {
+       "w": "London",
+       "from": 459,
+       "to": 466
+      },
+      {
+       "w": "sekitar",
+       "from": 466,
+       "to": 482
+      },
+      {
+       "w": "36",
+       "from": 482,
+       "to": 495
+      },
+      {
+       "w": "jam.",
+       "from": 495,
+       "to": 507
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s06_salah",
+   "from": 527,
+   "to": 636,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Tapi pesawatnya penuh, dan petinya dialihkan ke Los Angeles.",
+     "score": 1.0,
+     "file": "out/voice/kotak/s06_salah_0.wav",
+     "wordsSec": [
+      [
+       "Tapi",
+       0.0,
+       0.2
+      ],
+      [
+       "pesawatnya",
+       0.2,
+       0.66
+      ],
+      [
+       "penuh",
+       0.66,
+       1.08
+      ],
+      [
+       "dan",
+       1.08,
+       1.26
+      ],
+      [
+       "petinya",
+       1.26,
+       1.62
+      ],
+      [
+       "dialihkan",
+       1.62,
+       2.14
+      ],
+      [
+       "ke",
+       2.14,
+       2.28
+      ],
+      [
+       "Los",
+       2.28,
+       2.42
+      ],
+      [
+       "Angeles.",
+       2.42,
+       2.74
+      ]
+     ],
+     "from": 527,
+     "to": 623,
+     "words": [
+      {
+       "w": "Tapi",
+       "from": 527,
+       "to": 533
+      },
+      {
+       "w": "pesawatnya",
+       "from": 533,
+       "to": 547
+      },
+      {
+       "w": "penuh",
+       "from": 547,
+       "to": 560
+      },
+      {
+       "w": "dan",
+       "from": 560,
+       "to": 565
+      },
+      {
+       "w": "petinya",
+       "from": 565,
+       "to": 576
+      },
+      {
+       "w": "dialihkan",
+       "from": 576,
+       "to": 592
+      },
+      {
+       "w": "ke",
+       "from": 592,
+       "to": 596
+      },
+      {
+       "w": "Los",
+       "from": 596,
+       "to": 600
+      },
+      {
+       "w": "Angeles.",
+       "from": 600,
+       "to": 610
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s07_kotak",
+   "from": 636,
+   "to": 782,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Hampir empat hari terkurung di dalam kotak.",
+     "score": 0.984,
+     "file": "out/voice/kotak/s07_kotak_0.wav",
+     "wordsSec": [
+      [
+       "Hampir",
+       0.0,
+       0.32
+      ],
+      [
+       "4",
+       0.32,
+       0.54
+      ],
+      [
+       "hari",
+       0.54,
+       0.8
+      ],
+      [
+       "terkurung",
+       0.8,
+       1.32
+      ],
+      [
+       "di",
+       1.32,
+       1.46
+      ],
+      [
+       "dalam",
+       1.46,
+       1.64
+      ],
+      [
+       "kota.",
+       1.64,
+       2.04
+      ]
+     ],
+     "from": 636,
+     "to": 704,
+     "words": [
+      {
+       "w": "Hampir",
+       "from": 636,
+       "to": 646
+      },
+      {
+       "w": "4",
+       "from": 646,
+       "to": 653
+      },
+      {
+       "w": "hari",
+       "from": 653,
+       "to": 660
+      },
+      {
+       "w": "terkurung",
+       "from": 660,
+       "to": 676
+      },
+      {
+       "w": "di",
+       "from": 676,
+       "to": 680
+      },
+      {
+       "w": "dalam",
+       "from": 680,
+       "to": 686
+      },
+      {
+       "w": "kota.",
+       "from": 686,
+       "to": 698
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Dan mendarat di benua yang salah.",
+     "score": 1.0,
+     "file": "out/voice/kotak/s07_kotak_1.wav",
+     "wordsSec": [
+      [
+       "dan",
+       0.0,
+       0.16
+      ],
+      [
+       "mendarat",
+       0.16,
+       0.64
+      ],
+      [
+       "di",
+       0.64,
+       0.8
+      ],
+      [
+       "benua",
+       0.8,
+       1.2
+      ],
+      [
+       "yang",
+       1.2,
+       1.4
+      ],
+      [
+       "salah.",
+       1.4,
+       1.64
+      ]
+     ],
+     "from": 711,
+     "to": 769,
+     "words": [
+      {
+       "w": "dan",
+       "from": 711,
+       "to": 716
+      },
+      {
+       "w": "mendarat",
+       "from": 716,
+       "to": 731
+      },
+      {
+       "w": "di",
+       "from": 731,
+       "to": 735
+      },
+      {
+       "w": "benua",
+       "from": 735,
+       "to": 747
+      },
+      {
+       "w": "yang",
+       "from": 747,
+       "to": 753
+      },
+      {
+       "w": "salah.",
+       "from": 753,
+       "to": 761
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s08a_pindai",
+   "from": 782,
+   "to": 897,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Di Los Angeles, peti itu dipindai sinar-X.",
+     "score": 0.985,
+     "file": "out/voice/kotak/s08a_pindai_0.wav",
+     "wordsSec": [
+      [
+       "Di",
+       0.0,
+       0.16
+      ],
+      [
+       "Los",
+       0.16,
+       0.36
+      ],
+      [
+       "Angeles,",
+       0.36,
+       0.8
+      ],
+      [
+       "Peti",
+       1.14,
+       1.46
+      ],
+      [
+       "itu",
+       1.46,
+       1.66
+      ],
+      [
+       "di",
+       1.66,
+       1.86
+      ],
+      [
+       "Pindai",
+       1.86,
+       2.28
+      ],
+      [
+       "Sinarex.",
+       2.28,
+       2.96
+      ]
+     ],
+     "from": 782,
+     "to": 883,
+     "words": [
+      {
+       "w": "Di",
+       "from": 782,
+       "to": 787
+      },
+      {
+       "w": "Los",
+       "from": 787,
+       "to": 793
+      },
+      {
+       "w": "Angeles,",
+       "from": 793,
+       "to": 806
+      },
+      {
+       "w": "Peti",
+       "from": 817,
+       "to": 826
+      },
+      {
+       "w": "itu",
+       "from": 826,
+       "to": 832
+      },
+      {
+       "w": "di",
+       "from": 832,
+       "to": 838
+      },
+      {
+       "w": "Pindai",
+       "from": 838,
+       "to": 851
+      },
+      {
+       "w": "Sinarex.",
+       "from": 851,
+       "to": 871
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s08b_layar",
+   "from": 897,
+   "to": 973,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Di layar... ada siluet orang!",
+     "score": 0.952,
+     "file": "out/voice/kotak/s08b_layar_0.wav",
+     "wordsSec": [
+      [
+       "Di",
+       0.0,
+       0.12
+      ],
+      [
+       "layar",
+       0.12,
+       0.64
+      ],
+      [
+       "ada",
+       0.64,
+       1.02
+      ],
+      [
+       "silwet",
+       1.02,
+       1.54
+      ],
+      [
+       "orang.",
+       1.54,
+       1.76
+      ]
+     ],
+     "from": 897,
+     "to": 959,
+     "words": [
+      {
+       "w": "Di",
+       "from": 897,
+       "to": 900
+      },
+      {
+       "w": "layar",
+       "from": 900,
+       "to": 916
+      },
+      {
+       "w": "ada",
+       "from": 916,
+       "to": 927
+      },
+      {
+       "w": "silwet",
+       "from": 927,
+       "to": 943
+      },
+      {
+       "w": "orang.",
+       "from": 943,
+       "to": 950
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s08c_congkel",
+   "from": 973,
+   "to": 1042,
+   "lines": [
+    {
+     "style": "tegas",
+     "voice": "dodi",
+     "text": "Petugas pun mencongkel tutupnya.",
+     "score": 1.0,
+     "file": "out/voice/kotak/s08c_congkel_0.wav",
+     "wordsSec": [
+      [
+       "Petugas",
+       0.0,
+       0.52
+      ],
+      [
+       "pun",
+       0.52,
+       0.7
+      ],
+      [
+       "mencongkel",
+       0.7,
+       1.22
+      ],
+      [
+       "tutupnya.",
+       1.22,
+       1.66
+      ]
+     ],
+     "from": 973,
+     "to": 1029,
+     "words": [
+      {
+       "w": "Petugas",
+       "from": 973,
+       "to": 988
+      },
+      {
+       "w": "pun",
+       "from": 988,
+       "to": 994
+      },
+      {
+       "w": "mencongkel",
+       "from": 994,
+       "to": 1009
+      },
+      {
+       "w": "tutupnya.",
+       "from": 1009,
+       "to": 1022
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s08_ketahuan",
+   "from": 1042,
+   "to": 1267,
+   "lines": [
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Hai... ini bukan London, ya?",
+     "score": 1.0,
+     "file": "out/voice/kotak/s08_ketahuan_0.wav",
+     "wordsSec": [
+      [
+       "Hai,",
+       0.0,
+       0.38
+      ],
+      [
+       "ini",
+       0.82,
+       1.06
+      ],
+      [
+       "bukan",
+       1.06,
+       1.26
+      ],
+      [
+       "London",
+       1.26,
+       1.66
+      ],
+      [
+       "ya?",
+       1.66,
+       1.9
+      ]
+     ],
+     "from": 1042,
+     "to": 1104,
+     "words": [
+      {
+       "w": "Hai,",
+       "from": 1042,
+       "to": 1053
+      },
+      {
+       "w": "ini",
+       "from": 1067,
+       "to": 1074
+      },
+      {
+       "w": "bukan",
+       "from": 1074,
+       "to": 1080
+      },
+      {
+       "w": "London",
+       "from": 1080,
+       "to": 1092
+      },
+      {
+       "w": "ya?",
+       "from": 1092,
+       "to": 1099
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Kotak komputer ini punya penumpang?!",
+     "score": 1.0,
+     "file": "out/voice/kotak/s08_ketahuan_1.wav",
+     "wordsSec": [
+      [
+       "kotak",
+       0.0,
+       0.5
+      ],
+      [
+       "komputer",
+       0.5,
+       0.96
+      ],
+      [
+       "ini",
+       0.96,
+       1.2
+      ],
+      [
+       "punya",
+       1.2,
+       1.42
+      ],
+      [
+       "penumpang",
+       1.42,
+       2.02
+      ]
+     ],
+     "from": 1112,
+     "to": 1179,
+     "words": [
+      {
+       "w": "kotak",
+       "from": 1112,
+       "to": 1127
+      },
+      {
+       "w": "komputer",
+       "from": 1127,
+       "to": 1141
+      },
+      {
+       "w": "ini",
+       "from": 1141,
+       "to": 1148
+      },
+      {
+       "w": "punya",
+       "from": 1148,
+       "to": 1155
+      },
+      {
+       "w": "penumpang",
+       "from": 1155,
+       "to": 1173
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "dodi",
+     "text": "FBI. Anda kami periksa.",
+     "score": 1.0,
+     "file": "out/voice/kotak/s08_ketahuan_2.wav",
+     "wordsSec": [
+      [
+       "FBI,",
+       0.0,
+       0.58
+      ],
+      [
+       "Anda",
+       0.9,
+       1.14
+      ],
+      [
+       "kami",
+       1.14,
+       1.54
+      ],
+      [
+       "periksa.",
+       1.54,
+       2.02
+      ]
+     ],
+     "from": 1187,
+     "to": 1254,
+     "words": [
+      {
+       "w": "FBI,",
+       "from": 1187,
+       "to": 1205
+      },
+      {
+       "w": "Anda",
+       "from": 1214,
+       "to": 1221
+      },
+      {
+       "w": "kami",
+       "from": 1221,
+       "to": 1233
+      },
+      {
+       "w": "periksa.",
+       "from": 1233,
+       "to": 1248
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s09_twist",
+   "from": 1267,
+   "to": 1391,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Dia ingin pulang. Akhirnya, dia memang dipulangkan. Gratis.",
+     "score": 1.0,
+     "file": "out/voice/kotak/s09_twist_0.wav",
+     "wordsSec": [
+      [
+       "Dia",
+       0.0,
+       0.18
+      ],
+      [
+       "ingin",
+       0.18,
+       0.44
+      ],
+      [
+       "pulang,",
+       0.44,
+       0.8
+      ],
+      [
+       "akhirnya",
+       0.94,
+       1.52
+      ],
+      [
+       "dia",
+       1.52,
+       1.88
+      ],
+      [
+       "memang",
+       1.88,
+       2.1
+      ],
+      [
+       "dipulangkan,",
+       2.1,
+       2.7
+      ],
+      [
+       "gratis.",
+       2.96,
+       3.52
+      ]
+     ],
+     "from": 1267,
+     "to": 1378,
+     "words": [
+      {
+       "w": "Dia",
+       "from": 1267,
+       "to": 1273
+      },
+      {
+       "w": "ingin",
+       "from": 1273,
+       "to": 1280
+      },
+      {
+       "w": "pulang,",
+       "from": 1280,
+       "to": 1291
+      },
+      {
+       "w": "akhirnya",
+       "from": 1295,
+       "to": 1313
+      },
+      {
+       "w": "dia",
+       "from": 1313,
+       "to": 1324
+      },
+      {
+       "w": "memang",
+       "from": 1324,
+       "to": 1330
+      },
+      {
+       "w": "dipulangkan,",
+       "from": 1330,
+       "to": 1348
+      },
+      {
+       "w": "gratis.",
+       "from": 1356,
+       "to": 1373
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
