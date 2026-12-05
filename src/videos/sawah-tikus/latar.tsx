@@ -133,7 +133,7 @@ const Rice: React.FC<{ pal: Pal; f: number; mood: Mood }> = ({ pal, f, mood }) =
       const w = Math.sin(t * 1.6 + c.x * 0.22 + c.z * 0.12) * 0.14 + Math.sin(t * 3.1 + c.ph) * 0.03;
       d.position.set(c.x, c.y, c.z);
       d.rotation.set(0.05 + Math.sin(t * 1.3 + c.z * 0.2) * 0.05, 0, -0.08 - w);
-      const clr = c.k !== "water" && c.z > -1.8 && Math.abs(c.x) < 16 ? 0.28 : 1; // jalur pematang depan dipangkas agar tokoh terlihat
+      const clr = c.k !== "water" && c.z > -1.8 && Math.abs(c.x) < 16 ? (c.z > -0.3 ? 0.09 : 0.28) : 1; // jalur pematang depan dipangkas agar tokoh terlihat
       d.scale.set(1.15, (c.k === "ripe" ? c.h * 1.25 : c.h) * clr, 1.15);
       d.updateMatrix(); m.setMatrixAt(i, d.matrix);
     });

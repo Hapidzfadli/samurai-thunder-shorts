@@ -33,6 +33,7 @@ const rng = (s: number) => () => ((s = (s * 16807) % 2147483647) / 2147483647);
 const Z0 = -4; // teras depan
 const CARD_PBR = { ...CARD, faceCam: true, tint: "#fffdf8", shade: "#b8b4cc", rim: "#ffe4a8", lightSide: 1 };
 const CH = 1.85;
+const OWL_S = 0.32; // burung hantu ±0,8 satuan (tikus ±0,3; manusia 1,85)
 const SHOP: Vec3 = [0, -0.7, 30]; // toko kue (analogi), di dalam bayangan matahari
 const add = (a: Vec3, b: Vec3): Vec3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 
@@ -48,12 +49,12 @@ const act = (who: RetroParams, id: string, f: number, f0 = 0, seed = 0): RetroPa
 const talk = (f: number, scene: string, idx: number) => talkAt(LINES, scene, idx, f, mouthFreq(SAWAH_FPS));
 
 /* ------------------------------------------------------------------ gerombolan tikus */
-const Swarm: React.FC<{ f: number; n: number; seed: number; camX: number; fleeFrom?: number; zr?: [number, number] }> = ({ f, n, seed, camX, fleeFrom, zr = [-9, 2] }) => {
+const Swarm: React.FC<{ f: number; n: number; seed: number; camX: number; fleeFrom?: number; zr?: [number, number] }> = ({ f, n, seed, camX, fleeFrom, zr = [-1.6, 3.4] }) => {
   const t = f / SAWAH_FPS;
   return (
     <group>
       {Array.from({ length: n }, (_, i) => {
-        const r = rng(i * 13 + seed), a = r(), b = r(), c = r(), ph = r() * 6.28;
+        const r = rng((i * 13 + seed) * 7919 + 17); r(); r(); r(); const a = r(), b = r(), c = r(), ph = r() * 6.28;
         const dir = b > 0.5 ? 1 : -1, sp = 2.5 + c * 2.5;
         const span = 30, c0 = camX + 3 - span / 2;
         let x = c0 + ((a * span + dir * sp * t) % span + span) % span, face = dir;
@@ -64,7 +65,7 @@ const Swarm: React.FC<{ f: number; n: number; seed: number; camX: number; fleeFr
         if (Math.abs(x - camX) > 40) return null;
         const z = zr[0] + r() * (zr[1] - zr[0]);
         const bob = Math.abs(Math.sin(t * sp * 3 + ph)) * 0.12;
-        return <Tikus key={i} p={[x, bob + (z < -1.8 ? 1.0 : 0.3), z]} r={[0, face > 0 ? 0 : Math.PI, 0]} s={0.9} mouth={Math.max(0, Math.sin(t * 9 + ph))} />;
+        return <Tikus key={i} p={[x, 0.05 + bob * 0.3, z]} r={[0, face > 0 ? 0 : Math.PI, 0]} s={0.22} mouth={Math.max(0, Math.sin(t * 9 + ph))} />;
       })}
     </group>
   );
@@ -91,11 +92,11 @@ const TokoKue: React.FC<{ f: number }> = ({ f }) => {
       ))}
       <Tex w={2.8} h={0.7} k="tokokue" px={512} draw={label("TOKO KUE", "#c04070", "#fff7ef", "bold 84px Georgia", "#ffd6e0")} p={[0, 3.1, -2.7]} o={false} />
       {/* pencuri: tikus mengendap di meja, kabur saat burung hantu muncul */}
-      {[[-2.4, -0.7], [0.2, -0.3], [2.5, -0.8], [1.3, 0.2]].map(([x, z], i) => {
+      {[[-1.3, 0.1], [1.3, 0.2], [0.5, 0.5], [-0.5, 0.5]].map(([x, z], i) => {
         const dir = x < 0.4 ? -1 : 1, off = dir * flee * flee * 26;
-        return <Tikus key={i} p={[x + off, 1.4 + Math.abs(Math.sin(t * 7 + i)) * 0.08 * (1 - flee), z]} r={[0, flee > 0 ? (dir > 0 ? 0 : Math.PI) : -Math.PI / 2 + (i % 2 ? 0.5 : -0.5), 0]} s={0.55} mouth={Math.max(0, Math.sin(t * 10 + i))} />;
+        return <Tikus key={i} p={[x + off, 1.35 + Math.abs(Math.sin(t * 7 + i)) * 0.05 * (1 - flee), z]} r={[0, flee > 0 ? (dir > 0 ? 0 : Math.PI) : -Math.PI / 2 + (i % 2 ? 0.5 : -0.5), 0]} s={0.3} mouth={Math.max(0, Math.sin(t * 10 + i))} />;
       })}
-      {owl > 0 && <BurungHantu p={[0, 1.4, -2.4]} r={[0, 0, 0]} s={0.8 * owl} wings={0.1} />}
+      {owl > 0 && <BurungHantu p={[0, 1.35, 0.3]} r={[0, 0, 0]} s={0.42 * owl} wings={0.1} />}
     </group>
   );
 };
@@ -104,17 +105,17 @@ const TokoKue: React.FC<{ f: number }> = ({ f }) => {
 const K = (sc: string, fr: number, p: Vec3, l: Vec3, fov: number): CamKey => [at(sc, fr), p[0], p[1], p[2], l[0], l[1], l[2], fov];
 const S6 = (p: Vec3): Vec3 => [p[0], p[1] - 0.7 + 0.7, p[2] + 30];
 const KEYS: CamKey[] = [
-  K("s01_hook", 0, [-4, 1.9, 4.6], [2, 0.9, -2], 56), K("s01_hook", 0.5, [-1.5, 2.0, 5.2], [3, 0.9, -3], 54),
+  K("s01_hook", 0, [-1.5, 0.7, 3.0], [1.2, 0.15, 1.2], 42), K("s01_hook", 0.5, [0.6, 0.65, 3.0], [3.2, 0.15, 1.2], 38),
   K("s01_hook", 0.52, [-8, 6, 14], [2, 1.2, -8], 56), K("s01_hook", 1, [-4, 8, 16], [2, 1, -10], 56),
   K("s02_konflik", 0, [0.1, 1.7, 6.2], [0.1, 1.45, 1.4], 58), K("s02_konflik", 0.5, [0.1, 1.7, 5.8], [0.1, 1.5, 1.4], 55),
   K("s02_konflik", 0.52, [1.6, 1.7, 4.6], [1.0, 1.7, 1.6], 36), K("s02_konflik", 1, [1.5, 1.7, 4.4], [1.0, 1.7, 1.6], 35),
-  K("s03_jebakan", 0, [2.4, 1.0, 5.6], [-0.3, 0.3, 0.8], 46), K("s03_jebakan", 0.55, [1.4, 0.8, 4.4], [-0.3, 0.3, 0.8], 40),
+  K("s03_jebakan", 0, [1.0, 0.9, 2.8], [-0.1, 0.15, 0.7], 38), K("s03_jebakan", 0.55, [0.8, 0.8, 2.6], [-0.2, 0.15, 0.7], 32),
   K("s03_jebakan", 0.56, [-0.2, 1.8, 7.2], [-0.1, 0.9, 1.1], 44), K("s03_jebakan", 1, [0.1, 1.7, 6.4], [-0.1, 0.9, 1.1], 42),
   K("s04_orangorangan", 0, [4.4, 2.0, 8], [5.2, 1.8, 0.6], 44), K("s04_orangorangan", 0.5, [5.2, 2.4, 3.8], [5.8, 2.4, -1.5], 36),
   K("s04_orangorangan", 0.52, [8.4, 3.4, 3], [6, 3.3, -1.5], 30), K("s04_orangorangan", 1, [8, 3.4, 2.4], [6, 3.3, -1.5], 28),
   K("s05_kentongan", 0, [-3, 2.2, 7.2], [-6, 1.6, 2], 44), K("s05_kentongan", 0.5, [-4, 1.9, 6], [-6, 1.6, 2], 40),
   K("s05_kentongan", 0.52, [0, 7, 12], [0, 1, -6], 54), K("s05_kentongan", 1, [3, 9, 14], [0, 0.8, -8], 56),
-  K("s06_analogi", 0, S6([0, 1.6, 8]), S6([0, 1.4, 0]), 50), K("s06_analogi", 0.6, S6([0, 1.6, 7.2]), S6([0, 1.5, 0]), 46), K("s06_analogi", 1, S6([0, 2.0, 8.5]), S6([0, 1.8, 0]), 48),
+  K("s06_analogi", 0, S6([0, 2.0, 6.6]), S6([0, 1.9, 0]), 46), K("s06_analogi", 0.6, S6([0, 1.9, 6.0]), S6([0, 1.9, 0]), 44), K("s06_analogi", 1, S6([0, 2.1, 6.4]), S6([0, 2.0, 0]), 46),
   K("s07_rubuha", 0, [7.2, 1.9, 7.4], [7.6, 1.6, 1.2], 46), K("s07_rubuha", 0.5, [7.6, 1.9, 6.6], [8.0, 1.8, 1], 42),
   K("s07_rubuha", 0.52, [12.5, 3.2, 8], [10, 3.4, -2], 42), K("s07_rubuha", 1, [12.5, 3.4, 7], [10, 3.8, -2], 38),
   K("s08_klimaks", 0, [8, 2.6, 7], [10, 3.6, -2], 46), K("s08_klimaks", 0.4, [9, 3, 7], [10, 4.5, -2], 44),
@@ -123,7 +124,7 @@ const KEYS: CamKey[] = [
   K("s09_panen", 0, [0, 1.8, 6.4], [0, 1.6, 1.3], 54), K("s09_panen", 0.5, [0, 1.9, 5.8], [0, 1.7, 1.3], 50),
   K("s09_panen", 0.52, [-20, 18, 26], [0, 2, -12], 52), K("s09_panen", 1, [-12, 22, 30], [0, 2, -14], 52),
   K("s10_topi", 0, [0.9, 1.9, 6.6], [0.9, 1.6, 1.3], 54), K("s10_topi", 0.5, [0.9, 1.9, 6.0], [0.9, 1.7, 1.3], 50),
-  K("s10_topi", 0.52, [10, 5, 5], [10, 5.5, -2], 34), K("s10_topi", 1, [10, 5.3, 3.4], [10, 5.7, -2], 28),
+  K("s10_topi", 0.52, [10, 5.9, 3.4], [10, 6.1, -2], 34), K("s10_topi", 1, [10, 6.0, 1.8], [10, 6.15, -2], 30),
 ];
 const CUTS = [
   ...Object.values(SC).map((s) => s.from).filter((x) => x > 0),
@@ -144,12 +145,12 @@ const Story: React.FC<{ f: number; camX: number }> = ({ f, camX }) => {
   /* terbang: dari kiri-atas ke atap rubuha */
   const fl = e01((prog(f, "s08_klimaks") - 0.3) / 0.32);
   const flying = sc === "s08_klimaks" && !owlLanded && fl > 0;
-  const owlP: Vec3 = flying ? [lerp(-38, 10, fl), lerp(15, 5.4, fl) + Math.sin(fl * 9) * 0.4, lerp(-30, -2, fl)] : [10, 5.45, -2];
+  const owlP: Vec3 = flying ? [lerp(-38, 10, fl), lerp(15, 5.62, fl) + Math.sin(fl * 9) * 0.4, lerp(-30, -2, fl)] : [10, 5.62, -2];
   const showOwl = (f >= at("s08_klimaks", 0.3)) || sc === "s09_panen" || sc === "s10_topi";
   const wings = flying ? 0.5 + 0.5 * Math.sin(t * 14) : 0.1;
   const trapSnap = e01((prog(f, "s03_jebakan") - 0.3) / 0.06);
   const tp = sc === "s04_orangorangan" ? prog(f, sc) : 0;
-  const crowd = sc === "s01_hook" ? 40 : sc === "s02_konflik" ? 5 : sc === "s03_jebakan" ? 8 : sc === "s04_orangorangan" ? 12 : sc === "s05_kentongan" ? 46 : sc === "s08_klimaks" ? 46 : 0;
+  const crowd = sc === "s01_hook" ? 70 : sc === "s02_konflik" ? 14 : sc === "s03_jebakan" ? 6 : sc === "s04_orangorangan" ? 20 : sc === "s05_kentongan" ? 90 : sc === "s08_klimaks" ? 90 : 0;
   const isHuman = ["s02_konflik", "s03_jebakan", "s04_orangorangan", "s05_kentongan", "s07_rubuha", "s08_klimaks", "s09_panen", "s10_topi"].includes(sc);
   const s = (n: string) => SC[n].from;
 
@@ -172,11 +173,12 @@ const Story: React.FC<{ f: number; camX: number }> = ({ f, camX }) => {
           <Gubuk p={[-9, 0.2, -1.5]} r={[0, 0.5, 0]} s={1.5} />
           <Kentongan p={[-5.5, 0.1, 2.5]} r={[0, 0.4, 0]} s={1.3} />
           <OrangOrangan p={[6, 0.1, -1.5]} r={[0, -0.3, 0]} s={1.1} sway={Math.sin(t * 1.4)} hat={!hatStolen} />
-          {rub > 0 && <Rubuha p={[10, 0.1, -2]} r={[0, -0.5, 0]} s={1.2 * rub} />}
-          {showOwl && <group><BurungHantu p={owlP} r={[0, flying ? 0.9 : -0.7, 0]} s={0.55} wings={wings} />{owlHat && <BowlerHat p={[owlP[0], owlP[1] + 1.38, owlP[2]]} s={0.42} />}</group>}
+          {rub > 0 && <Rubuha p={[10, 0.1, -2]} r={[0, 0, 0]} s={1.2 * rub} />}
+          {showOwl && <group><BurungHantu p={owlP} r={[0, flying ? 0.9 : 0, 0]} s={OWL_S} wings={wings} />{owlHat && <BowlerHat p={[owlP[0], owlP[1] + 2.28 * OWL_S, owlP[2]]} s={0.24} />}</group>}
+          {sc === "s03_jebakan" && (() => { const k = prog(f, sc), ap = e01(k / 0.28), fl = Math.max(0, (k - 0.3) / 0.1); const x = fl > 0 ? 0.1 + fl * fl * 14 : lerp(3.5, 0.1, ap); return <Tikus p={[x, 0.08, 0.7]} r={[0, fl > 0 ? 0 : Math.PI, 0]} s={0.24} mouth={Math.max(0, Math.sin(t * 9))} />; })()}
           {sc === "s03_jebakan" && <group position={[-0.3, 0.12, 0.7]}><Box s={[1.0, 0.08, 0.5]} c="#8a6a3a" p={[0, 0, 0]} o={false} /><Box s={[0.08, 0.04, 0.46]} c="#9aa0a8" p={[0.3 - trapSnap * 0.5, 0.06 + (1 - trapSnap) * 0.12, 0]} r={[0, 0, (1 - trapSnap) * 0.9]} o={false} /></group>}
-          {sc === "s04_orangorangan" && tp > 0.55 && <group><Tikus p={[6.9, 2.78, -1.5]} r={[0, 0, 0]} s={0.34} mouth={Math.max(0, Math.sin(t * 8))} /><BowlerHat p={[6.88, 3.16, -1.5]} s={0.34} /></group>}
-          {crowd > 0 && <Swarm f={f} n={crowd} seed={sc === "s01_hook" ? 3 : 9} camX={camX} fleeFrom={sc === "s08_klimaks" ? at(sc, 0.62) : undefined} zr={sc === "s01_hook" ? [-2, 4] : [-9, 2]} />}
+          {sc === "s04_orangorangan" && tp > 0.55 && <group><Tikus p={[6.9, 2.78, -1.5]} r={[0, 0, 0]} s={0.2} mouth={Math.max(0, Math.sin(t * 8))} /><BowlerHat p={[6.88, 3.02, -1.5]} s={0.26} /></group>}
+          {crowd > 0 && <Swarm f={f} n={crowd} seed={sc === "s01_hook" ? 3 : 9} camX={camX} fleeFrom={sc === "s08_klimaks" ? at(sc, 0.62) : undefined} zr={sc === "s01_hook" ? [0.6, 1.8] : [-1.6, 3.4]} />}
           {karto && <RetroCard p={karto} position={kp} height={CH} card={CARD_PBR} />}
           {sari && <RetroCard p={sari} position={sp} height={CH * 0.95} card={CARD_PBR} />}
         </>
