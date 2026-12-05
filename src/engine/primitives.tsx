@@ -2,11 +2,14 @@
 /* Primitif 3D bergaris tinta Retro (P, Box, Tex) serta helper lukis  */
 /* kanvas prosedural (rnd, grain, sweep, label) & palet kayu/kuningan.*/
 /* ================================================================== */
-import React, { useMemo } from "react";
+import React, { createContext, useContext, useMemo } from "react";
 import * as THREE from "three";
 import { G, hullOf, outlineMat, useCanvasTex } from "./toon";
 import { retroMat, yRange } from "../style/retroMat";
 import type { Vec3 } from "./types";
+
+/** false = matikan garis tepi tinta 3D (gaya tanpa line art) untuk seluruh anak pohon */
+export const OutlineCtx = createContext(true);
 
 export const INK = "#22160f";
 export const OK = 1.7; // pengali tebal garis tepi tinta
@@ -96,7 +99,9 @@ type PP = {
   cast?: boolean;
 };
 
-export const P: React.FC<PP & { children?: React.ReactNode }> = ({ g, c = "#ccc", m, o = 2.5, position, rotation, scale, cast = true, children }) => (
+export const P: React.FC<PP & { children?: React.ReactNode }> = ({ g, c = "#ccc", m, o = 2.5, position, rotation, scale, cast = true, children }) => {
+  const outlines = useContext(OutlineCtx);
+  return (
   <group position={position} rotation={rotation} scale={scale}>
     <mesh
       geometry={g}
@@ -110,10 +115,11 @@ export const P: React.FC<PP & { children?: React.ReactNode }> = ({ g, c = "#ccc"
       castShadow={cast}
       receiveShadow
     />
-    {o ? <mesh geometry={hullOf(g)} material={outlineMat(o * OK, INK)} /> : null}
+    {o && outlines ? <mesh geometry={hullOf(g)} material={outlineMat(o * OK, INK)} /> : null}
     {children}
   </group>
-);
+  );
+};
 
 export const Box: React.FC<{ s: Vec3; c?: string; m?: THREE.Material; o?: number | false; p?: Vec3; r?: Vec3; cast?: boolean }> = ({ s, c, m, o, p, r, cast }) => (
   <P g={G.box(s[0], s[1], s[2])} c={c} m={m} o={o} position={p} rotation={r} cast={cast} />
