@@ -12,6 +12,7 @@ Seluruh aturan produksi disusun modular di folder **`rules/`**:
 - [`rules/camera.md`](./rules/camera.md) — Aturan keras `roll = 0`, kamera freestyle + Steadicam (kalibrasi 60 fps) yang mengikuti tiap klausa narasi, & variasi POV dramatis.
 - [`rules/character-action.md`](./rules/character-action.md) — Mesin karakter `drawRetro`/`RetroCard` (`res={2}`, **wajib `faceCam: true` Y-dunia anti-gepeng**, 4 arah + 9 ekspresi), `retroMotion`, aksi fisik nyata, & lip-sync.
 - [`rules/audio-voice.md`](./rules/audio-voice.md) — Narator VoxCPM2 (`dodi` multi-emosi + `ara`), **3-lapis spatial stereo SFX (`sfx_engine.py`, `FPS = 60`)**, jeda bedah `0,45 dtk`, & mastering `-14 LUFS`.
+- [`rules/dunia-toon-kit.md`](./rules/dunia-toon-kit.md) — **Gaya dunia toon tanpa garis + kit CC0 (Quaternius)** untuk cerita fiksi/alam: alur kerja bertahap, skala nyata, kamera zoom makhluk kecil, bug yang pernah terjadi. Acuan: **[`src/videos/sawah-tikus/`](./src/videos/sawah-tikus/)** → [`exports/sawah-tikus-60fps-v1.mp4`](./exports/sawah-tikus-60fps-v1.mp4).
 - [`rules/render-colab.md`](./rules/render-colab.md) — QA lembar kontak still & MP4 (`60 fps`), aktivasi GPU NVIDIA Colab T4 (`scripts/render/colab_setup_gpu.sh`), & optimasi render.
 
 ## Peta Cepat Kode
@@ -22,7 +23,7 @@ Seluruh aturan produksi disusun modular di folder **`rules/`**:
 | `src/camera/` | `CameraRig` (`roll = 0`), kamera freestyle + Steadicam (`freestyle.ts`), helper sinematik (`cinemaShots.tsx`) |
 | `src/style/` | `pbrMat` & `retroMat`, `RetroSky` (palet pegunungan biru + awan krem), tekstur kanvas (`textures.ts`), perabot & properti |
 | `src/characters/` | `drawRetro` (4 arah + 9 ekspresi), `CharacterCard` (`BeanCard` billboard Y-dunia anti-gepeng / `RetroCard` / `RetroInHand`), `retroMotion`, lembar acuan |
-| `src/videos/` | Modul mandiri per video — **acuan utama: `kereta-pasir/`** (60 fps) + arsip 30 fps (`kotak-komputer/`, `lubang-nasi/`, `kursi-balon/`) |
+| `src/videos/` | Modul mandiri per video — **acuan utama: `kereta-pasir/`** (60 fps, fakta/teknik) & **`sawah-tikus/`** (60 fps, fiksi toon + kit CC0) + arsip 30 fps (`kotak-komputer/`, `lubang-nasi/`, `kursi-balon/`) |
 | `blender/` | Helper bersama (`common/helpers.py`) & skrip pembangunan dunia 3D PBR per video |
 | `scripts/` | Pipeline audio (`audio/sfx_engine.py`, `voice_vox.py`, `build_<slug>.py`), naskah (`naskah/`), & skrip render Colab/lokal (`render/`) |
 | `exports/` | Video MP4 final & lembar QA (`exports/qa/`) |
