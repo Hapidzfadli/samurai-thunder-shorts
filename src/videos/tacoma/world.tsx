@@ -8,11 +8,11 @@ import React, { useMemo } from "react";
 import * as THREE from "three";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
-import { Rig, addSteadicamBreathing, addTremor, evaluateCamKeys } from "../../camera";
+import { Rig, addSteadicamBreathing, addTremor, evaluateCamShots } from "../../camera";
 import type { CamKey } from "../../camera";
 import { CinePost, LightShaft, RainStreaks, XRayBox, atSceneOf, clamp01, e01, getSoftPuffTex, mouthFreq, progOf, t30, talkAt, toSec, P, Box, G, Tex, label } from "../../engine";
 import type { SceneSpan, TimingLine, Vec3 } from "../../engine";
-import { RetroCard, RetroInHand, CARD, life, ACTIONS, poseOf } from "../../characters";
+import { RetroCard, RetroInHand, CARD, life, ACTIONS, poseOf, mixPose } from "../../characters";
 import type { RetroParams } from "../../characters";
 import { RetroSky, pbrMat } from "../../style";
 import { DARMO, DEWI, BOWO, WARTAWAN, PENGEMUDI, PETUGAS_TOL, ANAK_AYUNAN } from "./cast";
@@ -41,12 +41,16 @@ const CH = 1.85; // tinggi kartu → tokoh ≈ 1,7 m
 const act = (who: RetroParams, id: string, f: number, f0 = 0, seed = 0): RetroParams => {
   const a = ACTIONS.find((x) => x.id === id)!;
   const t = Math.max(0, f - f0) * (30 / TACOMA_FPS);
-  const tt = a.loop ? t % a.dur : Math.min(a.dur, t);
-  return { ...poseOf(id, tt, who), ...life(f, seed, TACOMA_FPS) } as RetroParams;
+  const at_ = (x: number) => { const u = Math.max(0, x); return a.loop ? ((u % a.dur) + a.dur) % a.dur : Math.min(a.dur, u); };
+  /* penghalusan temporal: kernel segitiga 1-2-1 pada ±1 frame (60 fps) → gerak sendi tidak patah-patah */
+  const d = 30 / TACOMA_FPS;
+  const pm = poseOf(id, at_(t - d), who), pc = poseOf(id, at_(t), who), pp = poseOf(id, at_(t + d), who);
+  const sm = mixPose(mixPose(pm, pp, 0.5), pc, 0.5);
+  return { ...sm, ...life(f, seed, TACOMA_FPS) } as RetroParams;
 };
 
 /* ------------------------------------------------------------------ keadaan jembatan per frame */
-const lerp = (a: number, b: number, k: number) => a + (b - a) * clamp01(k);
+const lerp = (a: number, b: number, k: number) => a + (b - a) * e01(k);
 const bridgeState = (f: number): BridgeState => {
   const t = toSec(f, TACOMA_FPS);
   let A = 0.4, tw = 0.05, breakT = -1;
@@ -90,8 +94,10 @@ const Office: React.FC<{ f: number; sec: number }> = ({ f, sec }) => {
       <DraftingTable p={[-0.2, 0, -4.4]} r={[0, 0.15, 0]} s={1.7} />
       <WindTunnel p={[4.8, 0.55, -3.0]} r={[0, -0.35, 0]} s={0.9} fanAngle={sec * 16} />
       <Box s={[1.3, 0.8, 1.0]} c="#6a5a46" p={[4.8, 0.2, -3.0]} />
-      <pointLight position={[0, 4.6, -1]} intensity={14} distance={16} color="#ffe2b0" />
-      <pointLight position={[-2.6, 3.2, -4.6]} intensity={9} distance={9} color="#cfe8f0" />
+      <pointLight position={[0, 4.6, -1]} intensity={16} distance={16} color="#ffd9a0" />
+      <pointLight position={[-2.6, 3.2, -4.6]} intensity={14} distance={10} color="#bfe0f2" />
+      <pointLight position={[0.4, 1.9, -3.6]} intensity={7} distance={5} color="#ffcf8a" />
+      <LightShaft from={[-2.6, 4.3, -5.6]} to={[0.4, 0.1, -1.6]} r0={0.5} r1={1.7} color="#cfe8f6" strength={0.28} />
     </group>
   );
 };
@@ -425,12 +431,13 @@ const SceneTacoma3D: React.FC<{ f: number }> = ({ f }) => {
     [at("s10_topi", 0.55),       N[0] - 0.9, 1.8, N[2] + 4.6, N[0], 1.6, N[2], 38],
     [SC.s10_topi.to,             N[0] - 0.4, 1.75, N[2] + 3.4, N[0], 1.7, N[2], 36],
   ];
-  const sharp = [SC.s02_proyek.from, at("s02_proyek", 0.46), SC.s03_rival.from, SC.s04_naikturun.from, SC.s05_puntir.from, SC.s06_kacau.from, SC.s07_ayunan.from, SC.s08_makro.from, SC.s09_runtuh.from, SC.s10_topi.from]
-    .some((b) => Math.abs(f - b) < 14);
-  let cam = evaluateCamKeys(camKeys, f, TACOMA_FRAMES, sharp ? 1 : 12);
+  /* potongan keras: awal adegan + cut di dalam adegan; tiap shot dihaluskan sendiri (tanpa whip palsu) */
+  const cuts = [SC.s02_proyek.from, at("s02_proyek", 0.46), SC.s03_rival.from, at("s03_rival", 0.54), SC.s04_naikturun.from, at("s04_naikturun", 0.49), SC.s05_puntir.from, at("s05_puntir", 0.36), SC.s06_kacau.from, at("s06_kacau", 0.45), SC.s07_ayunan.from, SC.s08_makro.from, SC.s09_runtuh.from, SC.s10_topi.from];
+  let cam = evaluateCamShots(camKeys, f, TACOMA_FRAMES, cuts, 18);
   cam = addSteadicamBreathing(cam, f30, 0.024, 0.018, 0.085, 0.115, 0.32);
-  cam = addTremor(cam, f, SC.s05_puntir.from, SC.s06_kacau.to, { amp: 0.04, freqX: 1.3, freqY: 1.6 });
-  cam = addTremor(cam, f, SC.s09_runtuh.from, at("s09_runtuh", 0.5), { amp: 0.06, freqX: 1.4, freqY: 1.8 });
+  /* getaran 60 fps: frekuensi dikalibrasi ulang (dulu ±12 Hz → terlihat patah) */
+  cam = addTremor(cam, f, SC.s05_puntir.from, SC.s06_kacau.to, { amp: 0.03, freqX: 0.55, freqY: 0.7 });
+  cam = addTremor(cam, f, SC.s09_runtuh.from, at("s09_runtuh", 0.5), { amp: 0.05, freqX: 0.65, freqY: 0.85 });
 
   if (f < SC.s02_proyek.from || (f >= at("s02_proyek", 0.46) && f < SC.s03_rival.from) || (f >= SC.s04_naikturun.from && f < SC.s07_ayunan.from) || (f >= SC.s08_makro.from && f < SC.s09_runtuh.from)) {
     const dy = (x: number) => deckAt(Math.max(-100, Math.min(100, x)), s).y;
@@ -447,7 +454,7 @@ const SceneTacoma3D: React.FC<{ f: number }> = ({ f }) => {
     cam = { ...cam, pos: [cam.pos[0] + sw, cam.pos[1] + sw * 0.4, cam.pos[2]], look: [cam.look[0] + sw, cam.look[1] + sw * 0.4, cam.look[2]] };
   }
   const skyPal = "siang" as const;
-  const sunPos: Vec3 = [cam.look[0] + 22, cam.look[1] + 30, cam.look[2] + 18];
+  const sunPos: Vec3 = [cam.look[0] + 30, cam.look[1] + 20, cam.look[2] + 16];
 
   /* ---- tokoh ---- */
   const wartawanFlash = f >= at("s04_naikturun", 0.7) && f < at("s04_naikturun", 0.7) + 5;
@@ -463,9 +470,15 @@ const SceneTacoma3D: React.FC<{ f: number }> = ({ f }) => {
       <Rig cam={cam} />
       <group position={cam.pos} rotation={[0, sec * (0.004 + 0.016 * m.wind), 0]}><RetroSky at={[0, 0, 0]} pal={skyPal} sunU={0.18} /></group>
       <fog attach="fog" args={[m.fog, m.fogN, m.fogF]} />
-      <hemisphereLight args={[inPark ? "#e8f4ff" : "#d6e2ea", inPark ? "#8aa878" : "#6a7c78", inPark ? 1.5 : 1.15 - m.dark * 0.4]} />
-      <directionalLight position={sunPos} color={inPark ? "#fff4d8" : "#fff0dc"} intensity={m.sunInt} castShadow shadow-mapSize={[2048, 2048]}
-        shadow-camera-near={2} shadow-camera-far={160} shadow-camera-left={-34} shadow-camera-right={34} shadow-camera-top={30} shadow-camera-bottom={-20} shadow-bias={-0.0004} />
+      {/* fill lembut (dikurangi agar kontras cahaya terasa) */}
+      <hemisphereLight args={[inPark ? "#dcefff" : m.dark > 0.5 ? "#9fb4c4" : "#d6e2ea", inPark ? "#7f9a68" : "#5d6f6a", inPark ? 1.15 : 0.85 - m.dark * 0.25]} />
+      {/* KEY: matahari rendah & hangat → bayangan panjang; badai = dingin & redup */}
+      <directionalLight position={sunPos} color={m.dark > 0.5 ? "#c4d3e0" : inPark ? "#fff0cc" : m.dark > 0.2 ? "#ffe8c8" : "#ffd9a8"} intensity={m.sunInt * 1.25} castShadow shadow-mapSize={[2048, 2048]} shadow-radius={4}
+        shadow-camera-near={2} shadow-camera-far={180} shadow-camera-left={-34} shadow-camera-right={34} shadow-camera-top={30} shadow-camera-bottom={-20} shadow-bias={-0.0004} />
+      {/* RIM: cahaya tepi dingin dari belakang-atas → siluet jembatan & tokoh terpisah dari latar */}
+      <directionalLight position={[cam.look[0] - 24, cam.look[1] + 16, cam.look[2] - 26]} color={m.dark > 0.5 ? "#7fa6d6" : "#a8d0ff"} intensity={0.55 + 0.7 * m.dark + (inPark ? 0.2 : 0)} />
+      {/* BOUNCE hangat dari bawah (pantulan air/rumput) */}
+      <directionalLight position={[cam.look[0] + 6, cam.look[1] - 10, cam.look[2] + 8]} color={inPark ? "#b5d98a" : "#8fb4b0"} intensity={0.28} />
 
       {/* ===== ZONA B: jembatan Tacoma Narrows ===== */}
       {!inNew && (
@@ -608,11 +621,11 @@ const SceneTacoma3D: React.FC<{ f: number }> = ({ f }) => {
       {/* ===== PASCA-PROSES ===== */}
       <CinePost
         look={{
-          exposure: inPark ? 1.0 : m.dark > 0.5 ? 0.95 : 1.05,
-          env: 0.28,
-          ao: 1.1,
-          aoRadius: 1.0,
-          bloom: 0.35,
+          exposure: inPark ? 1.0 : m.dark > 0.5 ? 0.98 : 1.05,
+          env: 0.34,
+          ao: 1.3,
+          aoRadius: 1.2,
+          bloom: 0.5,
           dof: (() => {
             if (f >= SC.s08_makro.from && f < SC.s09_runtuh.from) return { focus: cam.look, range: 2.8, blur: 4.6 };
             if (f >= SC.s09_runtuh.from && f < SC.s10_topi.from) return { focus: cam.look, range: 22, blur: 2.2 };

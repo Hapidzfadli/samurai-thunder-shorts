@@ -33,6 +33,32 @@ export function evaluateCamKeys(keys: CamKey[], f: number, totalFrames: number, 
   return { pos: [px, py, pz], look: [lx, ly, lz], fov, roll: 0 };
 }
 
+/**
+ * Kamera freestyle sadar-potongan (cut): tiap shot dihaluskan sendiri-sendiri.
+ * Kernel segitiga dijepit di batas shot, jadi tidak ada lompatan/whip palsu di sekitar cut
+ * dan radius penghalusan tidak perlu berganti-ganti. `cuts` = frame awal tiap shot (selain frame 0).
+ */
+export function evaluateCamShots(keys: CamKey[], f: number, totalFrames: number, cuts: number[], radius = 16): Cam {
+  const bounds = [0, ...[...cuts].sort((a, b) => a - b), totalFrames];
+  let a = 0;
+  let b = totalFrames;
+  for (let i = 0; i < bounds.length - 1; i++) {
+    if (f >= bounds[i] && f < bounds[i + 1]) { a = bounds[i]; b = bounds[i + 1]; break; }
+  }
+  const shotKeys = keys.filter((k) => k[0] >= a && k[0] < b);
+  const use = shotKeys.length ? shotKeys : keys;
+  const acc = [0, 0, 0, 0, 0, 0, 0];
+  let wSum = 0;
+  for (let d = -radius; d <= radius; d++) {
+    const w = radius + 1 - Math.abs(d);
+    const c = sampleRaw(use, Math.max(a, Math.min(b - 1, f + d)));
+    for (let j = 0; j < 7; j++) acc[j] += c[j] * w;
+    wSum += w;
+  }
+  const [px, py, pz, lx, ly, lz, fov] = acc.map((v) => v / wSum);
+  return { pos: [px, py, pz], look: [lx, ly, lz], fov, roll: 0 };
+}
+
 /** Tambahkan napas Steadicam organik halus agar kamera selalu terasa hidup (roll tetap 0). */
 export function addSteadicamBreathing(
   cam: Cam,
