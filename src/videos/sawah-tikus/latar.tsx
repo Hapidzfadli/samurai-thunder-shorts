@@ -18,20 +18,20 @@ import { BurungHantu, Gubuk, Kentongan, OrangOrangan, Rubuha, Tikus } from "./pr
 export type Mood = "senja" | "malam";
 
 type Pal = {
-  sky: "senja" | "malam"; fog: string; fogN: number; fogF: number;
+  sky: "kabut" | "malamKabut"; fog: string; fogN: number; fogF: number;
   sun: string; sunI: number; sunPos: Vec3; rim: string; rimI: number; hemiSky: string; hemiGround: string; hemiI: number; bounce: string;
   mount: string[]; hill: string; ripe: string; ripe2: string; green: string; green2: string; water: string; dike: string; leaf: string; exposure: number; bloom: number;
 };
 const PAL: Record<Mood, Pal> = {
   senja: {
-    sky: "senja", fog: "#f0b08c", fogN: 60, fogF: 420,
-    sun: "#ffc07a", sunI: 3.0, sunPos: [-60, 26, -40], rim: "#a8c8ff", rimI: 0.9, hemiSky: "#ffd2b0", hemiGround: "#6f7a4a", hemiI: 0.8, bounce: "#9ab05a",
-    mount: ["#6d6aa8", "#5a5c98", "#8e78a8"], hill: "#5f7a3f", ripe: "#e8b93c", ripe2: "#c98a2a", green: "#8fb83a", green2: "#5f9a34", water: "#f6b79a", dike: "#9a6a3c", leaf: "#3f8a3a", exposure: 1.05, bloom: 0.6,
+    sky: "kabut", fog: "#ecdcc4", fogN: 70, fogF: 470,
+    sun: "#ffd9a0", sunI: 2.5, sunPos: [-50, 15, -90], rim: "#bcd4f0", rimI: 0.55, hemiSky: "#efe6d4", hemiGround: "#6a7a4a", hemiI: 1.0, bounce: "#a8b86a",
+    mount: ["#7d9484", "#8aa090", "#96a898"], hill: "#6a8a3e", ripe: "#cfb04a", ripe2: "#b8963a", green: "#86a844", green2: "#6a9238", water: "#d6dfd4", dike: "#7a5a3a", leaf: "#4a8038", exposure: 1.06, bloom: 0.45,
   },
   malam: {
-    sky: "malam", fog: "#2c3c78", fogN: 60, fogF: 380,
-    sun: "#9fb8ff", sunI: 3.2, sunPos: [40, 34, -60], rim: "#7fa6ff", rimI: 1.6, hemiSky: "#5a6cb0", hemiGround: "#2a3a48", hemiI: 1.5, bounce: "#2a4a5a",
-    mount: ["#3a4a8a", "#34427c", "#46467e"], hill: "#2a5a50", ripe: "#c8b266", ripe2: "#a48e50", green: "#58a080", green2: "#3f8068", water: "#6f8ad0", dike: "#3a3040", leaf: "#1f4a3a", exposure: 1.25, bloom: 0.7,
+    sky: "malamKabut", fog: "#3a4668", fogN: 60, fogF: 400,
+    sun: "#c8d4ff", sunI: 2.4, sunPos: [40, 30, -70], rim: "#9ab4f0", rimI: 1.2, hemiSky: "#6a7ca8", hemiGround: "#2a3a48", hemiI: 1.3, bounce: "#3a5a6a",
+    mount: ["#3e4c7a", "#38466f", "#4a5280"], hill: "#2f5a4e", ripe: "#a89a60", ripe2: "#8a7c4c", green: "#4a7a68", green2: "#3a6a58", water: "#8a9cc8", dike: "#3a3a4a", leaf: "#2a5a48", exposure: 1.1, bloom: 0.6,
   },
 };
 
@@ -50,7 +50,7 @@ const TD = 15;          // kedalaman teras
 const terrZ = (i: number) => -i * TD - 4;
 const terrY = (i: number) => i * 1.05;
 const wob = (x: number, i: number) => Math.sin(x * 0.07 + i * 1.7) * 2.2 + Math.sin(x * 0.19 + i) * 0.6;
-const kind = (i: number): "ripe" | "green" | "water" => (["ripe", "green", "ripe", "water", "green", "ripe"] as const)[i % 6];
+const kind = (i: number): "ripe" | "green" | "water" => (["ripe", "water", "green", "ripe", "water", "green"] as const)[i % 6];
 
 const Terraces: React.FC<{ pal: Pal; f: number; mood: Mood }> = ({ pal, f, mood }) => {
   const soil = useMemo(() => {
@@ -84,11 +84,11 @@ const Rice: React.FC<{ pal: Pal; f: number; mood: Mood }> = ({ pal, f, mood }) =
     const r = rng(11), a: { x: number; y: number; z: number; k: string; h: number; ph: number }[] = [];
     for (let i = 0; i < NT; i++) {
       const k = kind(i);
-      if (k === "water") continue;
-      for (let x = -62; x < 62; x += 0.62) {
-        for (let row = 0; row < 24; row++) {
-          const z = terrZ(i) + wob(x, i) - TD / 2 + 1.4 + row * 0.55 + (r() - 0.5) * 0.18;
-          a.push({ x: x + (r() - 0.5) * 0.22 + (row % 2) * 0.31, y: terrY(i), z, k, h: 0.8 + r() * 0.35, ph: r() * 6.28 });
+      const wt = k === "water", dx = wt ? 0.95 : 0.62, dz = wt ? 0.85 : 0.55;
+      for (let x = -62; x < 62; x += dx) {
+        for (let row = 0; row < (wt ? 15 : 24); row++) {
+          const z = terrZ(i) + wob(x, i) - TD / 2 + 1.4 + row * dz + (r() - 0.5) * 0.18;
+          a.push({ x: x + (r() - 0.5) * 0.22 + (row % 2) * 0.31, y: terrY(i), z, k, h: wt ? 0.3 + r() * 0.12 : 0.8 + r() * 0.35, ph: r() * 6.28 });
         }
       }
     }
@@ -141,6 +141,8 @@ const Mountains: React.FC<{ pal: Pal }> = ({ pal }) => (
   <group>
     <P g={G.cyl(10, 150, 120, 36)} c={pal.mount[0]} position={[45, 55, -340]} o={false} />
     <P g={G.cyl(0.1, 12, 6, 24)} c={pal.mount[1]} position={[45, 118, -340]} o={false} />
+    <P g={G.cyl(4, 70, 80, 28)} c={pal.mount[2]} position={[-20, 38, -310]} o={false} />
+    <P g={G.cyl(3, 60, 60, 28)} c={pal.mount[1]} position={[120, 28, -300]} o={false} />
     <P g={G.sph(1, 28, 16)} c={pal.mount[1]} position={[-110, 5, -300]} scale={[130, 70, 70]} o={false} />
     <P g={G.sph(1, 28, 16)} c={pal.mount[2]} position={[170, 0, -280]} scale={[110, 55, 60]} o={false} />
     <P g={G.sph(1, 28, 16)} c={pal.hill} position={[-40, -8, -210]} scale={[110, 30, 40]} o={false} />
@@ -281,11 +283,12 @@ export const LatarSawah: React.FC<{ mood: Mood; f: number; cam: Cam; focusRange?
   const pal = PAL[mood];
   const night = mood === "malam";
   const z0 = terrZ(0), y0 = terrY(0);
+  const far = (x: number, z: number) => Math.hypot(x - cam.pos[0], z - cam.pos[2]) > 8; // buang aset yang menempel di lensa
   return (
     <OutlineCtx.Provider value={false}>
      <KitProvider>
       <Rig cam={cam} />
-      <RetroSky at={cam.pos} pal={pal.sky} sunU={night ? 0.7 : 0.25} />
+      <RetroSky at={cam.pos} pal={pal.sky} sunU={night ? 0.7 : 0.2} />
       <fog attach="fog" args={[pal.fog, pal.fogN, pal.fogF]} />
       <hemisphereLight args={[pal.hemiSky, pal.hemiGround, pal.hemiI]} />
       <directionalLight position={pal.sunPos} intensity={pal.sunI} color={pal.sun} castShadow shadow-mapSize={[2048, 2048]} shadow-radius={4} shadow-camera-left={-60} shadow-camera-right={60} shadow-camera-top={50} shadow-camera-bottom={-50} shadow-camera-near={1} shadow-camera-far={260} shadow-bias={-0.0006} />
@@ -331,19 +334,21 @@ export const LatarSawah: React.FC<{ mood: Mood; f: number; cam: Cam; focusRange?
       {Array.from({ length: NT }, (_, i) => Array.from({ length: 34 }, (_, k) => {
         const x = -62 + k * 3.7 + (i % 2) * 1.8;
         const names = ["Grass_Common_Tall", "Grass_Wispy_Tall", "Grass_Common_Short", "Clover_1", "Plant_1_Big", "Grass_Common_Tall"];
+        if (!far(x, terrZ(i) + TD / 2 + 0.5 + wob(x, i))) return null;
         return <Kit key={`g${i}-${k}`} n={names[(i + k) % names.length]} p={[x, terrY(i) + 0.12, terrZ(i) + TD / 2 + 0.5 + wob(x, i)]} s={1.5 + ((i * 3 + k) % 3) * 0.35} r={k * 0.9} sway={0.05} f={f} />;
       }))}
       {Array.from({ length: NT }, (_, i) => Array.from({ length: 9 }, (_, k) => {
         const x = -58 + k * 14 + (i % 3) * 3;
+        if (!far(x, terrZ(i) + TD / 2 + 0.1 + wob(x, i))) return null;
         return <Kit key={`fl${i}-${k}`} n={k % 2 ? "Flower_3_Group" : "Flower_4_Group"} p={[x, terrY(i) + 0.14, terrZ(i) + TD / 2 + 0.1 + wob(x, i)]} s={0.75} r={k} />;
       }))}
       {[-26, -20, -3, 10, 22, 30].map((x, k) => <Kit key={`r${k}`} n={`Rock_Medium_${(k % 3) + 1}`} p={[x, y0 - 0.15, z0 + TD / 2 + 5.2]} s={0.35 + (k % 3) * 0.15} r={k * 1.7} />)}
-      {[-40, 30, 50, -60, 62].map((x, k) => <Kit key={`fe${k}`} n={k % 2 ? "Plant_7_Big" : "Plant_1_Big"} p={[x, y0 + 0.1, z0 + 9 - k * 1.5]} s={2.4} r={k * 2} />)}
+      {[-40, 30, 50, -60, 62].filter((x) => far(x, z0 + 8)).map((x, k) => <Kit key={`fe${k}`} n={k % 2 ? "Plant_7_Big" : "Plant_1_Big"} p={[x, y0 + 0.1, z0 + 9 - k * 1.5]} s={2.4} r={k * 2} />)}
 
       {!night && <Burung f={f} />}
       {night && <Kunang f={f} />}
 
-      <CinePost look={{ exposure: pal.exposure, env: 0.34, ao: 1.3, aoRadius: 1.2, bloom: pal.bloom, ink: { strength: 0, contrast: 1.06, saturation: 1.25 }, dof: { focus: cam.look, range: focusRange, blur } }} />
+      <CinePost look={{ exposure: pal.exposure, env: 0.34, ao: 1.3, aoRadius: 1.2, bloom: pal.bloom, ink: { strength: 0, contrast: 1.05, saturation: 1.12 }, dof: { focus: cam.look, range: focusRange, blur } }} />
      </KitProvider>
     </OutlineCtx.Provider>
   );
