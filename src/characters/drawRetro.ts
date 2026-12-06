@@ -66,6 +66,7 @@ export type RetroParams = {
   light?: 1 | -1; // sisi datang cahaya di kanvas (+1 kanan)
   sweat?: boolean;
   soot?: number; // 0..1 noda jelaga di wajah (habis tersambar petir)
+  xray?: number; // 0..1 mode tersetrum: badan biru tembus pandang + kerangka putih (selalu tampak depan)
   dizzy?: boolean; // mata spiral (pusing/kekenyangan)
   belly?: number; // 0..1 perut membuncit bulat (tampak depan)
   blink?: boolean;
@@ -782,6 +783,71 @@ const drawRetroFront = (c: CanvasRenderingContext2D, p: RetroParams) => {
   c.restore();
 };
 
+/** efek kartun tersetrum: siluet biru tembus + kerangka putih mengikuti pose (tampak depan) */
+const xrayOverlay = (c: CanvasRenderingContext2D, p: RetroParams, k: number) => {
+  const r = rig(p);
+  const { s, cx, bodyTop, hipY, headCx, headCy, R } = r;
+  c.save();
+  c.globalCompositeOperation = "source-atop";
+  c.fillStyle = `rgba(22,46,160,${0.93 * k})`; c.fillRect(0, 0, 600, 1000);
+  const g = c.createRadialGradient(cx, bodyTop + s.bh * 0.4, 10, cx, bodyTop + s.bh * 0.4, s.bh);
+  g.addColorStop(0, `rgba(120,190,255,${0.55 * k})`); g.addColorStop(1, "rgba(120,190,255,0)");
+  c.fillStyle = g; c.fillRect(0, 0, 600, 1000);
+  c.globalCompositeOperation = "source-over";
+  const W = `rgba(244,250,255,${k})`, D = `rgba(16,30,96,${k})`;
+  c.strokeStyle = W; c.fillStyle = W; c.lineCap = "round"; c.lineJoin = "round";
+  c.shadowColor = `rgba(150,210,255,${0.9 * k})`; c.shadowBlur = 14;
+  const knob = (q: Pt, rr: number) => { c.beginPath(); c.arc(q[0], q[1], rr, 0, 7); c.fill(); };
+  const bone = (a: Pt, b: Pt, w = 10) => {
+    c.lineWidth = w; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke();
+    const d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / d, ny = (b[0] - a[0]) / d;
+    for (const e of [a, b]) { knob([e[0] + nx * w * 0.45, e[1] + ny * w * 0.45], w * 0.62); knob([e[0] - nx * w * 0.45, e[1] - ny * w * 0.45], w * 0.62); }
+  };
+  // kaki
+  const La = s.leg / 2;
+  ([[r.hipL, p.legL ?? [4, -2]], [r.hipR, p.legR ?? [-4, 2]]] as [Pt, [number, number]][]).forEach(([h, a]) => {
+    const kn = tip(h[0], h[1], La, a[0]); const ft = tip(kn[0], kn[1], La - 8, a[0] + a[1]);
+    bone(h, kn, 11); bone(kn, ft, 10);
+    c.lineWidth = 6; for (const dx of [-14, -4, 6, 16]) { c.beginPath(); c.moveTo(ft[0], ft[1]); c.lineTo(ft[0] + dx, ft[1] + 10); c.stroke(); }
+  });
+  // lengan + jari
+  const Lr = s.arm / 2;
+  (["L", "R"] as const).forEach((sd) => {
+    const sh = sd === "L" ? r.shL : r.shR;
+    const a = (sd === "L" ? p.armL : p.armR) ?? [sd === "L" ? -16 : 16, sd === "L" ? 8 : -8];
+    const el = tip(sh[0], sh[1], Lr, a[0]); const hd = tip(el[0], el[1], Lr, a[0] + a[1]);
+    bone(sh, el, 10); bone(el, hd, 9);
+    c.lineWidth = 5; for (let i = -2; i <= 2; i++) { const q = tip(hd[0], hd[1], 20, a[0] + a[1] + i * 18); c.beginPath(); c.moveTo(hd[0], hd[1]); c.lineTo(q[0], q[1]); c.stroke(); }
+  });
+  // tulang selangka, tulang belakang, rusuk, panggul
+  bone(r.shL, r.shR, 8);
+  const top = bodyTop + 6, bot = hipY - 22;
+  for (let i = 0; i < 9; i++) { const y = top + ((bot - top) * i) / 8; c.beginPath(); c.roundRect(cx - 9, y - 5, 18, 10, 4); c.fill(); }
+  c.lineWidth = 8;
+  for (let i = 0; i < 5; i++) {
+    const t = 0.24 + i * 0.085, y = bodyTop + s.bh * t, w = (s.bw / 2) * s.prof(t) * 0.72;
+    for (const sg of [-1, 1]) { c.beginPath(); c.moveTo(cx, y); c.quadraticCurveTo(cx + sg * w, y - 12, cx + sg * w * 0.9, y + 22); c.stroke(); }
+  }
+  c.beginPath(); c.moveTo(cx, hipY - 26);
+  c.bezierCurveTo(cx - s.bw * 0.36, hipY - 46, cx - s.bw * 0.34, hipY + 2, cx - s.bw * 0.12, hipY - 4);
+  c.lineTo(cx, hipY - 14); c.lineTo(cx + s.bw * 0.12, hipY - 4);
+  c.bezierCurveTo(cx + s.bw * 0.34, hipY + 2, cx + s.bw * 0.36, hipY - 46, cx, hipY - 26); c.fill();
+  // tengkorak
+  c.save();
+  if (p.headTilt) { c.translate(headCx, headCy + R); c.rotate(R_(p.headTilt)); c.translate(-headCx, -headCy - R); }
+  const sx = headCx, sy = headCy + R * 0.1;
+  c.beginPath(); c.ellipse(sx, sy - R * 0.08, R * 0.74, R * 0.66, 0, 0, 7); c.fill();
+  c.beginPath(); c.roundRect(sx - R * 0.42, sy + R * 0.3, R * 0.84, R * 0.42, R * 0.12); c.fill();
+  c.shadowBlur = 0; c.fillStyle = D;
+  for (const sg of [-1, 1]) { c.beginPath(); c.ellipse(sx + sg * R * 0.3, sy - R * 0.05, R * 0.19, R * 0.22, 0, 0, 7); c.fill(); }
+  c.beginPath(); c.moveTo(sx, sy + R * 0.12); c.lineTo(sx - R * 0.09, sy + R * 0.28); c.lineTo(sx + R * 0.09, sy + R * 0.28); c.closePath(); c.fill();
+  c.strokeStyle = D; c.lineWidth = 3;
+  c.beginPath(); c.moveTo(sx - R * 0.4, sy + R * 0.5); c.lineTo(sx + R * 0.4, sy + R * 0.5); c.stroke();
+  for (let i = -3; i <= 3; i++) { c.beginPath(); c.moveTo(sx + i * R * 0.11, sy + R * 0.34); c.lineTo(sx + i * R * 0.11, sy + R * 0.68); c.stroke(); }
+  c.restore();
+  c.restore();
+};
+
 /** geometri tampak depan (kanvas 600x1000) untuk IK lengan: bahu, kepala, badan. Tidak bergantung pada sudut lengan. */
 export const retroRigInfo = (p: RetroParams) => {
   const r = rig(p);
@@ -811,7 +877,8 @@ export const retroJoints = (p: RetroParams) => {
 export const drawRetro = (c: CanvasRenderingContext2D, p: RetroParams) => {
   const sq = p.squash ?? 0;
   if (sq) { c.save(); c.translate(300, GROUND); c.scale(1 + sq * 0.6, 1 - sq); c.translate(-300, -GROUND); }
-  if (isSideRight(p)) drawRetroSide(c, p, false);
+  if (p.xray && p.xray > 0.01) { const q: RetroParams = { ...p, view: "front", back: false }; drawRetroFront(c, q); xrayOverlay(c, q, Math.min(1, p.xray)); }
+  else if (isSideRight(p)) drawRetroSide(c, p, false);
   else if (isSideLeft(p)) drawRetroSide(c, p, true);
   else drawRetroFront(c, isBackView(p) ? { ...p, back: true } : p);
   if (sq) c.restore();

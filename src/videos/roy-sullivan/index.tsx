@@ -3,7 +3,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { Watermark, WordSubtitle, buildWordTrack } from "../../engine";
 import type { TimingWord } from "../../engine";
-import { KompleksRoy, ROY_FPS, ROY_FRAMES, ROY_SCENES, COUNT_AT, royAt as at, beatAt } from "./world";
+import { KompleksRoy, ROY_FPS, ROY_FRAMES, ROY_SCENES, COUNT_AT, royAt as at, beatAt, zapAt, ZAPS } from "./world";
 import timing from "./data/timing.json";
 
 const WORDS = buildWordTrack(timing.lines as { words: TimingWord[]; to: number }[], 8);
@@ -39,6 +39,21 @@ const Punch: React.FC = () => {
   return <div style={{ position: "absolute", top: 520, left: 0, right: 0, textAlign: "center", fontFamily: "Inter, sans-serif", fontWeight: 900, fontSize: 92, color: "#ffd84a", WebkitTextStroke: "6px #22160f", paintOrder: "stroke", transform: `scale(${0.6 + 0.4 * k}) rotate(-4deg)`, opacity: k }}>BERUANG<br />KE-22!</div>;
 };
 
+/** teks komik "DUARR!" saat Roy tersetrum */
+const KATA = ["ZZZTT!", "DUARR!", "BLARR!", "KRAAK!", "DZIIG!", "JDERR!", "DUARR!!"];
+const Komik: React.FC = () => {
+  const f = useCurrentFrame();
+  const t = zapAt(f);
+  if (t < 0 || t > 34 || f < 40) return null;
+  const i = ZAPS.findIndex((z) => f >= z && f < z + 46);
+  const pop = t < 8 ? 0.4 + 0.9 * Math.sin((t / 8) * Math.PI * 0.6) : 1 + 0.03 * Math.sin(t * 2.4);
+  const rot = (i % 2 ? 7 : -8) + Math.sin(t * 1.7) * 2;
+  const op = t > 26 ? 1 - (t - 26) / 8 : 1;
+  return (
+    <div style={{ position: "absolute", top: 425, left: 0, right: 0, textAlign: "center", opacity: op, transform: `scale(${pop}) rotate(${rot}deg)`, fontFamily: "Inter, sans-serif", fontWeight: 900, fontSize: 128, letterSpacing: 4, color: "#fff36a", WebkitTextStroke: "9px #1a1030", paintOrder: "stroke", textShadow: "0 0 30px rgba(120,180,255,0.9), 8px 10px 0 #2a50d0" }}>{KATA[i % KATA.length]}</div>
+  );
+};
+
 const EndCard: React.FC = () => {
   const f = useCurrentFrame();
   const from = ROY_FRAMES - 54;
@@ -52,6 +67,7 @@ export const RoySullivan: React.FC<{ withAudio?: boolean; clean?: boolean }> = (
     <KompleksRoy />
     <Watermark />
     {!clean && <Hud />}
+    {!clean && <Komik />}
     {!clean && <Punch />}
     {!clean && <SubtitelRoy />}
     {!clean && <EndCard />}

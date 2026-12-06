@@ -12,6 +12,7 @@ import type { Cam } from "../../camera";
 import { CinePost, Box, P, G, OutlineCtx, Kit3DProvider, KitProp, RainStreaks } from "../../engine";
 import type { Vec3 } from "../../engine";
 import { RetroSky } from "../../style";
+import { DEKOR_KIT, DekorJalan, DekorMenara, DekorRumah, DekorPos, DekorKolam, AwanBadai, PetirJauh, Daun, Kabut, Burung } from "./dekor";
 
 export type SetId = "jalan" | "menara" | "rumah" | "pos" | "lotre" | "kolam";
 export const SET_ORIGIN: Record<SetId, Vec3> = { jalan: [0, 0, 0], menara: [160, 0, 0], rumah: [-160, 0, 0], pos: [0, 0, 160], lotre: [0, 0, -160], kolam: [160, 0, 160] };
@@ -22,6 +23,7 @@ export const ROY_KIT = [
   `${R}menara`, `${R}beruang`, `${R}truk`, `${R}rumah`,`${R}tiang-trafo`, `${R}kaleng`, `${R}pancing`, `${R}batu`,
   `${KN}tree_pineDefaultA`, `${KN}tree_pineDefaultB`, `${KN}tree_pineRoundA`, `${KN}tree_pineRoundC`, `${KN}tree_pineRoundE`,
   `${QN}Grass_Common_Tall.gltf`, `${QN}Grass_Wispy_Tall.gltf`, `${QN}Bush_Common.gltf`, `${QN}Fern_1.gltf`, `${QN}Rock_Medium_1.gltf`, `${QN}Rock_Medium_2.gltf`, `${QN}Flower_3_Group.gltf`, `${QN}Clover_1.gltf`,
+  ...DEKOR_KIT,
 ];
 
 type Lt = { sky: "badai" | "siang" | "kabut" | "senja"; fog: string; fogN: number; fogF: number; hemiSky: string; hemiGround: string; hemiI: number; key: string; keyI: number; keyPos: Vec3; rim: string; rimI: number; bounce: string; exposure: number; bloom: number; rain: number; outdoor: boolean };
@@ -77,9 +79,10 @@ const Rumput: React.FC<{ n?: number; r?: number; c?: Vec3; seed?: number; avoid?
 
 /* ---------------- JALAN GUNUNG (hook, truk 1969, awan 1973) ---------------- */
 /** jalan aspal lurus sepanjang sumbu Z; truk diletakkan oleh adegan (bisa bergerak) */
-const Jalan: React.FC = () => (
+const Jalan: React.FC<{ f: number }> = ({ f }) => (
   <group>
     <Tanah />
+    <DekorJalan f={f} />
     <Box s={[7, 0.06, 240]} c="#3d3f44" p={[0, 0.03, -60]} o={false} />
     {Array.from({ length: 40 }, (_, i) => <Box key={i} s={[0.18, 0.02, 2.2]} c="#e8d27a" p={[0, 0.07, 40 - i * 6]} o={false} />)}
     {[-3.6, 3.6].map((x) => <Box key={x} s={[0.25, 0.08, 240]} c="#8a8a80" p={[x, 0.04, -60]} o={false} />)}
@@ -97,9 +100,10 @@ const Jalan: React.FC = () => (
 /* ---------------- MENARA PENGAWAS (1942) ---------------- */
 /** tinggi permukaan bukit menara di (x,z) lokal */
 export const bukitY = (x: number, z: number) => { const q = 1 - (x / 16) ** 2 - ((z + 4) / 14) ** 2; return q > 0 ? Math.max(0, -9.4 + 10 * Math.sqrt(q)) : 0; };
-const Menara: React.FC = () => (
+const Menara: React.FC<{ f: number }> = ({ f }) => (
   <group>
     <Tanah c="#61733f" />
+    <DekorMenara f={f} yAt={bukitY} />
     {/* puncak bukit */}
     <mesh position={[0, -9.4, -4]} scale={[16, 10, 14]} receiveShadow><sphereGeometry args={[1, 32, 20]} /><meshStandardMaterial color="#6a7a44" roughness={1} /></mesh>
     <KitProp name={`${R}menara`} p={[0, 0.5, -6]} r={[0, 0.4, 0]} s={1} />
@@ -111,9 +115,10 @@ const Menara: React.FC = () => (
 );
 
 /* ---------------- HALAMAN RUMAH (1970) ---------------- */
-const Rumah: React.FC = () => (
+const Rumah: React.FC<{ f: number }> = ({ f }) => (
   <group>
     <Tanah c="#6a7e44" />
+    <DekorRumah f={f} />
     <KitProp name={`${R}rumah`} p={[-2, 0, -12]} r={[0, Math.PI / 2 + 0.25, 0]} s={0.9} />
     <KitProp name={`${R}tiang-trafo`} p={[5.5, 0, -4]} r={[0, 0, 0]} s={1} />
     {/* pagar kayu */}
@@ -131,8 +136,9 @@ const Rumah: React.FC = () => (
 );
 
 /* ---------------- POS JAGA (interior, 1972) ---------------- */
-const Pos: React.FC<{ flash: number }> = ({ flash }) => (
+const Pos: React.FC<{ flash: number; f: number }> = ({ flash, f }) => (
   <group>
+    <DekorPos f={f} />
     <Box s={[12, 0.3, 10]} c="#8a6a48" p={[0, -0.15, -1]} o={false} />
     {Array.from({ length: 12 }, (_, i) => <Box key={i} s={[0.04, 0.02, 10]} c="#6a4e34" p={[-5.5 + i, 0.01, -1]} o={false} />)}
     {/* dinding papan */}
@@ -214,6 +220,7 @@ export const BoltIcon: React.FC<{ p: Vec3; rz?: number; s?: number; color?: stri
 const Kolam: React.FC<{ f: number }> = ({ f }) => (
   <group>
     <Tanah c="#58703c" />
+    <DekorKolam f={f} />
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.04, -7]} scale={[9, 6, 1]}><circleGeometry args={[1, 48]} /><meshStandardMaterial color="#3e5f6e" roughness={0.12} metalness={0.2} /></mesh>
     {Array.from({ length: 6 }, (_, i) => { const t = ((f * 0.01 + i / 6) % 1); return <mesh key={i} rotation={[-Math.PI / 2, 0, 0]} position={[-2 + (i % 3) * 2, 0.06, -6 - (i % 2) * 2]}><ringGeometry args={[t * 1.2, t * 1.2 + 0.04, 32]} /><meshBasicMaterial color="#9ab8c4" transparent opacity={0.6 * (1 - t)} /></mesh>; })}
     <KitProp name={`${R}batu`} p={[-6, 0, -2.5]} r={[0, 0.3, 0]} s={0.55} />
@@ -239,14 +246,23 @@ export const LatarRoy: React.FC<{ set: SetId; f: number; cam: Cam; flash?: numbe
         <directionalLight position={[o[0] + 8, 9, o[2] - 14]} intensity={l.rimI + 5 * fl} color={l.rim} />
         <directionalLight position={[o[0], -6, o[2] + 8]} intensity={0.3} color={l.bounce} />
         <group position={o}>
-          {set === "jalan" && <Jalan />}
-          {set === "menara" && <Menara />}
-          {set === "rumah" && <Rumah />}
-          {set === "pos" && <Pos flash={flash} />}
+          {set === "jalan" && <Jalan f={f} />}
+          {set === "menara" && <Menara f={f} />}
+          {set === "rumah" && <Rumah f={f} />}
+          {set === "pos" && <Pos flash={flash} f={f} />}
           {set === "lotre" && <Lotre f={f} spin={spin} />}
           {set === "kolam" && <Kolam f={f} />}
           {children}
+          {l.outdoor && setIsStorm(set) && (
+            <>
+              <AwanBadai f={f} flash={fl} c={[0, 0, 0]} />
+              <PetirJauh f={f} c={[0, 0, 0]} />
+              <Kabut f={f} c={[0, 0, 0]} />
+              <Burung f={f} c={[0, 0, 0]} />
+            </>
+          )}
         </group>
+        {l.outdoor && setIsStorm(set) && <Daun f={f} c={[cam.pos[0], 0, cam.pos[2] - 3] as Vec3} />}
         {l.rain > 0 && <RainStreaks center={[cam.pos[0], cam.pos[1] + 2, cam.pos[2] - 6] as Vec3} spread={[16, 12, 14]} count={220} time={f / 60} intensity={l.rain} />}
         <CinePost look={{ exposure: l.exposure * (1 + 0.5 * fl), env: 0.3, ao: 1.1, aoRadius: 1.0, bloom: l.bloom, ink: { strength: 0, contrast: 1.06, saturation: setIsStorm(set) ? 0.95 : 1.12 }, dof: { focus: cam.look, range: focusRange, blur } }} />
       </Kit3DProvider>

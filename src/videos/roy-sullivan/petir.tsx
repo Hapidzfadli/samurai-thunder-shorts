@@ -158,3 +158,51 @@ export const Percikan: React.FC<{ at: Vec3; f: number; start: number; dur?: numb
     </group>
   );
 };
+
+/** arus listrik merayap di sekujur tubuh (busur kecil berganti tiap 2 frame) + cahaya biru berkedip */
+export const ArusTubuh: React.FC<{ at: Vec3; h: number; f: number; k: number }> = ({ at, h, f, k }) => {
+  const core = useMemo(() => new THREE.MeshBasicMaterial({ color: new THREE.Color(4, 4.6, 7), toneMapped: false }), []);
+  const glow = useMemo(() => new THREE.MeshBasicMaterial({ color: new THREE.Color(0.8, 1.2, 4.5), transparent: true, opacity: 0.4, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending }), []);
+  if (k <= 0.02) return null;
+  const s = Math.floor(f / 2);
+  const arcs = Array.from({ length: 9 }, (_, i) => {
+    const a1 = rnd(s, i * 3) * Math.PI * 2, a2 = a1 + (rnd(s, i * 3 + 1) - 0.5) * 2.8;
+    const y1 = 0.1 + rnd(s, i * 5 + 2) * h, y2 = Math.min(h + 0.2, Math.max(0.05, y1 + (rnd(s, i * 7 + 3) - 0.4) * 1.0));
+    const r1 = 0.32 + rnd(s, i + 40) * 0.3, r2 = 0.32 + rnd(s, i + 50) * 0.3;
+    const p1: Vec3 = [at[0] + Math.cos(a1) * r1, at[1] + y1, at[2] + Math.sin(a1) * r1 * 0.6];
+    const p2: Vec3 = [at[0] + Math.cos(a2) * r2, at[1] + y2, at[2] + Math.sin(a2) * r2 * 0.6];
+    return zigzag(p1, p2, s * 13 + i, 3, 0.7);
+  });
+  const fl = 0.6 + 0.4 * rnd(s, 99);
+  return (
+    <group>
+      {arcs.map((pts, j) => pts.slice(0, -1).map((p, i) => (
+        <React.Fragment key={`${j}-${i}`}>
+          <Seg a={p} b={pts[i + 1]} r={0.013} mat={core} />
+          <Seg a={p} b={pts[i + 1]} r={0.055} mat={glow} />
+        </React.Fragment>
+      )))}
+      <pointLight position={[at[0], at[1] + h * 0.6, at[2] + 0.6]} intensity={60 * k * fl} distance={7} color="#7fb4ff" />
+    </group>
+  );
+};
+
+/** gelombang kejut cincin di tanah saat petir menghantam + bekas hangus */
+export const Gelombang: React.FC<{ at: Vec3; f: number; start: number }> = ({ at, f, start }) => {
+  const t = (f - start) / 26;
+  if (t < 0) return null;
+  return (
+    <group position={[at[0], at[1] + 0.03, at[2]]}>
+      {t < 1 && [0, 0.18].map((d, i) => { const u = Math.max(0, t - d); return (
+        <mesh key={i} rotation={[-Math.PI / 2, 0, 0]} scale={0.3 + u * 5.5}>
+          <ringGeometry args={[0.85, 1, 48]} />
+          <meshBasicMaterial color={new THREE.Color(2.4, 2.8, 4.5)} toneMapped={false} transparent opacity={(1 - u) * 0.85} depthWrite={false} blending={THREE.AdditiveBlending} />
+        </mesh>
+      ); })}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} scale={1.1}>
+        <circleGeometry args={[1, 32]} />
+        <meshBasicMaterial color="#14100c" transparent opacity={0.55 * Math.min(1, t * 3)} depthWrite={false} />
+      </mesh>
+    </group>
+  );
+};
