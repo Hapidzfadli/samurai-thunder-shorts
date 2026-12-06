@@ -9,6 +9,7 @@ import * as THREE from "three";
 import { Box, KitProp, getSoftPuffTex } from "../../engine";
 import type { Vec3 } from "../../engine";
 import { Petir, boltOn } from "./petir";
+import { useMedan, Ranting } from "./sinema";
 
 const KN = "kenney/nature-kit/";
 const rnd = (a: number, b: number) => { const x = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453; return x - Math.floor(x); };
@@ -20,21 +21,35 @@ const HIASAN: Item[] = [["mushroom_redGroup", 2.5, 3.2], ["mushroom_tanGroup", 2
 
 export const DEKOR_KIT = [
   ...new Set([...SEMAK, ...BATU, ...HIASAN].map((x) => x[0])),
-  "log_large", "log_stack", "log_stackLarge", "tent_detailedClosed", "tent_smallOpen", "campfire_logs", "campfire_stones", "rock_smallE", "canoe", "canoe_paddle", "lily_large", "lily_small", "sign", "pot_large", "rock_tallA", "rock_tallE", "crops_bambooStageB", "tree_oak_dark", "tree_pineTallA_detailed", "fence_simple", "plant_bushSmall",
+  "log_large", "log_stack", "log_stackLarge", "tent_detailedClosed", "tent_smallOpen", "campfire_logs", "campfire_stones", "rock_smallE", "canoe", "canoe_paddle", "lily_large", "lily_small", "sign", "pot_large", "rock_tallA", "rock_tallE", "crops_bambooStageB", "tree_oak_dark", "tree_pineTallA_detailed", "fence_simple", "plant_bushSmall", "grass", "grass_leafs", "rock_smallFlatA", "flower_yellowB",
 ].map((n) => `${KN}${n}`);
 
 /** tebar objek kit secara deterministik di area [x0,x1]×[z0,z1] */
-export const Sebar: React.FC<{ items: Item[]; n: number; area: [number, number, number, number]; seed: number; avoid?: (x: number, z: number) => boolean; yAt?: (x: number, z: number) => number }> = ({ items, n, area, seed, avoid, yAt }) => (
+export const Sebar: React.FC<{ items: Item[]; n: number; area: [number, number, number, number]; seed: number; avoid?: (x: number, z: number) => boolean; yAt?: (x: number, z: number) => number }> = ({ items, n, area, seed, avoid, yAt: yProp }) => {
+  const yCtx = useMedan();
+  const yAt = yProp ?? yCtx;
+  return (
   <group>
     {Array.from({ length: n }, (_, i) => {
       const x = area[0] + rnd(i, seed) * (area[1] - area[0]), z = area[2] + rnd(i, seed + 1) * (area[3] - area[2]);
       if (avoid && avoid(x, z)) return null;
       const it = items[Math.floor(rnd(i, seed + 2) * items.length) % items.length];
-      return <KitProp key={i} name={`${KN}${it[0]}`} p={[x, yAt ? yAt(x, z) : 0, z]} r={[0, rnd(i, seed + 3) * 6.28, 0]} s={it[1] + rnd(i, seed + 4) * (it[2] - it[1])} tint={it[3]} noShadow={i % 3 !== 0} />;
+      const k = it[1] + rnd(i, seed + 4) * (it[2] - it[1]);
+      // variasi bentuk: skala tak seragam ringan + miring sedikit agar tidak tampak tempelan berulang
+      return <KitProp key={i} name={`${KN}${it[0]}`} p={[x, (yAt ? yAt(x, z) : 0) - 0.03, z]} r={[(rnd(i, seed + 6) - 0.5) * 0.08, rnd(i, seed + 3) * 6.28, (rnd(i, seed + 7) - 0.5) * 0.08]} s={[k * (0.9 + rnd(i, seed + 8) * 0.2), k * (0.8 + rnd(i, seed + 9) * 0.45), k * (0.9 + rnd(i, seed + 10) * 0.2)]} tint={it[3]} noShadow={i % 3 !== 0} />;
     })}
   </group>
-);
-const K: React.FC<{ n: string; p: Vec3; ry?: number; s?: number; tint?: string }> = ({ n, p, ry = 0, s = 4.5, tint }) => <KitProp name={`${KN}${n}`} p={p} r={[0, ry, 0]} s={s} tint={tint} />;
+  );
+};
+const K: React.FC<{ n: string; p: Vec3; ry?: number; s?: number; tint?: string }> = ({ n, p, ry = 0, s = 4.5, tint }) => {
+  const y = useMedan();
+  return <KitProp name={`${KN}${n}`} p={[p[0], p[1] + (y ? y(p[0], p[2]) : 0), p[2]]} r={[0, ry, 0]} s={s} tint={tint} />;
+};
+/** tebar ranting jatuh (bercerita: badai baru saja mematahkan dahan) */
+const SebarRanting: React.FC<{ n: number; area: [number, number, number, number]; seed: number; avoid?: (x: number, z: number) => boolean }> = ({ n, area, seed, avoid }) => {
+  const y = useMedan();
+  return <group>{Array.from({ length: n }, (_, i) => { const x = area[0] + rnd(i, seed) * (area[1] - area[0]), z = area[2] + rnd(i, seed + 1) * (area[3] - area[2]); if (avoid && avoid(x, z)) return null; return <Ranting key={i} p={[x, y ? y(x, z) : 0, z]} seed={seed * 31 + i} s={0.8 + rnd(i, seed + 2) * 0.6} />; })}</group>;
+};
 
 /* ------------------------------------------------------------------ atmosfer */
 const Puff: React.FC<{ p: Vec3; s: number; color: THREE.Color | string; opacity: number }> = ({ p, s, color, opacity }) => {
@@ -151,6 +166,7 @@ export const DekorJalan: React.FC<{ f: number }> = ({ f }) => {
       <Sebar items={SEMAK} n={110} area={[-18, 18, -45, 12]} seed={3} avoid={off} />
       <Sebar items={BATU} n={36} area={[-18, 18, -45, 12]} seed={7} avoid={off} />
       <Sebar items={HIASAN} n={50} area={[-14, 14, -30, 10]} seed={11} avoid={off} />
+      <SebarRanting n={14} area={[-12, 12, -26, 8]} seed={5} avoid={(x) => Math.abs(x) < 3.9} />
       <DeretTiang x={-5.6} z0={14} n={6} step={14} />
       <RambuPetir p={[4.6, 0, -3]} ry={-0.3} />
       <RambuPetir p={[-4.5, 0, -24]} ry={0.3} />
@@ -171,13 +187,14 @@ export const DekorMenara: React.FC<{ f: number; yAt: (x: number, z: number) => n
   const path = (x: number, z: number) => (Math.abs(x + 1.5 * ((z + 2.6) / 10)) < 2.4 && z > -4) || (x > -1.5 && x < 3 && z > -1 && z < 2.5) || (Math.abs(x) < 3 && Math.abs(z + 6) < 3) || (x > -0.5 && x < 5 && z > 0 && z < 7) || (x < -2 && z > 9);
   return (
     <group>
-      <Sebar items={SEMAK} n={90} area={[-16, 16, -18, 10]} seed={21} avoid={path} yAt={yAt} />
-      <Sebar items={BATU} n={30} area={[-16, 16, -18, 10]} seed={23} avoid={path} yAt={yAt} />
-      <Sebar items={HIASAN} n={40} area={[-12, 12, -14, 8]} seed={25} avoid={path} yAt={yAt} />
-      <K n="tent_detailedClosed" p={[-6.5, yAt(-6.5, -3), -3]} ry={0.8} s={4} />
-      <K n="campfire_stones" p={[-4.6, yAt(-4.6, -0.8), -0.8]} s={4} />
-      <K n="log_stack" p={[5.8, yAt(5.8, -2), -2]} ry={-0.6} s={4} />
-      <K n="sign" p={[3.4, yAt(3.4, 3), 3]} ry={-0.4} s={4.5} />
+      <Sebar items={SEMAK} n={90} area={[-16, 16, -18, 10]} seed={21} avoid={path} />
+      <Sebar items={BATU} n={30} area={[-16, 16, -18, 10]} seed={23} avoid={path} />
+      <Sebar items={HIASAN} n={40} area={[-12, 12, -14, 8]} seed={25} avoid={path} />
+      <SebarRanting n={10} area={[-12, 12, -14, 8]} seed={27} avoid={path} />
+      <K n="tent_detailedClosed" p={[-6.5, 0, -3]} ry={0.8} s={4} />
+      <K n="campfire_stones" p={[-4.6, 0, -0.8]} s={4} />
+      <K n="log_stack" p={[5.8, 0, -2]} ry={-0.6} s={4} />
+      <K n="sign" p={[3.4, 0, 3]} ry={-0.4} s={4.5} />
       {/* bendera taman berkibar */}
       <group position={[-3.2, yAt(-3.2, -6), -6]}>
         <Box s={[0.1, 6, 0.1]} c="#d8d8d0" p={[0, 3, 0]} o={false} />
@@ -196,6 +213,7 @@ export const DekorRumah: React.FC<{ f: number }> = ({ f }) => {
       <Sebar items={BATU} n={16} area={[-16, 16, -22, 3.6]} seed={35} avoid={clear} />
       {/* bunga sepanjang pagar */}
       {Array.from({ length: 20 }, (_, i) => <K key={i} n={["flower_yellowA", "flower_purpleB", "flower_yellowC", "plant_bushSmall"][i % 4]} p={[-9 + i * 0.95, 0, 3.4 + rnd(i, 3) * 0.3]} ry={i} s={3.4} />)}
+      <SebarRanting n={10} area={[-12, 12, -16, 3]} seed={37} avoid={clear} />
       <K n="log_stackLarge" p={[-7.8, 0, -9]} ry={0.3} s={4} />
       <K n="tree_oak_dark" p={[9, 0, -9]} ry={1} s={5.5} />
       <K n="pot_large" p={[2.8, 0, -9.6]} s={3.5} />
@@ -261,6 +279,7 @@ export const DekorKolam: React.FC<{ f: number }> = ({ f }) => {
       {Array.from({ length: 12 }, (_, i) => <K key={`l${i}`} n={i % 2 ? "lily_large" : "lily_small"} p={[(rnd(i, 5) - 0.5) * 12, 0.05 + Math.sin(f * 0.04 + i) * 0.01, -9 + (rnd(i, 6) - 0.5) * 6]} ry={i * 0.7} s={3} />)}
       {/* gelagah tepi air */}
       {Array.from({ length: 18 }, (_, i) => { const a = Math.PI * (0.95 + rnd(i, 7) * 1.1); return <K key={`r${i}`} n={i % 2 ? "grass_large" : "plant_flatTall"} p={[Math.cos(a) * 9.6, 0, -7 + Math.sin(a) * 6.4]} ry={i} s={3.6 + rnd(i, 8)} />; })}
+      <SebarRanting n={10} area={[-15, 15, -20, 3]} seed={47} avoid={clear} />
       <K n="canoe" p={[-7.5, 0.05, -1.6]} ry={0.5} s={3.6} />
       <K n="canoe_paddle" p={[-6.2, 0.05, -0.6]} ry={1.4} s={3.6} />
       <K n="tent_smallOpen" p={[-10.5, 0, -4]} ry={1.1} s={4.2} />
@@ -271,6 +290,8 @@ export const DekorKolam: React.FC<{ f: number }> = ({ f }) => {
         {Array.from({ length: 8 }, (_, i) => <Box key={i} s={[1.6, 0.08, 0.32]} c="#8a6440" p={[0, 0.3, i * 0.36]} o={false} />)}
         {[[-0.7, 0], [0.7, 0], [-0.7, 2.5], [0.7, 2.5]].map(([x, z], i) => <Box key={`k${i}`} s={[0.12, 0.8, 0.12]} c="#5a3e28" p={[x, 0.2, z]} o={false} />)}
       </group>
+      {/* lapis depan: rumput pendek & kerikil di antara kamera dan tokoh */}
+      {Array.from({ length: 34 }, (_, i) => { const x = -7 + rnd(i, 61) * 15, z = 0.4 + rnd(i, 62) * 2.2; if (x > -2.6 && x < -0.3 && z < 1.4) return null; return <K key={`fg${i}`} n={["grass", "grass_large", "rock_smallFlatA", "grass_leafs", "flower_yellowB"][i % 5]} p={[x, 0, z]} ry={i * 1.3} s={1.6 + rnd(i, 63) * 0.8} tint={i % 5 === 2 ? "#707270" : i % 5 === 4 ? undefined : "#5f7d3c"} />; })}
       {/* ember ikan */}
       <mesh position={[-2.6, 0.2, 0.4]}><cylinderGeometry args={[0.2, 0.16, 0.4, 16]} /><meshStandardMaterial color="#b8c0c8" metalness={0.5} roughness={0.4} /></mesh>
     </group>

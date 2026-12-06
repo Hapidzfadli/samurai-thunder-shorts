@@ -8,8 +8,17 @@ import timing from "./data/timing.json";
 
 const WORDS = buildWordTrack(timing.lines as { words: TimingWord[]; to: number }[], 8);
 
+/** kata kunci beraksen: kuning = petir, oranye = api/hangus, biru muda = angka/hitungan */
+const AKSEN: [RegExp, string][] = [
+  [/^(petir|tersambar|disambar|menyambar|sambaran|kilat|listrik)/, "#ffe14a"],
+  [/^(terbakar|hangus|api|gosong|bolong|alis|rambut)/, "#ff9a4a"],
+  [/^(tujuh|ketujuh|tujuh|satu|dua|tiga|empat|lima|enam|kedua|ketiga|keempat|kelima|keenam|pertama|puluh|7|22)/, "#7fd4ff"],
+  [/^(beruang|ikan|guinness|museum)/, "#b8f27a"],
+];
+const aksen = (w: string) => AKSEN.find(([r]) => r.test(w))?.[1];
+
 export const SubtitelRoy: React.FC = () => (
-  <WordSubtitle words={WORDS} title={<>DIA TERSAMBAR<br />PETIR 7 KALI</>} titleFrames={[0, 10, 150, 180]} titleSlideFrames={14} titleSlideY={24} titleTop={195} titleSize={86} wordTop={1415} wordSize={82} wordPadX={24} popScaleMin={0.88} />
+  <WordSubtitle words={WORDS} title={<>DIA TERSAMBAR<br />PETIR 7 KALI</>} titleFrames={[0, 10, 150, 180]} titleSlideFrames={14} titleSlideY={24} titleTop={195} titleSize={86} wordTop={1400} wordSize={80} wordPadX={60} popScaleMin={0.88} accent={aksen} pill />
 );
 
 /** HUD penghitung sambaran ⚡ 1..7 (dari adegan petir pertama sampai akhir) */

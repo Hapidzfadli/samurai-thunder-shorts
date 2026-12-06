@@ -106,7 +106,7 @@ export const ApiKepala: React.FC<{ at: Vec3; f: number; k: number; size?: number
         const z = (rnd(i, 2) - 0.5) * size * 0.4;
         return <Puff key={i} p={[at[0] + x * (1 - t * 0.6), at[1] + t * size * 1.5, at[2] + z]} s={size * (0.9 - 0.6 * t) * k * (0.8 + 0.4 * rnd(i, 3))} color={col(i)} opacity={(1 - t) * 0.6 * k} additive />;
       })}
-      <pointLight position={[at[0], at[1] + size, at[2] + 0.3]} intensity={18 * k * (0.85 + 0.15 * Math.sin(f * 0.9))} distance={6} color="#ff9a40" />
+      <pointLight position={[at[0], at[1] + size, at[2] + 0.4]} intensity={34 * k * (0.8 + 0.12 * Math.sin(f * 0.9) + 0.08 * Math.sin(f * 2.3))} distance={8} decay={2} color="#ff9a40" />
     </group>
   );
 };
@@ -118,7 +118,9 @@ export const Asap: React.FC<{ at: Vec3; f: number; k: number; size?: number; n?:
     <group>
       {Array.from({ length: n }, (_, i) => {
         const t = ((f * 0.012 + i / n) % 1);
-        return <Puff key={i} p={[at[0] + (rnd(i, 5) - 0.5) * size + t * 0.4 * Math.sin(i), at[1] + t * size * 4, at[2] + (rnd(i, 6) - 0.5) * size * 0.5]} s={size * (0.6 + 1.6 * t)} color="#6f6b68" opacity={0.5 * (1 - t) * k} />;
+        const tb = Math.sin(f * 0.05 + i * 1.9) * 0.25 * t + Math.sin(f * 0.11 + i * 3.1) * 0.1 * t;
+        const op = 0.5 * Math.min(1, t * 5) * (1 - t) ** 1.4 * k;
+        return <Puff key={i} p={[at[0] + (rnd(i, 5) - 0.5) * size + t * t * 1.1 + tb, at[1] + t * size * 4, at[2] + (rnd(i, 6) - 0.5) * size * 0.5 + tb * 0.5]} s={size * (0.5 + 2.2 * t)} color={t < 0.3 ? "#4e4a48" : "#7a7774"} opacity={op} />;
       })}
     </group>
   );

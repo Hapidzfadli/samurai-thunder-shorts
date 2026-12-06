@@ -16,6 +16,7 @@ import { LatarRoy, SET_ORIGIN, setIsStorm, bukitY } from "./latar";
 import type { SetId } from "./latar";
 import { actL } from "./motion";
 import { ROY, ATASAN } from "./cast";
+import { BayanganKontak, tintTokoh, Bara } from "./sinema";
 import { ApiKepala, ArusTubuh, Asap, Gelombang, Percikan, Petir, Siraman, flashAt } from "./petir";
 import timing from "./data/timing.json";
 
@@ -65,7 +66,7 @@ const ROY_HOOK: Vec3 = [1.0, 0, 2.2];
 const ROY_POND: Vec3 = [-1.4, 0, -0.6];
 const sAwan = L("s05_klimaks", 0);
 export const STRIKES: Strike[] = [
-  { f: -3, set: "jalan", to: [ROY_HOOK[0], 2.0, ROY_HOOK[2]], seed: 3, n: 7, light: 0.4 },
+  { f: -3, set: "jalan", to: [ROY_HOOK[0], 2.0, ROY_HOOK[2]], seed: 3, n: 7, light: 0.25, thick: 0.4 },
   { f: 160, set: "jalan", to: [-9, 9, -20], seed: 5 },
   { f: Lf("s02_awal", 1) + 18, set: "menara", to: [0, 15.2, -6], seed: 11 },
   { f: Lf("s02_awal", 1) + 58, set: "menara", to: [0.6, 14.6, -6.4], seed: 12 },
@@ -91,6 +92,11 @@ const sN = (n: number) => STRIKES.find((x) => x.n === n && x.f > 10)!.f;
 export const ZAPS: number[] = [0, sN(1), sN(2), sN(3) + 6, sN(4), sN(5), sN(7)];
 /** frame relatif dalam masa tersetrum, atau -1 */
 export const zapAt = (f: number) => { for (const z of ZAPS) if (f >= z && f < z + ZAP_DUR) return f - z; return -1; };
+/** antisipasi: 0..1 selama 26 frame sebelum sambaran (rambut berdiri, listrik statis, kamera mendekat) */
+export const PRE = 26;
+export const preAt = (f: number) => { for (const z of ZAPS) if (z > 0 && f >= z - PRE && f < z) return (f - (z - PRE)) / PRE; return 0; };
+/** follow-through: frame sesudah masa setrum (mendarat memantul + mata pusing), atau -1 */
+const postAt = (f: number) => { for (const z of ZAPS) { const t = f - z - ZAP_DUR; if (t >= 0 && t < 44) return t; } return -1; };
 const jr = (f: number, i: number) => { const x = Math.sin(Math.floor(f / 2) * 12.9898 + i * 78.233) * 43758.5453; return x - Math.floor(x) - 0.5; };
 /** pose tersetrum: lengan & kaki terentang kaku bergetar, kerangka tampak berkedip tiap 3 frame */
 const zapPose = (p: RetroParams, t: number, f: number): RetroParams => ({
@@ -135,7 +141,7 @@ const SHOTS: Shot[] = [
   // SIRAM: callback hook, dekat
   SH(bS("siram"), bE("siram"), [2.6, 1.6, 5.4], [0.5, 1.6, 1.0], 40, [1.8, 1.6, 4.8], [0.5, 1.7, 1.0], 38),
   // MANCING: tepi kolam, sambaran ke-7
-  SH(bS("mancing"), bE("mancing"), [2.2, 1.5, 4.6], [-1.2, 1.6, -1.8], 46, [1.6, 1.4, 4.0], [-1.2, 1.5, -1.4], 44),
+  SH(bS("mancing"), bE("mancing"), [3.6, 7.5, 7.0], [-1.0, 0.6, -3.0], 50, [1.6, 1.4, 4.0], [-1.2, 1.5, -1.4], 44),
   // BERUANG: beruang datang dari kanan
   SH(bS("beruang"), bE("beruang"), [1.6, 1.6, 7.6], [0.5, 1.0, -1.2], 56, [1.3, 1.6, 7.0], [0.3, 1.0, -1.2], 54),
   // PUKUL: lebar dua tokoh, hold akhir
@@ -181,19 +187,34 @@ const Story: React.FC<{ f: number; camL: Vec3 }> = ({ f, camL }) => {
   const nodes: React.ReactNode[] = [];
   const H = 2.05; // tinggi kartu Roy (≈ 1,85 m + topi)
   const zt = zapAt(f);
-  /** pasang kartu; untuk Roy saat tersetrum: pose kaku + kerangka + getar + arus listrik. Mengembalikan pose yang dipakai (untuk properti di tangan) */
-  const card = (p: RetroParams, pos: Vec3, h = H, key = "roy"): RetroParams => {
+  const pre = preAt(f), post = postAt(f);
+  const flashS = flashOf(f, set);
+  /** pasang kartu tokoh: tint ikut cahaya (badai/kilat/api) + bayangan kontak; untuk Roy: antisipasi, tersetrum, follow-through. Mengembalikan pose yang dipakai (untuk properti di tangan) */
+  const card = (p: RetroParams, pos: Vec3, h = H, key = "roy", fire = 0): RetroParams => {
+    const cardP = { ...CARD_PBR, tint: tintTokoh({ storm: setIsStorm(set) && set !== "pos", indoor: set === "pos", flash: flashS, fire }) };
+    const shadow = (lift: number) => nodes.push(<BayanganKontak key={`bk-${key}`} at={[pos[0], pos[1], pos[2]]} w={h * 0.62} lift={lift} />);
     if (key === "roy" && zt >= 0) {
       const pz = zapPose(p, zt, f);
       const lift = 0.18 * Math.sin(Math.min(1, zt / 10) * Math.PI) + 0.05 * Math.abs(jr(f, 11));
       const jp: Vec3 = [pos[0] + jr(f, 12) * 0.1, pos[1] + lift, pos[2] + jr(f, 13) * 0.06];
-      nodes.push(<RetroCard key={key} p={pz} position={jp} height={h} card={CARD_PBR} />);
+      nodes.push(<RetroCard key={key} p={pz} position={jp} height={h} card={{ ...cardP, tint: pz.xray ? "#ffffff" : cardP.tint }} />);
       nodes.push(<ArusTubuh key="arus" at={jp} h={h * 0.95} f={f} k={zt < 36 ? 1 : (ZAP_DUR - zt) / 10} />);
       nodes.push(<Gelombang key="gel" at={[pos[0], pos[1], pos[2]]} f={f} start={f - zt} />);
+      shadow(lift);
       return pz;
     }
-    nodes.push(<RetroCard key={key} p={p} position={pos} height={h} card={CARD_PBR} />);
-    return p;
+    let pp = p;
+    if (key === "roy" && pre > 0) {
+      // antisipasi: menegang, menatap langit, gemetar makin kuat; listrik statis merayap di badan
+      pp = { ...p, expr: "takut", sweat: true, blink: false, headTilt: (p.headTilt ?? 0) + jr(f, 30) * 6 * pre, squash: (p.squash ?? 0) + 0.06 * pre, look: 0 };
+      nodes.push(<ArusTubuh key="statis" at={pos} h={h * 0.95} f={f} k={0.22 * pre} />);
+    } else if (key === "roy" && post >= 0) {
+      // follow-through: mendarat memantul (squash meluruh) + mata berkunang-kunang
+      pp = { ...p, squash: (p.squash ?? 0) + 0.22 * Math.exp(-post / 6) * Math.cos(post * 0.55), dizzy: post < 34 ? true : p.dizzy };
+    }
+    nodes.push(<RetroCard key={key} p={pp} position={pos} height={h} card={cardP} />);
+    shadow(0);
+    return pp;
   };
 
   /* ---- petir di set ini ---- */
@@ -206,10 +227,11 @@ const Story: React.FC<{ f: number; camL: Vec3 }> = ({ f, camL }) => {
     const r = run(ROY, sched, f, 1);
     const pos: Vec3 = b === "hook" ? ROY_HOOK : [0.6, 0, 1.0];
     const k = b === "hook" ? 1 - e01((f - 120) / 140) * 0.75 : 1 - e01((f - bS("siram") - 50) / 90);
-    const p: RetroParams = card({ ...r.p, expr: k > 0.5 ? "meringis" : "senang", soot: 0.9, sweat: true }, pos);
+    const p: RetroParams = card({ ...r.p, expr: k > 0.5 ? "meringis" : "senang", soot: 0.9, sweat: true }, pos, H, "roy", k);
     if (zt < 0) nodes.push(<KalengTangan key="kal" p={p} pos={pos} h={H} cam={camL} id={r.id} f0={r.f0} f={f} pour />);
     const hd = headWorld(p, pos, H, camL);
     nodes.push(<ApiKepala key="api" at={hd} f={f} k={k} size={0.34} />);
+    nodes.push(<Bara key="bara" at={hd} f={f} k={k} />);
     nodes.push(<Asap key="asap" at={hd} f={f} k={0.8} size={0.35} />);
     nodes.push(<Siraman key="sir" from={[hd[0] + 0.25, hd[1] + 0.55, hd[2]]} to={[hd[0], hd[1] + 0.05, hd[2]]} f={f} k={0.5 + 0.5 * Math.sin(f * 0.05) ** 2} />);
     nodes.push(<KitProp key="truk" name="roy/truk" p={[-2.2, 0, -2.5]} r={[0, 0.5, 0]} s={1} />);
@@ -273,9 +295,10 @@ const Story: React.FC<{ f: number; camL: Vec3 }> = ({ f, camL }) => {
     const k = prog(f, "pos");
     const pos: Vec3 = lerp3([1.4, 0, -2.6], [4.0, 0, -4.4], e01(k * 1.6));
     const r = run(ROY, [[bS("pos"), "startle"], [bS("pos") + 40, "walk3q"], [bS("pos") + 40 + Math.round((bE("pos") - bS("pos")) * 0.5), "crouch"]], f, 1);
-    const p: RetroParams = card({ ...r.p, expr: "takut", soot: 0.8, sweat: true, view: r.id === "crouch" ? "sideR" : r.p.view }, pos);
+    const p: RetroParams = card({ ...r.p, expr: "takut", soot: 0.8, sweat: true, view: r.id === "crouch" ? "sideR" : r.p.view }, pos, H, "roy", e01((f - s4.f) / 8));
     const hd = headWorld(p, pos, H, camL);
     nodes.push(<ApiKepala key="ap" at={hd} f={f} k={e01((f - s4.f) / 8)} size={0.32} />);
+    nodes.push(<Bara key="bara" at={hd} f={f} k={e01((f - s4.f) / 8)} />);
     nodes.push(<Asap key="as" at={hd} f={f} k={0.7} size={0.3} />);
   }
   if (b === "kaleng") {
@@ -301,7 +324,7 @@ const Story: React.FC<{ f: number; camL: Vec3 }> = ({ f, camL }) => {
     const s5 = STRIKES.find((x) => x.n === 5)!;
     const r = run(ROY, [[bS("awan"), "walk3q"], [s5.f - 40, "startle"], [s5.f + 8, "nausea"]], f, 1);
     const pos: Vec3 = lerp3([2.4, 0, -1.5], [0.6, 0, 1.0], e01((f - bS("awan")) / Math.max(1, s5.f - 40 - bS("awan"))));
-    const p: RetroParams = card({ ...r.p, expr: f < s5.f - 40 ? "takut" : f < s5.f + 8 ? "kaget" : "meringis", soot: f > s5.f ? 0.9 : 0, look: -0.6 }, pos);
+    const p: RetroParams = card({ ...r.p, expr: f < s5.f - 40 ? "takut" : f < s5.f + 8 ? "kaget" : "meringis", soot: f > s5.f ? 0.9 : 0, look: -0.6 }, pos, H, "roy", f > s5.f ? 1 : 0);
     nodes.push(<KitProp key="truk" name="roy/truk" p={[-2.2, 0, -2.5]} r={[0, 0.5, 0]} s={1} />);
     // awan badai gelap yang "mengikuti" Roy (bergerak bersama)
     const cx = pos[0];
@@ -317,10 +340,11 @@ const Story: React.FC<{ f: number; camL: Vec3 }> = ({ f, camL }) => {
     const hit = f > s7.f;
     const sched: Sched = b === "pukul" ? [[bS("pukul"), "hammerStand"]] : [[bS("mancing"), "point"], [s7.f + 4, "startle"], [s7.f + 40, "point"]];
     const r = run(ROY, sched, f, 1);
-    const p: RetroParams = card({ ...r.p, expr: b === "pukul" ? "marah" : hit ? (b === "beruang" ? "kaget" : "meringis") : "senang", soot: hit ? 0.9 : 0, view: r.id === "startle" ? "front" : "sideR" }, ROY_POND);
+    const p: RetroParams = card({ ...r.p, expr: b === "pukul" ? "marah" : hit ? (b === "beruang" ? "kaget" : "meringis") : "senang", soot: hit ? 0.9 : 0, view: r.id === "startle" ? "front" : "sideR" }, ROY_POND, H, "roy", hit ? 1 : 0);
     if (hit) {
       const hd = headWorld(p, ROY_POND, H, camL);
       nodes.push(<ApiKepala key="ap" at={hd} f={f} k={e01((f - s7.f) / 6)} size={0.3} />);
+      nodes.push(<Bara key="bara" at={hd} f={f} k={e01((f - s7.f) / 6)} />);
       nodes.push(<Asap key="as" at={hd} f={f} k={0.7} size={0.28} />);
     }
     // joran / ranting di tangan kanan
@@ -345,6 +369,8 @@ export const KompleksRoy: React.FC = () => {
   cam = addSteadicamBreathing(cam, f, 0.026, 0.02, 0.04, 0.056, 0.35);
   STRIKES.filter((s) => s.set === set && s.n).forEach((s) => { cam = addTremor(cam, f, s.f, s.f + 34, { amp: 0.05, freqX: 1.3, freqY: 1.6, lookFactor: 0.5 }); });
   const zt = zapAt(f);
+  const pr = preAt(f);
+  if (pr > 0) cam = { ...cam, fov: cam.fov * (1 - 0.08 * pr * pr) };
   if (zt >= 0) {
     const pk = Math.exp(-zt / 9);
     cam = { ...cam, fov: cam.fov * (1 - 0.2 * pk) };
@@ -363,8 +389,10 @@ export const KompleksRoy: React.FC = () => {
         </LatarRoy>
       </ThreeCanvas>
       </AbsoluteFill>
+      {/* grading: langit badai biru-kelabu di atas, sorot hangat lembut di bawah (soft-light) */}
+      <AbsoluteFill style={{ background: setIsStorm(set) ? "linear-gradient(180deg, rgba(36,58,118,0.3) 0%, rgba(36,58,118,0.0) 45%, rgba(255,190,130,0.1) 100%)" : "linear-gradient(180deg, rgba(255,220,240,0.18) 0%, rgba(255,190,120,0.12) 100%)", mixBlendMode: "soft-light", pointerEvents: "none" }} />
       {/* kilat layar */}
-      <AbsoluteFill style={{ background: "#eef2ff", opacity: 0.38 * flash, pointerEvents: "none" }} />
+      <AbsoluteFill style={{ background: "#e6ecff", opacity: Math.min(0.3, 0.32 * flash), pointerEvents: "none" }} />
     </AbsoluteFill>
   );
 };

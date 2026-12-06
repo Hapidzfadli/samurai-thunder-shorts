@@ -31,6 +31,10 @@ export type WordSubtitleProps = {
   wordSize?: number;
   wordPadX?: number;
   popScaleMin?: number;
+  /** warna aksen untuk kata kunci (undefined = putih); kata beraksen dapat pop lebih kuat */
+  accent?: (w: string) => string | undefined;
+  /** latar pil gelap tipis di belakang kata (kontras di adegan terang/sibuk) */
+  pill?: boolean;
 };
 
 export const WordSubtitle: React.FC<WordSubtitleProps> = ({
@@ -45,12 +49,16 @@ export const WordSubtitle: React.FC<WordSubtitleProps> = ({
   wordSize = 112,
   wordPadX = 0,
   popScaleMin = 0.82,
+  accent,
+  pill = false,
 }) => {
   const f = useCurrentFrame();
   const cur = words.find((x) => f >= x.a && f < x.b);
   const titleOp = interpolate(f, titleFrames, [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const titleY = interpolate(f, [0, titleSlideFrames], [titleSlideY, 0], { extrapolateRight: "clamp" });
-  const pop = cur ? interpolate(f - cur.a, [0, 3, 6], [popScaleMin, 1.08, 1], { extrapolateRight: "clamp" }) : 1;
+  const acc = cur && accent ? accent(cur.w.toLowerCase().replace(/[.,!?…]+$/, "")) : undefined;
+  const pop = cur ? interpolate(f - cur.a, [0, 3, 6, 9], acc ? [popScaleMin * 0.9, 1.18, 0.97, 1.02] : [popScaleMin, 1.08, 1, 1], { extrapolateRight: "clamp" }) : 1;
+  const tilt = acc && cur ? interpolate(f - cur.a, [0, 4, 10], [-4, 2, 0], { extrapolateRight: "clamp" }) : 0;
 
   return (
     <AbsoluteFill style={{ background: "transparent", pointerEvents: "none" }}>
@@ -86,17 +94,18 @@ export const WordSubtitle: React.FC<WordSubtitleProps> = ({
             right: wordPadX,
             top: wordTop,
             textAlign: "center",
-            transform: `scale(${pop})`,
+            transform: `scale(${pop}) rotate(${tilt}deg)`,
             fontFamily: "Inter, Arial Black, sans-serif",
             fontWeight: 900,
-            fontSize: wordSize,
-            color: "#fff",
-            WebkitTextStroke: "8px #2a1a10",
+            fontSize: acc ? wordSize * 1.08 : wordSize,
+            letterSpacing: 1,
+            color: acc ?? "#fff",
+            WebkitTextStroke: "8px #1c1410",
             paintOrder: "stroke",
-            textShadow: "0 7px 0 rgba(40,20,10,0.6)",
+            textShadow: acc ? `0 7px 0 rgba(28,18,12,0.7), 0 0 24px ${acc}66` : "0 7px 0 rgba(28,18,12,0.65)",
           }}
         >
-          {cur.w.replace(/[.,!?…]+$/, "")}
+          {pill ? <span style={{ background: "rgba(12,16,32,0.38)", borderRadius: 26, padding: "2px 30px 10px", boxDecorationBreak: "clone" }}>{cur.w.replace(/[.,!?…]+$/, "")}</span> : cur.w.replace(/[.,!?…]+$/, "")}
         </div>
       )}
     </AbsoluteFill>
