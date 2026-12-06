@@ -37,7 +37,7 @@ const win = (f: number, a: number, b: number) => f >= a && f < b;
 /* ------------------------------------------------------------------ segmen cerita (set + "beat") */
 type Beat = "hook" | "nama" | "menara" | "sepatu" | "truk" | "alis" | "rumah" | "pos" | "kaleng" | "lotre" | "atasan" | "awan" | "siram" | "mancing" | "beruang" | "pukul";
 const B = (b: Beat, set: SetId, a: number): { b: Beat; set: SetId; a: number } => ({ b, set, a });
-const BEATS = [
+export const BEATS = [
   B("hook", "jalan", 0),
   B("nama", "menara", SC.s02_awal.from),
   B("menara", "menara", Lf("s02_awal", 1)),
