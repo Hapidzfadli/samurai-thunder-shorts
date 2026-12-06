@@ -1,7 +1,7 @@
 # Gaya Dunia Toon + Kit CC0 — acuan "Sawah Tikus"
 
 Acuan: [`src/videos/sawah-tikus/`](../src/videos/sawah-tikus/) → [`exports/sawah-tikus-60fps-v1.mp4`](../exports/sawah-tikus-60fps-v1.mp4) (57,5 dtk, 60 fps, -14,3 LUFS, QA: `exports/qa/sawah-tikus-qa.jpg`).
-Dipakai untuk **cerita fiksi/dunia alam** (bukan fakta teknik). Aturan 5 babak, kamera `roll = 0`, karakter `drawRetro` `faceCam: true`, audio & render tetap mengikuti `README.md`, `camera.md`, `character-action.md`, `audio-voice.md`, `render-colab.md`.
+Acuan **teknik produksi** dunia toon + kit CC0 (bukan acuan hook: tayangan hanya ±1 rb dibanding Kotak Komputer ±30 rb; hook wajib mengikuti `README.md` bagian "Hook Gaya Kotak Komputer"). Aturan 5 babak, kamera `roll = 0`, karakter `drawRetro` `faceCam: true`, audio & render tetap mengikuti `README.md`, `camera.md`, `character-action.md`, `audio-voice.md`, `render-colab.md`.
 
 ## 1. Alur kerja yang terbukti (urut, tiap tahap commit + push + kirim gambar)
 1. Pemeran + properti → `Sheet…` (still) → persetujuan.

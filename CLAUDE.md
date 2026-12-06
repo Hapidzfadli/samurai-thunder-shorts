@@ -12,7 +12,7 @@ Seluruh aturan produksi disusun modular di folder **`rules/`**:
 - [`rules/camera.md`](./rules/camera.md) — Aturan keras `roll = 0`, kamera freestyle + Steadicam (kalibrasi 60 fps) yang mengikuti tiap klausa narasi, & variasi POV dramatis.
 - [`rules/character-action.md`](./rules/character-action.md) — Mesin karakter `drawRetro`/`RetroCard` (`res={2}`, **wajib `faceCam: true` Y-dunia anti-gepeng**, 4 arah + 9 ekspresi), `retroMotion`, aksi fisik nyata, & lip-sync.
 - [`rules/audio-voice.md`](./rules/audio-voice.md) — Narator VoxCPM2 (`dodi` multi-emosi + `ara`), **3-lapis spatial stereo SFX (`sfx_engine.py`, `FPS = 60`)**, jeda bedah `0,45 dtk`, & mastering `-14 LUFS`.
-- [`rules/dunia-toon-kit.md`](./rules/dunia-toon-kit.md) — **Gaya dunia toon tanpa garis + kit CC0 (Quaternius)** untuk cerita fiksi/alam: alur kerja bertahap, skala nyata, kamera zoom makhluk kecil, bug yang pernah terjadi. Acuan: **[`src/videos/sawah-tikus/`](./src/videos/sawah-tikus/)** → [`exports/sawah-tikus-60fps-v1.mp4`](./exports/sawah-tikus-60fps-v1.mp4).
+- [`rules/dunia-toon-kit.md`](./rules/dunia-toon-kit.md) — **Gaya dunia toon tanpa garis + kit CC0 (Quaternius)** untuk cerita fiksi/alam: alur kerja bertahap, skala nyata, kamera zoom makhluk kecil, bug yang pernah terjadi. Acuan teknik (bukan hook): **[`src/videos/sawah-tikus/`](./src/videos/sawah-tikus/)** → [`exports/sawah-tikus-60fps-v1.mp4`](./exports/sawah-tikus-60fps-v1.mp4).
 - [`rules/render-colab.md`](./rules/render-colab.md) — QA lembar kontak still & MP4 (`60 fps`), aktivasi GPU NVIDIA Colab T4 (`scripts/render/colab_setup_gpu.sh`), & optimasi render.
 
 ## Peta Cepat Kode
@@ -29,6 +29,7 @@ Seluruh aturan produksi disusun modular di folder **`rules/`**:
 | `exports/` | Video MP4 final & lembar QA (`exports/qa/`) |
 
 ## Ringkasan Aturan Emas (Gaya Utama "Kereta Pasir")
+0. **Hook Gaya Kotak Komputer (acuan performa ±30 rb)**: tokoh manusia besar di frame 0 melakukan hal absurd pada dirinya sendiri, kalimat pertama "Pria ini [hal absurd]...", kisah nyata terverifikasi; lihat `rules/README.md`. Sawah Tikus hanya acuan teknik, bukan hook.
 1. **Storytelling 5 Babak + Pembawaan Narator Keren**: Hook anomali detik 0 → Konflik/rival + *running gag* → Eskalasi 3 tahap (HUD progres + 4 mood cahaya) → *Pattern interrupt* analogi 3 dtk berlatar kontras terang → Klimaks payoff + *callback* punchline. Narasi pendek-mengalir (`dodi` multi-emosi `tegang`/`narasi`/`tegas`/`santai`) dengan 2 jeda bedah `0,45 dtk`.
 2. **Visual Hybrid PBR + Bokeh Depth-of-Field + Kaya Efek (60 fps)**: Lingkungan & kendaraan memakai `pbrMat()` terkalibrasi + `<CinePost>` dengan **DoF bokeh dinamis (`focus: cam.look`)** + Bloom + N8AO + efek lengkap `src/engine/fx.tsx` (lampu 3 lapis `HeadlightRig`, cutaway Fresnel lokal `XRayCylinder`/`XRayBox`/`XRayPipe`, `SteamWipe` 3D, kipas percikan `SparkStream`, `RainStreaks`, asap/debu sprite radial lembut).
 3. **Karakter 2D Bulat Anti-Gepeng & Aksi Fisik Nyata**: `RetroCard` (`res={2}`) wajib memakai **`faceCam: true`** (billboard Y-dunia sejati di `BeanCard`) pada adegan kamera diagonal/freestyle agar tidak pernah gepeng; lengkap 4 arah + 9 ekspresi, properti 3D nyata di tangan (`RetroInHand`), `life(f, seed, 60)`, dan lip-sync `talkAt(..., mouthFreq())`.
