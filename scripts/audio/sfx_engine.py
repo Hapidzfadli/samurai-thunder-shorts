@@ -770,3 +770,54 @@ def music_storm(total: float, ip_t, ip_v, mutes) -> np.ndarray:
         k += 1
         t += beat
     return out
+
+
+# ---------------------------------------------------------------- polish suara narator
+def _biquad(x: np.ndarray, kind: str, f0: float, gain_db: float, q: float = 0.9) -> np.ndarray:
+    """EQ biquad RBJ ('peak' atau 'hishelf') — standar studio, tanpa trik pengurangan berfase."""
+    A = 10 ** (gain_db / 40.0); w0 = 2 * np.pi * f0 / SR; al = np.sin(w0) / (2 * q); c = np.cos(w0)
+    if kind == "peak":
+        b = [1 + al * A, -2 * c, 1 - al * A]; a = [1 + al / A, -2 * c, 1 - al / A]
+    else:  # hishelf
+        sq = 2 * np.sqrt(A) * al
+        b = [A * ((A + 1) + (A - 1) * c + sq), -2 * A * ((A - 1) + (A + 1) * c), A * ((A + 1) + (A - 1) * c - sq)]
+        a = [(A + 1) - (A - 1) * c + sq, 2 * ((A - 1) - (A + 1) * c), (A + 1) - (A - 1) * c - sq]
+    return signal.lfilter(np.array(b) / a[0], np.array(a) / a[0], x).astype(np.float32)
+
+
+def vo_polish(y: np.ndarray, sr: int = SR, amount: float = 1.0) -> np.ndarray:
+    """Rantai penghalus VO ala studio: highpass -> EQ -> de-esser -> kompresor -> reverb tipis.
+    y mono float32 pada `sr` (44100 bawaan). amount 0..1 mengatur kekuatan (1 = penuh)."""
+    x = np.asarray(y, dtype=np.float32)
+    if sr != SR:
+        x = signal.resample(x, int(len(x) * SR / sr)).astype(np.float32)
+    x = hp(x, 80.0)
+    x = _biquad(x, "peak", 250.0, -3.5 * amount, 1.0)    # kurangi lumpur/boxy
+    x = _biquad(x, "peak", 3200.0, 3.0 * amount, 0.9)    # presence: kejelasan konsonan
+    x = _biquad(x, "hishelf", 10000.0, 2.5 * amount)     # air
+    # de-esser: pita 5-9 kHz dipisah berfase nol (sosfiltfilt) sehingga pengurangan tepat
+    sos = signal.butter(2, [5000, 9000], btype="band", fs=SR, output="sos")
+    sib = signal.sosfiltfilt(sos, x).astype(np.float32)
+    win = int(0.006 * SR)
+    env = np.sqrt(np.convolve(sib ** 2, np.ones(win, np.float32) / win, mode="same") + 1e-12)
+    thr = np.percentile(env, 70)
+    red = np.clip(thr / (env + 1e-12), 0.25, 1.0).astype(np.float32)
+    red = np.convolve(red, np.ones(win, np.float32) / win, mode="same")
+    x = x - sib * (1 - red) * amount
+    # kompresor rasio 3:1, serangan 8 ms, lepas 120 ms
+    lvl = np.abs(x)
+    a_att, a_rel = np.exp(-1 / (0.008 * SR)), np.exp(-1 / (0.12 * SR))
+    e = np.zeros_like(lvl); c = 0.0
+    for i, v in enumerate(lvl):
+        c = a_att * c + (1 - a_att) * v if v > c else a_rel * c + (1 - a_rel) * v
+        e[i] = c
+    thr_c = 0.05
+    gain = np.where(e > thr_c, (thr_c + (e - thr_c) / 3.0) / (e + 1e-9), 1.0).astype(np.float32)
+    x = x * (1 - amount + amount * gain)
+    x = x * (0.9 / (np.abs(x).max() + 1e-9))
+    # reverb ruang kecil (~0,2 dtk), campuran basah rendah
+    n = int(0.22 * SR)
+    ir = lp(nz(n, 4242) * np.exp(-np.linspace(0, 7, n)).astype(np.float32), 5000.0)
+    wet = signal.fftconvolve(x, ir / (np.abs(ir).sum() + 1e-9) * 6.0)[: len(x)].astype(np.float32)
+    x = x + 0.05 * amount * wet
+    return norm(x, 0.9).astype(np.float32)

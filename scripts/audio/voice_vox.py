@@ -73,7 +73,7 @@ class Voice:
         words = [(w.word.strip(), float(w.start), float(w.end)) for s in segs for w in s.words]
         return " ".join(w[0] for w in words), words
 
-    def line(self, text: str, style: str = "narasi", n: int = 3, steps: int = 10, voice: str = DEFAULT_VOICE):
+    def line(self, text: str, style: str = "narasi", n: int = 3, steps: int = 20, voice: str = DEFAULT_VOICE):
         tag = STYLE.get(style, style)
         full = (f"({tag})" if (tag and self.use_style_tags) else "") + text
         if voice in self.cast:
