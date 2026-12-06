@@ -1,0 +1,1582 @@
+{
+ "fps": 60,
+ "totalFrames": 3736,
+ "scenes": [
+  {
+   "scene": "s01_hook",
+   "from": 15,
+   "to": 421,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Pria ini tersambar petir tujuh kali... dan masih hidup.",
+     "score": 0.987,
+     "file": "out/voice/roy_sullivan/s01_hook_0.wav",
+     "wordsSec": [
+      [
+       "Priya",
+       0.0,
+       0.3
+      ],
+      [
+       "ini",
+       0.3,
+       0.42
+      ],
+      [
+       "tersambar",
+       0.42,
+       0.9
+      ],
+      [
+       "petir",
+       0.9,
+       1.2
+      ],
+      [
+       "7",
+       1.2,
+       1.38
+      ],
+      [
+       "kali",
+       1.38,
+       1.74
+      ],
+      [
+       "dan",
+       1.74,
+       2.38
+      ],
+      [
+       "masih",
+       2.38,
+       2.74
+      ],
+      [
+       "hidup.",
+       2.74,
+       3.06
+      ]
+     ],
+     "from": 15,
+     "to": 206,
+     "words": [
+      {
+       "w": "Priya",
+       "from": 15,
+       "to": 33
+      },
+      {
+       "w": "ini",
+       "from": 33,
+       "to": 40
+      },
+      {
+       "w": "tersambar",
+       "from": 40,
+       "to": 69
+      },
+      {
+       "w": "petir",
+       "from": 69,
+       "to": 87
+      },
+      {
+       "w": "7",
+       "from": 87,
+       "to": 98
+      },
+      {
+       "w": "kali",
+       "from": 98,
+       "to": 119
+      },
+      {
+       "w": "dan",
+       "from": 119,
+       "to": 158
+      },
+      {
+       "w": "masih",
+       "from": 158,
+       "to": 179
+      },
+      {
+       "w": "hidup.",
+       "from": 179,
+       "to": 199
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Lihat, kepalanya terbakar, dan dia menyiramnya sendiri.",
+     "score": 0.978,
+     "file": "out/voice/roy_sullivan/s01_hook_1.wav",
+     "wordsSec": [
+      [
+       "Lihat",
+       0.0,
+       0.32
+      ],
+      [
+       "kepalanya",
+       0.32,
+       0.82
+      ],
+      [
+       "terbakar",
+       0.82,
+       1.36
+      ],
+      [
+       "dan",
+       1.36,
+       1.66
+      ],
+      [
+       "dia",
+       1.66,
+       1.84
+      ],
+      [
+       "menyeramnya",
+       1.84,
+       2.36
+      ],
+      [
+       "sendiri.",
+       2.36,
+       2.64
+      ]
+     ],
+     "from": 221,
+     "to": 394,
+     "words": [
+      {
+       "w": "Lihat",
+       "from": 221,
+       "to": 241
+      },
+      {
+       "w": "kepalanya",
+       "from": 241,
+       "to": 271
+      },
+      {
+       "w": "terbakar",
+       "from": 271,
+       "to": 303
+      },
+      {
+       "w": "dan",
+       "from": 303,
+       "to": 321
+      },
+      {
+       "w": "dia",
+       "from": 321,
+       "to": 332
+      },
+      {
+       "w": "menyeramnya",
+       "from": 332,
+       "to": 363
+      },
+      {
+       "w": "sendiri.",
+       "from": 363,
+       "to": 380
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s02_awal",
+   "from": 421,
+   "to": 1075,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Namanya Roy Sullivan, penjaga taman nasional di Virginia, Amerika.",
+     "score": 1.0,
+     "file": "out/voice/roy_sullivan/s02_awal_0.wav",
+     "wordsSec": [
+      [
+       "Namanya",
+       0.0,
+       0.42
+      ],
+      [
+       "Roy",
+       0.42,
+       0.7
+      ],
+      [
+       "Sullivan,",
+       0.7,
+       1.14
+      ],
+      [
+       "penjaga",
+       1.46,
+       1.8
+      ],
+      [
+       "taman",
+       1.8,
+       2.04
+      ],
+      [
+       "nasional",
+       2.04,
+       2.44
+      ],
+      [
+       "di",
+       2.44,
+       2.6
+      ],
+      [
+       "Virginia,",
+       2.6,
+       2.98
+      ],
+      [
+       "Amerika.",
+       3.36,
+       3.54
+      ]
+     ],
+     "from": 421,
+     "to": 661,
+     "words": [
+      {
+       "w": "Namanya",
+       "from": 421,
+       "to": 446
+      },
+      {
+       "w": "Roy",
+       "from": 446,
+       "to": 463
+      },
+      {
+       "w": "Sullivan,",
+       "from": 463,
+       "to": 490
+      },
+      {
+       "w": "penjaga",
+       "from": 509,
+       "to": 529
+      },
+      {
+       "w": "taman",
+       "from": 529,
+       "to": 544
+      },
+      {
+       "w": "nasional",
+       "from": 544,
+       "to": 568
+      },
+      {
+       "w": "di",
+       "from": 568,
+       "to": 577
+      },
+      {
+       "w": "Virginia,",
+       "from": 577,
+       "to": 600
+      },
+      {
+       "w": "Amerika.",
+       "from": 623,
+       "to": 634
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Petir pertama, tahun sembilan belas empat puluh dua, di menara pengawas kebakaran.",
+     "score": 1.0,
+     "file": "out/voice/roy_sullivan/s02_awal_1.wav",
+     "wordsSec": [
+      [
+       "Petir",
+       0.0,
+       0.32
+      ],
+      [
+       "pertama",
+       0.32,
+       0.6
+      ],
+      [
+       "tahun",
+       0.6,
+       0.98
+      ],
+      [
+       "1942",
+       0.98,
+       1.9
+      ],
+      [
+       "di",
+       1.9,
+       2.26
+      ],
+      [
+       "menara",
+       2.26,
+       2.52
+      ],
+      [
+       "pengawas",
+       2.52,
+       2.9
+      ],
+      [
+       "kebakaran.",
+       2.9,
+       3.34
+      ]
+     ],
+     "from": 677,
+     "to": 888,
+     "words": [
+      {
+       "w": "Petir",
+       "from": 677,
+       "to": 696
+      },
+      {
+       "w": "pertama",
+       "from": 696,
+       "to": 713
+      },
+      {
+       "w": "tahun",
+       "from": 713,
+       "to": 736
+      },
+      {
+       "w": "1942",
+       "from": 736,
+       "to": 791
+      },
+      {
+       "w": "di",
+       "from": 791,
+       "to": 812
+      },
+      {
+       "w": "menara",
+       "from": 812,
+       "to": 828
+      },
+      {
+       "w": "pengawas",
+       "from": 828,
+       "to": 851
+      },
+      {
+       "w": "kebakaran.",
+       "from": 851,
+       "to": 877
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Kakinya hangus, sepatunya sampai bolong.",
+     "score": 1.0,
+     "file": "out/voice/roy_sullivan/s02_awal_2.wav",
+     "wordsSec": [
+      [
+       "Kakinya",
+       0.0,
+       0.66
+      ],
+      [
+       "hangus",
+       0.66,
+       1.06
+      ],
+      [
+       "sepatunya",
+       1.06,
+       1.7
+      ],
+      [
+       "sampai",
+       1.7,
+       1.92
+      ],
+      [
+       "bolong.",
+       1.92,
+       2.3
+      ]
+     ],
+     "from": 904,
+     "to": 1048,
+     "words": [
+      {
+       "w": "Kakinya",
+       "from": 904,
+       "to": 943
+      },
+      {
+       "w": "hangus",
+       "from": 943,
+       "to": 967
+      },
+      {
+       "w": "sepatunya",
+       "from": 967,
+       "to": 1006
+      },
+      {
+       "w": "sampai",
+       "from": 1006,
+       "to": 1019
+      },
+      {
+       "w": "bolong.",
+       "from": 1019,
+       "to": 1042
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s03_eskalasi",
+   "from": 1075,
+   "to": 2179,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Dua puluh tujuh tahun kemudian, petir masuk lewat jendela truknya.",
+     "score": 1.0,
+     "file": "out/voice/roy_sullivan/s03_eskalasi_0.wav",
+     "wordsSec": [
+      [
+       "27",
+       0.0,
+       0.42
+      ],
+      [
+       "tahun",
+       0.42,
+       0.9
+      ],
+      [
+       "kemudian",
+       0.9,
+       1.5
+      ],
+      [
+       "petir",
+       1.5,
+       2.12
+      ],
+      [
+       "masuk",
+       2.12,
+       2.34
+      ],
+      [
+       "lewat",
+       2.34,
+       2.68
+      ],
+      [
+       "jendela",
+       2.68,
+       3.02
+      ],
+      [
+       "truknya.",
+       3.02,
+       3.44
+      ]
+     ],
+     "from": 1075,
+     "to": 1292,
+     "words": [
+      {
+       "w": "27",
+       "from": 1075,
+       "to": 1100
+      },
+      {
+       "w": "tahun",
+       "from": 1100,
+       "to": 1129
+      },
+      {
+       "w": "kemudian",
+       "from": 1129,
+       "to": 1165
+      },
+      {
+       "w": "petir",
+       "from": 1165,
+       "to": 1202
+      },
+      {
+       "w": "masuk",
+       "from": 1202,
+       "to": 1215
+      },
+      {
+       "w": "lewat",
+       "from": 1215,
+       "to": 1235
+      },
+      {
+       "w": "jendela",
+       "from": 1235,
+       "to": 1256
+      },
+      {
+       "w": "truknya.",
+       "from": 1256,
+       "to": 1281
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Alis dan bulu matanya habis terbakar.",
+     "score": 1.0,
+     "file": "out/voice/roy_sullivan/s03_eskalasi_1.wav",
+     "wordsSec": [
+      [
+       "alis",
+       0.0,
+       0.44
+      ],
+      [
+       "dan",
+       0.44,
+       0.68
+      ],
+      [
+       "bulu",
+       0.68,
+       0.96
+      ],
+      [
+       "matanya",
+       0.96,
+       1.36
+      ],
+      [
+       "habis",
+       1.36,
+       1.9
+      ],
+      [
+       "terbakar",
+       1.9,
+       2.38
+      ]
+     ],
+     "from": 1307,
+     "to": 1460,
+     "words": [
+      {
+       "w": "alis",
+       "from": 1307,
+       "to": 1334
+      },
+      {
+       "w": "dan",
+       "from": 1334,
+       "to": 1348
+      },
+      {
+       "w": "bulu",
+       "from": 1348,
+       "to": 1365
+      },
+      {
+       "w": "matanya",
+       "from": 1365,
+       "to": 1389
+      },
+      {
+       "w": "habis",
+       "from": 1389,
+       "to": 1421
+      },
+      {
+       "w": "terbakar",
+       "from": 1421,
+       "to": 1450
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "dodi",
+     "text": "Setahun kemudian, di halaman rumah. Bahunya hangus.",
+     "score": 1.0,
+     "file": "out/voice/roy_sullivan/s03_eskalasi_2.wav",
+     "wordsSec": [
+      [
+       "Setahun",
+       0.0,
+       0.52
+      ],
+      [
+       "kemudian",
+       0.52,
+       1.1
+      ],
+      [
+       "di",
+       1.1,
+       1.4
+      ],
+      [
+       "halaman",
+       1.4,
+       1.9
+      ],
+      [
+       "rumah,",
+       1.9,
+       2.22
+      ],
+      [
+       "bahunya",
+       2.52,
+       3.02
+      ],
+      [
+       "hangus.",
+       3.02,
+       3.48
+      ]
+     ],
+     "from": 1475,
+     "to": 1696,
+     "words": [
+      {
+       "w": "Setahun",
+       "from": 1475,
+       "to": 1507
+      },
+      {
+       "w": "kemudian",
+       "from": 1507,
+       "to": 1541
+      },
+      {
+       "w": "di",
+       "from": 1541,
+       "to": 1559
+      },
+      {
+       "w": "halaman",
+       "from": 1559,
+       "to": 1589
+      },
+      {
+       "w": "rumah,",
+       "from": 1589,
+       "to": 1609
+      },
+      {
+       "w": "bahunya",
+       "from": 1627,
+       "to": 1657
+      },
+      {
+       "w": "hangus.",
+       "from": 1657,
+       "to": 1684
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "dodi",
+     "text": "Lalu di pos jaga. Rambutnya terbakar, tapi kepalanya tidak muat di wastafel.",
+     "score": 0.976,
+     "file": "out/voice/roy_sullivan/s03_eskalasi_3.wav",
+     "wordsSec": [
+      [
+       "Lalu",
+       0.0,
+       0.26
+      ],
+      [
+       "dipost",
+       0.26,
+       0.58
+      ],
+      [
+       "jaga,",
+       0.58,
+       1.06
+      ],
+      [
+       "rambutnya",
+       1.3,
+       1.68
+      ],
+      [
+       "terbakar,",
+       1.68,
+       2.28
+      ],
+      [
+       "tapi",
+       2.48,
+       2.76
+      ],
+      [
+       "kepalanya",
+       2.76,
+       3.24
+      ],
+      [
+       "tidak",
+       3.24,
+       3.44
+      ],
+      [
+       "muat",
+       3.44,
+       3.78
+      ],
+      [
+       "di",
+       3.78,
+       3.9
+      ],
+      [
+       "wastavel.",
+       3.9,
+       4.38
+      ]
+     ],
+     "from": 1712,
+     "to": 1989,
+     "words": [
+      {
+       "w": "Lalu",
+       "from": 1712,
+       "to": 1727
+      },
+      {
+       "w": "dipost",
+       "from": 1727,
+       "to": 1747
+      },
+      {
+       "w": "jaga,",
+       "from": 1747,
+       "to": 1775
+      },
+      {
+       "w": "rambutnya",
+       "from": 1790,
+       "to": 1813
+      },
+      {
+       "w": "terbakar,",
+       "from": 1813,
+       "to": 1849
+      },
+      {
+       "w": "tapi",
+       "from": 1861,
+       "to": 1877
+      },
+      {
+       "w": "kepalanya",
+       "from": 1877,
+       "to": 1906
+      },
+      {
+       "w": "tidak",
+       "from": 1906,
+       "to": 1918
+      },
+      {
+       "w": "muat",
+       "from": 1918,
+       "to": 1939
+      },
+      {
+       "w": "di",
+       "from": 1939,
+       "to": 1946
+      },
+      {
+       "w": "wastavel.",
+       "from": 1946,
+       "to": 1975
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Sejak itu, ke mana-mana dia bawa sekaleng air.",
+     "score": 0.972,
+     "file": "out/voice/roy_sullivan/s03_eskalasi_4.wav",
+     "wordsSec": [
+      [
+       "Sejak",
+       0.0,
+       0.3
+      ],
+      [
+       "itu,",
+       0.3,
+       0.54
+      ],
+      [
+       "kemana",
+       0.72,
+       1.08
+      ],
+      [
+       "-mana",
+       1.08,
+       1.32
+      ],
+      [
+       "dia",
+       1.32,
+       1.5
+      ],
+      [
+       "bawa",
+       1.5,
+       1.72
+      ],
+      [
+       "sekaling",
+       1.72,
+       2.0
+      ],
+      [
+       "air.",
+       2.0,
+       2.26
+      ]
+     ],
+     "from": 2005,
+     "to": 2152,
+     "words": [
+      {
+       "w": "Sejak",
+       "from": 2005,
+       "to": 2023
+      },
+      {
+       "w": "itu,",
+       "from": 2023,
+       "to": 2037
+      },
+      {
+       "w": "kemana",
+       "from": 2048,
+       "to": 2069
+      },
+      {
+       "w": "-mana",
+       "from": 2069,
+       "to": 2084
+      },
+      {
+       "w": "dia",
+       "from": 2084,
+       "to": 2095
+      },
+      {
+       "w": "bawa",
+       "from": 2095,
+       "to": 2108
+      },
+      {
+       "w": "sekaling",
+       "from": 2108,
+       "to": 2125
+      },
+      {
+       "w": "air.",
+       "from": 2125,
+       "to": 2140
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s04_analogi",
+   "from": 2179,
+   "to": 2583,
+   "lines": [
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Bayangkan menang lotre tujuh kali... tapi hadiahnya petir.",
+     "score": 0.988,
+     "file": "out/voice/roy_sullivan/s04_analogi_0.wav",
+     "wordsSec": [
+      [
+       "Bayangkan",
+       0.0,
+       0.42
+      ],
+      [
+       "menanglot",
+       0.42,
+       0.8
+      ],
+      [
+       "R7",
+       0.8,
+       1.14
+      ],
+      [
+       "kali,",
+       1.14,
+       1.48
+      ],
+      [
+       "tapi",
+       1.9,
+       2.2
+      ],
+      [
+       "hadiahnya",
+       2.2,
+       2.8
+      ],
+      [
+       "petir.",
+       2.8,
+       3.26
+      ]
+     ],
+     "from": 2179,
+     "to": 2387,
+     "words": [
+      {
+       "w": "Bayangkan",
+       "from": 2179,
+       "to": 2204
+      },
+      {
+       "w": "menanglot",
+       "from": 2204,
+       "to": 2227
+      },
+      {
+       "w": "R7",
+       "from": 2227,
+       "to": 2248
+      },
+      {
+       "w": "kali,",
+       "from": 2248,
+       "to": 2268
+      },
+      {
+       "w": "tapi",
+       "from": 2293,
+       "to": 2311
+      },
+      {
+       "w": "hadiahnya",
+       "from": 2311,
+       "to": 2347
+      },
+      {
+       "w": "petir.",
+       "from": 2347,
+       "to": 2375
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Bahkan atasannya pun buru-buru menjauh kalau langit mendung.",
+     "score": 1.0,
+     "file": "out/voice/roy_sullivan/s04_analogi_1.wav",
+     "wordsSec": [
+      [
+       "Bahkan",
+       0.0,
+       0.28
+      ],
+      [
+       "atasannya",
+       0.28,
+       0.72
+      ],
+      [
+       "pun",
+       0.72,
+       0.88
+      ],
+      [
+       "buru",
+       0.88,
+       1.16
+      ],
+      [
+       "-buru",
+       1.16,
+       1.26
+      ],
+      [
+       "menjauh",
+       1.26,
+       1.72
+      ],
+      [
+       "kalau",
+       1.72,
+       1.86
+      ],
+      [
+       "langit",
+       1.86,
+       2.16
+      ],
+      [
+       "mendung.",
+       2.16,
+       2.46
+      ]
+     ],
+     "from": 2402,
+     "to": 2556,
+     "words": [
+      {
+       "w": "Bahkan",
+       "from": 2402,
+       "to": 2419
+      },
+      {
+       "w": "atasannya",
+       "from": 2419,
+       "to": 2446
+      },
+      {
+       "w": "pun",
+       "from": 2446,
+       "to": 2455
+      },
+      {
+       "w": "buru",
+       "from": 2455,
+       "to": 2472
+      },
+      {
+       "w": "-buru",
+       "from": 2472,
+       "to": 2478
+      },
+      {
+       "w": "menjauh",
+       "from": 2478,
+       "to": 2506
+      },
+      {
+       "w": "kalau",
+       "from": 2506,
+       "to": 2514
+      },
+      {
+       "w": "langit",
+       "from": 2514,
+       "to": 2532
+      },
+      {
+       "w": "mendung.",
+       "from": 2532,
+       "to": 2550
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s05_klimaks",
+   "from": 2583,
+   "to": 3728,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Tahun tujuh puluh tiga, dia yakin awan badai mengikutinya. Dan benar.",
+     "score": 1.0,
+     "file": "out/voice/roy_sullivan/s05_klimaks_0.wav",
+     "wordsSec": [
+      [
+       "Tahun",
+       0.0,
+       0.28
+      ],
+      [
+       "73",
+       0.28,
+       0.88
+      ],
+      [
+       "dia",
+       0.88,
+       1.48
+      ],
+      [
+       "yakin",
+       1.48,
+       1.88
+      ],
+      [
+       "awan",
+       1.88,
+       2.22
+      ],
+      [
+       "badai",
+       2.22,
+       2.58
+      ],
+      [
+       "mengikutinya,",
+       2.58,
+       3.22
+      ],
+      [
+       "dan",
+       3.54,
+       3.64
+      ],
+      [
+       "benar.",
+       3.64,
+       4.02
+      ]
+     ],
+     "from": 2583,
+     "to": 2833,
+     "words": [
+      {
+       "w": "Tahun",
+       "from": 2583,
+       "to": 2600
+      },
+      {
+       "w": "73",
+       "from": 2600,
+       "to": 2636
+      },
+      {
+       "w": "dia",
+       "from": 2636,
+       "to": 2672
+      },
+      {
+       "w": "yakin",
+       "from": 2672,
+       "to": 2696
+      },
+      {
+       "w": "awan",
+       "from": 2696,
+       "to": 2716
+      },
+      {
+       "w": "badai",
+       "from": 2716,
+       "to": 2738
+      },
+      {
+       "w": "mengikutinya,",
+       "from": 2738,
+       "to": 2776
+      },
+      {
+       "w": "dan",
+       "from": 2795,
+       "to": 2801
+      },
+      {
+       "w": "benar.",
+       "from": 2801,
+       "to": 2824
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "dodi",
+     "text": "Kepalanya terbakar lagi, dan kaleng air itu menyelamatkannya.",
+     "score": 0.981,
+     "file": "out/voice/roy_sullivan/s05_klimaks_1.wav",
+     "wordsSec": [
+      [
+       "Gepalanya",
+       0.0,
+       0.7
+      ],
+      [
+       "terbakar",
+       0.7,
+       1.28
+      ],
+      [
+       "lagi,",
+       1.28,
+       1.58
+      ],
+      [
+       "dan",
+       1.74,
+       2.1
+      ],
+      [
+       "kaleng",
+       2.1,
+       2.44
+      ],
+      [
+       "air",
+       2.44,
+       2.66
+      ],
+      [
+       "itu",
+       2.66,
+       3.0
+      ],
+      [
+       "menyelamatkannya.",
+       3.0,
+       4.06
+      ]
+     ],
+     "from": 2848,
+     "to": 3104,
+     "words": [
+      {
+       "w": "Gepalanya",
+       "from": 2848,
+       "to": 2890
+      },
+      {
+       "w": "terbakar",
+       "from": 2890,
+       "to": 2925
+      },
+      {
+       "w": "lagi,",
+       "from": 2925,
+       "to": 2943
+      },
+      {
+       "w": "dan",
+       "from": 2953,
+       "to": 2974
+      },
+      {
+       "w": "kaleng",
+       "from": 2974,
+       "to": 2995
+      },
+      {
+       "w": "air",
+       "from": 2995,
+       "to": 3008
+      },
+      {
+       "w": "itu",
+       "from": 3008,
+       "to": 3028
+      },
+      {
+       "w": "menyelamatkannya.",
+       "from": 3028,
+       "to": 3092
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Petir ketujuh menyambar saat dia memancing.",
+     "score": 0.986,
+     "file": "out/voice/roy_sullivan/s05_klimaks_2.wav",
+     "wordsSec": [
+      [
+       "Petir",
+       0.0,
+       0.36
+      ],
+      [
+       "ketuju",
+       0.36,
+       0.72
+      ],
+      [
+       "menyambar",
+       0.72,
+       1.28
+      ],
+      [
+       "saat",
+       1.28,
+       1.46
+      ],
+      [
+       "dia",
+       1.46,
+       1.72
+      ],
+      [
+       "memancing.",
+       1.72,
+       2.18
+      ]
+     ],
+     "from": 3119,
+     "to": 3267,
+     "words": [
+      {
+       "w": "Petir",
+       "from": 3119,
+       "to": 3141
+      },
+      {
+       "w": "ketuju",
+       "from": 3141,
+       "to": 3163
+      },
+      {
+       "w": "menyambar",
+       "from": 3163,
+       "to": 3196
+      },
+      {
+       "w": "saat",
+       "from": 3196,
+       "to": 3207
+      },
+      {
+       "w": "dia",
+       "from": 3207,
+       "to": 3223
+      },
+      {
+       "w": "memancing.",
+       "from": 3223,
+       "to": 3250
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Lalu datang seekor beruang mencuri ikannya.",
+     "score": 0.973,
+     "file": "out/voice/roy_sullivan/s05_klimaks_3.wav",
+     "wordsSec": [
+      [
+       "lalu",
+       0.0,
+       0.26
+      ],
+      [
+       "datang",
+       0.26,
+       0.56
+      ],
+      [
+       "seikor",
+       0.56,
+       0.96
+      ],
+      [
+       "beruang",
+       0.96,
+       1.38
+      ],
+      [
+       "mencuri",
+       1.38,
+       1.78
+      ],
+      [
+       "ikannya",
+       1.78,
+       2.12
+      ]
+     ],
+     "from": 3283,
+     "to": 3427,
+     "words": [
+      {
+       "w": "lalu",
+       "from": 3283,
+       "to": 3298
+      },
+      {
+       "w": "datang",
+       "from": 3298,
+       "to": 3316
+      },
+      {
+       "w": "seikor",
+       "from": 3316,
+       "to": 3340
+      },
+      {
+       "w": "beruang",
+       "from": 3340,
+       "to": 3366
+      },
+      {
+       "w": "mencuri",
+       "from": 3366,
+       "to": 3390
+      },
+      {
+       "w": "ikannya",
+       "from": 3390,
+       "to": 3410
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "dodi",
+     "text": "Roy memukulnya pakai ranting. Katanya, itu beruang kedua puluh dua.",
+     "score": 0.967,
+     "file": "out/voice/roy_sullivan/s05_klimaks_4.wav",
+     "wordsSec": [
+      [
+       "Roy",
+       0.0,
+       0.28
+      ],
+      [
+       "memukulnya",
+       0.28,
+       1.02
+      ],
+      [
+       "pakai",
+       1.02,
+       1.3
+      ],
+      [
+       "ranting,",
+       1.3,
+       1.78
+      ],
+      [
+       "katanya",
+       2.06,
+       2.5
+      ],
+      [
+       "itu",
+       2.5,
+       2.94
+      ],
+      [
+       "beruang",
+       2.94,
+       3.38
+      ],
+      [
+       "ke",
+       3.38,
+       3.5
+      ],
+      [
+       "-22.",
+       3.5,
+       3.94
+      ]
+     ],
+     "from": 3442,
+     "to": 3701,
+     "words": [
+      {
+       "w": "Roy",
+       "from": 3442,
+       "to": 3459
+      },
+      {
+       "w": "memukulnya",
+       "from": 3459,
+       "to": 3504
+      },
+      {
+       "w": "pakai",
+       "from": 3504,
+       "to": 3520
+      },
+      {
+       "w": "ranting,",
+       "from": 3520,
+       "to": 3549
+      },
+      {
+       "w": "katanya",
+       "from": 3566,
+       "to": 3592
+      },
+      {
+       "w": "itu",
+       "from": 3592,
+       "to": 3619
+      },
+      {
+       "w": "beruang",
+       "from": 3619,
+       "to": 3645
+      },
+      {
+       "w": "ke",
+       "from": 3645,
+       "to": 3652
+      },
+      {
+       "w": "-22.",
+       "from": 3652,
+       "to": 3679
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
