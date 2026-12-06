@@ -1,6 +1,6 @@
 # Aturan Produksi Video YouTube Shorts 3D — Standar Utama "Kereta Pasir"
 
-> **Dua acuan emas (keduanya 60 fps):** `kereta-pasir/` untuk cerita fakta/teknik (Hybrid PBR) dan **`sawah-tikus/`** untuk cerita fiksi/alam (dunia toon tanpa garis + kit CC0): lihat [`dunia-toon-kit.md`](./dunia-toon-kit.md). Pola 5 babak berlaku untuk keduanya.
+> **Pembagian acuan:** `kereta-pasir/` = acuan alur 5 babak + Hybrid PBR (fakta/teknik). `sawah-tikus/` = acuan **teknik produksi** dunia toon + kit CC0 ([`dunia-toon-kit.md`](./dunia-toon-kit.md)), **bukan acuan hook**: hasil unggahan hanya ±1 rb tayangan. **`kotak-komputer/` = acuan hook** (±30 rb tayangan): lihat bagian "Hook Gaya Kotak Komputer" di bawah.
 
 Panduan standar produksi kanal **PZClip** (`1080×1920`, **`60 fps`** untuk semua video baru, Bahasa Indonesia).  
 **Acuan Utama (Standar Emas Wajib untuk Semua Video Berikutnya):**
@@ -20,6 +20,15 @@ Panduan standar produksi kanal **PZClip** (`1080×1920`, **`60 fps`** untuk semu
 | **QA & Render Colab** | [`render-colab.md`](./render-colab.md) | Lembar kontak QA still & MP4, render GPU T4 Colab (`angle-egl`), optimasi VRAM/kecepatan |
 
 ---
+
+## Hook Gaya Kotak Komputer (Wajib untuk Semua Video Baru)
+Bukti lapangan: Kotak Komputer (±30 rb) jauh mengalahkan Sawah Tikus (±1 rb). Pola yang membedakan:
+1. **Satu tokoh manusia besar di tengah frame 0**, langsung melakukan **hal absurd pada dirinya sendiri** (masuk peti, makan pesawat, dst.). Tanpa pemandangan luas dulu, tanpa hewan/benda kecil sebagai subjek.
+2. **Kalimat pertama berbentuk "Pria ini [hal absurd pada dirinya sendiri]..."** dan memicu "kok bisa?", bukan pernyataan netral ("Tiap malam, sawah ini dirampok").
+3. **Kisah nyata yang bisa diverifikasi** (sumber ditulis di rancangan; klaim yang tidak terkonfirmasi dinarasikan "mengaku"/"konon"). Fiksi murni dihindari kecuali diminta.
+4. **Aksi fisik terbaca dalam 1 dtk** (masuk, ditutup, dipalu, dikunyah) dan ada **punchline manusiawi** di akhir.
+5. Subjek harus terbaca di layar HP kecil: tokoh ≥ 45–50% tinggi layar pada 3 dtk pertama, kamera tidak menyembunyikannya di balik rumpun/benda.
+6. Cek sebelum render: still frame 0–3 dtk harus lolos "uji 1 detik" (orang asing paham apa yang aneh).
 
 ## Alur Cerita & Pembawaan Narator Utama (Pola Wajib 5 Babak)
 Setiap video baru wajib mengikuti pola storytelling + visual + narasi gaya **Kereta Pasir**:
