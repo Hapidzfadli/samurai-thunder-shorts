@@ -29,3 +29,9 @@ Cadangan bila butuh suara tambahan yang kontras:
   4. Menerapkan **stereo spasial lebar** (`put_sweep` kiri→kanan untuk kendaraan/objek melintas + `bed_stereo` untuk suasana hujan/angin/uap; target lebar stereo `0,28–0,50`), sambil menjaga vokal tetap mantap di tengah,
   5. Menerapkan *automatic sidechain ducking* pada musik & SFX di bawah suara VO, lalu menormalkan ke **`-14 LUFS`** (`LRA ~1.5–2.2 LU`, `public/audio/<slug>_master.mp3`, `44.1 kHz`, `192 kbps`).
 - **Tempo**: bila ritme video terasa lambat atau melewati batas durasi target `≤ 60 dtk`, percepat audio master dengan `ffmpeg atempo` (maks `~1.25–1.28×` agar suara tetap natural) dan skalakan ulang timestamp `timing.json` dengan faktor yang sama!
+
+### 3b. Kit Efek Suara Siap Pakai (`scripts/audio/sfx_kit.py` → `public/sfx/`)
+- 54 efek CC0 buatan prosedural (tanpa sampel pihak ketiga), 7 kategori: `cuaca`, `listrik_api`, `benda`, `gerak`, `ui`, `kendaraan`, `makhluk`, `suasana`. Katalog lengkap: [`public/sfx/KATALOG.md`](../public/sfx/KATALOG.md), manifest mesin: `public/sfx/manifest.json`.
+- **Python (mixer `build_<slug>.py`)**: `from sfx_kit import kit` lalu `put(out, kit("petir_retak"), t, 0.9)`; parameter bisa ditimpa, mis. `kit("hujan", dur=8)`. Loop (`hujan`, `angin`, `mesin`, `ruang`, ...) sudah cross-fade, pakai `bed()`.
+- **Remotion**: `<Audio src={staticFile("sfx/cuaca/petir_retak.wav")} />`.
+- Tambah efek baru: tulis fungsi `sfx_*` di `sfx_engine.py`, daftarkan satu baris `_r(...)` di `sfx_kit.py`, jalankan `python3 scripts/audio/sfx_kit.py render`. Cek dengan `... list`. Selalu 44,1 kHz mono, puncak 0,9; mastering akhir tetap `-14 LUFS` lewat mixer.
