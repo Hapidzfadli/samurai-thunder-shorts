@@ -62,3 +62,48 @@ export const UjiWajahHidup: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+/* ================= Uji BADAN hidup (9 dtk): jalan berbobot → sombong → gestur → mengangkat bahu → melambai ================= */
+import { bodyAt } from "../../characters/bodyLife";
+import type { Gesture, Stance } from "../../characters/bodyLife";
+
+export const UJI_BADAN_FRAMES = 540;
+const WALK_FROM = 20, WALK_TO = 170, Z0 = -4.6, Z1 = -1.2;
+const B_MARSHALL: [number, Stance][] = [[0, "tegak"], [170, "sombong"], [345, "santai"], [420, "senang"]];
+const G_MARSHALL: Gesture[] = [[205, "emph", 1], [238, "emph", 0.8], [275, "emph", 1.1], [305, "emph", 0.8], [352, "shrug", 1], [440, "wave", 1]];
+const F_MARSHALL: [number, Mood][] = [[0, "datar"], [150, "curiga"], [172, "sombong"], [250, "nyengir"], [345, "kaget"], [380, "nyengir"], [430, "tertawa"]];
+const FH_MARSHALL: [number, "nod" | "shake" | "tilt", number][] = [[205, "nod", 1], [238, "nod", 0.8], [275, "tilt", 1], [305, "nod", 0.8], [352, "shake", 0.9], [440, "tilt", 1]];
+
+export const UjiBadanHidup: React.FC = () => {
+  const f = useCurrentFrame();
+  const wk = sm((f - WALK_FROM) / (WALK_TO - WALK_FROM));
+  const zM = lerp(Z0, Z1, wk);
+  const k = sm((f - 60) / 200);
+  let cam: Cam = { pos: [lerp(0, 0.05, k), lerp(1.8, 1.7, k), lerp(5.8, 4.5, k)], look: [0, lerp(1.2, 1.15, k), -1.8], fov: lerp(42, 36, k), roll: 0 };
+  cam = addSteadicamBreathing(cam, f, 0.028, 0.022, 0.042, 0.058, 0.35);
+  const o = SET_ORIGIN.periksa;
+  const camW: Cam = { ...cam, pos: [cam.pos[0] + o[0], cam.pos[1] + o[1], cam.pos[2] + o[2]], look: [cam.look[0] + o[0], cam.look[1] + o[1], cam.look[2] + o[2]] };
+  const pm: RetroParams = { ...MARSHALL,
+    ...bodyAt(f, { stances: B_MARSHALL, gestures: G_MARSHALL, walk: { from: WALK_FROM, to: WALK_TO, pace: 0.62 }, seed: 1 }),
+    ...faceAt(f, { moods: F_MARSHALL, hits: FH_MARSHALL, seed: 3, talk: talk(f, [[205, 335], [440, 530]]) }),
+  } as RetroParams;
+  // faceAt memberi headTilt/squash sendiri; gabungkan dengan badan agar tidak saling menimpa
+  const bm = bodyAt(f, { stances: B_MARSHALL, gestures: G_MARSHALL, walk: { from: WALK_FROM, to: WALK_TO, pace: 0.62 }, seed: 1 });
+  const fm = faceAt(f, { moods: F_MARSHALL, hits: FH_MARSHALL, seed: 3, talk: talk(f, [[205, 335], [440, 530]]) });
+  pm.headTilt = (bm.headTilt ?? 0) + (fm.headTilt ?? 0);
+  pm.squash = (bm.squash ?? 0) + (fm.squash ?? 0);
+  const pw: RetroParams = { ...WARREN, ...bodyAt(f, { stances: [[0, "santai"], [300, "tegang"]], seed: 3 }), ...faceAt(f, { moods: M_WARREN, hits: [[262, "nod", 1]], seed: 8 }) } as RetroParams;
+  const ps: RetroParams = { ...SKEPTIS, ...bodyAt(f, { stances: [[0, "tegang"], [250, "santai"]], seed: 5 }), ...faceAt(f, { moods: M_SKEPTIS, hits: [[105, "shake", 1]], seed: 12 }) } as RetroParams;
+  return (
+    <AbsoluteFill style={{ background: "#101830" }}>
+      <ThreeCanvas width={1080} height={1920} shadows dpr={1} gl={{ antialias: true, powerPreference: "high-performance" }} camera={{ fov: camW.fov, near: 0.15, far: 600, position: camW.pos }}>
+        <LatarLotito set="periksa" f={f} cam={camW} focusRange={8} blur={2.4}>
+          <RetroCard p={pw} position={[-1.3, 0.05, -2.9]} height={2.1} card={CARD_PBR} />
+          <RetroCard p={ps} position={[1.3, 0.05, -2.9]} height={2.1} card={CARD_PBR} />
+          <RetroCard p={pm} position={[0, 0.05, zM]} height={2.2} card={CARD_PBR} />
+        </LatarLotito>
+      </ThreeCanvas>
+      <Watermark />
+    </AbsoluteFill>
+  );
+};

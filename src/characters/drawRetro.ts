@@ -58,6 +58,7 @@ export type RetroParams = {
   back?: boolean; // tampak belakang (berjalan menjauh): tanpa wajah & detail depan
   view?: RetroView; // front | back | side/sideR (menghadap kanan) | sideL (menghadap kiri)
   pitch?: number; // derajat, badan condong ke depan (tampak samping)
+  lean?: number; // derajat: badan miring (berat badan berpindah), poros di telapak kaki; + = ke kanan kanvas
   squash?: number; // -0.3..0.3: + = memampat (mendarat/menunduk), - = memanjang (melompat), poros di telapak
   armL?: [number, number]; // [bahu, siku] derajat; 0 = menggantung, + = ke kanan kanvas
   armR?: [number, number];
@@ -936,12 +937,15 @@ export const retroJoints = (p: RetroParams) => {
 
 export const drawRetro = (c: CanvasRenderingContext2D, p: RetroParams) => {
   const sq = p.squash ?? 0;
+  const ln = p.lean ?? 0;
+  if (ln) { c.save(); c.translate(300, GROUND); c.rotate(R_(ln)); c.translate(-300, -GROUND); }
   if (sq) { c.save(); c.translate(300, GROUND); c.scale(1 + sq * 0.6, 1 - sq); c.translate(-300, -GROUND); }
   if (p.xray && p.xray > 0.01) { const q: RetroParams = { ...p, view: "front", back: false }; drawRetroFront(c, q); xrayOverlay(c, q, Math.min(1, p.xray)); }
   else if (isSideRight(p)) drawRetroSide(c, p, false);
   else if (isSideLeft(p)) drawRetroSide(c, p, true);
   else drawRetroFront(c, isBackView(p) ? { ...p, back: true } : p);
   if (sq) c.restore();
+  if (ln) c.restore();
 };
 
 /* ================================================================== */
