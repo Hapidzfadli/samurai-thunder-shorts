@@ -124,7 +124,7 @@ def main():
     write_timing(sc_f(total_frames), "TIMING FINAL (dari suara)")
     if "--timing" in sys.argv:
         return
-    if not EVENTS_JSON.exists() or EVENTS_JSON.stat().st_mtime < TIMING_JSON.stat().st_mtime - 1:
+    if not EVENTS_JSON.exists() or json.loads(EVENTS_JSON.read_text()).get("total") != json.loads(TIMING_JSON.read_text())["total"]:
         raise SystemExit("events.json belum ada / lebih tua dari timing.json: jalankan `npx tsx scripts/audio/hacker_gagal_events.ts` dulu.")
     mix_full(placed, TOTAL, speed, total_frames, sc_f)
 
