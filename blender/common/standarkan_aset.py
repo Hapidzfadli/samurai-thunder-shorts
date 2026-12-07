@@ -106,6 +106,9 @@ def model(src, dst, o):
     for ob in list(bpy.context.scene.objects):  # buang kamera/lampu bawaan aset
         if ob.type in ("CAMERA", "LIGHT"):
             bpy.data.objects.remove(ob)
+    nm = len([m for m in bpy.data.materials if m.users])
+    if nm > o.get("mat", 60):  # terlalu banyak material = terlalu banyak draw call untuk 60 fps
+        raise SystemExit(f"{nm} material > batas {o.get('mat', 60)}: aset ditolak")
     decimate(o.get("tris", 20000))
     shrink_images(o.get("tex", 1024))
     root = bpy.data.objects.new("root", None)

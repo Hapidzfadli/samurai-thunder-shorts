@@ -29,7 +29,7 @@ LISENSI_OK = {"cc_zero", "royalty_free"}
 
 # tipe: model | material | hdr. ukuran = skala nyata (meter) -> panjang/lebar/tinggi. tris = batas segitiga.
 KATEGORI = {
-    "mobil": dict(tipe="model", q=["car", "sedan", "hatchback", "pickup truck", "van"], blok=["rover", "concept", "wheel", "tire", "engine", "interior", "snow", "toy", "mars", "robot", "vans", "shoe", "skool", "hat", "bag"], n=4, tris=25000, mb=14, ukuran={"panjang": 4.5}, rentang=[3.2, 6.5], long_z=True),
+    "mobil": dict(tipe="model", q=["car", "sedan", "hatchback", "pickup truck", "van"], blok=["rover", "concept", "wheel", "tire", "engine", "interior", "snow", "toy", "mars", "robot", "vans", "shoe", "skool", "hat", "bag", "volvo", "pourche", "porsche"], n=4, tris=25000, mb=14, ukuran={"panjang": 4.5}, rentang=[3.2, 6.5], long_z=True),
     "bangunan": dict(tipe="model", q=["house", "shop building", "apartment", "warehouse", "office building"], blok=["interior", "kitchen", "chair", "scan", "ruin", "abandoned", "airduct", "modular", "plant", "sconce", "lamp", "light", "barber", "tower crane", "basket", "straw", "european", "forklift", "truck", "crane", "brutalist"], n=4, tris=20000, mb=14, ukuran={"lebar": 9.0}, rentang=[5.0, 40.0]),
     "rel-kereta": dict(tipe="model", q=["steam locomotive", "locomotive", "train carriage", "freight wagon", "railway track"], blok=["toy", "robot", "light", "lamp", "oil can", "hat", "shoe", "punk", "bag", "sd70", "c62", "c58"], n=3, tris=45000, mb=22, ukuran={"panjang": 16.0}, rentang=[7.0, 26.0], long_z=True),
     "rel": dict(tipe="model", q=["train tracks", "rail track", "railroad track", "railway"], wajib=["rail", "track"], blok=["locomotive", "oil can", "light", "warning", "wall", "station", "toy", "hat", "tie ", "robot", "series", "railmeister", "class"], n=3, tris=15000, mb=14, long_z=True),
@@ -112,6 +112,12 @@ def simpan_katalog(k: dict) -> None:
         dim = "x".join(str(i) for i in v.get("dim", [])) or "-"
         baris.append(f"| `blendkit/{nm}` | {v['judul']} | {v['pembuat']} | {v['lisensi']} | {dim} | {v.get('tris', '-')} | {v.get('kb', '-')} |")
     open(os.path.join(OUT, "KATALOG.md"), "w").write("\n".join(baris) + "\n")
+    # repo PUBLIK: aset royalty_free tidak boleh dibagikan ulang -> jangan di-commit (dibuat ulang lokal lewat `bangun`); cc_zero & buatan sendiri aman
+    ign = ["# dibuat otomatis oleh blendkit_standar.py: aset berlisensi royalty_free tidak di-commit"]
+    for nm, v in sorted(k.items()):
+        if v.get("lisensi") == "royalty_free":
+            ign.append(f"/{nm}/" if nm.startswith("tekstur/") else (f"/{nm}.jpg" if nm.startswith("langit/") else f"/{nm}.glb"))
+    open(os.path.join(OUT, ".gitignore"), "w").write("\n".join(ign) + "\n")
 
 
 def bangun(kats: list) -> None:

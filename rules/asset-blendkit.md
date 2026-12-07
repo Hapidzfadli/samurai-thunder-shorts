@@ -23,6 +23,7 @@ Urutkan hasil pencarian `asset_type:<tipe> is_free:true <kata kunci>` menurut **
 2. Lisensi `cc_zero` atau `royalty_free` (dahulukan `cc_zero` bila skor sama).
 3. Ukuran unduhan model ≤ batas kategori (lihat tabel); buang kata kunci salah-kategori (`blok`), wajibkan kata kunci tertentu (`wajib`, mis. kategori `rel`).
 4. Satu aset per kata pertama judul (variasi, bukan lima mobil sejenis).
+5. Aset yang lolos filter tetap **wajib dicek visual** di lembar kalibrasi (`KalibrasiBlendkitModel` per kategori, `KalibrasiBlendkitTekstur`); kata salah-kategori yang ketahuan ditambahkan ke `blok` di `KATEGORI`.
 
 ## 4. Kategori & anggaran
 | Kategori | Isi | Ukuran nyata (skala di Blender) | Segitiga maks | Unduhan maks |
@@ -30,7 +31,7 @@ Urutkan hasil pencarian `asset_type:<tipe> is_free:true <kata kunci>` menurut **
 | `mobil` | mobil, van, pikap | panjang **4,5 m** | 25.000 | 14 MB |
 | `bangunan` | rumah, ruko, kantor | lebar **9 m** | 20.000 | 14 MB |
 | `rel-kereta` | lokomotif, gerbong | panjang **18 m** | 40.000 | 12 MB |
-| `rel` | potongan rel/jalur | ukuran asli | 15.000 | 14 MB |
+| `rel` | potongan rel/jalur (+ rel prosedural gauge 1,435 m: `blender/common/rel_prosedural.py` → `jalur-lurus-10m`, `jalur-lengkung-r40`) | ukuran asli | 15.000 | 14 MB |
 | `jalan` | lampu jalan, rambu, bangku, pagar | ukuran asli | 8.000 | 8 MB |
 | `alam` | pohon, semak, batu | ukuran asli | 15.000 | 12 MB |
 | `properti` | tong, peti, tempat sampah | ukuran asli | 8.000 | 8 MB |
@@ -43,6 +44,11 @@ Urutkan hasil pencarian `asset_type:<tipe> is_free:true <kata kunci>` menurut **
 - Segitiga ≤ batas kategori (Decimate), tekstur ≤ **1024 px**, diekspor **JPEG q85**, **tanpa Draco**.
 - **Ekstensi material rusak dibuang** (`KHR_materials_clearcoat/ior/specular/sheen`): aset Blendkit sering membawa IOR 0 / specular tint 2 sehingga bodi tampil putih cermin di Three.js.
 - Kamera & lampu bawaan aset dihapus; pencahayaan selalu dari adegan (`rules/visual-style.md`).
+- **Metalness dibatasi ≤ 0,45**: gaya ilustrasi tanpa IBL kuat membuat `metalness 1` tampil hitam di Three.js.
+- **Kaca `KHR_materials_transmission` diganti alpha blend (α 0,35)**: transmission tanpa pass khusus membuat bodi mobil tampil hitam. Ekstensi `volume` ikut dibuang.
+- **Maks 60 material per model** (draw call 60 fps). Mobil "baked" dengan 120+ material ditolak otomatis.
+- **Decimate multi-pass** (maks 5 putaran); bila segitiga masih > 1,6× batas, aset ditolak otomatis dan kandidat berikutnya diambil.
+- **Skala asli dipertahankan** bila ukuran terpanjang masuk rentang wajar kategori (mobil 3,2–6,5 m; bangunan 5–40 m; lokomotif 7–26 m). Di luar rentang dinormalkan ke ukuran nominal, tetapi bila butuh skala di luar 0,12–8× aset **ditolak** (biasanya salah kategori atau skala rusak, mis. kardus 0,5 m sebagai "bangunan").
 
 ## 5. Skala dunia di adegan
 File berukuran **meter nyata**. Di adegan kalikan dengan `SKALA_DUNIA = tinggi_kartu_tokoh / 1,75` (Dimas 2,2 → ×1,26). Contoh: mobil 4,5 m → `s={5.7}`; rumah 9 m → `s={11.3}`. Jangan campur dua skala di satu adegan.
@@ -62,4 +68,6 @@ export const KIT = ["blendkit/mobil/ford-mustang-car-2015", "blendkit/bangunan/o
 - Verifikasi MP4 dari file hasil render (lembar QA), jangan hanya dari pratinjau lokal.
 
 ## 8. Atribusi & lisensi
-- `CREDITS.json` menyimpan judul, pembuat, lisensi, `assetBaseId`. `cc_zero` bebas; `royalty_free` bebas dipakai komersial tanpa menjual ulang aset mentahnya. Jangan unggah aset mentah ke repo publik.
+- `CREDITS.json` menyimpan judul, pembuat, lisensi, `assetBaseId`. `cc_zero` bebas; `royalty_free` bebas dipakai komersial tanpa membagikan ulang aset mentahnya.
+- **Repo ini PUBLIK**: hanya aset `cc_zero` dan buatan sendiri (rel prosedural) yang di-commit. Aset `royalty_free` **tidak di-commit**: `blendkit_standar.py` menulis `public/models/kit/blendkit/.gitignore` otomatis. Di sesi/mesin baru, buat ulang dengan `python3 scripts/kit/blendkit_standar.py bangun` (butuh API key), atau kirim paket aset lokal ke Colab (render memakai file lokal, bukan repo).
+- Video hasil render boleh memuat aset `royalty_free` (itu penggunaan, bukan redistribusi aset).
