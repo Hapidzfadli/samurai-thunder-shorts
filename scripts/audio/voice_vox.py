@@ -55,6 +55,8 @@ class Voice:
         torch.set_num_threads(4)
         self.cast = {}
         for k, v in CAST["voices"].items():
+            if not (ROOT / v["file"]).exists():  # suara pribadi tidak ada di repo publik: lewati bila berkasnya tak ada
+                continue
             self.cast[k] = WORK / f"cast_{k}.wav"
             subprocess.run(
                 ["ffmpeg", "-y", "-v", "error", "-i", str(ROOT / v["file"]), "-ar", "24000", "-ac", "1", str(self.cast[k])],

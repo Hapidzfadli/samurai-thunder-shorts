@@ -24,3 +24,7 @@ voices/yt_*.wav
 *.key
 .env
 .env.*
+
+# Suara pribadi user (klon, repo publik): jangan di-commit
+voices/id_prompts/pribadi_*
+out/voice/pribadi_*
