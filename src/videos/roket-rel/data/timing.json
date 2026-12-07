@@ -1,67 +1,67 @@
 {
  "fps": 60,
- "total": 3360,
- "provisional": true,
+ "total": 3468,
+ "provisional": false,
  "scenes": {
   "s01_hook": {
    "from": 0,
-   "to": 353,
+   "to": 306,
    "t0": 0.0,
-   "t1": 5.886
+   "t1": 5.096
   },
   "s02_tantangan": {
-   "from": 353,
-   "to": 676,
-   "t0": 5.886,
-   "t1": 11.267
+   "from": 306,
+   "to": 615,
+   "t0": 5.096,
+   "t1": 10.25
   },
   "s03_boneka": {
-   "from": 676,
-   "to": 1014,
-   "t0": 11.267,
-   "t1": 16.91
+   "from": 615,
+   "to": 996,
+   "t0": 10.25,
+   "t1": 16.599
   },
   "s04_uji1": {
-   "from": 1014,
-   "to": 1338,
-   "t0": 16.91,
-   "t1": 22.29
+   "from": 996,
+   "to": 1395,
+   "t0": 16.599,
+   "t1": 23.248
   },
   "s05_uji2": {
-   "from": 1338,
-   "to": 1645,
-   "t0": 22.29,
-   "t1": 27.409
+   "from": 1395,
+   "to": 1774,
+   "t0": 23.248,
+   "t1": 29.571
   },
   "s06_uji3": {
-   "from": 1645,
-   "to": 1983,
-   "t0": 27.409,
-   "t1": 33.051
+   "from": 1774,
+   "to": 2151,
+   "t0": 29.571,
+   "t1": 35.857
   },
   "s07_analogi": {
-   "from": 1983,
-   "to": 2361,
-   "t0": 33.051,
-   "t1": 39.348
+   "from": 2151,
+   "to": 2485,
+   "t0": 35.857,
+   "t1": 41.423
   },
   "s08_fisika": {
-   "from": 2361,
-   "to": 2731,
-   "t0": 39.348,
-   "t1": 45.516
+   "from": 2485,
+   "to": 2847,
+   "t0": 41.423,
+   "t1": 47.446
   },
   "s09_selamat": {
-   "from": 2731,
-   "to": 2991,
-   "t0": 45.516,
-   "t1": 49.847
+   "from": 2847,
+   "to": 3096,
+   "t0": 47.446,
+   "t1": 51.589
   },
   "s10_sabuk": {
-   "from": 2991,
-   "to": 3352,
-   "t0": 49.847,
-   "t1": 55.881
+   "from": 3096,
+   "to": 3463,
+   "t0": 51.589,
+   "t1": 57.718
   }
  },
  "lines": [
@@ -71,62 +71,62 @@
    "voice": "dodi",
    "text": "Pria ini mengikat dirinya ke sembilan roket... lalu menabrak rem air!",
    "from": 1,
-   "to": 175,
+   "to": 183,
    "words": [
     {
      "w": "Pria",
      "from": 1,
-     "to": 17
+     "to": 12
     },
     {
      "w": "ini",
-     "from": 17,
-     "to": 32
+     "from": 12,
+     "to": 21
     },
     {
      "w": "mengikat",
-     "from": 32,
-     "to": 49
+     "from": 21,
+     "to": 40
     },
     {
      "w": "dirinya",
-     "from": 49,
-     "to": 64
+     "from": 40,
+     "to": 61
     },
     {
      "w": "ke",
-     "from": 64,
-     "to": 80
+     "from": 61,
+     "to": 66
     },
     {
      "w": "sembilan",
-     "from": 80,
-     "to": 95
+     "from": 66,
+     "to": 88
     },
     {
      "w": "roket...",
-     "from": 95,
-     "to": 112
+     "from": 88,
+     "to": 106
     },
     {
      "w": "lalu",
-     "from": 112,
-     "to": 127
+     "from": 106,
+     "to": 135
     },
     {
      "w": "menabrak",
-     "from": 127,
-     "to": 143
+     "from": 135,
+     "to": 160
     },
     {
      "w": "rem",
-     "from": 143,
-     "to": 158
+     "from": 160,
+     "to": 168
     },
     {
      "w": "air!",
-     "from": 158,
-     "to": 175
+     "from": 168,
+     "to": 180
     }
    ]
   },
@@ -135,63 +135,63 @@
    "idx": 1,
    "voice": "dodi",
    "text": "Dari nol ke seribu kilometer per jam hanya dalam lima detik!",
-   "from": 176,
-   "to": 350,
+   "from": 184,
+   "to": 304,
    "words": [
     {
      "w": "Dari",
-     "from": 176,
-     "to": 193
+     "from": 184,
+     "to": 190
     },
     {
      "w": "nol",
-     "from": 193,
-     "to": 208
+     "from": 190,
+     "to": 201
     },
     {
      "w": "ke",
-     "from": 208,
-     "to": 224
+     "from": 201,
+     "to": 205
     },
     {
      "w": "seribu",
-     "from": 224,
-     "to": 239
+     "from": 205,
+     "to": 216
     },
     {
      "w": "kilometer",
-     "from": 239,
-     "to": 256
+     "from": 216,
+     "to": 248
     },
     {
      "w": "per",
-     "from": 256,
-     "to": 271
+     "from": 248,
+     "to": 254
     },
     {
      "w": "jam",
-     "from": 271,
-     "to": 287
+     "from": 254,
+     "to": 257
     },
     {
      "w": "hanya",
-     "from": 287,
-     "to": 302
+     "from": 257,
+     "to": 265
     },
     {
      "w": "dalam",
-     "from": 302,
-     "to": 319
+     "from": 265,
+     "to": 271
     },
     {
      "w": "lima",
-     "from": 319,
-     "to": 334
+     "from": 271,
+     "to": 289
     },
     {
      "w": "detik!",
-     "from": 334,
-     "to": 350
+     "from": 289,
+     "to": 301
     }
    ]
   },
@@ -200,68 +200,68 @@
    "idx": 0,
    "voice": "dodi",
    "text": "Tahun lima puluh empat, batas selamat manusia diyakini cuma delapan belas G.",
-   "from": 356,
-   "to": 545,
+   "from": 307,
+   "to": 471,
    "words": [
     {
      "w": "Tahun",
-     "from": 356,
-     "to": 371
+     "from": 307,
+     "to": 314
     },
     {
      "w": "lima",
-     "from": 371,
-     "to": 387
+     "from": 314,
+     "to": 326
     },
     {
      "w": "puluh",
-     "from": 387,
-     "to": 403
+     "from": 326,
+     "to": 365
     },
     {
      "w": "empat,",
-     "from": 403,
-     "to": 419
+     "from": 365,
+     "to": 373
     },
     {
      "w": "batas",
-     "from": 419,
-     "to": 434
+     "from": 373,
+     "to": 378
     },
     {
      "w": "selamat",
-     "from": 434,
-     "to": 450
+     "from": 378,
+     "to": 386
     },
     {
      "w": "manusia",
-     "from": 450,
-     "to": 466
+     "from": 386,
+     "to": 399
     },
     {
      "w": "diyakini",
-     "from": 466,
-     "to": 482
+     "from": 399,
+     "to": 413
     },
     {
      "w": "cuma",
-     "from": 482,
-     "to": 497
+     "from": 413,
+     "to": 420
     },
     {
      "w": "delapan",
-     "from": 497,
-     "to": 513
+     "from": 420,
+     "to": 432
     },
     {
      "w": "belas",
-     "from": 513,
-     "to": 529
+     "from": 432,
+     "to": 460
     },
     {
      "w": "G.",
-     "from": 529,
-     "to": 545
+     "from": 460,
+     "to": 467
     }
    ]
   },
@@ -270,48 +270,48 @@
    "idx": 1,
    "voice": "dodi",
    "text": "Boneka uji saja hancur, dokter, apalagi badan manusia!",
-   "from": 547,
-   "to": 673,
+   "from": 471,
+   "to": 613,
    "words": [
     {
      "w": "Boneka",
-     "from": 547,
-     "to": 563
+     "from": 471,
+     "to": 490
     },
     {
      "w": "uji",
-     "from": 563,
-     "to": 578
+     "from": 490,
+     "to": 502
     },
     {
      "w": "saja",
-     "from": 578,
-     "to": 593
+     "from": 502,
+     "to": 510
     },
     {
      "w": "hancur,",
-     "from": 593,
-     "to": 610
+     "from": 510,
+     "to": 529
     },
     {
      "w": "dokter,",
-     "from": 610,
-     "to": 626
+     "from": 529,
+     "to": 556
     },
     {
      "w": "apalagi",
-     "from": 626,
-     "to": 641
+     "from": 556,
+     "to": 577
     },
     {
      "w": "badan",
-     "from": 641,
-     "to": 657
+     "from": 577,
+     "to": 590
     },
     {
      "w": "manusia!",
-     "from": 657,
-     "to": 673
+     "from": 590,
+     "to": 610
     }
    ]
   },
@@ -320,58 +320,58 @@
    "idx": 0,
    "voice": "dodi",
    "text": "Kolonel John Stapp tak percaya—ia merancang sabuk sembilan tali sendiri!",
-   "from": 678,
-   "to": 836,
+   "from": 616,
+   "to": 793,
    "words": [
     {
      "w": "Kolonel",
-     "from": 678,
-     "to": 695
+     "from": 616,
+     "to": 638
     },
     {
      "w": "John",
-     "from": 695,
-     "to": 710
+     "from": 638,
+     "to": 647
     },
     {
      "w": "Stapp",
-     "from": 710,
-     "to": 725
+     "from": 647,
+     "to": 660
     },
     {
      "w": "tak",
-     "from": 725,
-     "to": 741
+     "from": 660,
+     "to": 667
     },
     {
      "w": "percaya—ia",
-     "from": 741,
-     "to": 757
+     "from": 667,
+     "to": 705
     },
     {
      "w": "merancang",
-     "from": 757,
-     "to": 773
+     "from": 705,
+     "to": 728
     },
     {
      "w": "sabuk",
-     "from": 773,
-     "to": 788
+     "from": 728,
+     "to": 745
     },
     {
      "w": "sembilan",
-     "from": 788,
-     "to": 804
+     "from": 745,
+     "to": 762
     },
     {
      "w": "tali",
-     "from": 804,
-     "to": 820
+     "from": 762,
+     "to": 779
     },
     {
      "w": "sendiri!",
-     "from": 820,
-     "to": 836
+     "from": 779,
+     "to": 789
     }
    ]
   },
@@ -380,63 +380,63 @@
    "idx": 1,
    "voice": "dodi",
    "text": "Berbeda dari sabuk biasa, tenaganya disebar ke bahu, dada, dan pinggul.",
-   "from": 838,
-   "to": 1011,
+   "from": 793,
+   "to": 994,
    "words": [
     {
      "w": "Berbeda",
-     "from": 838,
-     "to": 854
+     "from": 793,
+     "to": 817
     },
     {
      "w": "dari",
-     "from": 854,
-     "to": 869
+     "from": 817,
+     "to": 825
     },
     {
      "w": "sabuk",
-     "from": 869,
-     "to": 885
+     "from": 825,
+     "to": 839
     },
     {
      "w": "biasa,",
-     "from": 885,
-     "to": 901
+     "from": 839,
+     "to": 874
     },
     {
      "w": "tenaganya",
-     "from": 901,
-     "to": 917
+     "from": 874,
+     "to": 896
     },
     {
      "w": "disebar",
-     "from": 917,
-     "to": 932
+     "from": 896,
+     "to": 913
     },
     {
      "w": "ke",
-     "from": 932,
-     "to": 948
+     "from": 913,
+     "to": 920
     },
     {
      "w": "bahu,",
-     "from": 948,
-     "to": 964
+     "from": 920,
+     "to": 947
     },
     {
      "w": "dada,",
-     "from": 964,
-     "to": 980
+     "from": 947,
+     "to": 972
     },
     {
      "w": "dan",
-     "from": 980,
-     "to": 995
+     "from": 972,
+     "to": 972
     },
     {
      "w": "pinggul.",
-     "from": 995,
-     "to": 1011
+     "from": 972,
+     "to": 991
     }
    ]
   },
@@ -445,48 +445,48 @@
    "idx": 0,
    "voice": "ara",
    "text": "Uji pertama, dua belas G! Tiga roket dinyalakan!",
-   "from": 1017,
-   "to": 1143,
+   "from": 997,
+   "to": 1160,
    "words": [
     {
      "w": "Uji",
-     "from": 1017,
-     "to": 1032
+     "from": 997,
+     "to": 1007
     },
     {
      "w": "pertama,",
-     "from": 1032,
-     "to": 1048
+     "from": 1007,
+     "to": 1019
     },
     {
      "w": "dua",
-     "from": 1048,
-     "to": 1064
+     "from": 1019,
+     "to": 1024
     },
     {
      "w": "belas",
-     "from": 1064,
-     "to": 1080
+     "from": 1024,
+     "to": 1114
     },
     {
      "w": "G!",
-     "from": 1080,
-     "to": 1095
+     "from": 1114,
+     "to": 1118
     },
     {
      "w": "Tiga",
-     "from": 1095,
-     "to": 1111
+     "from": 1118,
+     "to": 1129
     },
     {
      "w": "roket",
-     "from": 1111,
-     "to": 1127
+     "from": 1129,
+     "to": 1140
     },
     {
      "w": "dinyalakan!",
-     "from": 1127,
-     "to": 1143
+     "from": 1140,
+     "to": 1156
     }
    ]
   },
@@ -495,68 +495,68 @@
    "idx": 1,
    "voice": "dodi",
    "text": "Kereta melesat tiga ratus delapan puluh kilometer per jam, Stapp masih tegak!",
-   "from": 1145,
-   "to": 1334,
+   "from": 1160,
+   "to": 1393,
    "words": [
     {
      "w": "Kereta",
-     "from": 1145,
-     "to": 1161
+     "from": 1160,
+     "to": 1169
     },
     {
      "w": "melesat",
-     "from": 1161,
-     "to": 1176
+     "from": 1169,
+     "to": 1182
     },
     {
      "w": "tiga",
-     "from": 1176,
-     "to": 1193
+     "from": 1182,
+     "to": 1190
     },
     {
      "w": "ratus",
-     "from": 1193,
-     "to": 1208
+     "from": 1190,
+     "to": 1201
     },
     {
      "w": "delapan",
-     "from": 1208,
-     "to": 1224
+     "from": 1201,
+     "to": 1269
     },
     {
      "w": "puluh",
-     "from": 1224,
-     "to": 1239
+     "from": 1269,
+     "to": 1294
     },
     {
      "w": "kilometer",
-     "from": 1239,
-     "to": 1255
+     "from": 1294,
+     "to": 1332
     },
     {
      "w": "per",
-     "from": 1255,
-     "to": 1271
+     "from": 1332,
+     "to": 1340
     },
     {
      "w": "jam,",
-     "from": 1271,
-     "to": 1287
+     "from": 1340,
+     "to": 1347
     },
     {
      "w": "Stapp",
-     "from": 1287,
-     "to": 1302
+     "from": 1347,
+     "to": 1360
     },
     {
      "w": "masih",
-     "from": 1302,
-     "to": 1318
+     "from": 1360,
+     "to": 1374
     },
     {
      "w": "tegak!",
-     "from": 1318,
-     "to": 1334
+     "from": 1374,
+     "to": 1390
     }
    ]
   },
@@ -565,63 +565,63 @@
    "idx": 0,
    "voice": "dodi",
    "text": "Uji kedua di badai debu, dua puluh lima G! Helmnya retak!",
-   "from": 1339,
-   "to": 1513,
+   "from": 1396,
+   "to": 1639,
    "words": [
     {
      "w": "Uji",
-     "from": 1339,
-     "to": 1356
+     "from": 1396,
+     "to": 1413
     },
     {
      "w": "kedua",
-     "from": 1356,
-     "to": 1371
+     "from": 1413,
+     "to": 1432
     },
     {
      "w": "di",
-     "from": 1371,
-     "to": 1387
+     "from": 1432,
+     "to": 1439
     },
     {
      "w": "badai",
-     "from": 1387,
-     "to": 1402
+     "from": 1439,
+     "to": 1457
     },
     {
      "w": "debu,",
-     "from": 1402,
-     "to": 1419
+     "from": 1457,
+     "to": 1471
     },
     {
      "w": "dua",
-     "from": 1419,
-     "to": 1434
-    },
-    {
-     "w": "puluh",
-     "from": 1434,
-     "to": 1450
-    },
-    {
-     "w": "lima",
-     "from": 1450,
-     "to": 1465
-    },
-    {
-     "w": "G!",
-     "from": 1465,
+     "from": 1471,
      "to": 1482
     },
     {
-     "w": "Helmnya",
+     "w": "puluh",
      "from": 1482,
-     "to": 1497
+     "to": 1536
+    },
+    {
+     "w": "lima",
+     "from": 1536,
+     "to": 1589
+    },
+    {
+     "w": "G!",
+     "from": 1589,
+     "to": 1592
+    },
+    {
+     "w": "Helmnya",
+     "from": 1592,
+     "to": 1614
     },
     {
      "w": "retak!",
-     "from": 1497,
-     "to": 1513
+     "from": 1614,
+     "to": 1635
     }
    ]
   },
@@ -630,48 +630,48 @@
    "idx": 1,
    "voice": "dodi",
    "text": "Namun sabuk rancangannya menahan seluruh tubuhnya tetap utuh.",
-   "from": 1515,
-   "to": 1641,
+   "from": 1640,
+   "to": 1773,
    "words": [
     {
      "w": "Namun",
-     "from": 1515,
-     "to": 1531
+     "from": 1640,
+     "to": 1654
     },
     {
      "w": "sabuk",
-     "from": 1531,
-     "to": 1546
+     "from": 1654,
+     "to": 1668
     },
     {
      "w": "rancangannya",
-     "from": 1546,
-     "to": 1563
+     "from": 1668,
+     "to": 1692
     },
     {
      "w": "menahan",
-     "from": 1563,
-     "to": 1578
+     "from": 1692,
+     "to": 1706
     },
     {
      "w": "seluruh",
-     "from": 1578,
-     "to": 1594
+     "from": 1706,
+     "to": 1724
     },
     {
      "w": "tubuhnya",
-     "from": 1594,
-     "to": 1609
+     "from": 1724,
+     "to": 1741
     },
     {
      "w": "tetap",
-     "from": 1609,
-     "to": 1626
+     "from": 1741,
+     "to": 1756
     },
     {
      "w": "utuh.",
-     "from": 1626,
-     "to": 1641
+     "from": 1756,
+     "to": 1769
     }
    ]
   },
@@ -680,58 +680,58 @@
    "idx": 0,
    "voice": "ara",
    "text": "Uji puncak! Sembilan roket penuh—seribu tujuh belas kilometer per jam!",
-   "from": 1647,
-   "to": 1804,
+   "from": 1775,
+   "to": 1961,
    "words": [
     {
      "w": "Uji",
-     "from": 1647,
-     "to": 1663
+     "from": 1775,
+     "to": 1782
     },
     {
      "w": "puncak!",
-     "from": 1663,
-     "to": 1678
+     "from": 1782,
+     "to": 1793
     },
     {
      "w": "Sembilan",
-     "from": 1678,
-     "to": 1694
+     "from": 1793,
+     "to": 1818
     },
     {
      "w": "roket",
-     "from": 1694,
-     "to": 1710
+     "from": 1818,
+     "to": 1839
     },
     {
      "w": "penuh—seribu",
-     "from": 1710,
-     "to": 1726
+     "from": 1839,
+     "to": 1860
     },
     {
      "w": "tujuh",
-     "from": 1726,
-     "to": 1741
+     "from": 1860,
+     "to": 1876
     },
     {
      "w": "belas",
-     "from": 1741,
-     "to": 1757
+     "from": 1876,
+     "to": 1903
     },
     {
      "w": "kilometer",
-     "from": 1757,
-     "to": 1773
+     "from": 1903,
+     "to": 1946
     },
     {
      "w": "per",
-     "from": 1773,
-     "to": 1789
+     "from": 1946,
+     "to": 1952
     },
     {
      "w": "jam!",
-     "from": 1789,
-     "to": 1804
+     "from": 1952,
+     "to": 1958
     }
    ]
   },
@@ -740,63 +740,63 @@
    "idx": 1,
    "voice": "dodi",
    "text": "Bilah rem menabrak palung air—berhenti total dalam satu koma empat detik!",
-   "from": 1807,
-   "to": 1980,
+   "from": 1962,
+   "to": 2150,
    "words": [
     {
      "w": "Bilah",
-     "from": 1807,
-     "to": 1822
+     "from": 1962,
+     "to": 1975
     },
     {
      "w": "rem",
-     "from": 1822,
-     "to": 1838
+     "from": 1975,
+     "to": 1982
     },
     {
      "w": "menabrak",
-     "from": 1838,
-     "to": 1854
+     "from": 1982,
+     "to": 1999
     },
     {
      "w": "palung",
-     "from": 1854,
-     "to": 1870
+     "from": 1999,
+     "to": 2009
     },
     {
      "w": "air—berhenti",
-     "from": 1870,
-     "to": 1885
+     "from": 2009,
+     "to": 2032
     },
     {
      "w": "total",
-     "from": 1885,
-     "to": 1901
+     "from": 2032,
+     "to": 2045
     },
     {
      "w": "dalam",
-     "from": 1901,
-     "to": 1917
+     "from": 2045,
+     "to": 2061
     },
     {
      "w": "satu",
-     "from": 1917,
-     "to": 1933
+     "from": 2061,
+     "to": 2073
     },
     {
      "w": "koma",
-     "from": 1933,
-     "to": 1948
+     "from": 2073,
+     "to": 2081
     },
     {
      "w": "empat",
-     "from": 1948,
-     "to": 1964
+     "from": 2081,
+     "to": 2129
     },
     {
      "w": "detik!",
-     "from": 1964,
-     "to": 1980
+     "from": 2129,
+     "to": 2146
     }
    ]
   },
@@ -805,58 +805,58 @@
    "idx": 0,
    "voice": "dodi",
    "text": "Bagaimana tubuh manusia bisa menahan hentakan empat puluh enam G?",
-   "from": 2009,
-   "to": 2167,
+   "from": 2170,
+   "to": 2304,
    "words": [
     {
      "w": "Bagaimana",
-     "from": 2009,
-     "to": 2024
+     "from": 2170,
+     "to": 2184
     },
     {
      "w": "tubuh",
-     "from": 2024,
-     "to": 2041
+     "from": 2184,
+     "to": 2193
     },
     {
      "w": "manusia",
-     "from": 2041,
-     "to": 2056
+     "from": 2193,
+     "to": 2207
     },
     {
      "w": "bisa",
-     "from": 2056,
-     "to": 2072
+     "from": 2207,
+     "to": 2213
     },
     {
      "w": "menahan",
-     "from": 2072,
-     "to": 2087
+     "from": 2213,
+     "to": 2222
     },
     {
      "w": "hentakan",
-     "from": 2087,
-     "to": 2104
+     "from": 2222,
+     "to": 2239
     },
     {
      "w": "empat",
-     "from": 2104,
-     "to": 2119
+     "from": 2239,
+     "to": 2249
     },
     {
      "w": "puluh",
-     "from": 2119,
-     "to": 2135
+     "from": 2249,
+     "to": 2258
     },
     {
      "w": "enam",
-     "from": 2135,
-     "to": 2150
+     "from": 2258,
+     "to": 2290
     },
     {
      "w": "G?",
-     "from": 2150,
-     "to": 2167
+     "from": 2290,
+     "to": 2301
     }
    ]
   },
@@ -865,68 +865,68 @@
    "idx": 1,
    "voice": "dodi",
    "text": "Lihat dua telur ini: tanpa jaring langsung pecah, dibungkus jaring tetap utuh!",
-   "from": 2168,
-   "to": 2357,
+   "from": 2304,
+   "to": 2484,
    "words": [
     {
      "w": "Lihat",
-     "from": 2168,
-     "to": 2185
+     "from": 2304,
+     "to": 2318
     },
     {
      "w": "dua",
-     "from": 2185,
-     "to": 2200
-    },
-    {
-     "w": "telur",
-     "from": 2200,
-     "to": 2216
-    },
-    {
-     "w": "ini:",
-     "from": 2216,
-     "to": 2231
-    },
-    {
-     "w": "tanpa",
-     "from": 2231,
-     "to": 2248
-    },
-    {
-     "w": "jaring",
-     "from": 2248,
-     "to": 2263
-    },
-    {
-     "w": "langsung",
-     "from": 2263,
-     "to": 2279
-    },
-    {
-     "w": "pecah,",
-     "from": 2279,
-     "to": 2294
-    },
-    {
-     "w": "dibungkus",
-     "from": 2294,
-     "to": 2311
-    },
-    {
-     "w": "jaring",
-     "from": 2311,
+     "from": 2318,
      "to": 2326
     },
     {
-     "w": "tetap",
+     "w": "telur",
      "from": 2326,
-     "to": 2342
+     "to": 2341
+    },
+    {
+     "w": "ini:",
+     "from": 2341,
+     "to": 2350
+    },
+    {
+     "w": "tanpa",
+     "from": 2350,
+     "to": 2374
+    },
+    {
+     "w": "jaring",
+     "from": 2374,
+     "to": 2387
+    },
+    {
+     "w": "langsung",
+     "from": 2387,
+     "to": 2401
+    },
+    {
+     "w": "pecah,",
+     "from": 2401,
+     "to": 2419
+    },
+    {
+     "w": "dibungkus",
+     "from": 2419,
+     "to": 2440
+    },
+    {
+     "w": "jaring",
+     "from": 2440,
+     "to": 2454
+    },
+    {
+     "w": "tetap",
+     "from": 2454,
+     "to": 2467
     },
     {
      "w": "utuh!",
-     "from": 2342,
-     "to": 2357
+     "from": 2467,
+     "to": 2480
     }
    ]
   },
@@ -935,68 +935,68 @@
    "idx": 0,
    "voice": "dodi",
    "text": "Di bawah kereta, bilah besi menyerok air menahan dorongan tiga setengah ton!",
-   "from": 2363,
-   "to": 2552,
+   "from": 2486,
+   "to": 2674,
    "words": [
     {
      "w": "Di",
-     "from": 2363,
-     "to": 2379
+     "from": 2486,
+     "to": 2491
     },
     {
      "w": "bawah",
-     "from": 2379,
-     "to": 2395
+     "from": 2491,
+     "to": 2507
     },
     {
      "w": "kereta,",
-     "from": 2395,
-     "to": 2411
+     "from": 2507,
+     "to": 2523
     },
     {
      "w": "bilah",
-     "from": 2411,
-     "to": 2426
+     "from": 2523,
+     "to": 2543
     },
     {
      "w": "besi",
-     "from": 2426,
-     "to": 2442
+     "from": 2543,
+     "to": 2562
     },
     {
      "w": "menyerok",
-     "from": 2442,
-     "to": 2458
+     "from": 2562,
+     "to": 2581
     },
     {
      "w": "air",
-     "from": 2458,
-     "to": 2474
+     "from": 2581,
+     "to": 2587
     },
     {
      "w": "menahan",
-     "from": 2474,
-     "to": 2489
+     "from": 2587,
+     "to": 2604
     },
     {
      "w": "dorongan",
-     "from": 2489,
-     "to": 2505
+     "from": 2604,
+     "to": 2619
     },
     {
      "w": "tiga",
-     "from": 2505,
-     "to": 2520
+     "from": 2619,
+     "to": 2628
     },
     {
      "w": "setengah",
-     "from": 2520,
-     "to": 2537
+     "from": 2628,
+     "to": 2666
     },
     {
      "w": "ton!",
-     "from": 2537,
-     "to": 2552
+     "from": 2666,
+     "to": 2671
     }
    ]
   },
@@ -1005,63 +1005,63 @@
    "idx": 1,
    "voice": "dodi",
    "text": "Sementara sabuk lebar menyebar gaya ke tulang terkuat agar organ aman.",
-   "from": 2555,
-   "to": 2727,
+   "from": 2675,
+   "to": 2845,
    "words": [
     {
      "w": "Sementara",
-     "from": 2555,
-     "to": 2570
-    },
-    {
-     "w": "sabuk",
-     "from": 2570,
-     "to": 2585
-    },
-    {
-     "w": "lebar",
-     "from": 2585,
-     "to": 2602
-    },
-    {
-     "w": "menyebar",
-     "from": 2602,
-     "to": 2618
-    },
-    {
-     "w": "gaya",
-     "from": 2618,
-     "to": 2633
-    },
-    {
-     "w": "ke",
-     "from": 2633,
-     "to": 2648
-    },
-    {
-     "w": "tulang",
-     "from": 2648,
-     "to": 2665
-    },
-    {
-     "w": "terkuat",
-     "from": 2665,
-     "to": 2681
-    },
-    {
-     "w": "agar",
-     "from": 2681,
+     "from": 2675,
      "to": 2696
     },
     {
-     "w": "organ",
+     "w": "sabuk",
      "from": 2696,
-     "to": 2711
+     "to": 2712
+    },
+    {
+     "w": "lebar",
+     "from": 2712,
+     "to": 2730
+    },
+    {
+     "w": "menyebar",
+     "from": 2730,
+     "to": 2748
+    },
+    {
+     "w": "gaya",
+     "from": 2748,
+     "to": 2762
+    },
+    {
+     "w": "ke",
+     "from": 2762,
+     "to": 2766
+    },
+    {
+     "w": "tulang",
+     "from": 2766,
+     "to": 2779
+    },
+    {
+     "w": "terkuat",
+     "from": 2779,
+     "to": 2802
+    },
+    {
+     "w": "agar",
+     "from": 2802,
+     "to": 2817
+    },
+    {
+     "w": "organ",
+     "from": 2817,
+     "to": 2829
     },
     {
      "w": "aman.",
-     "from": 2711,
-     "to": 2727
+     "from": 2829,
+     "to": 2842
     }
    ]
   },
@@ -1070,53 +1070,53 @@
    "idx": 0,
    "voice": "dodi",
    "text": "Asap menipis... Stapp melepas sabuk dan melompat turun sendiri!",
-   "from": 2733,
-   "to": 2875,
+   "from": 2848,
+   "to": 2990,
    "words": [
     {
      "w": "Asap",
-     "from": 2733,
-     "to": 2749
+     "from": 2848,
+     "to": 2862
     },
     {
      "w": "menipis...",
-     "from": 2749,
-     "to": 2765
+     "from": 2862,
+     "to": 2882
     },
     {
      "w": "Stapp",
-     "from": 2765,
-     "to": 2780
+     "from": 2882,
+     "to": 2905
     },
     {
      "w": "melepas",
-     "from": 2780,
-     "to": 2796
+     "from": 2905,
+     "to": 2931
     },
     {
      "w": "sabuk",
-     "from": 2796,
-     "to": 2812
+     "from": 2931,
+     "to": 2945
     },
     {
      "w": "dan",
-     "from": 2812,
-     "to": 2828
+     "from": 2945,
+     "to": 2951
     },
     {
      "w": "melompat",
-     "from": 2828,
-     "to": 2843
+     "from": 2951,
+     "to": 2968
     },
     {
      "w": "turun",
-     "from": 2843,
-     "to": 2859
+     "from": 2968,
+     "to": 2977
     },
     {
      "w": "sendiri!",
-     "from": 2859,
-     "to": 2875
+     "from": 2977,
+     "to": 2988
     }
    ]
   },
@@ -1125,43 +1125,43 @@
    "idx": 1,
    "voice": "dodi",
    "text": "Ia dinobatkan sebagai Manusia Tercepat di Bumi!",
-   "from": 2877,
-   "to": 2987,
+   "from": 2991,
+   "to": 3093,
    "words": [
     {
      "w": "Ia",
-     "from": 2877,
-     "to": 2893
+     "from": 2991,
+     "to": 2998
     },
     {
      "w": "dinobatkan",
-     "from": 2893,
-     "to": 2909
+     "from": 2998,
+     "to": 3019
     },
     {
      "w": "sebagai",
-     "from": 2909,
-     "to": 2924
+     "from": 3019,
+     "to": 3029
     },
     {
      "w": "Manusia",
-     "from": 2924,
-     "to": 2940
+     "from": 3029,
+     "to": 3051
     },
     {
      "w": "Tercepat",
-     "from": 2940,
-     "to": 2956
+     "from": 3051,
+     "to": 3069
     },
     {
      "w": "di",
-     "from": 2956,
-     "to": 2972
+     "from": 3069,
+     "to": 3074
     },
     {
      "w": "Bumi!",
-     "from": 2972,
-     "to": 2987
+     "from": 3074,
+     "to": 3090
     }
    ]
   },
@@ -1170,58 +1170,58 @@
    "idx": 0,
    "voice": "dodi",
    "text": "Dari eksperimen nekat inilah lahir aturan wajib sabuk pengaman mobil!",
-   "from": 2995,
-   "to": 3152,
+   "from": 3097,
+   "to": 3257,
    "words": [
     {
      "w": "Dari",
-     "from": 2995,
-     "to": 3010
+     "from": 3097,
+     "to": 3109
     },
     {
      "w": "eksperimen",
-     "from": 3010,
-     "to": 3026
+     "from": 3109,
+     "to": 3131
     },
     {
      "w": "nekat",
-     "from": 3026,
-     "to": 3041
+     "from": 3131,
+     "to": 3152
     },
     {
      "w": "inilah",
-     "from": 3041,
-     "to": 3058
+     "from": 3152,
+     "to": 3163
     },
     {
      "w": "lahir",
-     "from": 3058,
-     "to": 3073
+     "from": 3163,
+     "to": 3175
     },
     {
      "w": "aturan",
-     "from": 3073,
-     "to": 3089
+     "from": 3175,
+     "to": 3188
     },
     {
      "w": "wajib",
-     "from": 3089,
-     "to": 3104
+     "from": 3188,
+     "to": 3207
     },
     {
      "w": "sabuk",
-     "from": 3104,
-     "to": 3121
+     "from": 3207,
+     "to": 3224
     },
     {
      "w": "pengaman",
-     "from": 3121,
-     "to": 3136
+     "from": 3224,
+     "to": 3240
     },
     {
      "w": "mobil!",
-     "from": 3136,
-     "to": 3152
+     "from": 3240,
+     "to": 3254
     }
    ]
   },
@@ -1230,53 +1230,53 @@
    "idx": 1,
    "voice": "dodi",
    "text": "Sekarang si insinyur penolak malah pakai tiga sabuk sekaligus!",
-   "from": 3176,
-   "to": 3317,
+   "from": 3275,
+   "to": 3441,
    "words": [
     {
      "w": "Sekarang",
-     "from": 3176,
-     "to": 3191
+     "from": 3275,
+     "to": 3301
     },
     {
      "w": "si",
-     "from": 3191,
-     "to": 3207
+     "from": 3301,
+     "to": 3305
     },
     {
      "w": "insinyur",
-     "from": 3207,
-     "to": 3223
+     "from": 3305,
+     "to": 3323
     },
     {
      "w": "penolak",
-     "from": 3223,
-     "to": 3239
+     "from": 3323,
+     "to": 3342
     },
     {
      "w": "malah",
-     "from": 3239,
-     "to": 3254
+     "from": 3342,
+     "to": 3368
     },
     {
      "w": "pakai",
-     "from": 3254,
-     "to": 3270
+     "from": 3368,
+     "to": 3382
     },
     {
      "w": "tiga",
-     "from": 3270,
-     "to": 3286
+     "from": 3382,
+     "to": 3399
     },
     {
      "w": "sabuk",
-     "from": 3286,
-     "to": 3302
+     "from": 3399,
+     "to": 3414
     },
     {
      "w": "sekaligus!",
-     "from": 3302,
-     "to": 3317
+     "from": 3414,
+     "to": 3437
     }
    ]
   }
