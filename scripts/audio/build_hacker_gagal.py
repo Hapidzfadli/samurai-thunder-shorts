@@ -158,12 +158,11 @@ def mix_full(placed, TOTAL, speed, total_frames, sc_f):
         t = tf(f)
         E.put(sfx, kit("bip", f=220), t, 0.40, (-0.3, 0.3)[k % 2])
         E.put(sfx, kit("pukul"), t + 0.02, 0.22, 0.0)
-    # mengetik cepat: rentetan tik di jendela mengetik
-    for a, b in EV["typing"]:
-        t = tf(a)
-        n = max(2, int((tf(b) - t) / 0.09))
-        for j in range(n):
-            E.put(sfx, kit("tik", f=1900 + 500 * ((j * 7) % 5)), t + j * 0.09, 0.20, -0.1 + 0.2 * ((j * 3) % 2))
+    # mengetik: satu "tik" per karakter yang muncul di layar; enter = klik; ditolak = bip merah + pukulan
+    for j, f in enumerate(EV["keys"]):
+        E.put(sfx, kit("tik", f=1700 + 500 * ((j * 7) % 5)), tf(f), 0.22, -0.15 + 0.3 * ((j * 3) % 2))
+    for f in EV["enters"]:
+        E.put(sfx, kit("bip", f=900), tf(f), 0.28, 0.0)
     # beat penting
     for f in EV["wa"]:
         E.put(sfx, kit("pop"), tf(f), 0.5, 0.4)

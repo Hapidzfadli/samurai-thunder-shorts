@@ -11,6 +11,7 @@ import { drawClock } from "../../style/textures";
 import { drawCalendar, drawPhoto } from "../../style/textures";
 import { LIST_A, LIST_B, LIST_C, LIST_D, SEBAR_A_CRUSHED, SEBAR_B_RUMPUT, SEBAR_C_TAMAN } from "./kit";
 import type { Item } from "./kit";
+import type { LoginInfo } from "./layar";
 import { AntenaWajan, CupMi, GerobakBakso, Jemuran, KabelSemrawut, KalengEnergi, Kucing, KursiRotan, MonitorHacker, NeonHack, PapanTulis, PiringAyam, RakServer, Router, SarungTinju, StickyNotes } from "./props";
 
 /** ubah daftar Item (skala di indeks 5) menjadi item SebarKit dengan variasi skala ±10% */
@@ -27,7 +28,7 @@ const Poster: React.FC<{ p: Vec3; r?: Vec3; w?: number; h?: number; txt: string;
   <Tex w={w} h={h} k={k} px={384} p={p} r={r} o={false} draw={label(txt, bg, fg, "900 62px Impact, sans-serif", fg)} />
 );
 
-export type LayarState = { mode: "denied" | "terminal" | "wifi" | "langganan" | "buffering"; n: number };
+export type LayarState = { mode: "denied" | "terminal" | "wifi" | "langganan" | "buffering" | "login"; n: number; login?: LoginInfo };
 
 /* ---------------- A: KAMAR HACKER ---------------- */
 export const KamarHacker: React.FC<{ f: number; layar?: LayarState; padam?: boolean }> = ({ f, layar = { mode: "denied", n: 47 }, padam = false }) => (
@@ -52,7 +53,7 @@ export const KamarHacker: React.FC<{ f: number; layar?: LayarState; padam?: bool
     <Box s={[20, 0.12, 0.12]} c="#c04bff" p={[0, 6.9, -7.2]} o={false} />
     {/* layar cermin besar + dua monitor + dekor dinding */}
     <Box s={[5.6, 3.6, 0.2]} c="#14121c" p={[0, 3.55, -7.2]} o={false} />
-    <MonitorHacker p={[0, 0.2, -7.0]} s={3.5} layar={layar.mode} n={layar.n} seed={4} />
+    <MonitorHacker p={[0, 0.2, -7.0]} s={3.5} layar={layar.mode} n={layar.n} login={layar.login} seed={4} />
     {padam && <Box s={[5.0, 3.05, 0.04]} c="#040308" p={[0, 3.525, -6.74]} o={false} />}
     <MonitorHacker p={[-1.6, 0.91, -0.55]} r={[0, 0.5, 0]} s={0.78} layar="terminal" seed={2 + (Math.floor(f / 9) % 5)} />
     <MonitorHacker p={[1.6, 0.91, -0.55]} r={[0, -0.5, 0]} s={0.78} layar="terminal" seed={9 + (Math.floor(f / 11) % 5)} />

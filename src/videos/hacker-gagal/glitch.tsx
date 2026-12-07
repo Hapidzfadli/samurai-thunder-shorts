@@ -46,12 +46,12 @@ const CHAT: [number, string, boolean][] = [
 export const WaPanel: React.FC<{ t: number }> = ({ t }) => {
   if (t < 0) return null;
   return (
-    <div style={{ position: "absolute", top: 560, right: 36, width: 500, fontFamily: F, filter: "drop-shadow(0 8px 18px rgba(0,0,0,0.5))", transform: `translateY(${Math.max(0, 1 - t / 8) * -40}px)`, opacity: Math.min(1, t / 6) }}>
-      <div style={{ background: "#1f6f5c", color: "#fff", fontWeight: 800, fontSize: 30, padding: "12px 18px", borderRadius: "18px 18px 0 0" }}>Grup Keluarga Besar</div>
+    <div style={{ position: "absolute", top: 1010, right: 28, width: 400, fontFamily: F, filter: "drop-shadow(0 8px 18px rgba(0,0,0,0.5))", transform: `translateY(${Math.max(0, 1 - t / 8) * -40}px)`, opacity: Math.min(1, t / 6) }}>
+      <div style={{ background: "#1f6f5c", color: "#fff", fontWeight: 800, fontSize: 26, padding: "10px 16px", borderRadius: "18px 18px 0 0" }}>Grup Keluarga Besar</div>
       <div style={{ background: "#e9e2d4", padding: 14, borderRadius: "0 0 18px 18px", display: "flex", flexDirection: "column", gap: 10 }}>
         {CHAT.filter(([a]) => t >= a).map(([a, txt, me], i) => {
           const k = Math.min(1, (t - a) / 6);
-          return <div key={i} style={{ alignSelf: me ? "flex-end" : "flex-start", maxWidth: 400, padding: "10px 16px", borderRadius: 16, background: me ? "#cdeea8" : "#fff", color: "#222", fontSize: 28, fontWeight: 600, transform: `scale(${0.7 + 0.3 * k})`, opacity: k }}>{txt}</div>;
+          return <div key={i} style={{ alignSelf: me ? "flex-end" : "flex-start", maxWidth: 400, padding: "10px 16px", borderRadius: 16, background: me ? "#cdeea8" : "#fff", color: "#222", fontSize: 23, fontWeight: 600, transform: `scale(${0.7 + 0.3 * k})`, opacity: k }}>{txt}</div>;
         })}
       </div>
     </div>

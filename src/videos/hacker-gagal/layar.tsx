@@ -78,3 +78,52 @@ export const drawBuffering = (pct: number): Draw => (c, w, h) => {
   c.fillText(`${pct}%`, w / 2, h * 0.42);
   c.font = `600 ${Math.round(h * 0.07)}px Inter, sans-serif`; c.fillStyle = "#9aa0b8"; c.fillText("memuat… sangat lambat", w / 2, h * 0.8);
 };
+
+
+/** Layar login wifi: password terketik per karakter → "memeriksa…" → ACCESS DENIED (dipakai pada semua percobaan) */
+export type LoginPhase = "ketik" | "cek" | "denied" | "unduh" | "langganan" | "wa" | "wifi";
+export type LoginInfo = { typed: string; phase: LoginPhase; n: number; p?: number; cur?: boolean };
+export const drawLogin = (o: LoginInfo): Draw => (c, w, h) => {
+  if (o.phase === "wifi") return drawWifi(c, w, h);
+  if (o.phase === "langganan") return drawLangganan(c, w, h);
+  if (o.phase === "denied") {
+    drawDenied(o.n)(c, w, h);
+    if (o.typed) {
+      c.fillStyle = "rgba(0,0,0,0.45)"; c.fillRect(w * 0.12, h * 0.835, w * 0.76, h * 0.12);
+      c.font = `700 ${Math.round(h * 0.075)}px monospace`; c.fillStyle = "#ffb0b0"; c.textAlign = "center"; c.textBaseline = "middle";
+      c.fillText(`"${o.typed}"  ✗`, w / 2, h * 0.895);
+    }
+    return;
+  }
+  c.fillStyle = "#0a1020"; c.fillRect(0, 0, w, h);
+  c.fillStyle = "#18233f"; c.fillRect(0, 0, w, h * 0.17);
+  c.fillStyle = "#9ec8ff"; c.font = `800 ${Math.round(h * 0.085)}px Inter, sans-serif`; c.textAlign = "left"; c.textBaseline = "middle";
+  c.fillText("WIFI_BU_TINI", w * 0.05, h * 0.085);
+  c.fillStyle = "#ffcf5a"; c.fillRect(w * 0.88, h * 0.075, w * 0.04, h * 0.055); c.strokeStyle = "#ffcf5a"; c.lineWidth = 5; c.beginPath(); c.arc(w * 0.9, h * 0.075, w * 0.016, Math.PI, 0); c.stroke();
+  if (o.phase === "unduh") {
+    c.fillStyle = "#e8ecff"; c.font = `800 ${Math.round(h * 0.075)}px Inter, sans-serif`; c.textAlign = "center";
+    c.fillText("Mengunduh HackerPro 3000…", w / 2, h * 0.38);
+    c.fillStyle = "#26304f"; c.fillRect(w * 0.1, h * 0.52, w * 0.8, h * 0.14);
+    c.fillStyle = "#5fe38a"; c.fillRect(w * 0.1, h * 0.52, w * 0.8 * (o.p ?? 0), h * 0.14);
+    c.fillStyle = "#fff"; c.font = `900 ${Math.round(h * 0.1)}px monospace`; c.fillText(`${Math.round((o.p ?? 0) * 100)}%`, w / 2, h * 0.82);
+    scan(c, w, h, 0.1); return;
+  }
+  if (o.phase === "wa") {
+    c.fillStyle = "#1f6f5c"; c.fillRect(w * 0.06, h * 0.26, w * 0.88, h * 0.1);
+    c.fillStyle = "#fff"; c.font = `800 ${Math.round(h * 0.065)}px Inter, sans-serif`; c.textAlign = "left"; c.fillText("Grup Keluarga Besar", w * 0.09, h * 0.31);
+    c.fillStyle = "#cdeea8"; c.fillRect(w * 0.3, h * 0.42, w * 0.64, h * 0.17);
+    c.fillStyle = "#222"; c.font = `800 ${Math.round(h * 0.09)}px monospace`; c.textAlign = "center"; c.fillText(o.typed, w * 0.62, h * 0.505);
+    c.fillStyle = "#7dff9a"; c.font = `800 ${Math.round(h * 0.065)}px Inter, sans-serif`; c.fillText("✓✓ terkirim ke SEMUA anggota grup", w / 2, h * 0.8);
+    scan(c, w, h, 0.08); return;
+  }
+  c.fillStyle = "#c8d4f0"; c.font = `700 ${Math.round(h * 0.075)}px Inter, sans-serif`; c.textAlign = "left";
+  c.fillText("Masukkan password:", w * 0.06, h * 0.33);
+  c.fillStyle = "#050914"; c.fillRect(w * 0.06, h * 0.42, w * 0.88, h * 0.22);
+  c.strokeStyle = o.phase === "cek" ? "#ffd250" : "#6aa8ff"; c.lineWidth = 6; c.strokeRect(w * 0.06, h * 0.42, w * 0.88, h * 0.22);
+  c.fillStyle = "#7dffb0"; c.font = `900 ${Math.round(h * 0.14)}px monospace`; c.textBaseline = "middle";
+  c.fillText(o.typed + (o.cur && o.phase === "ketik" ? "_" : ""), w * 0.09, h * 0.535);
+  c.textAlign = "center"; c.font = `700 ${Math.round(h * 0.065)}px Inter, sans-serif`;
+  if (o.phase === "cek") { c.fillStyle = "#ffd250"; c.fillText("memeriksa…", w / 2, h * 0.8); }
+  else { c.fillStyle = "#6f7ea8"; c.fillText("tekan ENTER untuk masuk", w / 2, h * 0.8); }
+  scan(c, w, h, 0.1);
+};

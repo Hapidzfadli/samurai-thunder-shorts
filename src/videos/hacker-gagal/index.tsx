@@ -4,7 +4,7 @@ import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame } from "remo
 import { Watermark, WordSubtitle, buildWordTrack } from "../../engine";
 import type { TimingWord } from "../../engine";
 import { SHOTS_HACKER } from "./latar";
-import { KompleksHacker, HG_FPS, HG_FRAMES, hgAt, nAt, deniedSince, FULL_AT, WA_FROM, BERHASIL_AT, segAt } from "./world";
+import { KompleksHacker, HG_FPS, HG_FRAMES, hgAt, nAt, deniedSince, FULL_AT, WA_FROM, BERHASIL_AT, segAt, ATT, UNDUH_FROM, LANGGANAN_FROM, JATUH_AT, BLACKOUT_AT } from "./world";
 import { GlitchWrap, HudGagal, StempelDenied, WaPanel, BerhasilNol } from "./glitch";
 import timing from "./data/timing.json";
 
@@ -50,7 +50,7 @@ export const HackerGagal: React.FC<{ withAudio?: boolean; clean?: boolean }> = (
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       {withAudio && <Audio src={staticFile("audio/hacker_gagal_master.mp3")} />}
-      <GlitchWrap t={ds} amp={FULL_AT.some((d) => f >= d && f < d + 7) ? 1.5 : 0.7}><KompleksHacker /></GlitchWrap>
+      <GlitchWrap t={FULL_AT.some((d) => f >= d && f < d + 7) ? ds : ds >= 0 && ds < 2 ? ds : -1} amp={FULL_AT.some((d) => f >= d && f < d + 7) ? 1.3 : 0.35}><KompleksHacker /></GlitchWrap>
       <Watermark />
       {!clean && <Overlay />}
       {!clean && <Subtitel />}
@@ -59,12 +59,17 @@ export const HackerGagal: React.FC<{ withAudio?: boolean; clean?: boolean }> = (
   );
 };
 
+const A = (n: number) => ATT.find((x) => x.n === n)!;
+const mid = (n: number) => { const x = A(n); return x.keys[Math.floor(x.keys.length / 2)] ?? x.enter; };
 export const HG_PICKS: number[] = [
   0, 40, hgAt("s01_hook", 0.8),
-  hgAt("s02_konflik", 0.1), hgAt("s02_konflik", 0.45), hgAt("s02_konflik", 0.85),
-  hgAt("s03_eskalasi", 0.12), hgAt("s03_eskalasi", 0.3), hgAt("s03_eskalasi", 0.5), hgAt("s03_eskalasi", 0.7), hgAt("s03_eskalasi", 0.92),
+  hgAt("s02_konflik", 0.1), A(1).keys[1] + 4, A(1).keys[5] + 4,
+  A(1).enter + 14, A(1).den + 10, mid(4), A(4).den + 3, mid(7), A(7).den + 4,
+  mid(15), A(20).keys[3], A(20).enter + 20, A(20).den + 8, mid(25), UNDUH_FROM + 50,
+  LANGGANAN_FROM + 30, A(30).den + 10, mid(35), BLACKOUT_AT + 20,
   hgAt("s04_analogi", 0.3), hgAt("s04_analogi", 0.8),
-  hgAt("s05_klimaks", 0.12), hgAt("s05_klimaks", 0.35), hgAt("s05_klimaks", 0.55), hgAt("s05_klimaks", 0.75), hgAt("s05_klimaks", 0.96),
+  mid(43), A(47).keys[3], A(47).den + 6, JATUH_AT + 20,
+  hgAt("s05_klimaks", 0.4) + 200, hgAt("s05_klimaks", 0.9),
 ];
 
 export const PratinjauHacker: React.FC = () => {

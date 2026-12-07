@@ -7,7 +7,8 @@ import React, { useMemo } from "react";
 import * as THREE from "three";
 import { G, P, RBox as Box, Tex, label, Berulang } from "../../engine";
 import type { Vec3 } from "../../engine";
-import { drawBuffering, drawDenied, drawLangganan, drawTerminal, drawWifi } from "./layar";
+import { drawBuffering, drawDenied, drawLangganan, drawLogin, drawTerminal, drawWifi } from "./layar";
+import type { LoginInfo } from "./layar";
 
 type PR = { p?: Vec3; r?: Vec3; s?: number };
 const W: React.FC<PR & { children: React.ReactNode }> = ({ p = [0, 0, 0], r = [0, 0, 0], s = 1, children }) => (
@@ -163,13 +164,13 @@ export const PiringAyam: React.FC<PR> = (pr) => (
 );
 
 /** Monitor hacker (prosedural): layar bertekstur kanvas — `layar` memilih isi */
-export const MonitorHacker: React.FC<PR & { layar?: "denied" | "terminal" | "wifi" | "langganan" | "buffering"; n?: number; seed?: number }> = ({ layar = "terminal", n = 0, seed = 1, ...pr }) => {
-  const draw = layar === "denied" ? drawDenied(n) : layar === "wifi" ? drawWifi : layar === "langganan" ? drawLangganan : layar === "buffering" ? drawBuffering(n) : drawTerminal(seed);
-  const key = `mon-${layar}-${n}-${seed}`;
+export const MonitorHacker: React.FC<PR & { layar?: "denied" | "terminal" | "wifi" | "langganan" | "buffering" | "login"; n?: number; seed?: number; login?: LoginInfo }> = ({ layar = "terminal", n = 0, seed = 1, login, ...pr }) => {
+  const draw = layar === "login" && login ? drawLogin(login) : layar === "denied" ? drawDenied(n) : layar === "wifi" ? drawWifi : layar === "langganan" ? drawLangganan : layar === "buffering" ? drawBuffering(n) : drawTerminal(seed);
+  const key = layar === "login" && login ? `mon-login-${login.phase}-${login.typed}-${login.n}-${Math.round((login.p ?? 0) * 50)}-${login.cur ? 1 : 0}` : `mon-${layar}-${n}-${seed}`;
   return (
     <W {...pr}>
       <Box s={[1.5, 0.95, 0.1]} c="#1a1c26" p={[0, 0.95, 0]} />
-      <Tex w={1.4} h={0.85} k={key} px={512} basic o={false} p={[0, 0.95, 0.06]} draw={draw} />
+      <Tex w={1.4} h={0.85} k={key} px={layar === "login" ? 768 : 512} basic o={false} p={[0, 0.95, 0.06]} draw={draw} />
       <Box s={[0.16, 0.4, 0.14]} c="#2a2d3a" p={[0, 0.3, -0.04]} o={false} />
       <Box s={[0.7, 0.05, 0.4]} c="#2a2d3a" p={[0, 0.03, 0]} o={false} />
     </W>

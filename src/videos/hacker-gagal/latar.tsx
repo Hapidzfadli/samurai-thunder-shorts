@@ -120,16 +120,16 @@ const rel = (c: Cam, d: number, x: number, y: number): Vec3 => {
 };
 const FGK = (n: string, d: number, x: number, y: number, sc: number, ry = 0) => (c: Cam) => <KitProp name={n} p={rel(c, d, x, y)} r={[0, ry, 0]} s={sc} noShadow />;
 
-type Tk = { talk: number };
-const sDim = (f: number, o: { polos?: boolean; mood: Mood; stance?: Stance; gest?: Gesture[]; type?: boolean; hits?: Hit[]; seed?: number }): RetroParams => {
+type Tk = { talk: number; typing?: { from: number; to: number }[]; moods?: [number, Mood][]; gest?: Gesture[]; hits?: Hit[] };
+const sDim = (f: number, o: { polos?: boolean; mood?: Mood; moods?: [number, Mood][]; stance?: Stance; gest?: Gesture[]; type?: boolean; windows?: { from: number; to: number }[]; hits?: Hit[]; seed?: number }): RetroParams => {
   const sd = o.seed ?? 2;
   return {
     ...(o.polos ? DIMAS_POLOS : DIMAS),
-    ...bodyAt(f, { stances: [[0, o.stance ?? (o.type ? "duduk" : "tegang")]], gestures: o.gest, typing: o.type ? [{ from: 0, to: 1e6, rate: 7 }] : undefined, seed: sd }),
-    ...faceAt(f, { moods: [[0, o.mood]], hits: o.hits, seed: sd + 1 }),
+    ...bodyAt(f, { stances: [[0, o.stance ?? (o.type ? "duduk" : "tegang")]], gestures: o.gest, typing: o.type ? (o.windows ?? [{ from: 0, to: 1e6 }]).map((w) => ({ ...w, rate: 8 })) : undefined, seed: sd }),
+    ...faceAt(f, { moods: o.moods ?? [[0, o.mood ?? "datar"]], hits: o.hits, seed: sd + 1 }),
   } as RetroParams;
 };
-const dimasD = (f: number, mood: Mood = "marah"): RetroParams => sDim(f, { mood, type: true, hits: [[40, "shake", 1], [150, "nod", 1]] });
+const dimasD = (f: number, mood: Mood = "marah", x?: Tk): RetroParams => sDim(f, { mood, moods: x?.moods, type: true, windows: x?.typing, gest: x?.gest, hits: x?.hits ?? [[40, "shake", 1], [150, "nod", 1]] });
 const ketik = (f: number): RetroParams => sDim(f, { mood: "marah", type: true, hits: [[30, "shake", 1]] });
 const panjat = (f: number): RetroParams => sDim(f, { polos: true, mood: "kaget", stance: "tegak", gest: [[10, "panjat", 1]] });
 const pegang = (f: number): RetroParams => sDim(f, { polos: true, mood: "nyengir", stance: "tegak", gest: [[10, "pegang", 1]] });
@@ -142,7 +142,7 @@ const TB = (f: number): RetroParams => ({ ...TUKANG_BAKSO, ...bodyAt(f, { stance
 const R = (p: RetroParams, pos: Vec3, set: SetId, h = 2.2, st = 0, shadow = true) => (
   <>{shadow && <BayangKontak at={[pos[0], 0, pos[2]]} w={h * 0.62} opacity={0.62} />}<RetroCard p={p} position={pos} height={h} card={cardFor(set, st)} /></>
 );
-const kamarD = (f: number, st = 0) => R(dimasD(f, st === 1 ? "kaget" : "marah"), [0, 0.15, -1.15], "kamar", 2.2, st, false);
+const kamarD = (f: number, st = 0, x?: Tk) => R(dimasD(f, st === 1 ? "kaget" : "marah", x), [0, 0.15, -1.15], "kamar", 2.2, st, false);
 const F = "kenney/furniture-kit/", NA = "kenney/nature-kit/", FO = "kenney/food-kit/";
 
 const SHOTS: Shot[] = [
@@ -174,6 +174,9 @@ const SHOTS: Shot[] = [
   { set: "tengah", name: "Tengah 3 · Dimas menyerah di meja", why: "push-in pelan, jeda bermakna pada ekspresi datar", cam: { pos: [4.6, 2.2, 6.4], look: [3.5, 1.2, 1.5], fov: 36, roll: 0 }, mv: { dp: [-0.2, -0.1, -0.9], df: -2 }, range: 7, blur: 1.8, look: { kind: "mid", exposure: 0.97 }, node: (f, x) => R(menyerah(f), [3.3, 0.05, 2.0], "tengah", 2.2) },
   { set: "tengah", name: "Tengah 4 · sofa + kucing + TV", why: "tracking ke kiri: kenyamanan rumah Bu Tini", cam: { pos: [-4.8, 2.1, 3.8], look: [-1.2, 1.3, -5], fov: 46, roll: 0 }, mv: { dp: [1.2, 0, 0.2], dl: [0.3, 0, 0] }, range: 12, blur: 1.4, look: { kind: "mid" }, node: (f, x) => R(tini(f, x), [-3.0, 0.05, -1.0], "tengah", 2.1) },
   { set: "tengah", name: "Tengah 5 · Bu Tini close-up senyum", why: "punchline: senyum hangat; push-in terakhir", cam: { pos: [-0.4, 1.5, 1.9], look: [-1.0, 1.45, -1.0], fov: 30, roll: 0 }, mv: { dp: [0.1, 0, -0.5] }, range: 3.6, blur: 2.8, look: { kind: "macro" }, node: (f, x) => R(tini(f, x), [-1.0, 0.05, -1.2], "tengah", 2.1, 0, false) },
+  /* ---- SHOT LOGIN (layar + Dimas sekaligus, dipakai semua percobaan) ---- */
+  { set: "kamar", name: "Login A · Dimas mengetik, layar di belakangnya", why: "frontal: password terketik di layar, Dimas mengetik, lalu DITOLAK", cam: { pos: [0.2, 1.95, 5.2], look: [0, 2.45, -2.5], fov: 38, roll: 0 }, mv: { dp: [0, 0.05, -0.6] }, range: 16, blur: 1.4, look: { kind: "mid", bloom: 0.9 }, node: (f, x) => kamarD(f, 0, x) },
+  { set: "kamar", name: "Login B · sudut 3/4 untuk montase percobaan", why: "3/4 dari kiri: percobaan beruntun tetap terbaca di layar", cam: { pos: [-3.4, 1.9, 4.9], look: [0.3, 2.3, -3], fov: 40, roll: 0 }, mv: { dp: [1.4, 0.05, -0.4] }, range: 16, blur: 1.4, look: { kind: "mid", bloom: 0.9 }, node: (f, x) => kamarD(f, 0, x) },
 ];
 export const LATAR_HACKER_PICKS = SHOTS.length;
 export const SHOTS_HACKER = SHOTS;
