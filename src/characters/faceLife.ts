@@ -109,3 +109,16 @@ export const faceAt = (f: number, o: FaceOpts): Partial<RetroParams> => {
     squash: ht.squash,
   };
 };
+
+export type Wd = { w: string; s: number; e: number }; // kata + awal/akhir (detik, relatif awal klip suara)
+/** Lip-sync dari timestamp kata (Whisper): mulut membuka-menutup per suku kata, menutup di antara kata. */
+export const lipSync = (t: number, words: Wd[]): number => {
+  if (!words.length) return 0;
+  const w = words.find((x) => t >= x.s - 0.02 && t <= x.e + 0.02);
+  if (!w) return t > words[0].s - 0.05 && t < words[words.length - 1].e + 0.12 ? 0.04 : 0;
+  const syl = Math.max(1, Math.round(w.w.length / 3.3));
+  const u = Math.max(0, Math.min(1, (t - w.s) / Math.max(0.05, w.e - w.s)));
+  const env = Math.pow(Math.sin(Math.PI * u), 0.6);
+  const osc = 0.5 + 0.5 * Math.abs(Math.sin(Math.PI * u * syl));
+  return Math.min(1, 0.15 + 0.85 * env * osc);
+};
