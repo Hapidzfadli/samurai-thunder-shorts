@@ -1,0 +1,635 @@
+{
+ "rel/rail": {
+  "judul": "Rail",
+  "pembuat": "Free poly",
+  "lisensi": "cc_zero",
+  "id": "448cb1f1-2243-4faf-9bcf-c9de724494a3",
+  "score": 1000.0,
+  "kategori": "rel",
+  "tris": 15000,
+  "dim": [
+   1.4,
+   0.16,
+   1.52
+  ],
+  "kb": 1592,
+  "ukuran_asli": null,
+  "skala": 1.0
+ },
+ "tekstur/asphalt-road": {
+  "judul": "Asphalt Road",
+  "pembuat": "PBRPX ",
+  "lisensi": "cc_zero",
+  "id": "ed421fb2-d83d-4ba4-9c03-5e37f1b1a13c",
+  "score": 500.0,
+  "kategori": "tekstur",
+  "maps": {
+   "albedo": "albedo.jpg",
+   "disp": "disp.jpg",
+   "normal": "normal.jpg",
+   "rough": "rough.jpg"
+  },
+  "px": 1024
+ },
+ "tekstur/grass-lawn": {
+  "judul": "Grass Lawn",
+  "pembuat": "PBRPX ",
+  "lisensi": "cc_zero",
+  "id": "2097a1c6-c8d8-4e5c-95cf-6030473391f0",
+  "score": 500.0,
+  "kategori": "tekstur",
+  "maps": {
+   "albedo": "albedo.jpg",
+   "disp": "disp.jpg",
+   "normal": "normal.jpg",
+   "rough": "rough.jpg"
+  },
+  "px": 1024
+ },
+ "tekstur/brick-wall-08": {
+  "judul": "Brick Wall 08",
+  "pembuat": "Poly Haven ",
+  "lisensi": "cc_zero",
+  "id": "222f4856-803e-40c2-8e56-29b0e32125a4",
+  "score": 500.0,
+  "kategori": "tekstur",
+  "maps": {
+   "albedo": "albedo.jpg",
+   "disp": "disp.jpg",
+   "normal": "normal.jpg",
+   "rough": "rough.jpg"
+  },
+  "px": 1024
+ },
+ "tekstur/red-brick-03": {
+  "judul": "Red Brick 03",
+  "pembuat": "Poly Haven ",
+  "lisensi": "cc_zero",
+  "id": "65b46d2e-2953-47d0-91b1-67a397f926e9",
+  "score": 500.0,
+  "kategori": "tekstur",
+  "maps": {
+   "albedo": "albedo.jpg",
+   "disp": "disp.jpg",
+   "normal": "normal.jpg",
+   "rough": "rough.jpg"
+  },
+  "px": 1024
+ },
+ "tekstur/herringbone-brick-03": {
+  "judul": "Herringbone Brick 03",
+  "pembuat": "Poly Haven ",
+  "lisensi": "cc_zero",
+  "id": "36e74d10-61c2-4ba4-9ca8-013bf1a91502",
+  "score": 500.0,
+  "kategori": "tekstur",
+  "maps": {
+   "albedo": "albedo.jpg",
+   "disp": "disp.jpg",
+   "normal": "normal.jpg",
+   "rough": "rough.jpg"
+  },
+  "px": 1024
+ },
+ "tekstur/gravel-floor-03": {
+  "judul": "Gravel Floor 03",
+  "pembuat": "Poly Haven ",
+  "lisensi": "cc_zero",
+  "id": "3f48dfc4-1b2a-4438-970e-ad062aa78b2d",
+  "score": 500.0,
+  "kategori": "tekstur",
+  "maps": {
+   "albedo": "albedo.jpg",
+   "disp": "disp.jpg",
+   "normal": "normal.jpg",
+   "rough": "rough.jpg"
+  },
+  "px": 1024
+ },
+ "tekstur/park-sand": {
+  "judul": "Park Sand",
+  "pembuat": "Poly Haven ",
+  "lisensi": "cc_zero",
+  "id": "b293a125-02e3-4af7-aa59-9a4934bc3db0",
+  "score": 500.0,
+  "kategori": "tekstur",
+  "maps": {
+   "albedo": "albedo.jpg",
+   "disp": "disp.jpg",
+   "normal": "normal.jpg",
+   "rough": "rough.jpg"
+  },
+  "px": 1024
+ },
+ "tekstur/gravelly-sand": {
+  "judul": "Gravelly Sand",
+  "pembuat": "Poly Haven ",
+  "lisensi": "cc_zero",
+  "id": "a212c657-9487-4fb0-b7bc-24c3798e4405",
+  "score": 500.0,
+  "kategori": "tekstur",
+  "maps": {
+   "albedo": "albedo.jpg",
+   "disp": "disp.jpg",
+   "normal": "normal.jpg",
+   "rough": "rough.jpg"
+  },
+  "px": 1024
+ },
+ "langit/pink-sky": {
+  "judul": "Pink sky",
+  "pembuat": "Free poly",
+  "lisensi": "cc_zero",
+  "id": "27eb45c2-ea5a-4fe0-a544-607365ef3511",
+  "score": 1000.0,
+  "kategori": "langit",
+  "px": [
+   2048,
+   1024
+  ],
+  "kb": 209
+ },
+ "langit/snow-field-clear-sky": {
+  "judul": "Snow Field Clear Sky",
+  "pembuat": "Nandu M",
+  "lisensi": "cc_zero",
+  "id": "8e6d9079-e91f-4236-9ecc-29c00f813633",
+  "score": 1000.0,
+  "kategori": "langit",
+  "px": [
+   2048,
+   1024
+  ],
+  "kb": 224
+ },
+ "langit/warm-yellow-sky": {
+  "judul": "Warm yellow sky",
+  "pembuat": "Free poly",
+  "lisensi": "cc_zero",
+  "id": "310cba8c-7d5c-4f44-b6fc-51fc624e37a9",
+  "score": 1000.0,
+  "kategori": "langit",
+  "px": [
+   2048,
+   1024
+  ],
+  "kb": 177
+ },
+ "rel/jalur-lurus-10m": {
+  "judul": "Jalur rel lurus 10 m (gauge 1,435 m)",
+  "pembuat": "buatan sendiri (blender/common/rel_prosedural.py)",
+  "lisensi": "cc_zero",
+  "id": "-",
+  "score": 0,
+  "kategori": "rel",
+  "tris": 2604,
+  "dim": [
+   3.6,
+   0.66,
+   10.14
+  ],
+  "kb": 305,
+  "skala": 1.0
+ },
+ "rel/jalur-lengkung-r40": {
+  "judul": "Jalur rel belok 30° radius 40 m",
+  "pembuat": "buatan sendiri (blender/common/rel_prosedural.py)",
+  "lisensi": "cc_zero",
+  "id": "-",
+  "score": 0,
+  "kategori": "rel",
+  "tris": 2820,
+  "dim": [
+   8.73,
+   0.66,
+   21.03
+  ],
+  "kb": 330,
+  "skala": 1.0
+ },
+ "mobil/volkswagen-kombi-1973-hippie-version": {
+  "judul": "Volkswagen Kombi 1973 Hippie Version",
+  "pembuat": "Rodrigo Marini",
+  "lisensi": "royalty_free",
+  "id": "58fd7c01-c395-4bc2-943b-48dbc4a11498",
+  "score": 17062.5,
+  "kategori": "mobil",
+  "tris": 25742,
+  "dim": [
+   1.89,
+   1.9,
+   4.33
+  ],
+  "kb": 3300,
+  "ukuran_asli": 4.33,
+  "skala": 1.0
+ },
+ "mobil/ford-mustang-car-2015": {
+  "judul": "Ford Mustang Car 2015",
+  "pembuat": "AIR3D ",
+  "lisensi": "royalty_free",
+  "id": "45426156-d211-45e0-9dd9-4f92a2ca2f2c",
+  "score": 14400.0,
+  "kategori": "mobil",
+  "tris": 24996,
+  "dim": [
+   2.26,
+   1.51,
+   5.22
+  ],
+  "kb": 1301,
+  "ukuran_asli": 5.22,
+  "skala": 1.0
+ },
+ "bangunan/office-building": {
+  "judul": "Office Building",
+  "pembuat": "Abraham Ballesteros",
+  "lisensi": "royalty_free",
+  "id": "c06ce8f8-4969-4b37-b41f-1736cc6461c2",
+  "score": 11520.0,
+  "kategori": "bangunan",
+  "tris": 19996,
+  "dim": [
+   9.0,
+   27.18,
+   9.0
+  ],
+  "kb": 2500,
+  "ukuran_asli": 60.0,
+  "skala": 0.15
+ },
+ "bangunan/modern-one-storey-house": {
+  "judul": "Modern One Storey House",
+  "pembuat": "Blaž Mraz",
+  "lisensi": "royalty_free",
+  "id": "c1c4c22d-22b8-4cb6-951f-bcd45babae78",
+  "score": 1876.9230769230771,
+  "kategori": "bangunan",
+  "tris": 20979,
+  "dim": [
+   15.02,
+   3.1,
+   13.58
+  ],
+  "kb": 7086,
+  "ukuran_asli": 15.02,
+  "skala": 1.0
+ },
+ "bangunan/small-house": {
+  "judul": "Small House",
+  "pembuat": "Dal Roron",
+  "lisensi": "royalty_free",
+  "id": "141b8a53-a0f1-447c-9e9c-ea2ea3b77e29",
+  "score": 1600.0,
+  "kategori": "bangunan",
+  "tris": 21886,
+  "dim": [
+   11.04,
+   6.33,
+   10.43
+  ],
+  "kb": 3184,
+  "ukuran_asli": 11.04,
+  "skala": 1.0
+ },
+ "rel-kereta/lms-2f-fowler-dock-tank": {
+  "judul": "LMS 2F Fowler Dock Tank",
+  "pembuat": "RailMonster Inc",
+  "lisensi": "royalty_free",
+  "id": "87eccabf-1ad7-4b1e-a271-3e732ce7d72d",
+  "score": 17000.0,
+  "kategori": "rel-kereta",
+  "tris": 44999,
+  "dim": [
+   2.51,
+   3.62,
+   8.37
+  ],
+  "kb": 9400,
+  "ukuran_asli": 8.37,
+  "skala": 1.0
+ },
+ "rel-kereta/br-class-33-bb-blue": {
+  "judul": "BR Class 33 BB Blue",
+  "pembuat": "RailMonster Inc",
+  "lisensi": "royalty_free",
+  "id": "5b24b01d-2e04-4130-a8bb-e3a2fec2dd63",
+  "score": 6000.0,
+  "kategori": "rel-kereta",
+  "tris": 45000,
+  "dim": [
+   2.77,
+   3.92,
+   15.47
+  ],
+  "kb": 3704,
+  "ukuran_asli": 15.47,
+  "skala": 1.0
+ },
+ "jalan/split-rail-fence": {
+  "judul": "Split Rail Fence",
+  "pembuat": "Rick Van Dyk",
+  "lisensi": "royalty_free",
+  "id": "dca9bba9-5922-4ce7-896b-363169f1a437",
+  "score": 1400.0,
+  "kategori": "jalan",
+  "tris": 7999,
+  "dim": [
+   17.06,
+   1.55,
+   0.33
+  ],
+  "kb": 508,
+  "ukuran_asli": null,
+  "skala": 1.0
+ },
+ "jalan/stylish-bench": {
+  "judul": "Stylish bench",
+  "pembuat": "Dovydas Alytas",
+  "lisensi": "royalty_free",
+  "id": "7b945ebc-4ad9-4812-80a2-ed478802813d",
+  "score": 1200.0,
+  "kategori": "jalan",
+  "tris": 8000,
+  "dim": [
+   2.1,
+   1.2,
+   0.87
+  ],
+  "kb": 720,
+  "ukuran_asli": null,
+  "skala": 1.0
+ },
+ "jalan/street-lamp-02": {
+  "judul": "Street Lamp 02",
+  "pembuat": "Poly Haven ",
+  "lisensi": "cc_zero",
+  "id": "65b73d6d-1eee-41ab-9caf-d9861c9e18e7",
+  "score": 1000.0,
+  "kategori": "jalan",
+  "tris": 7999,
+  "dim": [
+   0.39,
+   0.81,
+   1.67
+  ],
+  "kb": 1034,
+  "ukuran_asli": null,
+  "skala": 1.0
+ },
+ "jalan/traffic-cone-orange": {
+  "judul": "Traffic Cone Orange",
+  "pembuat": "Iteration Unlimited ",
+  "lisensi": "royalty_free",
+  "id": "42bb09b9-4766-42d6-91b4-8f82fb4a622e",
+  "score": 1000.0,
+  "kategori": "jalan",
+  "tris": 1208,
+  "dim": [
+   0.45,
+   0.91,
+   0.45
+  ],
+  "kb": 294,
+  "ukuran_asli": null,
+  "skala": 1.0
+ },
+ "jalan/vintage-victorian-street-lamp-003": {
+  "judul": "Vintage Victorian Street Lamp 003",
+  "pembuat": "Davide Tirindelli",
+  "lisensi": "royalty_free",
+  "id": "4d5b0364-2f15-4c93-b3c4-010b28f2b8be",
+  "score": 966.7142857142857,
+  "kategori": "jalan",
+  "tris": 8000,
+  "dim": [
+   1.57,
+   3.57,
+   1.37
+  ],
+  "kb": 869,
+  "ukuran_asli": null,
+  "skala": 1.0
+ },
+ "alam/rocks": {
+  "judul": "Rocks",
+  "pembuat": "Patrik ",
+  "lisensi": "royalty_free",
+  "id": "11e7b11c-87ac-4aa0-b2da-aa3b00ced7ad",
+  "score": 2945.4545454545455,
+  "kategori": "alam",
+  "tris": 14995,
+  "dim": [
+   1.57,
+   0.41,
+   1.36
+  ],
+  "kb": 715,
+  "ukuran_asli": null,
+  "skala": 1.0
+ },
+ "alam/pine-tree-monterey": {
+  "judul": "Pine Tree Monterey",
+  "pembuat": "Andrei Petrukovich",
+  "lisensi": "royalty_free",
+  "id": "d530844d-3c7c-4741-b061-c10e5f6780d4",
+  "score": 2925.0,
+  "kategori": "alam",
+  "tris": 20507,
+  "dim": [
+   15.26,
+   17.58,
+   16.93
+  ],
+  "kb": 2734,
+  "ukuran_asli": null,
+  "skala": 1.0
+ },
+ "alam/tree-fern-large": {
+  "judul": "Tree Fern Large",
+  "pembuat": "Amanpreet Bajwa",
+  "lisensi": "royalty_free",
+  "id": "25d6a477-7a01-46b1-b5dd-d162fe2ab2fc",
+  "score": 2500.0,
+  "kategori": "alam",
+  "tris": 15000,
+  "dim": [
+   9.12,
+   11.74,
+   8.52
+  ],
+  "kb": 3057,
+  "ukuran_asli": null,
+  "skala": 1.0
+ },
+ "alam/acer-buergerianum-01-02": {
+  "judul": "Acer buergerianum 01 02",
+  "pembuat": "Maxtree Sichuan Maishicui Digital Technology Co., Ltd.,",
+  "lisensi": "royalty_free",
+  "id": "d1df85fc-0c89-4dd4-bad3-5e51a8c2b7a6",
+  "score": 2000.0,
+  "kategori": "alam",
+  "tris": 18454,
+  "dim": [
+   5.82,
+   12.45,
+   6.03
+  ],
+  "kb": 3427,
+  "ukuran_asli": null,
+  "skala": 1.0
+ },
+ "alam/ground-rocky-rocks-photoscan": {
+  "judul": "Ground Rocky Rocks Photoscan",
+  "pembuat": "EB Adventure Photoscans",
+  "lisensi": "royalty_free",
+  "id": "f8074832-8620-4a47-a05b-a56a93221975",
+  "score": 2000.0,
+  "kategori": "alam",
+  "tris": 15000,
+  "dim": [
+   7.17,
+   1.21,
+   7.0
+  ],
+  "kb": 1099,
+  "ukuran_asli": null,
+  "skala": 1.0
+ },
+ "properti/trash-bin": {
+  "judul": "Trash bin",
+  "pembuat": "Amirreza Faraji",
+  "lisensi": "royalty_free",
+  "id": "1a3ce81a-6eb1-4357-8b6b-2d7d1972b56f",
+  "score": 2000.0,
+  "kategori": "properti",
+  "tris": 7997,
+  "dim": [
+   0.99,
+   1.42,
+   0.8
+  ],
+  "kb": 2928,
+  "ukuran_asli": null,
+  "skala": 1.0
+ },
+ "properti/barrel-03": {
+  "judul": "Barrel 03",
+  "pembuat": "Poly Haven ",
+  "lisensi": "cc_zero",
+  "id": "96be466e-873a-463a-91b7-ff10106dce41",
+  "score": 1000.0,
+  "kategori": "properti",
+  "tris": 1473,
+  "dim": [
+   0.63,
+   0.93,
+   0.64
+  ],
+  "kb": 368,
+  "ukuran_asli": null,
+  "skala": 1.0
+ },
+ "properti/wooden-barrel-and-mug": {
+  "judul": "Wooden barrel and mug",
+  "pembuat": "Alexandr Droid",
+  "lisensi": "royalty_free",
+  "id": "d5b4a910-a66a-4c3c-9dda-adf8b0e25834",
+  "score": 920.0,
+  "kategori": "properti",
+  "tris": 6948,
+  "dim": [
+   2.48,
+   0.88,
+   1.44
+  ],
+  "kb": 1417,
+  "ukuran_asli": null,
+  "skala": 1.0
+ },
+ "properti/trolley-with-barrels": {
+  "judul": "Trolley with barrels",
+  "pembuat": "Dovydas Alytas",
+  "lisensi": "royalty_free",
+  "id": "99c4037f-8a2c-49d1-83be-872179761734",
+  "score": 900.0,
+  "kategori": "properti",
+  "tris": 7997,
+  "dim": [
+   0.8,
+   1.68,
+   1.28
+  ],
+  "kb": 1360,
+  "ukuran_asli": null,
+  "skala": 1.0
+ },
+ "rel-kereta/lner-a1-tornado-blue": {
+  "judul": "LNER A1 Tornado Blue",
+  "pembuat": "RailMonster Inc",
+  "lisensi": "royalty_free",
+  "id": "efb694ef-2797-4274-8528-eb5ec012932d",
+  "score": 5000.0,
+  "kategori": "rel-kereta",
+  "tris": 45000,
+  "dim": [
+   2.73,
+   4.04,
+   19.84
+  ],
+  "kb": 5104,
+  "ukuran_asli": 19.84,
+  "skala": 1.0
+ },
+ "bangunan/old-chinese-roof-house": {
+  "judul": "Old Chinese Roof House",
+  "pembuat": "Free poly",
+  "lisensi": "cc_zero",
+  "id": "c12863fd-af2f-42e9-b436-00b5af5b2d5d",
+  "score": 1457.1428571428569,
+  "kategori": "bangunan",
+  "tris": 20000,
+  "dim": [
+   15.33,
+   7.53,
+   8.81
+  ],
+  "kb": 2701,
+  "ukuran_asli": 15.33,
+  "skala": 1.0
+ },
+ "mobil/vulcar-hachura": {
+  "judul": "Vulcar Hachura",
+  "pembuat": "3d cars studio",
+  "lisensi": "royalty_free",
+  "id": "9eb05c10-ad02-4314-90e9-928a97c79fc6",
+  "score": 5000.0,
+  "kategori": "mobil",
+  "tris": 24987,
+  "dim": [
+   2.06,
+   1.34,
+   4.59
+  ],
+  "kb": 4461,
+  "ukuran_asli": 4.59,
+  "skala": 1.0
+ },
+ "mobil/old-bread-car-rigged": {
+  "judul": "Old Bread Car (RIGGED)",
+  "pembuat": "Raul Camilov",
+  "lisensi": "royalty_free",
+  "id": "2cdca3eb-eca4-4467-9cea-8aa6a7c3c2c6",
+  "score": 4750.0,
+  "kategori": "mobil",
+  "tris": 4369,
+  "dim": [
+   2.05,
+   2.47,
+   4.5
+  ],
+  "kb": 973,
+  "ukuran_asli": 6.9,
+  "skala": 0.652
+ }
+}

@@ -21,3 +21,7 @@ voices/yt_*.wav
 # Environment & local secrets
 .env
 .env.*
+
+# Rahasia: jangan pernah di-commit (API key BlenderKit dibaca dari env/berkas di luar repo)
+.blendkit_key
+*.key
