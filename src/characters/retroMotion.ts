@@ -377,6 +377,16 @@ ACTIONS.push(
   { id: "runback", label: "LARI MENJAUH (belakang)", dur: 20, view: "front", loop: true, pose: (t) => runFront(t, true) },
   { id: "turn", label: "BERBALIK (depan → 3/4 → kembali)", dur: 48, view: "front", pose: turnAround },
   { id: "walk3q", label: "JALAN DIAGONAL 3/4", dur: 30, view: "front", loop: true, pose: walk3q },
+  { id: "crouchFront", label: "JONGKOK (depan)", dur: 26, view: "front", pose: (t) => kf(t, [
+    [0, {}],
+    [13, { legL: [-28, -56], legR: [28, 56], armL: [-26, 22], armR: [26, -22], squash: 0.14, bob: -34, headTilt: -3 }],
+    [26, { legL: [-28, -56], legR: [28, 56], armL: [-26, 22], armR: [26, -22], squash: 0.14, bob: -34, headTilt: -3 }],
+  ], BASE_FRONT) },
+  { id: "sitFront", label: "DUDUK (depan)", dur: 32, view: "front", pose: (t) => kf(t, [
+    [0, {}],
+    [18, { legL: [-24, -68], legR: [24, 68], armL: [-22, 34], armR: [22, -34], squash: 0.08, bob: -24 }],
+    [32, { legL: [-24, -68], legR: [24, 68], armL: [-22, 34], armR: [22, -34], squash: 0.08, bob: -24 }],
+  ], BASE_FRONT) },
 );
 
 /** Mengambil pose siap pakai dari pustaka `ACTIONS` berdasarkan id dan frame `t`. */
@@ -384,4 +394,150 @@ export const poseOf = (id: string, t: number, who: RetroParams): RetroParams => 
   const a = ACTIONS.find((x) => x.id === id)!;
   return { ...who, ...(a.view === "side" ? BASE_SIDE : BASE_FRONT), light: -1, ...a.pose(t) } as RetroParams;
 };
+
+/* ================================================================== */
+/* Spring / Overshoot Curves, Gerak Sekunder & Helper `act()` 60 fps  */
+/* ================================================================== */
+
+/** Kurva overshoot kubik (easeOutBack) pada progres ternormalisasi `x` (0..1). */
+export const overshootEase = (x: number, s = 1.70158): number => {
+  const t = clamp01(x) - 1;
+  return 1 + (s + 1) * t * t * t + s * t * t;
+};
+
+/** Antisipasi mundur singkat diikuti hentakan overshoot lalu tenang di 1.0. */
+export const anticipateOvershoot = (x: number, s = 1.4): number => {
+  const t = clamp01(x);
+  if (t < 0.2) {
+    const u = t / 0.2;
+    return -0.14 * Math.sin(u * Math.PI);
+  }
+  return overshootEase((t - 0.2) / 0.8, s);
+};
+
+/** Pegas teredam analitik berbasis detik elapsed (`tSec >= 0`), konvergen mulus ke 1.0. */
+export const springSec = (tSec: number, stiffness = 190, damping = 15): number => {
+  if (tSec <= 0) return 0;
+  const wn = Math.sqrt(Math.max(1e-4, stiffness));
+  const zeta = damping / (2 * wn);
+  if (zeta < 0.999) {
+    const wd = wn * Math.sqrt(1 - zeta * zeta);
+    const decay = Math.exp(-zeta * wn * tSec);
+    return 1 - decay * (Math.cos(wd * tSec) + (zeta / Math.sqrt(1 - zeta * zeta)) * Math.sin(wd * tSec));
+  }
+  const decay = Math.exp(-wn * tSec);
+  return 1 - decay * (1 + wn * tSec);
+};
+
+/** Pegas teredam deterministik di domain 0..1 (`u = 0` -> 0, `u = 1` -> 1 tepat tanpa loncat). */
+export const spring01 = (u: number, stiffness = 210, damping = 15): number => {
+  const t = clamp01(u);
+  if (t <= 0) return 0;
+  if (t >= 1) return 1;
+  const raw = springSec(t * 0.65, stiffness, damping);
+  const end = springSec(0.65, stiffness, damping);
+  return raw / Math.max(1e-4, end);
+};
+
+/** Interpolator keyframe dengan kurva overshoot/pegas agar gerak terasa kenyal & bertenaga. */
+export const kfSpring = (t: number, keys: Key[], base: PP, s = 1.35): PP => {
+  const full = (p: PP): PP => ({ ...base, ...p });
+  if (t <= keys[0][0]) return full(keys[0][1]);
+  for (let i = 0; i < keys.length - 1; i++) {
+    const [t0, p0] = keys[i], [t1, p1] = keys[i + 1];
+    if (t <= t1) return mixPose(full(p0), full(p1), overshootEase((t - t0) / Math.max(1e-6, t1 - t0), s));
+  }
+  return full(keys[keys.length - 1][1]);
+};
+
+/** Denyut squash-and-stretch singkat saat mendarat atau benturan pada frame `hitFrame`. */
+export const squashPulse = (f: number, hitFrame: number, amp = 0.14, durFrames = 18, fps = 60): number => {
+  const df = f - hitFrame;
+  if (df < 0 || df > durFrames) return 0;
+  const u = df / Math.max(1, durFrames);
+  const decay = Math.exp(-u * (4.2 * (60 / Math.max(15, fps))));
+  return amp * decay * Math.cos(u * Math.PI * 2.4);
+};
+
+/** Gerak sekunder organik (napas, angguk halus, geser berat badan, gerak tangan mikro) supaya tokoh tak pernah kaku. */
+export const secondaryMotion = (f: number, seed = 0, fps = 60, amp = 1.0): PP => {
+  const sec = f / Math.max(1, fps);
+  const ph = seed * 1.91;
+  const br = breathe(f, seed, fps);
+  return {
+    bob: br * 0.65 * amp,
+    headTilt: (Math.sin(sec * 1.35 + ph) * 2.1 + Math.sin(sec * 2.8 + ph * 0.7) * 0.7) * amp,
+    pitch: Math.sin(sec * 0.95 + ph * 1.3) * 1.6 * amp,
+    look: Math.sin(sec * 0.8 + ph * 2.1) * 0.25 * amp,
+    squash: -br * 0.005 * amp,
+  };
+};
+
+/** Menggabungkan karakter diam dengan pose dasar + gerak sekunder + kedip mata pada 60 fps. */
+export const idleAlive = (who: RetroParams, f: number, seed = 0, fps = 60, amp = 1.0): RetroParams => {
+  const sec = secondaryMotion(f, seed, fps, amp);
+  const base = who.view === "back" ? BASE_BACK : who.view === "side" || who.view === "sideR" ? BASE_SIDE_R : who.view === "sideL" ? BASE_SIDE_L : BASE_FRONT;
+  return {
+    ...base,
+    ...who,
+    bob: (who.bob ?? 0) + (sec.bob ?? 0),
+    headTilt: (who.headTilt ?? 0) + (sec.headTilt ?? 0),
+    pitch: (who.pitch ?? 0) + (sec.pitch ?? 0),
+    look: (who.look ?? 0) + (sec.look ?? 0),
+    squash: (who.squash ?? 0) + (sec.squash ?? 0),
+    ...life(f, seed, fps),
+  } as RetroParams;
+};
+
+export type ActOptions = {
+  seed?: number;
+  fps?: number;
+  speed?: number;
+  smooth?: boolean;
+  secondary?: number;
+};
+
+/** Helper `act()` bersama standar 60 fps: evaluasi `ACTIONS` + penghalusan temporal 1-2-1 + gerak sekunder + `life()`. */
+export const act = (
+  who: RetroParams,
+  id: string,
+  f: number,
+  f0 = 0,
+  opts: number | ActOptions = 0,
+): RetroParams => {
+  const cfg: ActOptions = typeof opts === "number" ? { seed: opts } : opts;
+  const seed = cfg.seed ?? 0;
+  const fps = cfg.fps ?? 60;
+  const speed = cfg.speed ?? 1;
+  const smooth = cfg.smooth ?? true;
+  const secAmp = cfg.secondary ?? 0;
+
+  const a = ACTIONS.find((x) => x.id === id);
+  if (!a) return idleAlive(who, f, seed, fps, 1.0);
+
+  const t = Math.max(0, f - f0) * (30 / fps) * speed;
+  const w = (x: number) => {
+    const u = Math.max(0, x);
+    return a.loop ? ((u % a.dur) + a.dur) % a.dur : Math.min(a.dur, u);
+  };
+
+  let res: RetroParams;
+  if (smooth && fps > 30) {
+    const d = (30 / fps) * speed;
+    const pm = poseOf(id, w(t - d), who);
+    const pc = poseOf(id, w(t), who);
+    const pp = poseOf(id, w(t + d), who);
+    res = mixPose(mixPose(pm, pp, 0.5), pc, 0.5) as RetroParams;
+  } else {
+    res = poseOf(id, w(t), who);
+  }
+
+  if (secAmp > 0) {
+    const sec = secondaryMotion(f, seed, fps, secAmp);
+    res.bob = (res.bob ?? 0) + (sec.bob ?? 0);
+    res.headTilt = (res.headTilt ?? 0) + (sec.headTilt ?? 0);
+  }
+  return { ...res, ...life(f, seed, fps) } as RetroParams;
+};
+
 

@@ -19,14 +19,16 @@ Seluruh aturan produksi disusun modular di folder **`rules/`**:
 
 | Folder | Tanggung Jawab |
 |---|---|
-| `src/engine/` | Inti 3D (`fx.tsx` efek sinematik, `postprocess.tsx` ACES+IBL+N8AO+Bloom+DoF dinamis, `toon`, `primitives`, `glbLoader`, `timing`, `fps`, `ui/Watermark`, `ui/Subtitle`) |
+| `src/engine/` | Inti 3D (`fx.tsx` + `ImpactBurst`/`DustBurst`/`DebrisBurst`/`ComicVfx`/`ScreenCallout`/`WorldCallout3D`, `postprocess.tsx` HDRI per mood + N8AO + DoF, `glbLoader` `KitProvider`/`InstancedKit`/`AnimatedGlb` 60 fps Draco/Meshopt, `ui/Subtitle` keyword highlight + spring pop) |
 | `src/camera/` | `CameraRig` (`roll = 0`), kamera freestyle + Steadicam (`freestyle.ts`), helper sinematik (`cinemaShots.tsx`) |
-| `src/style/` | `pbrMat` & `retroMat`, `RetroSky` (palet pegunungan biru + awan krem), tekstur kanvas (`textures.ts`), perabot & properti |
-| `src/characters/` | `drawRetro` (4 arah + 9 ekspresi), `CharacterCard` (`BeanCard` billboard Y-dunia anti-gepeng / `RetroCard` / `RetroInHand`), `retroMotion`, lembar acuan |
+| `src/style/` | `pbrMat` (`normalMap`, `roughnessMap`, `aoMap`, UV repeat, `usePbrTextures`) & `retroMat`, `RetroSky`, tekstur kanvas (`textures.ts`), perabot & properti |
+| `src/characters/` | `drawRetro` (4 arah + 9 ekspresi), `CharacterCard` (`BeanCard` / `RetroCard` `contactShadow` lembut + `RetroInHand`), `retroMotion` (`act()`, `idleAlive()`, pegas & gerak sekunder) |
+| `src/kits/` & `docs/` | Katalog & QA skala aset CC0 60 fps (`KitCatalog.tsx`), daftar inventaris & pemakaian lengkap: [`docs/KIT_CATALOG.md`](./docs/KIT_CATALOG.md) |
 | `src/videos/` | Modul mandiri per video — **acuan utama: `kereta-pasir/`** (60 fps, fakta/teknik) & **`sawah-tikus/`** (60 fps, fiksi toon + kit CC0) + arsip 30 fps (`kotak-komputer/`, `lubang-nasi/`, `kursi-balon/`) |
+| `public/` | Aset siap pakai: `models/kit/` (162 model 3D 6 kategori), `hdri/` (6 HDRI Poly Haven CC0), `textures/pbr/` (10 set PBR), `sfx/` (54 SFX prosedural + 18 foley Kenney CC0), `draco/` |
 | `blender/` | Helper bersama (`common/helpers.py`) & skrip pembangunan dunia 3D PBR per video |
-| `scripts/` | Pipeline audio (`audio/sfx_engine.py`, `voice_vox.py`, `build_<slug>.py`), naskah (`naskah/`), & skrip render Colab/lokal (`render/`) |
-| `exports/` | Video MP4 final & lembar QA (`exports/qa/`) |
+| `scripts/` | Pipeline audio (`audio/sfx_engine.py` + `vo_polish()`, `audio/sfx_kit.py` -> `public/sfx/`, `voice_vox.py`, `build_<slug>.py`), naskah (`naskah/`), & skrip render (`render/`) |
+| `exports/` | Video MP4 final & lembar QA (`exports/qa/`, termasuk `exports/qa/kit-catalog-qa.jpg`) |
 
 ## Ringkasan Aturan Emas (Gaya Utama "Kereta Pasir")
 0. **Hook Gaya Kotak Komputer (acuan performa ±30 rb)**: tokoh manusia besar di frame 0 melakukan hal absurd pada dirinya sendiri, kalimat pertama "Pria ini [hal absurd]...", kisah nyata terverifikasi; lihat `rules/README.md`. Sawah Tikus hanya acuan teknik, bukan hook.

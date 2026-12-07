@@ -61,6 +61,7 @@ import {
   PratinjauKeretaPasir,
   KERETA_PASIR_PICKS,
 } from "./videos/kereta-pasir";
+import { KitCatalog, KIT_CATALOG_FRAMES } from "./kits/KitCatalog";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -125,6 +126,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition key={i} id={`SheetGerakRetro${i + 1}`} component={SheetGerakRetro} defaultProps={{ part: i }} durationInFrames={1} fps={30} width={2400} height={i < 3 ? 2430 : 980} />
       ))}
       <Composition id="WatermarkSaja" component={Watermark} durationInFrames={1} fps={30} width={1080} height={1920} />
+      <Composition id="KitCatalog" component={KitCatalog} durationInFrames={KIT_CATALOG_FRAMES} fps={60} width={1920} height={1080} />
     </>
   );
 };
