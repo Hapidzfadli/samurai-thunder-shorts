@@ -9,7 +9,7 @@ import { drawClock } from "../../style/textures";
 import { drawCalendar, drawPhoto } from "../../style/textures";
 import { LIST_A, LIST_B, LIST_C, LIST_D, SEBAR_A_CRUSHED, SEBAR_B_RUMPUT, SEBAR_C_TAMAN } from "./kit";
 import type { Item } from "./kit";
-import { AntenaWajan, CupMi, Jemuran, KabelSemrawut, KalengEnergi, Kucing, KursiRotan, MonitorHacker, NeonHack, PapanTulis, PiringAyam, RakServer, Router, SarungTinju, StickyNotes } from "./props";
+import { AntenaWajan, CupMi, GerobakBakso, Jemuran, KabelSemrawut, KalengEnergi, Kucing, KursiRotan, MonitorHacker, NeonHack, PapanTulis, PiringAyam, RakServer, Router, SarungTinju, StickyNotes } from "./props";
 
 /** ubah daftar Item (skala di indeks 5) menjadi item SebarKit dengan variasi skala ±10% */
 const sb = (l: Item[]): SebarItem[] => l.map((i) => [i[0], (i[5] ?? 1) * 0.88, (i[5] ?? 1) * 1.15]);
@@ -96,7 +96,8 @@ export const Gang: React.FC<{ f: number }> = ({ f }) => (
     <Jemuran p={[-14.5, 0, -3.8]} s={1.7} />
     <Kucing p={[-4.5, 1.95, -1.2]} s={1.15} f={f} />
     <Kucing p={[2.6, 0.02, -1.6]} s={1.05} f={f + 17} warna="#8a8a92" />
-    <group position={[16.5, 0, 4.2]}><P g={G.box(2, 0.1, 1.2)} c="#c8453a" position={[0, 0.9, 0]} /><P g={G.box(2.1, 1.1, 1.3)} c="#c8453a" position={[0, 0.5, 0]} /></group>
+    <GerobakBakso p={[16.8, 0, 4.4]} s={1.25} r={[0, -0.5, 0]} />
+    <pointLight position={[16, 3.2, 6]} intensity={14} distance={9} color="#ffb060" />
     {/* tali lampu hias antar tiang */}
     {Array.from({ length: 22 }, (_, i) => <P key={i} g={G.sph(0.09, 6, 5)} c={["#ffe14a", "#ff8fb1", "#7fe0ff", "#a8f08a"][i % 4]} position={[-9 + i * 0.82, 4.6 - Math.sin((i / 21) * Math.PI) * -0.0 - 0.45 * Math.sin((i / 21) * Math.PI), -3.2]} o={false} />)}
     <LightShaft from={[-16, 6.6, -2.6]} to={[-16, 0, -1.2]} r0={0.2} r1={2.4} color="#ffd890" strength={0.28} />
@@ -140,7 +141,7 @@ export const RuangTengah: React.FC<{ f: number; layar?: number }> = ({ f, layar 
     <Tex w={1.2} h={1.2} k="jam-tini" px={256} p={[5.6, 4.6, -7.3]} o={false} draw={drawClock} />
     <Router p={[-0.2, 0.8, -6.0]} s={1.3} f={f} />
     <MonitorHacker p={[3.5, 0.84, 0.5]} s={0.5} layar="buffering" n={layar} />
-    <PiringAyam p={[4.4, 0.86, 1.0]} s={3.4} />
+    <PiringAyam p={[4.6, 0.86, 1.2]} s={2.2} />
     <P g={G.cyl(0.32, 0.3, 0.5, 12)} c="#e8e0cc" position={[2.9, 1.05, 0.9]} /> {/* toples kerupuk */}
     <Kucing p={[-3.5, 0.66, -4.6]} s={1.0} f={f} warna="#d8d0c0" />
     <Put list={LIST_D} />
