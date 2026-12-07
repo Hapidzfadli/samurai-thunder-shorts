@@ -19,6 +19,8 @@ import { SheetPemeranLotito, SheetGerakLotito, SheetPropertiLotito } from "./vid
 import { SheetPemeranMarshall, SheetPropertiMarshall } from "./videos/marshall/sheets";
 import { SheetBadanHidup } from "./characters/sheets/BadanHidupSheet";
 import { SheetPemeranHacker, SheetGerakHacker, SheetPropertiHacker } from "./videos/hacker-gagal/sheets";
+import { KalibrasiKit } from "./videos/hacker-gagal/kalibrasi";
+import { PratinjauLatarHacker, LATAR_HACKER_PICKS } from "./videos/hacker-gagal/latar";
 import { UjiBadanHidup, UJI_BADAN_FRAMES, UjiWajahHidup, UJI_FRAMES } from "./videos/marshall/uji";
 import { SheetWajahHidup, StripKedip } from "./characters/sheets/WajahHidupSheet";
 import { RoySullivan, PratinjauRoy, PratinjauCepatRoy, PRATINJAU_STEP, ROY_PICKS, ROY_FRAMES } from "./videos/roy-sullivan";
@@ -103,6 +105,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="SheetPemeranHacker" component={SheetPemeranHacker} durationInFrames={1} fps={60} width={2400} height={1100} />
       <Composition id="SheetGerakHacker" component={SheetGerakHacker} durationInFrames={1} fps={60} width={1600} height={900} />
       <Composition id="SheetPropertiHacker" component={SheetPropertiHacker} durationInFrames={1} fps={60} width={2400} height={1500} />
+      <Composition id="PratinjauLatarHacker" component={PratinjauLatarHacker} durationInFrames={LATAR_HACKER_PICKS} fps={60} width={1080} height={1920} />
+      <Composition id="KalibrasiKit" component={KalibrasiKit} durationInFrames={1} fps={60} width={2200} height={1500} />
       <Composition id="SheetBadanHidup" component={SheetBadanHidup} durationInFrames={1} fps={60} width={1000} height={1000} />
       <Composition id="UjiBadanHidup" component={UjiBadanHidup} durationInFrames={UJI_BADAN_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="UjiWajahHidup" component={UjiWajahHidup} durationInFrames={UJI_FRAMES} fps={60} width={1080} height={1920} />
