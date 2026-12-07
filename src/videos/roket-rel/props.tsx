@@ -55,31 +55,32 @@ export const ROKET_ANIM_ASSETS = {
 } as const;
 
 const _signCache = new Map<string, THREE.CanvasTexture>();
-function makeBannerTex(title: string, subtitle: string, bg: string, border: string, fg = "#f8fafc"): THREE.CanvasTexture {
+function makeBannerTex(title: string, subtitle: string, bg: string, border: string, fg = "#e2e8f0"): THREE.CanvasTexture {
   const k = `${title}|${subtitle}|${bg}|${border}|${fg}`;
   const hit = _signCache.get(k);
   if (hit) return hit;
   const cv = document.createElement("canvas");
-  cv.width = 768;
-  cv.height = 256;
+  cv.width = 1536;
+  cv.height = 512;
   const c = cv.getContext("2d")!;
   c.fillStyle = bg;
-  c.fillRect(0, 0, 768, 256);
+  c.fillRect(0, 0, 1536, 512);
   c.strokeStyle = border;
-  c.lineWidth = 14;
-  c.strokeRect(10, 10, 748, 236);
+  c.lineWidth = 28;
+  c.strokeRect(20, 20, 1496, 472);
   c.fillStyle = fg;
-  c.font = "900 58px Inter, Arial Black, sans-serif";
+  c.font = "900 116px Inter, Arial Black, sans-serif";
   c.textAlign = "center";
   c.textBaseline = "middle";
-  c.fillText(title, 384, subtitle ? 94 : 128, 700);
+  c.fillText(title, 768, subtitle ? 188 : 256, 1400);
   if (subtitle) {
     c.fillStyle = border;
-    c.font = "800 34px Inter, sans-serif";
-    c.fillText(subtitle, 384, 178, 700);
+    c.font = "800 68px Inter, sans-serif";
+    c.fillText(subtitle, 768, 356, 1400);
   }
   const tex = new THREE.CanvasTexture(cv);
   tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
   tex.needsUpdate = true;
   _signCache.set(k, tex);
   return tex;
@@ -315,7 +316,7 @@ export const PapanTeks3D: React.FC<{
       </mesh>
       <mesh position={[0, 0, 0.04]}>
         <planeGeometry args={size} />
-        <meshBasicMaterial map={tex} toneMapped={false} />
+        <meshBasicMaterial map={tex} />
       </mesh>
     </group>
   );
