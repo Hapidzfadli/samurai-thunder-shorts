@@ -40,11 +40,12 @@ STYLE = {
     "tegas": "commanding, firm, loud",
     "bisik": "whispering, sly, quiet",
 }
-_NUM = r"\b(?:ke)?(se|satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|sepuluh|sebelas|belas|puluh|ratus|ribu|juta|nol)\b"
+_NUM = r"\b(?:ke)?(se|satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|sepuluh|sebelas|seratus|seribu|setengah|koma|belas|puluh|ratus|ribu|juta|nol)\b"
 
 
 def letters(x: str) -> str:
     s = re.sub(r"\bdr\.?\b", "dokter", x.lower())
+    s = re.sub(r"\bkm\b", "kilometer", s)
     s = re.sub(r"\bke[\s-]*\d+\b", " ", s)
     return re.sub(r"[^a-z]", "", re.sub(_NUM, " ", s))
 
