@@ -12,3 +12,4 @@ export * from "./kit3d";
 export * from "./sebar";
 export * from "./kontak";
 export * from "./instansi";
+export * from "./rbox";

@@ -13,7 +13,10 @@ export const Rig: React.FC<{ cam: Cam; shake?: Vec3 }> = ({ cam, shake = [0, 0, 
   camera.position.set(cam.pos[0] + shake[0], cam.pos[1] + shake[1], cam.pos[2]);
   // ATURAN KAMERA (rules/camera.md): roll selalu 0. Tampak atas memakai "atas layar" = -Z.
   const vertical = Math.abs(cam.look[0] - cam.pos[0]) < 1e-3 && Math.abs(cam.look[2] - cam.pos[2]) < 1e-3;
-  camera.up.set(0, vertical ? 0 : 1, vertical ? -1 : 0);
+  // roll opsional (derajat, dijepit ±3°): default 0 = aturan roll=0 tetap berlaku; hanya shot tegang yang boleh miring tipis
+  const rr = (Math.max(-3, Math.min(3, cam.roll || 0)) * Math.PI) / 180;
+  if (vertical) camera.up.set(0, 0, -1);
+  else camera.up.set(Math.sin(rr), Math.cos(rr), 0);
   camera.lookAt(cam.look[0] + shake[0] * 0.5, cam.look[1] + shake[1] * 0.5, cam.look[2]);
   if (camera.fov !== cam.fov) {
     camera.fov = cam.fov;

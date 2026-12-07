@@ -19,7 +19,9 @@ export const SebarKit: React.FC<{
   avoid?: (x: number, z: number) => boolean;
   tilt?: number; // miring acak (rad), bawaan 0,06
   shadowEvery?: number; // hanya tiap ke-N instance yang menembakkan bayangan (bawaan 3)
-}> = ({ items, n, area, seed, kitPrefix = "", y0 = 0, yAt, avoid, tilt = 0.06, shadowEvery = 3 }) => (
+  f?: number; // frame (untuk ayunan)
+  sway?: number; // amplitudo ayunan (rad) saat f diberikan; 0/undefined = diam
+}> = ({ items, n, area, seed, kitPrefix = "", y0 = 0, yAt, avoid, tilt = 0.06, shadowEvery = 3, f, sway = 0 }) => (
   <group>
     {Array.from({ length: n }, (_, i) => {
       const x = area[0] + hash2(i, seed) * (area[1] - area[0]), z = area[2] + hash2(i, seed + 1) * (area[3] - area[2]);
@@ -29,7 +31,10 @@ export const SebarKit: React.FC<{
       const p: Vec3 = [x, y0 + (yAt ? yAt(x, z) : 0), z];
       const r: Vec3 = [(hash2(i, seed + 6) - 0.5) * tilt, hash2(i, seed + 3) * 6.28, (hash2(i, seed + 7) - 0.5) * tilt];
       const s: Vec3 = [k * (0.92 + hash2(i, seed + 8) * 0.16), k * (0.92 + hash2(i, seed + 9) * 0.2), k * (0.92 + hash2(i, seed + 10) * 0.16)];
-      return <KitProp key={i} name={`${kitPrefix}${it[0]}`} p={p} r={r} s={s} tint={it[3]} noShadow={i % shadowEvery !== 0} />;
+      const prop = <KitProp name={`${kitPrefix}${it[0]}`} p={sway && f !== undefined ? [0, 0, 0] : p} r={r} s={s} tint={it[3]} noShadow={i % shadowEvery !== 0} />;
+      if (!sway || f === undefined) return React.cloneElement(prop, { key: i });
+      // ayun lembut dari pangkal (tanaman tertiup angin), fase berbeda tiap instance
+      return <group key={i} position={p} rotation={[Math.sin(f * 0.045 + i * 1.7) * sway * 0.6, 0, Math.sin(f * 0.038 + i * 2.3) * sway]}>{prop}</group>;
     })}
   </group>
 );

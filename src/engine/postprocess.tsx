@@ -20,6 +20,9 @@ export type CineLook = {
   bloom?: number;         // intensitas bloom (0 = mati)
   dof?: { focus: Vec3; range?: number; blur?: number }; // fokus pada titik dunia
   ink?: { strength?: number; contrast?: number; saturation?: number }; // gaya ilustrasi: garis tinta + kontras/saturasi
+  vignette?: { offset?: number; darkness?: number }; // bawaan {0.3, 0.35}
+  /** grading sinematik split-toning: warna bayangan & sorotan (hex), amount 0..1, plus lift/gain halus. Opsional. */
+  grade?: { shadows: string; highlights: string; amount?: number };
 };
 
 /** Garis tinta dari deteksi tepi kedalaman + grading kontras/saturasi (gaya ilustrasi tegas). */
@@ -43,6 +46,28 @@ void mainImage(const in vec4 inputColor, const in vec2 uv, const in float depth,
   c = mix(c, ink, e * uStr);
   outputColor = vec4(c, inputColor.a);
 }`;
+/** Split-toning sinematik: bayangan & sorotan diberi rona berbeda (opsional per adegan/shot). */
+const GRADE_FRAG = `
+uniform vec3 uSh; uniform vec3 uHi; uniform float uAmt;
+void mainImage(const in vec4 inputColor, const in vec2 uv, out vec4 outputColor) {
+  vec3 c = inputColor.rgb;
+  float l = dot(c, vec3(0.299, 0.587, 0.114));
+  vec3 tint = mix(uSh, uHi, smoothstep(0.15, 0.85, l));
+  c = mix(c, c * (0.55 + tint), uAmt * (0.35 + 0.65 * (1.0 - abs(l - 0.5) * 2.0)));
+  outputColor = vec4(c, inputColor.a);
+}`;
+class GradeEffect extends Effect {
+  constructor(o: { shadows: string; highlights: string; amount: number }) {
+    super("GradeEffect", GRADE_FRAG, {
+      blendFunction: BlendFunction.NORMAL,
+      uniforms: new Map<string, THREE.Uniform>([
+        ["uSh", new THREE.Uniform(new THREE.Color(o.shadows))],
+        ["uHi", new THREE.Uniform(new THREE.Color(o.highlights))],
+        ["uAmt", new THREE.Uniform(o.amount)],
+      ]),
+    });
+  }
+}
 class InkEffect extends Effect {
   constructor(o: { strength: number; contrast: number; saturation: number }) {
     super("InkEffect", INK_FRAG, {
@@ -103,14 +128,15 @@ export const CinePost: React.FC<{ look: CineLook }> = ({ look }) => {
       fx.push(d);
     }
     if (lookRef.current.ink) fx.push(new InkEffect({ strength: lookRef.current.ink.strength ?? 0.85, contrast: lookRef.current.ink.contrast ?? 1.1, saturation: lookRef.current.ink.saturation ?? 1.15 }));
+    if (lookRef.current.grade) fx.push(new GradeEffect({ shadows: lookRef.current.grade.shadows, highlights: lookRef.current.grade.highlights, amount: lookRef.current.grade.amount ?? 0.5 }));
     fx.push(new SMAAEffect());
-    fx.push(new VignetteEffect({ offset: 0.3, darkness: 0.35 }));
+    fx.push(new VignetteEffect({ offset: lookRef.current.vignette?.offset ?? 0.3, darkness: lookRef.current.vignette?.darkness ?? 0.35 }));
     // @ts-expect-error spread efek
     c.addPass(new EffectPass(camera, ...fx));
     c.setSize(size.width, size.height);
     return { composer: c, dofEffect: d };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [gl, scene, camera, size.width, size.height, look.ao, look.aoRadius, look.bloom, hasDof, Boolean(look.ink)]);
+  }, [gl, scene, camera, size.width, size.height, look.ao, look.aoRadius, look.bloom, hasDof, Boolean(look.ink), Boolean(look.grade), look.grade?.shadows, look.grade?.highlights, look.grade?.amount, look.vignette?.offset, look.vignette?.darkness]);
   useEffect(() => () => composer.dispose(), [composer]);
   useFrame(() => {
     const curDof = lookRef.current.dof;

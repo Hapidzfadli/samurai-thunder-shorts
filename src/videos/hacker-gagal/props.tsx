@@ -5,7 +5,7 @@
 /* ================================================================== */
 import React, { useMemo } from "react";
 import * as THREE from "three";
-import { G, P, Box, Tex, label, Berulang } from "../../engine";
+import { G, P, RBox as Box, Tex, label, Berulang } from "../../engine";
 import type { Vec3 } from "../../engine";
 import { drawBuffering, drawDenied, drawLangganan, drawTerminal, drawWifi } from "./layar";
 
