@@ -73,6 +73,9 @@ def strip_extensions(path):
     js = json.loads(data[20:20 + jl])
     rest = data[20 + jl:]
     for m in js.get("materials", []):
+        # gaya ilustrasi tanpa IBL kuat: metalness penuh tampil hitam di Three.js -> batasi (standar PZClip)
+        pb = m.setdefault("pbrMetallicRoughness", {})
+        pb["metallicFactor"] = min(pb.get("metallicFactor", 1.0), 0.45)
         for ext in ("KHR_materials_clearcoat", "KHR_materials_ior", "KHR_materials_specular", "KHR_materials_sheen"):
             m.get("extensions", {}).pop(ext, None)
         if not m.get("extensions"):
