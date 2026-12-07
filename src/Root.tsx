@@ -71,11 +71,27 @@ import {
   DOKTER_BAKTERI_PICKS,
   SheetPemeranDokterBakteri,
 } from "./videos/dokter-bakteri";
+import {
+  RoketRel,
+  ROKET_REL_FPS,
+  ROKET_REL_FRAMES,
+  PratinjauRoketRel,
+  ROKET_REL_PICKS,
+  TurDuniaRoketRel,
+  SheetPemeranRoketRel,
+} from "./videos/roket-rel";
+import { TUR_DUNIA_PICKS } from "./videos/roket-rel/world";
 import { KitCatalog, KIT_CATALOG_FRAMES } from "./kits/KitCatalog";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      {/* ================================================================ VIDEO 6: ROKET REL 1.017 KM/JAM (60 fps Blender + Hybrid PBR) */}
+      <Composition id="RoketRel" component={RoketRel} durationInFrames={ROKET_REL_FRAMES} fps={ROKET_REL_FPS} width={1080} height={1920} defaultProps={{ withAudio: true }} />
+      <Composition id="PratinjauRoketRel" component={PratinjauRoketRel} durationInFrames={ROKET_REL_PICKS.length} fps={ROKET_REL_FPS} width={1080} height={1920} />
+      <Composition id="TurDuniaRoketRel" component={TurDuniaRoketRel} durationInFrames={TUR_DUNIA_PICKS.length} fps={ROKET_REL_FPS} width={1080} height={1920} />
+      <Composition id="SheetPemeranRoketRel" component={SheetPemeranRoketRel} durationInFrames={1} fps={30} width={2400} height={1200} />
+
       {/* ================================================================ VIDEO 5: DOKTER MINUM BAKTERI? (60 fps Hybrid PBR) */}
       <Composition id="DokterBakteri" component={DokterBakteri} durationInFrames={DOKTER_BAKTERI_FRAMES} fps={DOKTER_BAKTERI_FPS} width={1080} height={1920} defaultProps={{ withAudio: true }} />
       <Composition id="PratinjauDokterBakteri" component={PratinjauDokterBakteri} durationInFrames={DOKTER_BAKTERI_PICKS.length} fps={DOKTER_BAKTERI_FPS} width={1080} height={1920} />
