@@ -3,6 +3,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { Watermark, WordSubtitle, buildWordTrack } from "../../engine";
 import type { TimingWord } from "../../engine";
+import { SHOTS_HACKER } from "./latar";
 import { KompleksHacker, HG_FPS, HG_FRAMES, hgAt, nAt, deniedSince, FULL_AT, WA_FROM, BERHASIL_AT, segAt } from "./world";
 import { GlitchWrap, HudGagal, StempelDenied, WaPanel, BerhasilNol } from "./glitch";
 import timing from "./data/timing.json";
@@ -35,8 +36,8 @@ const Overlay: React.FC = () => {
   const showHud = f >= 0;
   return (
     <>
-      {showHud && <HudGagal n={n} since={ds} f={f} />}
-      {lastFull !== undefined && segAt(f).mode !== undefined && <StempelDenied t={f - lastFull} />}
+      {showHud && f < BERHASIL_AT && <HudGagal n={n} since={ds} f={f} />}
+      {lastFull !== undefined && SHOTS_HACKER[segAt(f).shot].set === "kamar" && <StempelDenied t={f - lastFull} />}
       <WaPanel t={f >= WA_FROM && f < WA_FROM + 130 ? f - WA_FROM : -1} />
       <BerhasilNol t={f >= BERHASIL_AT ? f - BERHASIL_AT : -1} />
     </>

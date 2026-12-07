@@ -53,7 +53,7 @@ export const KamarHacker: React.FC<{ f: number; layar?: LayarState; padam?: bool
     {/* layar cermin besar + dua monitor + dekor dinding */}
     <Box s={[5.6, 3.6, 0.2]} c="#14121c" p={[0, 3.55, -7.2]} o={false} />
     <MonitorHacker p={[0, 0.2, -7.0]} s={3.5} layar={layar.mode} n={layar.n} seed={4} />
-    {padam && <Box s={[5.1, 3.2, 0.06]} c="#040308" p={[0, 3.55, -6.9]} o={false} />}
+    {padam && <Box s={[5.0, 3.05, 0.04]} c="#040308" p={[0, 3.525, -6.74]} o={false} />}
     <MonitorHacker p={[-1.6, 0.91, -0.55]} r={[0, 0.5, 0]} s={0.78} layar="terminal" seed={2 + (Math.floor(f / 9) % 5)} />
     <MonitorHacker p={[1.6, 0.91, -0.55]} r={[0, -0.5, 0]} s={0.78} layar="terminal" seed={9 + (Math.floor(f / 11) % 5)} />
     <NeonHack p={[7.2, 5.3, -7.2]} s={1.5} />
