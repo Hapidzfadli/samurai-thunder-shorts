@@ -176,7 +176,7 @@ const SHOTS: Shot[] = [
   { set: "tengah", name: "Tengah 5 · Bu Tini close-up senyum", why: "punchline: senyum hangat; push-in terakhir", cam: { pos: [-0.4, 1.5, 1.9], look: [-1.0, 1.45, -1.0], fov: 30, roll: 0 }, mv: { dp: [0.1, 0, -0.5] }, range: 3.6, blur: 2.8, look: { kind: "macro" }, node: (f, x) => R(tini(f, x), [-1.0, 0.05, -1.2], "tengah", 2.1, 0, false) },
   /* ---- SHOT LOGIN (layar + Dimas sekaligus, dipakai semua percobaan) ---- */
   { set: "kamar", name: "Login A · Dimas mengetik, layar di belakangnya", why: "frontal: password terketik di layar, Dimas mengetik, lalu DITOLAK", cam: { pos: [0.15, 1.7, 4.2], look: [0, 2.15, -2.5], fov: 40, roll: 0 }, mv: { dp: [0, 0.04, -0.5] }, range: 16, blur: 1.4, look: { kind: "mid", bloom: 0.9 }, node: (f, x) => kamarD(f, 0, x) },
-  { set: "kamar", name: "Login B · sudut 3/4 untuk montase percobaan", why: "3/4 dari kiri: percobaan beruntun tetap terbaca di layar", cam: { pos: [-2.9, 1.7, 4.2], look: [0.4, 2.15, -3], fov: 40, roll: 0 }, mv: { dp: [1.2, 0.04, -0.3] }, range: 16, blur: 1.4, look: { kind: "mid", bloom: 0.9 }, node: (f, x) => kamarD(f, 0, x) },
+  { set: "kamar", name: "Login B · sudut 3/4 untuk montase percobaan", why: "3/4 dari kiri: percobaan beruntun tetap terbaca di layar", cam: { pos: [-1.5, 1.7, 4.3], look: [0.2, 2.15, -3], fov: 40, roll: 0 }, mv: { dp: [0.9, 0.04, -0.3] }, range: 16, blur: 1.4, look: { kind: "mid", bloom: 0.9 }, node: (f, x) => kamarD(f, 0, x) },
 ];
 export const LATAR_HACKER_PICKS = SHOTS.length;
 export const SHOTS_HACKER = SHOTS;

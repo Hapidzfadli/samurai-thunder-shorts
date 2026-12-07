@@ -89,7 +89,7 @@ export const drawLogin = (o: LoginInfo): Draw => (c, w, h) => {
   if (o.phase === "denied") {
     drawDenied(o.n)(c, w, h);
     if (o.typed) {
-      c.fillStyle = "rgba(0,0,0,0.45)"; c.fillRect(w * 0.12, h * 0.835, w * 0.76, h * 0.12);
+      c.fillStyle = "#3a0508"; c.fillRect(w * 0.1, h * 0.84, w * 0.8, h * 0.14); c.strokeStyle = "#ff3b3b"; c.lineWidth = 4; c.strokeRect(w * 0.1, h * 0.84, w * 0.8, h * 0.14);
       c.font = `700 ${Math.round(h * 0.075)}px monospace`; c.fillStyle = "#ffb0b0"; c.textAlign = "center"; c.textBaseline = "middle";
       c.fillText(`"${o.typed}"  ✗`, w / 2, h * 0.895);
     }

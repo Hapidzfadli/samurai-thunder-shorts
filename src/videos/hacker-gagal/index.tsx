@@ -3,9 +3,8 @@ import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { Watermark, WordSubtitle, buildWordTrack } from "../../engine";
 import type { TimingWord } from "../../engine";
-import { SHOTS_HACKER } from "./latar";
 import { KompleksHacker, HG_FPS, HG_FRAMES, hgAt, nAt, deniedSince, FULL_AT, WA_FROM, BERHASIL_AT, segAt, ATT, UNDUH_FROM, LANGGANAN_FROM, JATUH_AT, BLACKOUT_AT } from "./world";
-import { GlitchWrap, HudGagal, StempelDenied, WaPanel, BerhasilNol } from "./glitch";
+import { GlitchWrap, HudGagal, WaPanel, BerhasilNol } from "./glitch";
 import timing from "./data/timing.json";
 
 const WORDS = buildWordTrack(timing.lines as { words: TimingWord[]; to: number }[], 8);
@@ -31,13 +30,11 @@ const EndCard: React.FC = () => {
 const Overlay: React.FC = () => {
   const f = useCurrentFrame();
   const ds = deniedSince(f);
-  const lastFull = FULL_AT.filter((d) => f >= d).pop();
   const n = nAt(f);
   const showHud = f >= 0;
   return (
     <>
       {showHud && f < BERHASIL_AT && <HudGagal n={n} since={ds} f={f} />}
-      {lastFull !== undefined && SHOTS_HACKER[segAt(f).shot].set === "kamar" && <StempelDenied t={f - lastFull} />}
       <WaPanel t={f >= WA_FROM && f < WA_FROM + 130 ? f - WA_FROM : -1} />
       <BerhasilNol t={f >= BERHASIL_AT ? f - BERHASIL_AT : -1} />
     </>
