@@ -1,0 +1,122 @@
+[
+ {
+  "scene": "s01_hook",
+  "lines": [
+   [
+    "halus",
+    "Kalo kamu benerin satu bug, pasti muncul dua bug baru.",
+    "dodi"
+   ],
+   [
+    "halus",
+    "Kalo kamu punya dua bug baru, kamu pasti benerin satu doang.",
+    "dodi"
+   ],
+   [
+    "halus",
+    "Yang satunya dibiarin, namanya jadi nanti aja.",
+    "dodi"
+   ]
+  ]
+ },
+ {
+  "scene": "s02_konflik",
+  "lines": [
+   [
+    "halus",
+    "Gimana kalo tiap bug yang kamu benerin, malah beranak dua?",
+    "dodi"
+   ],
+   [
+    "halus",
+    "Hari pertama, satu bug.",
+    "dodi"
+   ],
+   [
+    "halus",
+    "Hari ketiga, delapan bug.",
+    "dodi"
+   ],
+   [
+    "halus",
+    "Hari kesepuluh, seribu dua puluh empat bug.",
+    "dodi"
+   ]
+  ]
+ },
+ {
+  "scene": "s03_eskalasi",
+  "lines": [
+   [
+    "halus",
+    "Bos kamu mulai curiga: kok bug-nya banyak banget?",
+    "dodi"
+   ],
+   [
+    "halus",
+    "Jadi kamu ganti nama, bug jadi fitur.",
+    "dodi"
+   ],
+   [
+    "halus",
+    "Klien liat daftar fiturnya, terus bilang: wah, tambahin lagi dong.",
+    "dodi"
+   ],
+   [
+    "halus",
+    "Sekarang kamu dibayar buat bikin bug.",
+    "dodi"
+   ]
+  ]
+ },
+ {
+  "scene": "s04_analogi",
+  "lines": [
+   [
+    "halus",
+    "Jadi kamu rekrut programer satu kampung.",
+    "dodi"
+   ],
+   [
+    "halus",
+    "Pas semua aplikasi di kota error, cuma aplikasi kamu yang katanya jalan.",
+    "dodi"
+   ]
+  ]
+ },
+ {
+  "scene": "s05_klimaks",
+  "lines": [
+   [
+    "halus",
+    "Masalahnya, bug kamu gak mau jadi fitur kalo gak dikasih kopi.",
+    "dodi"
+   ],
+   [
+    "halus",
+    "Eh, auditor dateng.",
+    "dodi"
+   ],
+   [
+    "halus",
+    "Log kamu kok isinya fitur semua?",
+    "dodi"
+   ],
+   [
+    "halus",
+    "Ternyata kamu jualan bug ke perusahaan lain buat latihan debugging.",
+    "dodi"
+   ],
+   [
+    "halus",
+    "Selamat, kamu resmi jadi peternak bug berlisensi.",
+    "dodi"
+   ],
+   [
+    "halus",
+    "Habis ini, mau kita bongkar apa?",
+    "dodi"
+   ]
+  ]
+ }
+]

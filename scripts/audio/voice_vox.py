@@ -38,6 +38,7 @@ STYLE = {
     "tegang": "tense, dramatic, suspenseful",
     "tegas": "commanding, firm, loud",
     "bisik": "whispering, sly, quiet",
+    "halus": "soft-spoken, calm, gentle, smooth, warm intimate storyteller, relaxed pace, soft consonants",
 }
 _NUM = r"\b(se|satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|sepuluh|sebelas|belas|puluh|ratus|ribu|juta|nol)\b"
 
