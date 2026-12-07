@@ -2,38 +2,87 @@
  {
   "scene": "s01_hook",
   "lines": [
-   ["tegang", "Hacker ini mencoba meretas wifi tetangga... dan gagal empat puluh tujuh kali.", "dodi"]
+   [
+    "tegang",
+    "Hacker ini mencoba meretas wifi tetangga... dan gagal empat puluh tujuh kali.",
+    "dodi"
+   ]
   ]
  },
  {
   "scene": "s02_konflik",
   "lines": [
-   ["narasi", "Namanya Dimas, hacker amatir yang yakin dirinya jenius.", "dodi"],
-   ["narasi", "Targetnya wifi Bu Tini, tetangga sebelah rumah.", "dodi"],
-   ["santai", "Percobaan pertama, password dua belas tiga empat lima enam tujuh delapan. Salah.", "dodi"],
-   ["tegas", "Percobaan dua sampai sepuluh? Salah semua.", "dodi"]
+   [
+    "narasi",
+    "Namanya Dimas, hacker amatir yang yakin dirinya jenius.",
+    "dodi"
+   ],
+   [
+    "narasi",
+    "Targetnya wifi Bu Tini, tetangga sebelah rumah.",
+    "dodi"
+   ],
+   [
+    "santai",
+    "Percobaan pertama, password dua belas tiga empat lima enam tujuh delapan. Salah.",
+    "dodi"
+   ],
+   [
+    "tegas",
+    "Percobaan dua sampai sepuluh? Salah semua.",
+    "dodi"
+   ]
   ]
  },
  {
   "scene": "s03_eskalasi",
   "lines": [
-   ["tegang", "Gagal sembilan belas kali. Di percobaan kedua puluh, kode rahasianya nyasar ke grup WhatsApp keluarga.", "dodi"],
-   ["tegang", "Percobaan ketiga puluh, dia unduh alat hacker canggih. Ternyata minta langganan bulanan.", "dodi"],
-   ["tegas", "Percobaan keempat puluh, antena dari wajan malah bikin satu rumah mati lampu.", "dodi"]
+   [
+    "tegang",
+    "Gagal sembilan belas kali. Di percobaan kedua puluh, kode rahasianya nyasar ke grup WhatsApp keluarga.",
+    "dodi"
+   ],
+   [
+    "tegang",
+    "Percobaan ketiga puluh, dia unduh alat hacker canggih. Ternyata minta langganan bulanan.",
+    "dodi"
+   ],
+   [
+    "tegas",
+    "Percobaan keempat puluh, antena dari wajan malah bikin satu rumah mati lampu.",
+    "dodi"
+   ]
   ]
  },
  {
   "scene": "s04_analogi",
   "lines": [
-   ["santai", "Ini seperti memanjat pagar tinggi, padahal pintunya tidak dikunci.", "dodi"]
+   [
+    "santai",
+    "Ini seperti memanjat pagar tinggi, padahal pintunya tidak dikunci.",
+    "dodi"
+   ]
   ]
  },
  {
   "scene": "s05_klimaks",
   "lines": [
-   ["tegang", "Percobaan keempat puluh tujuh, Dimas menyerah dan jatuh ke meja.", "dodi"],
-   ["santai", "Mas, saya lihat log router-nya... kasihan. Passwordnya ayam goreng satu dua tiga.", "ara"],
-   ["santai", "Dimas akhirnya dapat wifi... yang lemotnya luar biasa.", "dodi"]
-  ]
+   [
+    "tegang",
+    "Percobaan keempat puluh tujuh, Dimas menyerah dan jatuh ke meja.",
+    "dodi"
+   ],
+   [
+    "santai",
+    "Mas, saya lihat log router-nya... kasihan. Passwordnya ayam goreng satu dua tiga.",
+    "ara"
+   ],
+   [
+    "santai",
+    "Dimas akhirnya dapat wifi... yang lemotnya luar biasa.",
+    "dodi"
+   ]
+  ],
+  "takes": 6
  }
 ]
