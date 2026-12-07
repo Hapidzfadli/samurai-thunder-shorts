@@ -88,29 +88,29 @@ const SHOTS: Shot[] = [
   { set: "kamar", name: "Kamar 2 · 3/4 lebar ramai", cam: { pos: [5.6, 4.0, 9.0], look: [-0.8, 1.7, -3], fov: 50, roll: 0 }, range: 16, blur: 1.0, node: kamarD },
   { set: "kamar", name: "Kamar 3 · mati lampu", cam: { pos: [0, 1.85, 3.4], look: [0, 1.75, -1], fov: 30, roll: 0 }, state: 3, range: 6, blur: 3.0, node: R({ ...DIMAS_POLOS, expr: "kaget" }, [0, 0.15, -1.15], "kamar", 2.2, 3) },
   { set: "kamar", name: "Kamar 4 · makro keyboard + sarung tinju", cam: { pos: [0.5, 1.5, 2.4], look: [0, 1.1, -0.6], fov: 28, roll: 0 }, range: 4, blur: 3.0, node: R(ketik, [0, 0.15, -1.15], "kamar") },
-  { set: "kamar", name: "Kamar 5 · OTS monitor terminal", cam: { pos: [-0.2, 1.7, 1.4], look: [-1.7, 1.5, -1.2], fov: 34, roll: 0 }, range: 5, blur: 2.6, node: kamarD },
+  { set: "kamar", name: "Kamar 5 · OTS monitor terminal", cam: { pos: [1.3, 1.8, 2.8], look: [-1.5, 1.35, -0.6], fov: 32, roll: 0 }, range: 5, blur: 2.4, node: kamarD },
   { set: "kamar", name: "Kamar 6 · rendah dari lantai", cam: { pos: [0.6, 0.5, 3.6], look: [0, 1.8, -1.2], fov: 36, roll: 0 }, range: 7, blur: 2.2, node: kamarD },
   { set: "kamar", name: "Kamar 7 · aerial atas meja", cam: { pos: [0, 6.4, 3.8], look: [0, 0.8, -0.8], fov: 42, roll: 0 }, range: 10, blur: 1.4, node: kamarD },
   { set: "kamar", name: "Kamar 8 · rak server + neon", cam: { pos: [-1.5, 2.4, 6.5], look: [7.4, 2.6, -6.4], fov: 46, roll: 0 }, range: 14, blur: 1.2, node: kamarD },
   { set: "kamar", name: "Kamar 9 · papan tulis + sticky + lampu merah", cam: { pos: [3.0, 2.4, 5.5], look: [-6, 2.4, -6.6], fov: 46, roll: 0 }, state: 1, range: 14, blur: 1.2, node: kamarD },
   /* ---- GANG MALAM (5) ---- */
   { set: "gang", name: "Gang 1 · aerial lebar", cam: { pos: [0, 9.5, 17], look: [0, 1.5, -4], fov: 46, roll: 0 }, range: 24, blur: 0.8, node: R(TUKANG_BAKSO, [13.2, 0.05, 3.6], "gang", 2.3) },
-  { set: "gang", name: "Gang 2 · rendah: tiang + kabel", cam: { pos: [-10, 1.2, 7], look: [-2, 3.6, -4], fov: 42, roll: 0 }, range: 16, blur: 1.4 },
+  { set: "gang", name: "Gang 2 · rendah: tiang + kabel", cam: { pos: [-12, 1.5, 12], look: [-2, 3.8, -4], fov: 44, roll: 0 }, range: 18, blur: 1.2 },
   { set: "gang", name: "Gang 3 · antena wajan di atap", cam: { pos: [6.5, 5.0, 6.5], look: [1.4, 5.8, -9.6], fov: 34, roll: 0 }, range: 18, blur: 1.6 },
-  { set: "gang", name: "Gang 4 · gerobak bakso + kucing", cam: { pos: [9.5, 1.9, 10], look: [13.5, 1.4, 3.2], fov: 40, roll: 0 }, range: 8, blur: 2.0, node: R(TUKANG_BAKSO, [13.2, 0.05, 3.6], "gang", 2.3) },
+  { set: "gang", name: "Gang 4 · gerobak bakso + kucing", cam: { pos: [8.5, 1.8, 10.5], look: [14.6, 1.4, 3.3], fov: 42, roll: 0 }, range: 8, blur: 1.8, node: R(TUKANG_BAKSO, [13.2, 0.05, 3.6], "gang", 2.3) },
   { set: "gang", name: "Gang 5 · lampu jalan + jemuran", cam: { pos: [-19, 2.4, 5], look: [-15, 3.2, -3], fov: 42, roll: 0 }, range: 14, blur: 1.4, node: R(pegang, [-13, 0.05, 1.2], "gang", 2.2) },
   /* ---- TERAS BU TINI (5) ---- */
   { set: "teras", name: "Teras 1 · crane turun wide", cam: { pos: [0, 6.2, 10.5], look: [0, 1.5, -4], fov: 44, roll: 0 }, range: 18, blur: 1.0, node: <>{R(BU_TINI, [1.8, 0.05, -2.6], "teras", 2.1)}{R({ ...DIMAS_POLOS, expr: "licik" }, [-0.6, 0.05, 2.6], "teras")}</> },
   { set: "teras", name: "Teras 2 · dolly samping pintu", cam: { pos: [-6.5, 1.7, 5], look: [-1, 2.2, -6], fov: 42, roll: 0 }, range: 14, blur: 1.4, node: R(tiniCuriga, [-2.6, 0.05, -5.2], "teras", 2.1) },
-  { set: "teras", name: "Teras 3 · Dimas memanjat pagar", cam: { pos: [2.4, 1.9, 5.4], look: [1.0, 2.1, -2.6], fov: 38, roll: 0 }, range: 8, blur: 2.0, node: R(panjat, [1.0, 0.6, -2.7], "teras", 2.2) },
-  { set: "teras", name: "Teras 4 · Bu Tini close-up", cam: { pos: [1.6, 1.8, -0.2], look: [1.8, 1.9, -3.4], fov: 30, roll: 0 }, range: 4, blur: 3.0, node: R(tini, [1.8, 0.05, -3.2], "teras", 2.1) },
-  { set: "teras", name: "Teras 5 · taman + kursi rotan", cam: { pos: [9, 1.8, 1], look: [3.5, 1.6, -6], fov: 44, roll: 0 }, range: 14, blur: 1.4, node: R(tini, [2.6, 0.05, -4.0], "teras", 2.1) },
+  { set: "teras", name: "Teras 3 · Dimas memanjat pagar", cam: { pos: [-2.8, 1.9, 3.4], look: [-5.0, 2.2, -2.6], fov: 40, roll: 0 }, range: 8, blur: 1.8, node: R(panjat, [-5.0, 0.6, -2.9], "teras", 2.2) },
+  { set: "teras", name: "Teras 4 · Bu Tini close-up", cam: { pos: [1.7, 1.55, 0.0], look: [1.8, 1.45, -3.2], fov: 32, roll: 0 }, range: 4, blur: 2.6, node: R(tini, [1.8, 0.05, -3.2], "teras", 2.1) },
+  { set: "teras", name: "Teras 5 · taman + kursi rotan", cam: { pos: [9.5, 2.6, 4.5], look: [3.0, 1.5, -5], fov: 46, roll: 0 }, range: 14, blur: 1.2, node: R(tini, [4.6, 0.05, -4.4], "teras", 2.1) },
   /* ---- RUANG TENGAH (5) ---- */
   { set: "tengah", name: "Tengah 1 · wide: router + ayam goreng", cam: { pos: [4.8, 2.5, 6.4], look: [-1.4, 1.6, -3], fov: 48, roll: 0 }, range: 14, blur: 1.2, node: <>{R({ ...tini }, [-1.6, 0.05, -0.8], "tengah", 2.1)}{R({ ...DIMAS_POLOS, expr: "datar" }, [1.4, 0.05, 1.2], "tengah")}</> },
-  { set: "tengah", name: "Tengah 2 · makro router", cam: { pos: [0.9, 1.4, -3.6], look: [-0.2, 1.1, -6], fov: 28, roll: 0 }, range: 3.2, blur: 3.2 },
-  { set: "tengah", name: "Tengah 3 · Dimas menyerah di meja", cam: { pos: [4.2, 1.9, 3.8], look: [3.7, 1.2, 0.6], fov: 34, roll: 0 }, range: 5, blur: 2.4, node: R(menyerah, [3.6, 0.05, 1.5], "tengah", 2.2) },
+  { set: "tengah", name: "Tengah 2 · makro router", cam: { pos: [1.2, 1.7, -2.0], look: [-0.2, 1.2, -6], fov: 32, roll: 0 }, range: 4.2, blur: 2.6 },
+  { set: "tengah", name: "Tengah 3 · Dimas menyerah di meja", cam: { pos: [2.4, 1.9, 5.2], look: [3.6, 1.2, 0.8], fov: 36, roll: 0 }, range: 6, blur: 2.0, node: R(menyerah, [3.6, 0.05, 1.5], "tengah", 2.2) },
   { set: "tengah", name: "Tengah 4 · sofa + kucing + TV", cam: { pos: [-4.8, 2.1, 3.6], look: [-1.2, 1.3, -5], fov: 46, roll: 0 }, range: 12, blur: 1.4, node: R(tini, [-3.0, 0.05, -1.0], "tengah", 2.1) },
-  { set: "tengah", name: "Tengah 5 · Bu Tini close-up senyum", cam: { pos: [-0.4, 1.9, 1.6], look: [-1.0, 1.9, -1.0], fov: 28, roll: 0 }, range: 4, blur: 3.0, node: R(tini, [-1.0, 0.05, -1.2], "tengah", 2.1) },
+  { set: "tengah", name: "Tengah 5 · Bu Tini close-up senyum", cam: { pos: [-0.4, 1.5, 1.7], look: [-1.0, 1.45, -1.0], fov: 30, roll: 0 }, range: 3.6, blur: 2.8, node: R(tini, [-1.0, 0.05, -1.2], "tengah", 2.1) },
 ];
 export const LATAR_HACKER_PICKS = SHOTS.length;
 

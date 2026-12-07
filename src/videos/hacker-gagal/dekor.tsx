@@ -37,6 +37,9 @@ export const KamarHacker: React.FC<{ f: number; layar?: LayarState; padam?: bool
     <Box s={[0.3, 7, 15]} c="#251d44" p={[10, 3.5, -0.5]} o={false} />
     <Box s={[20, 0.14, 0.1]} c="#ff3fd0" p={[0, 0.15, -7.3]} o={false} /> {/* strip neon lantai */}
     <Box s={[0.1, 0.14, 15]} c="#33e0ff" p={[-9.8, 0.15, -0.5]} o={false} />
+    <Box s={[20, 0.3, 15]} c="#1a1530" p={[0, 7.1, -0.5]} o={false} />
+    {[-6, -2, 2, 6].map((x, i) => <Box key={`tb${i}`} s={[0.18, 0.12, 9]} c={i % 2 ? "#33e0ff" : "#ff3fd0"} p={[x, 6.9, -1.5]} o={false} />)}
+    <Box s={[20, 0.12, 0.12]} c="#c04bff" p={[0, 6.9, -7.2]} o={false} />
     {/* layar cermin besar + dua monitor + dekor dinding */}
     <Box s={[5.6, 3.6, 0.2]} c="#14121c" p={[0, 3.55, -7.2]} o={false} />
     <MonitorHacker p={[0, 0.2, -7.0]} s={3.5} layar={layar.mode} n={layar.n} seed={4} />
@@ -91,8 +94,8 @@ export const Gang: React.FC<{ f: number }> = ({ f }) => (
     <SebarKit items={sb(SEBAR_B_RUMPUT)} n={40} area={[-26, 26, -3.4, -2.2]} seed={7} shadowEvery={8} />
     <AntenaWajan p={[1.4, 5.6, -9.6]} s={1.6} />
     <Jemuran p={[-14.5, 0, -3.8]} s={1.7} />
-    <Kucing p={[-4.5, 1.95, -1.2]} s={1.9} f={f} />
-    <Kucing p={[2.6, 0.02, -1.6]} s={1.7} f={f + 17} warna="#8a8a92" />
+    <Kucing p={[-4.5, 1.95, -1.2]} s={1.15} f={f} />
+    <Kucing p={[2.6, 0.02, -1.6]} s={1.05} f={f + 17} warna="#8a8a92" />
     <group position={[16.5, 0, 4.2]}><P g={G.box(2, 0.1, 1.2)} c="#c8453a" position={[0, 0.9, 0]} /><P g={G.box(2.1, 1.1, 1.3)} c="#c8453a" position={[0, 0.5, 0]} /></group>
     {/* tali lampu hias antar tiang */}
     {Array.from({ length: 22 }, (_, i) => <P key={i} g={G.sph(0.09, 6, 5)} c={["#ffe14a", "#ff8fb1", "#7fe0ff", "#a8f08a"][i % 4]} position={[-9 + i * 0.82, 4.6 - Math.sin((i / 21) * Math.PI) * -0.0 - 0.45 * Math.sin((i / 21) * Math.PI), -3.2]} o={false} />)}
@@ -114,7 +117,7 @@ export const Teras: React.FC<{ f: number }> = ({ f }) => (
     <SebarKit items={sb(SEBAR_C_TAMAN)} n={60} area={[-13, 13, -5.4, 5.0]} seed={11} avoid={(x, z) => Math.abs(x - 1.7) < 2.0 && z < 1} shadowEvery={9} />
     <KursiRotan p={[-6.8, 0, -5.4]} s={1.8} r={[0, 0.5, 0]} />
     <Box s={[1.6, 0.05, 1.0]} c="#c8453a" p={[-3.4, 0.03, -5.4]} o={false} /> {/* keset */}
-    <Kucing p={[-2.6, 0.05, -5.2]} s={2.2} f={f} />
+    <Kucing p={[-2.6, 0.05, -5.2]} s={1.2} f={f} />
     {[0, 1, 2, 3].map((i) => <Box key={i} s={[0.5, 0.12, 0.2]} c={["#3a7ac8", "#f2c94a", "#c8453a", "#6bbf6a"][i]} p={[-4.6 + i * 0.4, 0.07, -4.6 + (i % 2) * 0.3]} r={[0, 0.5 + i, 0]} o={false} />)}
     <PiringAyam p={[5.6, 1.0, -6.6]} s={3} />
     {Array.from({ length: 16 }, (_, i) => <P key={i} g={G.sph(0.13, 6, 5)} c={["#ffe14a", "#ff8fb1", "#7fe0ff", "#a8f08a"][i % 4]} position={[-10 + i * 1.3, 5.0 - 0.5 * Math.sin((i / 15) * Math.PI), -3.0]} o={false} />)}
@@ -139,7 +142,7 @@ export const RuangTengah: React.FC<{ f: number; layar?: number }> = ({ f, layar 
     <MonitorHacker p={[3.5, 0.84, 0.5]} s={0.5} layar="buffering" n={layar} />
     <PiringAyam p={[4.4, 0.86, 1.0]} s={3.4} />
     <P g={G.cyl(0.32, 0.3, 0.5, 12)} c="#e8e0cc" position={[2.9, 1.05, 0.9]} /> {/* toples kerupuk */}
-    <Kucing p={[-3.8, 0.9, -4.5]} s={2.0} f={f} warna="#d8d0c0" />
+    <Kucing p={[-3.5, 0.66, -4.6]} s={1.0} f={f} warna="#d8d0c0" />
     <Put list={LIST_D} />
     <pointLight position={[0, 4.2, -1]} intensity={22} distance={16} color="#ffe2b0" />
     <pointLight position={[-7, 3, -5]} intensity={10} distance={9} color="#ffd8a0" />

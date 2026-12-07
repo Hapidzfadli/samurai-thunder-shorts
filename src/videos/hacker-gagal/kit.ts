@@ -42,7 +42,7 @@ export const LIST_B: Item[] = [
   ...[-12, -4, 4, 12].map((x): Item => [RD + "electricity-pole", x, 0, -3.2, 0, SK.pole]),
   ...[-8, 0, 8].map((x): Item => [RD + "electricity-wires", x, 0, -3.2, 0, SK.pole]),
   [RD + "light-square", -16, 0, -2.6, 0, SK.lamp], [RD + "light-square", 8, 0, -2.6, Math.PI, SK.lamp],
-  [CA + "sedan", -10, 0, 4.5, 0.15, SK.car, "#b04a3a"], [CA + "van", 12, 0, 6.2, -0.1, SK.car, "#e8d8a0"], [CA + "hatchback-sports", 2, 0, 8.2, 0.05, SK.car, "#3a8ac8"],
+  [CA + "sedan", -15, 0, 6.5, 0.15, SK.car, "#b04a3a"], [CA + "van", 3, 0, 11.5, -0.1, SK.car, "#e8d8a0"], [CA + "hatchback-sports", -7, 0, 12.5, 0.05, SK.car, "#3a8ac8"],
   [RU + "detail-dumpster-closed", -4.5, 0, -1.2, 0.1, SK.dumpster], [RU + "detail-dumpster-open", 5.5, 0, -1.2, -0.2, SK.dumpster], [RU + "pallet", 14.8, 0, -1.0, 0.2, SK.pallet],
   [RU + "detail-bench", -1.0, 0, -1.6, 0, SK.bench], [SU + "planter", -6.4, 0, -2.4, 0, SK.planter], [SU + "planter", 10.5, 0, -2.4, 0, SK.planter],
   [SU + "tree-large", -20.5, 0, -2.6, 0, SK.treeL], [SU + "tree-large", 20.5, 0, -2.8, 0, SK.treeL], [SU + "tree-small", -2.2, 0, -8.2, 0, SK.treeS], [SU + "tree-small", 7.4, 0, -8.0, 0, SK.treeS],
