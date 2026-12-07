@@ -40,6 +40,11 @@ Untuk dunia arsitektur terhubung (contoh: Sel 04 → Lorong → Pos Jaga di `ble
    - Mesh lantai/plafon/bukit: `castShadow = false`, `receiveShadow = true`.
    - Karakter berrangka (*skinned mesh*) dari Blender tidak dipakai di Remotion — selalu gunakan kartu 2D `RetroCard` (`res={2}`) agar ekspresi dan gerakan presisi.
 
+## 2a. Keputusan: Blender untuk Aset, Remotion untuk Render (diukur 7 Des 2026)
+Uji animasi Roy di Blender (`blender/roy-sullivan/anim_petir.py`, Cycles GPU, Colab T4, 1080×1920, 64 sampel): **6,3 dtk/frame** → 180 frame = 19 menit; video 56 dtk (3.360 frame) ≈ **5,9 jam**. Denoiser CPU di Colab (2 vCPU) menambah ±40 dtk/frame sehingga tidak dipakai (noise diredam `hqdn3d`); **EEVEE tidak bisa jalan** di runtime Colab (tanpa Vulkan/GL, `EGL_BAD_MATCH`). Remotion merender video yang sama dalam belasan menit.
+- **Render video selalu Remotion + Three.js.** Jangan merender video penuh di Blender.
+- **Blender dipakai untuk membuat/merapikan aset `.glb`** (skrip per video di `blender/<slug>/`). Shot hook 1–2 buah boleh dirender di Blender bila dibutuhkan, lalu disambung (≈19 menit per 3 dtk).
+
 ## 2b. Pencahayaan Berlapis yang Terasa (Wajib, Blender & R3F)
 Satu matahari + hemisphere = datar. Setiap adegan wajib punya **4 lapis cahaya**, dibangun di Blender (lampu `SUN`/`AREA` + bake lightmap) **dan** diulang di R3F (`world.tsx`):
 1. **Key** (matahari/lampu utama): sudut **rendah** (elevasi ~25–35°) agar bayangan panjang; warna hangat (`#ffd9a8`–`#fff0cc`) untuk cerah, dingin & redup (`#c4d3e0`) untuk badai/mendung. `castShadow`, shadow map maks `2048`, `shadow-radius ≈ 4` (tepi lembut).
