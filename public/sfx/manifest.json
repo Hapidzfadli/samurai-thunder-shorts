@@ -1,0 +1,705 @@
+{
+  "license": "CC0 1.0 (Procedural DSP — scripts/audio/sfx_engine.py)",
+  "sampleRate": 44100,
+  "channels": 1,
+  "peakNorm": 0.9,
+  "count": 54,
+  "effects": {
+    "hujan": {
+      "category": "cuaca",
+      "path": "sfx/cuaca/hujan.wav",
+      "durationSec": 6.0,
+      "loop": true,
+      "peak": 0.9,
+      "bytes": 529244,
+      "defaults": {
+        "dur": 6.0,
+        "heavy": false,
+        "seed": 101
+      },
+      "description": "Hujan sedang berulang halus"
+    },
+    "hujan_deras": {
+      "category": "cuaca",
+      "path": "sfx/cuaca/hujan_deras.wav",
+      "durationSec": 6.0,
+      "loop": true,
+      "peak": 0.9,
+      "bytes": 529244,
+      "defaults": {
+        "dur": 6.0,
+        "heavy": true,
+        "seed": 103
+      },
+      "description": "Hujan badai deras berulang"
+    },
+    "angin": {
+      "category": "cuaca",
+      "path": "sfx/cuaca/angin.wav",
+      "durationSec": 6.0,
+      "loop": true,
+      "peak": 0.9,
+      "bytes": 529244,
+      "defaults": {
+        "dur": 6.0,
+        "seed": 1
+      },
+      "description": "Embusan angin luar ruangan"
+    },
+    "angin_kencang": {
+      "category": "cuaca",
+      "path": "sfx/cuaca/angin_kencang.wav",
+      "durationSec": 5.0,
+      "loop": true,
+      "peak": 0.9,
+      "bytes": 441044,
+      "defaults": {
+        "dur": 5.0,
+        "seed": 105
+      },
+      "description": "Angin kencang menderu"
+    },
+    "petir_retak": {
+      "category": "cuaca",
+      "path": "sfx/cuaca/petir_retak.wav",
+      "durationSec": 2.4,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 211724,
+      "defaults": {
+        "dur": 2.4,
+        "seed": 111
+      },
+      "description": "Sambaran petir retak tajam + gema"
+    },
+    "guntur": {
+      "category": "cuaca",
+      "path": "sfx/cuaca/guntur.wav",
+      "durationSec": 3.2,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 282284,
+      "defaults": {
+        "dur": 3.2,
+        "seed": 115
+      },
+      "description": "Guntur jauh menggema"
+    },
+    "ombak": {
+      "category": "cuaca",
+      "path": "sfx/cuaca/ombak.wav",
+      "durationSec": 6.0,
+      "loop": true,
+      "peak": 0.9,
+      "bytes": 529244,
+      "defaults": {
+        "dur": 6.0,
+        "seed": 941
+      },
+      "description": "Deburan ombak laut berulang"
+    },
+    "api_percik": {
+      "category": "listrik_api",
+      "path": "sfx/listrik_api/api_percik.wav",
+      "durationSec": 1.4,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 123522,
+      "defaults": {
+        "dur": 1.4,
+        "seed": 811
+      },
+      "description": "Percikan api & gesekan logam"
+    },
+    "api_unggun": {
+      "category": "listrik_api",
+      "path": "sfx/listrik_api/api_unggun.wav",
+      "durationSec": 5.0,
+      "loop": true,
+      "peak": 0.9,
+      "bytes": 441044,
+      "defaults": {
+        "dur": 5.0,
+        "seed": 121
+      },
+      "description": "Kobaran & letupan kayu bakar"
+    },
+    "ledakan": {
+      "category": "listrik_api",
+      "path": "sfx/listrik_api/ledakan.wav",
+      "durationSec": 1.9,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 167624,
+      "defaults": {
+        "dur": 1.9,
+        "seed": 125
+      },
+      "description": "Ledakan berat sub-bass + blast"
+    },
+    "listrik_dengung": {
+      "category": "listrik_api",
+      "path": "sfx/listrik_api/listrik_dengung.wav",
+      "durationSec": 4.0,
+      "loop": true,
+      "peak": 0.9,
+      "bytes": 352844,
+      "defaults": {
+        "dur": 4.0,
+        "f0": 100.0,
+        "seed": 131
+      },
+      "description": "Dengung transformator/tegangan tinggi"
+    },
+    "listrik_sengat": {
+      "category": "listrik_api",
+      "path": "sfx/listrik_api/listrik_sengat.wav",
+      "durationSec": 0.42,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 37088,
+      "defaults": {
+        "dur": 0.42,
+        "seed": 135
+      },
+      "description": "Sengatan busur listrik singkat"
+    },
+    "uap_semprot": {
+      "category": "listrik_api",
+      "path": "sfx/listrik_api/uap_semprot.wav",
+      "durationSec": 0.55,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 48554,
+      "defaults": {
+        "dur": 0.55,
+        "seed": 831
+      },
+      "description": "Semburan uap tekanan tinggi (SteamWipe)"
+    },
+    "desis_panas": {
+      "category": "listrik_api",
+      "path": "sfx/listrik_api/desis_panas.wav",
+      "durationSec": 1.6,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 141164,
+      "defaults": {
+        "dur": 1.6,
+        "seed": 139
+      },
+      "description": "Desis penggorengan/logam panas"
+    },
+    "hentak_bass": {
+      "category": "benda",
+      "path": "sfx/benda/hentak_bass.wav",
+      "durationSec": 0.65,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 57374,
+      "defaults": {
+        "dur": 0.65,
+        "f0": 95.0,
+        "f1": 30.0
+      },
+      "description": "Hantaman sub-bass sinematik hook/klimaks"
+    },
+    "debam": {
+      "category": "benda",
+      "path": "sfx/benda/debam.wav",
+      "durationSec": 0.25,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 22094,
+      "defaults": {
+        "seed": 3,
+        "f": 70.0
+      },
+      "description": "Benda jatuh/terbentur tumpul"
+    },
+    "klik_kayu": {
+      "category": "benda",
+      "path": "sfx/benda/klik_kayu.wav",
+      "durationSec": 0.12,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 10628,
+      "defaults": {
+        "f": 2200.0,
+        "seed": 7,
+        "d": 0.04
+      },
+      "description": "Ketukan kayu/mekanik singkat"
+    },
+    "kentongan": {
+      "category": "benda",
+      "path": "sfx/benda/kentongan.wav",
+      "durationSec": 1.04,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 91772,
+      "defaults": {
+        "n_hits": 4,
+        "gap": 0.16
+      },
+      "description": "Kentongan bambu beruntun"
+    },
+    "pintu_derit": {
+      "category": "benda",
+      "path": "sfx/benda/pintu_derit.wav",
+      "durationSec": 0.9,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 79424,
+      "defaults": {
+        "seed": 8
+      },
+      "description": "Derit engsel pintu tua"
+    },
+    "pintu_banting": {
+      "category": "benda",
+      "path": "sfx/benda/pintu_banting.wav",
+      "durationSec": 0.55,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 48554,
+      "defaults": {
+        "seed": 141
+      },
+      "description": "Pintu terbanting keras"
+    },
+    "kaca_pecah": {
+      "category": "benda",
+      "path": "sfx/benda/kaca_pecah.wav",
+      "durationSec": 0.85,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 75014,
+      "defaults": {
+        "dur": 0.85,
+        "seed": 145
+      },
+      "description": "Kaca pecah berhamburan"
+    },
+    "logam_bentur": {
+      "category": "benda",
+      "path": "sfx/benda/logam_bentur.wav",
+      "durationSec": 0.9,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 79424,
+      "defaults": {
+        "dur": 0.9,
+        "f0": 520.0,
+        "seed": 149
+      },
+      "description": "Benturan besi/logam nyaring"
+    },
+    "kertas_robek": {
+      "category": "benda",
+      "path": "sfx/benda/kertas_robek.wav",
+      "durationSec": 0.7,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 61782,
+      "defaults": {
+        "seed": 19
+      },
+      "description": "Kertas diremas/dilempar"
+    },
+    "langkah_kaki": {
+      "category": "gerak",
+      "path": "sfx/gerak/langkah_kaki.wav",
+      "durationSec": 1.61,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 142046,
+      "defaults": {
+        "n_steps": 4,
+        "gap": 0.34,
+        "seed": 155
+      },
+      "description": "Langkah kaki 4 ketuk ritmis"
+    },
+    "desir_cepat": {
+      "category": "gerak",
+      "path": "sfx/gerak/desir_cepat.wav",
+      "durationSec": 0.35,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 30912,
+      "defaults": {
+        "dur": 0.35,
+        "seed": 20
+      },
+      "description": "Swoosh gerakan cepat / transisi kamera"
+    },
+    "lesat": {
+      "category": "gerak",
+      "path": "sfx/gerak/lesat.wav",
+      "durationSec": 0.35,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 30912,
+      "defaults": {
+        "seed": 16
+      },
+      "description": "Benda kecil melesat cepat"
+    },
+    "pantul_komik": {
+      "category": "gerak",
+      "path": "sfx/gerak/pantul_komik.wav",
+      "durationSec": 0.35,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 30912,
+      "defaults": {
+        "f0": 380.0,
+        "dur": 0.35
+      },
+      "description": "Efek pegas/komik memantul"
+    },
+    "teguk": {
+      "category": "gerak",
+      "path": "sfx/gerak/teguk.wav",
+      "durationSec": 0.25,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 22094,
+      "defaults": {},
+      "description": "Menelan/kaget komik"
+    },
+    "pasir_tuang": {
+      "category": "gerak",
+      "path": "sfx/gerak/pasir_tuang.wav",
+      "durationSec": 1.8,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 158804,
+      "defaults": {
+        "dur": 1.8,
+        "seed": 821
+      },
+      "description": "Butiran pasir/beras dituang"
+    },
+    "gemerisik": {
+      "category": "gerak",
+      "path": "sfx/gerak/gemerisik.wav",
+      "durationSec": 1.2,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 105884,
+      "defaults": {
+        "dur": 1.2,
+        "seed": 2
+      },
+      "description": "Gemerisik dedaunan/pakaian"
+    },
+    "pop": {
+      "category": "ui",
+      "path": "sfx/ui/pop.wav",
+      "durationSec": 0.12,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 10628,
+      "defaults": {
+        "f": 600.0
+      },
+      "description": "Pop gelembung/callout muncul"
+    },
+    "bip": {
+      "category": "ui",
+      "path": "sfx/ui/bip.wav",
+      "durationSec": 0.12,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 10628,
+      "defaults": {
+        "f": 1760.0,
+        "dur": 0.12
+      },
+      "description": "Bip digital bersih"
+    },
+    "hud_hitung": {
+      "category": "ui",
+      "path": "sfx/ui/hud_hitung.wav",
+      "durationSec": 0.22,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 19448,
+      "defaults": {
+        "n": 2
+      },
+      "description": "Bunyi HUD progres/tahap"
+    },
+    "kamera_jepret": {
+      "category": "ui",
+      "path": "sfx/ui/kamera_jepret.wav",
+      "durationSec": 0.45,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 39734,
+      "defaults": {
+        "seed": 961
+      },
+      "description": "Jepret kamera + kilat"
+    },
+    "lonceng_ting": {
+      "category": "ui",
+      "path": "sfx/ui/lonceng_ting.wav",
+      "durationSec": 1.1,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 97064,
+      "defaults": {
+        "dur": 1.1,
+        "f0": 1320.0
+      },
+      "description": "Ting lonceng ide/jawaban benar"
+    },
+    "kilau_berhasil": {
+      "category": "ui",
+      "path": "sfx/ui/kilau_berhasil.wav",
+      "durationSec": 0.85,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 75014,
+      "defaults": {
+        "dur": 0.85
+      },
+      "description": "Arpeggio kilau sukses/payoff"
+    },
+    "alarm_salah": {
+      "category": "ui",
+      "path": "sfx/ui/alarm_salah.wav",
+      "durationSec": 0.42,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 37088,
+      "defaults": {
+        "dur": 0.42
+      },
+      "description": "Buzz peringatan gagal/salah"
+    },
+    "kereta_lewat": {
+      "category": "kendaraan",
+      "path": "sfx/kendaraan/kereta_lewat.wav",
+      "durationSec": 2.6,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 229364,
+      "defaults": {
+        "dur": 2.6,
+        "seed": 801
+      },
+      "description": "Kereta uap melintas Doppler 3 lapis"
+    },
+    "mesin": {
+      "category": "kendaraan",
+      "path": "sfx/kendaraan/mesin.wav",
+      "durationSec": 5.0,
+      "loop": true,
+      "peak": 0.9,
+      "bytes": 441044,
+      "defaults": {
+        "dur": 5.0,
+        "f0": 38.0,
+        "seed": 11,
+        "rev": 1.0
+      },
+      "description": "Mesin kendaraan/lokomotif idle berulang"
+    },
+    "mesin_ngebut": {
+      "category": "kendaraan",
+      "path": "sfx/kendaraan/mesin_ngebut.wav",
+      "durationSec": 2.5,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 220544,
+      "defaults": {
+        "dur": 2.5,
+        "f0": 42.0,
+        "seed": 12,
+        "rev": 1.65
+      },
+      "description": "Mesin akselerasi putaran tinggi"
+    },
+    "klakson": {
+      "category": "kendaraan",
+      "path": "sfx/kendaraan/klakson.wav",
+      "durationSec": 0.55,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 48554,
+      "defaults": {
+        "dur": 0.55
+      },
+      "description": "Klakson mobil klasik dua nada"
+    },
+    "rem_decit": {
+      "category": "kendaraan",
+      "path": "sfx/kendaraan/rem_decit.wav",
+      "durationSec": 1.2,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 105884,
+      "defaults": {
+        "dur": 1.2,
+        "seed": 165
+      },
+      "description": "Decit rem mendadak/ban selip"
+    },
+    "baling_kipas": {
+      "category": "kendaraan",
+      "path": "sfx/kendaraan/baling_kipas.wav",
+      "durationSec": 4.0,
+      "loop": true,
+      "peak": 0.9,
+      "bytes": 352844,
+      "defaults": {
+        "dur": 4.0
+      },
+      "description": "Putaran kipas/baling-baling"
+    },
+    "drone_dengung": {
+      "category": "kendaraan",
+      "path": "sfx/kendaraan/drone_dengung.wav",
+      "durationSec": 4.0,
+      "loop": true,
+      "peak": 0.9,
+      "bytes": 352844,
+      "defaults": {
+        "dur": 4.0
+      },
+      "description": "Dengung baling-baling drone"
+    },
+    "burung_hantu": {
+      "category": "makhluk",
+      "path": "sfx/makhluk/burung_hantu.wav",
+      "durationSec": 0.9,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 79424,
+      "defaults": {
+        "dur": 0.9
+      },
+      "description": "Suara hu-huu burung hantu malam"
+    },
+    "jangkrik": {
+      "category": "makhluk",
+      "path": "sfx/makhluk/jangkrik.wav",
+      "durationSec": 5.0,
+      "loop": true,
+      "peak": 0.9,
+      "bytes": 441044,
+      "defaults": {
+        "dur": 5.0,
+        "seed": 61
+      },
+      "description": "Jangkrik malam berulang"
+    },
+    "cit_tikus": {
+      "category": "makhluk",
+      "path": "sfx/makhluk/cit_tikus.wav",
+      "durationSec": 0.7,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 61782,
+      "defaults": {
+        "dur": 0.7
+      },
+      "description": "Cicit tikus/hewan kecil"
+    },
+    "kicau_burung": {
+      "category": "makhluk",
+      "path": "sfx/makhluk/kicau_burung.wav",
+      "durationSec": 0.9,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 79424,
+      "defaults": {
+        "dur": 0.9,
+        "seed": 171
+      },
+      "description": "Kicau burung pagi 3 nada"
+    },
+    "serangga_dengung": {
+      "category": "makhluk",
+      "path": "sfx/makhluk/serangga_dengung.wav",
+      "durationSec": 3.5,
+      "loop": true,
+      "peak": 0.9,
+      "bytes": 308744,
+      "defaults": {
+        "dur": 3.5,
+        "seed": 175
+      },
+      "description": "Dengung lebah/serangga terbang"
+    },
+    "ruang": {
+      "category": "suasana",
+      "path": "sfx/suasana/ruang.wav",
+      "durationSec": 5.0,
+      "loop": true,
+      "peak": 0.9,
+      "bytes": 441044,
+      "defaults": {
+        "dur": 5.0,
+        "seed": 40
+      },
+      "description": "Ambience ruangan hening"
+    },
+    "ruang_ramai": {
+      "category": "suasana",
+      "path": "sfx/suasana/ruang_ramai.wav",
+      "durationSec": 5.0,
+      "loop": true,
+      "peak": 0.9,
+      "bytes": 441044,
+      "defaults": {
+        "dur": 5.0,
+        "seed": 42
+      },
+      "description": "Suasana ruangan dengan gumaman pelan"
+    },
+    "kabel_tegang": {
+      "category": "suasana",
+      "path": "sfx/suasana/kabel_tegang.wav",
+      "durationSec": 1.3,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 114704,
+      "defaults": {
+        "dur": 1.3,
+        "f0": 190.0
+      },
+      "description": "Kabel baja putus/denting tegang"
+    },
+    "logam_mengerang": {
+      "category": "suasana",
+      "path": "sfx/suasana/logam_mengerang.wav",
+      "durationSec": 2.2,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 194084,
+      "defaults": {
+        "dur": 2.2,
+        "seed": 901
+      },
+      "description": "Derit rangka besi menahan beban"
+    },
+    "beton_runtuh": {
+      "category": "suasana",
+      "path": "sfx/suasana/beton_runtuh.wav",
+      "durationSec": 1.6,
+      "loop": false,
+      "peak": 0.9,
+      "bytes": 141164,
+      "defaults": {
+        "dur": 1.6,
+        "seed": 931
+      },
+      "description": "Runtuhan batu/beton keras"
+    }
+  }
+}

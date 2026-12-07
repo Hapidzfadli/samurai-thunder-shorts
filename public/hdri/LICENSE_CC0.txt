@@ -1,0 +1,11 @@
+Poly Haven HDRIs — CC0 1.0 Universal (Public Domain Dedication)
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Assets included:
+- siang.hdr    (kloofendal_48d_partly_cloudy_puresky)
+- senja.hdr    (kiara_1_dawn)
+- mendung.hdr  (overcast_soil_puresky)
+- malam.hdr    (moonless_golf)
+- interior.hdr (wooden_lounge)
+- studio.hdr   (studio_small_09)
