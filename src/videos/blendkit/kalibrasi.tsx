@@ -26,7 +26,7 @@ export const KalibrasiBlendkitModel: React.FC<{ kat?: string }> = ({ kat = "mobi
     <AbsoluteFill style={{ background: "#8fa0b0" }}>
       <ThreeCanvas width={2200} height={1100} camera={{ fov: 30, near: 0.1, far: 600, position: [0, maxH * 0.55 + 2, dist] }}>
         <OutlineCtx.Provider value={false}>
-          <Kit3DProvider urls={names}>
+          <Kit3DProvider urls={names.map((n) => "blendkit/" + n)}>
             <Rig cam={{ pos: [0, maxH * 0.5 + 2, dist], look: [0, maxH * 0.42, 0], fov: 30, roll: 0 }} />
             <color attach="background" args={["#8fa0b0"]} />
             <ToonRes />
@@ -36,7 +36,7 @@ export const KalibrasiBlendkitModel: React.FC<{ kat?: string }> = ({ kat = "mobi
             <RetroCard p={DIMAS_POLOS} position={[-total / 2 + 1, 0, 2.2]} height={1.75} card={CARD_PBR} />
             {names.map((n, i) => (
               <group key={n} position={[pos[i], 0, 0]} rotation={[0, -0.55, 0]}>
-                <KitProp name={n} s={1} />
+                <KitProp name={"blendkit/" + n} s={1} />
               </group>
             ))}
             {names.map((n, i) => (

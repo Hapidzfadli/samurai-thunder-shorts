@@ -110,7 +110,7 @@ def simpan_katalog(k: dict) -> None:
     baris = ["# Katalog aset Blendkit (standar PZClip)", "", "Dibuat oleh `scripts/kit/blendkit_standar.py`. Nama pakai: `blendkit/<kategori>/<slug>` di `Kit3DProvider urls`.", "", "| Nama pakai | Judul | Pembuat | Lisensi | Ukuran (m) | Segitiga | KB |", "|---|---|---|---|---|---|---|"]
     for nm, v in sorted(k.items()):
         dim = "x".join(str(i) for i in v.get("dim", [])) or "-"
-        baris.append(f"| `{nm}` | {v['judul']} | {v['pembuat']} | {v['lisensi']} | {dim} | {v.get('tris', '-')} | {v.get('kb', '-')} |")
+        baris.append(f"| `blendkit/{nm}` | {v['judul']} | {v['pembuat']} | {v['lisensi']} | {dim} | {v.get('tris', '-')} | {v.get('kb', '-')} |")
     open(os.path.join(OUT, "KATALOG.md"), "w").write("\n".join(baris) + "\n")
 
 
