@@ -22,6 +22,7 @@ if [ -f .venv/bin/activate ]; then
 fi
 export VOX_DEVICE="${VOX_DEVICE:-cuda}"
 export VOX_FPS=60
+export VOX_STEPS="${VOX_STEPS:-20}"
 python3 scripts/audio/voice_vox.py scripts/naskah/dokter_bakteri.json dokter_bakteri
 
 echo "=== [2/7] Build Audio Master (-14 LUFS) & Timing 60 fps ==="
@@ -42,7 +43,7 @@ npx remotion render src/index.ts DokterBakteri out/silent.mp4 \
   --x264-preset=fast
 
 echo "=== [6/7] Mux Video + Audio Master AAC 192k + Faststart ==="
-FINAL_MP4="exports/dokter-bakteri-60fps.mp4"
+FINAL_MP4="exports/dokter-bakteri-60fps-v1.mp4"
 ffmpeg -y -v error \
   -i out/silent.mp4 \
   -i public/audio/dokter_bakteri_master.mp3 \
@@ -50,12 +51,22 @@ ffmpeg -y -v error \
   -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart \
   "$FINAL_MP4"
 
+SIZE_BYTES=$(stat -c%s "$FINAL_MP4")
+if [ "$SIZE_BYTES" -gt 99614720 ]; then
+  echo "Ukuran $FINAL_MP4 ($SIZE_BYTES byte) > 95 MB, re-encode CRF 21..."
+  ffmpeg -y -v error \
+    -i "$FINAL_MP4" \
+    -c:v libx264 -crf 21 -preset fast -pix_fmt yuv420p -c:a copy -movflags +faststart \
+    "${FINAL_MP4}.tmp.mp4"
+  mv "${FINAL_MP4}.tmp.mp4" "$FINAL_MP4"
+fi
+
 echo "=== [7/7] Ekstrak Lembar Kontak 18 Frame + Audit ffprobe & ebur128 ==="
 DUR_SEC=$(ffprobe -v error -show_entries format=duration -of default=nw=1:nk=1 "$FINAL_MP4")
 ffmpeg -y -v error -i "$FINAL_MP4" \
   -vf "fps=18/${DUR_SEC},scale=360:640,tile=6x3" \
   -frames:v 1 -q:v 3 \
-  exports/qa/dokter-bakteri-final-sheet.jpg
+  exports/qa/dokter-bakteri-qa.jpg
 
 echo "--- Stream & Container Info ---"
 ffprobe -v error -show_format -show_streams -of compact=p=0:nk=0 "$FINAL_MP4"
@@ -64,4 +75,4 @@ echo "--- Audit Loudness EBU R128 ---"
 ffmpeg -hide_banner -nostats -i "$FINAL_MP4" -af ebur128=framelog=verbose -f null - 2>&1 | tail -n 15
 
 rm -f out/silent.mp4
-echo "SELESAI: $FINAL_MP4 (dan exports/qa/dokter-bakteri-final-sheet.jpg)"
+echo "SELESAI: $FINAL_MP4 (dan exports/qa/dokter-bakteri-qa.jpg)"

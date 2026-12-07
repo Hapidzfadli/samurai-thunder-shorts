@@ -28,6 +28,7 @@ import torch
 
 ROOT = Path(__file__).resolve().parents[2]
 FPS = int(os.environ.get("VOX_FPS", "60"))
+STEPS = int(os.environ.get("VOX_STEPS", "20"))
 WORK = ROOT / "out" / "voice"
 WORK.mkdir(parents=True, exist_ok=True)
 CAST = json.loads((ROOT / "voices" / "pengisi_suara.json").read_text())
@@ -73,7 +74,7 @@ class Voice:
         words = [(w.word.strip(), float(w.start), float(w.end)) for s in segs for w in s.words]
         return " ".join(w[0] for w in words), words
 
-    def line(self, text: str, style: str = "narasi", n: int = 3, steps: int = 10, voice: str = DEFAULT_VOICE):
+    def line(self, text: str, style: str = "narasi", n: int = 3, steps: int = STEPS, voice: str = DEFAULT_VOICE):
         tag = STYLE.get(style, style)
         full = (f"({tag})" if (tag and self.use_style_tags) else "") + text
         if voice in self.cast:
@@ -119,7 +120,7 @@ def build(script_path: Path, name: str):
                 score = difflib.SequenceMatcher(None, letters(text), letters(heard)).ratio()
                 print(f"    (cache) {score:.2f} <- {heard}", flush=True)
             else:
-                score, y, words = v.line(text, style, n=sc.get("takes", 3), voice=voice)
+                score, y, words = v.line(text, style, n=sc.get("takes", 3), steps=sc.get("steps", STEPS), voice=voice)
             y = y.copy()
             y[:fade] *= np.linspace(0, 1, fade)
             y[-fade:] *= np.linspace(1, 0, fade)
