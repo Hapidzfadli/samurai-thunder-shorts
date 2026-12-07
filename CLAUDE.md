@@ -10,18 +10,21 @@ Bahasa komunikasi dengan user: Bahasa Indonesia. Format video: vertikal 1080x192
    - daftar adegan **plus daftar gerakan (action beats) per adegan** (lihat bagian 3).
 3. Baru setelah disetujui: naskah + audio, lalu adegan, lalu still-check, lalu render.
 4. **Cek frame dari file video final** (bukan hanya still) sebelum dikirim. Kirim via SendUserFile + link GitHub `exports/` (user tidak bisa unduh dari kartu lampiran).
-5. Commit & push setiap selesai satu tahap; file kerja sementara (out/...) dimasukkan ke `.git/info/exclude`.
+5. **Perbaiki langsung (permintaan user)**: setiap kekurangan yang kamu temukan sendiri saat cek still/frame (tokoh terpotong, terhalang, cahaya salah, benda tak terlihat, dll.) langsung diperbaiki dan dicek ulang sebelum dikirim; jangan hanya dilaporkan sebagai "yang masih kurang". Laporkan ke user apa yang sudah diperbaiki, dan sisakan hanya hal yang memang butuh keputusan user.
+6. Commit & push setiap selesai satu tahap; file kerja sementara (out/...) dimasukkan ke `.git/info/exclude`.
 
 ## 2. Tampilan
 - Setiap latar padat properti (dinding bertekstur, perabot, dekorasi, lampu, tanaman, dll). Tidak ada ruangan kosong.
 - Karakter: pakaian berdetail (lipatan/bayangan, kelim, aksesoris, alas kaki), ekspresi wajah tidak tertutup janggut/kumis/topi.
 - Kamera tenang: glide lembut, push-in pelan, selalu menjauh lagi setelah close-up. Karakter tidak boleh saling menutupi wajah atau terpotong di tepi frame pada shot dialog.
 - Background terang dan jelas kecuali cerita butuh malam.
+- **Watermark kanal "PZClip" wajib di setiap video** (komponen `src/Watermark.tsx`, pojok kanan atas, semi-transparan; pasang di komposisi utama di atas grading, di bawah subtitle).
 
 ## 2b. Kualitas visual sinematik (acuan: video "Prisoner Who Tunneled Into a Bank" + Napoleon)
 Gaya: latar 3D (Blender → GLB) + tokoh kartun 2D datar, tetapi harus terlihat **sinematik**, bukan stiker di ruangan kosong.
 - **Pencahayaan**: tiap latar punya 1 sumber cahaya utama berarah jelas (sorot jendela/lampu) dan sisi lain lebih gelap; palet per adegan (dingin biru = tegang, hangat emas = akrab); adegan malam benar-benar gelap dengan cahaya dari lilin/lampu. Jangan cahaya rata.
 - **Kamera**: ganti shot tiap 2-3 detik, tidak ada shot statis >3 detik. Paket per adegan: lebar → medium → close-up → insert tangan → lebar. Variasikan gerak (fly-through, push-in/pull-back, orbit lambat, crane, tracking), pakai sudut rendah/miring (roll 3-6°), easing halus. Bingkai tokoh dengan benda latar depan (jeruji, tiang, tepi meja) dan blur ringan di kejauhan.
+- **Kamera dinamis & pengambilan gambar bagus (permintaan user)**: hampir setiap shot kamera BERGERAK halus (geser/truck, dolly maju-mundur, orbit pelan, crane, tracking mengikuti tokoh). Sudut bebas, **tampak depan juga boleh**; yang penting komposisinya bagus: tokoh di garis sepertiga, ruang kepala & ruang pandang cukup, ada lapisan depan-tengah-belakang (benda latar depan, tokoh, latar), garis/arah yang menuntun mata ke tokoh, sudut dipilih sesuai momen (lebar untuk tempat, medium untuk dialog, close-up untuk reaksi, insert untuk aksi kecil, sudut rendah untuk tokoh berkuasa/heroik, sudut tinggi untuk tokoh kecil/kalah), gerak kamera punya alasan (mengikuti aksi, mengungkap sesuatu, menekankan reaksi), dan jaga arah hadap konsisten antar-shot (tidak melompati garis 180°).
 - **Tokoh menyatu dengan latar**: bayangan jatuh nyata di lantai (bukan blob), rim light tipis di tepi, warna ambien dari lampu sekitar, garis tepi seragam tebalnya.
 - **Detail bercerita**: papan nama, layar, label nomor, noda/karat/retak, kertas berserakan, figuran di latar belakang; tekstur kotor/lapuk, bukan permukaan "baru".
 - **Atmosfer**: debu di sorot cahaya, daun, asap, bendera berkibar, kabut tipis untuk pemisahan lapisan, vignette + grading per adegan.
@@ -42,6 +45,60 @@ Gaya: latar 3D (Blender → GLB) + tokoh kartun 2D datar, tetapi harus terlihat 
   - **Ekspresi + gag visual**: kacamata hitam, gigi meringis, keringat, wajah puas/licik; reaksi tiap kalimat penting.
 - **Checklist pratinjau (cek sebelum kirim lembar kontak)**: tiap adegan ≥3 shot berbeda; ada 1 sumber cahaya berarah dengan sisi gelap yang terlihat; bayangan tokoh jatuh di lantai; ada benda bingkai depan di sebagian shot; tokoh tidak terhalang properti; adegan malam benar-benar gelap; **arah hadap tokoh sesuai arah geraknya; ada ≥1 pose selain berdiri per adegan aksi; tokoh yang lari/jalan benar-benar berpindah tempat.**
 
+## 2c. STANDAR DETAIL = video "terowongan-ke-brankas" (wajib ditiru setiap video baru)
+Acuan kualitas pilihan user: `exports/terowongan-ke-brankas.mp4` (lembar kontak: `exports/riset/terowongan-final-kontak.jpg`). Video baru harus minimal sedetail ini. Salin polanya, jangan menulis ulang dari nol:
+- **Latar Blender per lokasi** (`scripts/build_terowongan_glb.py` + tekstur PIL `scripts/tex_terowongan.py`): tiap lokasi diberi offset X sendiri (0, 400, 800, ...) dalam satu GLB; dinding bertekstur, papan nama, label nomor, retak/noda, figuran. Rancang ≥5-6 lokasi termasuk 1 shot penampang (cutaway) bila cerita punya ruang tersembunyi.
+- **Cahaya pantul hasil bake** (wajib): `BAKE=1 BAKE_SAMPLES=160 blender -b -noaudio --python scripts/build_<x>_glb.py -- public/models/<x>.glb` → lightmap `public/models/<x>_lm_<L>.png` (UV kedua "LM"), dimuat lewat `CineStage lightmaps=...`. Cycles: aktifkan addon, `use_denoising=False`. Plafon tidak memberi bayangan (nama "Plafon_*").
+- **Pasca-proses** `src/cinePost.tsx`: `CinePost` (ACES, IBL, N8AO, bloom, DOF, SMAA, vignette) + `LightShaft` + `Dust`.
+- **Pose lengkap** (`src/three/objectsBean.tsx`): `poseSit`, `poseKneel`, `poseCrouch`, `poseCrawl`, `poseWalkSide`, `poseRunSide`, `poseJump`, `poseDig`, `poseLie`, `poseClimb`; tampak `view: "side"` (profil), `turn` (¾), `back` (belakang). Tiap adegan aksi ≥1 pose selain berdiri.
+- **Benda di tangan** sebagai objek 3D (`InHand` di `src/three/objectsTerowongan.tsx`): bor, lentera, karung, uang, borgol, kuas, dll. Aksi kecil (tarik laci, tulis tembok, ambil uang) diperlihatkan langkah demi langkah.
+- **Mesin adegan** `src/scenesTerowongan.tsx` (Part/Stage/Multi: shot berkunci, aktor, item, efek) + `TitleHook`, insert tangan SVG (`MapInsert`), `EndCard`, subtitle 1 kata; komposisi `src/Terowongan.tsx` (dissolve 8 frame, `Watermark`, subtitle).
+- **Audio** `scripts/build_audio_terowongan.py`: SFX per aksi (bor, laci, tetes air, las, motor, kuas), musik ducking, loudness ±-14 LUFS.
+- **Proses persetujuan** seperti video itu: lembar karakter → ekspresi → latar → pose → pratinjau still per adegan → uji aksi → bake → render.
+- **Render lokal** (bila user memilih lokal, bukan Colab): `nohup bash scripts/render_lokal.sh <Comp> <frames> <audio> exports/<judul>.mp4 &` (per 300 frame, bisa dilanjutkan, hanya menggabung bila semua bagian ada). Container 4 core: ±20 menit per 300 frame (≈1,5-3 jam untuk 90 detik).
+
+## 2d. GAYA TOKOH STANDAR (pilihan user, berlaku untuk semua video baru)
+Tokoh digambar dengan gaya **"kepala lentur + bentuk tubuh beragam"** seperti video referensi "Prisoner Who Tunneled Into a Bank", bukan gaya Bean lama (kepala bulat kaku).
+- Perkakas: `src/three/drawBlob.ts` (`drawBlob`, `blobHead`, `BlobParams`); lembar acuan `exports/riset/prototipe-bentuk-tubuh.png` (komposisi `SheetBentukTubuh`).
+- Ciri wajib: kepala putih superelips melebar ke bawah, menempel ke badan tanpa leher; garis tepi tebal cokelat tua bergaya tangan; badan satu bentuk dengan bayangan lembut satu sisi + pita warna celana/seragam; lengan & kaki garis tunggal, tangan bulatan kecil, sepatu oval.
+- Pilih `build` sesuai tokoh: `gendut`, `kurus`, `sedang`, `kekar`, `pir`, `anak`, `nenek` (tambah bentuk baru bila perlu). Pemeran dalam satu video harus beragam bentuk tubuhnya.
+- Status: **SUDAH SIAP PAKAI** (dipakai di EUREKA & Tarantula). Perkakas: `src/three/drawBlob.ts` (wajah ekspresif: mata almond + kelopak per ekspresi, alis tebal, mulut berongga merah + gigi + lidah, `viseme` A/E/O/U/M, `emote` sweat/anger/sparkle/question/exclaim/heart/dizzy, `squash`, `blush`, `hairSway`; pakaian lengkap: seragam, `badge`, `nametag`, `cord`, motif hawaii/stripes/plaid, `gloves`, `strap`, topi polisi/beanie/dll, kacamata hitam bergaris, kumis, janggut, rambut sanggul/botak/dll; tampak `view` front/side/back + `turn`), `src/three/blobKit.tsx` (`BlobCard`, `BlobInHand`/`blobHandWorld`, pose `bSitFront/bSitSide/bCrouchSide/bKneelSide/bBowSide/bJump/bLie`), `src/three/blobMotion.ts` (`travel` = langkah terikat jarak tempuh, tanpa kaki meluncur; `gaitWalk/gaitRun/gaitFront`, `life` napas+kedip+lirik, `pop` kaget memantul, `jumpArc`, `mixPose`, `visemeAt` mulut per suku kata dari `*_timing.json`). Contoh lengkap: `src/SheetTarantula.tsx` (lembar pemeran) + `src/scenesTarantula.tsx`.
+- Tiap tokoh di adegan: selalu `life(f, seed)` (tidak pernah diam kaku), mulut `viseme: talk(scene, baris, f)` saat bicara, reaksi `pop` + `emote` tepat di kata pemicu, tokoh beraksi pegang benda lewat `BlobInHand`.
+
+## 2e. RETENSI SHORTS (dari data kanal: video 80-180 dtk mentok ±1k views, bertahan 45-58%, ditonton 40-52%)
+- **Durasi target ±55-60 detik (permintaan user: "jangan terlalu pendek, semenit aja"; maks 60).** Bila naskah kurang dari 55 dtk, tambah dialog lucu/reaksi tokoh atau narasi suasana (tanpa klaim fakta baru), bukan jeda kosong. Jeda antarkalimat ≤0,25 dtk, tempo narasi cepat.
+- **Detik 0 = hook**: visual paling aneh/lucu + kalimat konflik langsung jalan bersamaan di frame 0 (tanpa fade-in, salam, intro, atau judul kosong). Target bertahan >70%.
+- **Judul**: singkat, satu anomali/angka kontras/kejadian tak masuk akal; teks judul di layar sama dengan judul unggahan.
+- **Akhir**: twist/punchline di kalimat terakhir, tanpa "kesimpulannya", tanpa ajakan subscribe; kartu akhir ≤1 dtk; usahakan frame terakhir menyambung ke frame pertama (loop) agar ditonton ulang.
+- Rasa penasaran dibuka bertahap: pertanyaan utama di detik 0, jawaban baru di 75-85% durasi.
+
+## 2f. STANDAR TERBARU = video "3.000 Tarantula di Kaus Kaki" (`exports/tarantula-kaus-kaki.mp4`, 58,9 dtk)
+Alur yang dipakai dan wajib diulang untuk video berikutnya:
+1. Riset + rancangan adegan (`exports/riset/<x>-rancangan.md`) → lembar pemeran (`Sheet<X>.tsx`, bentuk tubuh beragam, pakaian lengkap) → latar Blender per lokasi (offset X 0/400/800/...).
+2. **Storyboard kamera profesional sebelum naskah** (`src/StoryboardTarantula.tsx`, lembar `exports/riset/tarantula-storyboard-kamera.jpg`): tiap shot 2 frame AWAL|AKHIR + label ukuran shot/lensa/gerak. Urutan klasik lebar → medium → close-up → insert → reaksi; tiap shot punya gerak bermotif (crane mengungkap, push-in saat sadar, dutch 6-8° + goyang saat kacau, over-shoulder untuk dialog, sudut rendah = berkuasa, sudut tinggi = kalah, makro + tarik fokus); insert 2D layar penuh (SVG tangan/layar) untuk aksi kecil. Minta persetujuan user atas storyboard.
+3. Naskah `scripts/naskah/<x>.json` → `voice_vox.py` → `build_audio_<x>.py` (salin `build_audio_tarantula.py`: SCENE_CFG, EVENTS, SFX khusus, musik ducking). **Cache suara per `<adegan>_<indeks>.wav`**: menambah kalimat → taruh di akhir daftar adegan, atau ganti nama file cache bila menyisipkan.
+4. Adegan pakai mesin `SceneRunner` di `src/scenesTarantula.tsx`: batas shot dihitung dari timing suara (kata/baris), bukan angka tetap, jadi otomatis ikut durasi suara.
+5. Pratinjau lembar kontak lewat komposisi `PratinjauVideo<X>` (`src/Tarantula.tsx`: `<Sequence from={i - pick}>`, **jangan `Freeze`** — semua frame jadi sama); isi `CEK` untuk render ulang frame tertentu saja. Render still pakai `--timeout=120000`.
+6. Bake lightmap (`BAKE=1`) bisa jalan bersamaan dengan pekerjaan lain, tapi **jeda bake (`kill -STOP`) saat membuat suara** (VoxCPM2 melambat 10× bila berebut CPU), lanjutkan dengan `kill -CONT`.
+7. Render gabungan Colab T4 + lokal (Tarantula: Colab 0-949, lokal 950-1767 per 210 frame, ±60 menit, 1,4 unit). T4 `--high-mem` sering "Service Unavailable": langsung pakai T4 biasa. Lokal ±17 frame/menit. Gabung dengan encode ulang, cek frame dari file final, `colab stop`.
+8. Kirim video + judul unggahan (= teks judul di layar) + saran komentar pertama (pertanyaan pilihan + catatan "berdasarkan berita, tokoh fiktif, diduga").
+
+### 2g. Contoh kedua standar 2f: "Lomba Punya Anak" (`exports/lomba-punya-anak.mp4`, 57,6 dtk, Stork Derby Toronto 1926-1936)
+Kode: `scripts/tex_stork.py`, `scripts/build_stork_glb.py` (5 lokasi), `src/SheetStork.tsx`, `src/StoryboardStork.tsx` (+ komposisi `GerakStork` = pratinjau gerak 7 frame/shot), `src/scenesStork.tsx`, `src/Stork.tsx`, `scripts/build_audio_stork.py`, `scripts/naskah/stork.json`. Pelajaran baru:
+- **Tekstur gambar (papan, potret, kalender, jendela) pakai `Q(...)` (quad UV 0..1), bukan `B(...)`**: UV kotak berpusat di titik nol sehingga gambar tampil terpotong/zoom.
+- Latar terbuka ke -Y: shot berbalik butuh dinding depan sendiri; kaca/etalase bermaterial licin memantulkan langit jadi putih silau.
+- Benda di tangan (`BlobInHand`) harus kecil dan diuji: bayi/akta besar menutupi wajah; bayi tegak (`BabyUp`) lebih terbaca daripada bayi telentang.
+- Cek gerak: render 7 frame berurutan per shot (kamera + animasi tokoh), periksa tokoh tidak keluar frame saat kamera bergerak (samakan jarak geser kamera dan tokoh).
+- Voice cache `out/voice/stork/`; 2 take per kalimat cukup (CPU ±45 mnt untuk 17 kalimat); tambah kalimat di akhir daftar adegan.
+- Render gabungan: Colab T4 frame 0-949 (±55 mnt, ±1,6 unit), lokal 950-1726 (4 potongan); gabung dengan encode ulang. Jika `colab exec` macet >60 dtk, `pkill -f "colab --auth"` lalu ulangi dengan `timeout`.
+
+### 2h. Contoh ketiga (cerita ORISINAL aksi): "Kurir Paket Terakhir" (`exports/kurir-paket-terakhir.mp4`, 58,5 dtk)
+Kode: `scripts/tex_kurir.py`, `scripts/build_kurir_glb.py`, `src/SheetKurir.tsx`, `src/StoryboardKurir.tsx` (SHOTS + `animShot` animasi per shot + `GerakKurir`), `src/scenesKurir.tsx` (PlanRunner: tiap adegan = daftar `{no shot, to, off, cam, talk}` memakai ulang SHOTS & `animShot`), `src/Kurir.tsx`, `scripts/build_audio_kurir.py`, `scripts/naskah/kurir.json`. Pola yang bisa dipakai ulang:
+- Untuk cerita karangan sendiri: tulis premis + hook + twist + loop lebih dulu, lalu daftar gerakan; tokoh semua fiktif.
+- **Satu sumber kebenaran untuk kamera + animasi**: `SHOTS` dan `animShot(no, shot, lf)` dipakai storyboard, pratinjau gerak, dan video akhir; adegan hanya menentukan batas shot dari timing suara.
+- Benda di tangan yang bermasalah (menghilangkan tokoh) diganti objek terpisah (`fx`) di dekat tangan; shot >3 dtk dipecah dengan `cam` pengganti.
+- Render gabungan Colab 0-949 (±54 mnt, ±1,0 unit) + lokal 950-1754 (4 potongan); sambungan dicek dari file final.
+
 ## 3. GERAKAN HARUS MASUK AKAL (aturan paling penting)
 Setiap aksi yang disebut narasi harus **terlihat dikerjakan dengan tangan/tubuh**, tidak boleh "tiba-tiba sudah terjadi".
 - **Benda penting (botol, sumbat, telur, surat, HP, dll) dibuat sebagai objek 3D terpisah** yang posisinya mengikuti titik tangan karakter yang memegang (pakai `beanHandWorld` di `src/three/objectsBean.tsx`), BUKAN digambar di dalam gambar karakter. Dengan begitu benda bisa berpindah tangan.
@@ -53,6 +110,7 @@ Setiap aksi yang disebut narasi harus **terlihat dikerjakan dengan tangan/tubuh*
   `serah botol: Abu jalan ke depan singgasana (0-40f) → membungkuk & julurkan botol (40-55f) → Raja julurkan tangan (50-60f) → botol pindah (60-75f) → Raja tarik botol ke dada (75-90f)`.
 
 ## 4. Suara
+- **REFERENSI VOICEOVER UTAMA (pilihan user 7-12-2026): `howcome`** = narator pria dari rekaman "How Come" (`voices/referensi/how_come_narator.mp3`, 63 dtk, bersih tanpa musik; klip referensi `voices/id_prompts/howcome_clean.wav` = kalimat 1-3, 0-11,48 dtk). Gaya yang ditiru: santai, cepat, bahasa gaul ("kalo", "gak", "pake"), komedi absurd berantai, kalimat pendek-padat, penutup bertanya ("Habis ini, mau kita bongkar apa?"). Jadi `default` di `voices/pengisi_suara.json`: semua narasi pakai `howcome`; `dodi` tetap untuk tokoh pria, `ara` untuk tokoh wanita. Tulis naskah narasi dengan gaya bahasa yang sama agar cocok dengan suaranya.
 - **Pengisi suara standar (pilihan user, wajib dipakai lebih dulu di setiap video baru):** 5 suara bersih di `voices/pengisi_suara.json` →
   `dodi` (narator utama/bawaan, juga pria muda), `nadia` (narator wanita serius/sejarah), `nadia_ceria` (narator wanita komedi),
   `butini` (ibu-ibu/ibu kos), `ara` (cewek muda polos). Pilih per baris naskah (kolom ke-3) atau per adegan (`"voice"`).
@@ -80,6 +138,13 @@ Setiap aksi yang disebut narasi harus **terlihat dikerjakan dengan tangan/tubuh*
   - Notebook siap pakai: `colab/render_napoleon.ipynb` (salin dan ganti `BRANCH`, `COMP`, `AUDIO`, `OUT_NAME`). Runtime T4 GPU; secret `GITHUB_TOKEN` (read) di panel Secrets; mode `--gl=angle-egl`; hasil + audio digabung dan disalin ke Drive `MyDrive/shorts-render/`. Uji 10 detik dulu dengan `FRAMES="0-299"`.
   - Alur per render: (1) `colab new -s <nama> --gpu T4 --high-mem`; (2) minta user menyetujui host runtime di environment (alamat `*.prod.r.colab.dev` unik per sesi, tambahkan host persisnya lewat update_environment); (3) tar proyek (package*.json, tsconfig, remotion.config.ts, src, public/models, **semua `public/**/*.json`** karena `src/Root.tsx` mengimpornya — tanpa itu bundel gagal, + audio komposisi) lalu `colab upload`; (4) jalankan skrip setup+render di runtime secara **latar belakang** (nohup, tulis log ke file) karena `colab exec` memutus koneksi bila 30 detik tanpa keluaran; pantau log dengan `colab exec`/`ls`; (5) `colab download` hasilnya, mux audio, QA frame, kirim; (6) selalu `colab stop` setelah selesai agar compute unit tidak terbuang.
   - Colab CLI (`pip install -U google-colab-cli`, perintah `colab new --gpu T4`, `colab exec`, `colab download`, `colab usage`): login dari container butuh `gcloud auth application-default login --no-launch-browser --scopes=openid,https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/userinfo.email,https://www.googleapis.com/auth/colaboratory`, lalu pakai `colab --auth adc ...`. Kode verifikasi hanya berlaku selama proses login hidup (jaga container tetap aktif, mis. dengan Monitor). Host yang harus diizinkan di environment: `colab.research.google.com`, `colab.pa.googleapis.com`, `oauth2.googleapis.com`, `www.googleapis.com`.
+  - **Fakta render GPU (diuji 29/30-11-2026, video EUREKA)**: di Colab T4 `nvidia-smi` menunjukkan GPU **0% / 0 MiB** saat render, baik `--gl=angle-egl` dengan headless shell maupun `--chrome-mode=chrome-for-testing` (malah lebih lambat). Jadi render sebenarnya jalan di CPU: T4 biasa (2 CPU) ±19 frame/menit, lokal (4 CPU) ±14, Kaggle 2×T4 (4 CPU, jatuh ke swangle) ±7,4, TPU v5e-1 ±10. Kecepatan ditentukan CPU, bukan GPU, sampai jalur EGL NVIDIA untuk Chromium berhasil diaktifkan.
+  - **Cara render tercepat saat ini = gabungan**: Colab T4 merender frame awal (`--frames=0-N`), container lokal merender sisanya per potongan bersamaan, lalu digabung. Hasil EUREKA (1.343 frame): ±45 menit, ±1,4 unit. Potongan Colab (yuv420p) dan lokal (yuvj420p) beda rentang warna: gabung dengan encode ulang (`scale=in_range=pc:out_range=tv,format=yuv420p`), jangan `concat -c copy`.
+  - **Jangan `pkill -f chrome`/`pkill -f run.sh` di runtime Colab**: runtime ikut mati (unit terbuang). Hentikan render dengan PID spesifik.
+  - **Sesi "pruned"**: Colab CLI kadang menghapus sesi dari catatan lokal walau runtime hidup. Sambung ulang dengan `python3 scripts/colab_reattach.py <nama>` (ambil token dari daftar assignment server). Jangan jalankan dua perintah `colab` bersamaan.
+  - **Kaggle**: token di network secrets (host www.kaggle.com + api.kaggle.com); CLI lewat `python3 scripts/kaggle_cli.py ...` dengan `KAGGLE_USERNAME=hapidfadli` (pemeriksaan token lokal dilewati, proxy menyisipkan token asli). Notebook latar tidak bisa dipantau sebelum selesai: tulis progres ke output kecil.
+  - **TPU v5e-1 (`--tpu V5E1`) JANGAN dipakai untuk render** (diuji 29-11-2026): mesin 24 vCPU + 47 GB RAM, tetapi render Remotion tetap ±10 frame/menit (sama dengan container ini, T4 ±80 frame/menit) baik dengan `--concurrency=20` maupun 10 render paralel terpisah; CPU 80-95% menganggur. Biaya ±3,3 unit/jam terbuang.
+  - Jika `colab sessions` menampilkan sesi `[?]` (tanpa nama, mis. ganda dari `colab new` yang di-timeout), `colab stop` tidak bisa; matikan lewat `python3 -c "from colab_cli.common import state; from colab_cli.auth import AuthProvider; state.auth_provider=AuthProvider.ADC; state.client.unassign('<endpoint>')"`, lalu pastikan `colab usage` = 0/jam.
   - Sebelum membuat runtime, cek saldo `colab usage` dan minta persetujuan user (memakai compute unit, ±1-2 unit/jam untuk T4). Hentikan runtime (`colab stop`) setelah selesai.
 
 ## 6. Gaya standar & perkakas yang dipakai ulang (jangan menulis ulang dari nol)

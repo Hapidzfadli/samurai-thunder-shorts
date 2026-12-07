@@ -12,7 +12,7 @@ Pakai (dengan .venv/bin/python):
 naskah.json: [{"scene": "hook", "lines": [["narasi", "Kalimat utuh."], ["tegang", "Kalimat utuh!", "nadia"]]}, ...]
 emosi: narasi | santai | tegang | tegas | bisik
 suara (opsional, kolom ke-3 tiap baris atau "voice" per adegan): kunci di voices/pengisi_suara.json
-    (dodi | nadia | nadia_ceria | butini | ara). Tanpa itu dipakai "default" (dodi bersih).
+    (howcome | dodi | nadia | nadia_ceria | butini | ara). Tanpa itu dipakai "default" (howcome = narator referensi "How Come").
     "dodi_lama" = potongan emosi dodi lama dari analysis/mp3 (perilaku sebelum 25 Nov 2026).
 Hasil: public/audio/<nama>_voice.wav (+ .mp3) dan src/<nama>_voice.json.
 """
@@ -58,9 +58,11 @@ class Voice:
         for k, v in CAST["voices"].items():  # suara bersih: satu referensi utuh per tokoh, gaya lewat tag
             self.cast[k] = WORK / f"cast_{k}.wav"
             subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(ROOT / v["file"]), "-ar", "24000", "-ac", "1", str(self.cast[k])], check=True)
-        self.tts = VoxCPM.from_pretrained("openbmb/VoxCPM2", load_denoiser=False, optimize=False, device="cpu")
+        import os
+        dev = os.environ.get("VOX_DEVICE", "cpu")  # Colab GPU: VOX_DEVICE=cuda
+        self.tts = VoxCPM.from_pretrained("openbmb/VoxCPM2", load_denoiser=False, optimize=False, device=dev)
         self.sr = self.tts.tts_model.sample_rate
-        self.asr = WhisperModel("small", device="cpu", compute_type="int8")
+        self.asr = WhisperModel("small", device="cpu", compute_type="int8")  # ctranslate2 CUDA tidak tersedia di Colab
         self.use_style_tags = use_style_tags
 
     def hear(self, y: np.ndarray, sr: int):
