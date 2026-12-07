@@ -110,6 +110,7 @@ Setiap aksi yang disebut narasi harus **terlihat dikerjakan dengan tangan/tubuh*
   `serah botol: Abu jalan ke depan singgasana (0-40f) → membungkuk & julurkan botol (40-55f) → Raja julurkan tangan (50-60f) → botol pindah (60-75f) → Raja tarik botol ke dada (75-90f)`.
 
 ## 4. Suara
+- **REFERENSI VOICEOVER UTAMA (pilihan user 7-12-2026): `howcome`** = narator pria dari rekaman "How Come" (`voices/referensi/how_come_narator.mp3`, 63 dtk, bersih tanpa musik; klip referensi `voices/id_prompts/howcome_clean.wav` = kalimat 1-3, 0-11,48 dtk). Gaya yang ditiru: santai, cepat, bahasa gaul ("kalo", "gak", "pake"), komedi absurd berantai, kalimat pendek-padat, penutup bertanya ("Habis ini, mau kita bongkar apa?"). Jadi `default` di `voices/pengisi_suara.json`: semua narasi pakai `howcome`; `dodi` tetap untuk tokoh pria, `ara` untuk tokoh wanita. Tulis naskah narasi dengan gaya bahasa yang sama agar cocok dengan suaranya.
 - **Pengisi suara standar (pilihan user, wajib dipakai lebih dulu di setiap video baru):** 5 suara bersih di `voices/pengisi_suara.json` →
   `dodi` (narator utama/bawaan, juga pria muda), `nadia` (narator wanita serius/sejarah), `nadia_ceria` (narator wanita komedi),
   `butini` (ibu-ibu/ibu kos), `ara` (cewek muda polos). Pilih per baris naskah (kolom ke-3) atau per adegan (`"voice"`).

@@ -12,7 +12,7 @@ Pakai (dengan .venv/bin/python):
 naskah.json: [{"scene": "hook", "lines": [["narasi", "Kalimat utuh."], ["tegang", "Kalimat utuh!", "nadia"]]}, ...]
 emosi: narasi | santai | tegang | tegas | bisik
 suara (opsional, kolom ke-3 tiap baris atau "voice" per adegan): kunci di voices/pengisi_suara.json
-    (dodi | nadia | nadia_ceria | butini | ara). Tanpa itu dipakai "default" (dodi bersih).
+    (howcome | dodi | nadia | nadia_ceria | butini | ara). Tanpa itu dipakai "default" (howcome = narator referensi "How Come").
     "dodi_lama" = potongan emosi dodi lama dari analysis/mp3 (perilaku sebelum 25 Nov 2026).
 Hasil: public/audio/<nama>_voice.wav (+ .mp3) dan src/<nama>_voice.json.
 """
