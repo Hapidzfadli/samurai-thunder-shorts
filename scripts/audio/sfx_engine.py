@@ -774,14 +774,20 @@ def music_storm(total: float, ip_t, ip_v, mutes) -> np.ndarray:
 
 # ---------------------------------------------------------------- polish suara narator
 def _biquad(x: np.ndarray, kind: str, f0: float, gain_db: float, q: float = 0.9) -> np.ndarray:
-    """EQ biquad RBJ ('peak' atau 'hishelf') — standar studio, tanpa trik pengurangan berfase."""
+    """EQ biquad RBJ ('peak', 'lowshelf', 'hishelf') — standar studio, tanpa trik pengurangan berfase."""
     A = 10 ** (gain_db / 40.0); w0 = 2 * np.pi * f0 / SR; al = np.sin(w0) / (2 * q); c = np.cos(w0)
     if kind == "peak":
         b = [1 + al * A, -2 * c, 1 - al * A]; a = [1 + al / A, -2 * c, 1 - al / A]
-    else:  # hishelf
+    elif kind == "lowshelf":
+        sq = 2 * np.sqrt(A) * al
+        b = [A * ((A + 1) - (A - 1) * c + sq), 2 * A * ((A - 1) - (A + 1) * c), A * ((A + 1) - (A - 1) * c - sq)]
+        a = [(A + 1) + (A - 1) * c + sq, -2 * ((A - 1) + (A + 1) * c), (A + 1) + (A - 1) * c - sq]
+    elif kind == "hishelf":
         sq = 2 * np.sqrt(A) * al
         b = [A * ((A + 1) + (A - 1) * c + sq), -2 * A * ((A - 1) + (A + 1) * c), A * ((A + 1) + (A - 1) * c - sq)]
         a = [(A + 1) - (A - 1) * c + sq, 2 * ((A - 1) - (A + 1) * c), (A + 1) - (A - 1) * c - sq]
+    else:
+        raise ValueError(f"jenis EQ tidak dikenal: {kind} (peak | lowshelf | hishelf)")
     return signal.lfilter(np.array(b) / a[0], np.array(a) / a[0], x).astype(np.float32)
 
 
