@@ -83,11 +83,18 @@ def strip_extensions(path):
         # gaya ilustrasi tanpa IBL kuat: metalness penuh tampil hitam di Three.js -> batasi (standar PZClip)
         pb = m.setdefault("pbrMetallicRoughness", {})
         pb["metallicFactor"] = min(pb.get("metallicFactor", 1.0), 0.45)
-        for ext in ("KHR_materials_clearcoat", "KHR_materials_ior", "KHR_materials_specular", "KHR_materials_sheen"):
+        # kaca "transmission" tampil hitam di Three.js tanpa pass transmisi: ganti jadi kaca transparan biasa
+        if "KHR_materials_transmission" in m.get("extensions", {}):
+            m["alphaMode"] = "BLEND"
+            bc = pb.get("baseColorFactor", [1, 1, 1, 1])
+            pb["baseColorFactor"] = [bc[0], bc[1], bc[2], 0.35]
+            pb["metallicFactor"] = 0.0
+            pb["roughnessFactor"] = 0.05
+        for ext in ("KHR_materials_clearcoat", "KHR_materials_ior", "KHR_materials_specular", "KHR_materials_sheen", "KHR_materials_transmission", "KHR_materials_volume"):
             m.get("extensions", {}).pop(ext, None)
         if not m.get("extensions"):
             m.pop("extensions", None)
-    js["extensionsUsed"] = [e for e in js.get("extensionsUsed", []) if e not in ("KHR_materials_clearcoat", "KHR_materials_ior", "KHR_materials_specular", "KHR_materials_sheen")]
+    js["extensionsUsed"] = [e for e in js.get("extensionsUsed", []) if e not in ("KHR_materials_clearcoat", "KHR_materials_ior", "KHR_materials_specular", "KHR_materials_sheen", "KHR_materials_transmission", "KHR_materials_volume")]
     jb = json.dumps(js, separators=(",", ":")).encode()
     jb += b" " * ((4 - len(jb) % 4) % 4)
     open(path, "wb").write(struct.pack("<III", 0x46546C67, 2, 12 + 8 + len(jb) + len(rest)) + struct.pack("<II", len(jb), 0x4E4F534A) + jb + rest)
