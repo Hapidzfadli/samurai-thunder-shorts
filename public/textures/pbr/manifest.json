@@ -1,0 +1,129 @@
+{
+  "asphalt": {
+    "source": "Poly Haven",
+    "assetId": "asphalt_02",
+    "license": "CC0 1.0",
+    "resolution": "512x512 (Drive 1K)",
+    "maps": {
+      "albedo": "textures/pbr/asphalt/albedo.jpg",
+      "normal": "textures/pbr/asphalt/normal.jpg",
+      "roughness": "textures/pbr/asphalt/roughness.jpg",
+      "ao": "textures/pbr/asphalt/ao.jpg"
+    },
+    "driveZip": "asphalt_polyhaven_asphalt_02_1k.zip"
+  },
+  "concrete": {
+    "source": "Poly Haven",
+    "assetId": "brushed_concrete",
+    "license": "CC0 1.0",
+    "resolution": "512x512 (Drive 1K)",
+    "maps": {
+      "albedo": "textures/pbr/concrete/albedo.jpg",
+      "normal": "textures/pbr/concrete/normal.jpg",
+      "roughness": "textures/pbr/concrete/roughness.jpg",
+      "ao": "textures/pbr/concrete/ao.jpg"
+    },
+    "driveZip": "concrete_polyhaven_brushed_concrete_1k.zip"
+  },
+  "brick": {
+    "source": "Poly Haven",
+    "assetId": "brick_4",
+    "license": "CC0 1.0",
+    "resolution": "512x512 (Drive 1K)",
+    "maps": {
+      "albedo": "textures/pbr/brick/albedo.jpg",
+      "normal": "textures/pbr/brick/normal.jpg",
+      "roughness": "textures/pbr/brick/roughness.jpg",
+      "ao": "textures/pbr/brick/ao.jpg"
+    },
+    "driveZip": "brick_polyhaven_brick_4_1k.zip"
+  },
+  "wood_planks": {
+    "source": "Poly Haven",
+    "assetId": "oak_wood_planks",
+    "license": "CC0 1.0",
+    "resolution": "512x512 (Drive 1K)",
+    "maps": {
+      "albedo": "textures/pbr/wood_planks/albedo.jpg",
+      "normal": "textures/pbr/wood_planks/normal.jpg",
+      "roughness": "textures/pbr/wood_planks/roughness.jpg",
+      "ao": "textures/pbr/wood_planks/ao.jpg"
+    },
+    "driveZip": "wood_planks_polyhaven_oak_wood_planks_1k.zip"
+  },
+  "metal_rust": {
+    "source": "Poly Haven",
+    "assetId": "metal_plate_02",
+    "license": "CC0 1.0",
+    "resolution": "512x512 (Drive 1K)",
+    "maps": {
+      "albedo": "textures/pbr/metal_rust/albedo.jpg",
+      "normal": "textures/pbr/metal_rust/normal.jpg",
+      "roughness": "textures/pbr/metal_rust/roughness.jpg",
+      "ao": "textures/pbr/metal_rust/ao.jpg"
+    },
+    "driveZip": "metal_rust_polyhaven_metal_plate_02_1k.zip"
+  },
+  "grass_ground": {
+    "source": "Poly Haven",
+    "assetId": "grass_ground",
+    "license": "CC0 1.0",
+    "resolution": "512x512 (Drive 1K)",
+    "maps": {
+      "albedo": "textures/pbr/grass_ground/albedo.jpg",
+      "normal": "textures/pbr/grass_ground/normal.jpg",
+      "roughness": "textures/pbr/grass_ground/roughness.jpg",
+      "ao": "textures/pbr/grass_ground/ao.jpg"
+    },
+    "driveZip": "grass_ground_polyhaven_grass_ground_1k.zip"
+  },
+  "gravel_soil": {
+    "source": "Poly Haven",
+    "assetId": "gravel",
+    "license": "CC0 1.0",
+    "resolution": "512x512 (Drive 1K)",
+    "maps": {
+      "albedo": "textures/pbr/gravel_soil/albedo.jpg",
+      "normal": "textures/pbr/gravel_soil/normal.jpg",
+      "roughness": "textures/pbr/gravel_soil/roughness.jpg",
+      "ao": "textures/pbr/gravel_soil/ao.jpg"
+    },
+    "driveZip": "gravel_soil_polyhaven_gravel_1k.zip"
+  },
+  "metal_brushed": {
+    "source": "ambientCG",
+    "assetId": "Metal064",
+    "license": "CC0 1.0",
+    "resolution": "512x512 (Drive 1K)",
+    "maps": {
+      "albedo": "textures/pbr/metal_brushed/albedo.jpg",
+      "normal": "textures/pbr/metal_brushed/normal.jpg",
+      "roughness": "textures/pbr/metal_brushed/roughness.jpg"
+    },
+    "driveZip": "metal_brushed_ambientcg_Metal064_1K-JPG.zip"
+  },
+  "tiles_kitchen": {
+    "source": "ambientCG",
+    "assetId": "Tiles141",
+    "license": "CC0 1.0",
+    "resolution": "512x512 (Drive 1K)",
+    "maps": {
+      "albedo": "textures/pbr/tiles_kitchen/albedo.jpg",
+      "normal": "textures/pbr/tiles_kitchen/normal.jpg",
+      "roughness": "textures/pbr/tiles_kitchen/roughness.jpg"
+    },
+    "driveZip": "tiles_kitchen_ambientcg_Tiles141_1K-JPG.zip"
+  },
+  "fabric": {
+    "source": "ambientCG",
+    "assetId": "Fabric087",
+    "license": "CC0 1.0",
+    "resolution": "512x512 (Drive 1K)",
+    "maps": {
+      "albedo": "textures/pbr/fabric/albedo.jpg",
+      "normal": "textures/pbr/fabric/normal.jpg",
+      "roughness": "textures/pbr/fabric/roughness.jpg"
+    },
+    "driveZip": "fabric_ambientcg_Fabric087_1K-JPG.zip"
+  }
+}

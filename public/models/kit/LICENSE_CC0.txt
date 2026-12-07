@@ -1,0 +1,9 @@
+PZClip 3D Asset Kits — CC0 1.0 Universal (Public Domain Dedication)
+Sources:
+- Quaternius (https://quaternius.com) — Downtown City MegaKit, Realistic Car Pack, Train Pack,
+  Ultimate House Interior Pack, Ultimate Furniture Pack, Ultimate Food Pack,
+  Ultimate Animated Animals, Animated Cute Fish Pack, Stylized Nature MegaKit,
+  Ultimate Stylized Nature Pack, Ultimate Nature Pack, Ultimate Crops Pack
+- Poly Haven (https://polyhaven.com/models) — street_lamp_01, fire_hydrant, painted_wooden_bench,
+  metal_trash_can, concrete_road_barrier
+License: https://creativecommons.org/publicdomain/zero/1.0/
