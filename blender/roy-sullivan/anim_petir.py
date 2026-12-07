@@ -312,7 +312,7 @@ if ENGINE.startswith("EEVEE"):
         try: sc.render.engine = name; break
         except TypeError: continue
 else:
-    sc.render.engine = "CYCLES"; sc.cycles.samples = SAMPLES; sc.cycles.use_denoising = True; sc.cycles.max_bounces = 4
+    sc.render.engine = "CYCLES"; sc.cycles.samples = SAMPLES; sc.cycles.use_denoising = os.environ.get("RT_DENOISE", "1") == "1"; sc.cycles.max_bounces = 4
     sc.cycles.use_adaptive_sampling = True
     if DEVICE == "GPU":
         cp = bpy.context.preferences.addons["cycles"].preferences
