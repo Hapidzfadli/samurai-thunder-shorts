@@ -34,7 +34,7 @@ KATEGORI = {
     "rel-kereta": dict(tipe="model", q=["steam locomotive", "locomotive", "train carriage", "freight wagon", "railway track"], blok=["toy", "robot", "light", "lamp", "oil can", "hat", "shoe", "punk", "bag"], n=3, tris=40000, mb=12, ukuran={"panjang": 16.0}, rentang=[7.0, 26.0], long_z=True),
     "rel": dict(tipe="model", q=["train tracks", "rail track", "railroad track", "railway"], wajib=["rail", "track"], blok=["locomotive", "oil can", "light", "warning", "wall", "station", "toy", "hat", "tie ", "robot"], n=3, tris=15000, mb=14, long_z=True),
     "jalan": dict(tipe="model", q=["street lamp", "traffic cone", "bench", "road sign", "bollard", "fence"], blok=["scan", "photoscan", "road", "highway"], n=5, tris=8000, mb=8),
-    "alam": dict(tipe="model", q=["tree", "pine tree", "bush", "rock", "palm tree"], blok=["christmas", "decorated", "grass", "supplies", "coastal"], n=5, tris=15000, mb=12),
+    "alam": dict(tipe="model", q=["tree", "pine tree", "bush", "rock", "palm tree"], blok=["christmas", "decorated", "grass", "supplies", "coastal", "sd70", "locomotive", "train", "class", "tank"], n=5, tris=15000, mb=12),
     "properti": dict(tipe="model", q=["barrel", "crate", "wooden box", "trash can", "mailbox"], blok=["kitchen", "sci-fi", "scan", "set"], n=4, tris=8000, mb=8),
     "tekstur": dict(tipe="material", q=["asphalt", "concrete", "wood planks", "rust metal", "grass", "brick", "dirt ground", "gravel", "sand", "tiles"], blok=["procedural", "glass"], n=8, tex=1024),
     "langit": dict(tipe="hdr", q=["sky", "sunset", "night sky", "cloudy sky"], blok=[], n=3, tex=2048),
@@ -143,7 +143,7 @@ def bangun(kats: list) -> None:
                     unduh(x, raw)
                     info = jalankan("tekstur", raw, os.path.join(OUT, kat, sg), {"tex": c["tex"]})
                 else:
-                    raw = os.path.join(RAW, kat, f"{sg}.blend")
+                    raw = os.path.join(RAW, kat, f"{sg}.exr")
                     unduh(x, raw)
                     info = jalankan("langit", raw, os.path.join(OUT, kat, f"{sg}.jpg"), {"w": c["tex"]})
             except Exception as e:  # noqa: BLE001

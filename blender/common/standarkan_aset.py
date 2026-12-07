@@ -129,7 +129,7 @@ def model(src, dst, o):
     print(json.dumps({"tris": tris(), "dim": [round(g.x, 2), round(g.z, 2), round(g.y, 2)], "kb": os.path.getsize(dst) // 1024, "ukuran_asli": asli, "skala": round(k, 3)}))
 
 
-CLASS = (("albedo", "albedo"), ("diffuse", "albedo"), ("color", "albedo"), ("basecolor", "albedo"), ("rough", "rough"), ("normal", "normal"), ("nor_gl", "normal"), ("metal", "metal"), ("displace", "disp"), ("height", "disp"), ("_ao", "ao"))
+CLASS = (("albedo", "albedo"), ("diffuse", "albedo"), ("diff", "albedo"), ("basecolor", "albedo"), ("color", "albedo"), ("rough", "rough"), ("nor_gl", "normal"), ("normal", "normal"), ("_nor", "normal"), ("metal", "metal"), ("displace", "disp"), ("disp", "disp"), ("height", "disp"), ("_ao", "ao"))
 
 
 def tekstur(src, outdir, o):
@@ -159,16 +159,20 @@ def tekstur(src, outdir, o):
 
 
 def langit(src, dst, o):
-    bpy.ops.wm.open_mainfile(filepath=src)
-    im = max(bpy.data.images, key=lambda i: i.size[0] * i.size[1]) if bpy.data.images else None
-    if not im:
-        sys.exit("tidak ada gambar langit")
+    """HDRI Blendkit = berkas OpenEXR equirectangular -> panorama JPG sRGB (AgX) untuk kubah langit"""
+    reset()
+    p = src
+    if not src.lower().endswith(".exr"):
+        import shutil
+        p = src + ".exr"
+        shutil.copy(src, p)
+    im = bpy.data.images.load(p)
     w = o.get("w", 2048)
     im.scale(w, w // 2)
     sc = bpy.context.scene
     sc.render.image_settings.file_format = "JPEG"
     sc.render.image_settings.quality = 90
-    sc.view_settings.view_transform = "Standard"
+    sc.view_settings.view_transform = "AgX"
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     im.save_render(dst, scene=sc)
     print(json.dumps({"px": [w, w // 2], "kb": os.path.getsize(dst) // 1024}))
