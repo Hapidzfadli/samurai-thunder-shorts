@@ -124,6 +124,8 @@ const CARD_PBR = {
   contactShadow: true,
 };
 
+const ROKET_HDRIS: HdriMood[] = ["senja", "siang", "mendung", "studio"];
+
 /** Jendela SteamWipe bersih: aktif hanya pada [center-halfWin, center+halfWin] */
 const wipeWindow = (f: number, center: number, halfWin = 9) => {
   const u = (f - (center - halfWin)) / (halfWin * 2);
@@ -1227,8 +1229,9 @@ const SceneDokterRoket3D: React.FC<{ f: number; turCam?: Cam }> = ({ f, turCam }
           exposure: inStudio ? 0.98 : f >= L05_0 && f < L07_0 ? 0.92 : 0.95,
           env: inStudio ? 0.65 : f >= L05_0 && f < L06_0 ? 0.50 : 0.58,
           hdri: hdriMood,
+          preloadHdris: ROKET_HDRIS,
           hdriBackground: true,
-          hdriBlur: 0,
+          hdriBlur: 0.015,
           ao: 0.90,
           aoRadius: 0.60,
           bloom: 0.08,
