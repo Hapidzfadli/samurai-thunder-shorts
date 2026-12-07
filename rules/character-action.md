@@ -28,6 +28,19 @@ Setiap tokoh yang tampil — termasuk figuran yang bergerak — **wajib bisa** m
 - Gerakan bertanda ⚠️ **wajib dibuat dulu** di `src/characters/retroMotion.ts` (bersama, bukan di modul video) sebelum dipakai, lalu ditampilkan di `MotionSheetRetro` sebagai bukti QA.
 - Arah hadap tokoh harus selalu cocok dengan arah geraknya di dunia 3D (lihat §4 "Arah Hadap Konsisten").
 
+## 2b. Standar Gerakan Hidup (WAJIB semua tokoh di layar — ditetapkan 7 Des 2026)
+Tokoh tidak boleh statis. Setiap `RetroCard` yang tampil memakai dua lapis deterministik (frame + seed, tanpa state) dan hasilnya disebar ke `drawRetro`:
+```ts
+const face = faceAt(f, { seed, moods: [[0,"datar"],[150,"sombong"]], talk: lipSync(t, words), hits: [[205,"nod"]] });
+const body = bodyAt(f, { seed, stances: [[0,"tegak"],[170,"sombong"]], gestures: [[205,"emph"]], walk: { from, to, pace, view: "sideR" } });
+<RetroCard p={{ ...TOKOH, ...body, ...face, headTilt: (body.headTilt??0)+(face.headTilt??0), squash: (body.squash??0)+(face.squash??0) }} faceCam />
+```
+**Wajah (`src/characters/faceLife.ts`, rig kontinu di `drawRetro`)**: `lidL/lidR` (kelopak 0–1), `browL/browR` ([kemiringan°, angkat]), `lookY`, `mouth {open, smile, smirk, teeth}`. Mood: `datar sombong nyengir tertawa kaget curiga marah senang`; transisi halus ±0,14 dtk. Kedip alami (`blinkAmt`): selang 1,8–4,6 dtk, tutup 3 f, tahan 2 f, buka 7 f @60, kadang ganda. Goyang idle + lirikan cepat (`idle`) selalu aktif. Angguk/geleng/miring berpegas (`hits`) dipicu di kata yang ditekan. Lip-sync: `lipSync(t, wordsSec)` dari timestamp Whisper (`wordsSec` di `voice.json`), mulut menutup di antara kata.
+**Badan (`src/characters/bodyLife.ts`, `lean` di `drawRetro` = badan miring berporos di telapak)**: sikap `tegak santai sombong tegang senang` (berat badan berpindah pelan, lengan menyusul badan, napas), gestur berpegas `emph shrug cheer wave think` (pasang `emph` di kata penting, bukan sembarang), jalan berbobot menghadap kamera atau menyamping (ancang-ancang, badan condong, lengan tertinggal, hentakan berhenti, putar bersama dip `squash`). Tokoh latar juga hidup (stance + mood + seed berbeda), bukan patung.
+**Pelengkap wajib**: bayangan kontak di bawah tiap tokoh (mengecil saat melompat); langkah kaki diselaraskan fase jalan (`kit("gedebuk")` di `u = k/(2·pace)` detik) + swoosh halus di gestur; tangan di pinggang = `armR [54,-96]` (siku keluar).
+**QA wajib sebelum render panjang**: render lembar `SheetWajahHidup` (sebelum/sesudah), `StripKedip` (kedip frame demi frame) dan `SheetBadanHidup` (sikap, gestur, siklus jalan); cek still dari momen jalan, bicara, gestur. Bila mengubah `drawRetro.ts`, render lembar pemeran video lama sebelum & sesudah lalu bandingkan **pixel demi pixel** (harus identik: semua parameter rig bersifat opsional).
+**Batas yang diketahui**: rig wajah baru hanya tampak depan/3-4 (tampak samping masih gaya lama); alis tertutup poni rendah (diberi tepi putih tipis; naikkan rambut bila perlu); lip-sync masih heuristik (suku kata ≈ panjang kata / 3,3); `bodyAt` untuk jalan ke arah kamera dan menyamping, belum berlari.
+
 ## 3. Tempo Aksi Gesit
 Karakter harus terasa **cekatan dan lincah**, bukan lambat seperti boneka:
 - Semua durasi di bawah dalam **detik** (frame @60 fps dalam kurung). Pustaka `retroMotion` berbasis 30 fps → panggil dengan `t30(frame)`.

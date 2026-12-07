@@ -19,22 +19,21 @@ Seluruh aturan produksi disusun modular di folder **`rules/`**:
 
 | Folder | Tanggung Jawab |
 |---|---|
-| `src/engine/` | Inti 3D (`fx.tsx` + `ImpactBurst`/`DustBurst`/`DebrisBurst`/`ComicVfx`/`ScreenCallout`/`WorldCallout3D`, `postprocess.tsx` HDRI per mood + N8AO + DoF, `glbLoader` `KitProvider`/`InstancedKit`/`AnimatedGlb` 60 fps Draco/Meshopt, `ui/Subtitle` keyword highlight + spring pop) |
+| `src/engine/` | Inti 3D (`fx.tsx` efek sinematik, `postprocess.tsx` ACES+IBL+N8AO+Bloom+DoF dinamis, `toon`, `primitives`, `glbLoader`, `timing`, `fps`, `ui/Watermark`, `ui/Subtitle`) |
 | `src/camera/` | `CameraRig` (`roll = 0`), kamera freestyle + Steadicam (`freestyle.ts`), helper sinematik (`cinemaShots.tsx`) |
-| `src/style/` | `pbrMat` (`normalMap`, `roughnessMap`, `aoMap`, UV repeat, `usePbrTextures`) & `retroMat`, `RetroSky`, tekstur kanvas (`textures.ts`), perabot & properti |
-| `src/characters/` | `drawRetro` (4 arah + 9 ekspresi), `CharacterCard` (`BeanCard` / `RetroCard` `contactShadow` lembut + `RetroInHand`), `retroMotion` (`act()`, `idleAlive()`, pegas & gerak sekunder) |
-| `src/kits/` & `docs/` | Katalog & QA skala aset CC0 60 fps (`KitCatalog.tsx`), daftar inventaris & pemakaian lengkap: [`docs/KIT_CATALOG.md`](./docs/KIT_CATALOG.md) |
+| `src/style/` | `pbrMat` & `retroMat`, `RetroSky` (palet pegunungan biru + awan krem), tekstur kanvas (`textures.ts`), perabot & properti |
+| `src/characters/` | `drawRetro` (4 arah + 9 ekspresi), `CharacterCard` (`BeanCard` billboard Y-dunia anti-gepeng / `RetroCard` / `RetroInHand`), `retroMotion`, lembar acuan |
 | `src/videos/` | Modul mandiri per video — **acuan utama: `kereta-pasir/`** (60 fps, fakta/teknik) & **`sawah-tikus/`** (60 fps, fiksi toon + kit CC0) + arsip 30 fps (`kotak-komputer/`, `lubang-nasi/`, `kursi-balon/`) |
-| `public/` | Aset siap pakai: `models/kit/` (162 model 3D 6 kategori), `hdri/` (6 HDRI Poly Haven CC0), `textures/pbr/` (10 set PBR), `sfx/` (54 SFX prosedural + 18 foley Kenney CC0), `draco/` |
 | `blender/` | Helper bersama (`common/helpers.py`) & skrip pembangunan dunia 3D PBR per video |
-| `scripts/` | Pipeline audio (`audio/sfx_engine.py` + `vo_polish()`, `audio/sfx_kit.py` -> `public/sfx/`, `voice_vox.py`, `build_<slug>.py`), naskah (`naskah/`), & skrip render (`render/`) |
-| `exports/` | Video MP4 final & lembar QA (`exports/qa/`, termasuk `exports/qa/kit-catalog-qa.jpg`) |
+| `scripts/` | Pipeline audio (`audio/sfx_engine.py`, `voice_vox.py`, `build_<slug>.py`), naskah (`naskah/`), & skrip render Colab/lokal (`render/`) |
+| `exports/` | Video MP4 final & lembar QA (`exports/qa/`) |
 
 ## Ringkasan Aturan Emas (Gaya Utama "Kereta Pasir")
 0. **Hook Gaya Kotak Komputer (acuan performa ±30 rb)**: tokoh manusia besar di frame 0 melakukan hal absurd pada dirinya sendiri, kalimat pertama "Pria ini [hal absurd]...", kisah nyata terverifikasi; lihat `rules/README.md`. Sawah Tikus hanya acuan teknik, bukan hook.
 1. **Storytelling 5 Babak + Pembawaan Narator Keren**: Hook anomali detik 0 → Konflik/rival + *running gag* → Eskalasi 3 tahap (HUD progres + 4 mood cahaya) → *Pattern interrupt* analogi 3 dtk berlatar kontras terang → Klimaks payoff + *callback* punchline. Narasi pendek-mengalir (`dodi` multi-emosi `tegang`/`narasi`/`tegas`/`santai`) dengan 2 jeda bedah `0,45 dtk`.
 2. **Visual Hybrid PBR + Bokeh Depth-of-Field + Kaya Efek (60 fps)**: Lingkungan & kendaraan memakai `pbrMat()` terkalibrasi + `<CinePost>` dengan **DoF bokeh dinamis (`focus: cam.look`)** + Bloom + N8AO + efek lengkap `src/engine/fx.tsx` (lampu 3 lapis `HeadlightRig`, cutaway Fresnel lokal `XRayCylinder`/`XRayBox`/`XRayPipe`, `SteamWipe` 3D, kipas percikan `SparkStream`, `RainStreaks`, asap/debu sprite radial lembut).
 3. **Karakter 2D Bulat Anti-Gepeng & Aksi Fisik Nyata**: `RetroCard` (`res={2}`) wajib memakai **`faceCam: true`** (billboard Y-dunia sejati di `BeanCard`) pada adegan kamera diagonal/freestyle agar tidak pernah gepeng; lengkap 4 arah + 9 ekspresi, properti 3D nyata di tangan (`RetroInHand`), `life(f, seed, 60)`, dan lip-sync `talkAt(..., mouthFreq())`.
+   **Gerakan hidup wajib (§2b `character-action.md`)**: tiap tokoh di layar memakai `faceAt` (mood, kelopak/alis kontinu, kedip alami, kepala berpegas) + `bodyAt` (berat badan, gestur, jalan berbobot) + `lipSync` dari timestamp kata; tokoh latar ikut hidup.
 4. **Kamera `roll = 0` Mengikuti Tiap Klausa Narasi**: sudut dinamis kaya variasi (diagonal tinggi, makro 1 objek besar, rendah setinggi rel/lantai, aerial, close-up ekspresi) + Steadicam breathing + tremor fisik saat objek melesat/bergetar.
 5. **Audio 3-Lapis Spatial Stereo (`-14 LUFS`)**: VoxCPM2 GPU (`VOX_FPS=60`, skor Whisper ≥ 0,95) + sub-bass hook detik 0 + sapuan stereo (`put_sweep`) & ruang stereo lebar (`bed_stereo`) + musik ducking.
 6. **Durasi ≤ 60 dtk & Hook 3 Detik**: target 50–58 detik (`≤ 3.600 frame` @60 fps); frame 0 langsung aksi utama + judul anomali + sub-bass punch tanpa intro/salam.
