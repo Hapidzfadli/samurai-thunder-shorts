@@ -28,15 +28,19 @@ if ! python3 -c "import voxcpm, faster_whisper, scipy" >/dev/null 2>&1; then
   pip install -q voxcpm faster-whisper scipy soundfile
 fi
 
-echo "=== [1/7] VoxCPM2 Multi-Emosi Voice-Over (60 fps, CUDA) ==="
-if [ -f .venv/bin/activate ]; then
-  # shellcheck disable=SC1091
-  source .venv/bin/activate
+if [ "${SKIP_VOX:-0}" = "1" ] && [ -f src/videos/roket-rel/data/voice.json ]; then
+  echo "=== [1/7] SKIP_VOX=1: memakai voice.json & klip WAV yang sudah ada ==="
+else
+  echo "=== [1/7] VoxCPM2 Multi-Emosi Voice-Over (60 fps, CUDA) ==="
+  if [ -f .venv/bin/activate ]; then
+    # shellcheck disable=SC1091
+    source .venv/bin/activate
+  fi
+  export VOX_DEVICE="${VOX_DEVICE:-cuda}"
+  export VOX_FPS=60
+  export VOX_STEPS="${VOX_STEPS:-20}"
+  python3 scripts/audio/voice_vox.py scripts/naskah/roket_rel.json roket_rel
 fi
-export VOX_DEVICE="${VOX_DEVICE:-cuda}"
-export VOX_FPS=60
-export VOX_STEPS="${VOX_STEPS:-20}"
-python3 scripts/audio/voice_vox.py scripts/naskah/roket_rel.json roket_rel
 
 echo "=== [2/7] Build Audio Master (-14 LUFS) & Timing 60 fps ==="
 python3 scripts/audio/build_roket_rel.py
