@@ -8,7 +8,7 @@ import type { RetroParams } from "./drawRetro";
 import { walkSide } from "./retroMotion";
 
 type A2 = [number, number];
-export type Stance = "tegak" | "santai" | "sombong" | "tegang" | "senang";
+export type Stance = "tegak" | "santai" | "sombong" | "tegang" | "senang" | "duduk";
 type S = { lean: number; legL: A2; legR: A2; armL: A2; armR: A2; bob: number; sway: number; hz: number };
 
 export const STANCES: Record<Stance, S> = {
@@ -18,6 +18,8 @@ export const STANCES: Record<Stance, S> = {
   // sombong: tangan kanan di pinggang, dagu naik, berat di kaki kiri
   sombong: { lean: -3.2, legL: [1, 0],    legR: [-14, 18],  armL: [-13, 9],  armR: [54, -96],  bob: 0,  sway: 1.6, hz: 0.16 },
   tegang:  { lean: 0,    legL: [2, -1],   legR: [-2, 1],    armL: [-8, 6],   armR: [8, -6],    bob: 2,  sway: 0.6, hz: 0.5 },
+  // duduk di balik meja (badan bawah tertutup meja 3D): siku keluar, lengan bawah menyilang ke papan ketik
+  duduk:   { lean: 0,    legL: [4, -2],   legR: [-4, 2],    armL: [-34, 78],  armR: [34, -78],  bob: -2, sway: 0.7, hz: 0.2 },
   senang:  { lean: 1.5,  legL: [5, -3],   legR: [-6, 4],    armL: [-26, 20], armR: [26, -20],  bob: 3,  sway: 2.4, hz: 0.3 },
 };
 
@@ -31,13 +33,15 @@ const spring = (u: number) => (u <= 0 ? 0 : Math.min(1.15, Math.exp(-u * 3.4) * 
 /** Selubung halus: masuk `a`, tahan, keluar `b` (detik). */
 const env = (u: number, hold: number, a = 0.15, b = 0.25) => (u < 0 ? 0 : u < a ? sm(u / a) : u < a + hold ? 1 : sm(1 - (u - a - hold) / b));
 
-export type Gesture = [frame: number, kind: "emph" | "shrug" | "cheer" | "wave" | "think", amp?: number];
+export type Gesture = [frame: number, kind: "emph" | "shrug" | "cheer" | "wave" | "think" | "banting" | "jatuh" | "berdiri" | "menyerah" | "tunjuk" | "pegang" | "panjat", amp?: number];
 
 export type BodyOpts = {
   seed?: number;
   fps?: number;
   stances: [frame: number, stance: Stance][];
   gestures?: Gesture[];
+  /** jendela mengetik (frame); rate = ketukan/detik tiap tangan (bawaan 7); amp 0..1 */
+  typing?: { from: number; to: number; rate?: number; amp?: number }[];
   /** jalan menghadap kamera di jendela frame [from,to] (kaki menapak, ancang-ancang di awal, hentakan di akhir) */
   walk?: { from: number; to: number; pace?: number; view?: "front" | "sideR" | "sideL" };
 };
@@ -86,7 +90,43 @@ export const bodyAt = (f: number, o: BodyOpts): Partial<RetroParams> => {
     } else if (kind === "think") {
       const e = env(u, 1.2) * amp;
       armR = l2(armR, [30, -128], e); headTilt += 5 * e;
+    } else if (kind === "banting") { // kedua lengan terangkat lalu menghantam ke bawah (dip + hentakan)
+      const up = sm(u / 0.22) * (1 - sm((u - 0.22) / 0.07)), hit = spring(u - 0.29) * amp;
+      armL = l2(armL, [-128, 18], up * amp); armR = l2(armR, [128, -18], up * amp);
+      squash += 0.06 * hit - 0.03 * up * amp; bob += 8 * up * amp - 5 * hit; headTilt += 4 * hit;
+    } else if (kind === "jatuh") { // kepala jatuh ke meja: badan menunduk, lengan terkulai
+      const e = env(u, 1.6, 0.25, 0.4) * amp;
+      squash += 0.17 * e; headTilt += 32 * e; bob -= 10 * e; lean += 5 * e;
+      armL = l2(armL, [-6, 4], e); armR = l2(armR, [6, -4], e);
+    } else if (kind === "berdiri") { // bangkit dari kursi: lompatan kecil + dip
+      const r = spring(u) * amp;
+      bob += 26 * r; squash -= 0.05 * r + 0.04 * Math.exp(-14 * u) * Math.sin(Math.PI * Math.min(1, u / 0.12));
+      armL = [armL[0] - 18 * r, armL[1]]; armR = [armR[0] + 18 * r, armR[1]];
+    } else if (kind === "menyerah") { // bahu turun, lengan terkulai, napas berat
+      const e = env(u, 1.4, 0.4, 0.5) * amp;
+      armL = l2(armL, [-5, 2], e); armR = l2(armR, [5, -2], e);
+      squash += 0.095 * e + 0.012 * e * Math.sin(u * TAU * 0.9); headTilt += 13 * e; lean -= 2.5 * e; bob -= 7 * e;
+    } else if (kind === "tunjuk") { // menunjuk ke samping (layar)
+      const e = env(u, 0.9) * amp;
+      armR = l2(armR, [84, -2], e); headTilt -= 3 * e;
+    } else if (kind === "pegang") { // memegang benda di atas kepala (wajan/antena)
+      const e = env(u, 1.5, 0.25, 0.3) * amp;
+      armL = l2(armL, [-152, 10], e); armR = l2(armR, [152, -10], e); bob += 4 * e;
+    } else if (kind === "panjat") { // memanjat: lengan & kaki bergantian naik-turun
+      const e = env(u, 1.5, 0.2, 0.3) * amp, w = Math.sin(u * TAU * 2.4);
+      armL = l2(armL, [-140 + 40 * w, 10], e); armR = l2(armR, [140 + 40 * w, -10], e);
+      legL = l2(legL, [30 * w, -50 * Math.max(0, w)], e); legR = l2(legR, [-30 * w, -50 * Math.max(0, -w)], e);
+      bob += 10 * e * Math.abs(w);
     }
+  }
+
+  // mengetik: lengan bawah bergetar cepat bergantian (dengan sedikit badan ikut mengangguk)
+  for (const w of o.typing ?? []) {
+    if (f < w.from || f > w.to) continue;
+    const a = (w.amp ?? 1) * sm((f - w.from) / (0.12 * fps)) * sm((w.to - f) / (0.12 * fps) + 0.001 + 0.2), r = w.rate ?? 7;
+    armL = [armL[0] + 5 * Math.sin(t * TAU * r), armL[1] + 16 * a * Math.sin(t * TAU * r)];
+    armR = [armR[0] - 5 * Math.sin(t * TAU * r + 2.4), armR[1] - 16 * a * Math.sin(t * TAU * r + 2.4)];
+    bob += 1.6 * a * Math.abs(Math.sin(t * TAU * r * 0.5)); headTilt += 1.2 * a * Math.sin(t * TAU * r * 0.25);
   }
 
   // jalan berbobot (menghadap kamera atau menyamping)
