@@ -40,11 +40,13 @@ STYLE = {
     "tegas": "commanding, firm, loud",
     "bisik": "whispering, sly, quiet",
 }
-_NUM = r"\b(se|satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|sepuluh|sebelas|belas|puluh|ratus|ribu|juta|nol)\b"
+_NUM = r"\b(?:ke)?(se|satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|sepuluh|sebelas|belas|puluh|ratus|ribu|juta|nol)\b"
 
 
 def letters(x: str) -> str:
-    return re.sub(r"[^a-z]", "", re.sub(_NUM, " ", x.lower()))
+    s = re.sub(r"\bdr\.?\b", "dokter", x.lower())
+    s = re.sub(r"\bke[\s-]*\d+\b", " ", s)
+    return re.sub(r"[^a-z]", "", re.sub(_NUM, " ", s))
 
 
 class Voice:
@@ -52,7 +54,7 @@ class Voice:
         from voxcpm import VoxCPM
         from faster_whisper import WhisperModel
 
-        torch.set_num_threads(4)
+        torch.set_num_threads(min(4, os.cpu_count() or 2))
         self.cast = {}
         for k, v in CAST["voices"].items():
             self.cast[k] = WORK / f"cast_{k}.wav"
@@ -63,7 +65,17 @@ class Voice:
         dev = os.environ.get("VOX_DEVICE", "cpu")  # Colab GPU: VOX_DEVICE=cuda
         self.tts = VoxCPM.from_pretrained("openbmb/VoxCPM2", load_denoiser=False, optimize=False, device=dev)
         self.sr = self.tts.tts_model.sample_rate
-        self.asr = WhisperModel("small", device="cpu", compute_type="int8")
+        asr_dev = os.environ.get("VOX_ASR_DEVICE", "cuda" if dev == "cuda" else "cpu")
+        asr_ct = os.environ.get("VOX_ASR_COMPUTE", "float16" if asr_dev == "cuda" else "int8")
+        try:
+            self.asr = WhisperModel("small", device=asr_dev, compute_type=asr_ct)
+            if asr_dev == "cuda":
+                list(self.asr.transcribe(np.zeros(4000, np.float32), language="id", beam_size=1)[0])
+        except Exception as exc:
+            print(f"[ASR] Fallback ke CPU int8 ({asr_dev}/{asr_ct} gagal: {exc})", flush=True)
+            asr_dev, asr_ct = "cpu", "int8"
+            self.asr = WhisperModel("small", device="cpu", compute_type="int8")
+        print(f"[ASR] Whisper small aktif ({asr_dev}/{asr_ct})", flush=True)
         self.use_style_tags = use_style_tags
 
     def hear(self, y: np.ndarray, sr: int):
@@ -91,7 +103,7 @@ class Voice:
             print(f"    take {i + 1}/{n}: {score:.2f} <- {heard}", flush=True)
             if best is None or score > best[0]:
                 best = (score, y, words)
-            if score > 0.97:
+            if score >= 0.96:
                 break
         return best
 
