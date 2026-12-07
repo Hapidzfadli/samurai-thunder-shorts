@@ -51,7 +51,21 @@ def prepare(path):
     bpy.context.view_layer.objects.active = ms[0]
     bpy.ops.object.join()
     body = bpy.context.view_layer.objects.active
+    for im in bpy.data.images:  # tekstur warna dipakai ganda -> impor menandai Non-Color: paksa sRGB agar pratinjau tidak gelap
+        if "albedo" in im.name.lower() and "normal" not in im.name.lower():
+            im.colorspace_settings.name = "sRGB"
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    for m in bpy.data.materials:  # scan: tekstur warna dipakai ganda -> sambungkan langsung ke Base Color agar kulit tidak gelap di pratinjau
+        if not m.use_nodes:
+            continue
+        nt = m.node_tree
+        bsdf = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
+        tex = next((n for n in nt.nodes if n.type == "TEX_IMAGE" and n.image and "albedo" in n.image.name.lower() and "phone" not in n.image.name.lower()), None)
+        if bsdf and tex:
+            for l in list(bsdf.inputs["Base Color"].links):
+                nt.links.remove(l)
+            nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+            bsdf.inputs["Roughness"].default_value = 0.8
     for o in list(bpy.context.scene.objects):
         if o.type != "MESH":
             bpy.data.objects.remove(o)
@@ -124,19 +138,29 @@ def pose(arm, P, root=(0, 0, 0), yaw=0.0, spine=(0, 0, 0), sz=1.0, head=(0, 0, 0
 
 def setup_render(P, out_w=480, out_h=640):
     sc = bpy.context.scene
-    sc.render.engine = "BLENDER_WORKBENCH"
+    sc.render.engine = "CYCLES"  # Workbench/EEVEE butuh OpenGL (tidak ada di mesin headless); Cycles CPU sampel rendah
+    sc.cycles.device = "CPU"
+    sc.cycles.samples = int(os.environ.get("ANIM_SAMPLES", "14"))
+    sc.cycles.use_denoising = False
     sc.render.resolution_x, sc.render.resolution_y = out_w, out_h
     sc.render.film_transparent = False
-    sh = sc.display.shading
-    sh.light, sh.color_type, sh.show_shadows, sh.show_object_outline = "STUDIO", "TEXTURE", True, False
     sc.view_settings.view_transform = "Standard"
     w = bpy.data.worlds.new("w")
-    w.color = (0.56, 0.63, 0.74)
+    w.use_nodes = True
+    bg = w.node_tree.nodes["Background"]
+    bg.inputs["Color"].default_value = (0.56, 0.63, 0.74, 1)
+    bg.inputs["Strength"].default_value = 1.3
     sc.world = w
+    sun = bpy.data.lights.new("sun", "SUN")
+    sun.energy = 4.5
+    so = bpy.data.objects.new("sun", sun)
+    sc.collection.objects.link(so)
+    so.rotation_euler = (math.radians(50), math.radians(10), math.radians(-35))
     bpy.ops.mesh.primitive_plane_add(size=6, location=(P["cx"], P["cy"], -0.005))
     fl = bpy.context.object
     m = bpy.data.materials.new("lantai")
-    m.diffuse_color = (0.42, 0.40, 0.44, 1)
+    m.use_nodes = True
+    m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.42, 0.40, 0.44, 1)
     fl.data.materials.append(m)
     cam = bpy.data.cameras.new("cam")
     cam.type = "ORTHO"
@@ -227,10 +251,13 @@ if __name__ == "__main__":
     body = prepare(src)
     arm, P = build_rig(body)
     sc = setup_render(P)
+    only = os.environ.get("ANIM_ONLY")
     for name, (n, f) in CLIPS.items():
+        if only and not name.startswith(only):
+            continue
         d = os.path.join(out, name.split()[0])
         os.makedirs(d, exist_ok=True)
-        for k in range(n):
+        for k in range(int(os.environ.get("ANIM_N", n))):
             pose(arm, P, **f(k, n))
             sc.render.filepath = os.path.join(d, f"f{k:03d}.png")
             bpy.ops.render.render(write_still=True)

@@ -18,13 +18,14 @@ sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(_
 import standarkan_aset as A  # noqa: E402
 
 
-def tint_light_pixels(im, rgb, lum_min=0.5, sat_max=0.14):
+def tint_light_pixels(im, rgb, lum_min=0.5, sat_max=0.07):
     """warnai ulang piksel terang & tak jenuh (kain putih/abu) ke `rgb`, jaga gelap-terang (lipatan)"""
     px = np.array(im.pixels[:], dtype=np.float32).reshape(-1, 4)
     c = px[:, :3]
     lum = c @ np.array([0.299, 0.587, 0.114], dtype=np.float32)
     sat = c.max(1) - c.min(1)
-    m = (lum > lum_min) & (sat < sat_max)
+    warm = (c[:, 0] - c[:, 2]) > 0.05  # kulit = hangat (R jauh di atas B): jangan diwarnai
+    m = (lum > lum_min) & (sat < sat_max) & ~warm
     med = float(np.median(lum[m])) if m.any() else 1.0
     k = np.clip(lum[m] / max(1e-3, med), 0.35, 1.4)[:, None]
     c[m] = np.clip(np.array(rgb, dtype=np.float32)[None] * k, 0, 1)
