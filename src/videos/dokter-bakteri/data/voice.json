@@ -1,0 +1,2036 @@
+{
+ "fps": 60,
+ "totalFrames": 4755,
+ "scenes": [
+  {
+   "scene": "s01_minum",
+   "from": 15,
+   "to": 420,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Pria ini menenggak segelas penuh bakteri maag... di labnya sendiri!",
+     "score": 0.972,
+     "file": "out/voice/dokter_bakteri/s01_minum_0.wav",
+     "wordsSec": [
+      [
+       "Priya",
+       0.0,
+       0.3
+      ],
+      [
+       "ini",
+       0.3,
+       0.52
+      ],
+      [
+       "menenggak",
+       0.52,
+       0.98
+      ],
+      [
+       "segelas",
+       0.98,
+       1.38
+      ],
+      [
+       "penuh",
+       1.38,
+       1.68
+      ],
+      [
+       "bakteri",
+       1.68,
+       2.02
+      ],
+      [
+       "maag,",
+       2.02,
+       2.44
+      ],
+      [
+       "dilapnya",
+       2.7,
+       3.16
+      ],
+      [
+       "sendiri.",
+       3.16,
+       3.46
+      ]
+     ],
+     "from": 15,
+     "to": 245,
+     "words": [
+      {
+       "w": "Priya",
+       "from": 15,
+       "to": 33
+      },
+      {
+       "w": "ini",
+       "from": 33,
+       "to": 46
+      },
+      {
+       "w": "menenggak",
+       "from": 46,
+       "to": 74
+      },
+      {
+       "w": "segelas",
+       "from": 74,
+       "to": 98
+      },
+      {
+       "w": "penuh",
+       "from": 98,
+       "to": 116
+      },
+      {
+       "w": "bakteri",
+       "from": 116,
+       "to": 136
+      },
+      {
+       "w": "maag,",
+       "from": 136,
+       "to": 161
+      },
+      {
+       "w": "dilapnya",
+       "from": 177,
+       "to": 205
+      },
+      {
+       "w": "sendiri.",
+       "from": 205,
+       "to": 223
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Tanpa izin atasan maupun istrinya.",
+     "score": 1.0,
+     "file": "out/voice/dokter_bakteri/s01_minum_1.wav",
+     "wordsSec": [
+      [
+       "tanpa",
+       0.0,
+       0.34
+      ],
+      [
+       "izin",
+       0.34,
+       0.66
+      ],
+      [
+       "atasan",
+       0.66,
+       1.06
+      ],
+      [
+       "maupun",
+       1.06,
+       1.42
+      ],
+      [
+       "istrinya.",
+       1.42,
+       2.02
+      ]
+     ],
+     "from": 261,
+     "to": 393,
+     "words": [
+      {
+       "w": "tanpa",
+       "from": 261,
+       "to": 281
+      },
+      {
+       "w": "izin",
+       "from": 281,
+       "to": 301
+      },
+      {
+       "w": "atasan",
+       "from": 301,
+       "to": 325
+      },
+      {
+       "w": "maupun",
+       "from": 325,
+       "to": 346
+      },
+      {
+       "w": "istrinya.",
+       "from": 346,
+       "to": 382
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s02_ditolak",
+   "from": 420,
+   "to": 931,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Tahun sembilan belas delapan tiga, riset dokter Barry ditolak mentah-mentah.",
+     "score": 0.975,
+     "file": "out/voice/dokter_bakteri/s02_ditolak_0.wav",
+     "wordsSec": [
+      [
+       "Tahun",
+       0.0,
+       0.3
+      ],
+      [
+       "1983,",
+       0.3,
+       1.16
+      ],
+      [
+       "riset",
+       1.84,
+       2.1
+      ],
+      [
+       "Dr.",
+       2.1,
+       2.32
+      ],
+      [
+       "Berry",
+       2.46,
+       2.64
+      ],
+      [
+       "ditolak",
+       2.64,
+       3.08
+      ],
+      [
+       "mentah",
+       3.08,
+       3.38
+      ],
+      [
+       "-mentah.",
+       3.38,
+       3.68
+      ]
+     ],
+     "from": 420,
+     "to": 648,
+     "words": [
+      {
+       "w": "Tahun",
+       "from": 420,
+       "to": 438
+      },
+      {
+       "w": "1983,",
+       "from": 438,
+       "to": 490
+      },
+      {
+       "w": "riset",
+       "from": 530,
+       "to": 546
+      },
+      {
+       "w": "Dr.",
+       "from": 546,
+       "to": 559
+      },
+      {
+       "w": "Berry",
+       "from": 568,
+       "to": 578
+      },
+      {
+       "w": "ditolak",
+       "from": 578,
+       "to": 605
+      },
+      {
+       "w": "mentah",
+       "from": 605,
+       "to": 623
+      },
+      {
+       "w": "-mentah.",
+       "from": 623,
+       "to": 641
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "dodi",
+     "text": "Semua ahli yakin maag cuma gara-gara stres dan makanan pedas!",
+     "score": 0.98,
+     "file": "out/voice/dokter_bakteri/s02_ditolak_1.wav",
+     "wordsSec": [
+      [
+       "Semua",
+       0.0,
+       0.38
+      ],
+      [
+       "ahli",
+       0.38,
+       0.62
+      ],
+      [
+       "yakin",
+       0.62,
+       0.9
+      ],
+      [
+       "maaf",
+       0.9,
+       1.28
+      ],
+      [
+       "cuma",
+       1.28,
+       1.72
+      ],
+      [
+       "gara",
+       1.72,
+       2.08
+      ],
+      [
+       "-gara",
+       2.08,
+       2.26
+      ],
+      [
+       "stres",
+       2.26,
+       2.66
+      ],
+      [
+       "dan",
+       2.66,
+       2.86
+      ],
+      [
+       "makanan",
+       2.86,
+       3.22
+      ],
+      [
+       "pedas.",
+       3.22,
+       3.76
+      ]
+     ],
+     "from": 664,
+     "to": 904,
+     "words": [
+      {
+       "w": "Semua",
+       "from": 664,
+       "to": 686
+      },
+      {
+       "w": "ahli",
+       "from": 686,
+       "to": 701
+      },
+      {
+       "w": "yakin",
+       "from": 701,
+       "to": 718
+      },
+      {
+       "w": "maaf",
+       "from": 718,
+       "to": 740
+      },
+      {
+       "w": "cuma",
+       "from": 740,
+       "to": 767
+      },
+      {
+       "w": "gara",
+       "from": 767,
+       "to": 788
+      },
+      {
+       "w": "-gara",
+       "from": 788,
+       "to": 799
+      },
+      {
+       "w": "stres",
+       "from": 799,
+       "to": 823
+      },
+      {
+       "w": "dan",
+       "from": 823,
+       "to": 835
+      },
+      {
+       "w": "makanan",
+       "from": 835,
+       "to": 857
+      },
+      {
+       "w": "pedas.",
+       "from": 857,
+       "to": 889
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s03_dogma",
+   "from": 931,
+   "to": 1458,
+   "lines": [
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Bakteri hidup di asam lambung? Mustahil, minum saja antasida ini!",
+     "score": 1.0,
+     "file": "out/voice/dokter_bakteri/s03_dogma_0.wav",
+     "wordsSec": [
+      [
+       "Bakteri",
+       0.0,
+       0.4
+      ],
+      [
+       "hidup",
+       0.4,
+       0.68
+      ],
+      [
+       "di",
+       0.68,
+       0.8
+      ],
+      [
+       "asam",
+       0.8,
+       1.04
+      ],
+      [
+       "lambung?",
+       1.04,
+       1.46
+      ],
+      [
+       "Mustahil!",
+       1.74,
+       2.3
+      ],
+      [
+       "Minum",
+       2.68,
+       3.14
+      ],
+      [
+       "saja",
+       3.14,
+       3.34
+      ],
+      [
+       "antasida",
+       3.34,
+       3.84
+      ],
+      [
+       "ini.",
+       3.84,
+       4.06
+      ]
+     ],
+     "from": 931,
+     "to": 1189,
+     "words": [
+      {
+       "w": "Bakteri",
+       "from": 931,
+       "to": 955
+      },
+      {
+       "w": "hidup",
+       "from": 955,
+       "to": 971
+      },
+      {
+       "w": "di",
+       "from": 971,
+       "to": 979
+      },
+      {
+       "w": "asam",
+       "from": 979,
+       "to": 993
+      },
+      {
+       "w": "lambung?",
+       "from": 993,
+       "to": 1018
+      },
+      {
+       "w": "Mustahil!",
+       "from": 1035,
+       "to": 1069
+      },
+      {
+       "w": "Minum",
+       "from": 1091,
+       "to": 1119
+      },
+      {
+       "w": "saja",
+       "from": 1119,
+       "to": 1131
+      },
+      {
+       "w": "antasida",
+       "from": 1131,
+       "to": 1161
+      },
+      {
+       "w": "ini.",
+       "from": 1161,
+       "to": 1174
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Di dalam perut, asam sekuat aki dianggap membunuh segala kuman.",
+     "score": 0.981,
+     "file": "out/voice/dokter_bakteri/s03_dogma_1.wav",
+     "wordsSec": [
+      [
+       "Jadi",
+       0.0,
+       0.16
+      ],
+      [
+       "dalam",
+       0.16,
+       0.44
+      ],
+      [
+       "perut,",
+       0.44,
+       0.84
+      ],
+      [
+       "Asam",
+       1.0,
+       1.32
+      ],
+      [
+       "sekuat",
+       1.32,
+       1.64
+      ],
+      [
+       "Aki",
+       1.64,
+       1.92
+      ],
+      [
+       "dianggap",
+       1.92,
+       2.58
+      ],
+      [
+       "membunuh",
+       2.58,
+       2.98
+      ],
+      [
+       "segala",
+       2.98,
+       3.22
+      ],
+      [
+       "kuman.",
+       3.22,
+       3.5
+      ]
+     ],
+     "from": 1204,
+     "to": 1431,
+     "words": [
+      {
+       "w": "Jadi",
+       "from": 1204,
+       "to": 1214
+      },
+      {
+       "w": "dalam",
+       "from": 1214,
+       "to": 1231
+      },
+      {
+       "w": "perut,",
+       "from": 1231,
+       "to": 1255
+      },
+      {
+       "w": "Asam",
+       "from": 1264,
+       "to": 1283
+      },
+      {
+       "w": "sekuat",
+       "from": 1283,
+       "to": 1303
+      },
+      {
+       "w": "Aki",
+       "from": 1303,
+       "to": 1319
+      },
+      {
+       "w": "dianggap",
+       "from": 1319,
+       "to": 1359
+      },
+      {
+       "w": "membunuh",
+       "from": 1359,
+       "to": 1383
+      },
+      {
+       "w": "segala",
+       "from": 1383,
+       "to": 1397
+      },
+      {
+       "w": "kuman.",
+       "from": 1397,
+       "to": 1414
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s04_hari1",
+   "from": 1458,
+   "to": 1884,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Dilarang uji manusia, Barry nekat jadi kelinci percobaan!",
+     "score": 1.0,
+     "file": "out/voice/dokter_bakteri/s04_hari1_0.wav",
+     "wordsSec": [
+      [
+       "Dilarang",
+       0.0,
+       0.38
+      ],
+      [
+       "uji",
+       0.38,
+       0.52
+      ],
+      [
+       "manusia,",
+       0.52,
+       1.0
+      ],
+      [
+       "Barry",
+       1.2,
+       1.44
+      ],
+      [
+       "nekat",
+       1.44,
+       1.74
+      ],
+      [
+       "jadi",
+       1.74,
+       1.88
+      ],
+      [
+       "kelinci",
+       1.88,
+       2.18
+      ],
+      [
+       "percobaan.",
+       2.18,
+       2.78
+      ]
+     ],
+     "from": 1458,
+     "to": 1631,
+     "words": [
+      {
+       "w": "Dilarang",
+       "from": 1458,
+       "to": 1481
+      },
+      {
+       "w": "uji",
+       "from": 1481,
+       "to": 1489
+      },
+      {
+       "w": "manusia,",
+       "from": 1489,
+       "to": 1518
+      },
+      {
+       "w": "Barry",
+       "from": 1530,
+       "to": 1544
+      },
+      {
+       "w": "nekat",
+       "from": 1544,
+       "to": 1562
+      },
+      {
+       "w": "jadi",
+       "from": 1562,
+       "to": 1571
+      },
+      {
+       "w": "kelinci",
+       "from": 1571,
+       "to": 1589
+      },
+      {
+       "w": "percobaan.",
+       "from": 1589,
+       "to": 1625
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Hari pertama masih tenang. Profesor senior cuma tertawa melihatnya.",
+     "score": 1.0,
+     "file": "out/voice/dokter_bakteri/s04_hari1_1.wav",
+     "wordsSec": [
+      [
+       "Hari",
+       0.0,
+       0.28
+      ],
+      [
+       "pertama",
+       0.28,
+       0.6
+      ],
+      [
+       "masih",
+       0.6,
+       0.92
+      ],
+      [
+       "tenang.",
+       0.92,
+       1.32
+      ],
+      [
+       "Profesor",
+       1.5,
+       1.92
+      ],
+      [
+       "senior",
+       1.92,
+       2.2
+      ],
+      [
+       "cuma",
+       2.2,
+       2.46
+      ],
+      [
+       "tertawa",
+       2.46,
+       2.84
+      ],
+      [
+       "melihatnya.",
+       2.84,
+       3.36
+      ]
+     ],
+     "from": 1646,
+     "to": 1857,
+     "words": [
+      {
+       "w": "Hari",
+       "from": 1646,
+       "to": 1663
+      },
+      {
+       "w": "pertama",
+       "from": 1663,
+       "to": 1682
+      },
+      {
+       "w": "masih",
+       "from": 1682,
+       "to": 1701
+      },
+      {
+       "w": "tenang.",
+       "from": 1701,
+       "to": 1725
+      },
+      {
+       "w": "Profesor",
+       "from": 1736,
+       "to": 1761
+      },
+      {
+       "w": "senior",
+       "from": 1761,
+       "to": 1778
+      },
+      {
+       "w": "cuma",
+       "from": 1778,
+       "to": 1794
+      },
+      {
+       "w": "tertawa",
+       "from": 1794,
+       "to": 1817
+      },
+      {
+       "w": "melihatnya.",
+       "from": 1817,
+       "to": 1848
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s05_hari5",
+   "from": 1884,
+   "to": 2378,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Hari kelima, perutnya melilit, mual parah, sampai muntah!",
+     "score": 1.0,
+     "file": "out/voice/dokter_bakteri/s05_hari5_0.wav",
+     "wordsSec": [
+      [
+       "Hari",
+       0.0,
+       0.24
+      ],
+      [
+       "kelima",
+       0.24,
+       0.72
+      ],
+      [
+       "perutnya",
+       0.72,
+       1.18
+      ],
+      [
+       "melilit",
+       1.18,
+       1.58
+      ],
+      [
+       "mual",
+       1.58,
+       2.04
+      ],
+      [
+       "parah",
+       2.04,
+       2.42
+      ],
+      [
+       "sampai",
+       2.42,
+       2.9
+      ],
+      [
+       "muntah.",
+       2.9,
+       3.38
+      ]
+     ],
+     "from": 1884,
+     "to": 2096,
+     "words": [
+      {
+       "w": "Hari",
+       "from": 1884,
+       "to": 1899
+      },
+      {
+       "w": "kelima",
+       "from": 1899,
+       "to": 1928
+      },
+      {
+       "w": "perutnya",
+       "from": 1928,
+       "to": 1955
+      },
+      {
+       "w": "melilit",
+       "from": 1955,
+       "to": 1979
+      },
+      {
+       "w": "mual",
+       "from": 1979,
+       "to": 2007
+      },
+      {
+       "w": "parah",
+       "from": 2007,
+       "to": 2030
+      },
+      {
+       "w": "sampai",
+       "from": 2030,
+       "to": 2058
+      },
+      {
+       "w": "muntah.",
+       "from": 2058,
+       "to": 2087
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Di balik dinding lambungnya, koloni bakteri mulai menggerogoti lapisan pelindung.",
+     "score": 1.0,
+     "file": "out/voice/dokter_bakteri/s05_hari5_1.wav",
+     "wordsSec": [
+      [
+       "Di",
+       0.0,
+       0.14
+      ],
+      [
+       "balik",
+       0.14,
+       0.44
+      ],
+      [
+       "dinding",
+       0.44,
+       0.7
+      ],
+      [
+       "lambungnya,",
+       0.7,
+       1.22
+      ],
+      [
+       "koloni",
+       1.4,
+       1.72
+      ],
+      [
+       "bakteri",
+       1.72,
+       2.1
+      ],
+      [
+       "mulai",
+       2.1,
+       2.46
+      ],
+      [
+       "menggerogoti",
+       2.46,
+       3.0
+      ],
+      [
+       "lapisan",
+       3.0,
+       3.42
+      ],
+      [
+       "pelindung.",
+       3.42,
+       3.78
+      ]
+     ],
+     "from": 2111,
+     "to": 2351,
+     "words": [
+      {
+       "w": "Di",
+       "from": 2111,
+       "to": 2120
+      },
+      {
+       "w": "balik",
+       "from": 2120,
+       "to": 2138
+      },
+      {
+       "w": "dinding",
+       "from": 2138,
+       "to": 2153
+      },
+      {
+       "w": "lambungnya,",
+       "from": 2153,
+       "to": 2184
+      },
+      {
+       "w": "koloni",
+       "from": 2195,
+       "to": 2214
+      },
+      {
+       "w": "bakteri",
+       "from": 2214,
+       "to": 2237
+      },
+      {
+       "w": "mulai",
+       "from": 2237,
+       "to": 2259
+      },
+      {
+       "w": "menggerogoti",
+       "from": 2259,
+       "to": 2291
+      },
+      {
+       "w": "lapisan",
+       "from": 2291,
+       "to": 2316
+      },
+      {
+       "w": "pelindung.",
+       "from": 2316,
+       "to": 2338
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s06_hari10",
+   "from": 2378,
+   "to": 2853,
+   "lines": [
+    {
+     "style": "tegas",
+     "voice": "dodi",
+     "text": "Hari kesepuluh, biopsi keluar: lambungnya radang berat penuh bakteri!",
+     "score": 1.0,
+     "file": "out/voice/dokter_bakteri/s06_hari10_0.wav",
+     "wordsSec": [
+      [
+       "Hari",
+       0.0,
+       0.22
+      ],
+      [
+       "ke",
+       0.22,
+       0.32
+      ],
+      [
+       "-10",
+       0.32,
+       0.66
+      ],
+      [
+       "biopsi",
+       0.66,
+       1.34
+      ],
+      [
+       "keluar,",
+       1.34,
+       1.62
+      ],
+      [
+       "lambungnya",
+       1.9,
+       2.46
+      ],
+      [
+       "radang",
+       2.46,
+       2.9
+      ],
+      [
+       "berat,",
+       2.9,
+       3.22
+      ],
+      [
+       "penuh",
+       3.36,
+       3.58
+      ],
+      [
+       "bakteri!",
+       3.58,
+       4.02
+      ]
+     ],
+     "from": 2378,
+     "to": 2637,
+     "words": [
+      {
+       "w": "Hari",
+       "from": 2378,
+       "to": 2391
+      },
+      {
+       "w": "ke",
+       "from": 2391,
+       "to": 2397
+      },
+      {
+       "w": "-10",
+       "from": 2397,
+       "to": 2418
+      },
+      {
+       "w": "biopsi",
+       "from": 2418,
+       "to": 2459
+      },
+      {
+       "w": "keluar,",
+       "from": 2459,
+       "to": 2475
+      },
+      {
+       "w": "lambungnya",
+       "from": 2492,
+       "to": 2526
+      },
+      {
+       "w": "radang",
+       "from": 2526,
+       "to": 2552
+      },
+      {
+       "w": "berat,",
+       "from": 2552,
+       "to": 2571
+      },
+      {
+       "w": "penuh",
+       "from": 2580,
+       "to": 2593
+      },
+      {
+       "w": "bakteri!",
+       "from": 2593,
+       "to": 2619
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "ara",
+     "text": "Lihat mikroskopnya, penuh kuman!",
+     "score": 1.0,
+     "file": "out/voice/dokter_bakteri/s06_hari10_1.wav",
+     "wordsSec": [
+      [
+       "Lihat",
+       0.0,
+       0.44
+      ],
+      [
+       "mikroskopnya,",
+       0.44,
+       1.3
+      ],
+      [
+       "penuh",
+       1.92,
+       2.32
+      ],
+      [
+       "kuman.",
+       2.32,
+       2.66
+      ]
+     ],
+     "from": 2653,
+     "to": 2826,
+     "words": [
+      {
+       "w": "Lihat",
+       "from": 2653,
+       "to": 2679
+      },
+      {
+       "w": "mikroskopnya,",
+       "from": 2679,
+       "to": 2731
+      },
+      {
+       "w": "penuh",
+       "from": 2768,
+       "to": 2792
+      },
+      {
+       "w": "kuman.",
+       "from": 2792,
+       "to": 2813
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s07_analogi",
+   "from": 2853,
+   "to": 3316,
+   "lines": [
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Kok bisa bakteri bertahan di lautan asam?",
+     "score": 1.0,
+     "file": "out/voice/dokter_bakteri/s07_analogi_0.wav",
+     "wordsSec": [
+      [
+       "Kok",
+       0.0,
+       0.16
+      ],
+      [
+       "bisa",
+       0.16,
+       0.48
+      ],
+      [
+       "bakteri",
+       0.48,
+       0.92
+      ],
+      [
+       "bertahan",
+       0.92,
+       1.38
+      ],
+      [
+       "di",
+       1.38,
+       1.5
+      ],
+      [
+       "lautan",
+       1.5,
+       1.72
+      ],
+      [
+       "asam?",
+       1.72,
+       2.16
+      ]
+     ],
+     "from": 2853,
+     "to": 2995,
+     "words": [
+      {
+       "w": "Kok",
+       "from": 2853,
+       "to": 2862
+      },
+      {
+       "w": "bisa",
+       "from": 2862,
+       "to": 2882
+      },
+      {
+       "w": "bakteri",
+       "from": 2882,
+       "to": 2908
+      },
+      {
+       "w": "bertahan",
+       "from": 2908,
+       "to": 2936
+      },
+      {
+       "w": "di",
+       "from": 2936,
+       "to": 2943
+      },
+      {
+       "w": "lautan",
+       "from": 2943,
+       "to": 2956
+      },
+      {
+       "w": "asam?",
+       "from": 2956,
+       "to": 2982
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Bayangkan hujan asam, dia pakai payung kimia lalu ngumpet bawah karpet!",
+     "score": 0.983,
+     "file": "out/voice/dokter_bakteri/s07_analogi_1.wav",
+     "wordsSec": [
+      [
+       "Bayangkan",
+       0.0,
+       0.48
+      ],
+      [
+       "hujan",
+       0.48,
+       0.78
+      ],
+      [
+       "asam,",
+       0.78,
+       1.26
+      ],
+      [
+       "dia",
+       1.56,
+       1.68
+      ],
+      [
+       "pakai",
+       1.68,
+       1.9
+      ],
+      [
+       "payung",
+       1.9,
+       2.28
+      ],
+      [
+       "kimia,",
+       2.28,
+       2.72
+      ],
+      [
+       "lalu",
+       3.2,
+       3.42
+      ],
+      [
+       "ngumpet",
+       3.42,
+       3.76
+      ],
+      [
+       "bawah",
+       3.76,
+       4.04
+      ],
+      [
+       "carpet.",
+       4.04,
+       4.38
+      ]
+     ],
+     "from": 3011,
+     "to": 3289,
+     "words": [
+      {
+       "w": "Bayangkan",
+       "from": 3011,
+       "to": 3040
+      },
+      {
+       "w": "hujan",
+       "from": 3040,
+       "to": 3058
+      },
+      {
+       "w": "asam,",
+       "from": 3058,
+       "to": 3087
+      },
+      {
+       "w": "dia",
+       "from": 3105,
+       "to": 3112
+      },
+      {
+       "w": "pakai",
+       "from": 3112,
+       "to": 3125
+      },
+      {
+       "w": "payung",
+       "from": 3125,
+       "to": 3148
+      },
+      {
+       "w": "kimia,",
+       "from": 3148,
+       "to": 3174
+      },
+      {
+       "w": "lalu",
+       "from": 3203,
+       "to": 3216
+      },
+      {
+       "w": "ngumpet",
+       "from": 3216,
+       "to": 3237
+      },
+      {
+       "w": "bawah",
+       "from": 3237,
+       "to": 3253
+      },
+      {
+       "w": "carpet.",
+       "from": 3253,
+       "to": 3274
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s08_fisika",
+   "from": 3316,
+   "to": 3722,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Bakteri maag itu menetralkan asam tepat di sekelilingnya,",
+     "score": 1.0,
+     "file": "out/voice/dokter_bakteri/s08_fisika_0.wav",
+     "wordsSec": [
+      [
+       "Bakteri",
+       0.0,
+       0.36
+      ],
+      [
+       "Maag",
+       0.36,
+       0.68
+      ],
+      [
+       "itu",
+       0.68,
+       0.84
+      ],
+      [
+       "menetralkan",
+       0.84,
+       1.36
+      ],
+      [
+       "asam",
+       1.36,
+       1.72
+      ],
+      [
+       "tepat",
+       1.72,
+       2.02
+      ],
+      [
+       "di",
+       2.02,
+       2.14
+      ],
+      [
+       "sekelilingnya.",
+       2.14,
+       2.68
+      ]
+     ],
+     "from": 3316,
+     "to": 3485,
+     "words": [
+      {
+       "w": "Bakteri",
+       "from": 3316,
+       "to": 3338
+      },
+      {
+       "w": "Maag",
+       "from": 3338,
+       "to": 3357
+      },
+      {
+       "w": "itu",
+       "from": 3357,
+       "to": 3367
+      },
+      {
+       "w": "menetralkan",
+       "from": 3367,
+       "to": 3398
+      },
+      {
+       "w": "asam",
+       "from": 3398,
+       "to": 3420
+      },
+      {
+       "w": "tepat",
+       "from": 3420,
+       "to": 3438
+      },
+      {
+       "w": "di",
+       "from": 3438,
+       "to": 3445
+      },
+      {
+       "w": "sekelilingnya.",
+       "from": 3445,
+       "to": 3477
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "dodi",
+     "text": "lalu bersembunyi aman di balik lapisan lendir lambung!",
+     "score": 1.0,
+     "file": "out/voice/dokter_bakteri/s08_fisika_1.wav",
+     "wordsSec": [
+      [
+       "lalu",
+       0.0,
+       0.3
+      ],
+      [
+       "bersembunyi",
+       0.3,
+       0.86
+      ],
+      [
+       "aman",
+       0.86,
+       1.08
+      ],
+      [
+       "di",
+       1.08,
+       1.3
+      ],
+      [
+       "balik",
+       1.3,
+       1.58
+      ],
+      [
+       "lapisan",
+       1.58,
+       2.0
+      ],
+      [
+       "lendir",
+       2.0,
+       2.5
+      ],
+      [
+       "lambung",
+       2.5,
+       3.1
+      ]
+     ],
+     "from": 3494,
+     "to": 3695,
+     "words": [
+      {
+       "w": "lalu",
+       "from": 3494,
+       "to": 3512
+      },
+      {
+       "w": "bersembunyi",
+       "from": 3512,
+       "to": 3545
+      },
+      {
+       "w": "aman",
+       "from": 3545,
+       "to": 3558
+      },
+      {
+       "w": "di",
+       "from": 3558,
+       "to": 3572
+      },
+      {
+       "w": "balik",
+       "from": 3572,
+       "to": 3588
+      },
+      {
+       "w": "lapisan",
+       "from": 3588,
+       "to": 3614
+      },
+      {
+       "w": "lendir",
+       "from": 3614,
+       "to": 3644
+      },
+      {
+       "w": "lambung",
+       "from": 3644,
+       "to": 3680
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s09_sembuh",
+   "from": 3722,
+   "to": 4215,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Terbukti! Barry langsung menelan antibiotik pemusnah kuman.",
+     "score": 0.98,
+     "file": "out/voice/dokter_bakteri/s09_sembuh_0.wav",
+     "wordsSec": [
+      [
+       "Terbukti,",
+       0.0,
+       0.62
+      ],
+      [
+       "Berry",
+       1.14,
+       1.46
+      ],
+      [
+       "langsung",
+       1.46,
+       1.92
+      ],
+      [
+       "menelan",
+       1.92,
+       2.3
+      ],
+      [
+       "antibiotik",
+       2.3,
+       2.96
+      ],
+      [
+       "pemusnah",
+       2.96,
+       3.44
+      ],
+      [
+       "kuman.",
+       3.44,
+       3.8
+      ]
+     ],
+     "from": 3722,
+     "to": 3971,
+     "words": [
+      {
+       "w": "Terbukti,",
+       "from": 3722,
+       "to": 3759
+      },
+      {
+       "w": "Berry",
+       "from": 3791,
+       "to": 3810
+      },
+      {
+       "w": "langsung",
+       "from": 3810,
+       "to": 3837
+      },
+      {
+       "w": "menelan",
+       "from": 3837,
+       "to": 3860
+      },
+      {
+       "w": "antibiotik",
+       "from": 3860,
+       "to": 3900
+      },
+      {
+       "w": "pemusnah",
+       "from": 3900,
+       "to": 3929
+      },
+      {
+       "w": "kuman.",
+       "from": 3929,
+       "to": 3950
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "dodi",
+     "text": "Dalam dua minggu, lambungnya bersih total dan sembuh!",
+     "score": 1.0,
+     "file": "out/voice/dokter_bakteri/s09_sembuh_1.wav",
+     "wordsSec": [
+      [
+       "Dalam",
+       0.0,
+       0.36
+      ],
+      [
+       "2",
+       0.36,
+       0.52
+      ],
+      [
+       "minggu,",
+       0.52,
+       1.06
+      ],
+      [
+       "lambungnya",
+       1.14,
+       1.92
+      ],
+      [
+       "bersih",
+       1.92,
+       2.22
+      ],
+      [
+       "total",
+       2.22,
+       2.54
+      ],
+      [
+       "dan",
+       2.54,
+       2.78
+      ],
+      [
+       "sembuh.",
+       2.78,
+       3.18
+      ]
+     ],
+     "from": 3986,
+     "to": 4188,
+     "words": [
+      {
+       "w": "Dalam",
+       "from": 3986,
+       "to": 4008
+      },
+      {
+       "w": "2",
+       "from": 4008,
+       "to": 4017
+      },
+      {
+       "w": "minggu,",
+       "from": 4017,
+       "to": 4050
+      },
+      {
+       "w": "lambungnya",
+       "from": 4055,
+       "to": 4101
+      },
+      {
+       "w": "bersih",
+       "from": 4101,
+       "to": 4119
+      },
+      {
+       "w": "total",
+       "from": 4119,
+       "to": 4139
+      },
+      {
+       "w": "dan",
+       "from": 4139,
+       "to": 4153
+      },
+      {
+       "w": "sembuh.",
+       "from": 4153,
+       "to": 4177
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s10_nobel",
+   "from": 4215,
+   "to": 4747,
+   "lines": [
+    {
+     "style": "tegas",
+     "voice": "dodi",
+     "text": "Dunia medis terdiam! Tahun dua ribu lima, Barry raih Nobel Kedokteran!",
+     "score": 1.0,
+     "file": "out/voice/dokter_bakteri/s10_nobel_0.wav",
+     "wordsSec": [
+      [
+       "Dunia",
+       0.0,
+       0.48
+      ],
+      [
+       "Medis",
+       0.48,
+       0.92
+      ],
+      [
+       "Terdiam.",
+       0.92,
+       1.44
+      ],
+      [
+       "Tahun",
+       1.68,
+       2.0
+      ],
+      [
+       "2005,",
+       2.0,
+       2.62
+      ],
+      [
+       "Barry",
+       2.88,
+       3.08
+      ],
+      [
+       "Raih",
+       3.08,
+       3.42
+      ],
+      [
+       "Nobel",
+       3.42,
+       3.66
+      ],
+      [
+       "kedokteran.",
+       3.66,
+       4.48
+      ]
+     ],
+     "from": 4215,
+     "to": 4493,
+     "words": [
+      {
+       "w": "Dunia",
+       "from": 4215,
+       "to": 4244
+      },
+      {
+       "w": "Medis",
+       "from": 4244,
+       "to": 4270
+      },
+      {
+       "w": "Terdiam.",
+       "from": 4270,
+       "to": 4301
+      },
+      {
+       "w": "Tahun",
+       "from": 4316,
+       "to": 4335
+      },
+      {
+       "w": "2005,",
+       "from": 4335,
+       "to": 4372
+      },
+      {
+       "w": "Barry",
+       "from": 4388,
+       "to": 4400
+      },
+      {
+       "w": "Raih",
+       "from": 4400,
+       "to": 4420
+      },
+      {
+       "w": "Nobel",
+       "from": 4420,
+       "to": 4434
+      },
+      {
+       "w": "kedokteran.",
+       "from": 4434,
+       "to": 4484
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Ini obat maagnya saya kembalikan, Prof... ternyata bukan cuma stres.",
+     "score": 1.0,
+     "file": "out/voice/dokter_bakteri/s10_nobel_1.wav",
+     "wordsSec": [
+      [
+       "Ini",
+       0.0,
+       0.18
+      ],
+      [
+       "obat",
+       0.18,
+       0.46
+      ],
+      [
+       "maagnya",
+       0.46,
+       0.82
+      ],
+      [
+       "saya",
+       0.82,
+       0.96
+      ],
+      [
+       "kembalikan",
+       0.96,
+       1.46
+      ],
+      [
+       "prof,",
+       1.46,
+       1.8
+      ],
+      [
+       "ternyata",
+       2.1,
+       2.46
+      ],
+      [
+       "bukan",
+       2.46,
+       2.64
+      ],
+      [
+       "cuma",
+       2.64,
+       2.88
+      ],
+      [
+       "stres.",
+       2.88,
+       3.26
+      ]
+     ],
+     "from": 4509,
+     "to": 4720,
+     "words": [
+      {
+       "w": "Ini",
+       "from": 4509,
+       "to": 4520
+      },
+      {
+       "w": "obat",
+       "from": 4520,
+       "to": 4536
+      },
+      {
+       "w": "maagnya",
+       "from": 4536,
+       "to": 4558
+      },
+      {
+       "w": "saya",
+       "from": 4558,
+       "to": 4566
+      },
+      {
+       "w": "kembalikan",
+       "from": 4566,
+       "to": 4596
+      },
+      {
+       "w": "prof,",
+       "from": 4596,
+       "to": 4617
+      },
+      {
+       "w": "ternyata",
+       "from": 4635,
+       "to": 4656
+      },
+      {
+       "w": "bukan",
+       "from": 4656,
+       "to": 4667
+      },
+      {
+       "w": "cuma",
+       "from": 4667,
+       "to": 4682
+      },
+      {
+       "w": "stres.",
+       "from": 4682,
+       "to": 4704
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
