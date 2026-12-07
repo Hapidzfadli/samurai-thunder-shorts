@@ -3,7 +3,7 @@
 /* Kit CC0 (Kenney) + properti prosedural. Semua koordinat lokal set.   */
 /* ================================================================== */
 import React from "react";
-import { Box, KitProp, P, G, Tex, label, SebarKit } from "../../engine";
+import { Box, KitProp, P, G, Tex, label, SebarKit, LightShaft } from "../../engine";
 import type { SebarItem, Vec3 } from "../../engine";
 import { drawClock } from "../../style/textures";
 import { drawCalendar, drawPhoto } from "../../style/textures";
@@ -38,34 +38,46 @@ export const KamarHacker: React.FC<{ f: number; layar?: LayarState; padam?: bool
     <Box s={[20, 0.14, 0.1]} c="#ff3fd0" p={[0, 0.15, -7.3]} o={false} /> {/* strip neon lantai */}
     <Box s={[0.1, 0.14, 15]} c="#33e0ff" p={[-9.8, 0.15, -0.5]} o={false} />
     {/* layar cermin besar + dua monitor + dekor dinding */}
-    <Box s={[7.4, 4.3, 0.2]} c="#14121c" p={[0, 3.9, -7.2]} o={false} />
-    <MonitorHacker p={[0, -0.47, -7.0]} s={4.6} layar={layar.mode} n={layar.n} seed={4} />
+    <Box s={[5.6, 3.6, 0.2]} c="#14121c" p={[0, 3.55, -7.2]} o={false} />
+    <MonitorHacker p={[0, 0.2, -7.0]} s={3.5} layar={layar.mode} n={layar.n} seed={4} />
     <MonitorHacker p={[-1.6, 0.91, -0.55]} r={[0, 0.5, 0]} s={0.78} layar="terminal" seed={2} />
     <MonitorHacker p={[1.6, 0.91, -0.55]} r={[0, -0.5, 0]} s={0.78} layar="terminal" seed={9} />
-    <NeonHack p={[6.0, 5.0, -7.2]} s={1.6} />
-    <NeonHack p={[-6.6, 5.1, -7.2]} s={1.2} text="DENIED?" color="#33e0ff" />
-    <PapanTulis p={[-5.6, 0.0, -7.0]} s={1.8} />
-    <StickyNotes p={[-3.4, 2.4, -7.3]} s={1.9} cols={7} rows={6} />
-    <Tex w={1.5} h={1.5} k="jam-hacker" px={256} p={[3.6, 5.3, -7.3]} o={false} draw={drawClock} />
-    <Poster p={[7.4, 3.4, -7.3]} txt={"HACKER\nSEJATI"} bg="#14121c" fg="#c04bff" k="po1" />
-    <Poster p={[-9.8, 3.4, -2.5]} r={[0, Math.PI / 2, 0]} txt={"NO\nPAIN\nNO WIFI"} bg="#1c1030" fg="#33e0ff" k="po2" />
-    <Poster p={[-9.8, 3.6, 1.5]} r={[0, Math.PI / 2, 0]} txt={"404\nSLEEP\nNOT FOUND"} bg="#2a1020" fg="#ff6aa8" k="po3" />
-    <SarungTinju p={[2.6, 3.8, -7.3]} s={2.4} />
+    <NeonHack p={[7.2, 5.3, -7.2]} s={1.5} />
+    <NeonHack p={[-6.8, 5.5, -7.2]} s={1.2} text="DENIED?" color="#33e0ff" />
+    <PapanTulis p={[-7.4, 0.0, -7.0]} s={1.7} />
+    <StickyNotes p={[-4.6, 2.2, -7.3]} s={1.5} cols={5} rows={5} />
+    <Tex w={1.5} h={1.5} k="jam-hacker" px={256} p={[3.8, 5.4, -7.3]} o={false} draw={drawClock} />
+    <Poster p={[5.9, 3.5, -7.3]} txt={"HACKER\nSEJATI"} bg="#14121c" fg="#c04bff" k="po1" />
+    <Poster p={[-9.8, 3.9, -4.2]} r={[0, Math.PI / 2, 0]} txt={"NO\nPAIN\nNO WIFI"} bg="#1c1030" fg="#33e0ff" k="po2" />
+    <Poster p={[-9.8, 3.9, 0.2]} r={[0, Math.PI / 2, 0]} txt={"404\nSLEEP\nNOT FOUND"} bg="#2a1020" fg="#ff6aa8" k="po3" />
+    <SarungTinju p={[3.6, 3.3, -7.3]} s={2.4} />
     {/* rak server, kabel, kipas */}
-    <RakServer p={[7.6, 0, -6.4]} s={1.15} f={f} />
-    <RakServer p={[6.1, 0, -6.6]} s={1.15} f={f + 9} />
+    <RakServer p={[8.2, 0, -6.4]} s={1.2} f={f} />
+    <RakServer p={[6.6, 0, -6.7]} s={1.2} f={f + 9} />
     <KabelSemrawut p={[-3.8, 0, -2.8]} s={1.1} n={7} />
     <KabelSemrawut p={[3.6, 0, -2.6]} s={1.0} n={5} />
     {/* kaleng hook, cup mi, sampah gepeng */}
-    <KalengEnergi p={[-2.35, 0.91, 0.3]} s={1.2} /><KalengEnergi p={[-2.05, 0.91, 0.42]} s={1.2} /><KalengEnergi p={[-2.6, 0.91, 0.5]} s={1.2} gepeng />
-    <CupMi p={[2.1, 0.91, 0.4]} s={1.6} /><CupMi p={[2.6, 0.91, 0.2]} s={1.6} /><CupMi p={[-1.5, 0.91, -0.2]} s={1.6} /><CupMi p={[4.5, 0, 2.4]} s={2.4} />
+    <KalengEnergi p={[-2.35, 0.91, 0.3]} s={1.0} /><KalengEnergi p={[-2.05, 0.91, 0.42]} s={1.0} /><KalengEnergi p={[-2.6, 0.91, 0.5]} s={1.0} gepeng />
+    <CupMi p={[2.1, 0.91, 0.4]} s={1.1} /><CupMi p={[2.55, 0.91, 0.2]} s={1.1} /><CupMi p={[-1.5, 0.91, -0.3]} s={1.1} /><CupMi p={[4.5, 0, 2.4]} s={2.4} />
     <SebarKit items={sb(SEBAR_A_CRUSHED)} n={16} area={[-5, 5, 1.0, 5.5]} seed={3} shadowEvery={9} />
     <Put list={LIST_A} />
-    {/* lampu praktis */}
+    {/* lampu praktis + sorot berwarna (rim) */}
+    {!padam && <pointLight position={[0, 2.6, -5.4]} intensity={16} distance={11} color="#ff3a3a" />}
+    {!padam && <spotLight position={[6.5, 6, 3.5]} angle={0.55} penumbra={0.9} intensity={90} distance={24} color="#ff4fd8" target-position={[0, 1.4, -1.2]} />}
+    {!padam && <spotLight position={[-6.5, 6, 3.5]} angle={0.55} penumbra={0.9} intensity={80} distance={24} color="#33e0ff" target-position={[0, 1.4, -1.2]} />}
     <pointLight position={[0, 2.4, 1.0]} intensity={padam ? 0 : 7} distance={9} color="#ffcf90" />
     <pointLight position={[5.5, 3.6, -5.5]} intensity={padam ? 0 : 22} distance={13} color="#c04bff" />
     <pointLight position={[-5.5, 3.6, -5.5]} intensity={padam ? 0 : 18} distance={13} color="#33e0ff" />
     {padam && <pointLight position={[0, 3.2, -5.0]} intensity={26} distance={14} color="#ff2a2a" />}
+  </group>
+);
+
+/** bulan + bintang untuk langit malam (basic material, tanpa tone map) */
+const Langit: React.FC = () => (
+  <group>
+    <mesh position={[-30, 30, -60]}><sphereGeometry args={[4, 24, 16]} /><meshBasicMaterial color="#f4f0d8" toneMapped={false} /></mesh>
+    <mesh position={[-30, 30, -60.5]}><sphereGeometry args={[7, 24, 16]} /><meshBasicMaterial color="#8aa0e0" transparent opacity={0.18} toneMapped={false} depthWrite={false} /></mesh>
+    {Array.from({ length: 70 }, (_, i) => { const a = Math.sin(i * 12.9) * 43758.5; const b = Math.sin(i * 78.2) * 24634.6; const x = (a - Math.floor(a)) * 100 - 50, y = 14 + (b - Math.floor(b)) * 36; return <mesh key={i} position={[x, y, -62]}><sphereGeometry args={[0.12 + (i % 3) * 0.06, 5, 4]} /><meshBasicMaterial color={i % 5 ? "#dfe8ff" : "#ffe9a8"} toneMapped={false} /></mesh>; })}
   </group>
 );
 
@@ -84,6 +96,9 @@ export const Gang: React.FC<{ f: number }> = ({ f }) => (
     <group position={[16.5, 0, 4.2]}><P g={G.box(2, 0.1, 1.2)} c="#c8453a" position={[0, 0.9, 0]} /><P g={G.box(2.1, 1.1, 1.3)} c="#c8453a" position={[0, 0.5, 0]} /></group>
     {/* tali lampu hias antar tiang */}
     {Array.from({ length: 22 }, (_, i) => <P key={i} g={G.sph(0.09, 6, 5)} c={["#ffe14a", "#ff8fb1", "#7fe0ff", "#a8f08a"][i % 4]} position={[-9 + i * 0.82, 4.6 - Math.sin((i / 21) * Math.PI) * -0.0 - 0.45 * Math.sin((i / 21) * Math.PI), -3.2]} o={false} />)}
+    <LightShaft from={[-16, 6.6, -2.6]} to={[-16, 0, -1.2]} r0={0.2} r1={2.4} color="#ffd890" strength={0.28} />
+    <LightShaft from={[8, 6.6, -2.6]} to={[8, 0, -1.2]} r0={0.2} r1={2.4} color="#ffd890" strength={0.28} />
+    <Langit />
     <pointLight position={[-16, 7, -2.6]} intensity={40} distance={16} color="#ffd890" />
     <pointLight position={[8, 7, -2.6]} intensity={40} distance={16} color="#ffd890" />
     <pointLight position={[1.4, 6.5, -9]} intensity={10} distance={8} color="#7fe0ff" />

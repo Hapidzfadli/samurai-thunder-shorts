@@ -5,14 +5,14 @@ export type Item = [name: string, x: number, y: number, z: number, ry?: number, 
 const F = "kenney/furniture-kit/", FO = "kenney/food-kit/", MS = "kenney/mini-shop/", RU = "kenney/retro-urban-kit/", SU = "kenney/city-kit-suburban/", RD = "kenney/city-kit-roads/", NA = "kenney/nature-kit/", CA = "kenney/car-kit/", SV = "kenney/survival-kit/";
 export const K = { F, FO, MS, RU, SU, RD, NA, CA, SV };
 /** skala per kit agar proporsional dengan Dimas */
-export const SK = { F: 2.4, can: 1.3, crushed: 1.15, pizza: 0.55, cup: 1.3, shelf: 2.6, dumpster: 3.6, pallet: 1.6, bench: 2.5, house: 7, fence: 6, planter: 4, treeL: 8, treeS: 7, path: 6, pole: 13, lamp: 10, car: 1.8, pot: 2.2, bush: 2.5, flower: 2.0, nfence: 3.5, box: 3, barrel: 3.5 };
+export const SK = { F: 2.4, can: 1.3, crushed: 1.15, pizza: 0.55, cup: 0.85, shelf: 2.6, dumpster: 3.6, pallet: 1.6, bench: 2.5, house: 7, fence: 6, planter: 4, treeL: 8, treeS: 7, path: 6, pole: 13, lamp: 10, car: 1.8, pot: 2.2, bush: 2.5, flower: 2.0, nfence: 3.5, box: 3, barrel: 3.5 };
 
 /* ---------------- SET A: KAMAR HACKER ---------------- */
 export const LIST_A: Item[] = [
   // meja panjang (3 modul) + kursi
-  [F + "desk", -1.75, 0, -0.2, 0, SK.F], [F + "desk", 0, 0, -0.2, 0, SK.F], [F + "desk", 1.75, 0, -0.2, 0, SK.F],
-  [F + "deskCorner", -3.4, 0, -0.5, 0, SK.F], [F + "deskCorner", 3.4, 0, -0.5, Math.PI / 2, SK.F],
-  [F + "chairDesk", 0, 0, -1.55, 0, SK.F], [F + "chairDesk", -4.7, 0, 1.2, 0.8, SK.F, "#7a3a6a"],
+  [F + "desk", -1.75, 0, -0.2, 0, SK.F, "#8c78c0"], [F + "desk", 0, 0, -0.2, 0, SK.F, "#8c78c0"], [F + "desk", 1.75, 0, -0.2, 0, SK.F, "#8c78c0"],
+  [F + "deskCorner", -3.4, 0, -0.5, 0, SK.F, "#8c78c0"], [F + "deskCorner", 3.4, 0, -0.5, Math.PI / 2, SK.F, "#8c78c0"],
+  [F + "chairDesk", 0, 0, -1.55, 0, SK.F, "#5a4aa8"], [F + "chairDesk", -4.7, 0, 1.2, 0.8, SK.F, "#7a3a6a"],
   [F + "computerKeyboard", 0, 0.91, 0.1, 0, SK.F], [F + "computerMouse", 0.9, 0.91, 0.12, 0, SK.F], [F + "laptop", -3.5, 0.91, -0.3, 0.5, SK.F * 0.8],
   [F + "computerScreen", -3.3, 0.91, -0.7, 0.5, SK.F], [F + "computerScreen", 3.3, 0.91, -0.7, -0.5, SK.F],
   [F + "speaker", -2.6, 0.91, -0.6, 0.2, SK.F], [F + "speaker", 2.6, 0.91, -0.6, -0.2, SK.F],
@@ -22,15 +22,15 @@ export const LIST_A: Item[] = [
   [FO + "cup-coffee", -1.9, 0.91, 0.2, 0, SK.cup], [FO + "cup-coffee", 0.5, 0.91, -0.6, 1, SK.cup],
   [FO + "soda-can", -1.0, 0.91, 0.4, 0, SK.can], [FO + "soda-can", -0.75, 0.91, 0.5, 0.6, SK.can], [FO + "soda-can", -1.25, 0.91, 0.52, 1.1, SK.can],
   // rak, kardus, sampah
-  [F + "bookcaseOpen", -7.8, 0, -3.6, Math.PI / 2, SK.F * 1.5], [F + "bookcaseOpen", -7.8, 0, -1.2, Math.PI / 2, SK.F * 1.5], [F + "bookcaseOpenLow", -7.8, 0, 1.2, Math.PI / 2, SK.F * 1.4],
-  [F + "cardboardBoxClosed", -7.2, 0, 3.4, 0.3, SK.F * 1.1], [F + "cardboardBoxOpen", -6.3, 0, 3.9, -0.4, SK.F * 1.1], [F + "cardboardBoxClosed", -7.4, 1.2, 3.3, 0.7, SK.F * 0.9],
+  [F + "bookcaseOpen", -9.3, 0, -3.6, Math.PI / 2, SK.F * 1.5, "#7a68b0"], [F + "bookcaseOpen", -9.3, 0, -1.2, Math.PI / 2, SK.F * 1.5, "#7a68b0"], [F + "bookcaseOpenLow", -9.3, 0, 1.2, Math.PI / 2, SK.F * 1.4, "#7a68b0"],
+  [F + "cardboardBoxClosed", -8.2, 0, 3.4, 0.3, SK.F * 1.1], [F + "cardboardBoxOpen", -7.2, 0, 3.9, -0.4, SK.F * 1.1], [F + "cardboardBoxClosed", -8.3, 1.2, 3.3, 0.7, SK.F * 0.9],
   [F + "cardboardBoxClosed", 6.8, 0, 3.6, -0.2, SK.F * 1.1], [F + "cardboardBoxOpen", 7.6, 0, 2.4, 0.5, SK.F * 1.0],
   [F + "trashcan", 4.9, 0, 1.6, 0, SK.F * 1.2], [F + "trashcan", -5.3, 0, 2.2, 0, SK.F * 1.2],
-  [F + "televisionVintage", -7.6, 2.4, -3.4, Math.PI / 2, SK.F], [F + "radio", -7.7, 2.4, -1.0, Math.PI / 2, SK.F],
+  [F + "televisionVintage", -9.2, 2.4, -3.4, Math.PI / 2, SK.F], [F + "radio", -9.3, 2.4, -1.0, Math.PI / 2, SK.F],
   [F + "lampSquareFloor", -5.8, 0, -5.4, 0, SK.F], [F + "lampSquareFloor", 5.8, 0, -5.8, 0, SK.F],
-  [F + "pottedPlant", 7.8, 0, -1.4, 0, SK.F * 1.2, "#7a8a4a"], [F + "pillow", 3.6, 0.0, 3.5, 0.4, SK.F], [F + "pillow", 4.5, 0.0, 3.9, 1.2, SK.F, "#c04bff"],
-  [F + "rugRectangle", 0, 0.03, 2.8, 0, SK.F * 1.9],
-  [MS + "shelf-boxes", 7.7, 0, -4.2, -Math.PI / 2, SK.shelf * 0.8], [RU + "pallet", 6.6, 0, 5.0, 0.2, SK.pallet],
+  [F + "pottedPlant", 8.6, 0, -1.4, 0, SK.F * 1.2, "#7a8a4a"], [F + "pillow", 3.6, 0.0, 3.5, 0.4, SK.F, "#a894e0"], [F + "pillow", 4.5, 0.0, 3.9, 1.2, SK.F, "#c04bff"],
+  [F + "rugRectangle", 0, 0.03, 2.8, 0, SK.F * 1.9, "#5a4a9a"],
+  [MS + "shelf-boxes", 9.0, 0, -4.2, -Math.PI / 2, SK.shelf * 0.8], [RU + "pallet", 6.6, 0, 5.0, 0.2, SK.pallet],
   [RU + "detail-cables-type-a", 0, 0.05, -2.4, 0, 6], [RU + "detail-cables-type-b", -3.5, 0.05, -2.8, 0.4, 5],
 ];
 export const SEBAR_A_CRUSHED: Item[] = [[FO + "soda-can-crushed", 0, 0, 0, 0, SK.crushed]];

@@ -14,11 +14,20 @@ import { Gang, KamarHacker, RuangTengah, Teras } from "./dekor";
 import type { LayarState } from "./dekor";
 import { HG_KIT } from "./kit";
 import { BU_TINI, DIMAS, DIMAS_POLOS, TUKANG_BAKSO } from "./cast";
+import { bodyAt } from "../../characters/bodyLife";
+import { faceAt } from "../../characters/faceLife";
 
 export type SetId = "kamar" | "gang" | "teras" | "tengah";
 export const SET_ORIGIN: Record<SetId, Vec3> = { kamar: [0, 0, 0], gang: [200, 0, 0], teras: [-200, 0, 0], tengah: [0, 0, -200] };
 export const at3 = (s: SetId, p: Vec3): Vec3 => [SET_ORIGIN[s][0] + p[0], SET_ORIGIN[s][1] + p[1], SET_ORIGIN[s][2] + p[2]];
 export const CARD_PBR = { ...CARD, faceCam: true, tint: "#fffdf8", shade: "#b8b4cc", rim: "#ffe4a8", lightSide: 1 };
+/** pencahayaan kartu tokoh mengikuti set (kartu 2D tidak kena lampu 3D, jadi tint/shade/rim dibuat per suasana) */
+export const cardFor = (set: SetId, state = 0) => {
+  if (set === "kamar") return state === 3 ? { ...CARD_PBR, tint: "#7a7a98", shade: "#20203a", rim: "#ff4a4a", lightSide: -1 } : state === 4 ? { ...CARD_PBR, tint: "#ffe8d0", shade: "#c8a8a0", rim: "#ffc890" } : { ...CARD_PBR, tint: "#e8e2ff", shade: "#5a4a90", rim: "#ff6ad8", lightSide: -1 };
+  if (set === "gang") return { ...CARD_PBR, tint: "#b8c8ff", shade: "#34447a", rim: "#ffd890", lightSide: 1 };
+  if (set === "teras") return { ...CARD_PBR, tint: "#fffaf0", shade: "#c0c4e0", rim: "#fff0c0", lightSide: 1 };
+  return { ...CARD_PBR, tint: "#fff0dc", shade: "#c8a898", rim: "#9fc8ff", lightSide: 1 };
+};
 
 type Lt = { bg: string; fog: string; fogN: number; fogF: number; hemiSky: string; hemiGround: string; hemiI: number; sun: string; sunI: number; sunPos: Vec3; rim: string; rimI: number; bounce: string; exposure: number; bloom: number };
 const mk = (o: Partial<Lt>): Lt => ({ bg: "#101020", fog: "#14142a", fogN: 40, fogF: 110, hemiSky: "#6a70c8", hemiGround: "#2a2040", hemiI: 0.9, sun: "#c8d0ff", sunI: 1.0, sunPos: [-6, 12, 10], rim: "#ff4fd8", rimI: 1.0, bounce: "#4a3a8a", exposure: 1.0, bloom: 0.5, ...o });
@@ -29,12 +38,12 @@ export const lightKamar = (state: number, f: number): Lt => {
   if (state === 2) { const b = f % 10 < 5; return mk({ hemiSky: b ? "#3affb0" : "#33e0ff", hemiI: 1.1, rim: b ? "#33e0ff" : "#3affb0", rimI: 2.0, sunI: 0.6, bloom: 1.0, exposure: 1.05 }); }
   if (state === 3) return mk({ hemiSky: "#10142a", hemiGround: "#05060c", hemiI: 0.06, sunI: 0.0, rim: "#ff2a2a", rimI: 0.25, bounce: "#000000", exposure: 0.75, bloom: 1.2, bg: "#04040a", fog: "#04040a" });
   if (state === 4) return mk({ hemiSky: "#ffd9b0", hemiGround: "#6a4a3a", hemiI: 1.1, sun: "#ffc890", sunI: 1.8, rim: "#9fc0ff", rimI: 0.8, bounce: "#c8856a", exposure: 1.05, bloom: 0.4, bg: "#2a2030", fog: "#2a2030" });
-  return mk({});
+  return mk({ hemiSky: "#5a52b8", hemiGround: "#241c44", hemiI: 0.85, sun: "#b8b0ff", sunI: 0.9, rim: "#ff4fd8", rimI: 1.4, bounce: "#3a2a7a", bloom: 0.75, exposure: 1.05 });
 };
 const LT: Record<Exclude<SetId, "kamar">, Lt> = {
-  gang: mk({ bg: "#080c1c", fog: "#0c1228", fogN: 30, fogF: 100, hemiSky: "#5a70c8", hemiGround: "#1a2040", hemiI: 0.8, sun: "#9fb4ff", sunI: 1.3, sunPos: [8, 14, 6], rim: "#ffb870", rimI: 0.8, bounce: "#3a3a6a", exposure: 1.0, bloom: 0.5 }),
-  teras: mk({ bg: "#bfe0ff", fog: "#d8ecff", fogN: 60, fogF: 160, hemiSky: "#e8f6ff", hemiGround: "#9ac878", hemiI: 1.5, sun: "#fff2d0", sunI: 3.2, sunPos: [-8, 16, 10], rim: "#cfe8ff", rimI: 0.5, bounce: "#bfe8a0", exposure: 1.25, bloom: 0.35 }),
-  tengah: mk({ bg: "#ffe8cf", fog: "#fff0dc", fogN: 50, fogF: 140, hemiSky: "#fff4e0", hemiGround: "#d8a870", hemiI: 1.3, sun: "#ffe0b0", sunI: 2.2, sunPos: [-6, 12, 8], rim: "#ffcf9a", rimI: 0.5, bounce: "#ffb890", exposure: 1.1, bloom: 0.45 }),
+  gang: mk({ bg: "#0e1a3e", fog: "#132658", fogN: 26, fogF: 90, hemiSky: "#6a84e0", hemiGround: "#232a58", hemiI: 1.15, sun: "#a8bcff", sunI: 1.9, sunPos: [-10, 18, 8], rim: "#ffb870", rimI: 1.1, bounce: "#4a4a8a", exposure: 1.08, bloom: 0.7 }),
+  teras: mk({ bg: "#9fd0ff", fog: "#cfe6ff", fogN: 50, fogF: 150, hemiSky: "#dff0ff", hemiGround: "#8ab870", hemiI: 1.15, sun: "#fff0c8", sunI: 3.0, sunPos: [-12, 14, 9], rim: "#ffe8b8", rimI: 0.9, bounce: "#a8d890", exposure: 1.05, bloom: 0.4 }),
+  tengah: mk({ bg: "#f2dcc0", fog: "#f6e6cc", fogN: 50, fogF: 140, hemiSky: "#fff0d8", hemiGround: "#c49a70", hemiI: 1.0, sun: "#ffe4b8", sunI: 2.6, sunPos: [-9, 12, 6], rim: "#9fc8ff", rimI: 0.7, bounce: "#e0b890", exposure: 1.02, bloom: 0.45 }),
 };
 
 export const LatarHacker: React.FC<{ set: SetId; f: number; cam: Cam; lightState?: number; layar?: LayarState; focusRange?: number; blur?: number; children?: React.ReactNode }> = ({ set, f, cam, lightState = 0, layar, focusRange = 9, blur = 3.0, children }) => {
@@ -65,19 +74,43 @@ export const LatarHacker: React.FC<{ set: SetId; f: number; cam: Cam; lightState
 /* ---------------- pratinjau 6 shot ---------------- */
 type Shot = { set: SetId; name: string; cam: Cam; state?: number; range: number; blur: number; node?: React.ReactNode; layar?: LayarState };
 const dimasDuduk: RetroParams = { ...DIMAS, expr: "marah" };
+const R = (p: RetroParams, pos: Vec3, set: SetId, h = 2.2, st = 0) => <RetroCard p={p} position={pos} height={h} card={cardFor(set, st)} />;
+const ketik: RetroParams = { ...DIMAS, ...bodyAt(70, { stances: [[0, "duduk"]], typing: [{ from: 0, to: 300, rate: 7 }], seed: 2 }), ...faceAt(70, { moods: [[0, "marah"]], seed: 3 }) } as RetroParams;
+const panjat: RetroParams = { ...DIMAS_POLOS, ...bodyAt(75, { stances: [[0, "tegak"]], gestures: [[60, "panjat", 1]], seed: 2 }), ...faceAt(75, { moods: [[0, "kaget"]], seed: 3 }) } as RetroParams;
+const pegang: RetroParams = { ...DIMAS_POLOS, ...bodyAt(80, { stances: [[0, "tegak"]], gestures: [[60, "pegang", 1]], seed: 2 }), ...faceAt(80, { moods: [[0, "nyengir"]], seed: 3 }) } as RetroParams;
+const menyerah: RetroParams = { ...DIMAS_POLOS, ...bodyAt(90, { stances: [[0, "tegang"]], gestures: [[60, "menyerah", 1]], seed: 2 }), ...faceAt(90, { moods: [[0, "datar"]], seed: 3 }) } as RetroParams;
+const tini: RetroParams = { ...BU_TINI, ...bodyAt(40, { stances: [[0, "santai"]], seed: 5 }), ...faceAt(40, { moods: [[0, "senang"]], seed: 8 }) } as RetroParams;
+const tiniCuriga: RetroParams = { ...BU_TINI, ...faceAt(40, { moods: [[0, "sombong"]], seed: 8 }) } as RetroParams;
+const kamarD = R(dimasDuduk, [0, 0.15, -1.15], "kamar");
 const SHOTS: Shot[] = [
-  { set: "kamar", name: "Kamar hacker: hook (Dimas + sarung tinju)", cam: { pos: [0.1, 1.7, 3.7], look: [0, 1.85, -1], fov: 30, roll: 0 }, range: 7, blur: 2.4,
-    node: <RetroCard p={dimasDuduk} position={[0, 0.15, -1.15]} height={2.2} card={CARD_PBR} /> },
-  { set: "kamar", name: "Kamar hacker: crane lebar (ramai)", cam: { pos: [0, 4.4, 10.5], look: [0, 1.6, -2], fov: 46, roll: 0 }, range: 16, blur: 1.2,
-    node: <RetroCard p={dimasDuduk} position={[0, 0.15, -1.15]} height={2.2} card={CARD_PBR} /> },
-  { set: "kamar", name: "Kamar gelap (mati lampu)", cam: { pos: [0, 1.8, 3.4], look: [0, 1.7, -1], fov: 30, roll: 0 }, state: 3, range: 6, blur: 3.0,
-    node: <RetroCard p={{ ...DIMAS_POLOS, expr: "kaget" }} position={[0, 0.15, -1.15]} height={2.2} card={{ ...CARD_PBR, tint: "#7a7a96", shade: "#242436", rim: "#ff5a5a" }} /> },
-  { set: "gang", name: "Gang malam: antena wajan + tiang + rumah", cam: { pos: [4, 7.0, 17], look: [3, 1.8, -3], fov: 48, roll: 0 }, range: 22, blur: 1.0,
-    node: <RetroCard p={TUKANG_BAKSO} position={[14.4, 0.05, 4.6]} height={2.3} card={CARD_PBR} /> },
-  { set: "teras", name: "Teras Bu Tini: siang terang (kontras)", cam: { pos: [0.5, 2.7, 9.2], look: [0, 1.7, -3.5], fov: 44, roll: 0 }, range: 16, blur: 1.4,
-    node: <><RetroCard p={BU_TINI} position={[1.8, 0.05, -2.6]} height={2.1} card={CARD_PBR} /><RetroCard p={{ ...DIMAS_POLOS, expr: "licik" }} position={[-0.4, 0.05, 2.4]} height={2.2} card={CARD_PBR} /></> },
-  { set: "tengah", name: "Ruang tengah Bu Tini: router + ayam goreng", cam: { pos: [0.8, 2.2, 5.6], look: [0.2, 1.5, -3], fov: 46, roll: 0 }, range: 14, blur: 1.5,
-    node: <><RetroCard p={{ ...BU_TINI, expr: "senang" }} position={[-1.0, 0.05, -1.2]} height={2.1} card={CARD_PBR} /><RetroCard p={{ ...DIMAS_POLOS, expr: "datar" }} position={[1.2, 0.05, 0.6]} height={2.2} card={CARD_PBR} /></> },
+  /* ---- KAMAR HACKER (9) ---- */
+  { set: "kamar", name: "Kamar 1 · hook: Dimas + ACCESS DENIED", cam: { pos: [0.1, 1.75, 4.5], look: [0, 2.2, -1], fov: 34, roll: 0 }, range: 8, blur: 2.2, node: kamarD },
+  { set: "kamar", name: "Kamar 2 · 3/4 lebar ramai", cam: { pos: [5.6, 4.0, 9.0], look: [-0.8, 1.7, -3], fov: 50, roll: 0 }, range: 16, blur: 1.0, node: kamarD },
+  { set: "kamar", name: "Kamar 3 · mati lampu", cam: { pos: [0, 1.85, 3.4], look: [0, 1.75, -1], fov: 30, roll: 0 }, state: 3, range: 6, blur: 3.0, node: R({ ...DIMAS_POLOS, expr: "kaget" }, [0, 0.15, -1.15], "kamar", 2.2, 3) },
+  { set: "kamar", name: "Kamar 4 · makro keyboard + sarung tinju", cam: { pos: [0.5, 1.5, 2.4], look: [0, 1.1, -0.6], fov: 28, roll: 0 }, range: 4, blur: 3.0, node: R(ketik, [0, 0.15, -1.15], "kamar") },
+  { set: "kamar", name: "Kamar 5 · OTS monitor terminal", cam: { pos: [-0.2, 1.7, 1.4], look: [-1.7, 1.5, -1.2], fov: 34, roll: 0 }, range: 5, blur: 2.6, node: kamarD },
+  { set: "kamar", name: "Kamar 6 · rendah dari lantai", cam: { pos: [0.6, 0.5, 3.6], look: [0, 1.8, -1.2], fov: 36, roll: 0 }, range: 7, blur: 2.2, node: kamarD },
+  { set: "kamar", name: "Kamar 7 · aerial atas meja", cam: { pos: [0, 6.4, 3.8], look: [0, 0.8, -0.8], fov: 42, roll: 0 }, range: 10, blur: 1.4, node: kamarD },
+  { set: "kamar", name: "Kamar 8 · rak server + neon", cam: { pos: [-1.5, 2.4, 6.5], look: [7.4, 2.6, -6.4], fov: 46, roll: 0 }, range: 14, blur: 1.2, node: kamarD },
+  { set: "kamar", name: "Kamar 9 · papan tulis + sticky + lampu merah", cam: { pos: [3.0, 2.4, 5.5], look: [-6, 2.4, -6.6], fov: 46, roll: 0 }, state: 1, range: 14, blur: 1.2, node: kamarD },
+  /* ---- GANG MALAM (5) ---- */
+  { set: "gang", name: "Gang 1 · aerial lebar", cam: { pos: [0, 9.5, 17], look: [0, 1.5, -4], fov: 46, roll: 0 }, range: 24, blur: 0.8, node: R(TUKANG_BAKSO, [13.2, 0.05, 3.6], "gang", 2.3) },
+  { set: "gang", name: "Gang 2 · rendah: tiang + kabel", cam: { pos: [-10, 1.2, 7], look: [-2, 3.6, -4], fov: 42, roll: 0 }, range: 16, blur: 1.4 },
+  { set: "gang", name: "Gang 3 · antena wajan di atap", cam: { pos: [6.5, 5.0, 6.5], look: [1.4, 5.8, -9.6], fov: 34, roll: 0 }, range: 18, blur: 1.6 },
+  { set: "gang", name: "Gang 4 · gerobak bakso + kucing", cam: { pos: [9.5, 1.9, 10], look: [13.5, 1.4, 3.2], fov: 40, roll: 0 }, range: 8, blur: 2.0, node: R(TUKANG_BAKSO, [13.2, 0.05, 3.6], "gang", 2.3) },
+  { set: "gang", name: "Gang 5 · lampu jalan + jemuran", cam: { pos: [-19, 2.4, 5], look: [-15, 3.2, -3], fov: 42, roll: 0 }, range: 14, blur: 1.4, node: R(pegang, [-13, 0.05, 1.2], "gang", 2.2) },
+  /* ---- TERAS BU TINI (5) ---- */
+  { set: "teras", name: "Teras 1 · crane turun wide", cam: { pos: [0, 6.2, 10.5], look: [0, 1.5, -4], fov: 44, roll: 0 }, range: 18, blur: 1.0, node: <>{R(BU_TINI, [1.8, 0.05, -2.6], "teras", 2.1)}{R({ ...DIMAS_POLOS, expr: "licik" }, [-0.6, 0.05, 2.6], "teras")}</> },
+  { set: "teras", name: "Teras 2 · dolly samping pintu", cam: { pos: [-6.5, 1.7, 5], look: [-1, 2.2, -6], fov: 42, roll: 0 }, range: 14, blur: 1.4, node: R(tiniCuriga, [-2.6, 0.05, -5.2], "teras", 2.1) },
+  { set: "teras", name: "Teras 3 · Dimas memanjat pagar", cam: { pos: [2.4, 1.9, 5.4], look: [1.0, 2.1, -2.6], fov: 38, roll: 0 }, range: 8, blur: 2.0, node: R(panjat, [1.0, 0.6, -2.7], "teras", 2.2) },
+  { set: "teras", name: "Teras 4 · Bu Tini close-up", cam: { pos: [1.6, 1.8, -0.2], look: [1.8, 1.9, -3.4], fov: 30, roll: 0 }, range: 4, blur: 3.0, node: R(tini, [1.8, 0.05, -3.2], "teras", 2.1) },
+  { set: "teras", name: "Teras 5 · taman + kursi rotan", cam: { pos: [9, 1.8, 1], look: [3.5, 1.6, -6], fov: 44, roll: 0 }, range: 14, blur: 1.4, node: R(tini, [2.6, 0.05, -4.0], "teras", 2.1) },
+  /* ---- RUANG TENGAH (5) ---- */
+  { set: "tengah", name: "Tengah 1 · wide: router + ayam goreng", cam: { pos: [4.8, 2.5, 6.4], look: [-1.4, 1.6, -3], fov: 48, roll: 0 }, range: 14, blur: 1.2, node: <>{R({ ...tini }, [-1.6, 0.05, -0.8], "tengah", 2.1)}{R({ ...DIMAS_POLOS, expr: "datar" }, [1.4, 0.05, 1.2], "tengah")}</> },
+  { set: "tengah", name: "Tengah 2 · makro router", cam: { pos: [0.9, 1.4, -3.6], look: [-0.2, 1.1, -6], fov: 28, roll: 0 }, range: 3.2, blur: 3.2 },
+  { set: "tengah", name: "Tengah 3 · Dimas menyerah di meja", cam: { pos: [4.2, 1.9, 3.8], look: [3.7, 1.2, 0.6], fov: 34, roll: 0 }, range: 5, blur: 2.4, node: R(menyerah, [3.6, 0.05, 1.5], "tengah", 2.2) },
+  { set: "tengah", name: "Tengah 4 · sofa + kucing + TV", cam: { pos: [-4.8, 2.1, 3.6], look: [-1.2, 1.3, -5], fov: 46, roll: 0 }, range: 12, blur: 1.4, node: R(tini, [-3.0, 0.05, -1.0], "tengah", 2.1) },
+  { set: "tengah", name: "Tengah 5 · Bu Tini close-up senyum", cam: { pos: [-0.4, 1.9, 1.6], look: [-1.0, 1.9, -1.0], fov: 28, roll: 0 }, range: 4, blur: 3.0, node: R(tini, [-1.0, 0.05, -1.2], "tengah", 2.1) },
 ];
 export const LATAR_HACKER_PICKS = SHOTS.length;
 
@@ -91,7 +124,7 @@ export const PratinjauLatarHacker: React.FC = () => {
         <ToonRes />
         <LatarHacker set={s.set} f={20} cam={camW} lightState={s.state ?? 0} layar={s.layar} focusRange={s.range} blur={s.blur}>{s.node}</LatarHacker>
       </ThreeCanvas>
-      <div style={{ position: "absolute", left: 20, top: 20, padding: "6px 14px", background: "rgba(0,0,0,0.6)", color: "#fff", fontSize: 30, fontWeight: 800, fontFamily: "Inter, sans-serif", borderRadius: 10 }}>{i + 1}/{SHOTS.length} · {s.name}</div>
+      <div style={{ position: "absolute", left: 20, top: 20, padding: "6px 14px", background: "rgba(0,0,0,0.6)", color: "#fff", fontSize: 34, fontWeight: 800, fontFamily: "Inter, sans-serif", borderRadius: 10 }}>{i + 1}/{SHOTS.length} · {s.name}</div>
     </AbsoluteFill>
   );
 };
