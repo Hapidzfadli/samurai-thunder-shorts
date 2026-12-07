@@ -42,13 +42,10 @@ def tris():
     return sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in meshes())
 
 
-def decimate(target):
-    obs = meshes()
+def _dec_pass(target):
     tot = tris()
-    if tot <= target:
-        return
-    r = max(0.02, target / tot)
-    for o in obs:
+    r = max(0.01, target / tot)
+    for o in meshes():
         if o.data.users > 1:
             o.data = o.data.copy()
         m = o.modifiers.new("dec", "DECIMATE")
@@ -56,6 +53,16 @@ def decimate(target):
         m.use_collapse_triangulate = True
         with bpy.context.temp_override(object=o, active_object=o, selected_objects=[o]):
             bpy.ops.object.modifier_apply(modifier="dec")
+
+
+def decimate(target):
+    """Decimate multi-pass: mesh dengan banyak sisi terpisah (jendela, panel) berhenti jauh dari target pada satu pass."""
+    for _ in range(5):
+        if tris() <= target * 1.1:
+            return
+        _dec_pass(target)
+    if tris() > target * 1.6:
+        raise SystemExit(f"segitiga {tris()} masih > 1,6x batas {target}: aset ditolak")
 
 
 def shrink_images(mx):
@@ -120,6 +127,8 @@ def model(src, dst, o):
             k = 1.0
         else:
             k = val / ref if ref > 1e-6 else 1.0
+            if k > 8 or k < 0.12:  # ukuran asli jauh dari wajar untuk kategori ini: kemungkinan salah kategori / skala rusak
+                raise SystemExit(f"ukuran asli {ref:.2f} m tidak wajar untuk kategori (butuh skala {k:.2f}x): aset ditolak")
     root.scale = (k, k, k)
     mn, mx = bbox()
     ctr = (mn + mx) / 2
