@@ -13,6 +13,8 @@ import { OmbakLiar, OMBAK_FPS, OMBAK_FRAMES } from "./videos/ombak-liar";
 import { SheetGayaRetro, UjiGayaRetro } from "./characters/sheets/StyleGuideRetro";
 import { UjiBangunanRetro } from "./characters/sheets/BuildingStyleRetro";
 import { SheetGerakRetro } from "./characters/sheets/MotionSheetRetro";
+import { SheetWajahHidup, StripKedip } from "./characters/sheets/WajahHidupSheet";
+import { SheetBadanHidup } from "./characters/sheets/BadanHidupSheet";
 import {
   KotakKomputer,
   KOMPLEKS_FRAMES,
@@ -67,6 +69,9 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       {/* ================================================================ VIDEO 4: KENAPA KERETA BAWA PASIR? (60 fps Hybrid PBR) */}
+      <Composition id="SheetWajahHidup" component={SheetWajahHidup} durationInFrames={1} fps={60} width={1900} height={980} />
+      <Composition id="StripKedip" component={StripKedip} durationInFrames={1} fps={60} width={1900} height={520} />
+      <Composition id="SheetBadanHidup" component={SheetBadanHidup} durationInFrames={1} fps={60} width={1000} height={1000} />
       <Composition id="KeretaPasir" component={KeretaPasir} durationInFrames={KERETA_PASIR_FRAMES} fps={KERETA_PASIR_FPS} width={1080} height={1920} defaultProps={{ withAudio: true }} />
       <Composition id="PratinjauKeretaPasir" component={PratinjauKeretaPasir} durationInFrames={KERETA_PASIR_PICKS.length} fps={KERETA_PASIR_FPS} width={1080} height={1920} />
 
