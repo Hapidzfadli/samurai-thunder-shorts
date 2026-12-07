@@ -13,7 +13,8 @@ import { DOKTER_BAKTERI_FPS, DOKTER_BAKTERI_FRAMES, KompleksDokterBakteri } from
 import timing from "./data/timing.json";
 
 const SCENES = timing.scenes as Record<string, SceneSpan>;
-const WORDS = buildWordTrack(timing.lines as { words: TimingWord[]; to: number }[], 8);
+const LINES_LIST = timing.lines as { scene: string; idx: number; words: TimingWord[]; from: number; to: number; text: string }[];
+const WORDS = buildWordTrack(LINES_LIST, 8);
 
 const SUBTITLE_HIGHLIGHTS: Record<string, string> = {
   bakteri: "#a3e635",
@@ -52,10 +53,10 @@ export const SubtitelDokterBakteri: React.FC = () => (
         BAKTERI?
       </>
     }
-    titleFrames={[0, 10, 130, 165]}
+    titleFrames={[0, 10, 115, 145]}
     titleSlideFrames={14}
     titleSlideY={24}
-    titleTop={430}
+    titleTop={390}
     titleSize={74}
     wordTop={1500}
     wordSize={82}
@@ -82,32 +83,40 @@ export const DokterBakteri: React.FC<{ withAudio?: boolean; clean?: boolean }> =
   </AbsoluteFill>
 );
 
-const at = (name: keyof typeof SCENES, frac: number) => atSceneOf(SCENES, name, frac);
+const lineAt = (scene: string, idx: number, frac: number) => {
+  const ln = LINES_LIST.find((l) => l.scene === scene && l.idx === idx);
+  if (!ln) return atSceneOf(SCENES, scene, frac);
+  return Math.round(ln.from + (ln.to - ln.from) * frac);
+};
 
 export const DOKTER_BAKTERI_PICKS: number[] = [
-  15,
-  at("s01_minum", 0.85),
-  at("s02_ditolak", 0.45),
-  at("s03_dogma", 0.25),
-  at("s03_dogma", 0.72),
-  at("s04_hari1", 0.50),
-  at("s05_hari5", 0.55),
-  at("s06_hari10", 0.35),
-  at("s06_hari10", 0.72),
-  at("s07_analogi", 0.32),
-  at("s07_analogi", 0.72),
-  at("s08_fisika", 0.52),
-  at("s09_sembuh", 0.35),
-  at("s09_sembuh", 0.78),
-  at("s10_nobel", 0.28),
-  at("s10_nobel", 0.52),
-  at("s10_nobel", 0.76),
-  at("s10_nobel", 0.92),
+  lineAt("s01_minum", 0, 0.56),   // #01 teguk beaker ke bibir
+  lineAt("s01_minum", 1, 0.50),   // #02 tanpa izin atasan + foto istri
+  lineAt("s02_ditolak", 0, 0.58), // #03 riset ditolak + stempel + BAM!
+  lineAt("s02_ditolak", 1, 0.52), // #04 makanan pedas/cabai & dokter stres
+  lineAt("s03_dogma", 0, 0.52),   // #05 sodorkan botol ANTASIDA
+  lineAt("s03_dogma", 1, 0.52),   // #06 aki pH 1.5 + lambung organik larutkan kuman
+  lineAt("s04_hari1", 0, 0.52),   // #07 papan DILARANG UJI MANUSIA + Barry tunjuk dada
+  lineAt("s04_hari1", 1, 0.52),   // #08 hari 1 tenang, ranjang terlihat, Prof tertawa
+  lineAt("s05_hari5", 0, 0.55),   // #09 membungkuk pegang perut + muntah ke tong
+  lineAt("s05_hari5", 1, 0.52),   // #10 macro lambung merah digerogoti bakteri
+  lineAt("s06_hari10", 0, 0.52),  // #11 monitor biopsi H. PYLORI POSITIF bebas + Barry
+  lineAt("s06_hari10", 1, 0.55),  // #12 Ara tunjuk mikroskop + lensa okuler penuh kuman
+  lineAt("s07_analogi", 0, 0.55), // #13 hujan asam hijau deras + tokoh bingung ?
+  lineAt("s07_analogi", 1, 0.76), // #14 jongkok ngumpet tepat di bawah KARPET LENDIR
+  lineAt("s08_fisika", 0, 0.58),  // #15 perisai urease menetralkan tetes asam
+  lineAt("s08_fisika", 1, 0.72),  // #16 bakteri menyelam sembunyi di balik lendir
+  lineAt("s09_sembuh", 0, 0.28),  // #17 angkat kapsul antibiotik langsung ke bibir
+  lineAt("s09_sembuh", 1, 0.62),  // #18 lambung biru bersih + cheer + 2 minggu sembuh
+  lineAt("s10_nobel", 0, 0.75),   // #19 hero Barry angkat Medali Nobel + confetti
+  lineAt("s10_nobel", 1, 0.55),   // #20 kembalikan botol Antasida ke depan Prof Rival
 ];
 
 export const PratinjauDokterBakteri: React.FC = () => {
   const i = useCurrentFrame();
-  const pick = DOKTER_BAKTERI_PICKS[Math.min(i, DOKTER_BAKTERI_PICKS.length - 1)];
+  const idx = Math.min(i, DOKTER_BAKTERI_PICKS.length - 1);
+  const pick = DOKTER_BAKTERI_PICKS[idx];
+  const lineText = LINES_LIST[idx]?.text ?? "";
   return (
     <AbsoluteFill>
       <Sequence from={i - pick}>
@@ -116,20 +125,21 @@ export const PratinjauDokterBakteri: React.FC = () => {
       <div
         style={{
           position: "absolute",
-          top: 20,
-          left: 20,
-          padding: "4px 14px",
+          top: 16,
+          left: 16,
+          maxWidth: 740,
+          padding: "6px 14px",
           borderRadius: 12,
-          background: "rgba(15, 23, 42, 0.78)",
-          border: "2px solid rgba(251, 191, 36, 0.85)",
+          background: "rgba(15, 23, 42, 0.86)",
+          border: "2px solid rgba(251, 191, 36, 0.9)",
           fontFamily: "Inter, sans-serif",
-          fontSize: 34,
+          fontSize: 28,
           fontWeight: 900,
           color: "#fbbf24",
           textShadow: "0 2px 5px #000",
         }}
       >
-        #{String(i + 1).padStart(2, "0")} f{pick} ({(pick / DOKTER_BAKTERI_FPS).toFixed(1)}s)
+        #{String(i + 1).padStart(2, "0")} f{pick} ({(pick / DOKTER_BAKTERI_FPS).toFixed(1)}s) · {lineText.slice(0, 34)}
       </div>
     </AbsoluteFill>
   );
