@@ -18,6 +18,8 @@ Dibuat oleh `scripts/kit/blendkit_standar.py`. Nama pakai: `blendkit/<kategori>/
 | `blendkit/jalan/stylish-bench` | Stylish bench | Dovydas Alytas | royalty_free | 2.1x1.2x0.87 | 8000 | 720 |
 | `blendkit/jalan/traffic-cone-orange` | Traffic Cone Orange | Iteration Unlimited  | royalty_free | 0.45x0.91x0.45 | 1208 | 294 |
 | `blendkit/jalan/vintage-victorian-street-lamp-003` | Vintage Victorian Street Lamp 003 | Davide Tirindelli | royalty_free | 1.57x3.57x1.37 | 8000 | 869 |
+| `blendkit/karakter/andrew-asli` | Andrew (asli, scan manusia) | Kyb3r Project | royalty_free | 0.61x1.82x0.48 | 29998 | 1055 |
+| `blendkit/karakter/andrew-programer` | Andrew diubah: hoodie hitam + kacamata + headphone | Kyb3r Project (diubah oleh PZClip) | royalty_free | 0.61x1.85x0.48 | 31450 | 1152 |
 | `blendkit/langit/pink-sky` | Pink sky | Free poly | cc_zero | - | - | 209 |
 | `blendkit/langit/snow-field-clear-sky` | Snow Field Clear Sky | Nandu M | cc_zero | - | - | 224 |
 | `blendkit/langit/warm-yellow-sky` | Warm yellow sky | Free poly | cc_zero | - | - | 177 |

@@ -21,7 +21,7 @@ export const KalibrasiBlendkitModel: React.FC<{ kat?: string }> = ({ kat = "mobi
   const maxH = Math.max(2, ...names.map((n) => KAT[n].dim![1]));
   let x = -total / 2 + 3;
   const pos = widths.map((w) => { const c = x + w / 2; x += w; return c; });
-  const dist = Math.max(14, total * 1.05);
+  const dist = Math.max(6, total * 1.05, maxH * 3.2);
   return (
     <AbsoluteFill style={{ background: "#8fa0b0" }}>
       <ThreeCanvas width={2200} height={1100} camera={{ fov: 30, near: 0.1, far: 600, position: [0, maxH * 0.55 + 2, dist] }}>
@@ -35,7 +35,7 @@ export const KalibrasiBlendkitModel: React.FC<{ kat?: string }> = ({ kat = "mobi
             <Box s={[total + 8, 0.1, 9]} c="#5a6070" p={[0, -0.05, 0]} o={false} />
             <RetroCard p={DIMAS_POLOS} position={[-total / 2 + 1, 0, 2.2]} height={1.75} card={CARD_PBR} />
             {names.map((n, i) => (
-              <group key={n} position={[pos[i], 0, 0]} rotation={[0, -0.55, 0]}>
+              <group key={n} position={[pos[i], 0, 0]} rotation={[0, kat === "karakter" ? 0 : -0.55, 0]}>
                 <KitProp name={"blendkit/" + n} s={1} />
               </group>
             ))}
