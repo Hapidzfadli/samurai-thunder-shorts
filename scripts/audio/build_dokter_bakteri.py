@@ -30,16 +30,16 @@ FOLEY = ROOT / "public" / "sfx" / "foley"
 
 # (jeda awal, jeda antarbaris, jeda akhir) dtk
 SCENE_PAD = {
-    "s01_minum":  (0.02, 0.08, 0.14),
-    "s02_ditolak": (0.10, 0.08, 0.14),
-    "s03_dogma":  (0.10, 0.08, 0.14),
-    "s04_hari1":  (0.10, 0.08, 0.14),
-    "s05_hari5":  (0.10, 0.08, 0.14),
-    "s06_hari10": (0.10, 0.10, 0.14),
-    "s07_analogi": (0.45, 0.08, 0.12),   # jeda bedah sebelum pattern-interrupt analogi
-    "s08_fisika": (0.10, 0.06, 0.14),
-    "s09_sembuh": (0.10, 0.08, 0.14),
-    "s10_nobel":  (0.12, 0.42, 1.15),    # jeda bedah 0,42 dtk tepat sebelum callback botol antasida
+    "s01_minum":  (0.02, 0.04, 0.06),
+    "s02_ditolak": (0.04, 0.04, 0.06),
+    "s03_dogma":  (0.04, 0.04, 0.06),
+    "s04_hari1":  (0.04, 0.04, 0.06),
+    "s05_hari5":  (0.04, 0.04, 0.06),
+    "s06_hari10": (0.04, 0.05, 0.06),
+    "s07_analogi": (0.42, 0.04, 0.06),   # jeda bedah sebelum pattern-interrupt analogi
+    "s08_fisika": (0.04, 0.04, 0.06),
+    "s09_sembuh": (0.04, 0.04, 0.06),
+    "s10_nobel":  (0.06, 0.40, 0.68),    # jeda bedah 0,40 dtk tepat sebelum callback botol antasida
 }
 
 
@@ -80,11 +80,26 @@ def lines_from_voice():
                 print(f"PERINGATAN skor Whisper {ln['score']:.2f} < 0.95: {ln['text']}")
             # Poles vokal sesuai rules/audio-voice.md (HPF 80Hz + de-mud + presence + de-ess + kompresi)
             y_pol = E.vo_polish(y, SR, amount=1.0)
+            nz = np.where(np.abs(y_pol) > 0.012)[0]
+            wsec = ln.get("wordsSec")
+            if len(nz) > 0:
+                i0 = max(0, int(nz[0]) - int(0.020 * SR))
+                i1 = min(len(y_pol), int(nz[-1]) + int(0.035 * SR))
+                if i1 > i0:
+                    y_pol = y_pol[i0:i1]
+                    fade = min(int(0.010 * SR), len(y_pol) // 4)
+                    if fade > 0:
+                        y_pol = y_pol.copy()
+                        y_pol[:fade] *= np.linspace(0, 1, fade, dtype=np.float32)
+                        y_pol[-fade:] *= np.linspace(1, 0, fade, dtype=np.float32)
+                    t_trim = i0 / SR
+                    if wsec:
+                        wsec = [[w, max(0.0, a - t_trim), max(0.0, b - t_trim)] for w, a, b in wsec]
             lines.append({
                 "voice": ln.get("voice", "dodi"),
                 "text": ln["text"],
                 "dur": len(y_pol) / SR,
-                "wordsSec": ln.get("wordsSec"),
+                "wordsSec": wsec,
                 "y": y_pol,
             })
         scenes.append({"scene": sc["scene"], "lines": lines})
@@ -136,9 +151,9 @@ def main():
             "t1": round(cur, 3),
         }
 
-    total_frames = int(round((cur + 0.25) * FPS))
+    total_frames = int(round((cur + 0.12) * FPS))
     TOTAL = total_frames / FPS
-    speed = min(1.25, TOTAL / 56.0) if TOTAL > MAX_TARGET_SEC else 1.0
+    speed = min(1.27, TOTAL / 56.0) if TOTAL > MAX_TARGET_SEC else 1.0
 
     N = int(SR * TOTAL)
     vo = np.zeros((N + SR, 2), np.float32)
