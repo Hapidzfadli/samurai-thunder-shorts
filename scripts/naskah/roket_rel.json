@@ -1,0 +1,82 @@
+[
+  {
+    "scene": "s01_hook",
+    "takes": 4,
+    "lines": [
+      ["tegang", "Pria ini mengikat dirinya ke sembilan roket... lalu menabrak rem air!", "dodi"],
+      ["narasi", "Dari nol ke seribu kilometer per jam hanya dalam lima detik!", "dodi"]
+    ]
+  },
+  {
+    "scene": "s02_tantangan",
+    "takes": 4,
+    "lines": [
+      ["narasi", "Tahun lima puluh empat, batas selamat manusia diyakini cuma delapan belas G.", "dodi"],
+      ["santai", "Boneka uji saja hancur, dokter, apalagi badan manusia!", "dodi"]
+    ]
+  },
+  {
+    "scene": "s03_boneka",
+    "takes": 4,
+    "lines": [
+      ["tegas", "Kolonel John Stapp tak percaya—ia merancang sabuk sembilan tali sendiri!", "dodi"],
+      ["narasi", "Berbeda dari sabuk biasa, tenaganya disebar ke bahu, dada, dan pinggul.", "dodi"]
+    ]
+  },
+  {
+    "scene": "s04_uji1",
+    "takes": 4,
+    "lines": [
+      ["tegang", "Uji pertama, dua belas G! Tiga roket dinyalakan!", "ara"],
+      ["narasi", "Kereta melesat tiga ratus delapan puluh kilometer per jam, Stapp masih tegak!", "dodi"]
+    ]
+  },
+  {
+    "scene": "s05_uji2",
+    "takes": 4,
+    "lines": [
+      ["tegang", "Uji kedua di badai debu, dua puluh lima G! Helmnya retak!", "dodi"],
+      ["narasi", "Namun sabuk rancangannya menahan seluruh tubuhnya tetap utuh.", "dodi"]
+    ]
+  },
+  {
+    "scene": "s06_uji3",
+    "takes": 4,
+    "lines": [
+      ["tegas", "Uji puncak! Sembilan roket penuh—seribu tujuh belas kilometer per jam!", "ara"],
+      ["tegang", "Bilah rem menabrak palung air—berhenti total dalam satu koma empat detik!", "dodi"]
+    ]
+  },
+  {
+    "scene": "s07_analogi",
+    "takes": 4,
+    "lines": [
+      ["santai", "Bagaimana tubuh manusia bisa menahan hentakan empat puluh enam G?", "dodi"],
+      ["narasi", "Lihat dua telur ini: tanpa jaring langsung pecah, dibungkus jaring tetap utuh!", "dodi"]
+    ]
+  },
+  {
+    "scene": "s08_fisika",
+    "takes": 4,
+    "lines": [
+      ["tegas", "Di bawah kereta, bilah besi menyerok air menahan dorongan tiga setengah ton!", "dodi"],
+      ["narasi", "Sementara sabuk lebar menyebar gaya ke tulang terkuat agar organ aman.", "dodi"]
+    ]
+  },
+  {
+    "scene": "s09_selamat",
+    "takes": 4,
+    "lines": [
+      ["tegang", "Asap menipis... Stapp melepas sabuk dan melompat turun sendiri!", "dodi"],
+      ["tegas", "Ia dinobatkan sebagai Manusia Tercepat di Bumi!", "dodi"]
+    ]
+  },
+  {
+    "scene": "s10_sabuk",
+    "takes": 4,
+    "lines": [
+      ["narasi", "Dari eksperimen nekat inilah lahir aturan wajib sabuk pengaman mobil!", "dodi"],
+      ["santai", "Sekarang si insinyur penolak malah pakai tiga sabuk sekaligus!", "dodi"]
+    ]
+  }
+]

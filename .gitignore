@@ -17,3 +17,7 @@ public/audio/*_voice.mp3
 voices/*.onnx
 voices/*.bin
 voices/yt_*.wav
+
+# Environment & local secrets
+.env
+.env.*
