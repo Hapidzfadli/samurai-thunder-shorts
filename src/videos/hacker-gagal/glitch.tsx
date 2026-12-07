@@ -18,7 +18,7 @@ export const HudGagal: React.FC<{ n: number; since: number; f: number }> = ({ n,
   const pop = since >= 0 && since < 12 ? 1 + 0.3 * Math.sin((since / 12) * Math.PI) : 1;
   const shake = n >= 40 ? (rnd(f, 3) - 0.5) * 7 : 0;
   return (
-    <div style={{ position: "absolute", top: 330, left: 0, right: 0, display: "flex", justifyContent: "center", fontFamily: F }}>
+    <div style={{ position: "absolute", top: 104, left: 0, right: 0, display: "flex", justifyContent: "center", fontFamily: F }}>
       <div style={{ transform: `translate(${shake}px, ${shake * 0.6}px) scale(${pop})`, padding: "6px 34px", borderRadius: 40, border: "4px solid #1a0d0d", background: "rgba(20,10,16,0.82)", color: col, fontSize: 64, fontWeight: 900, letterSpacing: 2, textShadow: `0 0 18px ${col}88` }}>GAGAL: {n}</div>
     </div>
   );
@@ -46,7 +46,7 @@ const CHAT: [number, string, boolean][] = [
 export const WaPanel: React.FC<{ t: number }> = ({ t }) => {
   if (t < 0) return null;
   return (
-    <div style={{ position: "absolute", top: 1010, right: 28, width: 400, fontFamily: F, filter: "drop-shadow(0 8px 18px rgba(0,0,0,0.5))", transform: `translateY(${Math.max(0, 1 - t / 8) * -40}px)`, opacity: Math.min(1, t / 6) }}>
+    <div style={{ position: "absolute", top: 1580, left: 28, width: 400, fontFamily: F, filter: "drop-shadow(0 8px 18px rgba(0,0,0,0.5))", transform: `translateY(${Math.max(0, 1 - t / 8) * -40}px)`, opacity: Math.min(1, t / 6) }}>
       <div style={{ background: "#1f6f5c", color: "#fff", fontWeight: 800, fontSize: 26, padding: "10px 16px", borderRadius: "18px 18px 0 0" }}>Grup Keluarga Besar</div>
       <div style={{ background: "#e9e2d4", padding: 14, borderRadius: "0 0 18px 18px", display: "flex", flexDirection: "column", gap: 10 }}>
         {CHAT.filter(([a]) => t >= a).map(([a, txt, me], i) => {

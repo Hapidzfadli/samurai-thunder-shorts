@@ -63,7 +63,7 @@ ATT.sort((a, b) => a.den - b.den);
 export const UNDUH_FROM = wf(S3, 1, 4), LANGGANAN_FROM = wf(S3, 1, 8);
 export const WA_FROM = wf(S3, 0, 13);
 export const BANTING_AT = wf(S3, 1, 11);
-export const JATUH_AT = wf(S5, 0, 7);
+export const JATUH_AT = wf(S5, 0, 6);
 export const MENYERAH_AT = wf(S5, 0, 5);
 export const BERHASIL_AT = fr(S5, 2, 0.6);
 export const PAGAR_AT = fr(S4, 0, 0.58);
