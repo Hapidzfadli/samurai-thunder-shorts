@@ -67,7 +67,7 @@ def lines_from_voice():
                 y = E.load_wav(fp)
             else:
                 if voice_full is None:
-                    voice_full = E.load_wav(ROOT / "public" / "audio" / "hacker-gagal_voice.wav")
+                    voice_full = E.load_wav(ROOT / "public" / "audio" / "hacker_gagal_voice.wav")
                 y = voice_full[int(round(ln["from"] / V["fps"] * SR)): int(round(ln["to"] / V["fps"] * SR))]
             if ln.get("score", 1.0) < 0.95:
                 print(f"PERINGATAN skor Whisper {ln['score']:.2f} < 0.95: {ln['text']}")
