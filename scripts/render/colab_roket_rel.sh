@@ -100,6 +100,24 @@ ffprobe -v error -show_format -show_streams -of compact=p=0:nk=0 "$FINAL_MP4"
 echo "--- Audit Loudness EBU R128 ---"
 ffmpeg -hide_banner -nostats -i "$FINAL_MP4" -af ebur128=framelog=verbose -f null - 2>&1 | tail -n 15
 
+echo "--- Audit Kecerahan Langit MP4 (Anti Langit Hitam) ---"
+python3 - <<'PY'
+import subprocess, numpy as np
+bad = []
+for sec in [1, 10, 18, 26, 31, 35, 50, 55]:
+    raw = subprocess.check_output([
+        "ffmpeg", "-v", "error", "-ss", str(sec), "-i", "exports/roket-rel-60fps-v1.mp4",
+        "-vf", "crop=200:100:440:30", "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"
+    ])
+    m = float(np.frombuffer(raw, dtype=np.uint8).mean())
+    print(f"t={sec:2d}s: sky_mean={m:.1f}")
+    if m < 20.0:
+        bad.append((sec, m))
+if bad:
+    raise SystemExit(f"SKY_AUDIT_FAILED: langit gelap terdeteksi di {bad}")
+print("SKY_AUDIT_OK")
+PY
+
 rm -f out/silent.mp4
 touch /content/roket_rel.done
 echo "SELESAI: $FINAL_MP4 (dan exports/qa/roket-rel-qa.jpg)"
