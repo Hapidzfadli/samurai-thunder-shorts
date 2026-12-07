@@ -125,7 +125,7 @@ const ANCHORS: [number, number][] = [
 export const SEGS: Seg[] = ANCHORS.map(([a, shot], i) => ({ a, b: i + 1 < ANCHORS.length ? ANCHORS[i + 1][0] : HG_FRAMES, shot })).filter((s) => s.b > s.a);
 export const segAt = (f: number): Seg => { let r = SEGS[0]; for (const s of SEGS) if (f >= s.a) r = s; return r; };
 
-const GESTS: Gesture[] = [[wf(S2, 1, 2), "tunjuk", 1], [BANTING_AT, "banting", 1], [MENYERAH_AT, "menyerah", 1], [JATUH_AT, "jatuh", 1]];
+const GESTS: Gesture[] = [[wf(S2, 1, 2), "tunjuk", 1], [BANTING_AT, "banting", 1], [MENYERAH_AT, "menyerah", 1], [JATUH_AT, "jatuh", 1.9]];
 const add = (v: Vec3, o: Vec3): Vec3 => [v[0] + o[0], v[1] + o[1], v[2] + o[2]];
 
 export const KompleksHacker: React.FC = () => {
@@ -136,6 +136,7 @@ export const KompleksHacker: React.FC = () => {
   let cam: Cam = addSteadicamBreathing(c0, f, 0.024, 0.018, 0.036, 0.05, 0.35);
   const ds = deniedSince(f);
   if (ds >= 0 && ds < 14 && sh.set === "kamar") cam = addTremor(cam, f, f - ds, f - ds + 14, { amp: FULL_AT.includes(f - ds) ? 0.07 : 0.03, freqX: 1.4, freqY: 1.8, lookFactor: 0.5 });
+  if (f >= JATUH_AT + 6 && f < JATUH_AT + 22 && sh.set === "kamar") cam = addTremor(cam, f, JATUH_AT + 6, JATUH_AT + 22, { amp: 0.1, freqX: 1.2, freqY: 1.6, lookFactor: 0.5 });
   const camW: Cam = { ...cam, pos: add(cam.pos as Vec3, o), look: add(cam.look as Vec3, o) };
   const talk = talkAt(LINES, S5, 1, f);
   const lay: LayarState = f < SC[S2].from ? { mode: "denied", n: 47 } : { mode: "login", n: nAt(f), login: loginAt(f) };
