@@ -410,14 +410,14 @@ const SceneDokterRoket3D: React.FC<{ f: number; turCam?: Cam }> = ({ f, turCam }
     ? "#fdba74"
     : "#fff2dc";
 
-  const keyIntensity = inStudio ? 2.1 : f >= L06_0 && f < L07_0 ? 1.55 : f >= L05_0 && f < L06_0 ? 1.40 : 2.05;
-  const fillIntensity = inStudio ? 1.05 : f >= L05_0 && f < L07_0 ? 0.52 : 0.72;
+  const keyIntensity = inStudio ? 1.50 : f >= L06_0 && f < L07_0 ? 1.25 : f >= L05_0 && f < L06_0 ? 1.15 : 1.42;
+  const fillIntensity = inStudio ? 0.62 : f >= L05_0 && f < L07_0 ? 0.36 : 0.45;
   const bounceColor = inStudio ? "#bae6fd" : "#d97706";
 
   // Tekstur PBR 4-peta Poly Haven untuk tanah gurun, beton launchpad, aspal finish, lantai & meja studio
-  const desertTex = usePbrTextures("textures/pbr/gravel_soil", { repeat: [65, 30] });
-  const concreteTex = usePbrTextures("textures/pbr/concrete", { repeat: [8, 4] });
-  const asphaltTex = usePbrTextures("textures/pbr/asphalt", { repeat: [10, 5] });
+  const desertTex = usePbrTextures("textures/pbr/gravel_soil", { repeat: [115, 85] });
+  const concreteTex = usePbrTextures("textures/pbr/concrete", { repeat: [14, 7] });
+  const asphaltTex = usePbrTextures("textures/pbr/asphalt", { repeat: [18, 9] });
   const tileTex = usePbrTextures("textures/pbr/tiles_kitchen", { repeat: [8, 6], hasAo: false });
   const woodTex = usePbrTextures("textures/pbr/wood_planks", { repeat: [3, 1] });
 
@@ -879,7 +879,7 @@ const SceneDokterRoket3D: React.FC<{ f: number; turCam?: Cam }> = ({ f, turCam }
         shadow-mapSize={[2048, 2048]}
         shadow-bias={-0.0005}
       />
-      <directionalLight position={[cam.look[0] - 6, 7.5, -9]} intensity={inStudio ? 0.65 : 1.15} color="#a8d0ff" />
+      <directionalLight position={[cam.look[0] - 6, 7.5, -9]} intensity={inStudio ? 0.35 : 0.48} color="#a8d0ff" />
 
       <Rig cam={cam} />
 
@@ -1221,22 +1221,17 @@ const SceneDokterRoket3D: React.FC<{ f: number; turCam?: Cam }> = ({ f, turCam }
       {!turCam && wUji3ToFinish > 0 && <SteamWipe camPos={cam.pos} camLook={cam.look} progress={wUji3ToFinish} />}
       {!turCam && wFinishToCar > 0 && <SteamWipe camPos={cam.pos} camLook={cam.look} progress={wFinishToCar} />}
 
-      {/* Pasca-Proses Hybrid PBR + HDRI Sky 360° + Dynamic Bokeh Depth of Field */}
+      {/* Pasca-Proses Hybrid PBR Tajam 1080p + HDRI Sky 360° */}
       <CinePost
         look={{
-          exposure: inStudio ? 1.10 : f >= L05_0 && f < L07_0 ? 0.94 : 1.02,
-          env: inStudio ? 1.05 : f >= L05_0 && f < L06_0 ? 0.78 : 0.94,
+          exposure: inStudio ? 0.98 : f >= L05_0 && f < L07_0 ? 0.92 : 0.95,
+          env: inStudio ? 0.65 : f >= L05_0 && f < L06_0 ? 0.50 : 0.58,
           hdri: hdriMood,
           hdriBackground: true,
-          hdriBlur: inStudio ? 0.25 : 0.04,
-          ao: 0.95,
-          aoRadius: 0.65,
-          bloom: f >= L06_0 && f < L07_0 ? 0.36 : f >= L01_0 && f < L02_0 ? 0.34 : 0.20,
-          dof: {
-            focus: cam.look,
-            range: inMacro ? 2.8 : turCam && f === 9 ? 14.0 : 5.4,
-            blur: inMacro ? 4.4 : turCam && f === 9 ? 2.4 : 3.6,
-          },
+          hdriBlur: 0,
+          ao: 0.90,
+          aoRadius: 0.60,
+          bloom: 0.08,
         }}
       />
     </KitProvider>
