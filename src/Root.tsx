@@ -20,6 +20,7 @@ import { SheetPemeranMarshall, SheetPropertiMarshall } from "./videos/marshall/s
 import { SheetBadanHidup } from "./characters/sheets/BadanHidupSheet";
 import { SheetPemeranHacker, SheetGerakHacker, SheetPropertiHacker } from "./videos/hacker-gagal/sheets";
 import { KalibrasiKit } from "./videos/hacker-gagal/kalibrasi";
+import { KalibrasiBlendkitModel, KalibrasiBlendkitTekstur } from "./videos/blendkit/kalibrasi";
 import { PratinjauLatarHacker, LATAR_HACKER_PICKS } from "./videos/hacker-gagal/latar";
 import { HackerGagal, PratinjauHacker, HG_PICKS, HG_FRAMES } from "./videos/hacker-gagal";
 import { UjiBadanHidup, UJI_BADAN_FRAMES, UjiWajahHidup, UJI_FRAMES } from "./videos/marshall/uji";
@@ -109,6 +110,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="HackerGagal" component={HackerGagal} durationInFrames={HG_FRAMES} fps={60} width={1080} height={1920} defaultProps={{ withAudio: false }} />
       <Composition id="PratinjauHacker" component={PratinjauHacker} durationInFrames={HG_PICKS.length} fps={60} width={1080} height={1920} />
       <Composition id="PratinjauLatarHacker" component={PratinjauLatarHacker} durationInFrames={LATAR_HACKER_PICKS} fps={60} width={1080} height={1920} />
+      <Composition id="KalibrasiBlendkitModel" component={KalibrasiBlendkitModel} durationInFrames={1} fps={60} width={2200} height={1100} defaultProps={{ kat: "mobil" }} />
+      <Composition id="KalibrasiBlendkitTekstur" component={KalibrasiBlendkitTekstur} durationInFrames={1} fps={60} width={2200} height={1500} />
       <Composition id="KalibrasiKit" component={KalibrasiKit} durationInFrames={1} fps={60} width={2200} height={1500} />
       <Composition id="SheetBadanHidup" component={SheetBadanHidup} durationInFrames={1} fps={60} width={1000} height={1000} />
       <Composition id="UjiBadanHidup" component={UjiBadanHidup} durationInFrames={UJI_BADAN_FRAMES} fps={60} width={1080} height={1920} />

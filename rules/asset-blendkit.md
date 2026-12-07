@@ -1,0 +1,65 @@
+# Standar Aset Blendkit (BlenderKit) — Mobil, Bangunan, Rel, Alam, Tekstur, Langit
+
+Berlaku untuk **semua video baru**: aset 3D diambil dari **Blendkit (BlenderKit) yang sedang trending**, diproses di **Blender (`bpy`)** menjadi `.glb`/tekstur standar, lalu dipakai di Remotion + Three.js. Kit CC0 Kenney/Quaternius tetap boleh sebagai pelengkap (benda kecil, perabot), tetapi **kendaraan, bangunan, rel, pohon, tekstur & langit utama** memakai katalog ini.
+
+## 1. Alat & alur (satu perintah per tahap)
+```bash
+python3 scripts/kit/blendkit_standar.py kandidat [kategori]     # peringkat trending, tanpa unduh
+python3 scripts/kit/blendkit_standar.py bangun [kategori ...]   # unduh -> standarkan di Blender -> katalog
+python3 scripts/kit/blendkit_standar.py katalog                 # tulis ulang KATALOG.md
+```
+- Pipeline: `scripts/kit/blendkit_standar.py` (cari/unduh/katalog) + `blender/common/standarkan_aset.py` (satu proses `bpy` per aset).
+- Hasil: `public/models/kit/blendkit/<kategori>/<slug>.glb`, `tekstur/<slug>/{albedo,rough,normal}.jpg`, `langit/<slug>.jpg`, plus `KATALOG.json`, `KATALOG.md`, `CREDITS.json`. File mentah ada di `out/bk/raw/` (tidak di-commit).
+- Setelah `bangun`, **wajib cek visual** (lembar kalibrasi) sebelum dipakai di video; arah depan kendaraan & warna bisa meleset.
+
+## 2. API key (rahasia)
+- Dibaca dari env `BLENDKIT_API_KEY` atau berkas `/root/.blendkit_key` (di luar repo). `.gitignore` memblokir `.blendkit_key`, `*.key`, `.env*`.
+- **Jangan** menulis key ke kode, naskah, log, commit, atau PR. Key yang pernah ditempel di chat dianggap bocor ringan: ganti di akun Blendkit bila perlu.
+- Di Colab, jangan unggah key; unduh aset dilakukan lokal, Colab hanya menerima hasil standar.
+
+## 3. Cara memilih "trending"
+Urutkan hasil pencarian `asset_type:<tipe> is_free:true <kata kunci>` menurut **`score`** (makin tinggi makin populer), lalu saring:
+1. Ada glTF/`.glb` (model) atau paket `resolution_1K` (tekstur/langit).
+2. Lisensi `cc_zero` atau `royalty_free` (dahulukan `cc_zero` bila skor sama).
+3. Ukuran unduhan model ≤ batas kategori (lihat tabel); buang kata kunci salah-kategori (`blok`), wajibkan kata kunci tertentu (`wajib`, mis. kategori `rel`).
+4. Satu aset per kata pertama judul (variasi, bukan lima mobil sejenis).
+
+## 4. Kategori & anggaran
+| Kategori | Isi | Ukuran nyata (skala di Blender) | Segitiga maks | Unduhan maks |
+|---|---|---|---|---|
+| `mobil` | mobil, van, pikap | panjang **4,5 m** | 25.000 | 14 MB |
+| `bangunan` | rumah, ruko, kantor | lebar **9 m** | 20.000 | 14 MB |
+| `rel-kereta` | lokomotif, gerbong | panjang **18 m** | 40.000 | 12 MB |
+| `rel` | potongan rel/jalur | ukuran asli | 15.000 | 14 MB |
+| `jalan` | lampu jalan, rambu, bangku, pagar | ukuran asli | 8.000 | 8 MB |
+| `alam` | pohon, semak, batu | ukuran asli | 15.000 | 12 MB |
+| `properti` | tong, peti, tempat sampah | ukuran asli | 8.000 | 8 MB |
+| `tekstur` | aspal, beton, kayu, karat, rumput, bata, tanah, kerikil, pasir, ubin | PBR 1024 px | – | – |
+| `langit` | HDRI -> panorama 2048×1024 JPG | – | – | – |
+
+## 4b. Standar berkas model (otomatis oleh `standarkan_aset.py`)
+- Satuan **meter**, sumbu-Y ke atas, **titik dasar di tengah-bawah** (alas menyentuh y = 0).
+- Kendaraan & rel: sumbu terpanjang sejajar **Z** (arah depan belum dijamin, cek visual).
+- Segitiga ≤ batas kategori (Decimate), tekstur ≤ **1024 px**, diekspor **JPEG q85**, **tanpa Draco**.
+- **Ekstensi material rusak dibuang** (`KHR_materials_clearcoat/ior/specular/sheen`): aset Blendkit sering membawa IOR 0 / specular tint 2 sehingga bodi tampil putih cermin di Three.js.
+- Kamera & lampu bawaan aset dihapus; pencahayaan selalu dari adegan (`rules/visual-style.md`).
+
+## 5. Skala dunia di adegan
+File berukuran **meter nyata**. Di adegan kalikan dengan `SKALA_DUNIA = tinggi_kartu_tokoh / 1,75` (Dimas 2,2 → ×1,26). Contoh: mobil 4,5 m → `s={5.7}`; rumah 9 m → `s={11.3}`. Jangan campur dua skala di satu adegan.
+
+## 6. Pemakaian di Remotion
+```tsx
+// kit.ts: daftarkan nama RELATIF terhadap public/models/kit/ (tanpa .glb)
+export const KIT = ["blendkit/mobil/ford-mustang-car-2015", "blendkit/bangunan/office-building"];
+<Kit3DProvider urls={KIT}> <KitProp name="blendkit/mobil/ford-mustang-car-2015" p={[0,0,0]} s={5.7} /> </Kit3DProvider>
+```
+- Nama yang dipakai **wajib** ada di `urls`, kalau tidak: error "Aset kit belum dipratmuat".
+- Tekstur: muat `albedo.jpg` (sRGB), `rough.jpg`, `normal.jpg` (non-color) lewat `useTexture(staticFile("models/kit/blendkit/tekstur/<slug>/albedo.jpg"))`, ulang tiap ±2 m; pakai `pbrMat` agar kena pencahayaan 4 lapis.
+- Langit: tekstur panorama pada kubah langit (`BackSide`), bukan sebagai latar datar; atur exposure per adegan.
+
+## 7. Render Colab
+- Paket aset ke Colab **harus menyertakan** berkas `.glb` yang dipakai **dan** semua berkas non-`.glb` kit Kenney (`Textures/colormap.png`). Tanpa itu hasil render pucat putih (pernah terjadi pada "Hacker Gagal").
+- Verifikasi MP4 dari file hasil render (lembar QA), jangan hanya dari pratinjau lokal.
+
+## 8. Atribusi & lisensi
+- `CREDITS.json` menyimpan judul, pembuat, lisensi, `assetBaseId`. `cc_zero` bebas; `royalty_free` bebas dipakai komersial tanpa menjual ulang aset mentahnya. Jangan unggah aset mentah ke repo publik.
