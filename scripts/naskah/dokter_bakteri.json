@@ -1,0 +1,82 @@
+[
+  {
+    "scene": "s01_minum",
+    "takes": 4,
+    "lines": [
+      ["tegang", "Pria ini menenggak segelas penuh bakteri maag... di labnya sendiri!", "dodi"],
+      ["narasi", "Tanpa izin atasannya, dan tanpa sepengetahuan istrinya.", "dodi"]
+    ]
+  },
+  {
+    "scene": "s02_ditolak",
+    "takes": 4,
+    "lines": [
+      ["narasi", "Tahun sembilan belas delapan tiga, riset dokter Barry ditolak mentah-mentah.", "dodi"],
+      ["tegas", "Semua ahli yakin maag cuma gara-gara stres dan makanan pedas!", "dodi"]
+    ]
+  },
+  {
+    "scene": "s03_dogma",
+    "takes": 4,
+    "lines": [
+      ["santai", "Bakteri hidup di asam lambung? Mustahil, minum saja antasida ini!", "dodi"],
+      ["narasi", "Di dalam perut, asam sekuat aki dianggap membunuh segala kuman.", "dodi"]
+    ]
+  },
+  {
+    "scene": "s04_hari1",
+    "takes": 4,
+    "lines": [
+      ["tegang", "Karena dilarang uji manusia, Barry nekat menjadikan dirinya sendiri kelinci percobaan!", "dodi"],
+      ["narasi", "Hari pertama masih tenang. Profesor senior cuma tertawa melihatnya.", "dodi"]
+    ]
+  },
+  {
+    "scene": "s05_hari5",
+    "takes": 4,
+    "lines": [
+      ["tegang", "Masuk hari kelima, perutnya mulai melilit, mual parah, sampai muntah!", "dodi"],
+      ["narasi", "Di balik dinding lambungnya, koloni bakteri mulai menggerogoti lapisan pelindung.", "dodi"]
+    ]
+  },
+  {
+    "scene": "s06_hari10",
+    "takes": 4,
+    "lines": [
+      ["tegas", "Hari kesepuluh, hasil biopsi keluar: lambung sehatnya kini radang berat penuh bakteri!", "dodi"],
+      ["tegang", "Lihat mikroskopnya, penuh kuman!", "ara"]
+    ]
+  },
+  {
+    "scene": "s07_analogi",
+    "takes": 4,
+    "lines": [
+      ["santai", "Kok bisa bakteri bertahan di lautan asam?", "dodi"],
+      ["narasi", "Bayangkan hujan asam deras, tapi dia bawa payung kimia lalu ngumpet di bawah karpet!", "dodi"]
+    ]
+  },
+  {
+    "scene": "s08_fisika",
+    "takes": 4,
+    "lines": [
+      ["tegang", "Bakteri maag itu menetralkan asam tepat di sekelilingnya,", "dodi"],
+      ["tegas", "lalu bersembunyi aman di balik lapisan lendir lambung!", "dodi"]
+    ]
+  },
+  {
+    "scene": "s09_sembuh",
+    "takes": 4,
+    "lines": [
+      ["narasi", "Setelah membuktikan penyebabnya, Barry menelan antibiotik pemusnah kuman.", "dodi"],
+      ["tegas", "Dalam dua minggu, lambungnya bersih total dan sembuh!", "dodi"]
+    ]
+  },
+  {
+    "scene": "s10_nobel",
+    "takes": 4,
+    "lines": [
+      ["tegas", "Dokter sedunia terdiam. Tahun dua ribu lima, Barry Marshall meraih Hadiah Nobel Kedokteran!", "dodi"],
+      ["santai", "Ini obat maagnya saya kembalikan, Prof... ternyata bukan cuma stres.", "dodi"]
+    ]
+  }
+]

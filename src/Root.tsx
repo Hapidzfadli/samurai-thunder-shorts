@@ -63,11 +63,24 @@ import {
   PratinjauKeretaPasir,
   KERETA_PASIR_PICKS,
 } from "./videos/kereta-pasir";
+import {
+  DokterBakteri,
+  DOKTER_BAKTERI_FPS,
+  DOKTER_BAKTERI_FRAMES,
+  PratinjauDokterBakteri,
+  DOKTER_BAKTERI_PICKS,
+  SheetPemeranDokterBakteri,
+} from "./videos/dokter-bakteri";
 import { KitCatalog, KIT_CATALOG_FRAMES } from "./kits/KitCatalog";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      {/* ================================================================ VIDEO 5: DOKTER MINUM BAKTERI? (60 fps Hybrid PBR) */}
+      <Composition id="DokterBakteri" component={DokterBakteri} durationInFrames={DOKTER_BAKTERI_FRAMES} fps={DOKTER_BAKTERI_FPS} width={1080} height={1920} defaultProps={{ withAudio: true }} />
+      <Composition id="PratinjauDokterBakteri" component={PratinjauDokterBakteri} durationInFrames={DOKTER_BAKTERI_PICKS.length} fps={DOKTER_BAKTERI_FPS} width={1080} height={1920} />
+      <Composition id="SheetPemeranDokterBakteri" component={SheetPemeranDokterBakteri} durationInFrames={1} fps={30} width={2400} height={1200} />
+
       {/* ================================================================ VIDEO 4: KENAPA KERETA BAWA PASIR? (60 fps Hybrid PBR) */}
       <Composition id="SheetWajahHidup" component={SheetWajahHidup} durationInFrames={1} fps={60} width={1900} height={980} />
       <Composition id="StripKedip" component={StripKedip} durationInFrames={1} fps={60} width={1900} height={520} />
