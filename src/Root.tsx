@@ -17,6 +17,7 @@ import { KatalogKarakter, KatalogKit, KIT_LIST } from "./kit/katalog";
 import { Lotito, PratinjauLotito, StripLotito, LOTITO_FRAMES, LOTITO_PICKS } from "./videos/lotito";
 import { SheetPemeranLotito, SheetGerakLotito, SheetPropertiLotito } from "./videos/lotito/sheets";
 import { SheetPemeranMarshall, SheetPropertiMarshall } from "./videos/marshall/sheets";
+import { SheetWajahHidup, StripKedip } from "./characters/sheets/WajahHidupSheet";
 import { RoySullivan, PratinjauRoy, PratinjauCepatRoy, PRATINJAU_STEP, ROY_PICKS, ROY_FRAMES } from "./videos/roy-sullivan";
 import { SheetGerakRetro } from "./characters/sheets/MotionSheetRetro";
 import {
@@ -96,6 +97,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="PratinjauLatarSawah" component={PratinjauLatarSawah} durationInFrames={LATAR_PICKS} fps={60} width={1080} height={1920} />
       <Composition id="SheetPemeranSawah" component={SheetPemeranSawah} durationInFrames={1} fps={60} width={2400} height={1000} />
       <Composition id="SheetPropertiSawah" component={SheetPropertiSawah} durationInFrames={1} fps={60} width={2400} height={1400} />
+      <Composition id="StripKedip" component={StripKedip} durationInFrames={1} fps={60} width={1900} height={520} />
+      <Composition id="SheetWajahHidup" component={SheetWajahHidup} durationInFrames={1} fps={60} width={1900} height={980} />
       <Composition id="SheetPemeranMarshall" component={SheetPemeranMarshall} durationInFrames={1} fps={60} width={2400} height={1100} />
       <Composition id="SheetPropertiMarshall" component={SheetPropertiMarshall} durationInFrames={1} fps={60} width={2400} height={1180} />
       <Composition id="SheetPemeranLotito" component={SheetPemeranLotito} durationInFrames={1} fps={60} width={2400} height={1160} />
