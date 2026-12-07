@@ -29,16 +29,16 @@ TIMING_JSON = ROOT / "src" / "videos" / "roket-rel" / "data" / "timing.json"
 FOLEY = ROOT / "public" / "sfx" / "foley"
 
 SCENE_PAD = {
-    "s01_hook":      (0.02, 0.04, 0.06),
-    "s02_tantangan": (0.04, 0.04, 0.06),
-    "s03_boneka":    (0.04, 0.04, 0.06),
-    "s04_uji1":      (0.04, 0.04, 0.06),
-    "s05_uji2":      (0.04, 0.04, 0.06),
-    "s06_uji3":      (0.04, 0.04, 0.06),
-    "s07_analogi":   (0.45, 0.04, 0.06),   # jeda bedah 0,45 dtk sebelum set studio terang
-    "s08_fisika":    (0.04, 0.04, 0.06),
-    "s09_selamat":   (0.04, 0.04, 0.06),
-    "s10_sabuk":     (0.06, 0.42, 0.62),   # jeda bedah 0,42 dtk sebelum callback 3 sabuk pengaman
+    "s01_hook":      (0.02, 0.02, 0.04),
+    "s02_tantangan": (0.02, 0.02, 0.04),
+    "s03_boneka":    (0.02, 0.02, 0.04),
+    "s04_uji1":      (0.02, 0.02, 0.04),
+    "s05_uji2":      (0.02, 0.02, 0.04),
+    "s06_uji3":      (0.02, 0.02, 0.04),
+    "s07_analogi":   (0.42, 0.02, 0.04),   # jeda bedah 0,42 dtk sebelum set studio terang
+    "s08_fisika":    (0.02, 0.02, 0.04),
+    "s09_selamat":   (0.02, 0.02, 0.04),
+    "s10_sabuk":     (0.04, 0.40, 0.50),   # jeda bedah 0,40 dtk sebelum callback 3 sabuk pengaman
 }
 
 
@@ -59,6 +59,47 @@ def lines_from_naskah():
             })
         scenes.append({"scene": sc["scene"], "lines": lines})
     return scenes
+
+
+def compress_internal_pauses(
+    y: np.ndarray,
+    wsec,
+    sr: int,
+    max_gap: float = 0.11,
+    min_gap: float = 0.15,
+    rms_thresh: float = 0.045,
+):
+    if not wsec or len(wsec) < 2:
+        return y, wsec
+    wsec = [[w, float(a), float(b)] for w, a, b in wsec]
+    xf = int(0.015 * sr)
+    for k in range(len(wsec) - 1, 0, -1):
+        prev_end = wsec[k - 1][2]
+        next_start = wsec[k][1]
+        gap = next_start - prev_end
+        if gap < min_gap:
+            continue
+        mid = y[int(round((prev_end + 0.035) * sr)): int(round((next_start - 0.035) * sr))]
+        if len(mid) == 0 or float(np.sqrt(np.mean(mid ** 2))) >= rms_thresh:
+            continue
+        keep_half = max_gap * 0.5
+        cut_start = int(round((prev_end + keep_half) * sr))
+        cut_end = int(round((next_start - keep_half) * sr))
+        if cut_end - cut_start <= xf * 2 or cut_start <= xf or cut_end >= len(y) - xf:
+            continue
+        fade_out = np.linspace(1.0, 0.0, xf, dtype=np.float32)
+        fade_in = np.linspace(0.0, 1.0, xf, dtype=np.float32)
+        y = np.concatenate([
+            y[:cut_start],
+            y[cut_start:cut_start + xf] * fade_out + y[cut_end - xf:cut_end] * fade_in,
+            y[cut_end:],
+        ])
+        removed = (cut_end - cut_start) - xf
+        dt = removed / sr
+        for j in range(k, len(wsec)):
+            wsec[j][1] = max(0.0, wsec[j][1] - dt)
+            wsec[j][2] = max(0.0, wsec[j][2] - dt)
+    return y, wsec
 
 
 def lines_from_voice():
@@ -93,6 +134,14 @@ def lines_from_voice():
                     t_trim = i0 / SR
                     if wsec:
                         wsec = [[w, max(0.0, a - t_trim), max(0.0, b - t_trim)] for w, a, b in wsec]
+            if wsec:
+                cap_end = int(round((wsec[-1][2] + 0.075) * SR))
+                if 0 < cap_end < len(y_pol):
+                    y_pol = y_pol[:cap_end].copy()
+                    f_out = min(int(0.012 * SR), len(y_pol) // 4)
+                    if f_out > 0:
+                        y_pol[-f_out:] *= np.linspace(1, 0, f_out, dtype=np.float32)
+            y_pol, wsec = compress_internal_pauses(y_pol, wsec, SR)
             lines.append({
                 "voice": ln.get("voice", "dodi"),
                 "text": ln["text"],
@@ -151,7 +200,7 @@ def main():
 
     total_frames = int(round((cur + 0.12) * FPS))
     TOTAL = total_frames / FPS
-    speed = min(1.27, TOTAL / 56.0) if TOTAL > MAX_TARGET_SEC else 1.0
+    speed = min(1.36, TOTAL / 56.5) if TOTAL > MAX_TARGET_SEC else 1.0
 
     N = int(SR * TOTAL)
     vo = np.zeros((N + SR, 2), np.float32)
@@ -290,6 +339,8 @@ def main():
     sc_f = lambda fr: int(round(fr / speed))
     sc_t = lambda s: round(s / speed, 3)
     final_total = sc_f(total_frames)
+    if final_total / FPS > 59.5:
+        raise RuntimeError(f"Durasi final {final_total / FPS:.2f}s melebihi batas Shorts 60s!")
     TIMING_JSON.parent.mkdir(parents=True, exist_ok=True)
     TIMING_JSON.write_text(json.dumps({
         "fps": FPS,
@@ -314,7 +365,7 @@ def main():
     }, ensure_ascii=False, indent=1))
 
     tag = "TIMING SEMENTARA + PREVIEW SFX (-14 LUFS)" if provisional else "MASTER VO_POLISH + SFX (-14 LUFS)"
-    print(f"{tag}: {final_total / FPS:.2f}s / {final_total}f -> {OUT.relative_to(ROOT)} & {TIMING_JSON.relative_to(ROOT)}")
+    print(f"{tag}: {final_total / FPS:.2f}s / {final_total}f (raw={TOTAL:.2f}s speed={speed:.3f}x) -> {OUT.relative_to(ROOT)} & {TIMING_JSON.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
