@@ -16,7 +16,7 @@ import type { Expr, Outfit, Soldier } from "./tokoh";
 
 export type { Expr, Outfit, Soldier };
 const INK = "#15100c";
-const CW = 768, CH = 1024; // ukuran kanvas kartu (lebar agar lengan terentang tidak terpotong)
+const CW = 768, CH = 1152; // ukuran kanvas kartu (lebar agar lengan terentang tidak terpotong)
 const PX = 1.62 / 960; // meter per piksel (tokoh ±960 px = 1,62 m)
 const shade = (c: string, k: number) => "#" + new THREE.Color(c).multiplyScalar(k).getHexString();
 const mix = (a: string, b: string, k: number) => "#" + new THREE.Color(a).lerp(new THREE.Color(b), k).getHexString();
@@ -102,35 +102,82 @@ function wajah(c: CanvasRenderingContext2D, cx: number, cy: number, e: Expr, mou
 }
 
 /* ---------------------------------------------------------------- topi */
+/** isi bervolume: gradasi bulat (kilau kiri-atas) + bayangan cel kanan, lalu garis tinta */
+function isiVolume(c: CanvasRenderingContext2D, col: string, cx: number, cy: number, r: number, path: () => void, lw = 9) {
+  path();
+  const g = c.createRadialGradient(cx - r * 0.45, cy - r * 0.35, r * 0.1, cx, cy, r * 1.25);
+  g.addColorStop(0, shade(col, 1.28)); g.addColorStop(0.55, col); g.addColorStop(1, shade(col, 0.7));
+  c.fillStyle = g; c.fill();
+  c.save(); path(); c.clip();
+  c.beginPath(); c.ellipse(cx + r * 0.95, cy + r * 0.1, r * 0.75, r * 1.4, 0, 0, Math.PI * 2); c.fillStyle = "rgba(10,10,30,0.22)"; c.fill(); // bayangan cel
+  c.beginPath(); c.ellipse(cx - r * 0.5, cy - r * 0.45, r * 0.32, r * 0.14, -0.5, 0, Math.PI * 2); c.fillStyle = "rgba(255,255,255,0.35)"; c.fill(); // kilau
+  c.restore();
+  path(); ink(c, lw);
+}
+/** lis melengkung mengikuti kepala (bukan persegi panjang datar) */
+function lisLengkung(c: CanvasRenderingContext2D, cx: number, y: number, hw: number, th: number, bend: number) {
+  c.beginPath();
+  c.moveTo(cx - hw, y - th / 2); c.quadraticCurveTo(cx, y - th / 2 + bend, cx + hw, y - th / 2);
+  c.quadraticCurveTo(cx + hw + th * 0.35, y, cx + hw, y + th / 2);
+  c.quadraticCurveTo(cx, y + th / 2 + bend, cx - hw, y + th / 2);
+  c.quadraticCurveTo(cx - hw - th * 0.35, y, cx - hw, y - th / 2); c.closePath();
+}
 function topi(c: CanvasRenderingContext2D, cx: number, cy: number, r: number, s: Soldier) {
   const hc = s.hatColor;
   if (s.hat === "kupluk") {
     const col = hc ?? "#c8463a";
-    c.beginPath(); c.moveTo(cx - r * 1.02, cy - r * 0.18); c.bezierCurveTo(cx - r * 1.05, cy - r * 1.35, cx + r * 1.05, cy - r * 1.35, cx + r * 1.02, cy - r * 0.18); c.closePath();
-    const g = c.createLinearGradient(cx - r, 0, cx + r, 0); g.addColorStop(0, shade(col, 1.1)); g.addColorStop(1, shade(col, 0.78)); c.fillStyle = g; c.fill(); ink(c, 9);
-    c.strokeStyle = shade(col, 0.7); c.lineWidth = 4; for (let k = -3; k <= 3; k++) { c.beginPath(); c.moveTo(cx + k * r * 0.24, cy - r * 0.32); c.lineTo(cx + k * r * 0.2, cy - r * 0.95 + Math.abs(k) * 10); c.stroke(); }
-    rr(c, cx - r * 1.08, cy - r * 0.38, r * 2.16, r * 0.34, 16); c.fillStyle = shade(col, 0.85); c.fill(); ink(c, 9);
-    c.strokeStyle = shade(col, 0.6); c.lineWidth = 4; for (let k = -6; k <= 6; k++) { c.beginPath(); c.moveTo(cx + k * r * 0.155, cy - r * 0.34); c.lineTo(cx + k * r * 0.155, cy - r * 0.08); c.stroke(); }
-    c.beginPath(); c.arc(cx, cy - r * 1.22, r * 0.2, 0, 7); c.fillStyle = "#f4ecd8"; c.fill(); ink(c, 8);
+    const dome = () => { c.beginPath(); c.moveTo(cx - r * 1.0, cy - r * 0.28); c.bezierCurveTo(cx - r * 1.08, cy - r * 1.5, cx + r * 1.08, cy - r * 1.5, cx + r * 1.0, cy - r * 0.28); c.quadraticCurveTo(cx, cy - r * 0.12, cx - r * 1.0, cy - r * 0.28); c.closePath(); };
+    isiVolume(c, col, cx, cy - r * 0.8, r, dome);
+    // rajutan melengkung mengikuti kubah
+    c.save(); dome(); c.clip(); c.strokeStyle = shade(col, 0.68); c.lineWidth = 4; c.lineCap = "round";
+    for (let k = -4; k <= 4; k++) { const x0 = cx + k * r * 0.24; c.beginPath(); c.moveTo(x0, cy - r * 0.2); c.quadraticCurveTo(x0 + k * r * 0.05, cy - r * 0.8, cx + k * r * 0.08, cy - r * 1.32); c.stroke(); }
+    c.restore();
+    // lis lipat bawah melengkung + rajutan vertikal
+    lisLengkung(c, cx, cy - r * 0.3, r * 1.06, r * 0.36, r * 0.12);
+    const gb = c.createLinearGradient(0, cy - r * 0.5, 0, cy - r * 0.1); gb.addColorStop(0, shade(col, 1.08)); gb.addColorStop(1, shade(col, 0.72)); c.fillStyle = gb; c.fill();
+    c.save(); lisLengkung(c, cx, cy - r * 0.3, r * 1.06, r * 0.36, r * 0.12); c.clip(); c.strokeStyle = shade(col, 0.55); c.lineWidth = 4;
+    for (let k = -7; k <= 7; k++) { const x = cx + k * r * 0.145; const bend = r * 0.12 * (1 - (k / 7) ** 2); c.beginPath(); c.moveTo(x, cy - r * 0.48 + bend); c.lineTo(x, cy - r * 0.12 + bend); c.stroke(); }
+    c.restore(); lisLengkung(c, cx, cy - r * 0.3, r * 1.06, r * 0.36, r * 0.12); ink(c, 9);
+    // pompom berbulu
+    const pc = cy - r * 1.36;
+    c.beginPath(); for (let i = 0; i < 18; i++) { const a = (i / 18) * Math.PI * 2, rr2 = r * (i % 2 ? 0.2 : 0.25); c.lineTo(cx + Math.cos(a) * rr2, pc + Math.sin(a) * rr2); } c.closePath();
+    const gp = c.createRadialGradient(cx - 8, pc - 8, 2, cx, pc, r * 0.26); gp.addColorStop(0, "#ffffff"); gp.addColorStop(1, "#d8ccb4"); c.fillStyle = gp; c.fill(); ink(c, 7);
   } else if (s.hat === "polisi") {
     const col = hc ?? "#22283a";
-    c.beginPath(); c.moveTo(cx - r * 0.92, cy - r * 0.42); c.lineTo(cx - r * 1.18, cy - r * 0.98); c.quadraticCurveTo(cx, cy - r * 1.3, cx + r * 1.18, cy - r * 0.98); c.lineTo(cx + r * 0.92, cy - r * 0.42); c.closePath();
-    c.fillStyle = col; c.fill(); ink(c, 9);
-    rr(c, cx - r * 0.96, cy - r * 0.5, r * 1.92, r * 0.24, 8); c.fillStyle = shade(col, 0.7); c.fill(); ink(c, 8);
-    c.fillStyle = "#d8b860"; c.fillRect(cx - r * 0.9, cy - r * 0.44, r * 1.8, 6);
-    c.beginPath(); c.moveTo(cx - r * 0.85, cy - r * 0.28); c.quadraticCurveTo(cx, cy - r * 0.02, cx + r * 0.85, cy - r * 0.28); c.lineTo(cx + r * 0.7, cy - r * 0.36); c.lineTo(cx - r * 0.7, cy - r * 0.36); c.closePath(); c.fillStyle = "#101216"; c.fill(); ink(c, 7);
-    c.beginPath(); c.moveTo(cx, cy - r * 0.98); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, rr2 = i % 2 ? 9 : 20; c.lineTo(cx + Math.cos(a) * rr2, cy - r * 0.78 + Math.sin(a) * rr2); } c.closePath(); c.fillStyle = "#e8c860"; c.fill(); ink(c, 4);
+    // mahkota (permukaan atas terlihat, sedikit dari atas) + sisi depan
+    c.beginPath(); c.ellipse(cx, cy - r * 1.02, r * 1.2, r * 0.3, 0, 0, Math.PI * 2);
+    const gt = c.createLinearGradient(cx - r, 0, cx + r, 0); gt.addColorStop(0, shade(col, 1.45)); gt.addColorStop(0.5, shade(col, 1.15)); gt.addColorStop(1, shade(col, 0.8)); c.fillStyle = gt; c.fill(); ink(c, 9);
+    const sisi = () => { c.beginPath(); c.moveTo(cx - r * 1.19, cy - r * 1.0); c.quadraticCurveTo(cx, cy - r * 0.68, cx + r * 1.19, cy - r * 1.0); c.lineTo(cx + r * 0.94, cy - r * 0.44); c.quadraticCurveTo(cx, cy - r * 0.3, cx - r * 0.94, cy - r * 0.44); c.closePath(); };
+    isiVolume(c, col, cx, cy - r * 0.7, r, sisi);
+    // pita & tali emas melengkung
+    lisLengkung(c, cx, cy - r * 0.46, r * 0.96, r * 0.22, r * 0.1); c.fillStyle = shade(col, 0.6); c.fill(); ink(c, 8);
+    c.beginPath(); c.moveTo(cx - r * 0.9, cy - r * 0.47); c.quadraticCurveTo(cx, cy - r * 0.36, cx + r * 0.9, cy - r * 0.47); c.strokeStyle = "#e0bf5a"; c.lineWidth = 6; c.stroke();
+    // visor mengilap melengkung ke depan
+    c.beginPath(); c.moveTo(cx - r * 0.86, cy - r * 0.36); c.quadraticCurveTo(cx, cy - r * 0.2, cx + r * 0.86, cy - r * 0.36); c.quadraticCurveTo(cx + r * 0.6, cy + r * 0.02, cx, cy + r * 0.04); c.quadraticCurveTo(cx - r * 0.6, cy + r * 0.02, cx - r * 0.86, cy - r * 0.36); c.closePath();
+    const gv = c.createLinearGradient(0, cy - r * 0.35, 0, cy + r * 0.05); gv.addColorStop(0, "#3a3e48"); gv.addColorStop(1, "#08090c"); c.fillStyle = gv; c.fill(); ink(c, 7);
+    c.beginPath(); c.moveTo(cx - r * 0.5, cy - r * 0.2); c.quadraticCurveTo(cx - r * 0.1, cy - r * 0.12, cx + r * 0.25, cy - r * 0.18); c.strokeStyle = "rgba(255,255,255,0.45)"; c.lineWidth = 5; c.stroke();
+    // lencana bintang emas bervolume
+    const by = cy - r * 0.74;
+    c.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, rr2 = i % 2 ? 10 : 22; c.lineTo(cx + Math.cos(a) * rr2, by + Math.sin(a) * rr2); } c.closePath();
+    const gs = c.createRadialGradient(cx - 5, by - 5, 2, cx, by, 22); gs.addColorStop(0, "#fff2b0"); gs.addColorStop(1, "#c89a30"); c.fillStyle = gs; c.fill(); ink(c, 4);
   } else if (s.hat === "rambut") {
     const col = hc ?? "#4a3020";
-    c.beginPath(); c.moveTo(cx - r * 1.03, cy - r * 0.1); c.bezierCurveTo(cx - r * 1.1, cy - r * 1.25, cx + r * 1.1, cy - r * 1.25, cx + r * 1.03, cy - r * 0.1);
-    c.lineTo(cx + r * 0.7, cy - r * 0.42); c.lineTo(cx + r * 0.35, cy - r * 0.3); c.lineTo(cx, cy - r * 0.46); c.lineTo(cx - r * 0.4, cy - r * 0.32); c.lineTo(cx - r * 0.75, cy - r * 0.45); c.closePath();
-    c.fillStyle = col; c.fill(); ink(c, 9);
+    const hair = () => { c.beginPath(); c.moveTo(cx - r * 1.04, cy - r * 0.05); c.bezierCurveTo(cx - r * 1.12, cy - r * 1.32, cx + r * 1.12, cy - r * 1.32, cx + r * 1.04, cy - r * 0.05);
+      c.lineTo(cx + r * 0.78, cy - r * 0.4); c.lineTo(cx + r * 0.5, cy - r * 0.28); c.lineTo(cx + r * 0.2, cy - r * 0.48); c.lineTo(cx - r * 0.15, cy - r * 0.32); c.lineTo(cx - r * 0.45, cy - r * 0.5); c.lineTo(cx - r * 0.8, cy - r * 0.38); c.closePath(); };
+    isiVolume(c, col, cx, cy - r * 0.7, r, hair);
+    c.save(); hair(); c.clip(); c.strokeStyle = shade(col, 0.6); c.lineWidth = 4; c.lineCap = "round";
+    for (let k = -3; k <= 3; k++) { c.beginPath(); c.moveTo(cx + k * r * 0.28, cy - r * 1.1); c.quadraticCurveTo(cx + k * r * 0.34 + r * 0.1, cy - r * 0.8, cx + k * r * 0.3, cy - r * 0.45); c.stroke(); }
+    c.restore();
   } else if (s.hat === "beret") {
     const col = hc ?? "#2a2b26";
-    c.beginPath(); c.ellipse(cx + r * 0.12, cy - r * 0.72, r * 1.05, r * 0.42, -0.18, 0, Math.PI * 2); c.fillStyle = col; c.fill(); ink(c, 9);
+    const b = () => { c.beginPath(); c.ellipse(cx + r * 0.14, cy - r * 0.78, r * 1.08, r * 0.5, -0.16, 0, Math.PI * 2); };
+    isiVolume(c, col, cx + r * 0.14, cy - r * 0.8, r, b);
+    lisLengkung(c, cx, cy - r * 0.48, r * 0.92, r * 0.14, r * 0.08); c.fillStyle = shade(col, 0.7); c.fill(); ink(c, 7);
+    c.beginPath(); c.moveTo(cx + r * 0.1, cy - r * 1.26); c.lineTo(cx + r * 0.12, cy - r * 1.4); c.strokeStyle = INK; c.lineWidth = 8; c.stroke();
   } else if (s.hat === "helm") {
     const col = hc ?? "#556142";
-    c.beginPath(); c.moveTo(cx - r * 1.2, cy - r * 0.3); c.bezierCurveTo(cx - r * 1.05, cy - r * 1.3, cx + r * 1.05, cy - r * 1.3, cx + r * 1.2, cy - r * 0.3); c.closePath(); c.fillStyle = col; c.fill(); ink(c, 9);
+    const h = () => { c.beginPath(); c.moveTo(cx - r * 1.2, cy - r * 0.3); c.bezierCurveTo(cx - r * 1.08, cy - r * 1.42, cx + r * 1.08, cy - r * 1.42, cx + r * 1.2, cy - r * 0.3); c.quadraticCurveTo(cx, cy - r * 0.12, cx - r * 1.2, cy - r * 0.3); c.closePath(); };
+    isiVolume(c, col, cx, cy - r * 0.8, r, h);
   }
 }
 
@@ -219,7 +266,7 @@ export function gambarTokoh(c: CanvasRenderingContext2D, s: Soldier, p: Pose) {
   c.clearRect(0, 0, CW, CH);
   const o = s.outfit ?? {};
   const cx = CW / 2, ground = CH - 20 + p.bob;
-  const hip = ground - 380, top = hip - 270, headCy = top - 96, R = 142;
+  const hip = ground - 380, top = hip - 320, headCy = top - 96, R = 142;
   const glove = o.gloves ?? "#8a5632", boot = o.shoes ?? "#7a4a2a";
   const dir = Math.sign(p.look) || 0;
   // kaki: garis + lutut, sepatu bot
@@ -228,7 +275,7 @@ export function gambarTokoh(c: CanvasRenderingContext2D, s: Soldier, p: Pose) {
     sepatu(c, end.x, end.y + 8, boot, dir);
   }
   // lengan belakang badan tidak ada; lengan digambar setelah badan agar di depan
-  badan(c, cx, top, 230, 280, s.body, o);
+  badan(c, cx, top, 230, 330, s.body, o);
   if (o.syal) syal(c, cx, top + 4, o.syal, o.accent ?? "#f2ead8", p.armL * 0.5);
   const shoulder = top + 50;
   const holdR = s.mug ? "mug" : (s as Soldier & { remot?: boolean }).remot ? "remot" : undefined;
