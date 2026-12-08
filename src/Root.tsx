@@ -81,11 +81,24 @@ import {
   SheetPemeranRoketRel,
 } from "./videos/roket-rel";
 import { TUR_DUNIA_PICKS } from "./videos/roket-rel/world";
+import {
+  BateraiBantal,
+  BATERAI_BANTAL_FPS,
+  BATERAI_BANTAL_FRAMES,
+  PratinjauBateraiBantal,
+  BATERAI_BANTAL_PICKS,
+  SheetPemeranBateraiBantal,
+} from "./videos/baterai-bantal";
 import { KitCatalog, KIT_CATALOG_FRAMES } from "./kits/KitCatalog";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      {/* ================================================================ VIDEO 7: BOM DI BAWAH BANTAL (60 fps Blender + Blendkit PBR) */}
+      <Composition id="BateraiBantal" component={BateraiBantal} durationInFrames={BATERAI_BANTAL_FRAMES} fps={BATERAI_BANTAL_FPS} width={1080} height={1920} defaultProps={{ withAudio: true }} />
+      <Composition id="PratinjauBateraiBantal" component={PratinjauBateraiBantal} durationInFrames={BATERAI_BANTAL_PICKS.length} fps={BATERAI_BANTAL_FPS} width={1080} height={1920} />
+      <Composition id="SheetPemeranBateraiBantal" component={SheetPemeranBateraiBantal} durationInFrames={1} fps={30} width={2400} height={1200} />
+
       {/* ================================================================ VIDEO 6: ROKET REL 1.017 KM/JAM (60 fps Blender + Hybrid PBR) */}
       <Composition id="RoketRel" component={RoketRel} durationInFrames={ROKET_REL_FRAMES} fps={ROKET_REL_FPS} width={1080} height={1920} defaultProps={{ withAudio: true }} />
       <Composition id="PratinjauRoketRel" component={PratinjauRoketRel} durationInFrames={ROKET_REL_PICKS.length} fps={ROKET_REL_FPS} width={1080} height={1920} />

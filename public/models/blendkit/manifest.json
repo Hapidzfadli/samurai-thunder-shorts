@@ -71,6 +71,34 @@
       "path": "models/blendkit/bk_desert_cluster.glb"
     },
     {
+      "slug": "bk_desk_lamp",
+      "id": "d6d64896-a879-4f29-a09e-8797828cca63",
+      "name": "Modern Desk Lamp",
+      "license": "royalty_free",
+      "dimensions_three_m": [
+        0.1888,
+        0.48,
+        0.2421
+      ],
+      "triangles": 7999,
+      "size_kb": 49.4,
+      "path": "models/blendkit/bk_desk_lamp.glb"
+    },
+    {
+      "slug": "bk_fire_extinguisher",
+      "id": "74e7e545-6ec2-453b-840d-cdca0b5530f0",
+      "name": "Fire Extinguisher",
+      "license": "royalty_free",
+      "dimensions_three_m": [
+        0.2379,
+        0.72,
+        0.1924
+      ],
+      "triangles": 7990,
+      "size_kb": 400.7,
+      "path": "models/blendkit/bk_fire_extinguisher.glb"
+    },
+    {
       "slug": "bk_first_aid",
       "id": "18239cdd-1e67-460d-bcbc-5a6cf885e618",
       "name": "First Aid Bag",
@@ -83,6 +111,20 @@
       "triangles": 7244,
       "size_kb": 414.8,
       "path": "models/blendkit/bk_first_aid.glb"
+    },
+    {
+      "slug": "bk_gaming_chair",
+      "id": "4e47d1b5-97a1-4a5a-a627-6612b42343a2",
+      "name": "Gaming Chair",
+      "license": "royalty_free",
+      "dimensions_three_m": [
+        0.901,
+        1.25,
+        0.9312
+      ],
+      "triangles": 7976,
+      "size_kb": 199.6,
+      "path": "models/blendkit/bk_gaming_chair.glb"
     },
     {
       "slug": "bk_helmet",
@@ -169,6 +211,20 @@
       "path": "models/blendkit/bk_military_jeep.glb"
     },
     {
+      "slug": "bk_modern_bed",
+      "id": "d648d578-50e5-4fa9-97de-dd13b3f55127",
+      "name": "Single person Bed",
+      "license": "royalty_free",
+      "dimensions_three_m": [
+        2.4,
+        0.9192,
+        1.1317
+      ],
+      "triangles": 7997,
+      "size_kb": 123.5,
+      "path": "models/blendkit/bk_modern_bed.glb"
+    },
+    {
       "slug": "bk_mustang_cabrio",
       "id": "47191e24-b8b7-4bc8-b53f-b20e204eff02",
       "name": "Ford Mustang 1968 Cabrio car",
@@ -183,6 +239,20 @@
       "path": "models/blendkit/bk_mustang_cabrio.glb"
     },
     {
+      "slug": "bk_nightstand",
+      "id": "5d04e05c-eab3-40f2-87c8-206a91d2914e",
+      "name": "Wood Nightstand",
+      "license": "royalty_free",
+      "dimensions_three_m": [
+        0.7416,
+        0.58,
+        0.4319
+      ],
+      "triangles": 7998,
+      "size_kb": 111.8,
+      "path": "models/blendkit/bk_nightstand.glb"
+    },
+    {
       "slug": "bk_oil_barrel",
       "id": "09dbb6e0-ee3d-41c6-a560-e5e260007d74",
       "name": "Rusty Metal Oil Barrel",
@@ -195,6 +265,20 @@
       "triangles": 4000,
       "size_kb": 102.3,
       "path": "models/blendkit/bk_oil_barrel.glb"
+    },
+    {
+      "slug": "bk_pillow",
+      "id": "ba4d5a18-6d9f-40b6-89b8-389b6376114e",
+      "name": "Pillow Orange Washed Cotton",
+      "license": "cc_zero",
+      "dimensions_three_m": [
+        0.72,
+        0.4006,
+        0.5397
+      ],
+      "triangles": 7999,
+      "size_kb": 229.9,
+      "path": "models/blendkit/bk_pillow.glb"
     }
   ]
 }
