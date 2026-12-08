@@ -1,0 +1,10 @@
+[
+ {"scene": "s01_hook", "takes": 4, "lines": [["tegang", "Pria ini dikunci di luar rumahnya sendiri... oleh kulkasnya.", "dodi"]]},
+ {"scene": "s02_kenapa", "takes": 4, "lines": [["narasi", "Namanya Dimas, hacker kamar. Tetangganya tiap malam memutar dangdut keras-keras sampai kaca bergetar.", "dodi"]]},
+ {"scene": "s03_rencana", "takes": 4, "lines": [["santai", "Jadi Dimas meretas rumah pintar tetangga. Tiga klik, satu enter, beres.", "dodi"]]},
+ {"scene": "s04_salah", "takes": 4, "lines": [["tegang", "Masalahnya, dia salah ketik satu angka di alamat IP. Yang diretas... rumahnya sendiri.", "dodi"]]},
+ {"scene": "s05_kacau", "takes": 4, "lines": [["tegang", "Pintu terkunci. Penyiram menyala ke mukanya. Robot vakum mengejarnya keliling halaman.", "dodi"]]},
+ {"scene": "s06_eskalasi", "takes": 4, "lines": [["narasi", "Lampu taman berkedip, pintu garasi naik turun, dan speaker rumahnya ikut memutar... dangdut.", "dodi"]]},
+ {"scene": "s07_payoff", "takes": 4, "lines": [["santai", "Yang akhirnya membukakan pintu? Tetangganya, sambil joget.", "dodi"]]},
+ {"scene": "s08_callback", "takes": 4, "lines": [["santai", "Sekarang kulkasnya cuma mau dibuka... oleh tetangga.", "dodi"]]}
+]
