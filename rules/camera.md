@@ -1,8 +1,9 @@
 # Aturan Kamera & Komposisi Vertikal (1080×1920)
 
-## 1. Aturan Keras: `roll = 0` Selalu
-- **Kamera tidak boleh miring.** `roll` SELALU `0` (horizon rata). Tidak ada *dutch angle* atau miring asal-asalan.
-- `CameraRig` (`src/camera/CameraRig.tsx`) secara otomatis menegakkan `roll = 0` dan mengalihkan vektor `up` ke `(0, 0, -1)` khusus saat kamera menghadap tegak lurus ke bawah (*top-down*).
+## 1. Miring Kamera (Roll) Terkendali — mengikuti `rules/gaya-sinematik.md` (8 Des 2026)
+- Bawaan tetap `roll = 0` untuk shot statis, close-up wajah, dialog, dan saat kamera diam.
+- Saat kamera terbang/orbit/belok seperti drone, kamera **boleh miring ±8–15°** (puncak sesaat ±20° pada transisi cepat), naik-turun dengan *ease in/out*, lalu kembali ke 0°.
+- `CameraRig` menerima `cam.roll` (derajat) dan menjepitnya ke ±20°. Jangan memiringkan kamera tanpa alasan gerak (bukan "Dutch angle" diam).
 
 ## 2. Satu Dunia 3D & Transisi Kamera Mulus (Tanpa Cut Patah)
 - Hubungkan lokasi-lokasi yang berdekatan secara fisik dalam **satu kanvas 3D**.
