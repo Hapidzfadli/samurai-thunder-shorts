@@ -1,5 +1,7 @@
 # Standar Aset Blendkit (BlenderKit) — Mobil, Bangunan, Rel, Alam, Tekstur, Langit
 
+> **Catatan gaya (8 Des 2026):** standar visual kini acuan tank (`rules/gaya-sinematik.md` §8). Properti utama dibuat sendiri dengan `blender/common/gaya_acuan.py`; aset Blendkit foto-scan hanya untuk latar, atau pilih yang *stylized/low poly*, lalu jalankan `gaya_acuan.py restyle <in.glb> <out.glb>`.
+
 Berlaku untuk **semua video baru**: aset 3D diambil dari **Blendkit (BlenderKit) yang sedang trending**, diproses di **Blender (`bpy`)** menjadi `.glb`/tekstur standar, lalu dipakai di Remotion + Three.js. Kit CC0 Kenney/Quaternius tetap boleh sebagai pelengkap (benda kecil, perabot), tetapi **kendaraan, bangunan, rel, pohon, tekstur & langit utama** memakai katalog ini.
 
 ## 1. Alat & alur (satu perintah per tahap)

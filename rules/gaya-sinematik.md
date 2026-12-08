@@ -56,6 +56,7 @@ Hasil pengamatan close-up frame acuan dan cara membuatnya di pipeline kita (Blen
 **Bentuk aset**
 - *Stylized low–mid poly*: bentuk sederhana dan proporsional nyata, tetapi **semua tepi dibevel** (bevel 2–3 segmen, ±1–2% ukuran benda) sehingga sorot cahaya terlihat di sudut. Batu bulat halus (*smooth shading*), peti kayu dengan papan dimodelkan, keranjang anyaman, tank dengan panel/baut/las dimodelkan sebagai geometri, bukan sekadar normal map.
 - Cara: Blender modifier `Bevel` + `Weighted Normal` sebelum ekspor `.glb` (`standarkan_aset.py`); di Three.js pakai `RBox`/geometri ber-bevel, jangan `boxGeometry` polos.
+- **Sumber aset (diuji 8 Des 2026)**: properti utama **dibuat sendiri** dengan `blender/common/gaya_acuan.py` (primitif proporsional + bevel + material lukis prosedural yang di-bake ke albedo 1024 px → `.glb` ringan 70–300 KB, titik asal tengah-bawah, skala nyata). Contoh: `public/models/kit/gaya-acuan/` (peti kayu, drum, karung pasir, batu, kotak amunisi, tiang pagar). Aset Blendkit foto-scan tetap terlihat realistis meski di-`restyle` (bentuk bergerigi, warna gelap), jadi hanya dipakai untuk latar jauh/kecil; untuk aset Blendkit pilih yang bergaya *stylized/low poly*. Benda besar unik (kendaraan, bangunan khas cerita) dimodelkan sendiri dengan resep yang sama.
 - **Vegetasi kartu alfa**: rumput, semak, jaring kamuflase = bidang bertekstur alfa (alpha-test) berlapis, digoyang angin pelan. Pohon latar sederhana (kerucut/silinder) dan makin pucat ke cakrawala.
 
 **Tekstur**
