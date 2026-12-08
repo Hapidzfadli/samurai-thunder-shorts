@@ -1,0 +1,286 @@
+{
+ "fps": 30,
+ "totalFrames": 331,
+ "scenes": [
+  {
+   "scene": "s01_hook",
+   "from": 8,
+   "to": 98,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Pria ini sengaja menceburkan tanknya ke parit.",
+     "score": 0.974,
+     "file": "out/voice/uji-acuan/s01_hook_0.wav",
+     "wordsSec": [
+      [
+       "Priya",
+       0.0,
+       0.3
+      ],
+      [
+       "ini",
+       0.3,
+       0.5
+      ],
+      [
+       "sengaja",
+       0.5,
+       0.9
+      ],
+      [
+       "menceburkan",
+       0.9,
+       1.56
+      ],
+      [
+       "tanknya",
+       1.56,
+       1.98
+      ],
+      [
+       "ke",
+       1.98,
+       2.12
+      ],
+      [
+       "pari.",
+       2.12,
+       2.48
+      ]
+     ],
+     "from": 8,
+     "to": 84,
+     "words": [
+      {
+       "w": "Priya",
+       "from": 8,
+       "to": 16
+      },
+      {
+       "w": "ini",
+       "from": 16,
+       "to": 22
+      },
+      {
+       "w": "sengaja",
+       "from": 22,
+       "to": 34
+      },
+      {
+       "w": "menceburkan",
+       "from": 34,
+       "to": 54
+      },
+      {
+       "w": "tanknya",
+       "from": 54,
+       "to": 67
+      },
+      {
+       "w": "ke",
+       "from": 67,
+       "to": 71
+      },
+      {
+       "w": "pari.",
+       "from": 71,
+       "to": 82
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s02_konflik",
+   "from": 98,
+   "to": 177,
+   "lines": [
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Bukan kecelakaan. Itu rencananya.",
+     "score": 1.0,
+     "file": "out/voice/uji-acuan/s02_konflik_0.wav",
+     "wordsSec": [
+      [
+       "Bukan",
+       0.0,
+       0.36
+      ],
+      [
+       "kecelakaan,",
+       0.36,
+       1.06
+      ],
+      [
+       "itu",
+       1.22,
+       1.44
+      ],
+      [
+       "rencananya.",
+       1.44,
+       1.94
+      ]
+     ],
+     "from": 98,
+     "to": 164,
+     "words": [
+      {
+       "w": "Bukan",
+       "from": 98,
+       "to": 109
+      },
+      {
+       "w": "kecelakaan,",
+       "from": 109,
+       "to": 130
+      },
+      {
+       "w": "itu",
+       "from": 134,
+       "to": 141
+      },
+      {
+       "w": "rencananya.",
+       "from": 141,
+       "to": 156
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s03_eskalasi",
+   "from": 177,
+   "to": 252,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Tanknya jadi jembatan buat pasukan.",
+     "score": 1.0,
+     "file": "out/voice/uji-acuan/s03_eskalasi_0.wav",
+     "wordsSec": [
+      [
+       "tanknya",
+       0.0,
+       0.38
+      ],
+      [
+       "jadi",
+       0.38,
+       0.64
+      ],
+      [
+       "jembatan",
+       0.64,
+       1.18
+      ],
+      [
+       "buat",
+       1.18,
+       1.32
+      ],
+      [
+       "pasukan.",
+       1.32,
+       1.76
+      ]
+     ],
+     "from": 177,
+     "to": 238,
+     "words": [
+      {
+       "w": "tanknya",
+       "from": 177,
+       "to": 189
+      },
+      {
+       "w": "jadi",
+       "from": 189,
+       "to": 196
+      },
+      {
+       "w": "jembatan",
+       "from": 196,
+       "to": 213
+      },
+      {
+       "w": "buat",
+       "from": 213,
+       "to": 217
+      },
+      {
+       "w": "pasukan.",
+       "from": 217,
+       "to": 230
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s05_klimaks",
+   "from": 252,
+   "to": 323,
+   "lines": [
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Teman-temannya menyebutnya... keset.",
+     "score": 1.0,
+     "file": "out/voice/uji-acuan/s05_klimaks_0.wav",
+     "wordsSec": [
+      [
+       "teman",
+       0.0,
+       0.3
+      ],
+      [
+       "-temannya",
+       0.3,
+       0.66
+      ],
+      [
+       "menyebutnya",
+       0.66,
+       1.26
+      ],
+      [
+       "keset",
+       1.26,
+       1.8
+      ]
+     ],
+     "from": 252,
+     "to": 309,
+     "words": [
+      {
+       "w": "teman",
+       "from": 252,
+       "to": 261
+      },
+      {
+       "w": "-temannya",
+       "from": 261,
+       "to": 272
+      },
+      {
+       "w": "menyebutnya",
+       "from": 272,
+       "to": 290
+      },
+      {
+       "w": "keset",
+       "from": 290,
+       "to": 306
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
