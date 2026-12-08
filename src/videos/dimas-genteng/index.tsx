@@ -16,8 +16,9 @@ import { Watermark } from "../../engine/ui/Watermark";
 import type { Vec3 } from "../../engine/types";
 import { CinePost } from "../uji-acuan/cinepost";
 import { Debu, FPS, Kapsul, SUN_DIR, SubtitlePop, buildSubs, fontFamily, makeToDesign, skyMat, smooth, spline, useSkyEnv, type Soldier, type Timing } from "../uji-acuan/kit";
-import { KartuHewan } from "../uji-acuan/hewan2d";
-import { AYAM_BABON, AYAM_JAGO, BU_IJAH, DIMAS, KAMBING, PAK_RT } from "./cast";
+import { SEMUA_SPRITE, Sprite, siklus, useMuatSprite, type Gerak, type NamaSprite } from "./sprite";
+import { DIMAS } from "./cast";
+
 import { Kabel, Kamar, Kampung, POS, TIANG_LISTRIK, kurvaKabel, ujungIsolator } from "./dunia";
 import { AirSembur, Bulu, Cincin, Denyut, Kepulan, Percik } from "./efek";
 import TIMING from "./data/timing.json";
@@ -144,6 +145,35 @@ const dimasAt = (f: number): { s: Soldier; p: Vec3; r: number } | null => {
   if (f < L.akhir) { const k = (f - 1205) / 10; return { s: { ...base, kacamata: false, expr: f >= M.genteng ? "kaget" : "senang", ...(f >= M.ketikLed && f < M.genteng ? { wave: 0.6 + Math.sin(f * 1.7) * 0.15, armL: 0.6 + Math.sin(f * 1.7 + 3) * 0.15 } : {}) }, p: [21.25, 0.06, -3.8 - Math.min(1, k) * 0.2], r: Math.PI }; }
   return { s: { ...base, kacamata: false, expr: "lesu", armL: 0.2 }, p: [21.2, 0.06, -3.6], r: 0.4 };
 };
+/** urutan sekali main: frame a..b (1-based) pada fps tertentu lalu tahan frame terakhir */
+const sekali = (awalan: string, f0: number, f: number, fps: number, a = 1, b = 8) => `${awalan}${Math.min(b, a + Math.max(0, Math.floor(((f - f0) / 30) * fps)))}`;
+const ulangDari = (awalan: string, f: number, fps: number, a: number, b: number) => `${awalan}${a + (Math.floor((f / 30) * fps) % (b - a + 1))}`;
+/** pose & animasi sprite Dimas per beat (lembar pose + siklus 8 frame dari gambar pengguna) */
+const spriteDimas = (f: number): { n: NamaSprite; p: Vec3; g: Gerak } => {
+  const p = dimasAt(f)!.p, q: Vec3 = [p[0], p[1] - (f < L.nyerah ? 0.05 : 0), p[2]];
+  if (f < 148) return { n: siklus("dimas_gigil", f, 9), p: q, g: {} };
+  if (f < 205) return { n: ulangDari("dimas_lambaitunjuk", f, 7, 2, 4), p: q, g: {} };
+  if (f < L.target) return { n: "dimas_tunjuk_bangga", p: q, g: { napas: 1.2 } };
+  if (f < L.c1) return { n: f < 290 ? sekali("dimas_lambaitunjuk", L.target, f, 9, 5, 8) : ulangDari("dimas_lambaitunjuk", f, 5, 7, 8), p: q, g: {} };
+  if (f < L.c2) return { n: siklus("dimas_ketik", f, f < 440 ? 16 : 6), p: [q[0], q[1] + 0.42, q[2]], g: { bayangan: false } };
+  if (f < L.c3) return { n: ulangDari("dimas_nyanyiwajan", f, 10, 5, 8), p: q, g: {} };
+  if (f < L.c4) return { n: ulangDari("dimas_nyanyiwajan", f, f >= M.buka - 6 && f < M.buka + 20 ? 12 : 6, 1, 4), p: q, g: { skala: f >= M.buka - 4 && f < M.buka + 16 ? 1.05 : 1 } };
+  if (f < L.nyerah) { const k = f < 880 ? "dimas_tunjuk_bangga" : f < M.enter - 8 ? "dimas_lompat1" : sekali("dimas_lompat", M.enter - 8, f, 12); return { n: k, p: q, g: {} }; }
+  if (f < 1160) return { n: siklus("dimas_jalan", f - L.nyerah, 11), p: q, g: {} };
+  if (f < 1205) return { n: "dimas_aksi6", p: q, g: { goyang: 1.5 } };
+  if (f < M.genteng) return { n: f < M.ketikLed ? "dimas_tunjuk_bangga" : ulangDari("dimas_aksi", f, 8, 2, 5), p: q, g: {} };
+  return { n: siklus("dimas_gigilB", f, 8), p: q, g: {} };
+};
+/** sprite kambing: mengembik -> lari -> melompat & nyebur lumpur (frame 6 = cipratan tepat di kata "kambing") */
+const spriteKambing = (f: number): NamaSprite => {
+  if (f >= L.akhir) return f > 1440 && f < 1462 ? "kambing_lumpur2" : "kambing_lumpur8";
+  if (f < 482) return ulangDari("kambing_lumpur", f, 4, 1, 2);
+  if (f < 498) return ulangDari("kambing_jalan", f, 14, 5, 8);
+  if (f < M.lompat) return `kambing_lumpur${3 + Math.min(2, Math.floor(((f - 498) / (M.lompat - 498)) * 3))}`;
+  return sekali("kambing_lumpur", M.lompat, f, 8, 6, 8);
+};
+/** daftar sprite yang dipreload */
+const DIPAKAI = SEMUA_SPRITE.filter((n) => /^(dimas_(gigilB?\d|lambaitunjuk\d|tunjuk_bangga|ketik\d|nyanyiwajan\d|lompat\d|jalan\d|aksi\d)|rt_(terpeleset\d|marah\d)|ijah_(lambai|kaget\d|marah\d)|kambing_(jalan\d|lumpur\d)|ayam_(patuk\d|terbang\d|aksi\d))$/.test(n));
 /** kambing: di kandang -> lari keluar gerbang -> melompat ke kubangan (lumpur) -> ... -> berdiri di genteng pos ronda */
 const kambingAt = (f: number): { p: Vec3; r: number; walk: number; lumpur: number; mbek: number } => {
   const kandang: Vec3 = [-15.6, 0.06, -8.3], gerbang: Vec3 = [-15.4, 0.06, -6.4], loncat: Vec3 = [-14.0, 0.06, -5.0], kub: Vec3 = [POS.kubangan[0], 0.0, POS.kubangan[2]];
@@ -195,19 +225,21 @@ const Adegan: React.FC<{ f: number; fv: number; hide?: string }> = ({ f, fv, hid
       <Kabel pts={kurvaKabel(ujungIsolator(TIANG_LISTRIK[3], -0.7), DROP_POMPA, 1.0)} />
 
       {/* ---- tokoh */}
-      {d && !hide.includes("dimas") && <Kapsul s={d.s} position={d.p} rotY={d.r} />}
-      {(f < 148 || (f >= M.sembur4 - 30 && f < L.nyerah)) && <Kapsul s={{ ...PAK_RT, basah: prtBasah, expr: "kaget", wave: prtBasah ? 0.9 + Math.sin(f * 0.8) * 0.1 : 0.2, armL: prtBasah ? 0.9 : 0.2, blink: blink(2) }} position={[14.8, 0.06, 4.5]} rotY={-0.4} />}
-      {f >= M.disko0 - 20 && f < L.c3 && <Kapsul s={{ ...BU_IJAH, expr: disko ? "kaget" : "datar", armL: disko ? 0.8 : 0.4, blink: blink(3) }} position={[-7.6, 0.06, 4.35]} rotY={0.3} />}
+      {d && !hide.includes("dimas") && (() => { const sd = spriteDimas(f); return <Sprite n={sd.n} position={sd.p} f={f} gerak={sd.g} bayangan={!(f >= L.c1 && f < L.c2)} />; })()}
+      {(f < 148 || (f >= M.sembur4 - 30 && f < L.nyerah)) && <Sprite n={f < 148 ? sekali("rt_terpeleset", 4, f, 6, 2, 8) : f < M.sembur4 + 4 ? "rt_terpeleset1" : sekali("rt_terpeleset", M.sembur4 + 4, f, 7, 2, 8)} position={[14.8, 0.06, 4.5]} f={f} varian={prtBasah ? "basah" : ""} tetes={prtBasah} />}
+      {f >= M.disko0 - 20 && f < L.c3 && <Sprite n={disko ? sekali("ijah_kaget", M.disko0, f, 10, 2, 6) : "ijah_lambai"} position={[-7.6, 0.06, 4.35]} f={f} gerak={{ goyang: disko ? 0.8 : 0.3 }} />}
       {f >= L.akhir && (
         <>
-          <Kapsul s={{ ...PAK_RT, basah: true, expr: "senang", wave: 1.0, blink: blink(4) }} position={[20.0, 0.06, -1.3]} rotY={0.6} />
-          <Kapsul s={{ ...BU_IJAH, expr: "senang", armL: 0.9, blink: blink(5) }} position={[18.9, 0.06, -0.9]} rotY={0.9} />
+          <Sprite n={ulangDari("rt_marah", f, 6, 4, 6)} position={[19.6, 0.06, -1.3]} f={f} varian="basah" />
+          <Sprite n={ulangDari("ijah_marah", f + 9, 6, 5, 8)} position={[18.5, 0.06, -0.9]} f={f} />
         </>
       )}
-      {f >= L.c1 && <KartuHewan h={{ ...KAMBING, walk: kb.walk, lumpur: kb.lumpur, mbek: kb.mbek, kaget: kb.mbek > 0.5 }} position={kb.p} rotY={kb.r} />}
-      {(f < 148 || f >= L.c3) && [[14.6, -2.4, AYAM_JAGO], [15.4, -1.5, AYAM_BABON], [16.6, -2.9, AYAM_BABON], [18.2, -1.0, AYAM_JAGO]].map(([x, z, h], i) => (
-        <KartuHewan key={i} h={{ ...(h as typeof AYAM_JAGO), kepak: ayamTerbang(i) > 0.1 ? 0.5 + Math.sin(f * 1.5 + i) * 0.5 : 0, kaget: ayamTerbang(i) > 0.1, walk: f > M.toa + 60 ? f * 0.3 + i : -1 }} position={[(x as number) + (ayamTerbang(i) > 0 ? (f - M.toa) * 0.03 * (i % 2 ? 1 : -1) : 0), 0.06 + ayamTerbang(i), (z as number) + ayamTerbang(i) * 0.6]} rotY={i % 2 ? 1.2 : -1.2} />
-      ))}
+      {f >= L.c1 && <Sprite n={spriteKambing(f)} position={kb.p} f={f} arah={kb.r} hadap={1} />}
+      {(f < 148 || f >= L.c3) && ([[14.6, -2.4], [15.4, -1.5], [16.6, -2.9], [18.2, -1.0]] as const).map(([x, z], i) => {
+        const terbang = ayamTerbang(i);
+        const n = terbang > 0.05 ? sekali("ayam_terbang", M.toa - 6 + i * 2, f, 12, 2, 7) : f >= M.toa - 30 && f < M.toa ? siklus("ayam_aksi", f + i * 5, 8) : i === 0 ? ulangDari("ayam_patuk", f, 6, 1, 3) : ulangDari("ayam_patuk", f + i * 7, 6, 4, 6);
+        return <Sprite key={i} n={n} position={[x + (terbang > 0 ? (f - M.toa) * 0.03 * (i % 2 ? 1 : -1) : i === 0 ? Math.sin(f * 0.01) * 0.6 : 0), 0.06, z + terbang * 0.6]} f={f} arah={i % 2 ? 1.2 : -1.2} hadap={1} gerak={{ lompat: terbang, skala: i % 2 ? 0.9 : 1 }} />;
+      })}
 
       {/* ---- efek: semburan air menara (hook & percobaan 4) */}
       {sembur && <AirSembur f={f} t0={f < 148 ? -60 : M.sembur4} t1={f < 148 ? M.sembur0End : M.sembur4End} from={POS.pipaMenara} vel={[-0.2, 0.9, -2.7]} />}
@@ -259,11 +291,12 @@ const AkhirKartu: React.FC<{ f: number }> = ({ f }) => {
 
 export const DimasGenteng: React.FC<{ withAudio?: boolean; hide?: string }> = ({ withAudio = true, hide = "" }) => {
   const fv = useCurrentFrame();
+  const siap = useMuatSprite(DIPAKAI);
   const f = toDesign(fv);
   return (
     <AbsoluteFill style={{ background: "#e9cfa6" }}>
       <ThreeCanvas width={1080} height={1920} shadows camera={{ fov: 38, near: 0.05, far: 1400, position: [12, 1.4, 1.9] }} gl={{ antialias: false }}>
-        <Adegan f={f} fv={fv} hide={hide} />
+        {siap && <Adegan f={f} fv={fv} hide={hide} />}
       </ThreeCanvas>
       <SubtitlePop subs={SUBS} />
       <AkhirKartu f={f} />
