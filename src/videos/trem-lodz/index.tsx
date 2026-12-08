@@ -160,7 +160,7 @@ const shakeAt = (f: number): Vec3 => {
 export const BOCAH: Soldier = { body: "#1c8fb8", outfit: { style: "jaket", shirt: "#ffcf2e", kerah: "#f6e8c4", accent: "#e8452a", pants: "#2a3352", shoes: "#f4ece0", ransel: "#f2a22a", syal: "#e8402a" }, hat: "kupluk", hatColor: "#c8463a", expr: "sombong", scale: 0.86 };
 export const POLISI: Soldier = { body: "#2a4fa0", outfit: { style: "seragam", accent: "#14203e", shirt: "#dfe8f4", pants: "#1c2848", shoes: "#141414" }, hat: "polisi", expr: "datar" };
 const PENUMPANG: { s: Soldier; p: Vec3; r: number }[] = [
-  { s: { body: "#d2552c", outfit: { style: "kemeja", shirt: "#fff2d8", pants: "#3a4258" }, hat: "rambut", hatColor: "#3a2a1a", expr: "kaget" }, p: [-6.2, 0.12, -8.3], r: 0.6 },
+  { s: { body: "#d2552c", outfit: { style: "kemeja", shirt: "#fff2d8", pants: "#3a4258" }, hat: "rambut", hatColor: "#3a2416", gayaRambut: "jambul", expr: "kaget" } as Soldier, p: [-6.2, 0.12, -8.3], r: 0.6 },
   { s: { body: "#4a9a3a", outfit: { style: "jaket", shirt: "#f4e4b8", accent: "#7a3a1a", pants: "#4a3a2a" }, hat: "beret", hatColor: "#6a2a2a", expr: "datar" }, p: [-7.4, 0.12, -8.6], r: 0.2 },
   { s: { body: "#f6f0e2", outfit: { style: "kaos", accent: "#3a6ad8", pants: "#2e3a62" }, hat: "rambut", hatColor: "#8a6a3a", expr: "kaget" }, p: [-8.6, 0.12, -8.2], r: -0.1 },
   { s: { body: "#7a7a6a", outfit: { style: "kemeja", pants: "#3a3a3a" }, hat: "none", expr: "datar", half: true }, p: [-9.6, -0.2, -8.9], r: 0.3 },
