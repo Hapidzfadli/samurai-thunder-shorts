@@ -663,5 +663,22 @@
   ],
   "kb": 1152,
   "skala": 1.0
+ },
+ "ayam/beautiful-comic-rooster": {
+  "judul": "Beautiful comic rooster",
+  "pembuat": "Joachim Bornemann",
+  "lisensi": "royalty_free",
+  "id": "e91a249c-8584-4c98-bf08-277e6d06144c",
+  "score": 4393.75,
+  "kategori": "ayam",
+  "tris": 29995,
+  "dim": [
+   0.42,
+   0.45,
+   0.4
+  ],
+  "kb": 3072,
+  "ukuran_asli": 2.18,
+  "skala": 0.206
  }
 }

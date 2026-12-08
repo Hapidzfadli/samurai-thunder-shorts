@@ -9,6 +9,7 @@ Dibuat oleh `scripts/kit/blendkit_standar.py`. Nama pakai: `blendkit/<kategori>/
 | `blendkit/alam/pine-tree-monterey` | Pine Tree Monterey | Andrei Petrukovich | royalty_free | 15.26x17.58x16.93 | 20507 | 2734 |
 | `blendkit/alam/rocks` | Rocks | Patrik  | royalty_free | 1.57x0.41x1.36 | 14995 | 715 |
 | `blendkit/alam/tree-fern-large` | Tree Fern Large | Amanpreet Bajwa | royalty_free | 9.12x11.74x8.52 | 15000 | 3057 |
+| `blendkit/ayam/beautiful-comic-rooster` | Beautiful comic rooster | Joachim Bornemann | royalty_free | 0.42x0.45x0.4 | 29995 | 3072 |
 | `blendkit/bangunan/modern-one-storey-house` | Modern One Storey House | Blaž Mraz | royalty_free | 15.02x3.1x13.58 | 20979 | 7086 |
 | `blendkit/bangunan/office-building` | Office Building | Abraham Ballesteros | royalty_free | 9.0x27.18x9.0 | 19996 | 2500 |
 | `blendkit/bangunan/old-chinese-roof-house` | Old Chinese Roof House | Free poly | cc_zero | 15.33x7.53x8.81 | 20000 | 2701 |

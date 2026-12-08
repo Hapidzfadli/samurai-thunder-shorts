@@ -36,6 +36,8 @@ KATEGORI = {
     "jalan": dict(tipe="model", q=["street lamp", "traffic cone", "bench", "road sign", "bollard", "fence"], blok=["scan", "photoscan", "road", "highway"], n=5, tris=8000, mb=8),
     "alam": dict(tipe="model", q=["tree", "pine tree", "bush", "rock", "palm tree"], blok=["christmas", "decorated", "grass", "supplies", "coastal", "sd70", "locomotive", "train", "class", "tank"], n=5, tris=15000, mb=12),
     "properti": dict(tipe="model", q=["barrel", "crate", "wooden box", "trash can", "mailbox"], blok=["kitchen", "sci-fi", "scan", "set"], n=4, tris=8000, mb=8),
+    "kambing": dict(tipe="model", q=["goat", "cartoon goat", "low poly goat", "stylized goat"], wajib=["goat"], blok=["skull", "scan", "head", "horn", "cheese", "statue", "toy"], n=3, tris=40000, mb=25, ukuran={"tinggi": 0.85}, rentang=[0.4, 2.0]),
+    "ayam": dict(tipe="model", q=["rooster", "cartoon chicken"], wajib=["rooster"], blok=["leg", "wing", "fried", "roast", "egg", "nugget", "drumstick", "meat", "skull", "scan", "toy"], n=1, tris=30000, mb=25, ukuran={"tinggi": 0.45}, rentang=[0.2, 1.2]),
     "tekstur": dict(tipe="material", q=["asphalt", "concrete", "wood planks", "rust metal", "grass", "brick", "dirt ground", "gravel", "sand", "tiles"], blok=["procedural", "glass"], n=8, tex=1024),
     "langit": dict(tipe="hdr", q=["sky", "sunset", "night sky", "cloudy sky"], blok=[], n=3, tex=2048),
 }
