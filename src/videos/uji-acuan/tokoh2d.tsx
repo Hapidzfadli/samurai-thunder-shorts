@@ -9,7 +9,7 @@
 /* Desain tokoh milik PZClip (bukan maskot kanal mana pun).            */
 /* ================================================================== */
 import React, { useMemo, useRef } from "react";
-import { useThree } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import type { Vec3 } from "../../engine/types";
 import type { Expr, Outfit, Soldier } from "./tokoh";
@@ -415,25 +415,33 @@ export const Kapsul: React.FC<{ s: Soldier & { remot?: boolean }; position: Vec3
     return { cv, tex, mat, depth };
   }, []);
   const key = useRef("");
-  // arah hadap relatif kamera -> lirikan mata
-  const toCam = Math.atan2(camera.position.x - position[0], camera.position.z - position[2]);
-  let rel = rotY - toCam; rel = Math.atan2(Math.sin(rel), Math.cos(rel));
-  const look = Math.max(-1, Math.min(1, Math.sin(rel) * 1.4));
-  const w = s.walk ?? -1, sw = w >= 0 ? Math.sin(w) * 0.42 : 0, arm = s.wave ?? 0;
-  const pose: Pose = {
-    legL: sw, legR: -sw, armL: -sw * 0.6 - 0.02, armR: sw * 0.6 + arm * 1.9,
-    elbowL: 0.25, elbowR: s.mug ? 1.1 : -0.25 - arm * 0.3, bob: w >= 0 ? -Math.abs(Math.cos(w)) * 8 : 0, look,
+  const grp = useRef<THREE.Group>(null);
+  const bobPx = useRef(0);
+  // dihitung saat render frame (setelah Rig memperbarui kamera): arah billboard + lirikan mata
+  const gambar = () => {
+    const toCam = Math.atan2(camera.position.x - position[0], camera.position.z - position[2]);
+    let rel = rotY - toCam; rel = Math.atan2(Math.sin(rel), Math.cos(rel));
+    const look = Math.max(-1, Math.min(1, Math.sin(rel) * 1.4));
+    const w = s.walk ?? -1, sw = w >= 0 ? Math.sin(w) * 0.42 : 0, arm = s.wave ?? 0;
+    const pose: Pose = {
+      legL: sw, legR: -sw, armL: -sw * 0.6 - 0.02, armR: sw * 0.6 + arm * 1.9,
+      elbowL: 0.25, elbowR: s.mug ? 1.1 : -0.25 - arm * 0.3, bob: w >= 0 ? -Math.abs(Math.cos(w)) * 8 : 0, look,
+    };
+    bobPx.current = pose.bob;
+    const k = JSON.stringify([s, pose.legL.toFixed(2), pose.armR.toFixed(2), pose.armL.toFixed(2), pose.look.toFixed(2), pose.bob.toFixed(1)]);
+    if (k !== key.current) { key.current = k; gambarTokoh(cv.getContext("2d")!, s, pose); tex.needsUpdate = true; }
+    if (grp.current) grp.current.rotation.y = toCam;
   };
-  const k = JSON.stringify([s, pose.legL.toFixed(2), pose.armR.toFixed(2), pose.armL.toFixed(2), pose.look.toFixed(2), pose.bob.toFixed(1)]);
-  if (k !== key.current) { key.current = k; gambarTokoh(cv.getContext("2d")!, s, pose); tex.needsUpdate = true; }
+  gambar();
+  useFrame(gambar, 0);
   mat.color.set(tint);
   const H = CH * PX, Wd = CW * PX, sc = s.scale ?? 1;
   return (
-    <group position={[position[0], position[1] + bob, position[2]]} rotation={[0, toCam, 0]} scale={sc}>
+    <group ref={grp} position={[position[0], position[1] + bob, position[2]]} scale={sc}>
       <mesh material={mat} customDepthMaterial={depth} position={[0, H / 2 - 20 * PX, 0]} castShadow>
         <planeGeometry args={[Wd, H]} />
       </mesh>
-      {TOPI_3D && <group position={[0, (796 - pose.bob) * PX, 0]}><Topi3D s={s} /></group>}
+      {TOPI_3D && <group position={[0, (796 - bobPx.current) * PX, 0]}><Topi3D s={s} /></group>}
       {!s.half && (
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.012, 0.02]}>
           <circleGeometry args={[0.34, 24]} />
