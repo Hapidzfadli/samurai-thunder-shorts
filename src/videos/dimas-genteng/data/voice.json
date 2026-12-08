@@ -1,0 +1,1364 @@
+{
+ "fps": 30,
+ "totalFrames": 1477,
+ "scenes": [
+  {
+   "scene": "s01_hook",
+   "from": 8,
+   "to": 160,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Pria ini bikin Pak RT basah kuyup. Padahal dia cuma mau ganti tulisan di papan RT.",
+     "score": 0.977,
+     "file": "out/voice/dimas-genteng/s01_hook_0.wav",
+     "wordsSec": [
+      [
+       "Priya",
+       0.0,
+       0.32
+      ],
+      [
+       "ini",
+       0.32,
+       0.5
+      ],
+      [
+       "bikin",
+       0.5,
+       0.82
+      ],
+      [
+       "Pak",
+       0.82,
+       0.96
+      ],
+      [
+       "RT",
+       0.96,
+       1.14
+      ],
+      [
+       "basah",
+       1.14,
+       1.54
+      ],
+      [
+       "kuyub,",
+       1.54,
+       1.94
+      ],
+      [
+       "padahal",
+       2.22,
+       2.54
+      ],
+      [
+       "dia",
+       2.54,
+       2.64
+      ],
+      [
+       "cuma",
+       2.64,
+       2.84
+      ],
+      [
+       "mau",
+       2.84,
+       3.02
+      ],
+      [
+       "ganti",
+       3.02,
+       3.38
+      ],
+      [
+       "tulisan",
+       3.38,
+       3.74
+      ],
+      [
+       "di",
+       3.74,
+       3.88
+      ],
+      [
+       "papan",
+       3.88,
+       4.14
+      ],
+      [
+       "RT.",
+       4.14,
+       4.4
+      ]
+     ],
+     "from": 8,
+     "to": 147,
+     "words": [
+      {
+       "w": "Priya",
+       "from": 8,
+       "to": 17
+      },
+      {
+       "w": "ini",
+       "from": 17,
+       "to": 22
+      },
+      {
+       "w": "bikin",
+       "from": 22,
+       "to": 32
+      },
+      {
+       "w": "Pak",
+       "from": 32,
+       "to": 36
+      },
+      {
+       "w": "RT",
+       "from": 36,
+       "to": 42
+      },
+      {
+       "w": "basah",
+       "from": 42,
+       "to": 54
+      },
+      {
+       "w": "kuyub,",
+       "from": 54,
+       "to": 66
+      },
+      {
+       "w": "padahal",
+       "from": 74,
+       "to": 84
+      },
+      {
+       "w": "dia",
+       "from": 84,
+       "to": 87
+      },
+      {
+       "w": "cuma",
+       "from": 87,
+       "to": 93
+      },
+      {
+       "w": "mau",
+       "from": 93,
+       "to": 98
+      },
+      {
+       "w": "ganti",
+       "from": 98,
+       "to": 109
+      },
+      {
+       "w": "tulisan",
+       "from": 109,
+       "to": 120
+      },
+      {
+       "w": "di",
+       "from": 120,
+       "to": 124
+      },
+      {
+       "w": "papan",
+       "from": 124,
+       "to": 132
+      },
+      {
+       "w": "RT.",
+       "from": 132,
+       "to": 140
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s02_konteks",
+   "from": 160,
+   "to": 401,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Namanya Dimas. Dia merasa paling jago nge-hack satu kampung.",
+     "score": 0.966,
+     "file": "out/voice/dimas-genteng/s02_konteks_0.wav",
+     "wordsSec": [
+      [
+       "Namanya",
+       0.0,
+       0.4
+      ],
+      [
+       "Dimas,",
+       0.4,
+       0.86
+      ],
+      [
+       "dia",
+       0.98,
+       1.28
+      ],
+      [
+       "merasa",
+       1.28,
+       1.66
+      ],
+      [
+       "paling",
+       1.66,
+       2.0
+      ],
+      [
+       "jago",
+       2.0,
+       2.42
+      ],
+      [
+       "ngehek",
+       2.42,
+       2.76
+      ],
+      [
+       "satu",
+       2.76,
+       2.98
+      ],
+      [
+       "kampung.",
+       2.98,
+       3.4
+      ]
+     ],
+     "from": 160,
+     "to": 266,
+     "words": [
+      {
+       "w": "Namanya",
+       "from": 160,
+       "to": 172
+      },
+      {
+       "w": "Dimas,",
+       "from": 172,
+       "to": 186
+      },
+      {
+       "w": "dia",
+       "from": 190,
+       "to": 199
+      },
+      {
+       "w": "merasa",
+       "from": 199,
+       "to": 210
+      },
+      {
+       "w": "paling",
+       "from": 210,
+       "to": 220
+      },
+      {
+       "w": "jago",
+       "from": 220,
+       "to": 233
+      },
+      {
+       "w": "ngehek",
+       "from": 233,
+       "to": 243
+      },
+      {
+       "w": "satu",
+       "from": 243,
+       "to": 250
+      },
+      {
+       "w": "kampung.",
+       "from": 250,
+       "to": 262
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Targetnya papan di pos ronda. Tulisannya mau dia ganti jadi namanya sendiri.",
+     "score": 0.992,
+     "file": "out/voice/dimas-genteng/s02_konteks_1.wav",
+     "wordsSec": [
+      [
+       "Targetnya",
+       0.0,
+       0.48
+      ],
+      [
+       "papan",
+       0.48,
+       0.76
+      ],
+      [
+       "di",
+       0.76,
+       0.9
+      ],
+      [
+       "poseronda,",
+       0.9,
+       1.34
+      ],
+      [
+       "tulisannya",
+       1.64,
+       2.04
+      ],
+      [
+       "mau",
+       2.04,
+       2.18
+      ],
+      [
+       "dia",
+       2.18,
+       2.36
+      ],
+      [
+       "ganti",
+       2.36,
+       2.68
+      ],
+      [
+       "jadi",
+       2.68,
+       2.86
+      ],
+      [
+       "namanya",
+       2.86,
+       3.22
+      ],
+      [
+       "sendiri.",
+       3.22,
+       3.46
+      ]
+     ],
+     "from": 274,
+     "to": 388,
+     "words": [
+      {
+       "w": "Targetnya",
+       "from": 274,
+       "to": 288
+      },
+      {
+       "w": "papan",
+       "from": 288,
+       "to": 296
+      },
+      {
+       "w": "di",
+       "from": 296,
+       "to": 301
+      },
+      {
+       "w": "poseronda,",
+       "from": 301,
+       "to": 314
+      },
+      {
+       "w": "tulisannya",
+       "from": 323,
+       "to": 335
+      },
+      {
+       "w": "mau",
+       "from": 335,
+       "to": 339
+      },
+      {
+       "w": "dia",
+       "from": 339,
+       "to": 344
+      },
+      {
+       "w": "ganti",
+       "from": 344,
+       "to": 354
+      },
+      {
+       "w": "jadi",
+       "from": 354,
+       "to": 359
+      },
+      {
+       "w": "namanya",
+       "from": 359,
+       "to": 370
+      },
+      {
+       "w": "sendiri.",
+       "from": 370,
+       "to": 377
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s03_eskalasi",
+   "from": 401,
+   "to": 1042,
+   "lines": [
+    {
+     "style": "tegas",
+     "voice": "dodi",
+     "text": "Coba pertama, dia mengetik secepat kilat. Yang terbuka malah pagar kandang kambing.",
+     "score": 1.0,
+     "file": "out/voice/dimas-genteng/s03_eskalasi_0.wav",
+     "wordsSec": [
+      [
+       "Coba",
+       0.0,
+       0.24
+      ],
+      [
+       "pertama,",
+       0.24,
+       0.64
+      ],
+      [
+       "dia",
+       1.0,
+       1.22
+      ],
+      [
+       "mengetik",
+       1.22,
+       1.64
+      ],
+      [
+       "secepat",
+       1.64,
+       2.04
+      ],
+      [
+       "kilat,",
+       2.04,
+       2.6
+      ],
+      [
+       "yang",
+       2.74,
+       2.8
+      ],
+      [
+       "terbuka",
+       2.8,
+       3.24
+      ],
+      [
+       "malah",
+       3.24,
+       3.54
+      ],
+      [
+       "pagar",
+       3.54,
+       3.84
+      ],
+      [
+       "kandang",
+       3.84,
+       4.14
+      ],
+      [
+       "kambing.",
+       4.14,
+       4.48
+      ]
+     ],
+     "from": 401,
+     "to": 540,
+     "words": [
+      {
+       "w": "Coba",
+       "from": 401,
+       "to": 408
+      },
+      {
+       "w": "pertama,",
+       "from": 408,
+       "to": 420
+      },
+      {
+       "w": "dia",
+       "from": 431,
+       "to": 438
+      },
+      {
+       "w": "mengetik",
+       "from": 438,
+       "to": 450
+      },
+      {
+       "w": "secepat",
+       "from": 450,
+       "to": 462
+      },
+      {
+       "w": "kilat,",
+       "from": 462,
+       "to": 479
+      },
+      {
+       "w": "yang",
+       "from": 483,
+       "to": 485
+      },
+      {
+       "w": "terbuka",
+       "from": 485,
+       "to": 498
+      },
+      {
+       "w": "malah",
+       "from": 498,
+       "to": 507
+      },
+      {
+       "w": "pagar",
+       "from": 507,
+       "to": 516
+      },
+      {
+       "w": "kandang",
+       "from": 516,
+       "to": 525
+      },
+      {
+       "w": "kambing.",
+       "from": 525,
+       "to": 536
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "dodi",
+     "text": "Coba kedua, dia bikin antena dari wajan. Lampu satu gang malah kedap-kedip.",
+     "score": 1.0,
+     "file": "out/voice/dimas-genteng/s03_eskalasi_1.wav",
+     "wordsSec": [
+      [
+       "Coba",
+       0.0,
+       0.22
+      ],
+      [
+       "kedua,",
+       0.22,
+       0.58
+      ],
+      [
+       "dia",
+       0.96,
+       1.28
+      ],
+      [
+       "bikin",
+       1.28,
+       1.62
+      ],
+      [
+       "antena",
+       1.62,
+       1.98
+      ],
+      [
+       "dari",
+       1.98,
+       2.14
+      ],
+      [
+       "wajan,",
+       2.14,
+       2.6
+      ],
+      [
+       "lampu",
+       2.94,
+       3.38
+      ],
+      [
+       "satu",
+       3.38,
+       3.56
+      ],
+      [
+       "gang",
+       3.56,
+       3.76
+      ],
+      [
+       "malah",
+       3.76,
+       4.04
+      ],
+      [
+       "kedap",
+       4.04,
+       4.26
+      ],
+      [
+       "kedip.",
+       4.26,
+       4.5
+      ]
+     ],
+     "from": 548,
+     "to": 687,
+     "words": [
+      {
+       "w": "Coba",
+       "from": 548,
+       "to": 555
+      },
+      {
+       "w": "kedua,",
+       "from": 555,
+       "to": 565
+      },
+      {
+       "w": "dia",
+       "from": 577,
+       "to": 586
+      },
+      {
+       "w": "bikin",
+       "from": 586,
+       "to": 597
+      },
+      {
+       "w": "antena",
+       "from": 597,
+       "to": 607
+      },
+      {
+       "w": "dari",
+       "from": 607,
+       "to": 612
+      },
+      {
+       "w": "wajan,",
+       "from": 612,
+       "to": 626
+      },
+      {
+       "w": "lampu",
+       "from": 636,
+       "to": 649
+      },
+      {
+       "w": "satu",
+       "from": 649,
+       "to": 655
+      },
+      {
+       "w": "gang",
+       "from": 655,
+       "to": 661
+      },
+      {
+       "w": "malah",
+       "from": 661,
+       "to": 669
+      },
+      {
+       "w": "kedap",
+       "from": 669,
+       "to": 676
+      },
+      {
+       "w": "kedip.",
+       "from": 676,
+       "to": 683
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Coba ketiga, dia teriak ke mikrofon: buka! Yang bunyi malah speaker pos ronda.",
+     "score": 1.0,
+     "file": "out/voice/dimas-genteng/s03_eskalasi_2.wav",
+     "wordsSec": [
+      [
+       "Coba",
+       0.0,
+       0.22
+      ],
+      [
+       "ketiga,",
+       0.22,
+       0.62
+      ],
+      [
+       "dia",
+       0.88,
+       1.0
+      ],
+      [
+       "teriak",
+       1.0,
+       1.4
+      ],
+      [
+       "ke",
+       1.4,
+       1.5
+      ],
+      [
+       "mikrofon,",
+       1.5,
+       1.98
+      ],
+      [
+       "buka",
+       2.26,
+       2.7
+      ],
+      [
+       "yang",
+       2.7,
+       3.34
+      ],
+      [
+       "bunyi",
+       3.34,
+       3.64
+      ],
+      [
+       "malah",
+       3.64,
+       3.9
+      ],
+      [
+       "speaker",
+       3.9,
+       4.16
+      ],
+      [
+       "pos",
+       4.16,
+       4.42
+      ],
+      [
+       "ronda.",
+       4.42,
+       4.74
+      ]
+     ],
+     "from": 695,
+     "to": 844,
+     "words": [
+      {
+       "w": "Coba",
+       "from": 695,
+       "to": 701
+      },
+      {
+       "w": "ketiga,",
+       "from": 701,
+       "to": 713
+      },
+      {
+       "w": "dia",
+       "from": 721,
+       "to": 725
+      },
+      {
+       "w": "teriak",
+       "from": 725,
+       "to": 737
+      },
+      {
+       "w": "ke",
+       "from": 737,
+       "to": 740
+      },
+      {
+       "w": "mikrofon,",
+       "from": 740,
+       "to": 754
+      },
+      {
+       "w": "buka",
+       "from": 763,
+       "to": 776
+      },
+      {
+       "w": "yang",
+       "from": 776,
+       "to": 795
+      },
+      {
+       "w": "bunyi",
+       "from": 795,
+       "to": 804
+      },
+      {
+       "w": "malah",
+       "from": 804,
+       "to": 812
+      },
+      {
+       "w": "speaker",
+       "from": 812,
+       "to": 820
+      },
+      {
+       "w": "pos",
+       "from": 820,
+       "to": 827
+      },
+      {
+       "w": "ronda.",
+       "from": 827,
+       "to": 837
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Coba keempat, dia pencet Enter sekuat tenaga. Pompa air nyala, Pak RT basah kuyup.",
+     "score": 1.0,
+     "file": "out/voice/dimas-genteng/s03_eskalasi_3.wav",
+     "wordsSec": [
+      [
+       "Coba",
+       0.0,
+       0.38
+      ],
+      [
+       "keempat,",
+       0.38,
+       1.08
+      ],
+      [
+       "dia",
+       1.22,
+       1.34
+      ],
+      [
+       "pencet",
+       1.34,
+       1.88
+      ],
+      [
+       "enter",
+       1.88,
+       2.2
+      ],
+      [
+       "sekuat",
+       2.2,
+       2.84
+      ],
+      [
+       "tenaga,",
+       2.84,
+       3.26
+      ],
+      [
+       "pompa",
+       3.54,
+       3.9
+      ],
+      [
+       "air",
+       3.9,
+       4.1
+      ],
+      [
+       "nyala",
+       4.1,
+       4.5
+      ],
+      [
+       "Pak",
+       4.5,
+       4.76
+      ],
+      [
+       "RT",
+       4.76,
+       4.96
+      ],
+      [
+       "Basah",
+       4.96,
+       5.44
+      ],
+      [
+       "Kuyup.",
+       5.44,
+       5.76
+      ]
+     ],
+     "from": 851,
+     "to": 1029,
+     "words": [
+      {
+       "w": "Coba",
+       "from": 851,
+       "to": 863
+      },
+      {
+       "w": "keempat,",
+       "from": 863,
+       "to": 884
+      },
+      {
+       "w": "dia",
+       "from": 888,
+       "to": 892
+      },
+      {
+       "w": "pencet",
+       "from": 892,
+       "to": 908
+      },
+      {
+       "w": "enter",
+       "from": 908,
+       "to": 917
+      },
+      {
+       "w": "sekuat",
+       "from": 917,
+       "to": 937
+      },
+      {
+       "w": "tenaga,",
+       "from": 937,
+       "to": 949
+      },
+      {
+       "w": "pompa",
+       "from": 958,
+       "to": 968
+      },
+      {
+       "w": "air",
+       "from": 968,
+       "to": 974
+      },
+      {
+       "w": "nyala",
+       "from": 974,
+       "to": 986
+      },
+      {
+       "w": "Pak",
+       "from": 986,
+       "to": 994
+      },
+      {
+       "w": "RT",
+       "from": 994,
+       "to": 1000
+      },
+      {
+       "w": "Basah",
+       "from": 1000,
+       "to": 1015
+      },
+      {
+       "w": "Kuyup.",
+       "from": 1015,
+       "to": 1024
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s05_klimaks",
+   "from": 1042,
+   "to": 1469,
+   "lines": [
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Dimas menyerah dan jalan ke pos ronda. Ternyata kata sandinya ditempel di papan itu sendiri.",
+     "score": 1.0,
+     "file": "out/voice/dimas-genteng/s05_klimaks_0.wav",
+     "wordsSec": [
+      [
+       "Dimas",
+       0.0,
+       0.44
+      ],
+      [
+       "menyerah",
+       0.44,
+       0.92
+      ],
+      [
+       "dan",
+       0.92,
+       1.06
+      ],
+      [
+       "jalan",
+       1.06,
+       1.46
+      ],
+      [
+       "ke",
+       1.46,
+       1.6
+      ],
+      [
+       "Pos",
+       1.6,
+       1.74
+      ],
+      [
+       "Ronda.",
+       1.74,
+       2.12
+      ],
+      [
+       "Ternyata",
+       2.5,
+       2.92
+      ],
+      [
+       "katasandinya",
+       2.92,
+       3.56
+      ],
+      [
+       "ditempel",
+       3.56,
+       4.14
+      ],
+      [
+       "di",
+       4.14,
+       4.28
+      ],
+      [
+       "papan",
+       4.28,
+       4.58
+      ],
+      [
+       "itu",
+       4.58,
+       4.72
+      ],
+      [
+       "sendiri.",
+       4.72,
+       5.0
+      ]
+     ],
+     "from": 1042,
+     "to": 1201,
+     "words": [
+      {
+       "w": "Dimas",
+       "from": 1042,
+       "to": 1056
+      },
+      {
+       "w": "menyerah",
+       "from": 1056,
+       "to": 1070
+      },
+      {
+       "w": "dan",
+       "from": 1070,
+       "to": 1074
+      },
+      {
+       "w": "jalan",
+       "from": 1074,
+       "to": 1086
+      },
+      {
+       "w": "ke",
+       "from": 1086,
+       "to": 1090
+      },
+      {
+       "w": "Pos",
+       "from": 1090,
+       "to": 1095
+      },
+      {
+       "w": "Ronda.",
+       "from": 1095,
+       "to": 1106
+      },
+      {
+       "w": "Ternyata",
+       "from": 1117,
+       "to": 1130
+      },
+      {
+       "w": "katasandinya",
+       "from": 1130,
+       "to": 1149
+      },
+      {
+       "w": "ditempel",
+       "from": 1149,
+       "to": 1167
+      },
+      {
+       "w": "di",
+       "from": 1167,
+       "to": 1171
+      },
+      {
+       "w": "papan",
+       "from": 1171,
+       "to": 1180
+      },
+      {
+       "w": "itu",
+       "from": 1180,
+       "to": 1184
+      },
+      {
+       "w": "sendiri.",
+       "from": 1184,
+       "to": 1192
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Dengan bangga dia mengetik: Dimas ganteng. Tapi jarinya salah pencet.",
+     "score": 1.0,
+     "file": "out/voice/dimas-genteng/s05_klimaks_1.wav",
+     "wordsSec": [
+      [
+       "Dengan",
+       0.0,
+       0.26
+      ],
+      [
+       "bangga",
+       0.26,
+       0.56
+      ],
+      [
+       "dia",
+       0.56,
+       0.68
+      ],
+      [
+       "mengetik,",
+       0.68,
+       1.24
+      ],
+      [
+       "dimas",
+       1.48,
+       1.86
+      ],
+      [
+       "ganteng,",
+       1.86,
+       2.38
+      ],
+      [
+       "tapi",
+       2.66,
+       3.02
+      ],
+      [
+       "jarinya",
+       3.02,
+       3.52
+      ],
+      [
+       "salah",
+       3.52,
+       3.7
+      ],
+      [
+       "pencet.",
+       3.7,
+       4.12
+      ]
+     ],
+     "from": 1209,
+     "to": 1337,
+     "words": [
+      {
+       "w": "Dengan",
+       "from": 1209,
+       "to": 1216
+      },
+      {
+       "w": "bangga",
+       "from": 1216,
+       "to": 1225
+      },
+      {
+       "w": "dia",
+       "from": 1225,
+       "to": 1229
+      },
+      {
+       "w": "mengetik,",
+       "from": 1229,
+       "to": 1246
+      },
+      {
+       "w": "dimas",
+       "from": 1253,
+       "to": 1264
+      },
+      {
+       "w": "ganteng,",
+       "from": 1264,
+       "to": 1280
+      },
+      {
+       "w": "tapi",
+       "from": 1288,
+       "to": 1299
+      },
+      {
+       "w": "jarinya",
+       "from": 1299,
+       "to": 1314
+      },
+      {
+       "w": "salah",
+       "from": 1314,
+       "to": 1320
+      },
+      {
+       "w": "pencet.",
+       "from": 1320,
+       "to": 1332
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Sejak hari itu, satu kampung memanggilnya... Dimas Genteng.",
+     "score": 1.0,
+     "file": "out/voice/dimas-genteng/s05_klimaks_2.wav",
+     "wordsSec": [
+      [
+       "Sejak",
+       0.0,
+       0.3
+      ],
+      [
+       "hari",
+       0.3,
+       0.52
+      ],
+      [
+       "itu,",
+       0.52,
+       0.84
+      ],
+      [
+       "satu",
+       1.02,
+       1.4
+      ],
+      [
+       "kampung",
+       1.4,
+       1.92
+      ],
+      [
+       "memanggilnya",
+       1.92,
+       2.6
+      ],
+      [
+       "Dimas",
+       2.6,
+       3.12
+      ],
+      [
+       "Genteng.",
+       3.12,
+       3.48
+      ]
+     ],
+     "from": 1345,
+     "to": 1455,
+     "words": [
+      {
+       "w": "Sejak",
+       "from": 1345,
+       "to": 1354
+      },
+      {
+       "w": "hari",
+       "from": 1354,
+       "to": 1360
+      },
+      {
+       "w": "itu,",
+       "from": 1360,
+       "to": 1370
+      },
+      {
+       "w": "satu",
+       "from": 1375,
+       "to": 1387
+      },
+      {
+       "w": "kampung",
+       "from": 1387,
+       "to": 1402
+      },
+      {
+       "w": "memanggilnya",
+       "from": 1402,
+       "to": 1423
+      },
+      {
+       "w": "Dimas",
+       "from": 1423,
+       "to": 1438
+      },
+      {
+       "w": "Genteng.",
+       "from": 1438,
+       "to": 1449
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
