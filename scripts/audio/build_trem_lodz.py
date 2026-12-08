@@ -47,18 +47,24 @@ for ln, d in zip(lines, DESIGN_LINE_START):
     prev_end = s + int(round(len(y) / E.SR * FPS))
 
 def selaras(ln):
-    """timing dari Whisper, ejaan dari naskah: gabung token '-xxx' ke kata sebelumnya, lalu pasangkan per indeks"""
-    ws = []
+    """Ejaan selalu dari naskah, timing dari Whisper: peta per huruf (huruf ke-i naskah ~ huruf ke-i hasil dengar),
+    jadi beda pemecahan kata ("mengutak atik", "dianggap") atau ejaan ("remote") tidak mengubah subtitle."""
+    import re
+    norm = lambda t: re.sub(r"[^a-z0-9]", "", t.lower())
+    times = []  # waktu per huruf hasil dengar
     for w, a, b in ln["wordsSec"]:
-        if ws and w.startswith("-"):
-            ws[-1] = [ws[-1][0] + w, ws[-1][1], b]
-        else:
-            ws.append([w, a, b])
+        n = max(1, len(norm(w)))
+        times += [a + (b - a) * (i + 0.5) / n for i in range(n)]
     naskah = ln["text"].replace("...", "… ").replace("Lodz", "Łódź").split()
-    if len(naskah) == len(ws):
-        return [[t, a, b] for t, (_, a, b) in zip(naskah, ws)]
-    print("  ! jumlah kata beda, pakai Whisper:", ln["text"], [w[0] for w in ws])
-    return ws
+    total = sum(len(norm(w.replace("Ł", "L").replace("ó", "o").replace("ź", "z"))) or 1 for w in naskah)
+    out, pos = [], 0
+    for w in naskah:
+        n = len(norm(w.replace("Ł", "L").replace("ó", "o").replace("ź", "z"))) or 1
+        i0 = int(pos / total * len(times))
+        i1 = max(i0, int((pos + n) / total * len(times)) - 1)
+        out.append([w, times[min(i0, len(times) - 1)] - 0.04, times[min(i1, len(times) - 1)] + 0.04])
+        pos += n
+    return out
 
 
 words = []
