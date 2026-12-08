@@ -3,7 +3,8 @@ import sys
 from colab_cli.common import state
 from colab_cli.auth import AuthProvider
 from colab_cli.state import SessionState
-state.auth_provider = AuthProvider.ADC
+import os
+state.auth_provider = AuthProvider(os.environ.get("COLAB_AUTH", "oauth2"))  # sama dengan default `colab --auth`
 name = sys.argv[1]
 asg = state.client.list_assignments()
 print("assignments:", [a.endpoint for a in asg])
