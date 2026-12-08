@@ -4,6 +4,8 @@
 >
 > Acuan lama (Kereta Pasir, Kotak Komputer, Sawah Tikus, Hacker Gagal) kini **arsip teknik**. Kodenya boleh dipakai ulang, tetapi gayanya tidak lagi menjadi patokan. Bila aturan lama bertentangan dengan dokumen ini atau `gaya-sinematik.md`, yang berlaku adalah aturan acuan tank.
 
+**Acuan implementasi (kode):** klip uji "Keset" [`src/videos/uji-acuan/`](../src/videos/uji-acuan/) → `exports/uji-gaya-acuan-30fps.mp4` (detail alam, linimasa ikut narasi, subtitle dari kata; lihat `gaya-sinematik.md` §9).
+
 Format: `1080×1920`, **`30 fps`**, Bahasa Indonesia, maksimal **50 dtk** (target 30–45 dtk; bagian cerita acuan ±28 dtk).
 
 ## Standar Inti PZClip (12 syarat, patokan QA sebelum render final)

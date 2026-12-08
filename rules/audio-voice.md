@@ -23,6 +23,10 @@ Cadangan bila butuh suara tambahan yang kontras:
 - **Verifikasi Whisper**: tiap kalimat di-generate beberapa take (standar 4 take di GPU T4); `faster-whisper` memilih take dengan skor kecocokan tertinggi dan menyimpan timestamp per kata ke `src/videos/<slug>/data/voice.json` dengan default **`FPS = 30`** (`VOX_FPS=30`; video 60 fps lama memakai `VOX_FPS=60`).
 - **Cache Klip**: potongan per kalimat disimpan di `out/voice/<slug>/<scene>_<idx>.wav`. Jika menambah kalimat di tengah, perhatikan indeks cache agar tidak tertimpa.
 
+## 2b. Narasi ↔ Adegan ↔ Subtitle (pola klip uji, 8 Des 2026)
+- Narasi dibuat per kalimat (`voice_vox.py`, Colab GPU), lalu `build_<slug>.py` menempatkan tiap kalimat tidak lebih awal dari frame desainnya dan tanpa tumpang tindih (jeda ≥ 4 frame), menulis `data/timing.json` berisi jangkar desain → video, kata per frame (ejaan naskah, timing Whisper), dan total frame. Contoh: `scripts/audio/build_uji_acuan.py`.
+- Mix: VO di tengah (puncak 0,85), musik terus dengan ducking ringan ±4 dB mengikuti amplop VO, SFX di waktu desain yang dipetakan lewat jangkar, `loudnorm -14` + limiter (puncak ≤ −1,4 dBFS).
+
 ## 3. SFX 3 Lapis, Stereo Spasial & Mastering (`scripts/audio/sfx_engine.py`)
 - Semua fungsi DSP (`lp`, `hp`, `bp`, `norm`, `put`, `put_sweep`, `bed_stereo`, `align_script`), SFX 3 lapis (`sfx_sub_drop`, `sfx_train_pass`, `sfx_sparks_screech`, `sfx_sand_pour`, `sfx_steam_wipe`), dan generator musik latar (`music_bed`) terpusat di `scripts/audio/sfx_engine.py`.
 - Setiap skrip mix video baru (`scripts/audio/build_<slug>.py`, wajib **`FPS = 30`** untuk video baru):
