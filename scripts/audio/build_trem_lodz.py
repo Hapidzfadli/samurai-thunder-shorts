@@ -118,37 +118,40 @@ E.put(out, kit("logam_berderit"), warp(34), 0.8, 0.2)
 E.put(out, kit("gedebuk"), warp(36), 0.85)
 E.put(out, kit("beton_runtuh"), warp(38), 0.55, 0.25)
 # kota normal: trem lewat, bel, langkah
-E.put(out, kit("kereta_lewat"), warp(120), 0.4, 0.3)
-E.put(out, kit("denting"), warp(150), 0.3, 0.4)
+E.put(out, kit("denting"), warp(150), 0.12, 0.5)  # bel trem jauh (di luar layar, pelan)
 # depo: gema, langkah mengendap
 E.bed(out, kit("ruang", dur=6.0), warp(250), warp(370), 0.25, fade=0.4)
-for k, d in enumerate(range(300, 368, 11)):
-    E.put(out, kit("langkah"), warp(d), 0.18, -0.2 if k % 2 else 0.2)
+import math
+for k in range(40):
+    d = 200 + (math.pi / 2 + k * math.pi) / 0.18  # telapak menapak (index.tsx: walk = (f - l3) * 0.18)
+    if 262 <= d < 368:
+        E.put(out, kit("langkah"), warp(d), 0.16, -0.15 if k % 2 else 0.15)
 # kamar: obeng & percikan kecil, kota mainan
-E.put(out, kit("baut_lepas"), warp(395), 0.35, 0.1)
-E.put(out, kit("sengat"), warp(430), 0.3, -0.1)
 E.put(out, kit("roda_putar", dur=2.0), warp(440), 0.12, 0.3)
 # klik remot + bip IR + wesel bergeser
-for klik in (590, 712):
-    E.put(out, kit("tik"), warp(klik - 3), 0.8, 0.1)
-    E.put(out, kit("bip"), warp(klik), 0.35, -0.1)
-    E.put(out, kit("logam_berderit"), warp(klik + 6), 0.45, -0.2)
+for klik in (574, 686):  # index.tsx KLIK1/KLIK2: jempol menekan tepat di kata "klik"
+    E.put(out, kit("tik"), warp(klik), 0.9, 0.1)
+    E.put(out, kit("bip"), warp(klik + 1), 0.3, -0.1)
+    E.put(out, kit("logam_berderit"), warp(klik + 5), 0.5, -0.2)  # lidah wesel bergeser
 # trem 2 salah belok: decit panjang
-E.put(out, kit("decit"), warp(642), 0.55, -0.2)
+E.put(out, kit("decit"), warp(634), 0.55, -0.2)
 E.bed(out, kit("roda_putar", dur=3.0), warp(610), warp(690), 0.35, fade=0.3, pan=-0.1)
 # trem 3 anjlok
-E.put(out, kit("denting"), warp(690), 0.3, 0.3)
+E.put(out, kit("denting"), warp(700), 0.3, 0.3)  # bel trem 3 mendekat
 E.put(out, kit("percikan_gesek"), warp(748), 0.75, -0.1)
 E.put(out, kit("sub_drop"), warp(752) - 0.03, 0.8)
 E.put(out, kit("gedebuk"), warp(754), 0.9)
 E.put(out, kit("kaca_pecah"), warp(757), 0.45, 0.2)
 E.put(out, kit("beton_runtuh"), warp(758), 0.6, -0.2)
 # whoosh kamera di tiap gerak cepat / pindah lokasi
-for d, pan in ((78, -0.3), (150, 0.3), (198, -0.3), (260, 0.2), (368, 0.3), (468, -0.2), (558, 0.25), (587, -0.25), (611, 0.3), (678, -0.3), (798, 0.3), (840, -0.2), (928, 0.25), (1028, -0.2), (1059, 0.3), (1108, -0.3)):
+for d, pan in ((78, -0.3), (148, 0.3), (198, -0.3), (368, 0.3), (468, -0.2), (558, 0.25), (576, -0.25), (611, 0.3), (678, -0.3), (696, 0.25), (798, 0.3), (928, 0.25), (1028, -0.2), (1059, 0.3), (1108, -0.3)):
     E.put(out, kit("swoosh"), warp(d), 0.38, pan)
-# polisi: lampu berkedip -> bip ritmis lembut
-for d in range(930, 1030, 15):
-    E.put(out, kit("bip"), warp(d), 0.12, 0.4)
+# polisi: sirene dua nada pelan (lampu biru-merah berkedip di layar)
+_t = np.arange(int(E.SR * (warp(1030) - warp(930)))) / E.SR
+_f = np.where((_t * 1.6) % 1 < 0.5, 660.0, 880.0)
+_sir = np.sin(2 * np.pi * np.cumsum(_f) / E.SR) * np.minimum(1, _t / 0.4) * np.minimum(1, (_t[-1] - _t) / 0.6)
+_sir = E.lp(np.tanh(_sir * 1.6).astype(np.float32), 2500)
+E.put(out, _sir.astype(np.float32), warp(930), 0.1, 0.4)
 E.put(out, kit("pop"), keset / FPS, 0.45)
 E.put(out, kit("gong"), keset / FPS + 0.3, 0.3)
 

@@ -26,7 +26,7 @@ const toDesign = makeToDesign(T);
 
 /* ---------------------------------------------------------------- babak (frame desain) */
 const B = { hook: 0, l2: 80, l3: 200, l4a: 370, l4b: 470, l5: 560, l6: 680, l7: 800, l8a: 930, l8b: 1030, l9: 1110, end: 1260 };
-const KLIK1 = 590, KLIK2 = 712;
+const KLIK1 = 574, KLIK2 = 686; // tepat di kata "klik" narasi (timing.json)
 const D1_DERAIL = 33, T3_DERAIL = 752;
 
 /* ---------------------------------------------------------------- pose trem */
@@ -36,7 +36,7 @@ const easeDist = (f: number, f0: number, v: number, dD: number, fD: number, rest
 const poseD1 = (f: number): Pose => { const d = f <= D1_DERAIL ? -7 + 0.3 * f : easeDist(f, 0, 0.3, 2.9, D1_DERAIL, 7); return anjlok(2, d, 3); };
 /** T2: salah belok di J1 lalu berhenti di tikungan */
 const poseT2 = (f: number): Pose => {
-  const fJ = 640;
+  const fJ = 632;
   if (f < fJ) return lurus(RS, J1.x + (fJ - f) * 0.25);
   const d = 24 * (1 - Math.exp(-((f - fJ) * 0.25) / 24));
   const p = cabang(1, d);
@@ -72,6 +72,35 @@ const texSelotip = () => canvasTex(256, 128, (c) => {
   c.fillStyle = "#e6dcb8"; c.fillRect(0, 0, 256, 128);
   c.fillStyle = "#c8302a"; c.font = `800 52px ${fontFamily}, sans-serif`; c.textAlign = "center"; c.textBaseline = "middle"; c.save(); c.translate(128, 66); c.rotate(-0.06); c.fillText("BUKAN TV", 0, 0); c.restore();
 });
+
+/* ---- remot 3D di genggaman (shot makro): sarung tangan + jempol menekan tombol merah + LED IR */
+const M_SARUNG = new THREE.MeshStandardMaterial({ color: "#5a3018", roughness: 0.8 });
+const M_TINTA = new THREE.MeshBasicMaterial({ color: "#14100c", side: THREE.BackSide });
+const RemotTangan: React.FC<{ f: number; klik: number }> = ({ f, klik }) => {
+  const d = f - klik;
+  const tekan = d < -6 ? 0 : d < 0 ? smooth((d + 6) / 6) : 1 - smooth(d / 5); // turun 6 f, tahan, naik
+  const led = d >= 0 && d < 10 ? 1 : 0;
+  const H = tanganBocah();
+  const kedut = d >= 0 && d < 4 ? 0.01 : 0; // remot sedikit tersentak saat diklik
+  return (
+    <group position={[H[0], H[1] - kedut, H[2]]} rotation={[0, ARAH_WESEL, 0]}>
+      <group rotation={[-0.18, 0, 0]}>
+        <Glb path={K_LODZ + "remot.glb"} position={[0, -0.012, 0]} />
+        {/* genggaman */}
+        <mesh material={M_SARUNG} position={[0, -0.005, -0.045]} scale={[0.05, 0.042, 0.07]}><sphereGeometry args={[1, 20, 14]} /></mesh>
+        <mesh material={M_TINTA} position={[0, -0.005, -0.045]} scale={[0.054, 0.046, 0.074]}><sphereGeometry args={[1, 20, 14]} /></mesh>
+        {/* jempol */}
+        <group position={[0, 0.03 - tekan * 0.011, 0.025]} rotation={[Math.PI / 2 - 0.25 + tekan * 0.2, 0, 0]}>
+          <mesh material={M_SARUNG} position={[0, 0.02, 0]}><capsuleGeometry args={[0.012, 0.035, 6, 12]} /></mesh>
+          <mesh material={M_TINTA} position={[0, 0.02, 0]} scale={1.12}><capsuleGeometry args={[0.012, 0.035, 6, 12]} /></mesh>
+        </group>
+        {/* LED IR berkedip */}
+        <mesh position={[0, 0.001, 0.112]}><sphereGeometry args={[0.0065, 12, 8]} /><meshBasicMaterial color={led ? "#ff3a2a" : "#5a1a14"} toneMapped={false} /></mesh>
+        {led > 0 && <pointLight position={[0, 0.02, 0.14]} color="#ff4030" intensity={0.6} distance={0.6} />}
+      </group>
+    </group>
+  );
+};
 
 /* ---------------------------------------------------------------- efek: percikan api, puing batu, sinar remot */
 const SPARK_GEO = new THREE.BoxGeometry(1, 1, 1);
@@ -131,14 +160,26 @@ const SinarIR: React.FC<{ from: Vec3; to: Vec3; a: number }> = ({ from, to, a })
   const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), Bv.clone().sub(A).normalize());
   return (
     <group position={mid} quaternion={q}>
-      <mesh><cylinderGeometry args={[0.02, 0.09, len, 12, 1, true]} /><meshBasicMaterial color="#ff4030" transparent opacity={0.55 * a} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} /></mesh>
-      <mesh><cylinderGeometry args={[0.006, 0.02, len, 8, 1, true]} /><meshBasicMaterial color="#ffd0c8" transparent opacity={0.9 * a} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} /></mesh>
+      <mesh><cylinderGeometry args={[0.14, 0.008, len, 12, 1, true]} /><meshBasicMaterial color="#ff4030" transparent opacity={0.55 * a} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} /></mesh>
+      <mesh><cylinderGeometry args={[0.025, 0.003, len, 8, 1, true]} /><meshBasicMaterial color="#ffd0c8" transparent opacity={0.9 * a} blending={THREE.AdditiveBlending} depthWrite={false} toneMapped={false} /></mesh>
     </group>
   );
 };
 
 /* ---------------------------------------------------------------- kamera: shot per babak [frame, pos xyz, look xyz, fov, roll] */
 const KX = KAMAR_X;
+/* ---- posisi bocah & remot di trotoar (dipakai kamera insert) */
+const POS_BOCAH: Vec3 = [5.0, 0.12, -8.4];
+const ARAH_WESEL = Math.atan2(-3.4 - 5.0, -2.3 - -8.4);
+const tanganBocah = (): Vec3 => [POS_BOCAH[0] + Math.sin(ARAH_WESEL) * 0.42, 1.05, POS_BOCAH[2] + Math.cos(ARAH_WESEL) * 0.42];
+/** kamera makro di samping tangan: remot di depan, rel & wesel kabur di latar */
+const insertRemot = (f0: number, f1: number): number[][] => {
+  const H = tanganBocah(), dx = Math.sin(ARAH_WESEL), dz = Math.cos(ARAH_WESEL), px = dz, pz = -dx;
+  // sudut pandang dari bahu si bocah: remot & jempol di depan bawah, rel + wesel di latar (kartu bocah disembunyikan)
+  const cam = (k: number) => [H[0] - dx * (0.36 - k * 0.04) + px * 0.07, H[1] + 0.2, H[2] - dz * (0.36 - k * 0.04) + pz * 0.07];
+  const look = [H[0] + dx * 1.6, H[1] - 0.42, H[2] + dz * 1.6];
+  return [[f0, ...cam(0), ...look, 44, 0], [f1, ...cam(1), ...look, 42, 0]];
+};
 const SHOTS: { from: number; keys: number[][] }[] = [
   { from: B.hook, keys: [[0, -28.5, 2.0, 5.8, -46, 1.2, 1.4, 36, -9], [D1_DERAIL, -29.5, 2.2, 6.6, -42, 1.0, 2.4, 36, -3], [80, -27.5, 4.0, 8.6, -39, 0.8, 3.4, 36, 0]] },
   { from: B.l2, keys: [[80, 7.6, 1.35, -5.4, 10, 1.15, -8.6, 28, 0], [150, 7.1, 2.1, -3.9, 10, 1.2, -8.6, 30, 0]] },
@@ -146,10 +187,11 @@ const SHOTS: { from: number; keys: number[][] }[] = [
   { from: B.l3, keys: [[200, -62, 9, 3, -100, 2.5, 0, 38, -11], [290, -112, 3, 1.6, -136, 2, -1, 36, -6], [330, -128, 1.8, 1.2, -134, 1.2, -1.5, 34, -2], [370, -137, 1.35, -0.4, -132, 0.9, -2, 32, 0]] },
   { from: B.l4a, keys: [[370, KX + 1.5, 1.45, 3.0, KX, 0.95, 0.4, 34, 0], [470, KX + 0.75, 1.75, 2.1, KX + 0.1, 0.85, 0.35, 36, 0]] },
   { from: B.l4b, keys: [[470, 11.5, 1.4, -5.2, 5.1, 1.0, -8.4, 30, 0], [560, 8.6, 1.3, -6.0, 4.9, 1.0, -8.3, 30, 0]] },
-  { from: B.l5, keys: [[560, 3.6, 1.3, -6.9, 4.7, 1.05, -8.2, 30, 0], [588, 3.75, 1.25, -7.1, 4.7, 1.05, -8.2, 28, 0]] },
-  { from: 589, keys: [[589, -6.5, 0.8, 1.7, -1.2, 0.2, -1.3, 32, 0], [612, -6.9, 0.95, 2.1, -0.8, 0.4, -1.2, 32, 0]] },
+  { from: B.l5, keys: insertRemot(B.l5, 578) }, // close-up: jempol menekan remot (klik 1)
+  { from: 578, keys: [[578, -6.5, 0.8, 1.7, -1.2, 0.2, -1.3, 32, 0], [612, -6.9, 0.95, 2.1, -0.8, 0.4, -1.2, 32, 0]] }, // wesel bergeser, trem 2 datang
   { from: 613, keys: [[613, -18, 4.5, -12, -6, 1, -3, 36, 8], [650, -18.5, 4.2, -12.5, -8, 1, -4, 36, 5], [680, -19, 4.0, -13, -12, 1, -8, 36, 3]] },
-  { from: B.l6, keys: [[680, -25, 2.0, -5.5, 5, 1.2, -1, 34, -9], [T3_DERAIL, -24, 2.4, -6.5, -5, 1.0, -1.5, 34, -4], [800, -25, 3.6, -8, -7, 1.0, -1.8, 36, 0]] },
+  { from: B.l6, keys: insertRemot(B.l6, 698) }, // close-up: klik 2
+  { from: 698, keys: [[698, -15, 4.2, 7.0, -1, 0.6, -2.2, 42, 0], [738, -19, 3.6, 4.6, -3, 0.8, -2, 40, 0], [T3_DERAIL, -21, 3.2, 3.6, -5, 0.8, -1.8, 40, 0], [800, -22.5, 3.4, 3.2, -7, 0.8, -2, 40, 0]] }, // wesel + trem 3 melompat dari rel
   { from: B.l7, keys: [[800, -8, 28, 2, -12, 0, -4, 40, 10], [930, -2, 56, 8, -16, 0, -4, 46, 3]] },
   { from: B.l8a, keys: [[930, 9.6, 1.4, -5.6, 6, 1.15, -8.5, 30, 0], [1030, 8.7, 1.35, -6.3, 6, 1.15, -8.5, 28, 0]] },
   { from: B.l8b, keys: [[1030, -4, 18, 4, -8, 0, -2, 40, 6], [1060, -6, 46, 2, -8, 0, -2, 40, 0]] },
@@ -165,7 +207,7 @@ const camAt = (f: number) => {
 /** guncangan hanya saat benturan (anjlok) */
 const shakeAt = (f: number): Vec3 => {
   let x = 0, y = 0;
-  for (const [t0, amp] of [[D1_DERAIL, 0.14], [T3_DERAIL, 0.16], [KLIK1 + 26, 0.03]] as const) {
+  for (const [t0, amp] of [[D1_DERAIL, 0.14], [T3_DERAIL, 0.16], [KLIK1 + 8, 0.02], [KLIK2 + 8, 0.02]] as const) {
     const d = f - t0;
     if (d < 0 || d > 14) continue;
     const e = amp * Math.exp(-d / 3.4);
@@ -186,9 +228,6 @@ const PENUMPANG: { s: Soldier; p: Vec3; r: number }[] = [
   { s: { body: "#e8a628", outfit: { style: "kaos", accent: "#c8362a", pants: "#2e3a5a" }, hat: "rambut", hatColor: "#2a1a10", expr: "kaget" }, p: [-5.2, 0.12, -8.8], r: 0.8 },
   { s: { body: "#4a5a6a", outfit: { style: "seragam", accent: "#d8b860", pants: "#2a3038" }, hat: "helm", hatColor: "#c8b070", expr: "datar" }, p: [-10.6, 0.12, -8.4], r: -0.4 },
 ];
-const POS_BOCAH: Vec3 = [5.0, 0.12, -8.4];
-const ARAH_WESEL = Math.atan2(-3.4 - 5.0, -2.3 - -8.4);
-const tanganBocah = (): Vec3 => [POS_BOCAH[0] + Math.sin(ARAH_WESEL) * 0.42, 1.05, POS_BOCAH[2] + Math.cos(ARAH_WESEL) * 0.42];
 
 /* ---------------------------------------------------------------- mood per babak */
 const MOOD = (f: number) => {
@@ -219,11 +258,11 @@ const Adegan: React.FC<{ f: number; fv: number; hide?: string }> = ({ f, fv, hid
   const mood = MOOD(f);
   const selotip = useMemo(texSelotip, []);
   const inRoom = (f >= B.l4a && f < B.l4b) || (f > 1060 && f < B.l9);
-  const blade1 = f < KLIK1 ? 0 : smooth((f - KLIK1) / 6);
+  const blade1 = f < KLIK1 + 4 ? 0 : f < KLIK2 + 4 ? smooth((f - KLIK1 - 4) / 6) : 1 - smooth((f - KLIK2 - 4) / 6);
   const blade2 = f < B.l2 ? 1 : f >= B.l7 ? 1 : 0;
   const blink = (k: number) => (Math.floor(f) + k * 37) % 97 > 92;
   const talking = (i0: number, i1: number) => T.words.some((w, i) => i >= i0 && i <= i1 && fv >= w.from && fv < w.to);
-  const ir = (f >= KLIK1 - 4 && f < KLIK1 + 14 ? 1 : 0) + (f >= KLIK2 - 4 && f < KLIK2 + 14 ? 1 : 0);
+  const ir = (f >= KLIK1 && f < KLIK1 + 10 ? 1 : 0) + (f >= KLIK2 && f < KLIK2 + 10 ? 1 : 0);
   const pointing = (f >= B.l4b + 50 && f < B.l7) ? smooth((f - B.l4b - 50) / 8) : 0;
   return (
     <>
@@ -291,8 +330,9 @@ const Adegan: React.FC<{ f: number; fv: number; hide?: string }> = ({ f, fv, hid
       )}
       {f >= B.l4b && f < B.l8a && !hide.includes("bocah") && (
         <>
-          <Kapsul s={{ ...BOCAH, expr: f >= B.l6 ? "senang" : "sombong", blink: blink(4), wave: pointing, remot: pointing > 0.3 } as Soldier & { remot?: boolean }} position={POS_BOCAH} rotY={ARAH_WESEL} />
-          <SinarIR from={tanganBocah()} to={[-3.4, 0.3, -2.3]} a={Math.min(1, ir)} />
+          {!((f >= B.l5 && f < 578) || (f >= B.l6 && f < 698)) && <Kapsul s={{ ...BOCAH, expr: f >= B.l6 ? "senang" : "sombong", blink: blink(4), wave: pointing, remot: pointing > 0.3 } as Soldier & { remot?: boolean }} position={POS_BOCAH} rotY={ARAH_WESEL} />}
+          <SinarIR from={[tanganBocah()[0] + Math.sin(ARAH_WESEL) * 0.13, tanganBocah()[1] - 0.02, tanganBocah()[2] + Math.cos(ARAH_WESEL) * 0.13]} to={[-3.4, 0.3, -2.3]} a={Math.min(1, ir)} />
+          {((f >= B.l5 && f < 578) || (f >= B.l6 && f < 698)) && <RemotTangan f={f} klik={f < B.l6 ? KLIK1 : KLIK2} />}
         </>
       )}
       {f >= B.l8a && f < B.l8b && (

@@ -443,10 +443,17 @@ export const Kapsul: React.FC<{ s: Soldier & { remot?: boolean }; position: Vec3
       </mesh>
       {TOPI_3D && <group position={[0, (796 - bobPx.current) * PX, 0]}><Topi3D s={s} /></group>}
       {!s.half && (
-        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.012, 0.02]}>
-          <circleGeometry args={[0.34, 24]} />
-          <meshBasicMaterial color="#2a1c10" transparent opacity={0.3} depthWrite={false} />
-        </mesh>
+        <>
+          {/* bayangan kontak tepat di bawah telapak (sedikit di belakang bidang kartu) agar kaki menapak */}
+          <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.012, -0.05]} scale={[1.25, 0.6, 1]}>
+            <circleGeometry args={[0.3, 28]} />
+            <meshBasicMaterial color="#2a1c10" transparent opacity={0.32} depthWrite={false} />
+          </mesh>
+          <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.014, -0.02]} scale={[1.6, 0.45, 1]}>
+            <circleGeometry args={[0.12, 20]} />
+            <meshBasicMaterial color="#1a1008" transparent opacity={0.45} depthWrite={false} />
+          </mesh>
+        </>
       )}
     </group>
   );
