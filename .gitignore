@@ -25,3 +25,7 @@ voices/yt_*.wav
 # Rahasia: jangan pernah di-commit (API key BlenderKit dibaca dari env/berkas di luar repo)
 .blendkit_key
 *.key
+
+# Suara pribadi user (klon, repo publik): jangan di-commit
+voices/id_prompts/pribadi_*
+out/voice/pribadi_*
