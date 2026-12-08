@@ -114,7 +114,7 @@ def blob(name, r, loc, scale=(1, 1, 1), sub=3, amt=0.12, seed=0, flat=0.0):
 
 # ---------------------------------------------------------------- material lukis
 def mat_lukis(name, base, wear="#ffffff", dirt="#3b2a1a", rough=0.85, metal=0.0,
-              noise=0.12, wear_amt=0.35, dirt_h=0.35, scale=2.5):
+              noise=0.12, wear_amt=0.35, dirt_h=0.35, scale=2.5, edge=0.03):
     """Albedo bergaya lukis: warna rata + noise besar + aus tepi + kotoran bawah + gelap celah."""
     m = bpy.data.materials.new(name)
     m.use_nodes = True
@@ -141,11 +141,32 @@ def mat_lukis(name, base, wear="#ffffff", dirt="#3b2a1a", rough=0.85, metal=0.0,
     c0.inputs["A"].default_value = hexrgb(base)
     l.new(var.outputs["Result"], c0.inputs["B"])
     # aus di tepi (pointiness)
+    # tepi = beda normal Bevel-shader vs normal asli (tidak butuh mesh rapat seperti pointiness), diberi noise
     geo = n.new("ShaderNodeNewGeometry")
+    bvn = n.new("ShaderNodeBevel")
+    bvn.samples = 8
+    bvn.inputs["Radius"].default_value = edge
+    dot = n.new("ShaderNodeVectorMath")
+    dot.operation = "DOT_PRODUCT"
+    l.new(bvn.outputs["Normal"], dot.inputs[0])
+    l.new(geo.outputs["Normal"], dot.inputs[1])
+    en = n.new("ShaderNodeMath")
+    en.operation = "SUBTRACT"
+    l.new(dot.outputs["Value"], en.inputs[0])
+    nz2 = n.new("ShaderNodeTexNoise")
+    nz2.inputs["Scale"].default_value = scale * 6
+    l.new(tc.outputs["Object"], nz2.inputs["Vector"])
+    nm2 = n.new("ShaderNodeMath")
+    nm2.operation = "MULTIPLY"
+    nm2.inputs[1].default_value = 0.012
+    l.new(nz2.outputs["Fac"], nm2.inputs[0])
+    l.new(nm2.outputs["Value"], en.inputs[1])
     cr = n.new("ShaderNodeValToRGB")
-    cr.color_ramp.elements[0].position = 0.52
-    cr.color_ramp.elements[1].position = 0.60
-    l.new(geo.outputs["Pointiness"], cr.inputs["Fac"])
+    cr.color_ramp.elements[0].position = 0.975
+    cr.color_ramp.elements[0].color = (1, 1, 1, 1)
+    cr.color_ramp.elements[1].position = 0.992
+    cr.color_ramp.elements[1].color = (0, 0, 0, 1)
+    l.new(en.outputs["Value"], cr.inputs["Fac"])
     wf = n.new("ShaderNodeMath")
     wf.operation = "MULTIPLY"
     wf.inputs[1].default_value = wear_amt
@@ -170,7 +191,7 @@ def mat_lukis(name, base, wear="#ffffff", dirt="#3b2a1a", rough=0.85, metal=0.0,
     dr = n.new("ShaderNodeMapRange")
     dr.inputs["From Min"].default_value = dirt_h + 0.05
     dr.inputs["From Max"].default_value = 0.05
-    dr.inputs["To Max"].default_value = 0.55
+    dr.inputs["To Max"].default_value = 0.7
     l.new(dz.outputs["Value"], dr.inputs["Value"])
     c2 = n.new("ShaderNodeMix")
     c2.data_type = "RGBA"
