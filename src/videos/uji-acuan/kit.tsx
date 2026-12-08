@@ -114,7 +114,7 @@ export const Glb: React.FC<{ path: string; position?: Vec3; rotation?: Vec3; sca
 };
 
 /* ---------------------------------------------------------------- tokoh 2.5D (lihat tokoh.tsx) */
-export { Kapsul } from "./tokoh";
+export { Kapsul } from "./tokoh2d";
 export type { Soldier, Outfit, Expr } from "./tokoh";
 
 /* ---------------------------------------------------------------- partikel lumpur & debu */

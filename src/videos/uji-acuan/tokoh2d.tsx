@@ -1,0 +1,268 @@
+/* ================================================================== */
+/* Tokoh 2.5D gaya acuan = ILUSTRASI 2D (kartu) di dunia 3D, digambar  */
+/* ulang tiap frame di kanvas: kepala lingkaran putih bergradasi halus,*/
+/* garis tinta tebal, mata besar/titik + alis tebal, badan rompi kotak  */
+/* membulat bergradasi tepi, kerah V, ritsleting, saku; lengan & kaki  */
+/* GARIS hitam (siku/lutut bisa menekuk), sarung tangan berjari +      */
+/* manset, sepatu bot bersol gelap & tali silang. Kartu selalu         */
+/* menghadap kamera (sumbu Y), mata melirik ke arah hadap tokoh.        */
+/* Desain tokoh milik PZClip (bukan maskot kanal mana pun).            */
+/* ================================================================== */
+import React, { useMemo, useRef } from "react";
+import { useThree } from "@react-three/fiber";
+import * as THREE from "three";
+import type { Vec3 } from "../../engine/types";
+import type { Expr, Outfit, Soldier } from "./tokoh";
+
+export type { Expr, Outfit, Soldier };
+const INK = "#15100c";
+const CW = 768, CH = 1024; // ukuran kanvas kartu (lebar agar lengan terentang tidak terpotong)
+const PX = 1.62 / 960; // meter per piksel (tokoh ±960 px = 1,62 m)
+const shade = (c: string, k: number) => "#" + new THREE.Color(c).multiplyScalar(k).getHexString();
+const mix = (a: string, b: string, k: number) => "#" + new THREE.Color(a).lerp(new THREE.Color(b), k).getHexString();
+
+type Pose = { armL: number; armR: number; elbowL: number; elbowR: number; legL: number; legR: number; bob: number; look: number };
+
+function rr(c: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
+  c.beginPath(); c.roundRect(x, y, w, h, r);
+}
+function ink(c: CanvasRenderingContext2D, w = 9) { c.strokeStyle = INK; c.lineWidth = w; c.lineJoin = "round"; c.lineCap = "round"; c.stroke(); }
+
+/* ---------------------------------------------------------------- bagian */
+function sepatu(c: CanvasRenderingContext2D, x: number, y: number, col: string, dir: number) {
+  // badan sepatu bot (ujung condong ke arah hadap), sol gelap, tali silang putih
+  c.save(); c.translate(x, y); c.scale(1.3, 1.3);
+  c.beginPath();
+  c.moveTo(-30, -78); c.lineTo(26, -78); c.lineTo(30, -26);
+  c.quadraticCurveTo(30 + dir * 26, -24, 34 + dir * 20, -6); c.lineTo(-34 + dir * 6, -6); c.quadraticCurveTo(-36, -30, -30, -78); c.closePath();
+  const g = c.createLinearGradient(-30, 0, 30, 0); g.addColorStop(0, shade(col, 1.12)); g.addColorStop(1, shade(col, 0.82));
+  c.fillStyle = g; c.fill(); ink(c, 8);
+  rr(c, -38 + dir * 4, -10, 76 + Math.abs(dir) * 18, 16, 7); c.fillStyle = shade(col, 0.45); c.fill(); ink(c, 7);
+  c.strokeStyle = "#f4ecd8"; c.lineWidth = 5; c.lineCap = "round";
+  for (let k = 0; k < 3; k++) { const yy = -68 + k * 17; c.beginPath(); c.moveTo(-12, yy); c.lineTo(12, yy + 12); c.moveTo(12, yy); c.lineTo(-12, yy + 12); c.stroke(); }
+  c.restore();
+}
+function tangan(c: CanvasRenderingContext2D, x: number, y: number, ang: number, col: string, mirror: number, hold?: "mug" | "remot") {
+  c.save(); c.translate(x, y); c.rotate(ang); c.scale(1.35, 1.35);
+  // manset
+  rr(c, -24, -12, 48, 22, 8); c.fillStyle = shade(col, 0.8); c.fill(); ink(c, 7);
+  // telapak + jari (mitten berjari, jempol menyamping)
+  c.beginPath(); c.ellipse(0, 26, 27, 30, 0, 0, Math.PI * 2);
+  const g = c.createRadialGradient(-6, 18, 4, 0, 26, 32); g.addColorStop(0, shade(col, 1.15)); g.addColorStop(1, shade(col, 0.85));
+  c.fillStyle = g; c.fill(); ink(c, 7);
+  c.beginPath(); c.ellipse(mirror * 26, 16, 10, 15, mirror * 0.6, 0, Math.PI * 2); c.fillStyle = shade(col, 1.05); c.fill(); ink(c, 6);
+  c.strokeStyle = INK; c.lineWidth = 4; for (const fx of [-9, 2, 12]) { c.beginPath(); c.moveTo(fx * mirror, 40); c.lineTo(fx * mirror, 52); c.stroke(); }
+  if (hold === "mug") { rr(c, -22, 30, 40, 44, 6); c.fillStyle = "#efe9dc"; c.fill(); ink(c, 6); c.beginPath(); c.arc(22, 52, 11, -1.3, 1.3); ink(c, 5); }
+  if (hold === "remot") { rr(c, -14, 30, 28, 70, 8); c.fillStyle = "#2e2e34"; c.fill(); ink(c, 6); c.fillStyle = "#e0403a"; c.beginPath(); c.arc(0, 46, 6, 0, 7); c.fill(); c.fillStyle = "#9a9aa0"; for (let r = 0; r < 3; r++) for (let q = 0; q < 2; q++) { c.beginPath(); c.arc(-6 + q * 12, 62 + r * 11, 3.2, 0, 7); c.fill(); } }
+  c.restore();
+}
+/** anggota badan = garis tinta tebal dengan sendi (siku/lutut) */
+function garisSendi(c: CanvasRenderingContext2D, x0: number, y0: number, len: number, ang: number, bend: number, w = 13) {
+  const a1 = ang, a2 = ang + bend;
+  const x1 = x0 + Math.sin(a1) * len * 0.5, y1 = y0 + Math.cos(a1) * len * 0.5;
+  const x2 = x1 + Math.sin(a2) * len * 0.5, y2 = y1 + Math.cos(a2) * len * 0.5;
+  c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.lineTo(x2, y2);
+  c.strokeStyle = INK; c.lineWidth = w; c.lineCap = "round"; c.lineJoin = "round"; c.stroke();
+  return { x: x2, y: y2, a: a2 };
+}
+
+/* ---------------------------------------------------------------- wajah */
+function wajah(c: CanvasRenderingContext2D, cx: number, cy: number, e: Expr, mouth: number, blink: boolean, look: number) {
+  const lx = look * 12;
+  c.lineCap = "round"; c.lineJoin = "round";
+  // alis tebal
+  const brow = (x: number, y: number, a: number) => { c.save(); c.translate(x, y); c.rotate(a); rr(c, -26, -8, 52, 15, 7); c.fillStyle = INK; c.fill(); c.restore(); };
+  const ay = e === "kaget" ? -12 : 0;
+  brow(cx - 48 + lx, cy - 52 + ay, e === "sombong" ? 0.2 : e === "kaget" ? -0.15 : e === "senang" ? -0.05 : 0.06);
+  brow(cx + 48 + lx, cy - 52 + ay - (e === "sombong" ? 8 : 0), e === "sombong" ? -0.28 : e === "kaget" ? 0.15 : e === "senang" ? 0.05 : -0.06);
+  // mata
+  for (const sx of [-1, 1]) {
+    const ex = cx + sx * 44 + lx, ey = cy - 8;
+    if (blink || e === "senang") { c.beginPath(); c.arc(ex, ey + 10, 20, Math.PI * 1.12, Math.PI * 1.88); c.strokeStyle = INK; c.lineWidth = 11; c.stroke(); continue; }
+    if (e === "kaget") { // mata bulat besar berbingkai + pupil kecil
+      c.beginPath(); c.ellipse(ex, ey, 26, 29, 0, 0, Math.PI * 2); c.fillStyle = "#ffffff"; c.fill(); c.strokeStyle = INK; c.lineWidth = 8; c.stroke();
+      c.beginPath(); c.arc(ex + lx * 0.4, ey + 2, 8, 0, 7); c.fillStyle = INK; c.fill(); continue;
+    }
+    c.beginPath(); c.ellipse(ex, ey, 15, 18, 0, 0, Math.PI * 2); c.fillStyle = INK; c.fill();
+    c.beginPath(); c.arc(ex + 5, ey - 6, 5, 0, 7); c.fillStyle = "#ffffff"; c.fill();
+    if (e === "sombong") { c.fillStyle = "#fbf9f4"; c.fillRect(ex - 22, ey - 26, 44, 20); c.beginPath(); c.moveTo(ex - 22, ey - 5); c.lineTo(ex + 22, ey - 8); c.strokeStyle = INK; c.lineWidth = 9; c.stroke(); }
+  }
+  // mulut
+  const my = cy + 62;
+  const open = Math.max(mouth, e === "senang" ? 0.6 : e === "kaget" ? 0.5 : 0);
+  if (open > 0.15) {
+    c.beginPath();
+    if (e === "kaget") c.ellipse(cx + lx, my, 16, 12 + open * 16, 0, 0, Math.PI * 2);
+    else { const w = 36; c.moveTo(cx - w + lx, my - 8); c.quadraticCurveTo(cx + lx, my - 2, cx + w + lx, my - 10); c.quadraticCurveTo(cx + w * 0.6 + lx, my + 10 + open * 30, cx + lx, my + 10 + open * 30); c.quadraticCurveTo(cx - w * 0.7 + lx, my + 10 + open * 30, cx - w + lx, my - 8); }
+    c.closePath(); c.fillStyle = "#3c120c"; c.fill();
+    c.save(); c.clip(); c.fillStyle = "#ffffff"; c.fillRect(cx - 34 + lx, my - 16, 68, 12); c.fillStyle = "#e86a62"; c.beginPath(); c.ellipse(cx + 4 + lx, my + 14 + open * 30, 20, 12, 0, 0, 7); c.fill(); c.restore();
+    c.strokeStyle = INK; c.lineWidth = 9; c.stroke();
+  } else if (e === "sombong") { c.beginPath(); c.moveTo(cx - 26 + lx, my + 2); c.quadraticCurveTo(cx + 8 + lx, my + 12, cx + 30 + lx, my - 12); c.strokeStyle = INK; c.lineWidth = 10; c.stroke(); }
+  else { c.beginPath(); c.moveTo(cx - 20 + lx, my); c.quadraticCurveTo(cx + lx, my + 5, cx + 20 + lx, my - 1); c.strokeStyle = INK; c.lineWidth = 10; c.stroke(); }
+}
+
+/* ---------------------------------------------------------------- topi */
+function topi(c: CanvasRenderingContext2D, cx: number, cy: number, r: number, s: Soldier) {
+  const hc = s.hatColor;
+  if (s.hat === "kupluk") {
+    const col = hc ?? "#c8463a";
+    c.beginPath(); c.moveTo(cx - r * 1.02, cy - r * 0.18); c.bezierCurveTo(cx - r * 1.05, cy - r * 1.35, cx + r * 1.05, cy - r * 1.35, cx + r * 1.02, cy - r * 0.18); c.closePath();
+    const g = c.createLinearGradient(cx - r, 0, cx + r, 0); g.addColorStop(0, shade(col, 1.1)); g.addColorStop(1, shade(col, 0.78)); c.fillStyle = g; c.fill(); ink(c, 9);
+    c.strokeStyle = shade(col, 0.7); c.lineWidth = 4; for (let k = -3; k <= 3; k++) { c.beginPath(); c.moveTo(cx + k * r * 0.24, cy - r * 0.32); c.lineTo(cx + k * r * 0.2, cy - r * 0.95 + Math.abs(k) * 10); c.stroke(); }
+    rr(c, cx - r * 1.08, cy - r * 0.38, r * 2.16, r * 0.34, 16); c.fillStyle = shade(col, 0.85); c.fill(); ink(c, 9);
+    c.strokeStyle = shade(col, 0.6); c.lineWidth = 4; for (let k = -6; k <= 6; k++) { c.beginPath(); c.moveTo(cx + k * r * 0.155, cy - r * 0.34); c.lineTo(cx + k * r * 0.155, cy - r * 0.08); c.stroke(); }
+    c.beginPath(); c.arc(cx, cy - r * 1.22, r * 0.2, 0, 7); c.fillStyle = "#f4ecd8"; c.fill(); ink(c, 8);
+  } else if (s.hat === "polisi") {
+    const col = hc ?? "#22283a";
+    c.beginPath(); c.moveTo(cx - r * 0.92, cy - r * 0.42); c.lineTo(cx - r * 1.18, cy - r * 0.98); c.quadraticCurveTo(cx, cy - r * 1.3, cx + r * 1.18, cy - r * 0.98); c.lineTo(cx + r * 0.92, cy - r * 0.42); c.closePath();
+    c.fillStyle = col; c.fill(); ink(c, 9);
+    rr(c, cx - r * 0.96, cy - r * 0.5, r * 1.92, r * 0.24, 8); c.fillStyle = shade(col, 0.7); c.fill(); ink(c, 8);
+    c.fillStyle = "#d8b860"; c.fillRect(cx - r * 0.9, cy - r * 0.44, r * 1.8, 6);
+    c.beginPath(); c.moveTo(cx - r * 0.85, cy - r * 0.28); c.quadraticCurveTo(cx, cy - r * 0.02, cx + r * 0.85, cy - r * 0.28); c.lineTo(cx + r * 0.7, cy - r * 0.36); c.lineTo(cx - r * 0.7, cy - r * 0.36); c.closePath(); c.fillStyle = "#101216"; c.fill(); ink(c, 7);
+    c.beginPath(); c.moveTo(cx, cy - r * 0.98); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, rr2 = i % 2 ? 9 : 20; c.lineTo(cx + Math.cos(a) * rr2, cy - r * 0.78 + Math.sin(a) * rr2); } c.closePath(); c.fillStyle = "#e8c860"; c.fill(); ink(c, 4);
+  } else if (s.hat === "rambut") {
+    const col = hc ?? "#4a3020";
+    c.beginPath(); c.moveTo(cx - r * 1.03, cy - r * 0.1); c.bezierCurveTo(cx - r * 1.1, cy - r * 1.25, cx + r * 1.1, cy - r * 1.25, cx + r * 1.03, cy - r * 0.1);
+    c.lineTo(cx + r * 0.7, cy - r * 0.42); c.lineTo(cx + r * 0.35, cy - r * 0.3); c.lineTo(cx, cy - r * 0.46); c.lineTo(cx - r * 0.4, cy - r * 0.32); c.lineTo(cx - r * 0.75, cy - r * 0.45); c.closePath();
+    c.fillStyle = col; c.fill(); ink(c, 9);
+  } else if (s.hat === "beret") {
+    const col = hc ?? "#2a2b26";
+    c.beginPath(); c.ellipse(cx + r * 0.12, cy - r * 0.72, r * 1.05, r * 0.42, -0.18, 0, Math.PI * 2); c.fillStyle = col; c.fill(); ink(c, 9);
+  } else if (s.hat === "helm") {
+    const col = hc ?? "#556142";
+    c.beginPath(); c.moveTo(cx - r * 1.2, cy - r * 0.3); c.bezierCurveTo(cx - r * 1.05, cy - r * 1.3, cx + r * 1.05, cy - r * 1.3, cx + r * 1.2, cy - r * 0.3); c.closePath(); c.fillStyle = col; c.fill(); ink(c, 9);
+  }
+}
+
+/* ---------------------------------------------------------------- badan & pakaian */
+function badan(c: CanvasRenderingContext2D, cx: number, top: number, w: number, h: number, base: string, o: Outfit) {
+  const style = o.style ?? "polos", acc = o.accent ?? shade(base, 0.6), shirt = o.shirt ?? "#efe6d2";
+  if (o.ransel) { rr(c, cx - w * 0.62, top + 30, w * 1.24, h * 0.72, 30); c.fillStyle = o.ransel; c.fill(); ink(c, 9); }
+  // badan: kotak tegak membulat, sedikit melebar ke bawah
+  c.beginPath();
+  c.moveTo(cx - w * 0.42, top); c.lineTo(cx + w * 0.42, top);
+  c.quadraticCurveTo(cx + w * 0.5, top, cx + w * 0.5, top + 26);
+  c.lineTo(cx + w * 0.54, top + h - 36); c.quadraticCurveTo(cx + w * 0.54, top + h, cx + w * 0.4, top + h);
+  c.lineTo(cx - w * 0.4, top + h); c.quadraticCurveTo(cx - w * 0.54, top + h, cx - w * 0.54, top + h - 36);
+  c.lineTo(cx - w * 0.5, top + 26); c.quadraticCurveTo(cx - w * 0.5, top, cx - w * 0.42, top); c.closePath();
+  const g = c.createLinearGradient(cx - w * 0.55, 0, cx + w * 0.55, 0);
+  g.addColorStop(0, shade(base, 0.78)); g.addColorStop(0.28, shade(base, 1.08)); g.addColorStop(0.65, base); g.addColorStop(1, shade(base, 0.66));
+  c.fillStyle = g; c.fill();
+  c.save(); c.clip();
+  const vg = c.createLinearGradient(0, top, 0, top + h); vg.addColorStop(0, "rgba(255,255,255,0.10)"); vg.addColorStop(1, "rgba(0,0,0,0.18)"); c.fillStyle = vg; c.fillRect(cx - w, top, w * 2, h);
+  const L = (x0: number, y0: number, x1: number, y1: number, lw = 6) => { c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.strokeStyle = INK; c.lineWidth = lw; c.lineCap = "round"; c.stroke(); };
+  if (style === "jaket" || style === "polos") {
+    c.beginPath(); c.moveTo(cx - 38, top - 4); c.lineTo(cx, top + 70); c.lineTo(cx + 38, top - 4); c.closePath(); c.fillStyle = shirt; c.fill(); ink(c, 7);
+    if (style === "jaket") { L(cx, top + 70, cx, top + h, 6); c.strokeStyle = acc; c.lineWidth = 3; c.beginPath(); c.moveTo(cx + 5, top + 76); c.lineTo(cx + 5, top + h); c.stroke(); }
+    for (const sx of [-1, 1]) { L(cx + sx * w * 0.2, top + h * 0.62, cx + sx * w * 0.36, top + h * 0.56, 6); }
+    c.fillStyle = acc; c.fillRect(cx - w, top + h - 24, w * 2, 24); L(cx - w, top + h - 24, cx + w, top + h - 24, 6);
+  } else if (style === "seragam") {
+    L(cx, top, cx, top + h, 6);
+    for (let k = 0; k < 4; k++) { c.beginPath(); c.arc(cx + 12, top + 40 + k * 38, 7, 0, 7); c.fillStyle = "#e0c060"; c.fill(); ink(c, 3); }
+    for (const sx of [-1, 1]) { rr(c, cx + sx * w * 0.24 - 26, top + 40, 52, 44, 6); c.fillStyle = shade(base, 0.85); c.fill(); ink(c, 5); L(cx + sx * w * 0.24 - 26, top + 52, cx + sx * w * 0.24 + 26, top + 52, 4); }
+    c.beginPath(); c.moveTo(cx - 30, top - 2); c.lineTo(cx, top + 34); c.lineTo(cx + 30, top - 2); c.closePath(); c.fillStyle = shirt; c.fill(); ink(c, 6);
+    rr(c, cx - 9, top + 8, 18, 56, 5); c.fillStyle = acc; c.fill(); ink(c, 4);
+    c.fillStyle = "#2a2420"; c.fillRect(cx - w, top + h * 0.7, w * 2, 22); L(cx - w, top + h * 0.7, cx + w, top + h * 0.7, 5); L(cx - w, top + h * 0.7 + 22, cx + w, top + h * 0.7 + 22, 5);
+    rr(c, cx - 18, top + h * 0.7 - 3, 36, 28, 4); c.fillStyle = "#d8b860"; c.fill(); ink(c, 4);
+  } else if (style === "kemeja") {
+    c.beginPath(); c.moveTo(cx - 40, top - 4); c.lineTo(cx, top + 46); c.lineTo(cx + 40, top - 4); c.closePath(); c.fillStyle = shirt; c.fill(); ink(c, 7);
+    L(cx, top + 46, cx, top + h, 5);
+    for (let k = 0; k < 4; k++) { c.beginPath(); c.arc(cx + 11, top + 66 + k * 34, 6, 0, 7); c.fillStyle = "#f2ead8"; c.fill(); ink(c, 3); }
+    rr(c, cx - w * 0.36, top + 56, 44, 38, 5); ink(c, 5);
+  } else if (style === "kaos") {
+    for (let y = top + 34; y < top + h; y += 46) { c.fillStyle = acc; c.fillRect(cx - w, y, w * 2, 18); }
+    c.beginPath(); c.ellipse(cx, top, 40, 22, 0, 0, Math.PI); c.fillStyle = shade(base, 0.9); c.fill(); ink(c, 7);
+  }
+  if (o.ransel) for (const sx of [-1, 1]) { rr(c, cx + sx * w * 0.3 - 9, top, 18, h * 0.7, 6); c.fillStyle = shade(o.ransel, 0.8); c.fill(); ink(c, 5); }
+  c.restore();
+  // ulang garis luar badan
+  c.beginPath();
+  c.moveTo(cx - w * 0.42, top); c.lineTo(cx + w * 0.42, top); c.quadraticCurveTo(cx + w * 0.5, top, cx + w * 0.5, top + 26);
+  c.lineTo(cx + w * 0.54, top + h - 36); c.quadraticCurveTo(cx + w * 0.54, top + h, cx + w * 0.4, top + h);
+  c.lineTo(cx - w * 0.4, top + h); c.quadraticCurveTo(cx - w * 0.54, top + h, cx - w * 0.54, top + h - 36);
+  c.lineTo(cx - w * 0.5, top + 26); c.quadraticCurveTo(cx - w * 0.5, top, cx - w * 0.42, top); c.closePath(); ink(c, 10);
+}
+function syal(c: CanvasRenderingContext2D, cx: number, y: number, col: string, col2: string, sway: number) {
+  const knit = (x: number, yy: number, w: number, h: number, rot: number) => {
+    c.save(); c.translate(x, yy); c.rotate(rot);
+    rr(c, -w / 2, 0, w, h, 14); c.save(); c.clip();
+    for (let k = 0; k < h; k += 26) { c.fillStyle = (k / 26) % 2 ? col2 : col; c.fillRect(-w, k, w * 2, 26); }
+    c.strokeStyle = "rgba(0,0,0,0.25)"; c.lineWidth = 3; for (let k = 6; k < h; k += 9) { c.beginPath(); c.moveTo(-w, k); c.lineTo(w, k + 4); c.stroke(); }
+    c.restore(); rr(c, -w / 2, 0, w, h, 14); ink(c, 8);
+    c.strokeStyle = INK; c.lineWidth = 4; for (let k = -w / 2 + 8; k < w / 2; k += 10) { c.beginPath(); c.moveTo(k, h); c.lineTo(k, h + 12); c.stroke(); } // rumbai
+    c.restore();
+  };
+  knit(cx - 30, y + 10, 46, 150, 0.08 + sway * 0.1);
+  knit(cx + 18, y + 18, 42, 104, -0.16 - sway * 0.08);
+  rr(c, cx - 92, y - 22, 184, 48, 24); c.save(); c.clip(); for (let k = -92; k < 92; k += 26) { c.fillStyle = ((k + 92) / 26) % 2 ? col2 : col; c.fillRect(cx + k, y - 22, 26, 48); } c.restore(); rr(c, cx - 92, y - 22, 184, 48, 24); ink(c, 9);
+}
+
+/* ---------------------------------------------------------------- gambar tokoh utuh */
+export function gambarTokoh(c: CanvasRenderingContext2D, s: Soldier, p: Pose) {
+  c.clearRect(0, 0, CW, CH);
+  const o = s.outfit ?? {};
+  const cx = CW / 2, ground = CH - 20 + p.bob;
+  const hip = ground - 380, top = hip - 270, headCy = top - 96, R = 142;
+  const glove = o.gloves ?? "#8a5632", boot = o.shoes ?? "#7a4a2a";
+  const dir = Math.sign(p.look) || 0;
+  // kaki: garis + lutut, sepatu bot
+  if (!s.half) for (const [sx, a] of [[-1, p.legL], [1, p.legR]] as const) {
+    const end = garisSendi(c, cx + sx * 40, hip - 10, 300, a, -a * 0.6, 14);
+    sepatu(c, end.x, end.y + 8, boot, dir);
+  }
+  // lengan belakang badan tidak ada; lengan digambar setelah badan agar di depan
+  badan(c, cx, top, 230, 280, s.body, o);
+  if (o.syal) syal(c, cx, top + 4, o.syal, o.accent ?? "#f2ead8", p.armL * 0.5);
+  const shoulder = top + 50;
+  const holdR = s.mug ? "mug" : (s as Soldier & { remot?: boolean }).remot ? "remot" : undefined;
+  const lA = garisSendi(c, cx - 104, shoulder, 250, -0.35 + p.armL, p.elbowL, 13);
+  tangan(c, lA.x, lA.y, -lA.a, glove, 1);
+  const rA = garisSendi(c, cx + 104, shoulder, 250, 0.35 + p.armR, p.elbowR, 13);
+  tangan(c, rA.x, rA.y, -rA.a, glove, -1, holdR);
+  // kepala: lingkaran putih bergradasi halus + garis tinta
+  c.beginPath(); c.arc(cx, headCy, R, 0, Math.PI * 2);
+  const hg = c.createRadialGradient(cx - R * 0.35, headCy - R * 0.4, R * 0.2, cx, headCy, R * 1.05);
+  hg.addColorStop(0, "#ffffff"); hg.addColorStop(0.7, o.skin ?? "#f8f6f0"); hg.addColorStop(1, shade(o.skin ?? "#f8f6f0", 0.82));
+  c.fillStyle = hg; c.fill(); ink(c, 11);
+  wajah(c, cx, headCy + 22, s.expr, s.mouth ?? 0, !!s.blink, p.look);
+  topi(c, cx, headCy, R, s);
+}
+
+/* ---------------------------------------------------------------- komponen kartu */
+export const Kapsul: React.FC<{ s: Soldier & { remot?: boolean }; position: Vec3; rotY?: number; bob?: number; tint?: string }> = ({ s, position, rotY = 0, bob = 0, tint = "#ffffff" }) => {
+  const camera = useThree((st) => st.camera);
+  const { cv, tex, mat, depth } = useMemo(() => {
+    const cv = document.createElement("canvas"); cv.width = CW; cv.height = CH;
+    const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+    const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.35, side: THREE.DoubleSide, toneMapped: false });
+    const depth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5 });
+    return { cv, tex, mat, depth };
+  }, []);
+  const key = useRef("");
+  // arah hadap relatif kamera -> lirikan mata
+  const toCam = Math.atan2(camera.position.x - position[0], camera.position.z - position[2]);
+  let rel = rotY - toCam; rel = Math.atan2(Math.sin(rel), Math.cos(rel));
+  const look = Math.max(-1, Math.min(1, Math.sin(rel) * 1.4));
+  const w = s.walk ?? -1, sw = w >= 0 ? Math.sin(w) * 0.42 : 0, arm = s.wave ?? 0;
+  const pose: Pose = {
+    legL: sw, legR: -sw, armL: -sw * 0.6 - 0.02, armR: sw * 0.6 + arm * 1.9,
+    elbowL: 0.25, elbowR: s.mug ? 1.1 : -0.25 - arm * 0.3, bob: w >= 0 ? -Math.abs(Math.cos(w)) * 8 : 0, look,
+  };
+  const k = JSON.stringify([s, pose.legL.toFixed(2), pose.armR.toFixed(2), pose.armL.toFixed(2), pose.look.toFixed(2), pose.bob.toFixed(1)]);
+  if (k !== key.current) { key.current = k; gambarTokoh(cv.getContext("2d")!, s, pose); tex.needsUpdate = true; }
+  mat.color.set(tint);
+  const H = CH * PX, Wd = CW * PX, sc = s.scale ?? 1;
+  return (
+    <group position={[position[0], position[1] + bob, position[2]]} rotation={[0, toCam, 0]} scale={sc}>
+      <mesh material={mat} customDepthMaterial={depth} position={[0, H / 2 - 20 * PX, 0]} castShadow>
+        <planeGeometry args={[Wd, H]} />
+      </mesh>
+      {!s.half && (
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.012, 0.02]}>
+          <circleGeometry args={[0.34, 24]} />
+          <meshBasicMaterial color="#2a1c10" transparent opacity={0.3} depthWrite={false} />
+        </mesh>
+      )}
+    </group>
+  );
+};
