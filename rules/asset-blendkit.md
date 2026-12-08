@@ -46,7 +46,7 @@ Urutkan hasil pencarian `asset_type:<tipe> is_free:true <kata kunci>` menurut **
 - Kamera & lampu bawaan aset dihapus; pencahayaan selalu dari adegan (`rules/visual-style.md`).
 - **Metalness dibatasi ≤ 0,45**: gaya ilustrasi tanpa IBL kuat membuat `metalness 1` tampil hitam di Three.js.
 - **Kaca `KHR_materials_transmission` diganti alpha blend (α 0,35)**: transmission tanpa pass khusus membuat bodi mobil tampil hitam. Ekstensi `volume` ikut dibuang.
-- **Maks 60 material per model** (draw call 60 fps). Mobil "baked" dengan 120+ material ditolak otomatis.
+- **Maks 60 material per model** (jumlah draw call). Mobil "baked" dengan 120+ material ditolak otomatis.
 - **Decimate multi-pass** (maks 5 putaran); bila segitiga masih > 1,6× batas, aset ditolak otomatis dan kandidat berikutnya diambil.
 - **Skala asli dipertahankan** bila ukuran terpanjang masuk rentang wajar kategori (mobil 3,2–6,5 m; bangunan 5–40 m; lokomotif 7–26 m). Di luar rentang dinormalkan ke ukuran nominal, tetapi bila butuh skala di luar 0,12–8× aset **ditolak** (biasanya salah kategori atau skala rusak, mis. kardus 0,5 m sebagai "bangunan").
 

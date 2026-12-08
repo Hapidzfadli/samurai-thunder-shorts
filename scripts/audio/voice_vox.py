@@ -27,7 +27,7 @@ import numpy as np
 import torch
 
 ROOT = Path(__file__).resolve().parents[2]
-FPS = int(os.environ.get("VOX_FPS", "60"))
+FPS = int(os.environ.get("VOX_FPS", "30"))
 STEPS = int(os.environ.get("VOX_STEPS", "20"))
 WORK = ROOT / "out" / "voice"
 WORK.mkdir(parents=True, exist_ok=True)
@@ -39,6 +39,7 @@ STYLE = {
     "tegang": "tense, dramatic, suspenseful",
     "tegas": "commanding, firm, loud",
     "bisik": "whispering, sly, quiet",
+    "halus": "soft-spoken, calm, gentle, smooth, warm intimate storyteller, relaxed pace, soft consonants",
 }
 _NUM = r"\b(?:ke)?(se|satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|sepuluh|sebelas|seratus|seribu|setengah|koma|belas|puluh|ratus|ribu|juta|nol)\b"
 
@@ -58,6 +59,8 @@ class Voice:
         torch.set_num_threads(min(4, os.cpu_count() or 2))
         self.cast = {}
         for k, v in CAST["voices"].items():
+            if not (ROOT / v["file"]).exists():  # suara pribadi tidak ada di repo publik: lewati bila berkasnya tak ada
+                continue
             self.cast[k] = WORK / f"cast_{k}.wav"
             subprocess.run(
                 ["ffmpeg", "-y", "-v", "error", "-i", str(ROOT / v["file"]), "-ar", "24000", "-ac", "1", str(self.cast[k])],
