@@ -17,8 +17,8 @@ const SPH = new THREE.SphereGeometry(1, 10, 8);
 const tmp = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
 
 /* ---------------------------------------------------------------- semburan air */
-const M_AIR = new THREE.MeshStandardMaterial({ color: "#cfeeff", roughness: 0.04, metalness: 0.1, transparent: true, opacity: 0.78, emissive: "#3a6a8a", emissiveIntensity: 0.25 });
-export const AirSembur: React.FC<{ f: number; t0: number; t1: number; from: Vec3; vel: Vec3; lantai?: number; n?: number; seed?: number }> = ({ f, t0, t1, from, vel, lantai = 0.08, n = 260, seed = 3 }) => {
+const M_AIR = new THREE.MeshStandardMaterial({ color: "#bfe6ff", roughness: 0.03, metalness: 0.15, transparent: true, opacity: 0.6, emissive: "#3a6a8a", emissiveIntensity: 0.3 });
+export const AirSembur: React.FC<{ f: number; t0: number; t1: number; from: Vec3; vel: Vec3; lantai?: number; n?: number; seed?: number }> = ({ f, t0, t1, from, vel, lantai = 0.08, n = 420, seed = 3 }) => {
   const ref = useRef<THREE.InstancedMesh>(null);
   const L = 1.35; // umur partikel (dtk)
   useLayoutEffect(() => {
@@ -36,14 +36,32 @@ export const AirSembur: React.FC<{ f: number; t0: number; t1: number; from: Vec3
       const p = new THREE.Vector3(from[0] + vx * age, y, from[2] + vz * age);
       const v = new THREE.Vector3(vx, vy - 9.8 * age, vz);
       q.setFromUnitVectors(up, v.clone().normalize());
-      const r = ok ? (landed ? 0.0 : 0.05 + rnd(seed + i * 7.1) * 0.06) : 0;
-      tmp.compose(p, q, new THREE.Vector3(r, r * (1.5 + Math.min(3, v.length() * 0.35)), r));
+      const r = ok ? (landed ? 0.0 : 0.018 + rnd(seed + i * 7.1) * 0.025) : 0;
+      tmp.compose(p, q, new THREE.Vector3(r, r * (1.5 + Math.min(2.5, v.length() * 0.3)), r));
       im.setMatrixAt(i, tmp);
     }
     im.instanceMatrix.needsUpdate = true;
   });
-  return <instancedMesh ref={ref} args={[SPH, M_AIR, n]} frustumCulled={false} castShadow />;
+  // inti aliran: tabung parabola meruncing, bergoyang sedikit (air utuh di dekat pipa, pecah jadi butir di ujung)
+  const now = (f - t0) / FPS, aktif = now >= 0 && f <= t1;
+  const tube = useMemo(() => {
+    const pts: THREE.Vector3[] = [];
+    for (let i = 0; i <= 24; i++) { const a = (i / 24) * 1.05; pts.push(new THREE.Vector3(from[0] + vel[0] * a, Math.max(lantai, from[1] + vel[1] * a - 4.9 * a * a), from[2] + vel[2] * a)); }
+    const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, 0.16, 10, false);
+    const pos = g.attributes.position, n0 = pos.count;
+    for (let i = 0; i < n0; i++) { const seg = Math.floor(i / 11) / 48; const v = new THREE.Vector3().fromBufferAttribute(pos, i); const c = new THREE.CatmullRomCurve3(pts).getPointAt(Math.min(1, seg)); v.sub(c).multiplyScalar(1 - seg * 0.6).add(c); pos.setXYZ(i, v.x, v.y, v.z); }
+    return g;
+  }, [from, vel, lantai]);
+  const tumbuh = Math.min(1, Math.max(0, now / 0.5));
+  tube.setDrawRange(0, Math.floor((tube.index!.count * tumbuh) / 6) * 6);
+  return (
+    <group>
+      <instancedMesh ref={ref} args={[SPH, M_AIR, n]} frustumCulled={false} castShadow />
+      {aktif && <mesh geometry={tube} material={M_ALIRAN} position={[Math.sin(f * 0.9) * 0.02, 0, 0]} castShadow />}
+    </group>
+  );
 };
+const M_ALIRAN = new THREE.MeshStandardMaterial({ color: "#9fd4f0", roughness: 0.02, metalness: 0.2, transparent: true, opacity: 0.5, emissive: "#2a5a80", emissiveIntensity: 0.2, depthWrite: false });
 
 /* ---------------------------------------------------------------- percik cairan (air / lumpur) */
 export const Percik: React.FC<{ f: number; t0: number; at: Vec3; n?: number; power?: number; seed?: number; warna?: string; dur?: number }> = ({ f, t0, at, n = 90, power = 4, seed = 7, warna = "#cfeeff", dur = 1.6 }) => {

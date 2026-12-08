@@ -236,7 +236,7 @@ const texPoster = (judul: string, sub: string, bg: string, fg: string) => canvas
   c.fillStyle = bg; c.fillRect(0, 0, 256, 360); c.fillStyle = fg; c.font = `800 46px ${fontFamily}, sans-serif`; c.textAlign = "center"; c.fillText(judul, 128, 90);
   c.font = `800 20px ${fontFamily}, sans-serif`; c.fillText(sub, 128, 130); c.beginPath(); c.arc(128, 240, 70, 0, 7); c.strokeStyle = fg; c.lineWidth = 10; c.stroke(); c.font = `800 60px monospace`; c.fillText("</>", 128, 262);
 });
-export const Kamar: React.FC<{ f: number; layarMerah?: number; asapKeyboard?: number; getarMeja?: number }> = ({ f, layarMerah = 0, getarMeja = 0 }) => {
+export const Kamar: React.FC<{ f: number; layarMerah?: number; asapKeyboard?: number; getarMeja?: number; kursi?: boolean }> = ({ f, layarMerah = 0, getarMeja = 0, kursi = true }) => {
   const k = POS.kamar;
   const lantai = useMemo(() => { const t = texLantaiKayu(); t.repeat.set(3, 3); return t; }, []);
   const ganti = Math.floor(f / 20) % 4;
@@ -271,7 +271,7 @@ export const Kamar: React.FC<{ f: number; layarMerah?: number; asapKeyboard?: nu
         <pointLight position={[0, 1.2, 0.3]} color="#58d8ff" intensity={layarMerah > 0 ? 0 : 3} distance={3.5} decay={1.6} />
         <pointLight position={[0, 1.2, 0.3]} color="#ff2a2a" intensity={layarMerah * 5} distance={3.5} decay={1.6} />
       </group>
-      <Glb path={A("kursi_gaming")} position={[xc, k.y0, zMeja + 0.95]} rotation={[0, Math.PI + 0.25, 0]} />
+      {kursi && <Glb path={A("kursi_gaming")} position={[xc, k.y0, zMeja + 0.95]} rotation={[0, Math.PI + 0.25, 0]} />}
       {/* strip LED ungu di plafon + poster + kasur + rak + router */}
       {[[k.x0 + 0.05, (k.z0 + k.z1) / 2, Math.PI / 2, k.z1 - k.z0], [k.x1 - 0.05, (k.z0 + k.z1) / 2, -Math.PI / 2, k.z1 - k.z0]].map(([x, z, r, L], i) => (
         <mesh key={i} position={[x as number, k.y1 - 0.08, z as number]} rotation={[0, r as number, 0]}><boxGeometry args={[L as number, 0.03, 0.03]} /><meshBasicMaterial color={`hsl(${270 + Math.sin(f * 0.05) * 30},90%,65%)`} toneMapped={false} /></mesh>
@@ -354,7 +354,7 @@ export const Kampung: React.FC<{ f: number; gerbang: number; lampu: (k: number) 
       <PagarTembok x0={-29} x1={-11} z={-3.0} warna="#e8d6b0" celah={[-25.6, -16.1, -13.2]} />
       <PagarTembok x0={-3} x1={13} z={-3.0} warna="#7fb8ae" celah={[-1.4, 7.2]} />
       <PagarTembok x0={-28} x1={4} z={3.0} warna="#e8a8a0" celah={[-22.6, -9.5, -7.6, 1.6]} />
-      <PagarTembok x0={6} x1={28} z={3.0} warna="#f2dca8" celah={[10.5, 14.5, 22.5]} />
+      <PagarTembok x0={6} x1={28} z={3.0} warna="#f2dca8" celah={[10.5, 13.4, 14.9, 16.4, 22.5]} />
       {/* tiang listrik + kabel; tiang lampu + lampu hias */}
       {TIANG_LISTRIK.map((p, i) => <Glb key={i} path={A("tiang_listrik")} position={p} />)}
       {kabelListrik.map((pts, i) => <Kabel key={i} pts={pts} />)}
