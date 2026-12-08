@@ -157,6 +157,7 @@ export const Inked: React.FC<{ geo: THREE.BufferGeometry; mat: THREE.Material; k
   </group>
 );
 export const GEO = {
+  dot: new THREE.SphereGeometry(1, 12, 8),
   body: new THREE.CapsuleGeometry(0.22, 0.36, 8, 20),
   head: new THREE.SphereGeometry(0.25, 28, 20),
   limb: new THREE.CylinderGeometry(0.03, 0.03, 1, 10),
@@ -169,7 +170,7 @@ export const GEO = {
 export const matCache = new Map<string, THREE.MeshStandardMaterial>();
 export const toonMat = (c: string, r = 0.75) => { const k = c + r; if (!matCache.has(k)) matCache.set(k, new THREE.MeshStandardMaterial({ color: c, roughness: r })); return matCache.get(k)!; };
 
-export type Soldier = { body: string; hat: "beret" | "helm"; expr: Expr; mouth?: number; blink?: boolean; walk?: number; wave?: number; mug?: boolean; half?: boolean };
+export type Soldier = { body: string; hat: "beret" | "helm" | "kupluk" | "polisi" | "rambut" | "none"; hatColor?: string; scale?: number; expr: Expr; mouth?: number; blink?: boolean; walk?: number; wave?: number; mug?: boolean; half?: boolean };
 export const Kapsul: React.FC<{ s: Soldier; position: Vec3; rotY?: number; bob?: number }> = ({ s, position, rotY = 0, bob = 0 }) => {
   const w = s.walk ?? -1; // fase jalan (radian) atau -1 = berdiri
   const sw = w >= 0 ? Math.sin(w) * 0.55 : 0;
@@ -179,7 +180,7 @@ export const Kapsul: React.FC<{ s: Soldier; position: Vec3; rotY?: number; bob?:
   const limb = toonMat("#3d3a2c");
   const arm = s.wave ?? 0;
   return (
-    <group position={[position[0], position[1] + lift + bob, position[2]]} rotation={[0, rotY, 0]}>
+    <group position={[position[0], position[1] + lift + bob, position[2]]} rotation={[0, rotY, 0]} scale={s.scale ?? 1}>
       {!s.half && (
         <>
           <Inked geo={GEO.limb} mat={limb} k={1.5} ky={1.03} position={[-0.09, 0.2, 0]} rotation={[sw, 0, 0]} scale={[1, 0.42, 1]} />
@@ -196,14 +197,28 @@ export const Kapsul: React.FC<{ s: Soldier; position: Vec3; rotY?: number; bob?:
         <group position={[0, 0.58, 0]}>
           <Inked geo={GEO.head} mat={toonMat("#fbf7ee", 0.6)} k={1.05} />
           <mesh geometry={GEO.face} material={face} position={[0, 0.0, 0.252]} />
-          {s.hat === "beret" ? (
-            <Inked geo={GEO.beret} mat={toonMat("#2a2b26")} k={1.07} position={[0.04, 0.2, -0.02]} rotation={[0.1, 0, -0.25]} scale={[1.35, 0.38, 1.3]} />
-          ) : (
+          {s.hat === "beret" && <Inked geo={GEO.beret} mat={toonMat(s.hatColor ?? "#2a2b26")} k={1.07} position={[0.04, 0.2, -0.02]} rotation={[0.1, 0, -0.25]} scale={[1.35, 0.38, 1.3]} />}
+          {s.hat === "helm" && (
             <>
-              <Inked geo={GEO.helm} mat={toonMat("#556142", 0.6)} k={1.05} position={[0, 0.08, 0]} />
-              <Inked geo={GEO.brim} mat={toonMat("#556142", 0.6)} k={1.05} position={[0, 0.09, 0]} />
+              <Inked geo={GEO.helm} mat={toonMat(s.hatColor ?? "#556142", 0.6)} k={1.05} position={[0, 0.08, 0]} />
+              <Inked geo={GEO.brim} mat={toonMat(s.hatColor ?? "#556142", 0.6)} k={1.05} position={[0, 0.09, 0]} />
             </>
           )}
+          {s.hat === "kupluk" && (
+            <>
+              <Inked geo={GEO.helm} mat={toonMat(s.hatColor ?? "#c8463a", 0.9)} k={1.05} position={[0, 0.06, -0.01]} scale={[0.98, 1.15, 0.98]} />
+              <Inked geo={GEO.dot} mat={toonMat("#f2ead8", 0.9)} k={1.1} position={[0, 0.39, -0.02]} scale={[0.07, 0.07, 0.07]} />
+            </>
+          )}
+          {s.hat === "polisi" && (
+            <>
+              <Inked geo={GEO.brim} mat={toonMat("#22283a", 0.5)} k={1.05} position={[0, 0.17, 0]} scale={[0.8, 5, 0.8]} />
+              <Inked geo={GEO.brim} mat={toonMat("#22283a", 0.5)} k={1.05} position={[0, 0.3, -0.03]} scale={[0.95, 1.2, 1.0]} />
+              <Inked geo={GEO.brim} mat={toonMat("#14161c", 0.3)} k={1.05} position={[0, 0.13, 0.16]} scale={[0.5, 0.8, 0.45]} />
+              <mesh position={[0, 0.2, 0.235]}><boxGeometry args={[0.07, 0.07, 0.01]} /><meshStandardMaterial color="#e8c860" metalness={0.6} roughness={0.3} /></mesh>
+            </>
+          )}
+          {s.hat === "rambut" && <Inked geo={GEO.helm} mat={toonMat(s.hatColor ?? "#4a3020", 0.9)} k={1.04} position={[0, 0.04, -0.03]} scale={[1.02, 0.8, 1.02]} />}
         </group>
       </group>
       {/* bayangan kontak lembut */}
