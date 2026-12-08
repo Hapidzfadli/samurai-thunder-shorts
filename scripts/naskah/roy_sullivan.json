@@ -1,0 +1,44 @@
+[
+ {
+  "scene": "s01_hook",
+  "lines": [
+   ["tegang", "Pria ini tersambar petir tujuh kali... dan masih hidup.", "dodi"],
+   ["tegang", "Lihat, kepalanya terbakar, dan dia menyiramnya sendiri.", "dodi"]
+  ]
+ },
+ {
+  "scene": "s02_awal",
+  "lines": [
+   ["narasi", "Namanya Roy Sullivan, penjaga taman nasional di Virginia, Amerika.", "dodi"],
+   ["narasi", "Petir pertama, tahun sembilan belas empat puluh dua, di menara pengawas kebakaran.", "dodi"],
+   ["santai", "Kakinya hangus, sepatunya sampai bolong.", "dodi"]
+  ]
+ },
+ {
+  "scene": "s03_eskalasi",
+  "lines": [
+   ["tegang", "Dua puluh tujuh tahun kemudian, petir masuk lewat jendela truknya.", "dodi"],
+   ["tegang", "Alis dan bulu matanya habis terbakar.", "dodi"],
+   ["tegas", "Setahun kemudian, di halaman rumah. Bahunya hangus.", "dodi"],
+   ["tegas", "Lalu di pos jaga. Rambutnya terbakar, tapi kepalanya tidak muat di wastafel.", "dodi"],
+   ["santai", "Sejak itu, ke mana-mana dia bawa sekaleng air.", "dodi"]
+  ]
+ },
+ {
+  "scene": "s04_analogi",
+  "lines": [
+   ["santai", "Bayangkan menang lotre tujuh kali... tapi hadiahnya petir.", "dodi"],
+   ["santai", "Bahkan atasannya pun buru-buru menjauh kalau langit mendung.", "dodi"]
+  ]
+ },
+ {
+  "scene": "s05_klimaks",
+  "lines": [
+   ["tegang", "Tahun tujuh puluh tiga, dia yakin awan badai mengikutinya. Dan benar.", "dodi"],
+   ["tegas", "Kepalanya terbakar lagi, dan kaleng air itu menyelamatkannya.", "dodi"],
+   ["tegang", "Petir ketujuh menyambar saat dia memancing.", "dodi"],
+   ["santai", "Lalu datang seekor beruang mencuri ikannya.", "dodi"],
+   ["tegas", "Roy memukulnya pakai ranting. Katanya, itu beruang kedua puluh dua.", "dodi"]
+  ]
+ }
+]

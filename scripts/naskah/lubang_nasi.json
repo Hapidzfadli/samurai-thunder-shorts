@@ -1,0 +1,175 @@
+[
+  {
+    "scene": "s01_hook",
+    "takes": 3,
+    "lines": [
+      [
+        "tegang",
+        "Pria ini kabur dari sel polisi... lewat lubang nasi setinggi lima belas sentimeter, dalam tiga puluh empat detik.",
+        "dodi"
+      ]
+    ]
+  },
+  {
+    "scene": "s02_profil",
+    "takes": 3,
+    "lines": [
+      [
+        "narasi",
+        "Namanya Choi Gap-bok. Usia lima puluh tahun, bertubuh mungil, tapi sudah dua puluh tiga tahun berlatih yoga.",
+        "dodi"
+      ]
+    ]
+  },
+  {
+    "scene": "s03_salep",
+    "takes": 3,
+    "lines": [
+      [
+        "narasi",
+        "Malam sebelum kabur, dia pura-pura kulitnya gatal dan minta salep ke petugas.",
+        "dodi"
+      ],
+      [
+        "santai",
+        "Pak, kulit saya gatal sekali, boleh minta salep?",
+        "dodi"
+      ],
+      [
+        "tegas",
+        "Nih, oles saja.",
+        "dodi"
+      ]
+    ]
+  },
+  {
+    "scene": "s04_tidur",
+    "takes": 3,
+    "lines": [
+      [
+        "bisik",
+        "Jam lima subuh, tiga polisi jaga di luar tertidur pulas semua.",
+        "dodi"
+      ]
+    ]
+  },
+  {
+    "scene": "s05_umpan",
+    "takes": 3,
+    "lines": [
+      [
+        "narasi",
+        "Choi menyusun bantal dan selimut jadi umpan di ranjang, lalu melumuri kepala dan bahunya dengan salep sampai licin.",
+        "dodi"
+      ]
+    ]
+  },
+  {
+    "scene": "s06_merayap",
+    "takes": 3,
+    "lines": [
+      [
+        "tegang",
+        "Stopwatch mulai! Pertama, kepala dan bahunya meliuk masuk ke celah lima belas sentimeter.",
+        "dodi"
+      ]
+    ]
+  },
+  {
+    "scene": "s07_lolos",
+    "takes": 3,
+    "lines": [
+      [
+        "tegang",
+        "Di tengah jalan, pinggulnya nyangkut! Tanpa panik, dia lepas celana pendeknya... lalu meluncur lolos di detik tiga puluh empat!",
+        "dodi"
+      ]
+    ]
+  },
+  {
+    "scene": "s08_jinjit",
+    "takes": 3,
+    "lines": [
+      [
+        "bisik",
+        "Dia bahkan sempat berjinjit pelan lewat tepat di depan tiga polisi yang mendengkur, lalu kabur menembus jendela.",
+        "dodi"
+      ]
+    ]
+  },
+  {
+    "scene": "s09_geger",
+    "takes": 3,
+    "lines": [
+      [
+        "tegang",
+        "Hei, bangun! Lho... kok isinya cuma bantal?!",
+        "dodi"
+      ],
+      [
+        "tegang",
+        "Pak! Tahanannya hilang!",
+        "ara"
+      ]
+    ]
+  },
+  {
+    "scene": "s10_buru",
+    "takes": 3,
+    "lines": [
+      [
+        "tegas",
+        "Empat ratus polisi dan helikopter langsung dikerahkan menyisir pegunungan Miryang selama enam hari.",
+        "dodi"
+      ]
+    ]
+  },
+  {
+    "scene": "s11_ramen",
+    "takes": 3,
+    "lines": [
+      [
+        "santai",
+        "Tapi buronan ini malah santai mampir ke gubuk petani, memasak dua bungkus ramen, lalu meninggalkan surat maaf di robekan kalender.",
+        "dodi"
+      ],
+      [
+        "bisik",
+        "Maafkan saya, Pak. Saya cuma difitnah.",
+        "dodi"
+      ]
+    ]
+  },
+  {
+    "scene": "s12_atap",
+    "takes": 3,
+    "lines": [
+      [
+        "tegang",
+        "Hari keenam, pelariannya tamat. Polisi menemukannya bersembunyi di dalam kardus di balik dispenser air atap apartemen.",
+        "dodi"
+      ],
+      [
+        "tegas",
+        "Angkat tangan! Jangan bergerak!",
+        "dodi"
+      ]
+    ]
+  },
+  {
+    "scene": "s13_epilog",
+    "takes": 3,
+    "lines": [
+      [
+        "narasi",
+        "Setelah tertangkap, Choi dipindah ke sel khusus tanpa jeruji dengan lubang nasi cuma sebelas sentimeter.",
+        "dodi"
+      ],
+      [
+        "santai",
+        "Dan kali ini, tak ada satu pun polisi yang berani ketiduran lagi.",
+        "dodi"
+      ]
+    ]
+  }
+]

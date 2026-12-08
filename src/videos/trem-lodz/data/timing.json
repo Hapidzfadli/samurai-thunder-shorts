@@ -1,0 +1,421 @@
+{
+ "fps": 30,
+ "total": 1260,
+ "anchors": [
+  [
+   0,
+   0
+  ],
+  [
+   1260,
+   1260
+  ]
+ ],
+ "words": [
+  {
+   "w": "Bocah",
+   "from": 3,
+   "to": 10
+  },
+  {
+   "w": "ini",
+   "from": 10,
+   "to": 18
+  },
+  {
+   "w": "membajak",
+   "from": 18,
+   "to": 25
+  },
+  {
+   "w": "trem",
+   "from": 25,
+   "to": 33
+  },
+  {
+   "w": "satu",
+   "from": 33,
+   "to": 40
+  },
+  {
+   "w": "kota…",
+   "from": 40,
+   "to": 48
+  },
+  {
+   "w": "pakai",
+   "from": 48,
+   "to": 55
+  },
+  {
+   "w": "remot",
+   "from": 55,
+   "to": 63
+  },
+  {
+   "w": "TV.",
+   "from": 63,
+   "to": 71
+  },
+  {
+   "w": "Łódź,",
+   "from": 83,
+   "to": 92
+  },
+  {
+   "w": "Polandia,",
+   "from": 92,
+   "to": 102
+  },
+  {
+   "w": "tahun",
+   "from": 102,
+   "to": 112
+  },
+  {
+   "w": "dua",
+   "from": 112,
+   "to": 122
+  },
+  {
+   "w": "ribu",
+   "from": 122,
+   "to": 132
+  },
+  {
+   "w": "delapan.",
+   "from": 132,
+   "to": 141
+  },
+  {
+   "w": "Umurnya",
+   "from": 141,
+   "to": 151
+  },
+  {
+   "w": "baru",
+   "from": 151,
+   "to": 161
+  },
+  {
+   "w": "empat",
+   "from": 161,
+   "to": 171
+  },
+  {
+   "w": "belas",
+   "from": 171,
+   "to": 181
+  },
+  {
+   "w": "tahun.",
+   "from": 181,
+   "to": 191
+  },
+  {
+   "w": "Diam-diam",
+   "from": 203,
+   "to": 217
+  },
+  {
+   "w": "dia",
+   "from": 217,
+   "to": 231
+  },
+  {
+   "w": "menyelinap",
+   "from": 231,
+   "to": 246
+  },
+  {
+   "w": "ke",
+   "from": 246,
+   "to": 260
+  },
+  {
+   "w": "depo",
+   "from": 260,
+   "to": 274
+  },
+  {
+   "w": "trem,",
+   "from": 274,
+   "to": 289
+  },
+  {
+   "w": "mempelajari",
+   "from": 289,
+   "to": 303
+  },
+  {
+   "w": "cara",
+   "from": 303,
+   "to": 317
+  },
+  {
+   "w": "wesel",
+   "from": 317,
+   "to": 332
+  },
+  {
+   "w": "rel",
+   "from": 332,
+   "to": 346
+  },
+  {
+   "w": "berpindah.",
+   "from": 346,
+   "to": 361
+  },
+  {
+   "w": "Lalu",
+   "from": 373,
+   "to": 387
+  },
+  {
+   "w": "dia",
+   "from": 387,
+   "to": 402
+  },
+  {
+   "w": "mengutak-atik",
+   "from": 402,
+   "to": 417
+  },
+  {
+   "w": "remot",
+   "from": 417,
+   "to": 432
+  },
+  {
+   "w": "TV,",
+   "from": 432,
+   "to": 447
+  },
+  {
+   "w": "sampai",
+   "from": 447,
+   "to": 462
+  },
+  {
+   "w": "bisa",
+   "from": 462,
+   "to": 476
+  },
+  {
+   "w": "memindahkan",
+   "from": 476,
+   "to": 491
+  },
+  {
+   "w": "wesel",
+   "from": 491,
+   "to": 506
+  },
+  {
+   "w": "dari",
+   "from": 506,
+   "to": 521
+  },
+  {
+   "w": "pinggir",
+   "from": 521,
+   "to": 536
+  },
+  {
+   "w": "jalan.",
+   "from": 536,
+   "to": 551
+  },
+  {
+   "w": "Satu",
+   "from": 563,
+   "to": 576
+  },
+  {
+   "w": "klik,",
+   "from": 576,
+   "to": 590
+  },
+  {
+   "w": "trem",
+   "from": 590,
+   "to": 603
+  },
+  {
+   "w": "berbelok",
+   "from": 603,
+   "to": 617
+  },
+  {
+   "w": "ke",
+   "from": 617,
+   "to": 630
+  },
+  {
+   "w": "jalur",
+   "from": 630,
+   "to": 644
+  },
+  {
+   "w": "yang",
+   "from": 644,
+   "to": 657
+  },
+  {
+   "w": "salah.",
+   "from": 657,
+   "to": 671
+  },
+  {
+   "w": "Klik",
+   "from": 683,
+   "to": 698
+  },
+  {
+   "w": "lagi,",
+   "from": 698,
+   "to": 713
+  },
+  {
+   "w": "trem",
+   "from": 713,
+   "to": 729
+  },
+  {
+   "w": "kedua",
+   "from": 729,
+   "to": 744
+  },
+  {
+   "w": "melompat",
+   "from": 744,
+   "to": 760
+  },
+  {
+   "w": "dari",
+   "from": 760,
+   "to": 775
+  },
+  {
+   "w": "rel.",
+   "from": 775,
+   "to": 791
+  },
+  {
+   "w": "Empat",
+   "from": 803,
+   "to": 822
+  },
+  {
+   "w": "trem",
+   "from": 822,
+   "to": 842
+  },
+  {
+   "w": "anjlok.",
+   "from": 842,
+   "to": 862
+  },
+  {
+   "w": "Belasan",
+   "from": 862,
+   "to": 881
+  },
+  {
+   "w": "penumpang",
+   "from": 881,
+   "to": 901
+  },
+  {
+   "w": "terluka.",
+   "from": 901,
+   "to": 921
+  },
+  {
+   "w": "Waktu",
+   "from": 933,
+   "to": 948
+  },
+  {
+   "w": "ditangkap,",
+   "from": 948,
+   "to": 963
+  },
+  {
+   "w": "alasannya",
+   "from": 963,
+   "to": 978
+  },
+  {
+   "w": "sederhana:",
+   "from": 978,
+   "to": 994
+  },
+  {
+   "w": "kota",
+   "from": 994,
+   "to": 1009
+  },
+  {
+   "w": "ini",
+   "from": 1009,
+   "to": 1024
+  },
+  {
+   "w": "dia",
+   "from": 1024,
+   "to": 1039
+  },
+  {
+   "w": "anggap",
+   "from": 1039,
+   "to": 1055
+  },
+  {
+   "w": "kereta",
+   "from": 1055,
+   "to": 1070
+  },
+  {
+   "w": "mainan",
+   "from": 1070,
+   "to": 1085
+  },
+  {
+   "w": "raksasa.",
+   "from": 1085,
+   "to": 1101
+  },
+  {
+   "w": "Bedanya…",
+   "from": 1113,
+   "to": 1136
+  },
+  {
+   "w": "kereta",
+   "from": 1136,
+   "to": 1159
+  },
+  {
+   "w": "mainan",
+   "from": 1159,
+   "to": 1182
+  },
+  {
+   "w": "tidak",
+   "from": 1182,
+   "to": 1205
+  },
+  {
+   "w": "membawa",
+   "from": 1205,
+   "to": 1228
+  },
+  {
+   "w": "penumpang.",
+   "from": 1228,
+   "to": 1251
+  }
+ ]
+}

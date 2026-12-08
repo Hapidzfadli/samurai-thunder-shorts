@@ -1,0 +1,934 @@
+{
+ "fps": 60,
+ "total": 3050,
+ "provisional": true,
+ "scenes": {
+  "s01_hook": {
+   "from": 0,
+   "to": 280,
+   "t0": 0.0,
+   "t1": 4.66
+  },
+  "s02_dokter": {
+   "from": 280,
+   "to": 910,
+   "t0": 4.66,
+   "t1": 15.16
+  },
+  "s03_eskalasi": {
+   "from": 910,
+   "to": 1709,
+   "t0": 15.16,
+   "t1": 28.48
+  },
+  "s04_analogi": {
+   "from": 1709,
+   "to": 2408,
+   "t0": 28.48,
+   "t1": 40.13
+  },
+  "s05_klimaks": {
+   "from": 2408,
+   "to": 3035,
+   "t0": 40.13,
+   "t1": 50.58
+  }
+ },
+ "lines": [
+  {
+   "scene": "s01_hook",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Pria ini mengaku makan satu pesawat... sampai habis.",
+   "from": 1,
+   "to": 164,
+   "words": [
+    {
+     "w": "Pria",
+     "from": 1,
+     "to": 22
+    },
+    {
+     "w": "ini",
+     "from": 22,
+     "to": 42
+    },
+    {
+     "w": "mengaku",
+     "from": 42,
+     "to": 62
+    },
+    {
+     "w": "makan",
+     "from": 62,
+     "to": 83
+    },
+    {
+     "w": "satu",
+     "from": 83,
+     "to": 103
+    },
+    {
+     "w": "pesawat...",
+     "from": 103,
+     "to": 124
+    },
+    {
+     "w": "sampai",
+     "from": 124,
+     "to": 144
+    },
+    {
+     "w": "habis.",
+     "from": 144,
+     "to": 164
+    }
+   ]
+  },
+  {
+   "scene": "s01_hook",
+   "idx": 1,
+   "voice": "dodi",
+   "text": "Lengkap dengan sayap dan baling-balingnya.",
+   "from": 169,
+   "to": 271,
+   "words": [
+    {
+     "w": "Lengkap",
+     "from": 169,
+     "to": 190
+    },
+    {
+     "w": "dengan",
+     "from": 190,
+     "to": 210
+    },
+    {
+     "w": "sayap",
+     "from": 210,
+     "to": 230
+    },
+    {
+     "w": "dan",
+     "from": 230,
+     "to": 251
+    },
+    {
+     "w": "baling-balingnya.",
+     "from": 251,
+     "to": 271
+    }
+   ]
+  },
+  {
+   "scene": "s02_dokter",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Namanya Michel Lotito. Julukannya, Tuan Makan-Semua.",
+   "from": 286,
+   "to": 408,
+   "words": [
+    {
+     "w": "Namanya",
+     "from": 286,
+     "to": 306
+    },
+    {
+     "w": "Michel",
+     "from": 306,
+     "to": 326
+    },
+    {
+     "w": "Lotito.",
+     "from": 326,
+     "to": 347
+    },
+    {
+     "w": "Julukannya,",
+     "from": 347,
+     "to": 367
+    },
+    {
+     "w": "Tuan",
+     "from": 367,
+     "to": 388
+    },
+    {
+     "w": "Makan-Semua.",
+     "from": 388,
+     "to": 408
+    }
+   ]
+  },
+  {
+   "scene": "s02_dokter",
+   "idx": 1,
+   "voice": "dodi",
+   "text": "Dokter pun penasaran, lalu memeriksanya.",
+   "from": 414,
+   "to": 516,
+   "words": [
+    {
+     "w": "Dokter",
+     "from": 414,
+     "to": 434
+    },
+    {
+     "w": "pun",
+     "from": 434,
+     "to": 455
+    },
+    {
+     "w": "penasaran,",
+     "from": 455,
+     "to": 475
+    },
+    {
+     "w": "lalu",
+     "from": 475,
+     "to": 496
+    },
+    {
+     "w": "memeriksanya.",
+     "from": 496,
+     "to": 516
+    }
+   ]
+  },
+  {
+   "scene": "s02_dokter",
+   "idx": 2,
+   "voice": "ara",
+   "text": "Kok perutmu tidak bolong?",
+   "from": 522,
+   "to": 604,
+   "words": [
+    {
+     "w": "Kok",
+     "from": 522,
+     "to": 542
+    },
+    {
+     "w": "perutmu",
+     "from": 542,
+     "to": 563
+    },
+    {
+     "w": "tidak",
+     "from": 563,
+     "to": 583
+    },
+    {
+     "w": "bolong?",
+     "from": 583,
+     "to": 604
+    }
+   ]
+  },
+  {
+   "scene": "s02_dokter",
+   "idx": 3,
+   "voice": "dodi",
+   "text": "Kata dokter, dinding perutnya memang lebih tebal.",
+   "from": 610,
+   "to": 752,
+   "words": [
+    {
+     "w": "Kata",
+     "from": 610,
+     "to": 630
+    },
+    {
+     "w": "dokter,",
+     "from": 630,
+     "to": 650
+    },
+    {
+     "w": "dinding",
+     "from": 650,
+     "to": 671
+    },
+    {
+     "w": "perutnya",
+     "from": 671,
+     "to": 691
+    },
+    {
+     "w": "memang",
+     "from": 691,
+     "to": 712
+    },
+    {
+     "w": "lebih",
+     "from": 712,
+     "to": 732
+    },
+    {
+     "w": "tebal.",
+     "from": 732,
+     "to": 752
+    }
+   ]
+  },
+  {
+   "scene": "s02_dokter",
+   "idx": 4,
+   "voice": "dodi",
+   "text": "Cairan di perutnya juga luar biasa kuat.",
+   "from": 758,
+   "to": 901,
+   "words": [
+    {
+     "w": "Cairan",
+     "from": 758,
+     "to": 779
+    },
+    {
+     "w": "di",
+     "from": 779,
+     "to": 799
+    },
+    {
+     "w": "perutnya",
+     "from": 799,
+     "to": 820
+    },
+    {
+     "w": "juga",
+     "from": 820,
+     "to": 840
+    },
+    {
+     "w": "luar",
+     "from": 840,
+     "to": 860
+    },
+    {
+     "w": "biasa",
+     "from": 860,
+     "to": 881
+    },
+    {
+     "w": "kuat.",
+     "from": 881,
+     "to": 901
+    }
+   ]
+  },
+  {
+   "scene": "s03_eskalasi",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Katanya, satu sepeda habis dalam dua belas hari.",
+   "from": 916,
+   "to": 1079,
+   "words": [
+    {
+     "w": "Katanya,",
+     "from": 916,
+     "to": 936
+    },
+    {
+     "w": "satu",
+     "from": 936,
+     "to": 956
+    },
+    {
+     "w": "sepeda",
+     "from": 956,
+     "to": 977
+    },
+    {
+     "w": "habis",
+     "from": 977,
+     "to": 997
+    },
+    {
+     "w": "dalam",
+     "from": 997,
+     "to": 1018
+    },
+    {
+     "w": "dua",
+     "from": 1018,
+     "to": 1038
+    },
+    {
+     "w": "belas",
+     "from": 1038,
+     "to": 1058
+    },
+    {
+     "w": "hari.",
+     "from": 1058,
+     "to": 1079
+    }
+   ]
+  },
+  {
+   "scene": "s03_eskalasi",
+   "idx": 1,
+   "voice": "dodi",
+   "text": "Dipotong kecil-kecil dulu, baru ditelan.",
+   "from": 1085,
+   "to": 1187,
+   "words": [
+    {
+     "w": "Dipotong",
+     "from": 1085,
+     "to": 1105
+    },
+    {
+     "w": "kecil-kecil",
+     "from": 1105,
+     "to": 1126
+    },
+    {
+     "w": "dulu,",
+     "from": 1126,
+     "to": 1146
+    },
+    {
+     "w": "baru",
+     "from": 1146,
+     "to": 1166
+    },
+    {
+     "w": "ditelan.",
+     "from": 1166,
+     "to": 1187
+    }
+   ]
+  },
+  {
+   "scene": "s03_eskalasi",
+   "idx": 2,
+   "voice": "dodi",
+   "text": "Lalu lima belas troli belanja.",
+   "from": 1193,
+   "to": 1295,
+   "words": [
+    {
+     "w": "Lalu",
+     "from": 1193,
+     "to": 1213
+    },
+    {
+     "w": "lima",
+     "from": 1213,
+     "to": 1234
+    },
+    {
+     "w": "belas",
+     "from": 1234,
+     "to": 1254
+    },
+    {
+     "w": "troli",
+     "from": 1254,
+     "to": 1274
+    },
+    {
+     "w": "belanja.",
+     "from": 1274,
+     "to": 1295
+    }
+   ]
+  },
+  {
+   "scene": "s03_eskalasi",
+   "idx": 3,
+   "voice": "dodi",
+   "text": "Tujuh televisi, enam lampu gantung, dua ranjang.",
+   "from": 1301,
+   "to": 1444,
+   "words": [
+    {
+     "w": "Tujuh",
+     "from": 1301,
+     "to": 1321
+    },
+    {
+     "w": "televisi,",
+     "from": 1321,
+     "to": 1342
+    },
+    {
+     "w": "enam",
+     "from": 1342,
+     "to": 1362
+    },
+    {
+     "w": "lampu",
+     "from": 1362,
+     "to": 1382
+    },
+    {
+     "w": "gantung,",
+     "from": 1382,
+     "to": 1403
+    },
+    {
+     "w": "dua",
+     "from": 1403,
+     "to": 1423
+    },
+    {
+     "w": "ranjang.",
+     "from": 1423,
+     "to": 1444
+    }
+   ]
+  },
+  {
+   "scene": "s03_eskalasi",
+   "idx": 4,
+   "voice": "dodi",
+   "text": "Satu komputer, bahkan satu peti mati, katanya.",
+   "from": 1450,
+   "to": 1592,
+   "words": [
+    {
+     "w": "Satu",
+     "from": 1450,
+     "to": 1470
+    },
+    {
+     "w": "komputer,",
+     "from": 1470,
+     "to": 1490
+    },
+    {
+     "w": "bahkan",
+     "from": 1490,
+     "to": 1511
+    },
+    {
+     "w": "satu",
+     "from": 1511,
+     "to": 1531
+    },
+    {
+     "w": "peti",
+     "from": 1531,
+     "to": 1552
+    },
+    {
+     "w": "mati,",
+     "from": 1552,
+     "to": 1572
+    },
+    {
+     "w": "katanya.",
+     "from": 1572,
+     "to": 1592
+    }
+   ]
+  },
+  {
+   "scene": "s03_eskalasi",
+   "idx": 5,
+   "voice": "dodi",
+   "text": "Sampai akhirnya... satu pesawat kecil.",
+   "from": 1598,
+   "to": 1700,
+   "words": [
+    {
+     "w": "Sampai",
+     "from": 1598,
+     "to": 1619
+    },
+    {
+     "w": "akhirnya...",
+     "from": 1619,
+     "to": 1639
+    },
+    {
+     "w": "satu",
+     "from": 1639,
+     "to": 1660
+    },
+    {
+     "w": "pesawat",
+     "from": 1660,
+     "to": 1680
+    },
+    {
+     "w": "kecil.",
+     "from": 1680,
+     "to": 1700
+    }
+   ]
+  },
+  {
+   "scene": "s04_analogi",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Bayangkan menghabiskan gunung nasi... sesendok demi sesendok.",
+   "from": 1736,
+   "to": 1879,
+   "words": [
+    {
+     "w": "Bayangkan",
+     "from": 1736,
+     "to": 1756
+    },
+    {
+     "w": "menghabiskan",
+     "from": 1756,
+     "to": 1777
+    },
+    {
+     "w": "gunung",
+     "from": 1777,
+     "to": 1797
+    },
+    {
+     "w": "nasi...",
+     "from": 1797,
+     "to": 1817
+    },
+    {
+     "w": "sesendok",
+     "from": 1817,
+     "to": 1838
+    },
+    {
+     "w": "demi",
+     "from": 1838,
+     "to": 1858
+    },
+    {
+     "w": "sesendok.",
+     "from": 1858,
+     "to": 1879
+    }
+   ]
+  },
+  {
+   "scene": "s04_analogi",
+   "idx": 1,
+   "voice": "dodi",
+   "text": "Sepuluh botol minyak mineral dan puluhan galon air, untuk satu sepeda.",
+   "from": 1885,
+   "to": 2109,
+   "words": [
+    {
+     "w": "Sepuluh",
+     "from": 1885,
+     "to": 1905
+    },
+    {
+     "w": "botol",
+     "from": 1905,
+     "to": 1925
+    },
+    {
+     "w": "minyak",
+     "from": 1925,
+     "to": 1946
+    },
+    {
+     "w": "mineral",
+     "from": 1946,
+     "to": 1966
+    },
+    {
+     "w": "dan",
+     "from": 1966,
+     "to": 1987
+    },
+    {
+     "w": "puluhan",
+     "from": 1987,
+     "to": 2007
+    },
+    {
+     "w": "galon",
+     "from": 2007,
+     "to": 2027
+    },
+    {
+     "w": "air,",
+     "from": 2027,
+     "to": 2048
+    },
+    {
+     "w": "untuk",
+     "from": 2048,
+     "to": 2068
+    },
+    {
+     "w": "satu",
+     "from": 2068,
+     "to": 2089
+    },
+    {
+     "w": "sepeda.",
+     "from": 2089,
+     "to": 2109
+    }
+   ]
+  },
+  {
+   "scene": "s04_analogi",
+   "idx": 2,
+   "voice": "dodi",
+   "text": "Dia potong logamnya sekecil kerikil, telan dengan minyak dan air. Sekitar satu kilo sehari.",
+   "from": 2115,
+   "to": 2401,
+   "words": [
+    {
+     "w": "Dia",
+     "from": 2115,
+     "to": 2135
+    },
+    {
+     "w": "potong",
+     "from": 2135,
+     "to": 2156
+    },
+    {
+     "w": "logamnya",
+     "from": 2156,
+     "to": 2176
+    },
+    {
+     "w": "sekecil",
+     "from": 2176,
+     "to": 2197
+    },
+    {
+     "w": "kerikil,",
+     "from": 2197,
+     "to": 2217
+    },
+    {
+     "w": "telan",
+     "from": 2217,
+     "to": 2237
+    },
+    {
+     "w": "dengan",
+     "from": 2237,
+     "to": 2258
+    },
+    {
+     "w": "minyak",
+     "from": 2258,
+     "to": 2278
+    },
+    {
+     "w": "dan",
+     "from": 2278,
+     "to": 2299
+    },
+    {
+     "w": "air.",
+     "from": 2299,
+     "to": 2319
+    },
+    {
+     "w": "Sekitar",
+     "from": 2319,
+     "to": 2339
+    },
+    {
+     "w": "satu",
+     "from": 2339,
+     "to": 2360
+    },
+    {
+     "w": "kilo",
+     "from": 2360,
+     "to": 2380
+    },
+    {
+     "w": "sehari.",
+     "from": 2380,
+     "to": 2401
+    }
+   ]
+  },
+  {
+   "scene": "s05_klimaks",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Dua tahun kemudian, katanya, pesawatnya habis.",
+   "from": 2414,
+   "to": 2536,
+   "words": [
+    {
+     "w": "Dua",
+     "from": 2414,
+     "to": 2434
+    },
+    {
+     "w": "tahun",
+     "from": 2434,
+     "to": 2455
+    },
+    {
+     "w": "kemudian,",
+     "from": 2455,
+     "to": 2475
+    },
+    {
+     "w": "katanya,",
+     "from": 2475,
+     "to": 2495
+    },
+    {
+     "w": "pesawatnya",
+     "from": 2495,
+     "to": 2516
+    },
+    {
+     "w": "habis.",
+     "from": 2516,
+     "to": 2536
+    }
+   ]
+  },
+  {
+   "scene": "s05_klimaks",
+   "idx": 1,
+   "voice": "dodi",
+   "text": "Rekor Guinness pun dia pegang: diet paling aneh di dunia.",
+   "from": 2543,
+   "to": 2747,
+   "words": [
+    {
+     "w": "Rekor",
+     "from": 2543,
+     "to": 2564
+    },
+    {
+     "w": "Guinness",
+     "from": 2564,
+     "to": 2584
+    },
+    {
+     "w": "pun",
+     "from": 2584,
+     "to": 2605
+    },
+    {
+     "w": "dia",
+     "from": 2605,
+     "to": 2625
+    },
+    {
+     "w": "pegang:",
+     "from": 2625,
+     "to": 2645
+    },
+    {
+     "w": "diet",
+     "from": 2645,
+     "to": 2666
+    },
+    {
+     "w": "paling",
+     "from": 2666,
+     "to": 2686
+    },
+    {
+     "w": "aneh",
+     "from": 2686,
+     "to": 2707
+    },
+    {
+     "w": "di",
+     "from": 2707,
+     "to": 2727
+    },
+    {
+     "w": "dunia.",
+     "from": 2727,
+     "to": 2747
+    }
+   ]
+  },
+  {
+   "scene": "s05_klimaks",
+   "idx": 2,
+   "voice": "dodi",
+   "text": "Tapi pemeriksa fakta tidak bisa memastikan.",
+   "from": 2755,
+   "to": 2877,
+   "words": [
+    {
+     "w": "Tapi",
+     "from": 2755,
+     "to": 2775
+    },
+    {
+     "w": "pemeriksa",
+     "from": 2775,
+     "to": 2795
+    },
+    {
+     "w": "fakta",
+     "from": 2795,
+     "to": 2816
+    },
+    {
+     "w": "tidak",
+     "from": 2816,
+     "to": 2836
+    },
+    {
+     "w": "bisa",
+     "from": 2836,
+     "to": 2857
+    },
+    {
+     "w": "memastikan.",
+     "from": 2857,
+     "to": 2877
+    }
+   ]
+  },
+  {
+   "scene": "s05_klimaks",
+   "idx": 3,
+   "voice": "dodi",
+   "text": "Dan plakat rekornya? ...katanya dimakan juga.",
+   "from": 2905,
+   "to": 3028,
+   "words": [
+    {
+     "w": "Dan",
+     "from": 2905,
+     "to": 2926
+    },
+    {
+     "w": "plakat",
+     "from": 2926,
+     "to": 2946
+    },
+    {
+     "w": "rekornya?",
+     "from": 2946,
+     "to": 2966
+    },
+    {
+     "w": "...katanya",
+     "from": 2966,
+     "to": 2987
+    },
+    {
+     "w": "dimakan",
+     "from": 2987,
+     "to": 3007
+    },
+    {
+     "w": "juga.",
+     "from": 3007,
+     "to": 3028
+    }
+   ]
+  }
+ ]
+}

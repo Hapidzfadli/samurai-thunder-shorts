@@ -1,0 +1,434 @@
+[
+ {
+  "nama": "petir_retak",
+  "kategori": "cuaca",
+  "file": "sfx/cuaca/petir_retak.wav",
+  "durasi": 1.6,
+  "loop": false,
+  "deskripsi": "Retak petir tajam dekat"
+ },
+ {
+  "nama": "petir_gemuruh",
+  "kategori": "cuaca",
+  "file": "sfx/cuaca/petir_gemuruh.wav",
+  "durasi": 4.0,
+  "loop": false,
+  "deskripsi": "Gemuruh petir panjang menjauh"
+ },
+ {
+  "nama": "hujan",
+  "kategori": "cuaca",
+  "file": "sfx/cuaca/hujan.wav",
+  "durasi": 5.75,
+  "loop": true,
+  "deskripsi": "Hujan deras"
+ },
+ {
+  "nama": "hujan_teredam",
+  "kategori": "cuaca",
+  "file": "sfx/cuaca/hujan_teredam.wav",
+  "durasi": 5.75,
+  "loop": true,
+  "deskripsi": "Hujan dari dalam ruangan"
+ },
+ {
+  "nama": "angin",
+  "kategori": "cuaca",
+  "file": "sfx/cuaca/angin.wav",
+  "durasi": 5.75,
+  "loop": true,
+  "deskripsi": "Angin berdesir"
+ },
+ {
+  "nama": "gelombang",
+  "kategori": "cuaca",
+  "file": "sfx/cuaca/gelombang.wav",
+  "durasi": 5.75,
+  "loop": true,
+  "deskripsi": "Ombak pantai"
+ },
+ {
+  "nama": "jangkrik",
+  "kategori": "cuaca",
+  "file": "sfx/cuaca/jangkrik.wav",
+  "durasi": 5.75,
+  "loop": true,
+  "deskripsi": "Jangkrik malam"
+ },
+ {
+  "nama": "sengat",
+  "kategori": "listrik_api",
+  "file": "sfx/listrik_api/sengat.wav",
+  "durasi": 0.75,
+  "loop": false,
+  "deskripsi": "Sengatan/sambaran listrik"
+ },
+ {
+  "nama": "statis_naik",
+  "kategori": "listrik_api",
+  "file": "sfx/listrik_api/statis_naik.wav",
+  "durasi": 0.45,
+  "loop": false,
+  "deskripsi": "Listrik statis menegang sebelum sambaran"
+ },
+ {
+  "nama": "api_berderak",
+  "kategori": "listrik_api",
+  "file": "sfx/listrik_api/api_berderak.wav",
+  "durasi": 4.75,
+  "loop": true,
+  "deskripsi": "Api berderak"
+ },
+ {
+  "nama": "desis",
+  "kategori": "listrik_api",
+  "file": "sfx/listrik_api/desis.wav",
+  "durasi": 1.2,
+  "loop": false,
+  "deskripsi": "Desis uap/api padam"
+ },
+ {
+  "nama": "percikan_gesek",
+  "kategori": "listrik_api",
+  "file": "sfx/listrik_api/percikan_gesek.wav",
+  "durasi": 1.6,
+  "loop": false,
+  "deskripsi": "Percikan logam bergesek"
+ },
+ {
+  "nama": "tuang_air",
+  "kategori": "benda",
+  "file": "sfx/benda/tuang_air.wav",
+  "durasi": 1.5,
+  "loop": false,
+  "deskripsi": "Air dituang"
+ },
+ {
+  "nama": "cipratan_kecil",
+  "kategori": "benda",
+  "file": "sfx/benda/cipratan_kecil.wav",
+  "durasi": 0.55,
+  "loop": false,
+  "deskripsi": "Cipratan kecil"
+ },
+ {
+  "nama": "cipratan_besar",
+  "kategori": "benda",
+  "file": "sfx/benda/cipratan_besar.wav",
+  "durasi": 2.4,
+  "loop": false,
+  "deskripsi": "Cipratan/jatuh ke air besar"
+ },
+ {
+  "nama": "kaca_pecah",
+  "kategori": "benda",
+  "file": "sfx/benda/kaca_pecah.wav",
+  "durasi": 0.9,
+  "loop": false,
+  "deskripsi": "Kaca pecah"
+ },
+ {
+  "nama": "beton_runtuh",
+  "kategori": "benda",
+  "file": "sfx/benda/beton_runtuh.wav",
+  "durasi": 1.6,
+  "loop": false,
+  "deskripsi": "Beton runtuh"
+ },
+ {
+  "nama": "logam_berderit",
+  "kategori": "benda",
+  "file": "sfx/benda/logam_berderit.wav",
+  "durasi": 2.2,
+  "loop": false,
+  "deskripsi": "Logam berderit tertekan"
+ },
+ {
+  "nama": "kabel_putus",
+  "kategori": "benda",
+  "file": "sfx/benda/kabel_putus.wav",
+  "durasi": 1.3,
+  "loop": false,
+  "deskripsi": "Kabel menegang lalu putus"
+ },
+ {
+  "nama": "baut_lepas",
+  "kategori": "benda",
+  "file": "sfx/benda/baut_lepas.wav",
+  "durasi": 0.22,
+  "loop": false,
+  "deskripsi": "Baut/pen terlepas"
+ },
+ {
+  "nama": "pasir_tuang",
+  "kategori": "benda",
+  "file": "sfx/benda/pasir_tuang.wav",
+  "durasi": 1.8,
+  "loop": false,
+  "deskripsi": "Pasir dituang"
+ },
+ {
+  "nama": "kertas",
+  "kategori": "benda",
+  "file": "sfx/benda/kertas.wav",
+  "durasi": 0.7,
+  "loop": false,
+  "deskripsi": "Kertas/lembar digeser"
+ },
+ {
+  "nama": "ketuk_kayu",
+  "kategori": "benda",
+  "file": "sfx/benda/ketuk_kayu.wav",
+  "durasi": 1.04,
+  "loop": false,
+  "deskripsi": "Ketukan kayu beruntun"
+ },
+ {
+  "nama": "pintu",
+  "kategori": "benda",
+  "file": "sfx/benda/pintu.wav",
+  "durasi": 0.9,
+  "loop": false,
+  "deskripsi": "Pintu menutup"
+ },
+ {
+  "nama": "ayunan_berderit",
+  "kategori": "benda",
+  "file": "sfx/benda/ayunan_berderit.wav",
+  "durasi": 1.4,
+  "loop": false,
+  "deskripsi": "Rantai/ayunan berderit"
+ },
+ {
+  "nama": "denting",
+  "kategori": "benda",
+  "file": "sfx/benda/denting.wav",
+  "durasi": 1.2,
+  "loop": false,
+  "deskripsi": "Denting benda kecil jatuh"
+ },
+ {
+  "nama": "pukul",
+  "kategori": "gerak",
+  "file": "sfx/gerak/pukul.wav",
+  "durasi": 0.4,
+  "loop": false,
+  "deskripsi": "Pukulan/tampar tumpul"
+ },
+ {
+  "nama": "langkah",
+  "kategori": "gerak",
+  "file": "sfx/gerak/langkah.wav",
+  "durasi": 1.42,
+  "loop": false,
+  "deskripsi": "Langkah kaki berurutan"
+ },
+ {
+  "nama": "gedebuk",
+  "kategori": "gerak",
+  "file": "sfx/gerak/gedebuk.wav",
+  "durasi": 0.25,
+  "loop": false,
+  "deskripsi": "Jatuh/benturan berat"
+ },
+ {
+  "nama": "telan",
+  "kategori": "gerak",
+  "file": "sfx/gerak/telan.wav",
+  "durasi": 0.25,
+  "loop": false,
+  "deskripsi": "Menelan ludah"
+ },
+ {
+  "nama": "swoosh",
+  "kategori": "gerak",
+  "file": "sfx/gerak/swoosh.wav",
+  "durasi": 0.35,
+  "loop": false,
+  "deskripsi": "Sapuan cepat (transisi/ayunan)"
+ },
+ {
+  "nama": "melesat",
+  "kategori": "gerak",
+  "file": "sfx/gerak/melesat.wav",
+  "durasi": 0.35,
+  "loop": false,
+  "deskripsi": "Benda melesat lewat"
+ },
+ {
+  "nama": "pop",
+  "kategori": "gerak",
+  "file": "sfx/gerak/pop.wav",
+  "durasi": 0.12,
+  "loop": false,
+  "deskripsi": "Letupan kecil lucu"
+ },
+ {
+  "nama": "boing",
+  "kategori": "gerak",
+  "file": "sfx/gerak/boing.wav",
+  "durasi": 0.35,
+  "loop": false,
+  "deskripsi": "Memantul pegas"
+ },
+ {
+  "nama": "decit",
+  "kategori": "gerak",
+  "file": "sfx/gerak/decit.wav",
+  "durasi": 0.4,
+  "loop": false,
+  "deskripsi": "Decit karet/sepatu"
+ },
+ {
+  "nama": "kamera_jepret",
+  "kategori": "gerak",
+  "file": "sfx/gerak/kamera_jepret.wav",
+  "durasi": 0.45,
+  "loop": false,
+  "deskripsi": "Jepretan kamera"
+ },
+ {
+  "nama": "tik",
+  "kategori": "ui",
+  "file": "sfx/ui/tik.wav",
+  "durasi": 0.12,
+  "loop": false,
+  "deskripsi": "Tik jam/HUD halus"
+ },
+ {
+  "nama": "bip",
+  "kategori": "ui",
+  "file": "sfx/ui/bip.wav",
+  "durasi": 0.12,
+  "loop": false,
+  "deskripsi": "Bip tinggi"
+ },
+ {
+  "nama": "hud",
+  "kategori": "ui",
+  "file": "sfx/ui/hud.wav",
+  "durasi": 0.22,
+  "loop": false,
+  "deskripsi": "Penanda progres HUD naik"
+ },
+ {
+  "nama": "gong",
+  "kategori": "ui",
+  "file": "sfx/ui/gong.wav",
+  "durasi": 2.2,
+  "loop": false,
+  "deskripsi": "Gong punchline"
+ },
+ {
+  "nama": "sub_drop",
+  "kategori": "ui",
+  "file": "sfx/ui/sub_drop.wav",
+  "durasi": 0.65,
+  "loop": false,
+  "deskripsi": "Sub-bass punch hook detik 0"
+ },
+ {
+  "nama": "uap_sapu",
+  "kategori": "ui",
+  "file": "sfx/ui/uap_sapu.wav",
+  "durasi": 0.55,
+  "loop": false,
+  "deskripsi": "Uap menyapu (transisi)"
+ },
+ {
+  "nama": "klakson",
+  "kategori": "kendaraan",
+  "file": "sfx/kendaraan/klakson.wav",
+  "durasi": 0.6,
+  "loop": false,
+  "deskripsi": "Klakson mobil"
+ },
+ {
+  "nama": "mesin",
+  "kategori": "kendaraan",
+  "file": "sfx/kendaraan/mesin.wav",
+  "durasi": 3.75,
+  "loop": true,
+  "deskripsi": "Mesin menderu"
+ },
+ {
+  "nama": "truk_tiba",
+  "kategori": "kendaraan",
+  "file": "sfx/kendaraan/truk_tiba.wav",
+  "durasi": 4.0,
+  "loop": false,
+  "deskripsi": "Truk mendekat & berhenti"
+ },
+ {
+  "nama": "kereta_lewat",
+  "kategori": "kendaraan",
+  "file": "sfx/kendaraan/kereta_lewat.wav",
+  "durasi": 2.8,
+  "loop": false,
+  "deskripsi": "Kereta lewat"
+ },
+ {
+  "nama": "kipas",
+  "kategori": "kendaraan",
+  "file": "sfx/kendaraan/kipas.wav",
+  "durasi": 3.75,
+  "loop": true,
+  "deskripsi": "Kipas/baling berputar"
+ },
+ {
+  "nama": "roda_putar",
+  "kategori": "kendaraan",
+  "file": "sfx/kendaraan/roda_putar.wav",
+  "durasi": 3.2,
+  "loop": false,
+  "deskripsi": "Roda keberuntungan berputar melambat"
+ },
+ {
+  "nama": "beruang_geram",
+  "kategori": "makhluk",
+  "file": "sfx/makhluk/beruang_geram.wav",
+  "durasi": 1.1,
+  "loop": false,
+  "deskripsi": "Geraman beruang"
+ },
+ {
+  "nama": "burung_hantu",
+  "kategori": "makhluk",
+  "file": "sfx/makhluk/burung_hantu.wav",
+  "durasi": 0.9,
+  "loop": false,
+  "deskripsi": "Hu-hu burung hantu"
+ },
+ {
+  "nama": "keramaian",
+  "kategori": "suasana",
+  "file": "sfx/suasana/keramaian.wav",
+  "durasi": 2.5,
+  "loop": false,
+  "deskripsi": "Penonton riuh/tepuk"
+ },
+ {
+  "nama": "ruang",
+  "kategori": "suasana",
+  "file": "sfx/suasana/ruang.wav",
+  "durasi": 5.75,
+  "loop": true,
+  "deskripsi": "Desis ruangan (room tone)"
+ },
+ {
+  "nama": "dengung",
+  "kategori": "suasana",
+  "file": "sfx/suasana/dengung.wav",
+  "durasi": 5.75,
+  "loop": true,
+  "deskripsi": "Dengung tegang"
+ },
+ {
+  "nama": "rustle",
+  "kategori": "suasana",
+  "file": "sfx/suasana/rustle.wav",
+  "durasi": 1.2,
+  "loop": false,
+  "deskripsi": "Gesekan daun/kain"
+ }
+]

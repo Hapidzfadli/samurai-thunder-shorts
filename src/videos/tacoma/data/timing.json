@@ -1,0 +1,849 @@
+{
+ "fps": 60,
+ "total": 3284,
+ "provisional": false,
+ "scenes": {
+  "s01_hook": {
+   "from": 0,
+   "to": 313,
+   "t0": 0.0,
+   "t1": 5.221
+  },
+  "s02_proyek": {
+   "from": 313,
+   "to": 850,
+   "t0": 5.221,
+   "t1": 14.16
+  },
+  "s03_rival": {
+   "from": 850,
+   "to": 1159,
+   "t0": 14.16,
+   "t1": 19.311
+  },
+  "s04_naikturun": {
+   "from": 1159,
+   "to": 1403,
+   "t0": 19.311,
+   "t1": 23.391
+  },
+  "s05_puntir": {
+   "from": 1403,
+   "to": 1749,
+   "t0": 23.391,
+   "t1": 29.151
+  },
+  "s06_kacau": {
+   "from": 1749,
+   "to": 2009,
+   "t0": 29.151,
+   "t1": 33.491
+  },
+  "s07_ayunan": {
+   "from": 2009,
+   "to": 2414,
+   "t0": 33.491,
+   "t1": 40.241
+  },
+  "s08_makro": {
+   "from": 2414,
+   "to": 2659,
+   "t0": 40.241,
+   "t1": 44.321
+  },
+  "s09_runtuh": {
+   "from": 2659,
+   "to": 3025,
+   "t0": 44.321,
+   "t1": 50.421
+  },
+  "s10_topi": {
+   "from": 3025,
+   "to": 3269,
+   "t0": 50.421,
+   "t1": 54.481
+  }
+ },
+ "lines": [
+  {
+   "scene": "s01_hook",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Jembatan baja raksasa ini menari di atas laut.",
+   "from": 1,
+   "to": 180,
+   "words": [
+    {
+     "w": "Jembatan",
+     "from": 1,
+     "to": 35
+    },
+    {
+     "w": "baja",
+     "from": 35,
+     "to": 52
+    },
+    {
+     "w": "raksasa",
+     "from": 52,
+     "to": 73
+    },
+    {
+     "w": "ini",
+     "from": 73,
+     "to": 87
+    },
+    {
+     "w": "menari",
+     "from": 87,
+     "to": 126
+    },
+    {
+     "w": "di",
+     "from": 126,
+     "to": 138
+    },
+    {
+     "w": "atas",
+     "from": 138,
+     "to": 154
+    },
+    {
+     "w": "laut.",
+     "from": 154,
+     "to": 168
+    }
+   ]
+  },
+  {
+   "scene": "s01_hook",
+   "idx": 1,
+   "voice": "dodi",
+   "text": "Empat bulan kemudian, dia jatuh!",
+   "from": 184,
+   "to": 306,
+   "words": [
+    {
+     "w": "Empat",
+     "from": 184,
+     "to": 199
+    },
+    {
+     "w": "bulan",
+     "from": 199,
+     "to": 214
+    },
+    {
+     "w": "kemudian,",
+     "from": 214,
+     "to": 258
+    },
+    {
+     "w": "dia",
+     "from": 258,
+     "to": 264
+    },
+    {
+     "w": "jatuh!",
+     "from": 264,
+     "to": 295
+    }
+   ]
+  },
+  {
+   "scene": "s02_proyek",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Tahun seribu sembilan ratus empat puluh, Amerika membangun jembatan gantung raksasa,",
+   "from": 319,
+   "to": 586,
+   "words": [
+    {
+     "w": "Tahun",
+     "from": 319,
+     "to": 329
+    },
+    {
+     "w": "seribu",
+     "from": 329,
+     "to": 360
+    },
+    {
+     "w": "sembilan",
+     "from": 360,
+     "to": 415
+    },
+    {
+     "w": "ratus",
+     "from": 415,
+     "to": 449
+    },
+    {
+     "w": "empat",
+     "from": 449,
+     "to": 465
+    },
+    {
+     "w": "puluh,",
+     "from": 465,
+     "to": 479
+    },
+    {
+     "w": "Amerika",
+     "from": 479,
+     "to": 497
+    },
+    {
+     "w": "membangun",
+     "from": 497,
+     "to": 517
+    },
+    {
+     "w": "jembatan",
+     "from": 517,
+     "to": 532
+    },
+    {
+     "w": "gantung",
+     "from": 532,
+     "to": 547
+    },
+    {
+     "w": "raksasa,",
+     "from": 547,
+     "to": 565
+    }
+   ]
+  },
+  {
+   "scene": "s02_proyek",
+   "idx": 1,
+   "voice": "dodi",
+   "text": "dan insinyurnya mengganti rangka tebal dengan gelagar tipis, lebih hemat!",
+   "from": 590,
+   "to": 840,
+   "words": [
+    {
+     "w": "dan",
+     "from": 590,
+     "to": 599
+    },
+    {
+     "w": "insinyurnya",
+     "from": 599,
+     "to": 636
+    },
+    {
+     "w": "mengganti",
+     "from": 636,
+     "to": 662
+    },
+    {
+     "w": "rangka",
+     "from": 662,
+     "to": 680
+    },
+    {
+     "w": "tebal",
+     "from": 680,
+     "to": 704
+    },
+    {
+     "w": "dengan",
+     "from": 704,
+     "to": 716
+    },
+    {
+     "w": "gelagar",
+     "from": 716,
+     "to": 744
+    },
+    {
+     "w": "tipis,",
+     "from": 744,
+     "to": 794
+    },
+    {
+     "w": "lebih",
+     "from": 794,
+     "to": 806
+    },
+    {
+     "w": "hemat!",
+     "from": 806,
+     "to": 834
+    }
+   ]
+  },
+  {
+   "scene": "s03_rival",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Tenang saja, anginnya cuma angin!",
+   "from": 856,
+   "to": 990,
+   "words": [
+    {
+     "w": "Tenang",
+     "from": 856,
+     "to": 880
+    },
+    {
+     "w": "saja,",
+     "from": 880,
+     "to": 922
+    },
+    {
+     "w": "anginnya",
+     "from": 922,
+     "to": 947
+    },
+    {
+     "w": "cuma",
+     "from": 947,
+     "to": 958
+    },
+    {
+     "w": "angin!",
+     "from": 958,
+     "to": 983
+    }
+   ]
+  },
+  {
+   "scene": "s03_rival",
+   "idx": 1,
+   "voice": "ara",
+   "text": "Pak, jembatannya terlalu lentur!",
+   "from": 998,
+   "to": 1149,
+   "words": [
+    {
+     "w": "Pak,",
+     "from": 998,
+     "to": 1043
+    },
+    {
+     "w": "jembatannya",
+     "from": 1043,
+     "to": 1075
+    },
+    {
+     "w": "terlalu",
+     "from": 1075,
+     "to": 1110
+    },
+    {
+     "w": "lentur!",
+     "from": 1110,
+     "to": 1142
+    }
+   ]
+  },
+  {
+   "scene": "s04_naikturun",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Jembatan naik turun seperti ombak, dan pekerja menjulukinya Galloping Gertie.",
+   "from": 1165,
+   "to": 1395,
+   "words": [
+    {
+     "w": "Jembatan",
+     "from": 1165,
+     "to": 1189
+    },
+    {
+     "w": "naik",
+     "from": 1189,
+     "to": 1200
+    },
+    {
+     "w": "turun",
+     "from": 1200,
+     "to": 1214
+    },
+    {
+     "w": "seperti",
+     "from": 1214,
+     "to": 1224
+    },
+    {
+     "w": "ombak,",
+     "from": 1224,
+     "to": 1253
+    },
+    {
+     "w": "dan",
+     "from": 1253,
+     "to": 1266
+    },
+    {
+     "w": "pekerja",
+     "from": 1266,
+     "to": 1291
+    },
+    {
+     "w": "menjulukinya",
+     "from": 1291,
+     "to": 1325
+    },
+    {
+     "w": "Galloping",
+     "from": 1325,
+     "to": 1355
+    },
+    {
+     "w": "Gertie.",
+     "from": 1355,
+     "to": 1384
+    }
+   ]
+  },
+  {
+   "scene": "s05_puntir",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Anginnya cuma enam puluh kilometer per jam, tapi pukul sepuluh lewat tiga menit, jembatan mulai memuntir!",
+   "from": 1409,
+   "to": 1742,
+   "words": [
+    {
+     "w": "Anginnya",
+     "from": 1409,
+     "to": 1428
+    },
+    {
+     "w": "cuma",
+     "from": 1428,
+     "to": 1437
+    },
+    {
+     "w": "enam",
+     "from": 1437,
+     "to": 1444
+    },
+    {
+     "w": "puluh",
+     "from": 1444,
+     "to": 1486
+    },
+    {
+     "w": "kilometer",
+     "from": 1486,
+     "to": 1537
+    },
+    {
+     "w": "per",
+     "from": 1537,
+     "to": 1543
+    },
+    {
+     "w": "jam,",
+     "from": 1543,
+     "to": 1550
+    },
+    {
+     "w": "tapi",
+     "from": 1550,
+     "to": 1561
+    },
+    {
+     "w": "pukul",
+     "from": 1561,
+     "to": 1583
+    },
+    {
+     "w": "sepuluh",
+     "from": 1583,
+     "to": 1619
+    },
+    {
+     "w": "lewat",
+     "from": 1619,
+     "to": 1640
+    },
+    {
+     "w": "tiga",
+     "from": 1640,
+     "to": 1654
+    },
+    {
+     "w": "menit,",
+     "from": 1654,
+     "to": 1671
+    },
+    {
+     "w": "jembatan",
+     "from": 1671,
+     "to": 1697
+    },
+    {
+     "w": "mulai",
+     "from": 1697,
+     "to": 1711
+    },
+    {
+     "w": "memuntir!",
+     "from": 1711,
+     "to": 1731
+    }
+   ]
+  },
+  {
+   "scene": "s06_kacau",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Jalannya miring empat puluh lima derajat, dan penggantungnya putus satu per satu!",
+   "from": 1754,
+   "to": 2003,
+   "words": [
+    {
+     "w": "Jalannya",
+     "from": 1754,
+     "to": 1770
+    },
+    {
+     "w": "miring",
+     "from": 1770,
+     "to": 1783
+    },
+    {
+     "w": "empat",
+     "from": 1783,
+     "to": 1813
+    },
+    {
+     "w": "puluh",
+     "from": 1813,
+     "to": 1843
+    },
+    {
+     "w": "lima",
+     "from": 1843,
+     "to": 1866
+    },
+    {
+     "w": "derajat,",
+     "from": 1866,
+     "to": 1894
+    },
+    {
+     "w": "dan",
+     "from": 1894,
+     "to": 1900
+    },
+    {
+     "w": "penggantungnya",
+     "from": 1900,
+     "to": 1936
+    },
+    {
+     "w": "putus",
+     "from": 1936,
+     "to": 1952
+    },
+    {
+     "w": "satu",
+     "from": 1952,
+     "to": 1966
+    },
+    {
+     "w": "per",
+     "from": 1966,
+     "to": 1978
+    },
+    {
+     "w": "satu!",
+     "from": 1978,
+     "to": 1994
+    }
+   ]
+  },
+  {
+   "scene": "s07_ayunan",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Pernah main ayunan? Kamu menekuk lutut tepat saat ayunan bergerak,",
+   "from": 2036,
+   "to": 2248,
+   "words": [
+    {
+     "w": "Pernah",
+     "from": 2036,
+     "to": 2055
+    },
+    {
+     "w": "main",
+     "from": 2055,
+     "to": 2065
+    },
+    {
+     "w": "ayunan?",
+     "from": 2065,
+     "to": 2090
+    },
+    {
+     "w": "Kamu",
+     "from": 2090,
+     "to": 2123
+    },
+    {
+     "w": "menekuk",
+     "from": 2123,
+     "to": 2150
+    },
+    {
+     "w": "lutut",
+     "from": 2150,
+     "to": 2170
+    },
+    {
+     "w": "tepat",
+     "from": 2170,
+     "to": 2187
+    },
+    {
+     "w": "saat",
+     "from": 2187,
+     "to": 2197
+    },
+    {
+     "w": "ayunan",
+     "from": 2197,
+     "to": 2220
+    },
+    {
+     "w": "bergerak,",
+     "from": 2220,
+     "to": 2243
+    }
+   ]
+  },
+  {
+   "scene": "s07_ayunan",
+   "idx": 1,
+   "voice": "dodi",
+   "text": "dan ayunannya makin tinggi tanpa ada yang mendorong!",
+   "from": 2254,
+   "to": 2407,
+   "words": [
+    {
+     "w": "dan",
+     "from": 2254,
+     "to": 2263
+    },
+    {
+     "w": "ayunannya",
+     "from": 2263,
+     "to": 2296
+    },
+    {
+     "w": "makin",
+     "from": 2296,
+     "to": 2316
+    },
+    {
+     "w": "tinggi",
+     "from": 2316,
+     "to": 2333
+    },
+    {
+     "w": "tanpa",
+     "from": 2333,
+     "to": 2350
+    },
+    {
+     "w": "ada",
+     "from": 2350,
+     "to": 2359
+    },
+    {
+     "w": "yang",
+     "from": 2359,
+     "to": 2368
+    },
+    {
+     "w": "mendorong!",
+     "from": 2368,
+     "to": 2398
+    }
+   ]
+  },
+  {
+   "scene": "s08_makro",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Jembatan itu sama: geraknya sendiri terus memperkuat dorongan angin.",
+   "from": 2420,
+   "to": 2651,
+   "words": [
+    {
+     "w": "Jembatan",
+     "from": 2420,
+     "to": 2447
+    },
+    {
+     "w": "itu",
+     "from": 2447,
+     "to": 2454
+    },
+    {
+     "w": "sama:",
+     "from": 2454,
+     "to": 2485
+    },
+    {
+     "w": "geraknya",
+     "from": 2485,
+     "to": 2520
+    },
+    {
+     "w": "sendiri",
+     "from": 2520,
+     "to": 2542
+    },
+    {
+     "w": "terus",
+     "from": 2542,
+     "to": 2561
+    },
+    {
+     "w": "memperkuat",
+     "from": 2561,
+     "to": 2599
+    },
+    {
+     "w": "dorongan",
+     "from": 2599,
+     "to": 2622
+    },
+    {
+     "w": "angin.",
+     "from": 2622,
+     "to": 2640
+    }
+   ]
+  },
+  {
+   "scene": "s09_runtuh",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Satu jam kemudian, enam ratus kaki jalan jatuh ke selat!",
+   "from": 2665,
+   "to": 2856,
+   "words": [
+    {
+     "w": "Satu",
+     "from": 2665,
+     "to": 2681
+    },
+    {
+     "w": "jam",
+     "from": 2681,
+     "to": 2691
+    },
+    {
+     "w": "kemudian,",
+     "from": 2691,
+     "to": 2717
+    },
+    {
+     "w": "enam",
+     "from": 2717,
+     "to": 2750
+    },
+    {
+     "w": "ratus",
+     "from": 2750,
+     "to": 2779
+    },
+    {
+     "w": "kaki",
+     "from": 2779,
+     "to": 2796
+    },
+    {
+     "w": "jalan",
+     "from": 2796,
+     "to": 2812
+    },
+    {
+     "w": "jatuh",
+     "from": 2812,
+     "to": 2828
+    },
+    {
+     "w": "ke",
+     "from": 2828,
+     "to": 2835
+    },
+    {
+     "w": "selat!",
+     "from": 2835,
+     "to": 2851
+    }
+   ]
+  },
+  {
+   "scene": "s09_runtuh",
+   "idx": 1,
+   "voice": "dodi",
+   "text": "Bajanya kuat, gelagarnya terlalu ramping.",
+   "from": 2863,
+   "to": 3017,
+   "words": [
+    {
+     "w": "Bajanya",
+     "from": 2863,
+     "to": 2891
+    },
+    {
+     "w": "kuat,",
+     "from": 2891,
+     "to": 2929
+    },
+    {
+     "w": "gelagarnya",
+     "from": 2929,
+     "to": 2957
+    },
+    {
+     "w": "terlalu",
+     "from": 2957,
+     "to": 2983
+    },
+    {
+     "w": "ramping.",
+     "from": 2983,
+     "to": 3008
+    }
+   ]
+  },
+  {
+   "scene": "s10_topi",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Pemenangnya... topi Bowo.",
+   "from": 3049,
+   "to": 3173,
+   "words": [
+    {
+     "w": "Pemenangnya...",
+     "from": 3049,
+     "to": 3094
+    },
+    {
+     "w": "topi",
+     "from": 3094,
+     "to": 3140
+    },
+    {
+     "w": "Bowo.",
+     "from": 3140,
+     "to": 3162
+    }
+   ]
+  }
+ ]
+}
