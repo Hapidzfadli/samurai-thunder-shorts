@@ -21,18 +21,31 @@ Acuan visual & kamera untuk **semua video baru**, diukur frame-demi-frame (optic
 ## 3. Dunia 3D & cahaya
 - **Cahaya matahari rendah keemasan** (golden hour) sebagai bawaan: bayangan panjang lembut, AO di sudut dan cekungan, langit cerah berawan. Adegan senja: ungu-jingga dengan lampu praktis yang benar-benar menyala.
 - **Warna**: hangat (kanal merah jelas di atas biru), saturasi sedang (±0,4), kecerahan sedang; kontras jelas tanpa hitam pekat.
+- **Grading berubah mengikuti cerita** (terukur di acuan): pembuka netral-dingin (saturasi ±0,25) → eskalasi jingga keemasan (saturasi naik ke ±0,45–0,52) → momen gelap/tegang ungu-magenta lebih redup (kecerahan turun ±40%) → kembali hangat di payoff. Pakai grade per shot di `CinePost`, transisi grade 0,5–1 dtk, bukan loncat.
 - **Dunia padat dan berlapis**: tanah bertekstur (lapisan tanah di dinding parit, batu, rumput), barisan pohon dan bangunan di latar belakang sampai cakrawala, properti tematik di tengah (karung pasir, kawat, tumpukan selongsong, jaring kamuflase), detail kecil di depan. Ikuti Standar Inti no. 7–9 (`rules/README.md`).
 
 ## 4. Tokoh 2.5D
 - Kepala bulat dengan **wajah kartun 2D**, badan berbentuk kapsul yang ikut cahaya dan bayangan dunia 3D, berpakaian sesuai peran (baret, seragam). Tokoh latar banyak dan ikut bergerak.
+- **Skala tokoh vs. subjek besar**: di acuan, tokoh sering kecil (±10–20% tinggi layar) karena subjeknya kendaraan besar. Aturan kita: tokoh **utama** tetap ≥ 40% tinggi layar di hook & close-up (Standar Inti no. 10); shot lebar/aerial yang memamerkan skala benda besar boleh tokoh kecil, asal wajahnya tetap terbaca (kontras, tidak tertutup) dan shot itu ≤ 3 dtk.
 - Sampai badan kapsul 3D dibangun di engine, gunakan `RetroCard` (`faceCam: true`) dengan bayangan kontak, tint/rim sesuai cahaya set, dan DoF (Standar Inti no. 2).
 
 ## 5. Narasi & subtitle
 - **Hook** sama dengan pola kita: kalimat pertama "Pria ini [hal absurd] …" dengan aksi absurd terlihat di frame 0.
+- **Frame 0 langsung di tengah aksi (in medias res)**: kamera sudah bergerak dan benda sudah beraksi (acuan: tank sudah menukik ke parit berlumpur di 0,13 dtk). Tanpa fade-in, tanpa judul layar penuh, tanpa establishing shot diam.
+- **Gag teks diegetik**: tempelkan lelucon visual pada benda di dunia 3D yang menjawab kata narasi (acuan: tulisan "WELCOME" dicat di atap tank saat narasi "doormat"). Teks dicat/ditempel sebagai tekstur (decal) mengikuti cahaya, bukan overlay 2D. Minimal 1 gag per video.
 - **Tempo cepat**: ±170–180 kata/menit (setara ±230 kata/menit narasi Inggris acuan), kalimat pendek, nyaris tanpa jeda; tiap kata kunci muncul sebagai aksi di layar (Standar Inti no. 5).
-- **Subtitle satu kata**, putih tebal dengan garis/bayangan gelap, di ±70% tinggi layar; kata kunci boleh diberi warna aksen (kuning).
+- **Subtitle potongan 1–3 kata** (terukur: ganti potongan tiap ±0,2–0,7 dtk mengikuti kata): huruf sans tebal membulat putih dengan garis + bayangan gelap, tanpa kotak latar; tinggi huruf ±3% tinggi layar (≈ 56–60 px pada 1920), pusat di ±68–72% tinggi layar.
+- **Animasi pop tiap potongan**: muncul skala 1,18 → 1,0 dalam 3 frame (±0,1 dtk) dengan *ease-out*, tanpa fade. Kata kunci **kuning** memudar masuk ±0,25 dtk, tahan selama kata diucapkan, lalu memudar kembali ke putih ±0,3 dtk (bukan langsung).
 - Watermark kecil di pojok kiri atas.
 
-## 6. QA khusus gaya ini
+## 6. Audio (terukur dari acuan)
+- **Musik latar tonal terus berjalan** di bawah narasi pada level hampir setara suara (selisih ±0–3 dB terukur), ducking ringan saja (−3 sampai −6 dB, bukan −12 dB); musik tidak pernah berhenti total kecuali sebagai efek dramatis ≤ 1 dtk.
+- **SFX padat, ±1 per detik**, masing-masing tepat di frame aksi visualnya (hantaman, lontaran, mesin, langkah, whoosh kamera). Whoosh di tiap gerak kamera cepat/fly-through.
+- **Tanpa sub-bass besar di detik 0** pada acuan; untuk kita sub-bass hook tetap boleh (`rules/audio-voice.md`) asal tidak menutupi kata pertama.
+- Loudness akhir −14 LUFS.
+
+## 7. QA khusus gaya ini
 - Lembar kontak per 0,5 dtk + pengukuran gerak kamera (optical flow) pada render: tidak ada diam > 1 dtk, miring kembali ke 0 saat close-up, guncangan hanya di benturan.
 - Momen benturan diperiksa per 0,1 dtk (partikel, gelombang, guncangan, suara tepat di frame yang sama).
+- Subtitle: ukur posisi/tinggi huruf di 6 still dan pastikan pop 3 frame; grade: rata-rata saturasi/kecerahan per 2 dtk harus menunjukkan busur mood cerita.
+- Audio: hitung onset SFX (≥ 0,8 per dtk di bagian cerita) dan selisih level musik vs. suara.
