@@ -13,12 +13,12 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import type { Vec3 } from "../../engine/types";
 
 export type Expr = "datar" | "sombong" | "senang" | "kaget" | "lesu" | "marah";
-export type Outfit = { style?: "jaket" | "seragam" | "kemeja" | "kaos" | "polos" | "hoodie" | "batik" | "daster"; sarung?: string; rok?: string; kerah?: string; shirt?: string; accent?: string; pants?: string; shoes?: string; gloves?: string; skin?: string; ransel?: string; syal?: string; /** "polos" = tangan telanjang warna kulit (tanpa sarung tangan/manset) */ tangan?: "polos" | "sarung" };
+export type Outfit = { style?: "jaket" | "seragam" | "kemeja" | "kaos" | "polos" | "hoodie" | "batik" | "daster"; sarung?: string; rok?: string; kerah?: string; shirt?: string; accent?: string; pants?: string; shoes?: string; gloves?: string; skin?: string; ransel?: string; syal?: string; /** "polos" = tangan telanjang warna kulit (tanpa sarung tangan/manset) */ tangan?: "polos" | "sarung"; buncit?: boolean };
 export type Soldier = {
   body: string; outfit?: Outfit; hat: "beret" | "helm" | "kupluk" | "polisi" | "rambut" | "peci" | "hoodie" | "sanggul" | "none"; hatColor?: string; scale?: number;
   expr: Expr; mouth?: number; blink?: boolean; walk?: number; wave?: number; mug?: boolean; half?: boolean;
   /** aksesori 2D (tokoh2d): kacamata hitam, wajan-antena di kepala, pegang mikrofon, basah kuyup, gaya rambut */
-  kacamata?: boolean; wajan?: number; mic?: boolean; basah?: boolean; gayaRambut?: "jambul" | "spike"; armL?: number; remot?: boolean; siku?: number;
+  kacamata?: boolean; wajan?: number; mic?: boolean; basah?: boolean; gayaRambut?: "jambul" | "spike"; armL?: number; remot?: boolean; siku?: number; kumis?: boolean; peluit?: boolean; rol?: boolean; ember?: boolean; headphone?: string;
 };
 
 const INK_C = "#16110c";

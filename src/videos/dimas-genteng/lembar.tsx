@@ -22,7 +22,7 @@ export const LembarDimasGenteng: React.FC = () => (
       <Kapsul s={{ ...DIMAS, expr: "lesu", kacamata: false, walk: 0.8 }} position={[-1.15, 0, 0]} rotY={0.6} />
       <Kapsul s={{ ...PAK_RT }} position={[-0.05, 0, 0]} rotY={0.2} />
       <Kapsul s={{ ...PAK_RT, expr: "kaget", basah: true, wave: 0.6 }} position={[1.0, 0, 0]} rotY={-0.3} />
-      <Kapsul s={{ ...BU_IJAH }} position={[2.05, 0, 0]} rotY={0.3} />
+      <Kapsul s={{ ...BU_IJAH, ember: true, expr: "datar" }} position={[2.05, 0, 0]} rotY={0.3} />
       <Kapsul s={{ ...BU_IJAH, expr: "marah", armL: 0.8 }} position={[3.05, 0, 0]} rotY={-0.3} />
       <KartuHewan h={{ ...KAMBING }} position={[4.3, 0, 0]} rotY={1.2} />
       <KartuHewan h={{ ...KAMBING, lumpur: 1, walk: 1.0, mbek: 0.8, kaget: true }} position={[5.7, 0, 0]} rotY={-1.2} />

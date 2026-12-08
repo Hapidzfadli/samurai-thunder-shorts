@@ -227,11 +227,21 @@ function topi(c: CanvasRenderingContext2D, cx: number, cy: number, r: number, s:
     isiVolume(c, col, cx, cy - r * 0.85, r, pc, 10);
     c.save(); pc(); c.clip(); c.fillStyle = "rgba(255,255,255,0.16)"; c.fillRect(cx - r * 0.62, cy - r * 1.2, r * 0.22, r * 0.8); c.restore();
     c.beginPath(); c.moveTo(cx - r * 0.84, cy - r * 0.62); c.quadraticCurveTo(cx, cy - r * 0.48, cx + r * 0.84, cy - r * 0.62); c.strokeStyle = "rgba(255,255,255,0.18)"; c.lineWidth = 5; c.stroke();
-  } else if (s.hat === "hoodie") { // tepi tudung melingkari wajah (bagian belakang tudung digambar sebelum kepala)
+  } else if (s.hat === "hoodie") { // poni acak + gulungan tepi tudung membingkai wajah (tudung belakang digambar sebelum kepala)
     const col = hc ?? s.body;
-    c.beginPath(); c.arc(cx, cy + r * 0.05, r * 1.04, Math.PI * 1.02, Math.PI * 1.98); c.arc(cx, cy + r * 0.05, r * 0.8, Math.PI * 1.95, Math.PI * 1.05, true); c.closePath();
-    const g = c.createLinearGradient(cx - r, 0, cx + r, 0); g.addColorStop(0, shade(col, 1.15)); g.addColorStop(0.6, col); g.addColorStop(1, shade(col, 0.7)); c.fillStyle = g; c.fill(); ink(c, 9);
-    c.beginPath(); c.arc(cx, cy + r * 0.05, r * 0.9, Math.PI * 1.12, Math.PI * 1.88); c.strokeStyle = shade(col, 0.6); c.lineWidth = 4; c.stroke(); // jahitan
+    // poni gelap mencuat dari balik tudung
+    c.beginPath(); c.moveTo(cx - r * 0.78, cy - r * 0.62);
+    const pts: [number, number][] = [[-0.62, -0.38], [-0.48, -0.6], [-0.3, -0.34], [-0.12, -0.58], [0.06, -0.3], [0.24, -0.56], [0.42, -0.34], [0.58, -0.58], [0.74, -0.42], [0.8, -0.7]];
+    for (const [x, y] of pts) c.lineTo(cx + r * x, cy + r * y);
+    c.lineTo(cx + r * 0.7, cy - r * 0.95); c.lineTo(cx - r * 0.7, cy - r * 0.95); c.closePath();
+    c.fillStyle = "#2a1c14"; c.fill(); ink(c, 7);
+    c.strokeStyle = "rgba(255,255,255,0.25)"; c.lineWidth = 4; c.beginPath(); c.moveTo(cx - r * 0.45, cy - r * 0.78); c.lineTo(cx - r * 0.3, cy - r * 0.55); c.stroke();
+    // gulungan tepi tudung (kain tebal), dari pipi kiri melengkung ke pipi kanan
+    const band = (rx: number, ry: number) => { c.ellipse(cx, cy + r * 0.12, rx, ry, 0, Math.PI * 0.93, Math.PI * 2.07); };
+    c.beginPath(); band(r * 1.17, r * 1.2); c.ellipse(cx, cy + r * 0.12, r * 0.96, r * 1.0, 0, Math.PI * 2.07, Math.PI * 0.93, true); c.closePath();
+    const g = c.createLinearGradient(cx - r * 1.2, cy - r, cx + r * 1.2, cy); g.addColorStop(0, shade(col, 1.35)); g.addColorStop(0.45, shade(col, 1.08)); g.addColorStop(1, shade(col, 0.72)); c.fillStyle = g; c.fill(); ink(c, 9);
+    c.strokeStyle = shade(col, 0.62); c.lineWidth = 4; c.setLineDash([10, 9]); c.beginPath(); c.ellipse(cx, cy + r * 0.12, r * 1.065, r * 1.1, 0, Math.PI * 1.0, Math.PI * 2.0); c.stroke(); c.setLineDash([]); // jahitan
+    c.strokeStyle = "rgba(0,0,0,0.25)"; c.lineWidth = 4; for (const a of [1.15, 1.35, 1.65, 1.85]) { const ca = Math.cos(a * Math.PI), sa = Math.sin(a * Math.PI); c.beginPath(); c.moveTo(cx + ca * r * 0.98, cy + r * 0.12 + sa * r * 1.02); c.lineTo(cx + ca * r * 1.14, cy + r * 0.12 + sa * r * 1.17); c.stroke(); } // lipatan
   } else if (s.hat === "sanggul") { // rambut disisir rapi + konde
     const col = hc ?? "#2a1a12";
     isiVolume(c, col, cx + r * 0.55, cy - r * 0.95, r * 0.5, () => { c.beginPath(); c.ellipse(cx + r * 0.6, cy - r * 0.98, r * 0.46, r * 0.4, 0.3, 0, Math.PI * 2); }, 9);
@@ -239,6 +249,11 @@ function topi(c: CanvasRenderingContext2D, cx: number, cy: number, r: number, s:
     isiVolume(c, col, cx, cy - r * 0.8, r, hr, 10);
     c.save(); hr(); c.clip(); c.strokeStyle = shade(col, 1.6); c.lineWidth = 4; for (let k = -2; k <= 2; k++) { c.beginPath(); c.moveTo(cx + k * r * 0.18, cy - r * 0.66); c.quadraticCurveTo(cx + k * r * 0.35, cy - r * 1.0, cx + k * r * 0.3 + r * 0.2, cy - r * 1.12); c.stroke(); } c.restore();
     c.beginPath(); c.moveTo(cx + r * 0.3, cy - r * 1.25); c.lineTo(cx + r * 0.95, cy - r * 0.72); c.strokeStyle = "#e0b040"; c.lineWidth = 7; c.stroke(); // tusuk konde
+    if (s.rol) ["#ff7ab0", "#5ad0ff", "#ffd23a", "#9cff57"].forEach((rc, i) => { // rol rambut warna-warni
+      const x = cx - r * 0.62 + i * r * 0.38, y = cy - r * (0.9 + Math.sin((i / 3) * Math.PI) * 0.18);
+      rr(c, x - 26, y - 20, 52, 40, 18); c.fillStyle = rc; c.fill(); ink(c, 6);
+      c.strokeStyle = shade(rc, 0.7); c.lineWidth = 3; for (const dx of [-12, 0, 12]) { c.beginPath(); c.moveTo(x + dx, y - 18); c.lineTo(x + dx, y + 18); c.stroke(); }
+    });
   } else if (s.hat === "beret") {
     const col = hc ?? "#2a2b26";
     const b = () => { c.beginPath(); c.ellipse(cx + r * 0.14, cy - r * 0.78, r * 1.08, r * 0.5, -0.16, 0, Math.PI * 2); };
@@ -292,12 +307,32 @@ function badan(c: CanvasRenderingContext2D, cx: number, top: number, w: number, 
     c.fillStyle = acc; c.fillRect(cx - w, top + h - 30, w * 2, 30); L(cx - w, top + h - 30, cx + w, top + h - 30, 7);
     c.strokeStyle = "rgba(0,0,0,0.35)"; c.lineWidth = 3; for (let x = cx - w; x < cx + w; x += 12) { c.beginPath(); c.moveTo(x, top + h - 26); c.lineTo(x, top + h - 2); c.stroke(); }
   } else if (style === "hoodie") {
-    // tali tudung + saku kanguru + manset rib bawah
-    for (const sx of [-1, 1]) { c.beginPath(); c.moveTo(cx + sx * 22, top + 4); c.quadraticCurveTo(cx + sx * 26, top + 60, cx + sx * 18, top + 110); c.strokeStyle = "#f4ecd8"; c.lineWidth = 7; c.lineCap = "round"; c.stroke(); c.beginPath(); c.arc(cx + sx * 18, top + 116, 7, 0, 7); c.fillStyle = "#d8d0c0"; c.fill(); ink(c, 4); }
-    c.beginPath(); c.moveTo(cx - w * 0.36, top + h * 0.82); c.lineTo(cx - w * 0.28, top + h * 0.56); c.lineTo(cx + w * 0.28, top + h * 0.56); c.lineTo(cx + w * 0.36, top + h * 0.82); c.closePath(); c.fillStyle = shade(base, 0.86); c.fill(); ink(c, 6);
-    if (o.kerah) { c.font = "800 40px sans-serif"; c.fillStyle = o.kerah; c.textAlign = "center"; c.fillText("</>", cx, top + h * 0.45); }
-    c.fillStyle = shade(base, 0.8); c.fillRect(cx - w, top + h - 26, w * 2, 26); L(cx - w, top + h - 26, cx + w, top + h - 26, 6);
-    c.strokeStyle = "rgba(0,0,0,0.3)"; c.lineWidth = 3; for (let x = cx - w; x < cx + w; x += 11) { c.beginPath(); c.moveTo(x, top + h - 22); c.lineTo(x, top + h - 2); c.stroke(); }
+    const neon = o.kerah ?? "#7dff5a";
+    // jahitan raglan (leher -> ketiak)
+    c.strokeStyle = shade(base, 0.62); c.lineWidth = 4; c.setLineDash([9, 8]);
+    for (const sx of [-1, 1]) { c.beginPath(); c.moveTo(cx + sx * 40, top + 4); c.quadraticCurveTo(cx + sx * w * 0.32, top + 40, cx + sx * w * 0.5, top + 92); c.stroke(); }
+    c.setLineDash([]);
+    // kerah V tumpuk (pangkal tudung)
+    c.beginPath(); c.moveTo(cx - 60, top - 6); c.quadraticCurveTo(cx - 10, top + 50, cx + 14, top + 64); c.lineTo(cx + 20, top + 40); c.quadraticCurveTo(cx - 20, top + 20, cx - 30, top - 6); c.closePath(); c.fillStyle = shade(base, 1.15); c.fill(); ink(c, 6);
+    c.beginPath(); c.moveTo(cx + 60, top - 6); c.quadraticCurveTo(cx + 20, top + 40, cx - 8, top + 58); c.lineTo(cx - 4, top + 34); c.quadraticCurveTo(cx + 26, top + 16, cx + 30, top - 6); c.closePath(); c.fillStyle = shade(base, 0.95); c.fill(); ink(c, 6);
+    // tali tudung neon berujung logam
+    for (const sx of [-1, 1]) {
+      c.beginPath(); c.arc(cx + sx * 26, top + 30, 6, 0, 7); c.fillStyle = "#c8ccd4"; c.fill(); ink(c, 3); // lubang tali
+      c.beginPath(); c.moveTo(cx + sx * 26, top + 30); c.bezierCurveTo(cx + sx * 34, top + 80, cx + sx * 20, top + 110, cx + sx * (24 + sx * 4), top + 150); c.strokeStyle = INK; c.lineWidth = 11; c.lineCap = "round"; c.stroke(); c.strokeStyle = neon; c.lineWidth = 6; c.stroke();
+      rr(c, cx + sx * 28 - 6, top + 146, 12, 24, 4); c.fillStyle = "#d8dce4"; c.fill(); ink(c, 4);
+    }
+    // sablon dada: lencana gelap + "</>" neon berpendar
+    rr(c, cx - 62, top + h * 0.34, 124, 64, 16); c.fillStyle = shade(base, 0.6); c.fill(); c.strokeStyle = neon; c.lineWidth = 4; c.stroke();
+    c.save(); c.shadowColor = neon; c.shadowBlur = 18; c.font = "800 46px monospace"; c.fillStyle = neon; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("</>", cx, top + h * 0.34 + 33); c.restore();
+    // saku kanguru: trapesium membulat, jahitan putus-putus, bukaan miring gelap
+    c.beginPath(); c.moveTo(cx - w * 0.34, top + h * 0.9); c.lineTo(cx - w * 0.3, top + h * 0.6); c.quadraticCurveTo(cx, top + h * 0.57, cx + w * 0.3, top + h * 0.6); c.lineTo(cx + w * 0.34, top + h * 0.9); c.closePath();
+    c.fillStyle = shade(base, 0.9); c.fill(); ink(c, 6);
+    c.strokeStyle = shade(base, 1.4); c.lineWidth = 3; c.setLineDash([7, 7]); c.beginPath(); c.moveTo(cx - w * 0.31, top + h * 0.88); c.lineTo(cx - w * 0.275, top + h * 0.62); c.quadraticCurveTo(cx, top + h * 0.595, cx + w * 0.275, top + h * 0.62); c.lineTo(cx + w * 0.31, top + h * 0.88); c.stroke(); c.setLineDash([]);
+    for (const sx of [-1, 1]) { c.beginPath(); c.moveTo(cx + sx * w * 0.3, top + h * 0.6); c.lineTo(cx + sx * w * 0.34, top + h * 0.9); c.strokeStyle = "rgba(0,0,0,0.45)"; c.lineWidth = 9; c.stroke(); }
+    // lipatan kain + rib bawah
+    c.strokeStyle = "rgba(0,0,0,0.22)"; c.lineWidth = 4; for (const [x0, y0, x1, y1] of [[-0.42, 0.45, -0.3, 0.55], [0.4, 0.4, 0.32, 0.52]]) { c.beginPath(); c.moveTo(cx + w * x0, top + h * y0); c.lineTo(cx + w * x1, top + h * y1); c.stroke(); }
+    c.fillStyle = shade(base, 0.72); c.fillRect(cx - w, top + h - 30, w * 2, 30); L(cx - w, top + h - 30, cx + w, top + h - 30, 6);
+    c.strokeStyle = "rgba(0,0,0,0.35)"; c.lineWidth = 3; for (let x = cx - w; x < cx + w; x += 10) { c.beginPath(); c.moveTo(x, top + h - 26); c.lineTo(x, top + h - 2); c.stroke(); }
   } else if (style === "batik") {
     // kemeja batik: motif kawung/parang sederhana berwarna aksen
     c.save(); for (let y = top + 18; y < top + h; y += 44) for (let x = cx - w * 0.6 + ((y / 44) % 2) * 22; x < cx + w * 0.6; x += 44) {
@@ -384,15 +419,38 @@ export function gambarTokoh(c: CanvasRenderingContext2D, s: Soldier, p: Pose) {
   // tudung hoodie (bagian belakang, di balik kepala)
   if (s.hat === "hoodie") {
     const col = s.hatColor ?? s.body;
-    c.beginPath(); c.moveTo(cx - R * 1.22, headCy + R * 0.95); c.bezierCurveTo(cx - R * 1.42, headCy - R * 1.2, cx + R * 1.42, headCy - R * 1.2, cx + R * 1.22, headCy + R * 0.95); c.closePath();
-    const hg2 = c.createRadialGradient(cx - R * 0.4, headCy - R * 0.6, R * 0.2, cx, headCy, R * 1.4); hg2.addColorStop(0, shade(col, 1.2)); hg2.addColorStop(1, shade(col, 0.62)); c.fillStyle = hg2; c.fill(); ink(c, 10);
+    const tud = () => { c.beginPath(); c.moveTo(cx - R * 1.32, headCy + R * 1.0); c.bezierCurveTo(cx - R * 1.5, headCy - R * 0.3, cx - R * 0.85, headCy - R * 1.42, cx + R * 0.12, headCy - R * 1.46); c.bezierCurveTo(cx + R * 0.95, headCy - R * 1.36, cx + R * 1.5, headCy - R * 0.25, cx + R * 1.32, headCy + R * 1.0); c.closePath(); };
+    tud(); const hg2 = c.createRadialGradient(cx - R * 0.5, headCy - R * 0.7, R * 0.15, cx, headCy, R * 1.5); hg2.addColorStop(0, shade(col, 1.4)); hg2.addColorStop(0.55, col); hg2.addColorStop(1, shade(col, 0.6)); c.fillStyle = hg2; c.fill();
+    c.save(); tud(); c.clip(); c.beginPath(); c.ellipse(cx + R * 1.2, headCy, R * 0.75, R * 1.6, 0, 0, 7); c.fillStyle = "rgba(10,10,30,0.25)"; c.fill(); c.restore();
+    tud(); ink(c, 10);
+    c.beginPath(); c.moveTo(cx + R * 0.12, headCy - R * 1.44); c.quadraticCurveTo(cx + R * 0.05, headCy - R * 1.25, cx + R * 0.02, headCy - R * 1.12); c.strokeStyle = shade(col, 0.55); c.lineWidth = 5; c.stroke(); // jahitan tengah
+    c.beginPath(); c.ellipse(cx, headCy + R * 0.12, R * 1.14, R * 1.17, 0, 0, 7); c.fillStyle = shade(col, 0.4); c.fill(); // lapisan dalam gelap
   }
   // lengan belakang badan tidak ada; lengan digambar setelah badan agar di depan
-  badan(c, cx, top, 230, 330, s.body, o);
+  badan(c, cx, top, o.buncit ? 272 : 230, 330, s.body, o);
   if (o.syal) syal(c, cx, top + 4, o.syal, o.accent ?? "#f2ead8", p.armL * 0.5);
+  if (s.headphone) { // headphone melingkar di leher: bando + 2 bantalan dengan cincin neon
+    c.beginPath(); c.ellipse(cx, top + 6, 118, 46, 0, 0.05, Math.PI - 0.05); c.strokeStyle = INK; c.lineWidth = 22; c.stroke(); c.strokeStyle = "#2a2a32"; c.lineWidth = 13; c.stroke();
+    for (const sx of [-1, 1]) {
+      c.beginPath(); c.ellipse(cx + sx * 108, top + 22, 34, 44, sx * 0.25, 0, 7); c.fillStyle = "#24242c"; c.fill(); ink(c, 8);
+      c.beginPath(); c.ellipse(cx + sx * 108, top + 22, 20, 28, sx * 0.25, 0, 7); c.fillStyle = s.headphone; c.fill(); ink(c, 5);
+      c.beginPath(); c.ellipse(cx + sx * 102, top + 12, 6, 10, sx * 0.25, 0, 7); c.fillStyle = "rgba(255,255,255,0.5)"; c.fill();
+    }
+  }
+  if (s.peluit) { // tali peluit kuning + peluit perak di dada
+    c.beginPath(); c.moveTo(cx - 44, top + 2); c.quadraticCurveTo(cx - 6, top + 120, cx + 8, top + 138); c.moveTo(cx + 44, top + 2); c.quadraticCurveTo(cx + 14, top + 120, cx + 8, top + 138); c.strokeStyle = "#e8c020"; c.lineWidth = 6; c.stroke();
+    rr(c, cx - 10, top + 134, 46, 24, 10); const pg = c.createLinearGradient(0, top + 134, 0, top + 158); pg.addColorStop(0, "#f4f6f8"); pg.addColorStop(1, "#8a9098"); c.fillStyle = pg; c.fill(); ink(c, 5);
+  }
   const shoulder = top + 50;
   const holdR = s.mug ? "mug" : s.mic ? "mic" : s.remot ? "remot" : undefined;
   const lA = garisSendi(c, cx - 104, shoulder, 250, -0.35 + p.armL - (s.armL ?? 0) * 1.9, p.elbowL + (s.armL ?? 0) * 0.3, 13);
+  if (s.ember) { // ember cucian biru tergantung di tangan kiri, isi baju warna-warni
+    const ex = lA.x, ey = lA.y + 40;
+    c.beginPath(); c.moveTo(ex - 44, ey + 16); c.lineTo(ex + 44, ey + 16); c.lineTo(ex + 34, ey + 96); c.lineTo(ex - 34, ey + 96); c.closePath(); const bg = c.createLinearGradient(ex - 44, 0, ex + 44, 0); bg.addColorStop(0, "#5aa8f0"); bg.addColorStop(1, "#2a6ab8"); c.fillStyle = bg; c.fill(); ink(c, 7);
+    for (const [dx, col] of [[-22, "#f2ece0"], [4, "#ffd23a"], [24, "#e8402a"]] as const) { c.beginPath(); c.ellipse(ex + dx, ey + 14, 22, 14, 0.3, 0, 7); c.fillStyle = col; c.fill(); ink(c, 4); }
+    c.beginPath(); c.ellipse(ex, ey + 16, 46, 10, 0, 0, 7); ink(c, 6);
+    c.beginPath(); c.moveTo(ex - 40, ey + 14); c.quadraticCurveTo(ex, ey - 36, ex + 40, ey + 14); c.strokeStyle = INK; c.lineWidth = 5; c.stroke();
+  }
   tangan(c, lA.x, lA.y, -lA.a, glove, 1, undefined, o.tangan === "polos");
   const lenganKanan = () => { const rA = garisSendi(c, cx + 104, shoulder, 250, 0.35 + p.armR, p.elbowR, 13); tangan(c, rA.x, rA.y, -rA.a, glove, -1, holdR, o.tangan === "polos"); };
   if (!s.mic) lenganKanan(); // pose mikrofon: tangan di depan mulut -> digambar setelah kepala
@@ -402,6 +460,11 @@ export function gambarTokoh(c: CanvasRenderingContext2D, s: Soldier, p: Pose) {
   hg.addColorStop(0, "#ffffff"); hg.addColorStop(0.7, o.skin ?? "#f8f6f0"); hg.addColorStop(1, shade(o.skin ?? "#f8f6f0", 0.82));
   c.fillStyle = hg; c.fill(); ink(c, 11);
   wajah(c, cx, headCy + 22, s.expr, s.mouth ?? 0, !!s.blink, p.look);
+  if (s.kumis) { // kumis tebal melengkung
+    const lx = p.look * 12, my = headCy + 22 + 44;
+    c.beginPath(); c.moveTo(cx + lx, my); c.bezierCurveTo(cx - 22 + lx, my - 16, cx - 66 + lx, my - 10, cx - 76 + lx, my + 18); c.bezierCurveTo(cx - 46 + lx, my + 6, cx - 20 + lx, my + 14, cx + lx, my + 8);
+    c.bezierCurveTo(cx + 20 + lx, my + 14, cx + 46 + lx, my + 6, cx + 76 + lx, my + 18); c.bezierCurveTo(cx + 66 + lx, my - 10, cx + 22 + lx, my - 16, cx + lx, my); c.fillStyle = "#1e1410"; c.fill();
+  }
   if (s.kacamata) { // kacamata hitam: lensa membulat bergradasi + kilau miring + gagang
     const ey = headCy + 14, lx = p.look * 12;
     for (const sx of [-1, 1]) {
