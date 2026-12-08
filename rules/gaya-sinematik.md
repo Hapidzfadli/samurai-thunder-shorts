@@ -79,3 +79,18 @@ Hasil pengamatan close-up frame acuan dan cara membuatnya di pipeline kita (Blen
 - Lensa sedang–tele (setara 35–85 mm), DoF dangkal pada close-up, **motion blur berat** saat kamera/benda cepat, vignette tipis, grain halus.
 
 **Kemungkinan alat acuan**: hasil GI, motion blur, dan bayangannya khas render path-tracing/real-time GI (Blender Cycles/EEVEE atau Unreal Engine 5). Kita mendekatinya dengan bake Blender + Three.js; bila ingin setara penuh, render set di Blender Cycles Colab T4 (lebih lambat, lihat `rules/render-colab.md`).
+
+## 9. Acuan implementasi: klip uji "Keset" (8 Des 2026, disetujui user)
+Contoh kerja yang lolos standar ini: **[`src/videos/uji-acuan/`](../src/videos/uji-acuan/)** → `exports/uji-gaya-acuan-30fps.mp4` (komposisi `UjiAcuan`). Video baru menyalin pola dan modulnya, bukan mulai dari nol.
+
+**Detail alam wajib** (modul [`alam.tsx`](../src/videos/uji-acuan/alam.tsx), semua deterministik per frame):
+- **Air**: permukaan `Water` (three/examples) berpantulan nyata + normal map riak bergerak (`time = detik × 0,45`), **keruh**: transparan (`alpha` ±0,4) di atas dasar lumpur cokelat; riak melingkar berulang di sekitar benda yang terendam (`Riak`); genangan kecil mengilap di tanah (`Genangan`).
+- **Cipratan**: mahkota air (silinder terbuka naik–melebar–runtuh, `Mahkota`) + 90–180 butiran kecil (radius 2–8 cm, memanjang mengikuti kecepatan) + debu lembut; guncangan & SFX di frame yang sama.
+- **Tanah**: tekstur lukis 2K (bercak warna, tambalan rumput kering, retakan, kerikil lukis) + `bumpMap`; jejak rantai/roda sebagai decal; ±700 kerikil 3D ber-instance (ukuran acak, kecil dominan).
+- **Tebing/dinding tanah**: bidang ber-subdivisi dengan perpindahan noise (tidak rata), strata bergelombang, akar, dan pita basah gelap di dekat air.
+- **Langit**: gradasi cakrawala hangat → zenit biru + piringan matahari, **awan lukis** (sprite cumulus, bawah teduh) bergerak pelan; IBL dari langit yang sama (`CinePost` `envMap`) agar pantulan cat & air cocok.
+- **Vegetasi**: pohon tajuk bulat 3–5 gumpalan dua nada + cemara ramping (deretan di kejauhan), semak gumpalan, **±900–1.300 rumpun rumput** kartu alfa bervariasi warna & bergoyang angin, bunga kecil warna lembut (bukan bola permen), ilalang di tepi air. Semua `InstancedMesh`.
+
+**Linimasa mengikuti narasi**: adegan didesain dalam "frame desain", lalu tiap awal kalimat narasi (dan kata punchline) menjadi **jangkar**; frame video dipetakan ke frame desain secara linear di antara jangkar (`toDesign`, `data/timing.json` dari `scripts/audio/build_uji_acuan.py`). SFX memakai pemetaan yang sama. Dengan ini narasi ↔ adegan cocok per kata berapa pun panjang suaranya.
+
+**Subtitle dari kata narasi**: timing dari Whisper, **ejaan dari naskah** (gabung token `-xxx`, pasangkan per indeks; Whisper sering salah eja, mis. "Priya", "pari"). Potongan 1–3 kata, kata kunci berdiri sendiri, potong setelah tanda baca. Font Poppins ExtraBold **lokal** (`public/fonts/`, dimuat `FontFace` + `delayRender`) karena browser render tidak bisa mengambil fonts.gstatic.com lewat proxy.
