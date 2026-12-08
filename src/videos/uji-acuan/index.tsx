@@ -17,13 +17,14 @@ import { useGlbScene } from "../../engine/glbLoader";
 import { getSoftPuffTex } from "../../engine/fx";
 import { Watermark } from "../../engine/ui/Watermark";
 import type { Vec3 } from "../../engine/types";
+import { AirParit, Awan, Bunga, Genangan, JejakRantai, Kerikil, Pohon, Riak, Rumput, Semak, Tebing, tataAlam, texTanahHD, texTebingHD } from "./alam";
 
 // font lokal (unduhan Google Fonts, OFL) — browser render tidak bisa memuat fonts.gstatic.com lewat proxy
 const fontFamily = "PoppinsXB";
 const fontHandle = typeof document !== "undefined" ? delayRender("font Poppins") : null;
 if (typeof document !== "undefined") {
   const ff = new FontFace(fontFamily, `url(${staticFile("fonts/Poppins-ExtraBold.woff2")}) format("woff2")`, { weight: "800" });
-  ff.load().then((x) => { document.fonts.add(x); continueRender(fontHandle!); }).catch(() => continueRender(fontHandle!));
+  ff.load().then((x) => { (document.fonts as unknown as { add: (f: FontFace) => void }).add(x); continueRender(fontHandle!); }).catch(() => continueRender(fontHandle!));
 }
 
 export const UJI_ACUAN_FRAMES = 300;
@@ -275,7 +276,7 @@ const tankPose = (f: number) => { const [y, z, pitch] = spline(TANK_KEYS, f); re
 
 /* ---------------------------------------------------------------- partikel lumpur & debu */
 const MUD_GEO = new THREE.IcosahedronGeometry(1, 1);
-const MUD_MAT = new THREE.MeshStandardMaterial({ color: "#5a3d22", roughness: 0.25 });
+const MUD_MAT = new THREE.MeshStandardMaterial({ color: "#6a4a2a", roughness: 0.12, transparent: true, opacity: 0.92 });
 const Cipratan: React.FC<{ f: number; t0: number; at: Vec3; n: number; power: number; seed: number }> = ({ f, t0, at, n, power, seed }) => {
   const ref = React.useRef<THREE.InstancedMesh>(null);
   const t = (f - t0) / FPS;
@@ -291,14 +292,27 @@ const Cipratan: React.FC<{ f: number; t0: number; at: Vec3; n: number; power: nu
       let y = at[1] + vy * tt - 4.9 * tt * tt;
       const landed = y < at[1];
       y = Math.max(at[1], y);
-      const r = (0.05 + rnd(seed + i * 6.6) * 0.12) * (landed ? 0.6 : 1) * (t < 0 ? 0 : 1) * (t > 2.2 ? 0 : 1);
-      const stretch = landed ? 0.4 : 1 + Math.min(1.5, Math.abs(vy - 9.8 * tt) * 0.12);
+      const r = (0.018 + Math.pow(rnd(seed + i * 6.6), 2) * 0.06) * (landed ? 0.6 : 1) * (t < 0 ? 0 : 1) * (t > 2.2 ? 0 : 1);
+      const stretch = landed ? 0.4 : 1 + Math.min(1.5, Math.abs(vy - 9.8 * tt) * 0.06);
       m.compose(new THREE.Vector3(at[0] + vx * tt, y, at[2] + vz * tt), new THREE.Quaternion(), new THREE.Vector3(r, r * stretch, r));
       im.setMatrixAt(i, m);
     }
     im.instanceMatrix.needsUpdate = true;
   });
   return <instancedMesh ref={ref} args={[MUD_GEO, MUD_MAT, n]} castShadow />;
+};
+/** mahkota cipratan: dinding air terbuka yang naik, melebar, lalu runtuh */
+const Mahkota: React.FC<{ f: number; t0: number; at: Vec3; size?: number }> = ({ f, t0, at, size = 1 }) => {
+  const t = (f - t0) / FPS;
+  if (t < 0 || t > 1.1) return null;
+  const up = Math.sin(Math.min(1, t / 0.9) * Math.PI);
+  const r = (0.9 + t * 2.4) * size;
+  return (
+    <mesh position={[at[0], at[1] + (1.4 * up * size) / 2, at[2]]} scale={[r, Math.max(0.02, 1.4 * up * size), r * 0.75]}>
+      <cylinderGeometry args={[1.0, 0.7, 1, 40, 4, true]} />
+      <meshStandardMaterial color="#7a5a36" roughness={0.1} transparent opacity={0.75 * (1 - t / 1.1)} side={THREE.DoubleSide} depthWrite={false} />
+    </mesh>
+  );
 };
 /** gelombang lumpur: cincin yang mengembang & meluruh di sekitar titik hantam */
 const Gelombang: React.FC<{ f: number; t0: number; at: Vec3 }> = ({ f, t0, at }) => {
@@ -340,59 +354,40 @@ const Debu: React.FC<{ f: number; t0: number; at: Vec3; n?: number; size?: numbe
 /* ---------------------------------------------------------------- dunia: parit, tanah, latar */
 const TRENCH_HALF = 4.4, TRENCH_DEPTH = 2.4;
 const Dunia: React.FC<{ f: number }> = ({ f }) => {
-  const tanah = useMemo(texTanah, []);
-  const tebing = useMemo(texTebing, []);
-  const rumput = useMemo(texRumput, []);
+  const tanah = useMemo(texTanahHD, []);
+  const tebing = useMemo(texTebingHD, []);
   const sky = useMemo(() => skyMat(4.0), []);
-  const trees = useMemo(() => Array.from({ length: 70 }, (_, i) => {
-    const side = i % 2 ? 1 : -1;
-    return { x: -80 + rnd(i) * 160, z: side * (30 + rnd(i * 3) * 50), h: 4 + rnd(i * 5) * 5, c: ["#6f7a3e", "#7d8644", "#5f6b38", "#8a8e4c"][i % 4] };
-  }), []);
-  const tufts = useMemo(() => Array.from({ length: 260 }, (_, i) => {
-    const side = rnd(i * 1.7) > 0.5 ? 1 : -1;
-    return { x: -24 + rnd(i) * 48, z: side * (TRENCH_HALF + 0.4 + rnd(i * 2.3) * 16), s: 0.35 + rnd(i * 4.1) * 0.4, r: rnd(i * 8.8) * Math.PI };
-  }), []);
-  const grassMat = useMemo(() => new THREE.MeshStandardMaterial({ map: rumput, alphaTest: 0.4, side: THREE.DoubleSide, roughness: 0.9 }), [rumput]);
-  const grassGeo = useMemo(() => new THREE.PlaneGeometry(1, 1).translate(0, 0.5, 0), []);
-  const sway = Math.sin(f * 0.09) * 0.06;
+  const L = useMemo(() => tataAlam(TRENCH_HALF), []);
   return (
     <group>
       <mesh material={sky} scale={400}><sphereGeometry args={[1, 32, 16]} /></mesh>
-      {/* tanah dua sisi parit */}
+      <Awan f={f} />
+      {/* tanah dua sisi parit: tekstur lukis 2K + bump */}
       {[-1, 1].map((s) => (
         <mesh key={s} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, s * (TRENCH_HALF + 0.3 + 100)]} receiveShadow>
           <planeGeometry args={[400, 200]} />
-          <meshStandardMaterial map={tanah} roughness={0.93} />
+          <meshStandardMaterial map={tanah.col} bumpMap={tanah.bump} bumpScale={2.5} roughness={0.93} />
         </mesh>
       ))}
-      {/* tebing parit berlapis strata */}
-      {[-1, 1].map((s) => (
-        <mesh key={s} position={[0, -TRENCH_DEPTH / 2, s * (TRENCH_HALF + 0.15)]} rotation={[s * 0.16, s > 0 ? Math.PI : 0, 0]} receiveShadow>
-          <planeGeometry args={[400, TRENCH_DEPTH + 0.4, 200, 6]} />
-          <meshStandardMaterial map={tebing} roughness={0.95} />
-        </mesh>
-      ))}
-      {/* lumpur basah di dasar: mengilap memantulkan langit */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.95, 0]} receiveShadow>
-        <planeGeometry args={[400, TRENCH_HALF * 2 + 0.6]} />
-        <meshStandardMaterial color="#4a3320" roughness={0.42} metalness={0} envMapIntensity={0.45} />
-      </mesh>
-      {/* barisan pohon & bukit latar (memudar oleh kabut) */}
-      {trees.map((t, i) => (
-        <group key={i} position={[t.x, 0, t.z]}>
-          <mesh position={[0, t.h * 0.15, 0]}><cylinderGeometry args={[0.15, 0.2, t.h * 0.3, 8]} /><meshStandardMaterial color="#5a4630" roughness={0.9} /></mesh>
-          <mesh position={[0, t.h * 0.6, 0]} castShadow><coneGeometry args={[t.h * 0.22, t.h * 0.8, 10]} /><meshStandardMaterial color={t.c} roughness={0.9} /></mesh>
-        </group>
-      ))}
+      <JejakRantai x={[-1.33, 1.33]} z0={-40} z1={-TRENCH_HALF - 0.4} />
+      <Genangan spots={L.genangan} />
+      <Kerikil spots={L.kerikil} />
+      {/* tebing parit tak rata, basah di bawah */}
+      <Tebing side={-1} half={TRENCH_HALF} depth={TRENCH_DEPTH} tex={tebing} />
+      <Tebing side={1} half={TRENCH_HALF} depth={TRENCH_DEPTH} tex={tebing} />
+      {/* air parit berlumpur: pantulan nyata + riak bergerak */}
+      <AirParit f={f} y={-1.92} width={TRENCH_HALF * 2 + 0.8} sun={SUN_DIR} />
+      <Rumput f={f} spots={L.ilalang} ilalang />
+      {/* vegetasi: pohon bulat + cemara, semak, rumput, bunga */}
+      <Pohon trees={L.trees} />
+      <Semak spots={L.semak} />
+      <Rumput f={f} spots={L.rumput} />
+      <Bunga spots={L.bunga} />
       {[-70, -20, 35, 90].map((x, i) => (
         <mesh key={i} position={[x, -6, -120 - i * 10]} scale={[60, 16 + i * 3, 20]}><sphereGeometry args={[1, 24, 12]} /><meshStandardMaterial color="#8d9a6a" roughness={1} /></mesh>
       ))}
-      {/* rumput kartu alfa berlapis, bergoyang angin */}
-      {tufts.map((t, i) => (
-        <group key={i} position={[t.x, 0, t.z]} rotation={[0, t.r, sway * (0.6 + rnd(i) * 0.8)]} scale={t.s}>
-          <mesh geometry={grassGeo} material={grassMat} />
-          <mesh geometry={grassGeo} material={grassMat} rotation={[0, Math.PI / 2, 0]} />
-        </group>
+      {[-50, 10, 70].map((x, i) => (
+        <mesh key={`n${i}`} position={[x, -7, 130 + i * 8]} scale={[55, 15 + i * 2, 20]}><sphereGeometry args={[1, 24, 12]} /><meshStandardMaterial color="#93a070" roughness={1} /></mesh>
       ))}
       {/* properti gaya acuan di bibir parit */}
       <Glb path={K + "karung_pasir.glb"} position={[-6.5, 0, -TRENCH_HALF - 0.9]} />
@@ -543,10 +538,13 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
           <Kapsul s={{ body: "#6a6e48", hat: "beret", expr: f < IMPACT + 6 ? "kaget" : f > 262 ? "senang" : "sombong", mouth: talk, blink, mug: true, half: true, wave: f > 262 ? smooth((f - 262) / 8) : 0 }} position={[-0.42, 2.1, -0.05]} rotY={0.5} />
         </Glb>
       </group>
-      <Cipratan f={f} t0={IMPACT} at={nose} n={70} power={6.2} seed={3} />
-      <Cipratan f={f} t0={REAR_DROP} at={rear} n={36} power={4.0} seed={17} />
+      <Cipratan f={f} t0={IMPACT} at={nose} n={180} power={6.4} seed={3} />
+      <Mahkota f={f} t0={IMPACT} at={[0, -1.92, 3.4]} size={1.3} />
+      <Mahkota f={f} t0={REAR_DROP} at={[0, -1.92, -3.6]} size={0.8} />
+      <Riak f={f} from={REAR_DROP + 14} at={[[1.75, -1.92, -1.8], [-1.75, -1.92, 1.4], [0.4, -1.92, 3.95], [-0.5, -1.92, -3.85]]} period={42} />
+      <Cipratan f={f} t0={REAR_DROP} at={rear} n={90} power={4.0} seed={17} />
       <Gelombang f={f} t0={IMPACT} at={[0, -1.95, 3.6]} />
-      <Debu f={f} t0={IMPACT - 2} at={[0, -1.6, 3.0]} n={10} size={2.2} color="#b89064" seed={5} />
+      <Debu f={f} t0={IMPACT - 1} at={[0, -1.7, 3.2]} n={14} size={2.0} color="#cdb08a" seed={5} />
       <Debu f={f} t0={0} at={[0, 0, -8.5]} n={8} size={1.8} seed={9} />
       {/* papan titian kayu bibir parit -> spatbor tank */}
       {[-1, 1].map((sd) => (
