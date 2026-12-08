@@ -9,6 +9,11 @@
    - Ekstrak 18 frame acuan langsung dari file `.mp4` hasil render Colab menggunakan `ffmpeg` dan gabungkan menjadi lembar kontak `exports/qa/<slug>-qa.jpg`.
    - Verifikasi visual + cek spesifikasi (`ffprobe`: **`1080×1920`, `30 fps`** untuk video baru; video 60 fps sebelum 8 Des 2026 tetap `60 fps`, durasi video & audio cocok, loudness `~-14 LUFS`, ukuran `< 100 MB` untuk GitHub — bila 60 fps mendekati/melewati batas, naikkan `--crf` ke `20–22`).
 
+## 1b. Colab Dulu (ditetapkan 8 Des 2026)
+- **Suara (VoxCPM2) dan render MP4 selalu di Colab T4**, termasuk klip uji pendek. Kontainer lokal hanya untuk still QA (`--scale=0.4`, ≤ 2 paralel, `timeout`) dan audio mix. Dunia penuh (air berpantulan + ribuan rumput) memakan beberapa menit per frame di CPU lokal; still bisa macet.
+- Urutan satu sesi: `colab new -s <slug> --gpu T4` → tambahkan host runtime baru (`8080-gpu-t4-…prod.r.colab.dev`) lewat `update_environment` → unggah paket `tar` (src, scripts, voices, package*.json, tsconfig, remotion.config.ts, aset `public/` yang dipakai **termasuk semua JSON yang di-`import` kode**, mis. `public/models/kit/blendkit/KATALOG.json` & `CREDITS.json`, kalau tidak bundel gagal) → paralel: `pip install --no-deps voxcpm==2.0.3 inflect addict simplejson sortedcontainers argbind && pip install faster-whisper` lalu `VOX_DEVICE=cuda VOX_FPS=30 python3 scripts/audio/voice_vox.py …` (4 take) **dan** Node + `npm ci` + `colab_setup_gpu.sh` → unduh `voice.json` + klip → mix & linimasa lokal → unggah perubahan → render → unduh → `colab stop` → `colab usage` = `0.00/hr`.
+- Proses panjang di Colab dijalankan `Popen(..., start_new_session=True)` dengan log ke `/content/*.log`; pantau dengan skrip poll kecil (`colab exec -f poll.py`) dari Monitor, bukan loop `exec` yang menahan kernel.
+
 ## 2. Render GPU Google Colab (Wajib untuk Video MP4)
 - **Semua render video penuh (`.mp4`) dijalankan di Google Colab T4 GPU**, bukan CPU container (kecuali user meminta render lokal lewat `scripts/render/render_lokal.sh`).
 - **JANGAN pakai TPU (`V5E1`/`V6E1`)** — sangat lambat (±10 frame/menit) dan boros unit.
