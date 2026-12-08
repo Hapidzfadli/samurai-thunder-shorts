@@ -54,14 +54,11 @@ Urutkan hasil pencarian `asset_type:<tipe> is_free:true <kata kunci>` menurut **
 File berukuran **meter nyata**. Di adegan kalikan dengan `SKALA_DUNIA = tinggi_kartu_tokoh / 1,75` (Dimas 2,2 → ×1,26). Contoh: mobil 4,5 m → `s={5.7}`; rumah 9 m → `s={11.3}`. Jangan campur dua skala di satu adegan.
 
 ## 6. Pemakaian di Remotion
-```tsx
-// kit.ts: daftarkan nama RELATIF terhadap public/models/kit/ (tanpa .glb)
-export const KIT = ["blendkit/mobil/ford-mustang-car-2015", "blendkit/bangunan/office-building"];
-<Kit3DProvider urls={KIT}> <KitProp name="blendkit/mobil/ford-mustang-car-2015" p={[0,0,0]} s={5.7} /> </Kit3DProvider>
-```
-- Nama yang dipakai **wajib** ada di `urls`, kalau tidak: error "Aset kit belum dipratmuat".
-- Tekstur: muat `albedo.jpg` (sRGB), `rough.jpg`, `normal.jpg` (non-color) lewat `useTexture(staticFile("models/kit/blendkit/tekstur/<slug>/albedo.jpg"))`, ulang tiap ±2 m; pakai `pbrMat` agar kena pencahayaan 4 lapis.
-- Langit: tekstur panorama pada kubah langit (`BackSide`), bukan sebagai latar datar; atur exposure per adegan.
+Aset berada di `public/models/kit/blendkit/` (nama pakai `blendkit/<kategori>/<slug>`, relatif terhadap `public/models/kit/`).
+- Muat model dengan loader GLB proyek (`loadGlbCached("models/kit/blendkit/<kategori>/<slug>.glb")` di `src/engine/glbLoader.tsx`) atau, bila tersedia di branch kerja, `Kit3DProvider urls={["blendkit/<kategori>/<slug>"]}` + `<KitProp name="blendkit/<kategori>/<slug>" s={SKALA_DUNIA} />`. Nama yang dipakai **wajib** dipratmuat.
+- Tekstur: muat `albedo.jpg` (sRGB), `rough.jpg`, `normal.jpg` (non-color) dengan `THREE.TextureLoader` di dalam `delayRender`/`continueRender`, ulang tiap ±2 m, material lewat `pbrMat` agar kena pencahayaan 4 lapis.
+- Langit: panorama pada kubah langit (`BackSide`), bukan latar datar; atur exposure per adegan.
+- Lembar kalibrasi visual (`KalibrasiBlendkitModel`/`KalibrasiBlendkitTekstur`) ada di branch kerja `claude/beautiful-gauss-e4r51c`; di mesin lain cukup render model dalam grid dengan manusia 1,75 m sebagai pembanding skala sebelum dipakai.
 
 ## 7. Render Colab
 - Paket aset ke Colab **harus menyertakan** berkas `.glb` yang dipakai **dan** semua berkas non-`.glb` kit Kenney (`Textures/colormap.png`). Tanpa itu hasil render pucat putih (pernah terjadi pada "Hacker Gagal").
@@ -71,3 +68,8 @@ export const KIT = ["blendkit/mobil/ford-mustang-car-2015", "blendkit/bangunan/o
 - `CREDITS.json` menyimpan judul, pembuat, lisensi, `assetBaseId`. `cc_zero` bebas; `royalty_free` bebas dipakai komersial tanpa membagikan ulang aset mentahnya.
 - **Repo ini PUBLIK**: hanya aset `cc_zero` dan buatan sendiri (rel prosedural) yang di-commit. Aset `royalty_free` **tidak di-commit**: `blendkit_standar.py` menulis `public/models/kit/blendkit/.gitignore` otomatis. Di sesi/mesin baru, buat ulang dengan `python3 scripts/kit/blendkit_standar.py bangun` (butuh API key), atau kirim paket aset lokal ke Colab (render memakai file lokal, bukan repo).
 - Video hasil render boleh memuat aset `royalty_free` (itu penggunaan, bukan redistribusi aset).
+
+## 9. Hubungan dengan alat lama (`scripts/blendkit_fetch.py`, `public/models/blendkit/bk_*.glb`)
+- `blendkit_fetch.py` + `blender/common/normalize_glb.py` = **ambil satu aset spesifik berdasarkan nama** (mis. jip militer untuk satu video). Aset lamanya (`public/models/blendkit/`) tetap valid dan tidak diubah.
+- `blendkit_standar.py` = **perpustakaan standar per kategori** (trending, gerbang kualitas, skala nyata, katalog, lisensi). Untuk video baru, cek katalog `public/models/kit/blendkit/KATALOG.md` dahulu; pakai alat lama hanya bila aset yang dibutuhkan belum ada.
+- Catatan lisensi: repo ini publik. Aset `royalty_free` yang sudah ter-commit lebih dulu di `public/models/blendkit/` sebaiknya ditinjau ulang (tidak dihapus otomatis); aset baru `royalty_free` tidak di-commit.

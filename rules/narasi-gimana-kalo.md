@@ -1,5 +1,7 @@
 # Gaya Narasi "Gimana Kalo…" + Voiceover Halus
 
+> **Catatan (8 Des 2026):** standar utama kini acuan "Tank Doormat" (`rules/README.md`). Gaya "Gimana kalo…" adalah **alternatif kalimat/hook** untuk topik eksperimen pikiran; tempo, visual, dan audio tetap mengikuti acuan tank (±170–180 kata/menit).
+
 Format alternatif selain hook "Pria ini …" (`rules/README.md`): **eksperimen pikiran berantai** yang terasa seperti ngobrol dengan penonton. Acuan: analisis video "kucing + roti mentega" (63 dtk, 24 kalimat) — dipakai sebagai pola penulisan & karakter suara, **bukan** meniru suara orang tertentu.
 
 ## 0. Acuan video berikutnya: "HowCome" (HANYA gaya)

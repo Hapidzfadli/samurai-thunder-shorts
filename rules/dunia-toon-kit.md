@@ -1,7 +1,7 @@
 # Gaya Dunia Toon + Kit CC0 — acuan "Sawah Tikus"
 
 Acuan: [`src/videos/sawah-tikus/`](../src/videos/sawah-tikus/) → [`exports/sawah-tikus-60fps-v1.mp4`](../exports/sawah-tikus-60fps-v1.mp4) (57,5 dtk, 60 fps, -14,3 LUFS, QA: `exports/qa/sawah-tikus-qa.jpg`).
-Acuan **teknik produksi** dunia toon + kit CC0 (bukan acuan hook: tayangan hanya ±1 rb dibanding Kotak Komputer ±30 rb; hook wajib mengikuti `README.md` bagian "Hook Gaya Kotak Komputer"). Aturan 5 babak, kamera `roll = 0`, karakter `drawRetro` `faceCam: true`, audio & render tetap mengikuti `README.md`, `camera.md`, `character-action.md`, `audio-voice.md`, `render-colab.md`.
+Acuan **teknik produksi** dunia toon + kit CC0 (bukan acuan hook: tayangan hanya ±1 rb dibanding Kotak Komputer ±30 rb; hook wajib mengikuti `README.md` bagian "Hook"). Alur cerita, kamera, karakter, audio & render mengikuti standar acuan tank di `README.md`, `camera.md`, `character-action.md`, `audio-voice.md`, `render-colab.md`.
 
 ## 1. Alur kerja yang terbukti (urut, tiap tahap commit + push + kirim gambar)
 1. Pemeran + properti → `Sheet…` (still) → persetujuan.
@@ -13,7 +13,7 @@ Acuan **teknik produksi** dunia toon + kit CC0 (bukan acuan hook: tayangan hanya
 ## 2. Dunia toon (tanpa garis tepi)
 - Dunia 3D **tanpa line art**: bungkus isi dengan `<OutlineCtx.Provider value={false}>` (`src/engine/primitives.tsx`); `CinePost` `ink.strength: 0`. Karakter `drawRetro` boleh tetap berkontur.
 - Palet alami berkabut (bukan jenuh): langit `RetroSky` mood `kabut`/`malamKabut`, kabut warna hangat, matahari kontra-cahaya rendah, bayangan lembut, kontras ≈1,05 & saturasi ≈1,12. Mood per adegan (senja/malam/siang) lewat `MOODS`; adegan analogi **wajib kontras terang** (mood `siang`).
-- **Pakai kit CC0, jangan memodelkan ulang**: Quaternius Stylized Nature MegaKit di `public/models/kit/nature/` (lisensi `LICENSE_CC0.txt`). Muat **sekali** lewat satu `KitProvider` + `KitCtx` (`loadGlbCached` + satu `delayRender`). **Jangan** `useGlbScene` per instance (render time-out). Sebar aset dengan `far()` (cull jarak kamera); batu/rumput/bunga dekat lensa harus kecil.
+- **Pakai kit CC0, jangan memodelkan ulang**: Katalog terpadu 6 kategori (`city/`, `interior/`, `vehicles/`, `food/`, `animals/`, `nature/`) tersedia di `public/models/kit/` (`manifest.json`, `LICENSE_CC0.txt`; rincian & panduan lengkap di [`docs/KIT_CATALOG.md`](../docs/KIT_CATALOG.md) dan QA visual `KitCatalog` → `exports/qa/kit-catalog-qa.jpg`). Muat **sekali** lewat `KitProvider` + `KitAsset` / `InstancedKit` / `AnimatedGlb` (`DRACOLoader` + `MeshoptDecoder` deterministik 60 fps, satu `delayRender`). Catatan hewan beranimasi (`animals/*.glb`): gunakan `recommendedScale` dari `manifest.json`; aset `nature/*.gltf` lama dipertahankan demi kompatibilitas `SawahTikus`. **Jangan** `useGlbScene` per instance. Sebar aset massal lewat `InstancedKit` / `far()`.
 - Tanaman massal (padi) = `InstancedMesh` tuft multi-bilah tipis + gradient 4 langkah; sisakan **jalur pematang depan** dipangkas (skala-Y 0,09–0,28) agar tokoh & hewan terlihat.
 
 ## 3. Skala & kamera (pelajaran keras)

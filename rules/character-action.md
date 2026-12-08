@@ -1,4 +1,11 @@
-# Karakter Retro & Aturan Aksi Fisik
+# Karakter 2.5D & Aturan Aksi Fisik — acuan "Tank Doormat"
+
+## 0. Target Gaya Tokoh (acuan)
+- **Badan kapsul/kacang 3D** yang terkena cahaya dan bayangan dunia, **garis tinta hitam** (outline *inverted hull*: salinan mesh skala ±1,03, `side: BackSide`, hitam), lengan & kaki batang silinder tipis bergaris, topi/helm/baret 3D, pakaian sesuai peran lewat warna badan + aksesori 3D.
+- **Kepala bola putih dengan wajah 2D** (mata, alis, mulut dari kanvas `drawRetro`/`faceAt` sebagai tekstur di bola kepala), ekspresi kartun jelas.
+- **Hanya tokoh yang bergaris tinta**; dunia tanpa outline, sehingga tokoh selalu menonjol.
+- Banyak tokoh latar yang ikut bergerak (berjalan, menunjuk, mengangkat barang), dilihat dari segala arah termasuk top-down.
+- **Sementara** (sampai mesin tokoh kapsul selesai dan disetujui): pakai sistem `RetroCard` di bawah, dengan bayangan kontak, tint/rim sesuai cahaya set, dan DoF. Semua aturan gerakan hidup (§2b), animasi toon (§2c), dan aksi fisik (§4) tetap berlaku untuk kedua sistem.
 
 ## 1. Sistem Karakter (`src/characters/`)
 - **Mesin Gambar (`drawRetro.ts`)**: kepala bulat putih dengan bayangan cel lavender satu sisi, rambut bergradasi + kilap, mata ekspresif (`senang`, `licik`, `datar`, `kaget`, `marah`, `takut`, `meringis`, `sedih`, `nyengir`), pakaian berdetail (`lapel`, `collar`, `tie`, `pocket`, `pen`, `badge`, `nametag`, `apron`, `belt`, `hat`, `glasses`), garis tinta tebal.
