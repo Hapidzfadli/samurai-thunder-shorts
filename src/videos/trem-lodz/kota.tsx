@@ -306,7 +306,7 @@ export const Depo: React.FC = () => {
       {[-7.5, -2, 2, 7.5].map((z, i) => <mesh key={i} material={dinding} position={[L / 2, H / 2, z]} castShadow><boxGeometry args={[0.6, H, i === 0 || i === 3 ? 3 : 1]} /></mesh>)}
       <mesh material={dinding} position={[L / 2, H - 0.8, 0]} castShadow><boxGeometry args={[0.6, 1.6, W]} /></mesh>
       {/* atap lengkung */}
-      <mesh material={atap} position={[0, H, 0]} rotation={[0, 0, Math.PI / 2]} scale={[1, 1, 0.45]} castShadow receiveShadow>
+      <mesh material={atap} position={[0, H, 0]} rotation={[0, 0, Math.PI / 2]} scale={[0.45, 1, 1]} castShadow receiveShadow>
         <cylinderGeometry args={[W / 2 + 0.4, W / 2 + 0.4, L + 1, 28, 1, true, 0, Math.PI]} />
       </mesh>
       {/* lantai dalam + rel depo */}

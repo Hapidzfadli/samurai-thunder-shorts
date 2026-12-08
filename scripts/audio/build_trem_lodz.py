@@ -134,8 +134,8 @@ for klik in (590, 712):
     E.put(out, kit("bip"), warp(klik), 0.35, -0.1)
     E.put(out, kit("logam_berderit"), warp(klik + 6), 0.45, -0.2)
 # trem 2 salah belok: decit panjang
-E.put(out, kit("decit"), warp(620), 0.55, -0.2)
-E.bed(out, kit("roda_putar", dur=3.0), warp(600), warp(680), 0.35, fade=0.3, pan=-0.1)
+E.put(out, kit("decit"), warp(642), 0.55, -0.2)
+E.bed(out, kit("roda_putar", dur=3.0), warp(610), warp(690), 0.35, fade=0.3, pan=-0.1)
 # trem 3 anjlok
 E.put(out, kit("denting"), warp(690), 0.3, 0.3)
 E.put(out, kit("percikan_gesek"), warp(748), 0.75, -0.1)
@@ -144,7 +144,7 @@ E.put(out, kit("gedebuk"), warp(754), 0.9)
 E.put(out, kit("kaca_pecah"), warp(757), 0.45, 0.2)
 E.put(out, kit("beton_runtuh"), warp(758), 0.6, -0.2)
 # whoosh kamera di tiap gerak cepat / pindah lokasi
-for d, pan in ((78, -0.3), (150, 0.3), (205, -0.3), (368, 0.3), (468, -0.2), (598, 0.2), (640, -0.3), (800, 0.3), (1030, -0.2), (1060, 0.3), (1108, -0.3)):
+for d, pan in ((78, -0.3), (150, 0.3), (198, -0.3), (260, 0.2), (368, 0.3), (468, -0.2), (558, 0.25), (587, -0.25), (611, 0.3), (678, -0.3), (798, 0.3), (840, -0.2), (928, 0.25), (1028, -0.2), (1059, 0.3), (1108, -0.3)):
     E.put(out, kit("swoosh"), warp(d), 0.38, pan)
 # polisi: lampu berkedip -> bip ritmis lembut
 for d in range(930, 1030, 15):
