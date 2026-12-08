@@ -283,7 +283,7 @@ const Adegan: React.FC<{ f: number; fv: number; hide?: string }> = ({ f, fv, hid
         <Kapsul s={{ ...BOCAH, half: true, expr: f > 1060 ? "senang" : "sombong", blink: blink(3), wave: f < B.l4b ? 0.35 + Math.sin(f * 0.6) * 0.15 : 0.9 }} position={[KX, 0.05, -0.15]} rotY={0} />
       )}
       {f >= B.l4a && f < B.l4b && (
-        <group position={[KX + 0.15, 0.775, 0.55]} rotation={[0, 0.5, 0]} scale={1.6}>
+        <group position={[KX + 0.48, 0.775, 1.0]} rotation={[0, 0.9, 0]} scale={1.6}>
           <Glb path={K_LODZ + "remot.glb"} />
           <mesh position={[0, 0.0285, -0.06]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[0.06, 0.03]} /><meshStandardMaterial map={selotip} roughness={0.7} /></mesh>
         </group>
