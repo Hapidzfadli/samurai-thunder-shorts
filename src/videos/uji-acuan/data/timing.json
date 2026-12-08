@@ -7,111 +7,127 @@
    0
   ],
   [
+   58,
+   84
+  ],
+  [
+   126,
+   154
+  ],
+  [
+   214,
+   219
+  ],
+  [
+   262,
+   257
+  ],
+  [
    300,
    300
   ]
  ],
  "lineStarts": [
   3,
-  58,
-  126,
-  214
+  84,
+  154,
+  219
  ],
  "words": [
   {
    "w": "Pria",
-   "from": 0,
-   "to": 6
+   "from": 3,
+   "to": 12
   },
   {
    "w": "ini",
-   "from": 6,
-   "to": 13
+   "from": 12,
+   "to": 18
   },
   {
    "w": "sengaja",
-   "from": 13,
-   "to": 20
-  },
-  {
-   "w": "menceburkan",
-   "from": 20,
+   "from": 18,
    "to": 30
   },
   {
-   "w": "tanknya",
+   "w": "menceburkan",
    "from": 30,
-   "to": 40
+   "to": 50
+  },
+  {
+   "w": "tanknya",
+   "from": 50,
+   "to": 62
   },
   {
    "w": "ke",
-   "from": 40,
-   "to": 44
+   "from": 62,
+   "to": 67
   },
   {
    "w": "parit.",
-   "from": 44,
-   "to": 58
+   "from": 67,
+   "to": 77
   },
   {
    "w": "Bukan",
-   "from": 58,
-   "to": 68
+   "from": 84,
+   "to": 95
   },
   {
    "w": "kecelakaan.",
-   "from": 68,
-   "to": 86
+   "from": 95,
+   "to": 116
   },
   {
    "w": "Itu",
-   "from": 86,
-   "to": 92
+   "from": 121,
+   "to": 127
   },
   {
    "w": "rencananya.",
-   "from": 92,
-   "to": 126
+   "from": 127,
+   "to": 142
   },
   {
    "w": "Tanknya",
-   "from": 126,
-   "to": 140
+   "from": 154,
+   "to": 165
   },
   {
    "w": "jadi",
-   "from": 140,
-   "to": 150
+   "from": 165,
+   "to": 173
   },
   {
    "w": "jembatan",
-   "from": 150,
-   "to": 174
+   "from": 173,
+   "to": 189
   },
   {
    "w": "buat",
-   "from": 174,
-   "to": 184
+   "from": 189,
+   "to": 194
   },
   {
    "w": "pasukan.",
-   "from": 184,
-   "to": 214
+   "from": 194,
+   "to": 207
   },
   {
    "w": "Teman-temannya",
-   "from": 214,
-   "to": 240
+   "from": 219,
+   "to": 239
   },
   {
-   "w": "menyebutnya...",
-   "from": 240,
-   "to": 262
+   "w": "menyebutnya…",
+   "from": 239,
+   "to": 257
   },
   {
    "w": "keset.",
-   "from": 262,
-   "to": 290
+   "from": 257,
+   "to": 273
   }
  ]
 }

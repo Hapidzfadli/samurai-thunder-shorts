@@ -46,9 +46,24 @@ for ln, d in zip(lines, DESIGN_LINE_START):
     clips.append(y)
     prev_end = s + int(round(len(y) / E.SR * FPS))
 
+def selaras(ln):
+    """timing dari Whisper, ejaan dari naskah: gabung token '-xxx' ke kata sebelumnya, lalu pasangkan per indeks"""
+    ws = []
+    for w, a, b in ln["wordsSec"]:
+        if ws and w.startswith("-"):
+            ws[-1] = [ws[-1][0] + w, ws[-1][1], b]
+        else:
+            ws.append([w, a, b])
+    naskah = ln["text"].replace("...", "… ").split()
+    if len(naskah) == len(ws):
+        return [[t, a, b] for t, (_, a, b) in zip(naskah, ws)]
+    print("  ! jumlah kata beda, pakai Whisper:", ln["text"], [w[0] for w in ws])
+    return ws
+
+
 words = []
 for ln, s in zip(lines, starts):
-    for w, a, b in ln["wordsSec"]:
+    for w, a, b in selaras(ln):
         words.append({"w": w, "from": s + int(round(a * FPS)), "to": s + int(round(b * FPS))})
 keset = next((w["from"] for w in words if w["w"].lower().strip(".,!?…").startswith("keset")), starts[3] + 30)
 total = max(DESIGN_END, keset + 40, prev_end + 18)
