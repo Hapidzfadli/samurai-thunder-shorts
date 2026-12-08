@@ -155,15 +155,15 @@ const shakeAt = (f: number): Vec3 => {
 };
 
 /* ---------------------------------------------------------------- tokoh */
-const BOCAH: Soldier = { body: "#3a6a8a", hat: "kupluk", hatColor: "#c8463a", expr: "sombong", scale: 0.86 };
-const POLISI: Soldier = { body: "#2c3a5a", hat: "polisi", expr: "datar" };
+export const BOCAH: Soldier = { body: "#3a6a8a", outfit: { style: "jaket", shirt: "#f2c84a", accent: "#c8463a", pants: "#2e3a5a", shoes: "#ece4d2" }, hat: "kupluk", hatColor: "#c8463a", expr: "sombong", scale: 0.86 };
+export const POLISI: Soldier = { body: "#2c3a5a", outfit: { style: "seragam", accent: "#1a1e2a", pants: "#22283a", shoes: "#141414" }, hat: "polisi", expr: "datar" };
 const PENUMPANG: { s: Soldier; p: Vec3; r: number }[] = [
-  { s: { body: "#8a5a4a", hat: "rambut", hatColor: "#3a2a1a", expr: "kaget" }, p: [-6.2, 0.12, -8.3], r: 0.6 },
-  { s: { body: "#5a6a3a", hat: "beret", hatColor: "#6a2a2a", expr: "datar" }, p: [-7.4, 0.12, -8.6], r: 0.2 },
-  { s: { body: "#6a5a8a", hat: "rambut", hatColor: "#8a6a3a", expr: "kaget" }, p: [-8.6, 0.12, -8.2], r: -0.1 },
-  { s: { body: "#7a7a6a", hat: "none", expr: "datar", half: true }, p: [-9.6, -0.2, -8.9], r: 0.3 },
-  { s: { body: "#a0704a", hat: "rambut", hatColor: "#2a1a10", expr: "kaget" }, p: [-5.2, 0.12, -8.8], r: 0.8 },
-  { s: { body: "#4a5a6a", hat: "helm", hatColor: "#c8b070", expr: "datar" }, p: [-10.6, 0.12, -8.4], r: -0.4 },
+  { s: { body: "#8a5a4a", outfit: { style: "kemeja", pants: "#4a4a52" }, hat: "rambut", hatColor: "#3a2a1a", expr: "kaget" }, p: [-6.2, 0.12, -8.3], r: 0.6 },
+  { s: { body: "#5a6a3a", outfit: { style: "jaket", shirt: "#e8dcc0", accent: "#3a2a1a", pants: "#5a4a3a" }, hat: "beret", hatColor: "#6a2a2a", expr: "datar" }, p: [-7.4, 0.12, -8.6], r: 0.2 },
+  { s: { body: "#e8e0d0", outfit: { style: "kaos", accent: "#6a5a8a", pants: "#3a4a6a" }, hat: "rambut", hatColor: "#8a6a3a", expr: "kaget" }, p: [-8.6, 0.12, -8.2], r: -0.1 },
+  { s: { body: "#7a7a6a", outfit: { style: "kemeja", pants: "#3a3a3a" }, hat: "none", expr: "datar", half: true }, p: [-9.6, -0.2, -8.9], r: 0.3 },
+  { s: { body: "#c86a4a", outfit: { style: "kaos", accent: "#f2ead8", pants: "#2e3a5a" }, hat: "rambut", hatColor: "#2a1a10", expr: "kaget" }, p: [-5.2, 0.12, -8.8], r: 0.8 },
+  { s: { body: "#4a5a6a", outfit: { style: "seragam", accent: "#d8b860", pants: "#2a3038" }, hat: "helm", hatColor: "#c8b070", expr: "datar" }, p: [-10.6, 0.12, -8.4], r: -0.4 },
 ];
 const POS_BOCAH: Vec3 = [5.0, 0.12, -8.4];
 const ARAH_WESEL = Math.atan2(-3.4 - 5.0, -2.3 - -8.4);
@@ -283,7 +283,7 @@ const Adegan: React.FC<{ f: number; fv: number }> = ({ f, fv }) => {
       {f >= B.l7 && !inRoom && PENUMPANG.map((x, i) => <Kapsul key={i} s={{ ...x.s, blink: blink(10 + i) }} position={x.p} rotY={x.r} />)}
       {/* ---- pejalan kaki (kota hidup) */}
       {f >= B.l2 && f < B.l5 && [0, 1, 2].map((i) => (
-        <Kapsul key={i} s={{ body: ["#7a5a3a", "#3a5a4a", "#6a3a4a"][i], hat: i === 1 ? "beret" : "rambut", hatColor: "#3a2a1a", expr: "datar", walk: f * 0.2 + i, blink: blink(20 + i) }} position={[40 - i * 9 - (f - B.l2) * 0.045 * (i % 2 ? -1 : 1), 0.12, i % 2 ? 8.4 : -8.9]} rotY={i % 2 ? Math.PI / 2 : -Math.PI / 2} />
+        <Kapsul key={i} s={{ body: ["#7a5a3a", "#3a5a4a", "#6a3a4a"][i], outfit: { style: (["jaket", "kemeja", "kaos"] as const)[i], shirt: "#e8dcc0", accent: "#e8c860", pants: "#3a3a46" }, hat: i === 1 ? "beret" : "rambut", hatColor: "#3a2a1a", expr: "datar", walk: f * 0.2 + i, blink: blink(20 + i) }} position={[40 - i * 9 - (f - B.l2) * 0.045 * (i % 2 ? -1 : 1), 0.12, i % 2 ? 8.4 : -8.9]} rotY={i % 2 ? Math.PI / 2 : -Math.PI / 2} />
       ))}
 
       <CinePost
