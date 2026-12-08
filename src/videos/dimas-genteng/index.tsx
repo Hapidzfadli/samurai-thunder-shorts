@@ -50,44 +50,50 @@ const titikJalur = (pts: THREE.Vector3[], k: number) => new THREE.CatmullRomCurv
 
 /* ---------------------------------------------------------------- kamera: [frame, pos xyz, look xyz, fov, roll] */
 const JD = POS.jendela;
-const SHOTS: { from: number; keys?: number[][]; ikut?: { pts: THREE.Vector3[]; t0: number; off: Vec3 } }[] = [
-  { from: 0, keys: [[0, 12.0, 1.4, 1.9, 15.0, 2.7, 5.6, 36, -9], [30, 12.3, 1.9, 1.6, 15.0, 2.4, 5.4, 36, -5], [58, 12.6, 2.6, 1.3, 14.8, 2.2, 5.0, 38, -2]] },
+const SHOTS: { from: number; keys?: number[][]; ikut?: { pts: THREE.Vector3[]; t0: number; off: Vec3 }; jalan?: boolean }[] = [
+  { from: 0, keys: [[0, 12.4, 0.9, 1.6, 14.8, 1.0, 4.5, 44, -9], [30, 12.5, 1.0, 1.4, 14.9, 1.2, 4.6, 44, -5], [58, 12.6, 1.6, 1.1, 14.9, 2.2, 5.0, 46, -2]] },
   { from: 59, keys: [[59, 8, 4.6, 1.2, 2, 5.0, -5.4, 40, 10], [104, 1.6, 5.15, -2.0, JD[0], 4.95, JD[2], 34, 0]] },
   { from: 105, keys: [[105, 17.2, 2.5, 0.6, POS.layarLed[0], 2.05, POS.layarLed[2], 34, -8], [148, 18.6, 2.2, -0.8, POS.layarLed[0], 2.05, POS.layarLed[2], 30, 0]] },
   // L2 nama: terbang masuk lewat jendela ke Dimas di meja
-  { from: 149, keys: [[149, 0.3, 5.15, -1.6, 0, 5.0, -6, 42, 0], [178, 0.05, 5.05, -5.3, 0.1, 4.75, -9, 40, 0], [215, 0.7, 4.9, -8.5, 0.2, 4.65, -10.8, 36, 0], [255, 0.9, 4.85, -9.1, 0.2, 4.65, -10.8, 32, 0]] },
+  { from: 149, keys: [[149, 0.3, 5.15, -1.6, 0, 5.0, -6, 42, 0], [178, 0.05, 5.05, -5.3, 0.1, 4.75, -9, 40, 0], [215, 0.9, 4.95, -7.5, 0.2, 4.7, -10.35, 40, 0], [255, 1.0, 4.9, -7.8, 0.2, 4.7, -10.35, 38, 0]] },
   // L3 target: dari balik bahu ke jendela, lalu keluar menuju papan LED
-  { from: 256, keys: [[256, 1.0, 5.25, -11.9, 0.1, 4.9, -5.5, 40, 0], [298, 0.8, 5.15, -11.5, 0.1, 4.95, -5.5, 38, 0]] },
+  { from: 256, keys: [[256, 0.95, 5.45, -12.05, -0.25, 4.55, -5.5, 54, 0], [298, 0.85, 5.4, -11.9, -0.2, 4.6, -5.5, 52, 0]] },
   { from: 299, keys: [[299, 0.1, 5.0, -6.4, 0.5, 4.6, 0, 46, 0], [318, 0.2, 4.9, -4.2, 6, 3.6, -1, 46, -6], [348, 11, 3.4, -0.4, POS.layarLed[0], 2.2, POS.layarLed[2], 40, -10], [375, 18.2, 2.2, -0.9, POS.layarLed[0], 2.05, POS.layarLed[2], 30, 0]] },
   // L4 percobaan 1: ketik ngebut (keyboard berasap) -> ikut denyut di kabel -> gerbang kandang & kambing ke lumpur
-  { from: 376, keys: [[376, 1.05, 4.6, -10.1, 0.2, 4.35, -11.3, 42, 0], [438, 0.9, 4.5, -10.4, 0.2, 4.35, -11.3, 36, 0]] },
+  { from: 376, keys: [[376, 1.4, 4.75, -7.5, 0.2, 4.5, -10.5, 42, 0], [438, 1.1, 4.65, -7.9, 0.2, 4.45, -10.5, 38, 0]] },
   { from: 439, ikut: { pts: JALUR1, t0: M.denyut1, off: [2.2, 1.2, 3.4] } },
-  { from: 478, keys: [[478, -10.0, 1.1, -1.4, -14.6, 0.7, -6.0, 38, -6], [512, -10.3, 1.2, -1.1, -13.8, 0.6, -5.0, 38, 0], [548, -10.8, 1.3, -0.8, -13.6, 0.6, -4.6, 34, 0]] },
+  { from: 478, keys: [[478, -10.6, 1.7, -3.7, -15.0, 0.7, -6.4, 40, -6], [512, -10.4, 1.6, -3.6, -13.6, 0.5, -4.6, 40, 0], [548, -10.6, 1.7, -3.5, -13.4, 0.5, -4.3, 36, 0]] },
   // L5 percobaan 2: wajan antena -> lampu gang disko + Bu Ijah kaget
-  { from: 549, keys: [[549, 1.4, 4.95, -8.4, 0.2, 5.0, -10.7, 38, 0], [612, 1.1, 4.9, -8.9, 0.2, 5.0, -10.7, 34, 0]] },
+  { from: 549, keys: [[549, 1.4, 5.1, -7.3, 0.2, 5.1, -10.35, 42, 0], [612, 1.2, 5.05, -7.7, 0.2, 5.1, -10.35, 38, 0]] },
   { from: 613, keys: [[613, 1, 3.6, 0.4, -6, 3.2, 1.6, 44, 10], [650, -3.5, 2.8, 0.2, -7.6, 1.4, 4.4, 40, 6], [698, -4.6, 2.2, 0.6, -7.8, 1.3, 4.6, 36, 0]] },
   // L6 percobaan 3: teriak ke mikrofon -> toa pos ronda menggelegar, ayam beterbangan
-  { from: 699, keys: [[699, 1.0, 5.0, -9.0, 0.2, 4.95, -10.7, 36, 0], [775, 0.7, 4.95, -9.6, 0.2, 4.95, -10.7, 30, 0]] },
+  { from: 699, keys: [[699, 1.3, 5.0, -7.5, 0.2, 4.95, -10.35, 40, 0], [775, 1.0, 4.95, -8.0, 0.2, 4.95, -10.35, 36, 0]] },
   { from: 776, keys: [[776, 8, 3.6, 1.2, 15.9, 4.6, -7.5, 44, -10], [800, 11.2, 2.8, 0.8, 15.6, 3.2, -5.0, 42, 0], [850, 12.0, 2.4, 0.6, 15.6, 2.0, -4.0, 40, 4]] },
   // L7 percobaan 4: gebrak Enter -> getaran di kabel -> pompa & menara menyembur ke Pak RT
-  { from: 851, keys: [[851, 1.0, 4.55, -9.9, 0.2, 4.3, -11.3, 40, 0], [915, 0.7, 4.45, -10.4, 0.2, 4.3, -11.3, 32, 0], [929, 0.75, 4.5, -10.3, 0.2, 4.3, -11.3, 34, 0]] },
+  { from: 851, keys: [[851, 1.5, 4.8, -7.5, 0.2, 4.55, -10.5, 42, 0], [915, 1.1, 4.7, -8.1, 0.2, 4.5, -10.5, 38, 0], [929, 1.15, 4.75, -8.0, 0.2, 4.5, -10.5, 40, 0]] },
   { from: 930, ikut: { pts: JALUR4, t0: M.denyut4, off: [-2.6, 1.0, -3.0] } },
-  { from: 968, keys: [[968, 17.6, 2.0, 2.4, 14.8, 2.6, 5.6, 38, 8], [1000, 17.3, 2.1, 2.0, 15.0, 2.2, 5.2, 36, 4], [1048, 17.0, 2.3, 1.7, 15.0, 2.0, 5.0, 36, 0]] },
+  { from: 968, keys: [[968, 18.4, 2.2, 1.2, 15.0, 2.9, 5.4, 42, 8], [1000, 18.1, 2.0, 1.0, 14.9, 2.3, 4.8, 40, 4], [1048, 17.8, 2.1, 0.8, 14.9, 2.0, 4.6, 40, 0]] },
   // L8 menyerah: jalan lesu di gang yang berantakan -> kertas sandi
-  { from: 1049, keys: [[1049, -1.2, 1.5, 2.4, 2.0, 1.1, -1.0, 40, 0], [1100, 8.5, 1.5, 2.2, 10.5, 1.1, -1.4, 40, 0], [1148, 16.5, 1.5, 1.8, 18.5, 1.1, -2.6, 38, 0]] },
+  { from: 1049, jalan: true },
   { from: 1149, keys: [[1149, 21.55, 1.2, -4.0, 21.6, 1.05, -4.9, 30, 0], [1180, 21.45, 1.15, -3.85, 21.6, 1.05, -4.9, 26, 0], [1210, 20.4, 1.5, -2.2, 21.2, 1.3, -4.0, 36, 0]] },
   // L9 mengetik bangga -> "DIMAS GENTENG"
   { from: 1211, keys: [[1211, 18.9, 1.8, -0.8, 21.0, 1.6, -4.4, 40, 0], [1300, 19.2, 1.9, -1.2, 20.8, 1.7, -4.5, 36, 0], [1318, 19.4, 2.0, -1.4, 20.7, 1.9, -4.8, 30, 0], [1348, 19.3, 2.0, -1.3, 20.7, 1.9, -4.8, 32, 0]] },
   // L10 satu kampung tertawa -> crane naik memperlihatkan kampung + kambing di genteng
-  { from: 1349, keys: [[1349, 18.5, 1.6, 2.8, 19.0, 1.6, -3.0, 40, 0], [1420, 17.5, 4.5, 6.5, 18.5, 2.4, -4.5, 44, 0], [1500, 14.5, 11, 13, 17.5, 2.6, -5.0, 48, 0]] },
+  { from: 1349, keys: [[1349, 20.3, 1.6, 3.2, 20.4, 1.6, -3.0, 46, 0], [1420, 21.0, 4.2, 6.5, 19.6, 2.4, -4.6, 46, 0], [1500, 22.5, 10, 10.5, 18.6, 2.6, -5.5, 48, 0]] },
 ];
 const shotOf = (f: number) => { let k = 0; SHOTS.forEach((x, i) => { if (f >= x.from) k = i; }); return k; };
 const camAt = (f: number) => {
   const s = SHOTS[shotOf(f)];
+  if (s.jalan) {
+    const p = dimasAt(f)!.p, k = (f - 1049) / 100;
+    return { pos: [p[0] + 0.9 - k * 0.4, 1.5, p[2] + 3.4] as Vec3, look: [p[0] + 0.15, 1.0, p[2]] as Vec3, fov: 40, roll: 0 };
+  }
   if (s.ikut) {
     const k = (f - s.ikut.t0) / DUR_DENYUT;
-    const head = titikJalur(s.ikut.pts, k), ahead = titikJalur(s.ikut.pts, k + 0.12);
-    return { pos: [head.x + s.ikut.off[0], head.y + s.ikut.off[1], head.z + s.ikut.off[2]] as Vec3, look: [ahead.x, ahead.y - 0.3, ahead.z] as Vec3, fov: 46, roll: -10 + k * 14 };
+    const head = titikJalur(s.ikut.pts, k), back = titikJalur(s.ikut.pts, k - 0.08), ahead = titikJalur(s.ikut.pts, k + 0.06);
+    const dir = head.clone().sub(back).setY(0).normalize(), side = new THREE.Vector3(-dir.z, 0, dir.x);
+    const pos = head.clone().addScaledVector(dir, -2.6).addScaledVector(side, s.ikut.off[0] * 0.6).add(new THREE.Vector3(0, 0.9, 0));
+    return { pos: [pos.x, pos.y, pos.z] as Vec3, look: [ahead.x, ahead.y - 0.2, ahead.z] as Vec3, fov: 46, roll: -8 + k * 12 };
   }
   const [px, py, pz, lx, ly, lz, fov, roll] = spline(s.keys!, f);
   return { pos: [px, py, pz] as Vec3, look: [lx, ly, lz] as Vec3, fov, roll };
@@ -119,7 +125,7 @@ const MOOD = (f: number) => {
 
 /* ---------------------------------------------------------------- tokoh per frame */
 const ruang = POS.kamar;
-const DUDUK: Vec3 = [0.2, ruang.y0 + 0.05, -10.75];
+const DUDUK: Vec3 = [0.2, ruang.y0 + 0.05, -10.35];
 const lerpV = (a: Vec3, b: Vec3, t: number): Vec3 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 const dimasAt = (f: number): { s: Soldier; p: Vec3; r: number } | null => {
   const base = { ...DIMAS, blink: (Math.floor(f) % 97) > 92 };
@@ -184,7 +190,7 @@ const Adegan: React.FC<{ f: number; fv: number; hide?: string }> = ({ f, fv, hid
         shadow-mapSize={[4096, 4096]} shadow-camera-left={-24} shadow-camera-right={24} shadow-camera-top={24} shadow-camera-bottom={-24} shadow-camera-near={1} shadow-camera-far={140} shadow-bias={-0.0004} shadow-normalBias={0.03} shadow-radius={4} />
       <mesh material={sky} scale={600}><sphereGeometry args={[1, 32, 16]} /></mesh>
       {!hide.includes("kota") && <Kampung f={f} gerbang={gerbang} lampu={lampu} disko={disko} teksLed={teks} ledWarna={ledWarna} kibas={disko ? 1 : 0} />}
-      <Kamar f={f} layarMerah={f >= M.enter && f < M.enter + 30 ? 1 - (f - M.enter) / 30 : 0} getarMeja={f >= M.enter && f < M.enter + 20 ? 1 - (f - M.enter) / 20 : 0} />
+      <Kamar f={f} kursi={!(f >= 256 && f < 299)} layarMerah={f >= M.enter && f < M.enter + 30 ? 1 - (f - M.enter) / 30 : 0} getarMeja={f >= M.enter && f < M.enter + 20 ? 1 - (f - M.enter) / 20 : 0} />
       <Kabel pts={kurvaKabel(ujungIsolator(TIANG_LISTRIK[1], 0.7), DROP_KANDANG, 0.8)} />
       <Kabel pts={kurvaKabel(ujungIsolator(TIANG_LISTRIK[3], -0.7), DROP_POMPA, 1.0)} />
 
@@ -194,8 +200,8 @@ const Adegan: React.FC<{ f: number; fv: number; hide?: string }> = ({ f, fv, hid
       {f >= M.disko0 - 20 && f < L.c3 && <Kapsul s={{ ...BU_IJAH, expr: disko ? "kaget" : "datar", armL: disko ? 0.8 : 0.4, blink: blink(3) }} position={[-7.6, 0.06, 4.35]} rotY={0.3} />}
       {f >= L.akhir && (
         <>
-          <Kapsul s={{ ...PAK_RT, basah: true, expr: "senang", wave: 1.0, blink: blink(4) }} position={[18.7, 0.06, -1.5]} rotY={0.6} />
-          <Kapsul s={{ ...BU_IJAH, expr: "senang", armL: 0.9, blink: blink(5) }} position={[17.4, 0.06, -1.1]} rotY={0.9} />
+          <Kapsul s={{ ...PAK_RT, basah: true, expr: "senang", wave: 1.0, blink: blink(4) }} position={[20.0, 0.06, -1.3]} rotY={0.6} />
+          <Kapsul s={{ ...BU_IJAH, expr: "senang", armL: 0.9, blink: blink(5) }} position={[18.9, 0.06, -0.9]} rotY={0.9} />
         </>
       )}
       {f >= L.c1 && <KartuHewan h={{ ...KAMBING, walk: kb.walk, lumpur: kb.lumpur, mbek: kb.mbek, kaget: kb.mbek > 0.5 }} position={kb.p} rotY={kb.r} />}
@@ -230,7 +236,7 @@ const Adegan: React.FC<{ f: number; fv: number; hide?: string }> = ({ f, fv, hid
       <Denyut f={f} t0={M.denyut4} dur={DUR_DENYUT} pts={JALUR4} warna="#ffd23a" />
       {f >= M.enter && f < M.enter + 40 && <Kepulan f={f} t0={M.enter} t1={M.enter + 4} at={[0.2, ruang.y0 + 0.85, -11.4]} warna="#bfbfc8" ukuran={0.35} naik={0.6} laju={20} opac={0.55} seed={7} />}
       {/* ---- payoff: kilau papan */}
-      {f >= M.genteng && f < M.genteng + 20 && <Kepulan f={f} t0={M.genteng} t1={M.genteng + 3} at={[POS.layarLed[0], 2.0, POS.layarLed[2] + 0.4]} warna="#ffe8a0" ukuran={1.2} naik={0.2} laju={18} opac={0.5} seed={8} />}
+      {f >= M.genteng && f < M.genteng + 20 && <Kepulan f={f} t0={M.genteng} t1={M.genteng + 3} at={[POS.layarLed[0] - 1.3, 2.7, POS.layarLed[2] + 0.3]} warna="#ffe8a0" ukuran={0.5} naik={0.5} laju={10} opac={0.3} seed={8} />}
       {/* gang berantakan setelah kekacauan: genangan & bulu tergeletak */}
       {pascaKacau && <mesh rotation={[-Math.PI / 2, 0, 0]} position={[14.8, 0.07, 3.6]}><circleGeometry args={[1.8, 32]} /><meshStandardMaterial color="#5a6a78" roughness={0.04} metalness={0.3} transparent opacity={0.7} /></mesh>}
 
