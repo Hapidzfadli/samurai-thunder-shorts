@@ -43,8 +43,15 @@ function sepatu(c: CanvasRenderingContext2D, x: number, y: number, col: string, 
   for (let k = 0; k < 3; k++) { const yy = -68 + k * 17; c.beginPath(); c.moveTo(-12, yy); c.lineTo(12, yy + 12); c.moveTo(12, yy); c.lineTo(-12, yy + 12); c.stroke(); }
   c.restore();
 }
-function tangan(c: CanvasRenderingContext2D, x: number, y: number, ang: number, col: string, mirror: number, hold?: "mug" | "remot" | "mic") {
-  c.save(); c.translate(x, y); c.rotate(ang); c.scale(1.35, 1.35);
+function tangan(c: CanvasRenderingContext2D, x: number, y: number, ang: number, col: string, mirror: number, hold?: "mug" | "remot" | "mic", polos = false) {
+  c.save(); c.translate(x, y); c.rotate(ang); c.scale(polos ? 1.7 : 1.35, polos ? 1.7 : 1.35);
+  if (polos) {
+    // tangan telanjang: telapak bulat kecil + 4 jari pendek membulat + jempol, warna kulit, tanpa manset
+    const g = c.createRadialGradient(-5, 12, 3, 0, 18, 26); g.addColorStop(0, shade(col, 1.12)); g.addColorStop(1, shade(col, 0.86));
+    for (let i = 0; i < 4; i++) { rr(c, -17 + i * 9, 22, 9, 22 - Math.abs(i - 1.5) * 3, 4.5); c.fillStyle = shade(col, 0.98); c.fill(); ink(c, 5); }
+    c.beginPath(); c.ellipse(0, 16, 20, 17, 0, 0, Math.PI * 2); c.fillStyle = g; c.fill(); ink(c, 6);
+    c.beginPath(); c.ellipse(mirror * 19, 10, 7, 12, mirror * 0.7, 0, Math.PI * 2); c.fillStyle = shade(col, 1.04); c.fill(); ink(c, 5);
+  } else {
   // manset
   rr(c, -24, -12, 48, 22, 8); c.fillStyle = shade(col, 0.8); c.fill(); ink(c, 7);
   // telapak + jari (mitten berjari, jempol menyamping)
@@ -53,6 +60,7 @@ function tangan(c: CanvasRenderingContext2D, x: number, y: number, ang: number, 
   c.fillStyle = g; c.fill(); ink(c, 7);
   c.beginPath(); c.ellipse(mirror * 26, 16, 10, 15, mirror * 0.6, 0, Math.PI * 2); c.fillStyle = shade(col, 1.05); c.fill(); ink(c, 6);
   c.strokeStyle = INK; c.lineWidth = 4; for (const fx of [-9, 2, 12]) { c.beginPath(); c.moveTo(fx * mirror, 40); c.lineTo(fx * mirror, 52); c.stroke(); }
+  }
   if (hold === "mug") { rr(c, -22, 30, 40, 44, 6); c.fillStyle = "#efe9dc"; c.fill(); ink(c, 6); c.beginPath(); c.arc(22, 52, 11, -1.3, 1.3); ink(c, 5); }
   if (hold === "mic") { // mikrofon genggam: gagang hitam + kepala jaring abu bergaris
     rr(c, -11, 28, 22, 66, 8); c.fillStyle = "#26262c"; c.fill(); ink(c, 6);
@@ -385,8 +393,8 @@ export function gambarTokoh(c: CanvasRenderingContext2D, s: Soldier, p: Pose) {
   const shoulder = top + 50;
   const holdR = s.mug ? "mug" : s.mic ? "mic" : s.remot ? "remot" : undefined;
   const lA = garisSendi(c, cx - 104, shoulder, 250, -0.35 + p.armL - (s.armL ?? 0) * 1.9, p.elbowL + (s.armL ?? 0) * 0.3, 13);
-  tangan(c, lA.x, lA.y, -lA.a, glove, 1);
-  const lenganKanan = () => { const rA = garisSendi(c, cx + 104, shoulder, 250, 0.35 + p.armR, p.elbowR, 13); tangan(c, rA.x, rA.y, -rA.a, glove, -1, holdR); };
+  tangan(c, lA.x, lA.y, -lA.a, glove, 1, undefined, o.tangan === "polos");
+  const lenganKanan = () => { const rA = garisSendi(c, cx + 104, shoulder, 250, 0.35 + p.armR, p.elbowR, 13); tangan(c, rA.x, rA.y, -rA.a, glove, -1, holdR, o.tangan === "polos"); };
   if (!s.mic) lenganKanan(); // pose mikrofon: tangan di depan mulut -> digambar setelah kepala
   // kepala: lingkaran putih bergradasi halus + garis tinta
   c.beginPath(); c.arc(cx, headCy, R, 0, Math.PI * 2);
