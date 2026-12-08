@@ -15,7 +15,7 @@ import { Rig } from "../../camera";
 import { Watermark } from "../../engine/ui/Watermark";
 import type { Vec3 } from "../../engine/types";
 import { CinePost } from "../uji-acuan/cinepost";
-import { Debu, FPS, Glb, Kapsul, SUN_DIR, SubtitlePop, buildSubs, makeToDesign, rnd, skyMat, smooth, spline, useSkyEnv, type Soldier, type Timing } from "../uji-acuan/kit";
+import { Debu, FPS, Glb, canvasTex, fontFamily, Kapsul, SUN_DIR, SubtitlePop, buildSubs, makeToDesign, rnd, skyMat, smooth, spline, useSkyEnv, type Soldier, type Timing } from "../uji-acuan/kit";
 import { DEPO_X, J1, K_LODZ, Kota, RS, RU, anjlok, cabang, lurus, type Pose } from "./kota";
 import { KAMAR_X, Kamar } from "./kamar";
 import TIMING from "./data/timing.json";
@@ -36,7 +36,7 @@ const easeDist = (f: number, f0: number, v: number, dD: number, fD: number, rest
 const poseD1 = (f: number): Pose => { const d = f <= D1_DERAIL ? -7 + 0.3 * f : easeDist(f, 0, 0.3, 2.9, D1_DERAIL, 7); return anjlok(2, d, 3); };
 /** T2: salah belok di J1 lalu berhenti di tikungan */
 const poseT2 = (f: number): Pose => {
-  const fJ = 616;
+  const fJ = 640;
   if (f < fJ) return lurus(RS, J1.x + (fJ - f) * 0.25);
   const d = 24 * (1 - Math.exp(-((f - fJ) * 0.25) / 24));
   const p = cabang(1, d);
@@ -47,13 +47,31 @@ const poseT3 = (f: number): Pose => { const fJ = 744; const d = f <= T3_DERAIL ?
 const D2: Pose = { x: 38, y: -0.12, z: RU + 0.9, yaw: Math.PI / 2 + 0.24, roll: 0.15, pitch: 0 };
 const D3: Pose = { x: -82, y: -0.12, z: RS - 0.9, yaw: -Math.PI / 2 - 0.2, roll: -0.15, pitch: 0 };
 
-const Trem: React.FC<{ p: Pose }> = ({ p }) => (
+/* ---- gag diegetik: papan tujuan trem (LED kuning) + selotip remot */
+const texPapan = (t: string, merah = false) => canvasTex(512, 84, (c) => {
+  c.fillStyle = "#16140f"; c.fillRect(0, 0, 512, 84);
+  c.fillStyle = merah ? "#ff5a3a" : "#ffc83a"; c.font = `800 ${t.length > 11 ? 50 : 58}px ${fontFamily}, sans-serif`; c.textAlign = "center"; c.textBaseline = "middle";
+  c.shadowColor = c.fillStyle; c.shadowBlur = 14; c.fillText(t, 256, 46);
+});
+const PAPAN: Record<string, THREE.MeshBasicMaterial> = {};
+const matPapan = (t: string) => (PAPAN[t] ??= new THREE.MeshBasicMaterial({ map: texPapan(t, t.includes("!")), toneMapped: false }));
+const PAPAN_GEO = new THREE.PlaneGeometry(1.12, 0.19);
+const Trem: React.FC<{ p: Pose; papan?: string }> = ({ p, papan = "8 CENTRUM" }) => (
   <group position={[p.x, 0.02 + p.y, p.z]} rotation={[0, p.yaw, 0]}>
     <group rotation={[p.pitch, 0, p.roll]}>
       <Glb path={K_LODZ + "trem.glb"} />
+      <mesh geometry={PAPAN_GEO} material={matPapan(papan)} position={[0, 2.95, 6.858]} />
+      <mesh geometry={PAPAN_GEO} material={matPapan(papan)} position={[0, 2.95, -6.858]} rotation={[0, Math.PI, 0]} />
+      {[-1, 1].flatMap((sx) => [-1, 1].map((sz) => (
+        <mesh key={`${sx}${sz}`} geometry={PAPAN_GEO} material={matPapan(papan)} position={[sx * 1.19, 2.92, sz * 4.6]} rotation={[0, (sx * Math.PI) / 2, 0]} scale={1.25} />
+      )))}
     </group>
   </group>
 );
+const texSelotip = () => canvasTex(256, 128, (c) => {
+  c.fillStyle = "#e6dcb8"; c.fillRect(0, 0, 256, 128);
+  c.fillStyle = "#c8302a"; c.font = `800 52px ${fontFamily}, sans-serif`; c.textAlign = "center"; c.textBaseline = "middle"; c.save(); c.translate(128, 66); c.rotate(-0.06); c.fillText("BUKAN TV", 0, 0); c.restore();
+});
 
 /* ---------------------------------------------------------------- efek: percikan api, puing batu, sinar remot */
 const SPARK_GEO = new THREE.BoxGeometry(1, 1, 1);
@@ -125,10 +143,10 @@ const SHOTS: { from: number; keys: number[][] }[] = [
   { from: B.hook, keys: [[0, -28.5, 2.0, 5.8, -46, 1.2, 1.4, 36, -9], [D1_DERAIL, -29.5, 2.2, 6.6, -42, 1.0, 2.4, 36, -3], [80, -27.5, 4.0, 8.6, -39, 0.8, 3.4, 36, 0]] },
   { from: B.l2, keys: [[80, 12.6, 1.35, -5.6, 10, 1.15, -8.6, 28, 0], [125, 13.2, 2.4, -3.6, 9.8, 1.2, -8.6, 30, 0], [200, 6, 16, 4, -30, 2, -2, 40, 9]] },
   { from: B.l3, keys: [[200, -62, 9, 3, -100, 2.5, 0, 38, -11], [290, -112, 3, 1.6, -136, 2, -1, 36, -6], [330, -128, 1.8, 1.2, -134, 1.2, -1.5, 34, -2], [370, -137, 1.35, -0.4, -132, 0.9, -2, 32, 0]] },
-  { from: B.l4a, keys: [[370, KX + 1.5, 1.45, 3.0, KX, 0.95, 0.4, 34, 0], [470, KX + 0.45, 1.15, 2.0, KX, 0.95, 0.1, 27, 0]] },
+  { from: B.l4a, keys: [[370, KX + 1.5, 1.45, 3.0, KX, 0.95, 0.4, 34, 0], [470, KX + 0.75, 1.75, 2.1, KX + 0.1, 0.85, 0.35, 36, 0]] },
   { from: B.l4b, keys: [[470, 11.5, 1.4, -5.2, 5.1, 1.0, -8.4, 30, 0], [560, 8.6, 1.3, -6.0, 4.9, 1.0, -8.3, 30, 0]] },
   { from: B.l5, keys: [[560, 3.6, 1.3, -6.9, 4.7, 1.05, -8.2, 30, 0], [588, 3.75, 1.25, -7.1, 4.7, 1.05, -8.2, 28, 0]] },
-  { from: 589, keys: [[589, -4.6, 1.3, 1.9, -2.2, 0.0, -1.3, 30, 0], [612, -4.9, 1.45, 2.3, -2.2, 0.0, -1.3, 30, 0]] },
+  { from: 589, keys: [[589, -6.5, 0.8, 1.7, -1.2, 0.2, -1.3, 32, 0], [612, -6.9, 0.95, 2.1, -0.8, 0.4, -1.2, 32, 0]] },
   { from: 613, keys: [[613, -18, 4.5, -12, -6, 1, -3, 36, 8], [650, -18.5, 4.2, -12.5, -8, 1, -4, 36, 5], [680, -19, 4.0, -13, -12, 1, -8, 36, 3]] },
   { from: B.l6, keys: [[680, -25, 2.0, -5.5, 5, 1.2, -1, 34, -9], [T3_DERAIL, -24, 2.4, -6.5, -5, 1.0, -1.5, 34, -4], [800, -25, 3.6, -8, -7, 1.0, -1.8, 36, 0]] },
   { from: B.l7, keys: [[800, -8, 28, 2, -12, 0, -4, 40, 10], [930, -2, 56, 8, -16, 0, -4, 46, 3]] },
@@ -137,9 +155,9 @@ const SHOTS: { from: number; keys: number[][] }[] = [
   { from: 1061, keys: [[1061, KX, 1.75, 0.62, KX, 0.78, 0.6, 40, 0], [1110, KX + 0.9, 1.5, 2.5, KX, 0.9, 0.2, 36, 0]] },
   { from: B.l9, keys: [[1110, -3.8, 1.5, -3.3, -8, 1.15, -6.6, 32, 0], [1230, -5, 1.4, -4.3, -8, 1.15, -6.7, 28, 0], [1260, -5.1, 1.4, -4.4, -8, 1.15, -6.7, 28, 0]] },
 ];
+const shotOf = (f: number) => { let k = 0; SHOTS.forEach((x, i) => { if (f >= x.from) k = i; }); return k; };
 const camAt = (f: number) => {
-  let s = SHOTS[0];
-  for (const x of SHOTS) if (f >= x.from) s = x;
+  const s = SHOTS[shotOf(f)];
   const [px, py, pz, lx, ly, lz, fov, roll] = spline(s.keys, f);
   return { pos: [px, py, pz] as Vec3, look: [lx, ly, lz] as Vec3, fov, roll };
 };
@@ -189,12 +207,16 @@ const MOOD = (f: number) => {
 
 const Adegan: React.FC<{ f: number; fv: number; hide?: string }> = ({ f, fv, hide = "" }) => {
   const cam = camAt(f);
+  // motion blur kamera: pose frame video sebelumnya (mati di frame potongan antar shot)
+  const fp = toDesign(Math.max(0, fv - 1));
+  const blurPrev = fv > 0 && shotOf(fp) === shotOf(f) ? (() => { const c = camAt(fp), sh = shakeAt(fp); return { prev: { pos: [c.pos[0] + sh[0], c.pos[1] + sh[1], c.pos[2]] as Vec3, look: [c.look[0] + sh[0] * 0.5, c.look[1] + sh[1] * 0.5, c.look[2]] as Vec3, fov: c.fov, roll: c.roll }, shutter: 0.5 }; })() : null;
   const env = useSkyEnv(SUN_DIR);
   const sky = useMemo(() => skyMat(4.0, SUN_DIR), []);
   const target = useMemo(() => new THREE.Object3D(), []);
   target.position.set(...cam.look);
   target.updateMatrixWorld();
   const mood = MOOD(f);
+  const selotip = useMemo(texSelotip, []);
   const inRoom = (f >= B.l4a && f < B.l4b) || (f > 1060 && f < B.l9);
   const blade1 = f < KLIK1 ? 0 : smooth((f - KLIK1) / 6);
   const blade2 = f < B.l2 ? 1 : f >= B.l7 ? 1 : 0;
@@ -233,7 +255,7 @@ const Adegan: React.FC<{ f: number; fv: number; hide?: string }> = ({ f, fv, hid
       {f < B.l2 && <Trem p={poseD1(f)} />}
       {f >= B.l2 && f < B.l5 && <Trem p={lurus(RS, 60 - (f - B.l2) * 0.2)} />}
       {f >= B.l2 && f < B.l5 && <Trem p={lurus(RU, -100 + (f - B.l2) * 0.2)} />}
-      {f >= B.l5 && <Trem p={poseT2(Math.min(f, 900))} />}
+      {f >= B.l5 && <Trem p={poseT2(Math.min(f, 900))} papan={f < KLIK1 + 4 ? "8 CENTRUM" : "SALAH JALUR!"} />}
       {f >= B.l6 && <Trem p={poseT3(f)} />}
       {f >= B.l7 && <Trem p={poseD1(400)} />}
       {f >= B.l7 && <Trem p={D2} />}
@@ -260,7 +282,12 @@ const Adegan: React.FC<{ f: number; fv: number; hide?: string }> = ({ f, fv, hid
       {((f >= B.l4a && f < B.l4b) || (f > 1060 && f < B.l9)) && (
         <Kapsul s={{ ...BOCAH, half: true, expr: f > 1060 ? "senang" : "sombong", blink: blink(3), wave: f < B.l4b ? 0.35 + Math.sin(f * 0.6) * 0.15 : 0.9 }} position={[KX, 0.05, -0.15]} rotY={0} />
       )}
-      {f >= B.l4a && f < B.l4b && <Glb path={K_LODZ + "remot.glb"} position={[KX + 0.15, 0.775, 0.55]} rotation={[0, 0.5, 0]} scale={1.6} />}
+      {f >= B.l4a && f < B.l4b && (
+        <group position={[KX + 0.15, 0.775, 0.55]} rotation={[0, 0.5, 0]} scale={1.6}>
+          <Glb path={K_LODZ + "remot.glb"} />
+          <mesh position={[0, 0.0285, -0.06]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[0.06, 0.03]} /><meshStandardMaterial map={selotip} roughness={0.7} /></mesh>
+        </group>
+      )}
       {f >= B.l4b && f < B.l8a && !hide.includes("bocah") && (
         <>
           <Kapsul s={{ ...BOCAH, expr: f >= B.l6 ? "senang" : "sombong", blink: blink(4), wave: pointing, remot: pointing > 0.3 } as Soldier & { remot?: boolean }} position={POS_BOCAH} rotY={ARAH_WESEL} />
@@ -298,6 +325,7 @@ const Adegan: React.FC<{ f: number; fv: number; hide?: string }> = ({ f, fv, hid
           dof: { focus: cam.look, range: cam.fov < 28 ? 2.6 : cam.fov > 39 ? 30 : 9, blur: cam.fov < 28 ? 4.4 : 2.4 },
           vignette: { offset: 0.32, darkness: 0.4 },
           grade: mood.grade,
+          blur: blurPrev,
         }}
       />}
     </>
