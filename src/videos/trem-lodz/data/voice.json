@@ -1,0 +1,931 @@
+{
+ "fps": 30,
+ "totalFrames": 1065,
+ "scenes": [
+  {
+   "scene": "s01_hook",
+   "from": 8,
+   "to": 126,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Bocah ini membajak trem satu kota... pakai remot TV.",
+     "score": 0.917,
+     "file": "out/voice/trem-lodz/s01_hook_0.wav",
+     "wordsSec": [
+      [
+       "Boka",
+       0.0,
+       0.38
+      ],
+      [
+       "ini",
+       0.38,
+       0.66
+      ],
+      [
+       "membajak",
+       0.66,
+       1.32
+      ],
+      [
+       "tram",
+       1.32,
+       1.58
+      ],
+      [
+       "satu",
+       1.58,
+       1.94
+      ],
+      [
+       "kota",
+       1.94,
+       2.28
+      ],
+      [
+       "pakai",
+       2.28,
+       2.62
+      ],
+      [
+       "remote",
+       2.62,
+       2.94
+      ],
+      [
+       "TV.",
+       2.94,
+       3.24
+      ]
+     ],
+     "from": 8,
+     "to": 112,
+     "words": [
+      {
+       "w": "Boka",
+       "from": 8,
+       "to": 19
+      },
+      {
+       "w": "ini",
+       "from": 19,
+       "to": 27
+      },
+      {
+       "w": "membajak",
+       "from": 27,
+       "to": 47
+      },
+      {
+       "w": "tram",
+       "from": 47,
+       "to": 55
+      },
+      {
+       "w": "satu",
+       "from": 55,
+       "to": 66
+      },
+      {
+       "w": "kota",
+       "from": 66,
+       "to": 76
+      },
+      {
+       "w": "pakai",
+       "from": 76,
+       "to": 86
+      },
+      {
+       "w": "remote",
+       "from": 86,
+       "to": 96
+      },
+      {
+       "w": "TV.",
+       "from": 96,
+       "to": 105
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s02_konteks",
+   "from": 126,
+   "to": 525,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Lodz, Polandia, tahun dua ribu delapan. Umurnya baru empat belas tahun.",
+     "score": 0.97,
+     "file": "out/voice/trem-lodz/s02_konteks_0.wav",
+     "wordsSec": [
+      [
+       "Lodz,",
+       0.0,
+       0.46
+      ],
+      [
+       "Polendia",
+       0.58,
+       1.22
+      ],
+      [
+       "tahun",
+       1.22,
+       1.48
+      ],
+      [
+       "2008,",
+       1.48,
+       2.2
+      ],
+      [
+       "umurnya",
+       2.5,
+       2.88
+      ],
+      [
+       "baru",
+       2.88,
+       3.06
+      ],
+      [
+       "14",
+       3.06,
+       3.48
+      ],
+      [
+       "tahun.",
+       3.48,
+       3.94
+      ]
+     ],
+     "from": 126,
+     "to": 251,
+     "words": [
+      {
+       "w": "Lodz,",
+       "from": 126,
+       "to": 140
+      },
+      {
+       "w": "Polendia",
+       "from": 143,
+       "to": 163
+      },
+      {
+       "w": "tahun",
+       "from": 163,
+       "to": 170
+      },
+      {
+       "w": "2008,",
+       "from": 170,
+       "to": 192
+      },
+      {
+       "w": "umurnya",
+       "from": 201,
+       "to": 212
+      },
+      {
+       "w": "baru",
+       "from": 212,
+       "to": 218
+      },
+      {
+       "w": "14",
+       "from": 218,
+       "to": 230
+      },
+      {
+       "w": "tahun.",
+       "from": 230,
+       "to": 244
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Diam-diam dia menyelinap ke depo trem, mempelajari cara wesel rel berpindah.",
+     "score": 0.992,
+     "file": "out/voice/trem-lodz/s02_konteks_1.wav",
+     "wordsSec": [
+      [
+       "Diam",
+       0.0,
+       0.22
+      ],
+      [
+       "-diam,",
+       0.22,
+       0.5
+      ],
+      [
+       "dia",
+       0.56,
+       0.66
+      ],
+      [
+       "menyelinap",
+       0.66,
+       1.2
+      ],
+      [
+       "kedepot",
+       1.2,
+       1.58
+      ],
+      [
+       "rem,",
+       1.58,
+       1.8
+      ],
+      [
+       "mempelajari",
+       1.96,
+       2.56
+      ],
+      [
+       "cara",
+       2.56,
+       2.8
+      ],
+      [
+       "wesel",
+       2.8,
+       3.16
+      ],
+      [
+       "reel",
+       3.16,
+       3.32
+      ],
+      [
+       "berpindah.",
+       3.32,
+       3.86
+      ]
+     ],
+     "from": 259,
+     "to": 379,
+     "words": [
+      {
+       "w": "Diam",
+       "from": 259,
+       "to": 265
+      },
+      {
+       "w": "-diam,",
+       "from": 265,
+       "to": 274
+      },
+      {
+       "w": "dia",
+       "from": 275,
+       "to": 278
+      },
+      {
+       "w": "menyelinap",
+       "from": 278,
+       "to": 295
+      },
+      {
+       "w": "kedepot",
+       "from": 295,
+       "to": 306
+      },
+      {
+       "w": "rem,",
+       "from": 306,
+       "to": 313
+      },
+      {
+       "w": "mempelajari",
+       "from": 317,
+       "to": 335
+      },
+      {
+       "w": "cara",
+       "from": 335,
+       "to": 343
+      },
+      {
+       "w": "wesel",
+       "from": 343,
+       "to": 353
+      },
+      {
+       "w": "reel",
+       "from": 353,
+       "to": 358
+      },
+      {
+       "w": "berpindah.",
+       "from": 358,
+       "to": 374
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Lalu dia mengutak-atik remot TV, sampai bisa memindahkan wesel dari pinggir jalan.",
+     "score": 0.993,
+     "file": "out/voice/trem-lodz/s02_konteks_2.wav",
+     "wordsSec": [
+      [
+       "Lalu",
+       0.0,
+       0.24
+      ],
+      [
+       "dia",
+       0.24,
+       0.34
+      ],
+      [
+       "mengutak",
+       0.34,
+       0.72
+      ],
+      [
+       "atik",
+       0.72,
+       0.94
+      ],
+      [
+       "remote",
+       0.94,
+       1.14
+      ],
+      [
+       "TV",
+       1.14,
+       1.46
+      ],
+      [
+       "sampai",
+       1.46,
+       1.88
+      ],
+      [
+       "bisa",
+       1.88,
+       2.22
+      ],
+      [
+       "memindahkan",
+       2.22,
+       2.8
+      ],
+      [
+       "wesel",
+       2.8,
+       3.16
+      ],
+      [
+       "dari",
+       3.16,
+       3.32
+      ],
+      [
+       "pinggir",
+       3.32,
+       3.66
+      ],
+      [
+       "jalan.",
+       3.66,
+       3.96
+      ]
+     ],
+     "from": 386,
+     "to": 511,
+     "words": [
+      {
+       "w": "Lalu",
+       "from": 386,
+       "to": 394
+      },
+      {
+       "w": "dia",
+       "from": 394,
+       "to": 397
+      },
+      {
+       "w": "mengutak",
+       "from": 397,
+       "to": 408
+      },
+      {
+       "w": "atik",
+       "from": 408,
+       "to": 415
+      },
+      {
+       "w": "remote",
+       "from": 415,
+       "to": 421
+      },
+      {
+       "w": "TV",
+       "from": 421,
+       "to": 430
+      },
+      {
+       "w": "sampai",
+       "from": 430,
+       "to": 443
+      },
+      {
+       "w": "bisa",
+       "from": 443,
+       "to": 453
+      },
+      {
+       "w": "memindahkan",
+       "from": 453,
+       "to": 470
+      },
+      {
+       "w": "wesel",
+       "from": 470,
+       "to": 481
+      },
+      {
+       "w": "dari",
+       "from": 481,
+       "to": 486
+      },
+      {
+       "w": "pinggir",
+       "from": 486,
+       "to": 496
+      },
+      {
+       "w": "jalan.",
+       "from": 496,
+       "to": 505
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s03_eskalasi",
+   "from": 525,
+   "to": 812,
+   "lines": [
+    {
+     "style": "tegas",
+     "voice": "dodi",
+     "text": "Satu klik, trem berbelok ke jalur yang salah.",
+     "score": 1.0,
+     "file": "out/voice/trem-lodz/s03_eskalasi_0.wav",
+     "wordsSec": [
+      [
+       "Satu",
+       0.0,
+       0.38
+      ],
+      [
+       "klik,",
+       0.38,
+       0.66
+      ],
+      [
+       "trem",
+       1.04,
+       1.66
+      ],
+      [
+       "berbelok",
+       1.66,
+       2.14
+      ],
+      [
+       "ke",
+       2.14,
+       2.26
+      ],
+      [
+       "jalur",
+       2.26,
+       2.56
+      ],
+      [
+       "yang",
+       2.56,
+       2.68
+      ],
+      [
+       "salah.",
+       2.68,
+       2.9
+      ]
+     ],
+     "from": 525,
+     "to": 616,
+     "words": [
+      {
+       "w": "Satu",
+       "from": 525,
+       "to": 536
+      },
+      {
+       "w": "klik,",
+       "from": 536,
+       "to": 544
+      },
+      {
+       "w": "trem",
+       "from": 556,
+       "to": 574
+      },
+      {
+       "w": "berbelok",
+       "from": 574,
+       "to": 589
+      },
+      {
+       "w": "ke",
+       "from": 589,
+       "to": 592
+      },
+      {
+       "w": "jalur",
+       "from": 592,
+       "to": 601
+      },
+      {
+       "w": "yang",
+       "from": 601,
+       "to": 605
+      },
+      {
+       "w": "salah.",
+       "from": 605,
+       "to": 612
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Klik lagi, trem kedua melompat dari rel.",
+     "score": 0.923,
+     "file": "out/voice/trem-lodz/s03_eskalasi_1.wav",
+     "wordsSec": [
+      [
+       "Klik",
+       0.0,
+       0.32
+      ],
+      [
+       "lagi",
+       0.32,
+       0.74
+      ],
+      [
+       "trim",
+       0.74,
+       1.14
+      ],
+      [
+       "kedua",
+       1.14,
+       1.64
+      ],
+      [
+       "melompat",
+       1.64,
+       2.36
+      ],
+      [
+       "dari",
+       2.36,
+       2.56
+      ],
+      [
+       "rail.",
+       2.56,
+       2.76
+      ]
+     ],
+     "from": 624,
+     "to": 710,
+     "words": [
+      {
+       "w": "Klik",
+       "from": 624,
+       "to": 633
+      },
+      {
+       "w": "lagi",
+       "from": 633,
+       "to": 646
+      },
+      {
+       "w": "trim",
+       "from": 646,
+       "to": 658
+      },
+      {
+       "w": "kedua",
+       "from": 658,
+       "to": 673
+      },
+      {
+       "w": "melompat",
+       "from": 673,
+       "to": 694
+      },
+      {
+       "w": "dari",
+       "from": 694,
+       "to": 700
+      },
+      {
+       "w": "rail.",
+       "from": 700,
+       "to": 706
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "dodi",
+     "text": "Empat trem anjlok. Belasan penumpang terluka.",
+     "score": 0.971,
+     "file": "out/voice/trem-lodz/s03_eskalasi_2.wav",
+     "wordsSec": [
+      [
+       "M4",
+       0.0,
+       0.34
+      ],
+      [
+       "Trem",
+       0.34,
+       0.5
+      ],
+      [
+       "Anjelok,",
+       0.5,
+       0.92
+      ],
+      [
+       "Belasan",
+       1.24,
+       1.56
+      ],
+      [
+       "Penumpang",
+       1.56,
+       2.06
+      ],
+      [
+       "Terluka",
+       2.06,
+       2.44
+      ]
+     ],
+     "from": 718,
+     "to": 799,
+     "words": [
+      {
+       "w": "M4",
+       "from": 718,
+       "to": 728
+      },
+      {
+       "w": "Trem",
+       "from": 728,
+       "to": 733
+      },
+      {
+       "w": "Anjelok,",
+       "from": 733,
+       "to": 745
+      },
+      {
+       "w": "Belasan",
+       "from": 755,
+       "to": 765
+      },
+      {
+       "w": "Penumpang",
+       "from": 765,
+       "to": 780
+      },
+      {
+       "w": "Terluka",
+       "from": 780,
+       "to": 791
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s05_klimaks",
+   "from": 812,
+   "to": 1057,
+   "lines": [
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Waktu ditangkap, alasannya sederhana: kota ini dia anggap kereta mainan raksasa.",
+     "score": 0.992,
+     "file": "out/voice/trem-lodz/s05_klimaks_0.wav",
+     "wordsSec": [
+      [
+       "Waktu",
+       0.0,
+       0.3
+      ],
+      [
+       "ditangkap,",
+       0.3,
+       0.92
+      ],
+      [
+       "alasannya",
+       1.14,
+       1.64
+      ],
+      [
+       "sederhana.",
+       1.64,
+       2.2
+      ],
+      [
+       "Kota",
+       2.58,
+       2.8
+      ],
+      [
+       "ini",
+       2.8,
+       3.0
+      ],
+      [
+       "dianggap",
+       3.0,
+       3.5
+      ],
+      [
+       "kereta",
+       3.5,
+       3.78
+      ],
+      [
+       "mainan",
+       3.78,
+       4.1
+      ],
+      [
+       "raksasa.",
+       4.1,
+       4.52
+      ]
+     ],
+     "from": 812,
+     "to": 956,
+     "words": [
+      {
+       "w": "Waktu",
+       "from": 812,
+       "to": 821
+      },
+      {
+       "w": "ditangkap,",
+       "from": 821,
+       "to": 840
+      },
+      {
+       "w": "alasannya",
+       "from": 847,
+       "to": 862
+      },
+      {
+       "w": "sederhana.",
+       "from": 862,
+       "to": 878
+      },
+      {
+       "w": "Kota",
+       "from": 890,
+       "to": 896
+      },
+      {
+       "w": "ini",
+       "from": 896,
+       "to": 902
+      },
+      {
+       "w": "dianggap",
+       "from": 902,
+       "to": 917
+      },
+      {
+       "w": "kereta",
+       "from": 917,
+       "to": 926
+      },
+      {
+       "w": "mainan",
+       "from": 926,
+       "to": 935
+      },
+      {
+       "w": "raksasa.",
+       "from": 935,
+       "to": 948
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Bedanya... kereta mainan tidak membawa penumpang.",
+     "score": 1.0,
+     "file": "out/voice/trem-lodz/s05_klimaks_1.wav",
+     "wordsSec": [
+      [
+       "Bedanya,",
+       0.0,
+       0.36
+      ],
+      [
+       "kereta",
+       0.68,
+       0.94
+      ],
+      [
+       "mainan",
+       0.94,
+       1.28
+      ],
+      [
+       "tidak",
+       1.28,
+       1.54
+      ],
+      [
+       "membawa",
+       1.54,
+       1.98
+      ],
+      [
+       "penumpang.",
+       1.98,
+       2.5
+      ]
+     ],
+     "from": 964,
+     "to": 1044,
+     "words": [
+      {
+       "w": "Bedanya,",
+       "from": 964,
+       "to": 975
+      },
+      {
+       "w": "kereta",
+       "from": 985,
+       "to": 992
+      },
+      {
+       "w": "mainan",
+       "from": 992,
+       "to": 1003
+      },
+      {
+       "w": "tidak",
+       "from": 1003,
+       "to": 1010
+      },
+      {
+       "w": "membawa",
+       "from": 1010,
+       "to": 1024
+      },
+      {
+       "w": "penumpang.",
+       "from": 1024,
+       "to": 1039
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
