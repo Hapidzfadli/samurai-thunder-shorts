@@ -1,0 +1,15 @@
+[
+ {"scene": "s01_hook", "takes": 4, "lines": [["tegang", "Pria ini bikin Pak RT basah kuyup. Padahal dia cuma mau ganti tulisan di papan RT.", "dodi"]]},
+ {"scene": "s02_konteks", "takes": 4, "lines": [
+   ["narasi", "Namanya Dimas. Dia merasa paling jago nge-hack satu kampung.", "dodi"],
+   ["santai", "Targetnya papan di pos ronda. Tulisannya mau dia ganti jadi namanya sendiri.", "dodi"]]},
+ {"scene": "s03_eskalasi", "takes": 4, "lines": [
+   ["tegas", "Coba pertama, dia mengetik secepat kilat. Yang terbuka malah pagar kandang kambing.", "dodi"],
+   ["tegas", "Coba kedua, dia bikin antena dari wajan. Lampu satu gang malah kedap-kedip.", "dodi"],
+   ["tegang", "Coba ketiga, dia teriak ke mikrofon: buka! Yang bunyi malah speaker pos ronda.", "dodi"],
+   ["tegang", "Coba keempat, dia pencet Enter sekuat tenaga. Pompa air nyala, Pak RT basah kuyup.", "dodi"]]},
+ {"scene": "s05_klimaks", "takes": 4, "lines": [
+   ["santai", "Dimas menyerah dan jalan ke pos ronda. Ternyata kata sandinya ditempel di papan itu sendiri.", "dodi"],
+   ["santai", "Dengan bangga dia mengetik: Dimas ganteng. Tapi jarinya salah pencet.", "dodi"],
+   ["santai", "Sejak hari itu, satu kampung memanggilnya... Dimas Genteng.", "dodi"]]}
+]
