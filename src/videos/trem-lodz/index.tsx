@@ -157,7 +157,7 @@ const shakeAt = (f: number): Vec3 => {
 };
 
 /* ---------------------------------------------------------------- tokoh */
-export const BOCAH: Soldier = { body: "#3a6a8a", outfit: { style: "jaket", shirt: "#f2c84a", accent: "#c8463a", pants: "#2e3a5a", shoes: "#ece4d2", ransel: "#d89a3a" }, hat: "kupluk", hatColor: "#c8463a", expr: "sombong", scale: 0.86 };
+export const BOCAH: Soldier = { body: "#3a6a8a", outfit: { style: "jaket", shirt: "#f2c84a", accent: "#c8463a", pants: "#2e3a5a", shoes: "#ece4d2", ransel: "#d89a3a", syal: "#c8463a" }, hat: "kupluk", hatColor: "#c8463a", expr: "sombong", scale: 0.86 };
 export const POLISI: Soldier = { body: "#2c3a5a", outfit: { style: "seragam", accent: "#1a1e2a", pants: "#22283a", shoes: "#141414" }, hat: "polisi", expr: "datar" };
 const PENUMPANG: { s: Soldier; p: Vec3; r: number }[] = [
   { s: { body: "#8a5a4a", outfit: { style: "kemeja", pants: "#4a4a52" }, hat: "rambut", hatColor: "#3a2a1a", expr: "kaget" }, p: [-6.2, 0.12, -8.3], r: 0.6 },
