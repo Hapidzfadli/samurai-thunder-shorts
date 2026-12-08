@@ -1,0 +1,73 @@
+[
+  {
+    "scene": "s01_hook",
+    "takes": 4,
+    "lines": [
+      ["tegang", "Pernah tidur sambil cas hape di bawah bantal?", "dodi"],
+      ["tegas", "Hati-hati, hape itu bisa berubah jadi bom api!", "dodi"]
+    ]
+  },
+  {
+    "scene": "s02_xray",
+    "takes": 4,
+    "lines": [
+      ["narasi", "Di dalam baterai, dua kutub listrik berhadapan rapat.", "dodi"],
+      ["tegas", "Pemisahnya cuma plastik seperempat tebal rambut.", "dodi"]
+    ]
+  },
+  {
+    "scene": "s03_mabar",
+    "takes": 4,
+    "lines": [
+      ["santai", "Tapi banyak yang santai ngecas sambil mabar di kasur.", "dodi"]
+    ]
+  },
+  {
+    "scene": "s04_tahap1",
+    "takes": 4,
+    "lines": [
+      ["narasi", "Tahap pertama, bantal tebal mengurung panas baterai.", "dodi"],
+      ["tegang", "Cairan elektrolitnya terurai menjadi gas mudah terbakar.", "dodi"]
+    ]
+  },
+  {
+    "scene": "s05_tahap2",
+    "takes": 4,
+    "lines": [
+      ["tegas", "Tahap kedua, gas terjebak menggelembungkan baterai hingga layar terangkat.", "dodi"],
+      ["tegang", "Inilah baterai kembung, kantong gas bertekanan di tanganmu.", "dodi"]
+    ]
+  },
+  {
+    "scene": "s06_tahap3",
+    "takes": 4,
+    "lines": [
+      ["tegang", "Tahap ketiga, jarum logam tajam tumbuh menusuk selaput pemisah.", "dodi"],
+      ["tegas", "Kutub langsung korslet, suhunya meledak ke sembilan ratus derajat!", "dodi"]
+    ]
+  },
+  {
+    "scene": "s07_analogi",
+    "takes": 4,
+    "lines": [
+      ["santai", "Mirip bungkus keripik dipanaskan di kompor tanpa lubang.", "dodi"],
+      ["tegas", "Bedanya, baterai melepas oksigen sendiri, apinya hidup walau ditutup!", "dodi"]
+    ]
+  },
+  {
+    "scene": "s08_bms",
+    "takes": 4,
+    "lines": [
+      ["narasi", "Untungnya, baterai modern punya chip pemutus arus otomatis.", "dodi"],
+      ["tegas", "Saat terlalu panas, pori selaputnya langsung menutup mengunci listrik.", "dodi"],
+      ["narasi", "Asalkan dicas di meja terbuka dan diganti bila kembung.", "dodi"]
+    ]
+  },
+  {
+    "scene": "s09_callback",
+    "takes": 4,
+    "lines": [
+      ["santai", "Jadi jangan tekan baterai gendut pakai jempol, bukan mainan!", "dodi"]
+    ]
+  }
+]
