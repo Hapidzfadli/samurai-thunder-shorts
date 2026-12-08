@@ -263,8 +263,7 @@ const Adegan: React.FC<{ f: number; fv: number; hide?: string }> = ({ f, fv, hid
       {f >= B.l4a && f < B.l4b && <Glb path={K_LODZ + "remot.glb"} position={[KX + 0.15, 0.775, 0.55]} rotation={[0, 0.5, 0]} scale={1.6} />}
       {f >= B.l4b && f < B.l8a && !hide.includes("bocah") && (
         <>
-          <Kapsul s={{ ...BOCAH, expr: f >= B.l6 ? "senang" : "sombong", blink: blink(4), wave: pointing }} position={POS_BOCAH} rotY={ARAH_WESEL} />
-          {pointing > 0.5 && !hide.includes("remot") && <Glb path={K_LODZ + "remot.glb"} position={tanganBocah()} rotation={[-0.3, ARAH_WESEL + Math.PI, 0]} scale={1.6} />}
+          <Kapsul s={{ ...BOCAH, expr: f >= B.l6 ? "senang" : "sombong", blink: blink(4), wave: pointing, remot: pointing > 0.3 } as Soldier & { remot?: boolean }} position={POS_BOCAH} rotY={ARAH_WESEL} />
           <SinarIR from={tanganBocah()} to={[-3.4, 0.3, -2.3]} a={Math.min(1, ir)} />
         </>
       )}
