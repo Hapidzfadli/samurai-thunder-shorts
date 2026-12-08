@@ -166,33 +166,111 @@ export const GEO = {
   brim: new THREE.CylinderGeometry(0.33, 0.33, 0.03, 24),
   face: new THREE.PlaneGeometry(0.42, 0.42),
   mug: new THREE.CylinderGeometry(0.05, 0.045, 0.1, 14),
+  sleeve: new THREE.CapsuleGeometry(0.068, 0.2, 6, 14),
+  hand: new THREE.SphereGeometry(0.062, 16, 12),
+  leg: new THREE.CapsuleGeometry(0.08, 0.2, 6, 14),
+  shoe: new THREE.SphereGeometry(1, 18, 12),
+  ring: new THREE.CylinderGeometry(0.2235, 0.2235, 1, 40, 1, true),
+};
+/** potongan kain melengkung di permukaan badan kapsul (theta 0 = depan +Z) */
+const panelCache = new Map<string, THREE.BufferGeometry>();
+const panel = (w: number, h: number, r = 0.2235) => {
+  const k = `${w}|${h}|${r}`;
+  if (!panelCache.has(k)) panelCache.set(k, new THREE.CylinderGeometry(r, r, h, 12, 1, true, -w / 2, w));
+  return panelCache.get(k)!;
+};
+export type Outfit = { style?: "jaket" | "seragam" | "kemeja" | "kaos" | "polos"; shirt?: string; accent?: string; pants?: string; shoes?: string; skin?: string };
+const gelap = (c: string, k = 0.72) => "#" + new THREE.Color(c).multiplyScalar(k).getHexString();
+/** detail pakaian di atas badan kapsul (koordinat relatif pusat badan) */
+const Pakaian: React.FC<{ base: string; o: Outfit }> = ({ base, o }) => {
+  const style = o.style ?? "polos";
+  const ds = THREE.DoubleSide;
+  const m = (c: string, r = 0.75) => { const x = toonMat(c, r); x.side = ds; return x; };
+  const acc = o.accent ?? gelap(base, 0.6);
+  const shirt = o.shirt ?? "#f2ead8";
+  const btn = (y: number, c = acc, i = 0) => <mesh key={`b${i}${y}`} geometry={GEO.dot} material={toonMat(c, 0.4)} position={[0, y, 0.226]} scale={[0.014, 0.014, 0.008]} />;
+  const sabuk = (c = "#2a2420", gesper = "#d8b860") => (
+    <>
+      <mesh geometry={GEO.ring} material={m(c, 0.5)} position={[0, -0.13, 0]} scale={[1.008, 0.055, 1.008]} />
+      <mesh position={[0, -0.13, 0.228]}><boxGeometry args={[0.06, 0.045, 0.01]} /><meshStandardMaterial color={gesper} metalness={0.6} roughness={0.3} /></mesh>
+    </>
+  );
+  if (style === "jaket") return (
+    <group>
+      <mesh geometry={panel(0.95, 0.5)} material={m(shirt)} position={[0, 0.02, 0]} />
+      <mesh geometry={panel(0.05, 0.5, 0.2255)} material={m(acc, 0.4)} position={[0, 0.02, 0]} />
+      <mesh geometry={panel(0.3, 0.1, 0.2245)} material={m(gelap(base, 0.8))} position={[0, -0.08, 0]} rotation={[0, 0.85, 0]} />
+      <mesh geometry={panel(0.3, 0.1, 0.2245)} material={m(gelap(base, 0.8))} position={[0, -0.08, 0]} rotation={[0, -0.85, 0]} />
+      <mesh geometry={GEO.ring} material={m(acc)} position={[0, -0.2, 0]} scale={[1.01, 0.06, 1.01]} />
+      <mesh position={[0, 0.33, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.13, 0.042, 10, 28]} /><meshStandardMaterial color={gelap(base, 0.85)} roughness={0.8} /></mesh>
+    </group>
+  );
+  if (style === "seragam") return (
+    <group>
+      {[0.14, 0.06, -0.02].map((y, i) => btn(y, "#d8b860", i))}
+      {sabuk()}
+      {[-0.42, 0.42].map((t) => (
+        <group key={t} rotation={[0, t, 0]}>
+          <mesh geometry={panel(0.26, 0.1, 0.2245)} material={m(gelap(base, 0.85))} position={[0, 0.07, 0]} />
+          <mesh geometry={panel(0.27, 0.03, 0.226)} material={m(gelap(base, 0.7))} position={[0, 0.115, 0]} />
+        </group>
+      ))}
+      <mesh geometry={panel(0.09, 0.24, 0.2255)} material={m(acc, 0.5)} position={[0, 0.07, 0]} />
+      <mesh position={[0.1, 0.13, 0.2]} rotation={[0, 0.45, 0]}><boxGeometry args={[0.045, 0.05, 0.012]} /><meshStandardMaterial color="#e8c860" metalness={0.6} roughness={0.3} /></mesh>
+      {[-1, 1].map((sd) => <mesh key={sd} position={[sd * 0.17, 0.2, 0]} rotation={[0, 0, sd * -0.5]}><boxGeometry args={[0.1, 0.025, 0.12]} /><meshStandardMaterial color={acc} roughness={0.6} /></mesh>)}
+      <mesh position={[0, 0.33, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.13, 0.04, 10, 28]} /><meshStandardMaterial color={gelap(base, 0.8)} roughness={0.8} /></mesh>
+    </group>
+  );
+  if (style === "kemeja") return (
+    <group>
+      {[0.13, 0.05, -0.03, -0.11].map((y, i) => btn(y, "#f2ead8", i))}
+      <mesh geometry={panel(0.22, 0.08, 0.2245)} material={m(gelap(base, 0.85))} position={[0, 0.06, 0]} rotation={[0, 0.45, 0]} />
+      <mesh position={[0, 0.33, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.13, 0.042, 10, 28]} /><meshStandardMaterial color={shirt} roughness={0.8} /></mesh>
+      {sabuk("#4a3424", "#b8b8b8")}
+    </group>
+  );
+  if (style === "kaos") return (
+    <group>
+      {[-0.16, -0.06, 0.04, 0.14].map((y) => <mesh key={y} geometry={GEO.ring} material={m(acc)} position={[0, y, 0]} scale={[1.006, 0.04, 1.006]} />)}
+      <mesh position={[0, 0.33, 0]} rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.13, 0.034, 10, 28]} /><meshStandardMaterial color={acc} roughness={0.8} /></mesh>
+    </group>
+  );
+  return sabuk(gelap(base, 0.55), gelap(base, 0.9));
 };
 export const matCache = new Map<string, THREE.MeshStandardMaterial>();
 export const toonMat = (c: string, r = 0.75) => { const k = c + r; if (!matCache.has(k)) matCache.set(k, new THREE.MeshStandardMaterial({ color: c, roughness: r })); return matCache.get(k)!; };
 
-export type Soldier = { body: string; hat: "beret" | "helm" | "kupluk" | "polisi" | "rambut" | "none"; hatColor?: string; scale?: number; expr: Expr; mouth?: number; blink?: boolean; walk?: number; wave?: number; mug?: boolean; half?: boolean };
+export type Soldier = { body: string; outfit?: Outfit; hat: "beret" | "helm" | "kupluk" | "polisi" | "rambut" | "none"; hatColor?: string; scale?: number; expr: Expr; mouth?: number; blink?: boolean; walk?: number; wave?: number; mug?: boolean; half?: boolean };
 export const Kapsul: React.FC<{ s: Soldier; position: Vec3; rotY?: number; bob?: number }> = ({ s, position, rotY = 0, bob = 0 }) => {
   const w = s.walk ?? -1; // fase jalan (radian) atau -1 = berdiri
   const sw = w >= 0 ? Math.sin(w) * 0.55 : 0;
   const lift = w >= 0 ? Math.abs(Math.cos(w)) * 0.04 : 0;
   const face = useMemo(() => new THREE.MeshBasicMaterial({ map: faceTex(s.expr, s.mouth ?? 0, !!s.blink), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }), [s.expr, s.mouth, s.blink]);
   const body = toonMat(s.body);
-  const limb = toonMat("#3d3a2c");
+  const o = s.outfit ?? {};
+  const celana = toonMat(o.pants ?? "#3d3a2c", 0.8);
+  const sepatu = toonMat(o.shoes ?? "#2a2420", 0.5);
+  const kulit = toonMat(o.skin ?? "#fbf7ee", 0.6);
   const arm = s.wave ?? 0;
   return (
     <group position={[position[0], position[1] + lift + bob, position[2]]} rotation={[0, rotY, 0]} scale={s.scale ?? 1}>
-      {!s.half && (
-        <>
-          <Inked geo={GEO.limb} mat={limb} k={1.5} ky={1.03} position={[-0.09, 0.2, 0]} rotation={[sw, 0, 0]} scale={[1, 0.42, 1]} />
-          <Inked geo={GEO.limb} mat={limb} k={1.5} ky={1.03} position={[0.09, 0.2, 0]} rotation={[-sw, 0, 0]} scale={[1, 0.42, 1]} />
-        </>
-      )}
+      {!s.half && [-1, 1].map((sd) => (
+        <group key={sd} position={[sd * 0.1, 0.48, 0]} rotation={[sd * sw, 0, 0]}>
+          <Inked geo={GEO.leg} mat={celana} k={1.07} position={[0, -0.21, 0]} />
+          <Inked geo={GEO.shoe} mat={sepatu} k={1.08} position={[0, -0.415, 0.035]} scale={[0.085, 0.055, 0.125]} />
+        </group>
+      ))}
       <group position={[0, 0.8, 0]} rotation={[0, 0, Math.sin(w) * 0.04]}>
         <Inked geo={GEO.body} mat={body} k={1.06} />
-        <Inked geo={GEO.limb} mat={limb} k={1.5} ky={1.03} position={[-0.25, 0.02, 0.02]} rotation={[-sw * 0.8, 0, 0.25]} scale={[1, 0.4, 1]} />
-        <group position={[0.25, 0.14, 0.02]} rotation={[-sw * 0.8 - arm * 2.2, 0, -0.25 - arm * 0.3]}>
-          <Inked geo={GEO.limb} mat={limb} k={1.5} ky={1.03} position={[0, -0.18, 0]} scale={[1, 0.4, 1]} />
-          {s.mug && <Inked geo={GEO.mug} mat={toonMat("#efe9dc", 0.4)} k={1.12} position={[0, -0.38, 0.06]} />}
+        <Pakaian base={s.body} o={s.outfit ?? {}} />
+        <group position={[-0.21, 0.12, 0]} rotation={[-sw * 0.8, 0, 0.24]}>
+          <Inked geo={GEO.sleeve} mat={body} k={1.08} position={[0, -0.16, 0]} />
+          <Inked geo={GEO.hand} mat={kulit} k={1.1} position={[0, -0.34, 0]} />
+        </group>
+        <group position={[0.21, 0.12, 0]} rotation={[-sw * 0.8 - arm * 2.2, 0, -0.24 - arm * 0.3]}>
+          <Inked geo={GEO.sleeve} mat={body} k={1.08} position={[0, -0.16, 0]} />
+          <Inked geo={GEO.hand} mat={kulit} k={1.1} position={[0, -0.34, 0]} />
+          {s.mug && <Inked geo={GEO.mug} mat={toonMat("#efe9dc", 0.4)} k={1.12} position={[0, -0.4, 0.06]} />}
         </group>
         <group position={[0, 0.58, 0]}>
           <Inked geo={GEO.head} mat={toonMat("#fbf7ee", 0.6)} k={1.05} />
