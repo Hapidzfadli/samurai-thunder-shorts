@@ -31,26 +31,47 @@ const tex = (w: number, h: number, draw: (c: CanvasRenderingContext2D) => void) 
   return t;
 };
 const shade = (c: string, k: number) => "#" + new THREE.Color(c).multiplyScalar(k).getHexString();
-const matCache = new Map<string, THREE.MeshStandardMaterial>();
-const mat = (c: string, r = 0.8) => { const k = c + r; if (!matCache.has(k)) matCache.set(k, new THREE.MeshStandardMaterial({ color: c, roughness: r })); return matCache.get(k)!; };
+const toonRamp = (() => {
+  const d = new Uint8Array([150, 150, 150, 255, 214, 214, 214, 255, 255, 255, 255, 255]);
+  const t = new THREE.DataTexture(d, 3, 1, THREE.RGBAFormat);
+  t.minFilter = t.magFilter = THREE.NearestFilter;
+  t.needsUpdate = true;
+  return t;
+})();
+const skinRamp = (() => {
+  const d = new Uint8Array([226, 226, 226, 255, 246, 246, 246, 255, 255, 255, 255, 255]);
+  const t = new THREE.DataTexture(d, 3, 1, THREE.RGBAFormat);
+  t.minFilter = t.magFilter = THREE.NearestFilter;
+  t.needsUpdate = true;
+  return t;
+})();
+const skinCache = new Map<string, THREE.Material>();
+const skinMat = (c: string) => { if (!skinCache.has(c)) skinCache.set(c, new THREE.MeshToonMaterial({ color: c, gradientMap: skinRamp })); return skinCache.get(c)!; };
+const matCache = new Map<string, THREE.Material>();
+/** warna rata bergaya ilustrasi: toon 3 tingkat (terang / teduh / bayangan) */
+const mat = (c: string, _r = 0.8) => { const k = c; if (!matCache.has(k)) matCache.set(k, new THREE.MeshToonMaterial({ color: c, gradientMap: toonRamp })); return matCache.get(k)!; };
 
 /* ---------------------------------------------------------------- geometri dasar */
-const W = 0.46, H = 0.54, D = 0.3; // badan
+const W = 0.36, H = 0.5, D = 0.27; // badan (lebih sempit dari kepala, seperti acuan)
 const torsoGeo = (() => {
-  const g = new RoundedBoxGeometry(W, H, D, 4, 0.09);
+  const g = new RoundedBoxGeometry(W, H, D, 5, 0.12);
   const p = g.attributes.position as THREE.BufferAttribute;
-  for (let i = 0; i < p.count; i++) { const y = p.getY(i); const k = 1 + (0.5 - (y + H / 2) / H) * 0.14; p.setX(i, p.getX(i) * k); p.setZ(i, p.getZ(i) * (1 + (k - 1) * 0.6)); }
+  for (let i = 0; i < p.count; i++) { const y = p.getY(i); const k = 0.86 + (1 - (y + H / 2) / H) * 0.22; p.setX(i, p.getX(i) * k); }
   g.computeVertexNormals();
   return g;
 })();
+/** bidang trapesium (lebar bawah 1, atas topW) untuk pakaian yang menempel di badan yang menyempit */
+const trap = (topW: number) => { const g = new THREE.PlaneGeometry(1, 1, 1, 8); const p = g.attributes.position as THREE.BufferAttribute; for (let i = 0; i < p.count; i++) { const t = p.getY(i) + 0.5; p.setX(i, p.getX(i) * (1 - t + t * topW)); } return g; };
 const G = {
-  head: new THREE.SphereGeometry(0.28, 32, 24),
+  head: new THREE.SphereGeometry(0.3, 36, 28),
   stick: new THREE.CylinderGeometry(0.024, 0.022, 1, 10).translate(0, -0.5, 0),
   palm: new THREE.SphereGeometry(1, 16, 12),
-  cuff: new THREE.CylinderGeometry(0.052, 0.048, 0.05, 16),
+  cuff: new THREE.CylinderGeometry(0.058, 0.052, 0.06, 16),
+  shaft: new THREE.CylinderGeometry(0.062, 0.066, 0.13, 16),
   boot: new RoundedBoxGeometry(0.13, 0.11, 0.21, 3, 0.04),
   sole: new RoundedBoxGeometry(0.14, 0.03, 0.23, 2, 0.012),
   plane: new THREE.PlaneGeometry(1, 1),
+  cloth: trap(0.86 / 1.08),
   dome: new THREE.SphereGeometry(0.3, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2),
   disc: new THREE.CylinderGeometry(1, 1, 1, 32),
   ball: new THREE.SphereGeometry(1, 14, 10),
@@ -60,7 +81,7 @@ const G = {
 /** mesh + garis tinta (salinan sisi-belakang hitam yang sedikit diperbesar) */
 const Ink: React.FC<{ g: THREE.BufferGeometry; m: THREE.Material; k?: number; ky?: number; p?: Vec3; r?: Vec3; s?: Vec3 | number; shadow?: boolean }> = ({ g, m, k = 1.06, ky, p, r, s, shadow = true }) => (
   <group position={p} rotation={r} scale={s as never}>
-    <mesh geometry={g} material={m} castShadow={shadow} receiveShadow />
+    <mesh geometry={g} material={m} castShadow={shadow} />
     <mesh geometry={g} material={INK} scale={[k, ky ?? k, k]} />
   </group>
 );
@@ -75,20 +96,20 @@ function faceTex(expr: Expr, mouth: number, blink: boolean) {
     c.lineCap = "round"; c.lineJoin = "round";
     c.strokeStyle = c.fillStyle = INK_C;
     // alis tebal
-    c.lineWidth = 13;
+    c.lineWidth = 17;
     const bl = expr === "sombong" ? [66, 84, 110, 96] : expr === "kaget" ? [68, 70, 110, 64] : expr === "senang" ? [68, 84, 110, 80] : [68, 86, 110, 88];
     const br = expr === "sombong" ? [146, 80, 190, 72] : expr === "kaget" ? [146, 64, 188, 70] : expr === "senang" ? [146, 80, 188, 84] : [146, 88, 188, 86];
     [bl, br].forEach((b) => { c.beginPath(); c.moveTo(b[0], b[1]); c.lineTo(b[2], b[3]); c.stroke(); });
     // mata
     [[90, 122], [168, 122]].forEach(([x, y]) => {
-      if (blink || expr === "senang") { c.lineWidth = 9; c.beginPath(); c.arc(x, y + 8, 15, Math.PI * 1.12, Math.PI * 1.88); c.stroke(); return; }
+      if (blink || expr === "senang") { c.lineWidth = 12; c.beginPath(); c.arc(x, y + 10, 18, Math.PI * 1.12, Math.PI * 1.88); c.stroke(); return; }
       if (expr === "sombong") {
         c.beginPath(); c.arc(x, y + 2, 11, 0, Math.PI * 2); c.fill();
         c.fillStyle = "#fbf7ee"; c.fillRect(x - 18, y - 16, 36, 15); c.fillStyle = INK_C; // kelopak turun setengah
         c.lineWidth = 8; c.beginPath(); c.moveTo(x - 17, y - 1); c.lineTo(x + 17, y - 3); c.stroke();
         return;
       }
-      const r = expr === "kaget" ? 15 : 11;
+      const r = expr === "kaget" ? 17 : 13;
       c.beginPath(); c.ellipse(x, y, r, r * 1.2, 0, 0, Math.PI * 2); c.fill();
       c.fillStyle = "#ffffff"; c.beginPath(); c.arc(x + r * 0.35, y - r * 0.4, r * 0.28, 0, Math.PI * 2); c.fill(); c.fillStyle = INK_C;
     });
@@ -105,9 +126,9 @@ function faceTex(expr: Expr, mouth: number, blink: boolean) {
       c.fillStyle = "#ffffff"; c.fillRect(100, cy - 12, 56, 9); // gigi atas
       c.fillStyle = "#e8706a"; c.beginPath(); c.ellipse(130, cy + h, 18, 10, 0, 0, Math.PI * 2); c.fill(); // lidah
       c.restore();
-      c.lineWidth = 7; c.strokeStyle = INK_C; c.stroke();
-    } else if (expr === "sombong") { c.lineWidth = 8; c.beginPath(); c.moveTo(104, 186); c.quadraticCurveTo(138, 192, 160, 170); c.stroke(); }
-    else { c.lineWidth = 8; c.beginPath(); c.moveTo(108, 184); c.quadraticCurveTo(128, 188, 148, 183); c.stroke(); }
+      c.lineWidth = 10; c.strokeStyle = INK_C; c.stroke();
+    } else if (expr === "sombong") { c.lineWidth = 11; c.beginPath(); c.moveTo(104, 186); c.quadraticCurveTo(138, 192, 160, 170); c.stroke(); }
+    else { c.lineWidth = 11; c.beginPath(); c.moveTo(108, 184); c.quadraticCurveTo(128, 188, 148, 183); c.stroke(); }
   });
   faceCache.set(key, t);
   return t;
@@ -120,7 +141,7 @@ function clothTex(base: string, o: Outfit) {
   if (clothCache.has(key)) return clothCache.get(key)!;
   const style = o.style ?? "polos";
   const acc = o.accent ?? shade(base, 0.6), shirt = o.shirt ?? "#efe6d2", dark = shade(base, 0.72), light = shade(base, 1.12);
-  const ink = (c: CanvasRenderingContext2D, w = 5) => { c.strokeStyle = INK_C; c.lineWidth = w; c.lineCap = "round"; c.lineJoin = "round"; };
+  const ink = (c: CanvasRenderingContext2D, w = 5) => { c.strokeStyle = INK_C; c.lineWidth = w * 1.6; c.lineCap = "round"; c.lineJoin = "round"; };
   const kain = (c: CanvasRenderingContext2D) => { // serat kain halus + sorot atas
     c.fillStyle = base; c.fillRect(0, 0, 256, 300);
     const g = c.createLinearGradient(0, 0, 0, 300); g.addColorStop(0, "rgba(255,255,255,0.12)"); g.addColorStop(1, "rgba(0,0,0,0.14)");
@@ -178,9 +199,9 @@ const laceTex = (() => {
 /* ---------------------------------------------------------------- bagian tubuh */
 const Tangan: React.FC<{ glove: string; mirror: number; mug?: boolean }> = ({ glove, mirror, mug }) => (
   <group>
-    <Ink g={G.cuff} m={mat(shade(glove, 0.85))} k={1.12} p={[0, 0.01, 0]} />
-    <Ink g={G.palm} m={mat(glove, 0.6)} k={1.1} p={[0, -0.06, 0.005]} s={[0.064, 0.074, 0.05]} />
-    <Ink g={G.palm} m={mat(glove, 0.6)} k={1.14} p={[mirror * 0.05, -0.035, 0.03]} s={[0.026, 0.038, 0.024]} />
+    <Ink g={G.cuff} m={mat(shade(glove, 0.82))} k={1.16} p={[0, 0.01, 0]} />
+    <Ink g={G.palm} m={mat(glove, 0.6)} k={1.14} p={[0, -0.07, 0.005]} s={[0.074, 0.084, 0.058]} />
+    <Ink g={G.palm} m={mat(glove, 0.6)} k={1.18} p={[mirror * 0.06, -0.04, 0.03]} s={[0.03, 0.044, 0.028]} />
     {mug && <Ink g={G.mug} m={mat("#efe9dc", 0.4)} k={1.1} p={[0, -0.1, 0.06]} />}
   </group>
 );
@@ -188,7 +209,9 @@ const Sepatu: React.FC<{ c: string }> = ({ c }) => {
   const lace = useMemo(() => new THREE.MeshBasicMaterial({ map: laceTex(), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }), []);
   return (
     <group>
-      <Ink g={G.boot} m={mat(c, 0.55)} k={1.12} p={[0, 0.07, 0.03]} />
+      <Ink g={G.boot} m={mat(c, 0.55)} k={1.14} p={[0, 0.07, 0.03]} />
+      <Ink g={G.shaft} m={mat(c, 0.55)} k={1.14} p={[0, 0.16, 0]} />
+      <mesh geometry={G.plane} material={lace} position={[0, 0.17, 0.068]} scale={[0.06, 0.11, 1]} />
       <Ink g={G.sole} m={mat("#2a1e16", 0.7)} k={1.05} p={[0, 0.015, 0.035]} />
       <mesh geometry={G.plane} material={lace} position={[0, 0.126, 0.05]} rotation={[-Math.PI / 2, 0, 0]} scale={[0.07, 0.11, 1]} />
     </group>
@@ -207,23 +230,23 @@ export const Kapsul: React.FC<{ s: Soldier; position: Vec3; rotY?: number; bob?:
   const front = useMemo(() => new THREE.MeshStandardMaterial({ map: cloth.front, roughness: 0.85, polygonOffset: true, polygonOffsetFactor: -1 }), [cloth]);
   const back = useMemo(() => new THREE.MeshStandardMaterial({ map: cloth.back, roughness: 0.85, polygonOffset: true, polygonOffsetFactor: -1 }), [cloth]);
   const legC = mat(o.pants ? shade(o.pants, 0.6) : "#2a2420", 0.7);
-  const glove = o.gloves ?? "#f4efe4";
+  const glove = o.gloves ?? "#8a5632";
   const hc = s.hatColor;
   return (
     <group position={[position[0], position[1] + lift + bob, position[2]]} rotation={[0, rotY, 0]} scale={s.scale ?? 1}>
       {/* kaki: batang tipis dari dalam badan + sepatu bot */}
       {!s.half && [-1, 1].map((sd) => (
-        <group key={sd} position={[sd * 0.1, 0.56, 0]} rotation={[sd * sw, 0, 0]}>
-          <Ink g={G.stick} m={legC} k={1.6} ky={1.0} s={[1, 0.44, 1]} />
-          <group position={[0, -0.56, 0]} rotation={[-sd * sw * 0.4, 0, 0]}><Sepatu c={o.shoes ?? "#6a4428"} /></group>
+        <group key={sd} position={[sd * 0.085, 0.6, 0]} rotation={[sd * sw, 0, 0]}>
+          <Ink g={G.stick} m={legC} k={1.7} ky={1.0} s={[1, 0.48, 1]} />
+          <group position={[0, -0.6, 0]} rotation={[-sd * sw * 0.4, 0, 0]}><Sepatu c={o.shoes ?? "#6a4428"} /></group>
         </group>
       ))}
-      <group position={[0, 0.78, 0]} rotation={[0, 0, Math.sin(Math.max(0, w)) * 0.03]}>
+      <group position={[0, 0.84, 0]} rotation={[0, 0, Math.sin(Math.max(0, w)) * 0.03]}>
         {/* badan kotak membulat + pakaian digambar */}
-        <Ink g={torsoGeo} m={mat(s.body, 0.85)} k={1.075} />
-        <mesh geometry={G.plane} material={front} position={[0, 0, D / 2 + 0.004]} scale={[W * 0.92, H * 0.97, 1]} />
-        <mesh geometry={G.plane} material={back} position={[0, 0, -D / 2 - 0.004]} rotation={[0, Math.PI, 0]} scale={[W * 0.92, H * 0.97, 1]} />
-        {[-1, 1].map((sd) => <mesh key={sd} geometry={G.plane} material={back} position={[sd * (W / 2 + 0.012), 0, 0]} rotation={[0, sd * Math.PI / 2, 0]} scale={[D * 0.72, H * 0.97, 1]} />)}
+        <Ink g={torsoGeo} m={mat(s.body, 0.85)} k={1.1} />
+        <mesh geometry={G.cloth} material={front} position={[0, 0, D / 2 + 0.003]} scale={[W * 1.08 * 0.86, H * 0.78, 1]} />
+        <mesh geometry={G.cloth} material={back} position={[0, 0, -D / 2 - 0.003]} rotation={[0, Math.PI, 0]} scale={[W * 1.08 * 0.86, H * 0.78, 1]} />
+        {[-1, 1].map((sd) => <mesh key={sd} geometry={G.plane} material={back} position={[sd * (W * 0.97 / 2 + 0.003), -0.02, 0]} rotation={[0, sd * Math.PI / 2, -sd * 0.22]} scale={[D * 0.55, H * 0.7, 1]} />)}
         {o.ransel && (
           <>
             <Ink g={G.bag} m={mat(o.ransel, 0.8)} k={1.06} p={[0, 0.02, -D / 2 - 0.07]} />
@@ -232,18 +255,18 @@ export const Kapsul: React.FC<{ s: Soldier; position: Vec3; rotY?: number; bob?:
         )}
         {o.syal && <Ink g={new THREE.TorusGeometry(0.17, 0.05, 10, 24)} m={mat(o.syal, 0.9)} k={1.08} p={[0, H / 2 - 0.02, 0]} r={[Math.PI / 2, 0, 0]} />}
         {/* lengan: batang tipis dari dalam bahu + sarung tangan */}
-        <group position={[-0.19, 0.17, 0]} rotation={[-sw * 0.8, 0, -0.42]}>
-          <Ink g={G.stick} m={legC} k={1.6} ky={1.0} s={[1, 0.36, 1]} />
+        <group position={[-0.14, 0.15, 0]} rotation={[-sw * 0.8, 0, -0.38]}>
+          <Ink g={G.stick} m={legC} k={1.7} ky={1.0} s={[1, 0.36, 1]} />
           <group position={[0, -0.38, 0]}><Tangan glove={glove} mirror={1} /></group>
         </group>
-        <group position={[0.19, 0.17, 0]} rotation={[-sw * 0.8 - arm * 1.45, 0, 0.42 - arm * 0.3]}>
-          <Ink g={G.stick} m={legC} k={1.6} ky={1.0} s={[1, 0.36, 1]} />
+        <group position={[0.14, 0.15, 0]} rotation={[-sw * 0.8 - arm * 1.45, 0, 0.38 - arm * 0.3]}>
+          <Ink g={G.stick} m={legC} k={1.7} ky={1.0} s={[1, 0.36, 1]} />
           <group position={[0, -0.38, 0]}><Tangan glove={glove} mirror={-1} mug={s.mug} /></group>
         </group>
         {/* kepala besar + wajah + atribut */}
-        <group position={[0, H / 2 + 0.2, 0]}>
-          <Ink g={G.head} m={mat(o.skin ?? "#fbf7ee", 0.6)} k={1.065} />
-          <mesh geometry={G.plane} material={face} position={[0, -0.01, 0.282]} scale={[0.46, 0.46, 1]} />
+        <group position={[0, H / 2 + 0.17, 0]}>
+          <Ink g={G.head} m={skinMat(o.skin ?? "#fdfbf6")} k={1.085} s={[1, 1, 0.86]} />
+          <mesh geometry={G.plane} material={face} position={[0, -0.03, 0.262]} scale={[0.56, 0.56, 1]} />
           {s.hat === "kupluk" && (
             <>
               <Ink g={G.dome} m={mat(hc ?? "#c8463a", 0.95)} k={1.05} p={[0, 0.06, -0.01]} s={[1.0, 1.08, 1.0]} />
