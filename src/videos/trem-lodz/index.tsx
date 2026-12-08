@@ -123,11 +123,13 @@ const SinarIR: React.FC<{ from: Vec3; to: Vec3; a: number }> = ({ from, to, a })
 const KX = KAMAR_X;
 const SHOTS: { from: number; keys: number[][] }[] = [
   { from: B.hook, keys: [[0, -28.5, 2.0, 5.8, -46, 1.2, 1.4, 36, -9], [D1_DERAIL, -29.5, 2.2, 6.6, -42, 1.0, 2.4, 36, -3], [80, -27.5, 4.0, 8.6, -39, 0.8, 3.4, 36, 0]] },
-  { from: B.l2, keys: [[80, 12.6, 1.35, -5.6, 10, 1.25, -8.6, 28, 0], [125, 13.4, 3.0, -2.4, 8, 2.0, -7.0, 32, 0], [200, 4, 34, 2, -20, 0, -2, 40, 9]] },
+  { from: B.l2, keys: [[80, 12.6, 1.35, -5.6, 10, 1.15, -8.6, 28, 0], [125, 13.2, 2.4, -3.6, 9.8, 1.2, -8.6, 30, 0], [200, 6, 16, 4, -30, 2, -2, 40, 9]] },
   { from: B.l3, keys: [[200, -62, 9, 3, -100, 2.5, 0, 38, -11], [290, -112, 3, 1.6, -136, 2, -1, 36, -6], [330, -128, 1.8, 1.2, -134, 1.2, -1.5, 34, -2], [370, -137, 1.35, -0.4, -132, 0.9, -2, 32, 0]] },
   { from: B.l4a, keys: [[370, KX + 1.5, 1.45, 3.0, KX, 0.95, 0.4, 34, 0], [470, KX + 0.45, 1.15, 2.0, KX, 0.95, 0.1, 27, 0]] },
-  { from: B.l4b, keys: [[470, 12, 1.4, -5.0, 5, 1.15, -8.4, 30, 0], [560, 8.2, 1.25, -6.4, 2, 0.9, -5.2, 32, 0]] },
-  { from: B.l5, keys: [[560, 3.9, 1.25, -7.4, 4.7, 1.05, -8.2, 30, 0], [585, 4.0, 1.2, -7.5, 4.7, 1.05, -8.2, 28, 0], [596, -4.6, 1.3, 1.9, -2.2, 0.0, -1.3, 30, 0], [612, -4.8, 1.4, 2.2, -2.2, 0.0, -1.3, 30, 0], [645, -22, 3.2, -5, -10, 1, -7, 36, 8], [680, -24, 3.6, -9, -14, 1, -12, 36, 4]] },
+  { from: B.l4b, keys: [[470, 11.5, 1.4, -5.2, 5.1, 1.0, -8.4, 30, 0], [560, 8.6, 1.3, -6.0, 4.9, 1.0, -8.3, 30, 0]] },
+  { from: B.l5, keys: [[560, 3.6, 1.3, -6.9, 4.7, 1.05, -8.2, 30, 0], [588, 3.75, 1.25, -7.1, 4.7, 1.05, -8.2, 28, 0]] },
+  { from: 589, keys: [[589, -4.6, 1.3, 1.9, -2.2, 0.0, -1.3, 30, 0], [612, -4.9, 1.45, 2.3, -2.2, 0.0, -1.3, 30, 0]] },
+  { from: 613, keys: [[613, -18, 4.5, -12, -6, 1, -3, 36, 8], [650, -18.5, 4.2, -12.5, -8, 1, -4, 36, 5], [680, -19, 4.0, -13, -12, 1, -8, 36, 3]] },
   { from: B.l6, keys: [[680, -25, 2.0, -5.5, 5, 1.2, -1, 34, -9], [T3_DERAIL, -24, 2.4, -6.5, -5, 1.0, -1.5, 34, -4], [800, -25, 3.6, -8, -7, 1.0, -1.8, 36, 0]] },
   { from: B.l7, keys: [[800, -8, 28, 2, -12, 0, -4, 40, 10], [930, -2, 56, 8, -16, 0, -4, 46, 3]] },
   { from: B.l8a, keys: [[930, 9.6, 1.4, -5.6, 6, 1.15, -8.5, 30, 0], [1030, 8.7, 1.35, -6.3, 6, 1.15, -8.5, 28, 0]] },
@@ -155,7 +157,7 @@ const shakeAt = (f: number): Vec3 => {
 };
 
 /* ---------------------------------------------------------------- tokoh */
-export const BOCAH: Soldier = { body: "#3a6a8a", outfit: { style: "jaket", shirt: "#f2c84a", accent: "#c8463a", pants: "#2e3a5a", shoes: "#ece4d2" }, hat: "kupluk", hatColor: "#c8463a", expr: "sombong", scale: 0.86 };
+export const BOCAH: Soldier = { body: "#3a6a8a", outfit: { style: "jaket", shirt: "#f2c84a", accent: "#c8463a", pants: "#2e3a5a", shoes: "#ece4d2", ransel: "#d89a3a" }, hat: "kupluk", hatColor: "#c8463a", expr: "sombong", scale: 0.86 };
 export const POLISI: Soldier = { body: "#2c3a5a", outfit: { style: "seragam", accent: "#1a1e2a", pants: "#22283a", shoes: "#141414" }, hat: "polisi", expr: "datar" };
 const PENUMPANG: { s: Soldier; p: Vec3; r: number }[] = [
   { s: { body: "#8a5a4a", outfit: { style: "kemeja", pants: "#4a4a52" }, hat: "rambut", hatColor: "#3a2a1a", expr: "kaget" }, p: [-6.2, 0.12, -8.3], r: 0.6 },
@@ -185,7 +187,7 @@ const MOOD = (f: number) => {
   };
 };
 
-const Adegan: React.FC<{ f: number; fv: number }> = ({ f, fv }) => {
+const Adegan: React.FC<{ f: number; fv: number; hide?: string }> = ({ f, fv, hide = "" }) => {
   const cam = camAt(f);
   const env = useSkyEnv(SUN_DIR);
   const sky = useMemo(() => skyMat(4.0, SUN_DIR), []);
@@ -224,7 +226,7 @@ const Adegan: React.FC<{ f: number; fv: number }> = ({ f, fv }) => {
         shadow-radius={4}
       />
       <mesh material={sky} scale={600}><sphereGeometry args={[1, 32, 16]} /></mesh>
-      <Kota f={f} blade1={blade1} blade2={blade2} lampu={mood.lampu} />
+      {!hide.includes("kota") && <Kota f={f} blade1={blade1} blade2={blade2} lampu={mood.lampu} />}
       <Kamar f={f} />
 
       {/* ---- trem */}
@@ -259,10 +261,10 @@ const Adegan: React.FC<{ f: number; fv: number }> = ({ f, fv }) => {
         <Kapsul s={{ ...BOCAH, half: true, expr: f > 1060 ? "senang" : "sombong", blink: blink(3), wave: f < B.l4b ? 0.35 + Math.sin(f * 0.6) * 0.15 : 0.9 }} position={[KX, 0.05, -0.15]} rotY={0} />
       )}
       {f >= B.l4a && f < B.l4b && <Glb path={K_LODZ + "remot.glb"} position={[KX + 0.15, 0.775, 0.55]} rotation={[0, 0.5, 0]} scale={1.6} />}
-      {f >= B.l4b && f < B.l8a && (
+      {f >= B.l4b && f < B.l8a && !hide.includes("bocah") && (
         <>
           <Kapsul s={{ ...BOCAH, expr: f >= B.l6 ? "senang" : "sombong", blink: blink(4), wave: pointing }} position={POS_BOCAH} rotY={ARAH_WESEL} />
-          {pointing > 0.5 && <Glb path={K_LODZ + "remot.glb"} position={tanganBocah()} rotation={[-0.3, ARAH_WESEL + Math.PI, 0]} scale={1.6} />}
+          {pointing > 0.5 && !hide.includes("remot") && <Glb path={K_LODZ + "remot.glb"} position={tanganBocah()} rotation={[-0.3, ARAH_WESEL + Math.PI, 0]} scale={1.6} />}
           <SinarIR from={tanganBocah()} to={[-3.4, 0.3, -2.3]} a={Math.min(1, ir)} />
         </>
       )}
@@ -286,7 +288,7 @@ const Adegan: React.FC<{ f: number; fv: number }> = ({ f, fv }) => {
         <Kapsul key={i} s={{ body: ["#7a5a3a", "#3a5a4a", "#6a3a4a"][i], outfit: { style: (["jaket", "kemeja", "kaos"] as const)[i], shirt: "#e8dcc0", accent: "#e8c860", pants: "#3a3a46" }, hat: i === 1 ? "beret" : "rambut", hatColor: "#3a2a1a", expr: "datar", walk: f * 0.2 + i, blink: blink(20 + i) }} position={[40 - i * 9 - (f - B.l2) * 0.045 * (i % 2 ? -1 : 1), 0.12, i % 2 ? 8.4 : -8.9]} rotY={i % 2 ? Math.PI / 2 : -Math.PI / 2} />
       ))}
 
-      <CinePost
+      {!hide.includes("post") && <CinePost
         look={{
           exposure: mood.exposure,
           env: 0.55,
@@ -298,20 +300,20 @@ const Adegan: React.FC<{ f: number; fv: number }> = ({ f, fv }) => {
           vignette: { offset: 0.32, darkness: 0.4 },
           grade: mood.grade,
         }}
-      />
+      />}
     </>
   );
 };
 
 const SUBS = buildSubs(T, ["remot", "empat", "anjlok", "mainan", "penumpang"]);
 
-export const TremLodz: React.FC<{ withAudio?: boolean }> = ({ withAudio = true }) => {
+export const TremLodz: React.FC<{ withAudio?: boolean; hide?: string }> = ({ withAudio = true, hide = "" }) => {
   const fv = useCurrentFrame();
   const f = toDesign(fv);
   return (
     <AbsoluteFill style={{ background: "#e9cfa6" }}>
       <ThreeCanvas width={1080} height={1920} shadows camera={{ fov: 38, near: 0.05, far: 1400, position: [-30, 1.2, -4.5] }} gl={{ antialias: false }}>
-        <Adegan f={f} fv={fv} />
+        <Adegan f={f} fv={fv} hide={hide} />
       </ThreeCanvas>
       <SubtitlePop subs={SUBS} />
       <Watermark corner="tl" opacity={0.6} />
