@@ -149,13 +149,30 @@ function badan(c: CanvasRenderingContext2D, cx: number, top: number, w: number, 
   g.addColorStop(0, shade(base, 0.78)); g.addColorStop(0.28, shade(base, 1.08)); g.addColorStop(0.65, base); g.addColorStop(1, shade(base, 0.66));
   c.fillStyle = g; c.fill();
   c.save(); c.clip();
-  const vg = c.createLinearGradient(0, top, 0, top + h); vg.addColorStop(0, "rgba(255,255,255,0.10)"); vg.addColorStop(1, "rgba(0,0,0,0.18)"); c.fillStyle = vg; c.fillRect(cx - w, top, w * 2, h);
+  const vg = c.createLinearGradient(0, top, 0, top + h); vg.addColorStop(0, "rgba(255,255,255,0.14)"); vg.addColorStop(1, "rgba(0,0,0,0.16)"); c.fillStyle = vg; c.fillRect(cx - w, top, w * 2, h);
+  // bayangan cel tegas di sisi kanan (gaya ilustrasi) + kilau di kiri
+  c.beginPath(); c.moveTo(cx + w * 0.22, top - 4); c.quadraticCurveTo(cx + w * 0.3, top + h * 0.5, cx + w * 0.16, top + h + 4); c.lineTo(cx + w, top + h + 4); c.lineTo(cx + w, top - 4); c.closePath();
+  c.fillStyle = "rgba(10,20,40,0.26)"; c.fill();
+  c.beginPath(); c.moveTo(cx - w * 0.4, top + 30); c.quadraticCurveTo(cx - w * 0.46, top + h * 0.5, cx - w * 0.38, top + h - 40); c.strokeStyle = "rgba(255,255,255,0.45)"; c.lineWidth = 12; c.lineCap = "round"; c.stroke();
   const L = (x0: number, y0: number, x1: number, y1: number, lw = 6) => { c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.strokeStyle = INK; c.lineWidth = lw; c.lineCap = "round"; c.stroke(); };
   if (style === "jaket" || style === "polos") {
-    c.beginPath(); c.moveTo(cx - 38, top - 4); c.lineTo(cx, top + 70); c.lineTo(cx + 38, top - 4); c.closePath(); c.fillStyle = shirt; c.fill(); ink(c, 7);
-    if (style === "jaket") { L(cx, top + 70, cx, top + h, 6); c.strokeStyle = acc; c.lineWidth = 3; c.beginPath(); c.moveTo(cx + 5, top + 76); c.lineTo(cx + 5, top + h); c.stroke(); }
-    for (const sx of [-1, 1]) { L(cx + sx * w * 0.2, top + h * 0.62, cx + sx * w * 0.36, top + h * 0.56, 6); }
-    c.fillStyle = acc; c.fillRect(cx - w, top + h - 24, w * 2, 24); L(cx - w, top + h - 24, cx + w, top + h - 24, 6);
+    c.beginPath(); c.moveTo(cx - 44, top - 4); c.lineTo(cx, top + 86); c.lineTo(cx + 44, top - 4); c.closePath(); c.fillStyle = shirt; c.fill(); ink(c, 8);
+    if (style === "jaket") {
+      const col = o.kerah ?? "#f2e6c8";
+      for (const sx of [-1, 1]) { // kerah besar terlipat, warna kontras
+        c.beginPath(); c.moveTo(cx + sx * 44, top - 6); c.lineTo(cx + sx * 112, top - 6); c.lineTo(cx + sx * 96, top + 52); c.lineTo(cx + sx * 20, top + 70); c.closePath();
+        c.fillStyle = col; c.fill(); ink(c, 8);
+      }
+      rr(c, cx - 7, top + 84, 14, h - 108, 4); c.fillStyle = acc; c.fill(); ink(c, 5); // ritsleting
+      c.strokeStyle = INK; c.lineWidth = 3; for (let y = top + 96; y < top + h - 28; y += 14) { c.beginPath(); c.moveTo(cx - 7, y); c.lineTo(cx + 7, y); c.stroke(); }
+      for (const sx of [-1, 1]) { // saku dengan tutup berwarna aksen
+        rr(c, cx + sx * w * 0.27 - 34, top + h * 0.5, 68, 62, 8); c.fillStyle = shade(base, 0.85); c.fill(); ink(c, 6);
+        rr(c, cx + sx * w * 0.27 - 37, top + h * 0.5 - 8, 74, 24, 8); c.fillStyle = acc; c.fill(); ink(c, 6);
+        c.beginPath(); c.arc(cx + sx * w * 0.27, top + h * 0.5 + 6, 5, 0, 7); c.fillStyle = "#f2e6c8"; c.fill();
+      }
+    } else for (const sx of [-1, 1]) { L(cx + sx * w * 0.2, top + h * 0.62, cx + sx * w * 0.36, top + h * 0.56, 6); }
+    c.fillStyle = acc; c.fillRect(cx - w, top + h - 30, w * 2, 30); L(cx - w, top + h - 30, cx + w, top + h - 30, 7);
+    c.strokeStyle = "rgba(0,0,0,0.35)"; c.lineWidth = 3; for (let x = cx - w; x < cx + w; x += 12) { c.beginPath(); c.moveTo(x, top + h - 26); c.lineTo(x, top + h - 2); c.stroke(); }
   } else if (style === "seragam") {
     L(cx, top, cx, top + h, 6);
     for (let k = 0; k < 4; k++) { c.beginPath(); c.arc(cx + 12, top + 40 + k * 38, 7, 0, 7); c.fillStyle = "#e0c060"; c.fill(); ink(c, 3); }
@@ -173,7 +190,7 @@ function badan(c: CanvasRenderingContext2D, cx: number, top: number, w: number, 
     for (let y = top + 34; y < top + h; y += 46) { c.fillStyle = acc; c.fillRect(cx - w, y, w * 2, 18); }
     c.beginPath(); c.ellipse(cx, top, 40, 22, 0, 0, Math.PI); c.fillStyle = shade(base, 0.9); c.fill(); ink(c, 7);
   }
-  if (o.ransel) for (const sx of [-1, 1]) { rr(c, cx + sx * w * 0.3 - 9, top, 18, h * 0.7, 6); c.fillStyle = shade(o.ransel, 0.8); c.fill(); ink(c, 5); }
+  if (o.ransel) for (const sx of [-1, 1]) { rr(c, cx + sx * w * 0.43 - 7, top + 6, 14, h * 0.62, 6); c.fillStyle = shade(o.ransel, 0.8); c.fill(); ink(c, 5); }
   c.restore();
   // ulang garis luar badan
   c.beginPath();
@@ -192,9 +209,9 @@ function syal(c: CanvasRenderingContext2D, cx: number, y: number, col: string, c
     c.strokeStyle = INK; c.lineWidth = 4; for (let k = -w / 2 + 8; k < w / 2; k += 10) { c.beginPath(); c.moveTo(k, h); c.lineTo(k, h + 12); c.stroke(); } // rumbai
     c.restore();
   };
-  knit(cx - 30, y + 10, 46, 150, 0.08 + sway * 0.1);
-  knit(cx + 18, y + 18, 42, 104, -0.16 - sway * 0.08);
-  rr(c, cx - 92, y - 22, 184, 48, 24); c.save(); c.clip(); for (let k = -92; k < 92; k += 26) { c.fillStyle = ((k + 92) / 26) % 2 ? col2 : col; c.fillRect(cx + k, y - 22, 26, 48); } c.restore(); rr(c, cx - 92, y - 22, 184, 48, 24); ink(c, 9);
+  knit(cx - 78, y + 14, 40, 128, 0.18 + sway * 0.1);
+  knit(cx - 46, y + 20, 36, 92, 0.04 - sway * 0.08);
+  rr(c, cx - 92, y - 24, 184, 40, 20); c.save(); c.clip(); for (let k = -92; k < 92; k += 26) { c.fillStyle = ((k + 92) / 26) % 2 ? col2 : col; c.fillRect(cx + k, y - 24, 26, 40); } c.restore(); rr(c, cx - 92, y - 24, 184, 40, 20); ink(c, 9);
 }
 
 /* ---------------------------------------------------------------- gambar tokoh utuh */

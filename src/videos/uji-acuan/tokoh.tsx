@@ -13,7 +13,7 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import type { Vec3 } from "../../engine/types";
 
 export type Expr = "datar" | "sombong" | "senang" | "kaget";
-export type Outfit = { style?: "jaket" | "seragam" | "kemeja" | "kaos" | "polos"; shirt?: string; accent?: string; pants?: string; shoes?: string; gloves?: string; skin?: string; ransel?: string; syal?: string };
+export type Outfit = { style?: "jaket" | "seragam" | "kemeja" | "kaos" | "polos"; kerah?: string; shirt?: string; accent?: string; pants?: string; shoes?: string; gloves?: string; skin?: string; ransel?: string; syal?: string };
 export type Soldier = {
   body: string; outfit?: Outfit; hat: "beret" | "helm" | "kupluk" | "polisi" | "rambut" | "none"; hatColor?: string; scale?: number;
   expr: Expr; mouth?: number; blink?: boolean; walk?: number; wave?: number; mug?: boolean; half?: boolean;
