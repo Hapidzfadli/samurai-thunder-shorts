@@ -1,7 +1,8 @@
 /* ================================================================== */
 /* Standar frame rate PZClip.                                         */
-/* Video BARU = 60 fps. Video lama (kotak-komputer, lubang-nasi) tetap */
-/* 30 fps dan tidak memakai helper ini.                                */
+/* Video BARU = 30 fps (sejak 8 Des 2026). Video 60 fps sebelumnya     */
+/* (kereta-pasir, tacoma, sawah-tikus, lotito, hacker-gagal) selalu     */
+/* mengoper fps-nya sendiri dari timing.json, jadi tidak terpengaruh.   */
 /*                                                                    */
 /* Pustaka gerakan `retroMotion` & kamera `freestyle` ditulis dalam    */
 /* "frame basis 30 fps". Di komposisi 60 fps, ubah frame komposisi ke  */
@@ -10,12 +11,12 @@
 /* ================================================================== */
 
 /** Frame rate standar untuk semua video baru. */
-export const FPS = 60;
+export const FPS = 30;
 
 /** Frame rate basis pustaka gerakan (retroMotion, freestyle, ACTIONS). */
 export const BASE_FPS = 30;
 
-/** Detik → jumlah frame pada `fps` (default 60). */
+/** Detik → jumlah frame pada `fps` (default 30). */
 export const sec = (s: number, fps: number = FPS): number => Math.round(s * fps);
 
 /** Frame komposisi → detik. */

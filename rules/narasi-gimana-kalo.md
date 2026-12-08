@@ -35,5 +35,5 @@ Video "HowCome" (kucing + roti mentega, 63 dtk) ditetapkan sebagai **acuan gaya 
 ## 3. Voiceover "halus"
 - Emosi baru **`halus`** di `scripts/audio/voice_vox.py` (gaya: *soft-spoken, calm, gentle, smooth, warm intimate storyteller*), suara `dodi`.
 - Pasca-proses **`scripts/audio/vo_halus.py`**: nada +4 semiton (formant terjaga, ±150 Hz), tempo +9%, bass sedikit dikurangi, **de-esser kuat** (desis "s" lembut), kompresi lembut, ±−14 dBFS RMS bicara. Parameter disetel otomatis ke profil terukur: kecepatan 150 kata/mnt, F0 ±155 Hz, desis ≈0,3%, energi >4 kHz ≈0,6–0,9%, bass ≈27%.
-- Alur: naskah JSON (kolom emosi `halus`) → `voice_vox.py` di Colab T4 (`VOX_FPS=60`, steps 20, skor Whisper ≥ 0,95) → `vo_halus.py` per klip → susun (jeda 0,3 dtk) → loudnorm −14 LUFS.
+- Alur: naskah JSON (kolom emosi `halus`) → `voice_vox.py` di Colab T4 (`VOX_FPS=30`, steps 20, skor Whisper ≥ 0,95) → `vo_halus.py` per klip → susun (jeda 0,3 dtk) → loudnorm −14 LUFS.
 - **Jangan** memakai rekaman narator pihak lain sebagai acuan klon suara; ukur boleh (nada, tempo, desis), tiru karakter lewat setelan di atas.

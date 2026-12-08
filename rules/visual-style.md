@@ -1,4 +1,4 @@
-# Gaya Visual Utama: Hybrid PBR + Bokeh DoF + Kaya Efek (Acuan: Kereta Pasir 60 fps)
+# Gaya Visual Utama: Hybrid PBR + Bokeh DoF + Kaya Efek (Acuan: Kereta Pasir)
 
 ## 0. Standar Inti Visual (8 Des 2026; ringkasan lengkap di `rules/README.md`)
 - **Dunia 3D + karakter 2.5D**: kartu tokoh diberi bayangan kontak (`BayangKontak`), tint/sisi gelap/rim mengikuti cahaya set (`cardFor` per set & mood), dan ikut DoF.
@@ -64,7 +64,7 @@ Satu matahari + hemisphere = datar. Setiap adegan wajib punya **4 lapis cahaya**
 - **QA cahaya**: bandingkan lembar kontak sebelum/sesudah; cahaya harus **terasa** (arah jelas, bayangan terbaca, tepi tokoh bercahaya) di semua 18 frame.
 
 ## 2c. Perhalus Animasi (Blender & Kode)
-- **Di Blender** (bila animasi dibuat di sana): scene `fps = 60`; interpolasi keyframe **Bezier/Auto-Clamped** (bukan Linear/Constant); pakai *ease in/out*, *anticipation*, *overshoot* & *follow-through* pada aksi besar; sub-frame bake (`bake_anim` step 1 pada 60 fps); aktifkan *motion blur* hanya untuk objek/kamera cepat. Cek di *Graph Editor* tidak ada kurva patah.
+- **Di Blender** (bila animasi dibuat di sana): scene `fps = 30` (sama dengan video); interpolasi keyframe **Bezier/Auto-Clamped** (bukan Linear/Constant); pakai *ease in/out*, *anticipation*, *overshoot* & *follow-through* pada aksi besar; sub-frame bake (`bake_anim` step 1 pada 60 fps); aktifkan *motion blur* hanya untuk objek/kamera cepat. Cek di *Graph Editor* tidak ada kurva patah.
 - **Di kode** (dunia prosedural R3F, tanpa Blender): lihat `character-action.md` §3b (penghalusan pose) dan `camera.md` §3 (kamera per-shot). Parameter jembatan/benda bergerak antar-tahap memakai **smoothstep** (`e01`), bukan `lerp` linear.
 - **Ketersediaan Blender**: kontainer cloud tidak punya Blender/`bpy`. Bila tidak tersedia, **jangan mengaku sudah diperhalus di Blender** — kerjakan aturan di atas di kode dan katakan terus terang.
 

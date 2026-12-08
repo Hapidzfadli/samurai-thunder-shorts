@@ -2,7 +2,7 @@
 
 > **Pembagian acuan:** `kereta-pasir/` = acuan alur 5 babak + Hybrid PBR (fakta/teknik). `sawah-tikus/` = acuan **teknik produksi** dunia toon + kit CC0 ([`dunia-toon-kit.md`](./dunia-toon-kit.md)), **bukan acuan hook**: hasil unggahan hanya ±1 rb tayangan. **`kotak-komputer/` = acuan hook** (±30 rb tayangan): lihat bagian "Hook Gaya Kotak Komputer" di bawah.
 
-Panduan standar produksi kanal **PZClip** (`1080×1920`, **`60 fps`** untuk semua video baru, Bahasa Indonesia).  
+Panduan standar produksi kanal **PZClip** (`1080×1920`, **`30 fps`** untuk semua video baru sejak 8 Des 2026, Bahasa Indonesia; video 60 fps sebelumnya tetap seperti adanya).  
 **Acuan Utama (Standar Emas Wajib untuk Semua Video Berikutnya):**
 - ⭐ **Kenapa Kereta Bawa Pasir? v1 (60 fps)** ([`src/videos/kereta-pasir/`](../src/videos/kereta-pasir/)) → [`exports/kereta-pasir-60fps-v1.mp4`](../exports/kereta-pasir-60fps-v1.mp4) *(acuan utama alur cerita 5 babak, narator multi-emosi, Hybrid PBR + DoF bokeh dinamis, cutaway lokal, kaya efek FX, & karakter bulat `faceCam: true`)*
 
@@ -12,7 +12,7 @@ Panduan standar produksi kanal **PZClip** (`1080×1920`, **`60 fps`** untuk semu
 ## Standar Inti PZClip (wajib untuk semua video baru, ditetapkan 8 Des 2026)
 Dua belas syarat di bawah ini adalah patokan QA: video belum boleh dirender final bila salah satunya belum terpenuhi.
 
-1. **Durasi maksimal 50 detik** (`≤ 3.000 frame` @60 fps), target 42–50 dtk. Naskah ±110–125 kata (pada ±150 kata/menit). Bila suara melebihi 50 dtk, **pangkas naskah**; jangan mempercepat audio lebih dari 1,1×.
+1. **Durasi maksimal 50 detik** (`≤ 1.500 frame` @30 fps), target 42–50 dtk. Naskah ±110–125 kata (pada ±150 kata/menit). Bila suara melebihi 50 dtk, **pangkas naskah**; jangan mempercepat audio lebih dari 1,1×.
 2. **Dunia 3D, karakter 2.5D.** Tokoh tetap kartu 2D bulat (`RetroCard`, `faceCam: true`) tanpa diubah desainnya, tetapi **menyatu dengan dunia 3D**: bayangan kontak di lantai, warna kartu mengikuti cahaya adegan (tint, sisi gelap, rim), dan ikut kedalaman bidang (DoF).
 3. **Gaya animasi toon.** Gerak dilebih-lebihkan tetapi tetap terbaca: antisipasi sebelum aksi, *squash & stretch*, lewat sedikit lalu kembali (*overshoot*), *follow-through*, dan pose penting ditahan 6–10 frame. Kamera dan properti bergerak dengan prinsip yang sama (pegas, *ease*), tidak linear kaku.
 4. **Aset menarik: kombinasi Blender + Three.js.** Benda utama (kendaraan, bangunan, pohon, perabot) dari Blender: aset Blendkit trending yang distandarkan (`rules/asset-blendkit.md`) atau rakitan sendiri, diekspor `.glb`. Detail kecil, layar, dan efek dibuat prosedural di Three.js. Hindari bentuk primitif polos yang terlihat "kotak-kotak".
@@ -61,15 +61,15 @@ Setiap video baru wajib mengikuti pola storytelling + visual + narasi gaya **Ker
 
 1. **Riset & Konsep** — verifikasi fakta, ciri visual tokoh, arsitektur lokasi 3–4 zona terhubung, daftar efek visual per babak, dan properti per ruangan.
 2. **Persetujuan Awal (Satu Paket)** — ajukan konsep cerita 5 babak, pemeran, lokasi & daftar efek sebelum membangun adegan.
-3. **Bangun Dunia 3D & Pratinjau Visual** — bangun dunia Blender PBR (`blender/<slug>/`) → `public/models/<slug>_world.glb`, susun adegan 60 fps (`src/videos/<slug>/`) lengkap dengan DoF bokeh + FX + karakter `faceCam: true`, lalu cek lembar kontak `Pratinjau<X>` (18 frame) & perbaiki sampai presisi.
-4. **Naskah & Audio Master (Colab T4 GPU)** — jalankan `VOX_DEVICE=cuda VOX_FPS=60 python3 scripts/audio/voice_vox.py`, verifikasi skor Whisper (≥ 0,95), lalu mix 3-lapis spatial stereo + `-14 LUFS` lewat `scripts/audio/build_<slug>.py`.
+3. **Bangun Dunia 3D & Pratinjau Visual** — bangun dunia Blender PBR (`blender/<slug>/`) → `public/models/<slug>_world.glb`, susun adegan 30 fps (`src/videos/<slug>/`) lengkap dengan DoF bokeh + FX + karakter `faceCam: true`, lalu cek lembar kontak `Pratinjau<X>` (18 frame) & perbaiki sampai presisi.
+4. **Naskah & Audio Master (Colab T4 GPU)** — jalankan `VOX_DEVICE=cuda VOX_FPS=30 python3 scripts/audio/voice_vox.py`, verifikasi skor Whisper (≥ 0,95), lalu mix 3-lapis spatial stereo + `-14 LUFS` lewat `scripts/audio/build_<slug>.py`.
 5. **Render Final di Google Colab T4 GPU** — aktifkan NVIDIA EGL/Vulkan ICD (`scripts/render/colab_setup_gpu.sh`), render `--gl=angle-egl --concurrency=$(nproc) --crf=19`, mux audio, lalu cek lembar kontak 18 frame **langsung dari file MP4 final** + `ffprobe` & `ebur128`.
 6. **Hentikan Runtime & Push** — pastikan `colab usage` = `0.00/jam`, lalu commit, push ke `main`, dan kirim link download + rekomendasi judul.
 
 ## Aturan Retensi YouTube Shorts
 
-- **Frame Rate `60 fps` (video baru)**: komposisi Remotion `fps={60}`, skrip audio `FPS = 60` (`timing.json` → `"fps": 60`), `t30(frame)` & `mouthFreq()` dari `src/engine/fps.ts`.
-- **Durasi MAKSIMAL `50 detik` (`≤ 3.000 frame` @60 fps, target 42–50 dtk)**: cerita wajib padat dan tuntas; pangkas naskah, jangan mempercepat audio lebih dari 1,1×.
-- **3 Detik Pertama Wajib Memikat (frame `0–180` @60 fps)**: frame 0 langsung aksi paling unik + gerak kamera + judul anomali + sub-bass punch.
+- **Frame Rate `30 fps` (semua video baru sejak 8 Des 2026)**: komposisi Remotion `fps={30}`, skrip audio `FPS = 30` (`timing.json` → `"fps": 30`), `VOX_FPS=30`. Selalu oper fps secara eksplisit: `life(f, seed, 30)`, `faceAt(f, { fps: 30, … })`, `bodyAt(f, { fps: 30, … })`, `mouthFreq(30)` (bawaan `faceLife`/`bodyLife` masih 60 demi video lama). Video 60 fps sebelumnya (Kereta Pasir, Hacker Gagal, dll.) tidak diubah.
+- **Durasi MAKSIMAL `50 detik` (`≤ 1.500 frame` @30 fps, target 42–50 dtk)**: cerita wajib padat dan tuntas; pangkas naskah, jangan mempercepat audio lebih dari 1,1×.
+- **3 Detik Pertama Wajib Memikat (frame `0–90` @30 fps)**: frame 0 langsung aksi paling unik + gerak kamera + judul anomali + sub-bass punch.
 - **Tempo Aksi & Visual Selalu Hidup**: tidak boleh ada momen diam > `1 dtk`; gunakan transisi `SteamWipe` 3D antar babak besar.
 - **Topik sensitif/nyata**: tokoh terduga tetap dijaga fiktif bila perlu, gunakan bahasa faktual ("diduga", "menurut laporan").

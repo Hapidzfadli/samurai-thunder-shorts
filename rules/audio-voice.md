@@ -18,12 +18,12 @@ Cadangan bila butuh suara tambahan yang kontras:
 - **Satuan = Kalimat Utuh**: jangan memecah satu kalimat menjadi potongan pendek lalu disambung (terdengar patah-patah). Beri jeda pecahan hanya untuk efek komedi yang disengaja.
 - **Mode Referensi + Tag Gaya**: gunakan emosi `narasi`, `santai`, `tegang`, `tegas`, `bisik` (di kolom 1 baris naskah). Jangan menggunakan mode `prompt_text` karena tag gaya ikut terbaca.
 - **Kualitas final**: `steps` bawaan **20** (uji buta 6 Des 2026: pilihan user = VoxCPM2 gaya `tegang`, `steps=20`; Chatterbox-Indonesian & `narasi` kalah). Gunakan `steps=10` hanya untuk draf cepat.
-- **Verifikasi Whisper**: tiap kalimat di-generate beberapa take (standar 4 take di GPU T4); `faster-whisper` memilih take dengan skor kecocokan tertinggi dan menyimpan timestamp per kata ke `src/videos/<slug>/data/voice.json` dengan default **`FPS = 60`** (`VOX_FPS=60`).
+- **Verifikasi Whisper**: tiap kalimat di-generate beberapa take (standar 4 take di GPU T4); `faster-whisper` memilih take dengan skor kecocokan tertinggi dan menyimpan timestamp per kata ke `src/videos/<slug>/data/voice.json` dengan default **`FPS = 30`** (`VOX_FPS=30`; video 60 fps lama memakai `VOX_FPS=60`).
 - **Cache Klip**: potongan per kalimat disimpan di `out/voice/<slug>/<scene>_<idx>.wav`. Jika menambah kalimat di tengah, perhatikan indeks cache agar tidak tertimpa.
 
 ## 3. SFX 3 Lapis, Stereo Spasial & Mastering (`scripts/audio/sfx_engine.py`)
 - Semua fungsi DSP (`lp`, `hp`, `bp`, `norm`, `put`, `put_sweep`, `bed_stereo`, `align_script`), SFX 3 lapis (`sfx_sub_drop`, `sfx_train_pass`, `sfx_sparks_screech`, `sfx_sand_pour`, `sfx_steam_wipe`), dan generator musik latar (`music_bed`) terpusat di `scripts/audio/sfx_engine.py`.
-- Setiap skrip mix video baru (`scripts/audio/build_<slug>.py`, wajib **`FPS = 60`**):
+- Setiap skrip mix video baru (`scripts/audio/build_<slug>.py`, wajib **`FPS = 30`** untuk video baru):
   1. Memuat klip suara dari `data/voice.json`,
   2. Menyusun jeda aksi super rapat (**median jeda antar kata `~0,00 dtk`**, hanya beri 1–2 jeda dramatis `0,40–0,46 dtk` tepat sebelum analogi/punchline akhir) sehingga animasi & audio terikat di `data/timing.json` (`fps: 60`),
   3. Menerapkan **desain SFX 3 lapis**: **sub-bass (`20–80 Hz`)** untuk bobot hook detik `0.0` & klimaks, **body mekanik/Doppler (`200–2500 Hz`)**, serta **air/sparkle (`8–16 kHz`)** untuk uap, pasir, hujan, dan percikan api,
