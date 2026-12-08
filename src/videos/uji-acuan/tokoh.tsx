@@ -147,6 +147,10 @@ function clothTex(base: string, o: Outfit) {
     const g = c.createLinearGradient(0, 0, 0, 300); g.addColorStop(0, "rgba(255,255,255,0.12)"); g.addColorStop(1, "rgba(0,0,0,0.14)");
     c.fillStyle = g; c.fillRect(0, 0, 256, 300);
     for (let i = 0; i < 260; i++) { c.fillStyle = `rgba(${i % 2 ? "255,255,255" : "0,0,0"},0.05)`; c.fillRect((i * 37) % 256, (i * 53) % 300, 2, 6); }
+    const sg = c.createLinearGradient(0, 0, 256, 0); sg.addColorStop(0, "rgba(0,0,0,0.32)"); sg.addColorStop(0.22, "rgba(0,0,0,0)"); sg.addColorStop(0.78, "rgba(0,0,0,0)"); sg.addColorStop(1, "rgba(0,0,0,0.32)");
+    c.fillStyle = sg; c.fillRect(0, 0, 256, 300);
+    c.strokeStyle = "rgba(20,14,10,0.55)"; c.lineWidth = 3.5; c.lineCap = "round";
+    [[40, 150, 58, 200], [214, 150, 198, 205], [70, 250, 92, 285], [186, 248, 166, 288]].forEach(([a, b, d, e]) => { c.beginPath(); c.moveTo(a, b); c.quadraticCurveTo((a + d) / 2 + 6, (b + e) / 2, d, e); c.stroke(); });
   };
   const saku = (c: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, flap = true) => {
     c.fillStyle = dark; c.fillRect(x, y, w, h); ink(c, 4); c.strokeRect(x, y, w, h);
@@ -195,6 +199,30 @@ const laceTex = (() => {
     for (let y = 14; y < 86; y += 18) { c.beginPath(); c.moveTo(14, y); c.lineTo(50, y + 14); c.moveTo(50, y); c.lineTo(14, y + 14); c.stroke(); }
   }));
 })();
+
+/* ---------------------------------------------------------------- syal rajut belang */
+const knitCache = new Map<string, THREE.Material>();
+const knitMat = (c: string, c2: string) => {
+  const k = c + c2;
+  if (!knitCache.has(k)) {
+    const t = tex(64, 256, (x) => { for (let y = 0; y < 256; y += 32) { x.fillStyle = (y / 32) % 2 ? c2 : c; x.fillRect(0, y, 64, 32); } x.strokeStyle = "rgba(0,0,0,0.25)"; x.lineWidth = 2; for (let y = 4; y < 256; y += 8) { x.beginPath(); x.moveTo(0, y); x.lineTo(64, y + 3); x.stroke(); } });
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    knitCache.set(k, new THREE.MeshToonMaterial({ map: t, gradientMap: toonRamp }));
+  }
+  return knitCache.get(k)!;
+};
+const SCARF_NECK = new THREE.TorusGeometry(0.15, 0.055, 12, 28);
+const SCARF_TAIL = new RoundedBoxGeometry(0.1, 0.34, 0.04, 2, 0.018);
+const Syal: React.FC<{ c: string; c2: string; sw: number }> = ({ c, c2, sw }) => {
+  const m = knitMat(c, c2);
+  return (
+    <group position={[0, H / 2 - 0.07, 0]}>
+      <Ink g={SCARF_NECK} m={m} k={1.08} r={[Math.PI / 2, 0, 0]} s={[1, 0.92, 1]} />
+      <Ink g={SCARF_TAIL} m={m} k={1.08} p={[-0.06, -0.17, D / 2 + 0.03]} r={[0.08 + sw * 0.1, 0, 0.12]} />
+      <Ink g={SCARF_TAIL} m={m} k={1.08} p={[0.03, -0.12, D / 2 + 0.05]} r={[0.05 - sw * 0.08, 0, -0.18]} s={[1, 0.75, 1]} />
+    </group>
+  );
+};
 
 /* ---------------------------------------------------------------- bagian tubuh */
 const Tangan: React.FC<{ glove: string; mirror: number; mug?: boolean }> = ({ glove, mirror, mug }) => (
@@ -253,7 +281,7 @@ export const Kapsul: React.FC<{ s: Soldier; position: Vec3; rotY?: number; bob?:
             {[-1, 1].map((sd) => <mesh key={sd} position={[sd * 0.12, 0.05, D / 2 + 0.008]}><boxGeometry args={[0.04, H * 0.9, 0.008]} /><meshStandardMaterial color={shade(o.ransel!, 0.8)} /></mesh>)}
           </>
         )}
-        {o.syal && <Ink g={new THREE.TorusGeometry(0.17, 0.05, 10, 24)} m={mat(o.syal, 0.9)} k={1.08} p={[0, H / 2 - 0.02, 0]} r={[Math.PI / 2, 0, 0]} />}
+        {o.syal && <Syal c={o.syal} c2={o.accent ?? "#f2ead8"} sw={sw} />}
         {/* lengan: batang tipis dari dalam bahu + sarung tangan */}
         <group position={[-0.14, 0.15, 0]} rotation={[-sw * 0.8, 0, -0.38]}>
           <Ink g={G.stick} m={legC} k={1.7} ky={1.0} s={[1, 0.36, 1]} />
@@ -266,21 +294,21 @@ export const Kapsul: React.FC<{ s: Soldier; position: Vec3; rotY?: number; bob?:
         {/* kepala besar + wajah + atribut */}
         <group position={[0, H / 2 + 0.17, 0]}>
           <Ink g={G.head} m={skinMat(o.skin ?? "#fdfbf6")} k={1.085} s={[1, 1, 0.86]} />
-          <mesh geometry={G.plane} material={face} position={[0, -0.03, 0.262]} scale={[0.56, 0.56, 1]} />
+          <mesh geometry={G.plane} material={face} position={[0, -0.06, 0.262]} scale={[0.6, 0.6, 1]} />
           {s.hat === "kupluk" && (
             <>
-              <Ink g={G.dome} m={mat(hc ?? "#c8463a", 0.95)} k={1.05} p={[0, 0.06, -0.01]} s={[1.0, 1.08, 1.0]} />
-              <Ink g={G.disc} m={mat(shade(hc ?? "#c8463a", 0.8), 0.95)} k={1.05} p={[0, 0.09, -0.01]} s={[0.305, 0.07, 0.305]} />
-              <Ink g={G.ball} m={mat("#f2ead8", 0.95)} k={1.1} p={[0, 0.4, -0.02]} s={0.07} />
+              <Ink g={G.dome} m={mat(hc ?? "#c8463a", 0.95)} k={1.06} p={[0, 0.09, -0.005]} s={[1.04, 1.05, 0.93]} />
+              <Ink g={G.disc} m={mat(shade(hc ?? "#c8463a", 0.8), 0.95)} k={1.05} p={[0, 0.115, -0.005]} s={[0.31, 0.085, 0.277]} />
+              <Ink g={G.ball} m={mat("#f2ead8", 0.95)} k={1.1} p={[0, 0.42, -0.02]} s={0.08} />
             </>
           )}
           {s.hat === "polisi" && (
             <>
-              <Ink g={G.disc} m={mat(hc ?? "#22283a", 0.5)} k={1.05} p={[0, 0.17, 0]} s={[0.29, 0.13, 0.29]} />
-              <Ink g={G.disc} m={mat(hc ?? "#22283a", 0.5)} k={1.04} p={[0, 0.28, -0.02]} s={[0.34, 0.07, 0.36]} />
-              <Ink g={G.disc} m={mat("#111318", 0.3)} k={1.05} p={[0, 0.13, 0.2]} r={[0.25, 0, 0]} s={[0.2, 0.025, 0.14]} />
-              <mesh position={[0, 0.2, 0.292]}><boxGeometry args={[0.07, 0.07, 0.01]} /><meshStandardMaterial color="#e8c860" metalness={0.6} roughness={0.3} /></mesh>
-              <mesh position={[0, 0.115, 0.27]}><boxGeometry args={[0.36, 0.02, 0.02]} /><meshStandardMaterial color="#d8b860" metalness={0.5} roughness={0.3} /></mesh>
+              <Ink g={G.disc} m={mat(hc ?? "#22283a", 0.5)} k={1.06} p={[0, 0.16, 0]} s={[0.29, 0.14, 0.26]} />
+              <Ink g={G.disc} m={mat(hc ?? "#22283a", 0.5)} k={1.03} p={[0, 0.255, -0.015]} s={[0.34, 0.08, 0.31]} />
+              <Ink g={G.disc} m={mat("#111318", 0.3)} k={1.06} p={[0, 0.095, 0.2]} r={[0.3, 0, 0]} s={[0.22, 0.03, 0.15]} />
+              <mesh position={[0, 0.19, 0.25]}><boxGeometry args={[0.08, 0.08, 0.012]} /><meshStandardMaterial color="#e8c860" metalness={0.6} roughness={0.3} /></mesh>
+              <mesh position={[0, 0.105, 0.245]}><boxGeometry args={[0.4, 0.022, 0.02]} /><meshStandardMaterial color="#d8b860" metalness={0.5} roughness={0.3} /></mesh>
             </>
           )}
           {s.hat === "beret" && <Ink g={G.ball} m={mat(hc ?? "#2a2b26", 0.9)} k={1.06} p={[0.05, 0.22, -0.02]} r={[0.1, 0, -0.25]} s={[0.28, 0.08, 0.27]} />}
