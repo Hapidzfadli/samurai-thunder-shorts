@@ -2,6 +2,20 @@
 
 Format alternatif selain hook "Pria ini …" (`rules/README.md`): **eksperimen pikiran berantai** yang terasa seperti ngobrol dengan penonton. Acuan: analisis video "kucing + roti mentega" (63 dtk, 24 kalimat) — dipakai sebagai pola penulisan & karakter suara, **bukan** meniru suara orang tertentu.
 
+## 0. Acuan video berikutnya: "HowCome" (HANYA gaya)
+Video "HowCome" (kucing + roti mentega, 63 dtk) ditetapkan sebagai **acuan gaya narasi & voiceover** untuk video berikutnya. Yang ditiru dan yang tidak:
+
+| Ditiru (gaya) | Tidak ditiru |
+|---|---|
+| Struktur 5 babak "gimana kalo…" (bagian 1) | Suara narator itu (tanpa klon; suara kita = Dodi atau suara pribadi user berizin) |
+| Orang kedua "kamu", bahasa lisan, kalimat 6–7 kata, ±150 kata/mnt, jeda ±0,3 dtk | Isi lelucon (kucing/roti/PLN) dan kalimatnya; tiap video wajib topik & lelucon orisinal |
+| Pola solusi → masalah baru → solusi absurd; pembalikan otoritas; penutup pertanyaan ke penonton | Merek/papan "HowCome", gaya visual 3D-nya, subtitle satu kata; visual tetap gaya PZClip |
+| Karakter suara terukur: nada sedang (±155 Hz), desis "s" lembut, bass tidak berat, dinamika rapat, derau bersih | Rekaman/unduhan videonya: **tidak** disimpan di repo (publik); hanya angka analisis di bagian 3 |
+
+**Profil terukur narator acuan** (untuk menyetel suara kita sendiri, bukan meniru orangnya): 150 kata/mnt; 24 kalimat/63 dtk (rata-rata 2,3 dtk, 6,5 kata); jeda rata-rata 0,3 dtk; F0 median ≈155 Hz (rentang 113–229); desis 5–8 kHz ≈0,28%; energi >4 kHz ≈0,86%; bass <200 Hz ≈27%; RMS bicara ≈−14 dBFS, dinamika ≈6 dB; −14,1 LUFS.
+
+**Syarat suara**: suara narator video lain tidak boleh diklon tanpa izin tertulis. Suara pribadi user boleh diklon hanya dari rekaman baru berisi kalimat persetujuan (`scripts/audio/tambah_suara.py`), disimpan lokal (tidak di-commit).
+
 ## 1. Struktur (5 babak tetap, nada berbeda)
 1. **Hook (0–8 dtk)** — dua "hukum" yang bertabrakan, diucapkan paralel: *"Kalo kamu A, pasti X. Kalo kamu B, pasti Y."* Lalu *"Gimana kalo …?"* yang mempertemukan keduanya.
 2. **Konflik/aturan main (8–20 dtk)** — hitungan lucu yang naik cepat (1 → 8 → 1.024), tiap kalimat ≤ 7 kata.
