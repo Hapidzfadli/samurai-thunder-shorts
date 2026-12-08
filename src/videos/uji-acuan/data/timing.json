@@ -1,0 +1,133 @@
+{
+ "fps": 30,
+ "total": 300,
+ "anchors": [
+  [
+   0,
+   0
+  ],
+  [
+   58,
+   84
+  ],
+  [
+   126,
+   154
+  ],
+  [
+   214,
+   219
+  ],
+  [
+   262,
+   257
+  ],
+  [
+   300,
+   300
+  ]
+ ],
+ "lineStarts": [
+  3,
+  84,
+  154,
+  219
+ ],
+ "words": [
+  {
+   "w": "Pria",
+   "from": 3,
+   "to": 12
+  },
+  {
+   "w": "ini",
+   "from": 12,
+   "to": 18
+  },
+  {
+   "w": "sengaja",
+   "from": 18,
+   "to": 30
+  },
+  {
+   "w": "menceburkan",
+   "from": 30,
+   "to": 50
+  },
+  {
+   "w": "tanknya",
+   "from": 50,
+   "to": 62
+  },
+  {
+   "w": "ke",
+   "from": 62,
+   "to": 67
+  },
+  {
+   "w": "parit.",
+   "from": 67,
+   "to": 77
+  },
+  {
+   "w": "Bukan",
+   "from": 84,
+   "to": 95
+  },
+  {
+   "w": "kecelakaan.",
+   "from": 95,
+   "to": 116
+  },
+  {
+   "w": "Itu",
+   "from": 121,
+   "to": 127
+  },
+  {
+   "w": "rencananya.",
+   "from": 127,
+   "to": 142
+  },
+  {
+   "w": "Tanknya",
+   "from": 154,
+   "to": 165
+  },
+  {
+   "w": "jadi",
+   "from": 165,
+   "to": 173
+  },
+  {
+   "w": "jembatan",
+   "from": 173,
+   "to": 189
+  },
+  {
+   "w": "buat",
+   "from": 189,
+   "to": 194
+  },
+  {
+   "w": "pasukan.",
+   "from": 194,
+   "to": 207
+  },
+  {
+   "w": "Teman-temannya",
+   "from": 219,
+   "to": 239
+  },
+  {
+   "w": "menyebutnya…",
+   "from": 239,
+   "to": 257
+  },
+  {
+   "w": "keset.",
+   "from": 257,
+   "to": 273
+  }
+ ]
+}

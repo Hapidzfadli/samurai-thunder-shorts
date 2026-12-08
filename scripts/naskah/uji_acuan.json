@@ -1,0 +1,6 @@
+[
+ {"scene": "s01_hook", "takes": 2, "lines": [["tegang", "Pria ini sengaja menceburkan tanknya ke parit.", "dodi"]]},
+ {"scene": "s02_konflik", "takes": 2, "lines": [["santai", "Bukan kecelakaan. Itu rencananya.", "dodi"]]},
+ {"scene": "s03_eskalasi", "takes": 2, "lines": [["narasi", "Tanknya jadi jembatan buat pasukan.", "dodi"]]},
+ {"scene": "s05_klimaks", "takes": 2, "lines": [["santai", "Teman-temannya menyebutnya... keset.", "dodi"]]}
+]
