@@ -1,6 +1,6 @@
 # Gaya Sinematik Acuan: Video "Tank Doormat" (1,2 jt views)
 
-Acuan visual & kamera untuk **semua video baru**, diukur frame-demi-frame (optical flow) dari video tank Churchill ARK "the doormat" (bagian cerita 0–27,5 dtk). Yang ditiru adalah **teknik**; cerita, karakter, dan merek tetap milik PZClip. Angka di bawah adalah patokan QA.
+**Standar utama PZClip** (menggantikan gaya Kereta Pasir sejak 8 Des 2026): acuan visual, kamera, tokoh, dan audio untuk **semua video baru**, diukur frame-demi-frame (optical flow) dari video tank Churchill ARK "the doormat" (bagian cerita 0–27,5 dtk). Yang ditiru adalah **teknik**; cerita, karakter, dan merek tetap milik PZClip. Angka di bawah adalah patokan QA.
 
 ## 1. Kamera: satu dunia, terbang terus
 - **Kamera hampir tidak pernah diam.** Diam hanya ≤ 0,5–1 dtk tepat di momen punchline/aksi penting. Di luar itu selalu ada gerak: dorong masuk, tarik mundur, orbit, crane, atau terbang.

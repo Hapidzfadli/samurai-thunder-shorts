@@ -1,4 +1,6 @@
-# Suara, Naskah, SFX & Mixing Audio
+# Suara, Naskah, SFX & Mixing Audio — acuan "Tank Doormat"
+
+**Profil audio acuan** (detail di [`gaya-sinematik.md`](./gaya-sinematik.md) §6): narasi cepat ±170–180 kata/menit hampir tanpa jeda; musik tonal terus berjalan hampir setara level suara (ducking ringan −3 sampai −6 dB); SFX padat ±1 per detik tepat di frame aksi (hantaman, mesin, lontaran, langkah); whoosh di tiap gerak kamera cepat; `-14 LUFS`.
 
 ## 1. Pengisi Suara Standar (`voices/pengisi_suara.json`)
 Utamakan dua suara favorit user di setiap video baru:
@@ -25,11 +27,11 @@ Cadangan bila butuh suara tambahan yang kontras:
 - Semua fungsi DSP (`lp`, `hp`, `bp`, `norm`, `put`, `put_sweep`, `bed_stereo`, `align_script`), SFX 3 lapis (`sfx_sub_drop`, `sfx_train_pass`, `sfx_sparks_screech`, `sfx_sand_pour`, `sfx_steam_wipe`), dan generator musik latar (`music_bed`) terpusat di `scripts/audio/sfx_engine.py`.
 - Setiap skrip mix video baru (`scripts/audio/build_<slug>.py`, wajib **`FPS = 30`** untuk video baru):
   1. Memuat klip suara dari `data/voice.json`,
-  2. Menyusun jeda aksi super rapat (**median jeda antar kata `~0,00 dtk`**, hanya beri 1–2 jeda dramatis `0,40–0,46 dtk` tepat sebelum analogi/punchline akhir) sehingga animasi & audio terikat di `data/timing.json` (`fps: 60`),
-  3. Menerapkan **desain SFX 3 lapis**: **sub-bass (`20–80 Hz`)** untuk bobot hook detik `0.0` & klimaks, **body mekanik/Doppler (`200–2500 Hz`)**, serta **air/sparkle (`8–16 kHz`)** untuk uap, pasir, hujan, dan percikan api,
+  2. Menyusun jeda super rapat (**median jeda antar kata `~0,00 dtk`**, jeda antar kalimat 0,06–0,14 dtk, paling banyak satu jeda ≤ 0,3 dtk tepat sebelum punchline) sehingga animasi & audio terikat di `data/timing.json` (`fps: 30`),
+  3. Menerapkan **desain SFX 3 lapis**: **sub-bass (`20–80 Hz`)** untuk bobot benturan & klimaks (sub-bass di detik 0 opsional, tidak boleh menutupi kata pertama), **body mekanik/Doppler (`200–2500 Hz`)**, serta **air/sparkle (`8–16 kHz`)** untuk uap, pasir, hujan, dan percikan api,
   4. Menerapkan **stereo spasial lebar** (`put_sweep` kiri→kanan untuk kendaraan/objek melintas + `bed_stereo` untuk suasana hujan/angin/uap; target lebar stereo `0,28–0,50`), sambil menjaga vokal tetap mantap di tengah,
-  5. Menerapkan *automatic sidechain ducking* pada musik & SFX di bawah suara VO, lalu menormalkan ke **`-14 LUFS`** (`LRA ~1.5–2.2 LU`, `public/audio/<slug>_master.mp3`, `44.1 kHz`, `192 kbps`).
-- **Tempo**: bila ritme video terasa lambat atau melewati batas durasi target `≤ 50 dtk`, percepat audio master dengan `ffmpeg atempo` (maks `~1.25–1.28×` agar suara tetap natural) dan skalakan ulang timestamp `timing.json` dengan faktor yang sama!
+  5. **Musik terus berjalan** sepanjang video (berhenti total hanya sebagai efek ≤ 1 dtk), *sidechain ducking* **ringan** −3 sampai −6 dB di bawah VO; **SFX padat ±1 per detik** dari daftar event (`<slug>_events.ts`) tepat di frame aksi + whoosh tiap gerak kamera cepat; lalu normalkan ke **`-14 LUFS`** (`LRA ~1.5–2.2 LU`, `public/audio/<slug>_master.mp3`, `44.1 kHz`, `192 kbps`).
+- **Tempo**: bila ritme video terasa lambat atau melewati batas durasi target `≤ 50 dtk`, pangkas naskah dulu; percepat audio master dengan `ffmpeg atempo` hanya sampai **maks 1,1×** dan skalakan ulang timestamp `timing.json` dengan faktor yang sama!
 
 - **Polish VO** (`vo_polish(y, sr, amount=1.0)` di `sfx_engine.py`): highpass 80 Hz → EQ biquad (−3,5 dB @250 Hz, +3 dB @3,2 kHz, shelf +2,5 dB @10 kHz) → de-esser berfase nol 5–9 kHz → kompresor 3:1 → reverb kamar ±5 %. Panggil pada klip VO sebelum `put()`; ukur dulu (rentang dinamika & pita) bila mengubah parameter. Belum dipasang otomatis di `build_*.py`.
 
