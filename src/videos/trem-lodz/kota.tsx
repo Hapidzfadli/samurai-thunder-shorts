@@ -263,6 +263,7 @@ export const Kota: React.FC<{ f: number; blade1: number; blade2: number; lampu: 
     const t: { x: number; z: number; h: number; type: "bulat" | "cemara"; seed: number }[] = [];
     for (let x = X0 + 6; x < X1; x += 11) for (const s of [-1, 1]) {
       if ((s < 0 && x > -30 && x < -10) || (s > 0 && x > -35 && x < -15)) continue;
+      if (s < 0 && x > 1 && x < 18) continue; // ruang pandang si bocah di trotoar selatan
       t.push({ x: x + rnd(x) * 2, z: s * 9.2, h: 4.2 + rnd(x * 3 + s) * 1.6, type: "bulat", seed: Math.round(x * 3 + s * 7 + 100) });
     }
     for (let i = 0; i < 60; i++) t.push({ x: -200 + rnd(i) * 400, z: (i % 2 ? 1 : -1) * (95 + rnd(i * 3) * 60), h: 8 + rnd(i * 5) * 6, type: rnd(i * 9) > 0.6 ? "cemara" : "bulat", seed: 300 + i });
