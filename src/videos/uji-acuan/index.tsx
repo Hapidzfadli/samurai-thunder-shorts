@@ -12,7 +12,7 @@ import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { Rig } from "../../camera";
-import { CinePost } from "../../engine/postprocess";
+import { CinePost } from "./cinepost";
 import { useGlbScene } from "../../engine/glbLoader";
 import { getSoftPuffTex } from "../../engine/fx";
 import { Watermark } from "../../engine/ui/Watermark";
