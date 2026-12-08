@@ -17,6 +17,7 @@ import { useGlbScene } from "../../engine/glbLoader";
 import { getSoftPuffTex } from "../../engine/fx";
 import { Watermark } from "../../engine/ui/Watermark";
 import type { Vec3 } from "../../engine/types";
+import TIMING from "./data/timing.json";
 import { AirParit, Awan, Bunga, Genangan, JejakRantai, Kerikil, Pohon, Riak, Rumput, Semak, Tebing, tataAlam, texTanahHD, texTebingHD } from "./alam";
 
 // font lokal (unduhan Google Fonts, OFL) — browser render tidak bisa memuat fonts.gstatic.com lewat proxy
@@ -27,7 +28,13 @@ if (typeof document !== "undefined") {
   ff.load().then((x) => { (document.fonts as unknown as { add: (f: FontFace) => void }).add(x); continueRender(fontHandle!); }).catch(() => continueRender(fontHandle!));
 }
 
-export const UJI_ACUAN_FRAMES = 300;
+export const UJI_ACUAN_FRAMES: number = TIMING.total;
+/** frame video -> frame desain (adegan direntangkan di antara jangkar narasi, lihat build_uji_acuan.py) */
+const toDesign = (fv: number) => {
+  const A = TIMING.anchors as number[][];
+  for (let i = 1; i < A.length; i++) if (fv <= A[i][1]) return A[i - 1][0] + ((fv - A[i - 1][1]) / Math.max(1, A[i][1] - A[i - 1][1])) * (A[i][0] - A[i - 1][0]);
+  return A[A.length - 1][0];
+};
 const FPS = 30;
 const IMPACT = 28; // hidung tank menghantam lumpur (0,93 dtk)
 const REAR_DROP = 37; // ekor tank jatuh
@@ -458,19 +465,24 @@ const squadPos = (f: number, i: number) => {
 
 /* ---------------------------------------------------------------- subtitle pop 1–3 kata + aksen kuning */
 type Chunk = { t: string; a: number; b: number; key?: string };
-const SUBS: Chunk[] = [
-  { t: "Pria ini", a: 0, b: 13 },
-  { t: "sengaja menceburkan", a: 13, b: 30, key: "sengaja" },
-  { t: "tanknya ke parit.", a: 30, b: 52 },
-  { t: "Bukan kecelakaan.", a: 58, b: 86 },
-  { t: "Itu rencananya.", a: 86, b: 118, key: "rencananya." },
-  { t: "Tanknya jadi", a: 126, b: 150 },
-  { t: "jembatan", a: 150, b: 174, key: "jembatan" },
-  { t: "buat pasukan.", a: 174, b: 204 },
-  { t: "Teman-temannya", a: 214, b: 240 },
-  { t: "menyebutnya:", a: 240, b: 262 },
-  { t: "KESET.", a: 262, b: 300, key: "KESET." },
-];
+const KEYS = ["sengaja", "rencananya", "jembatan", "keset"];
+const norm = (w: string) => w.toLowerCase().replace(/[.,!?…:]+$/, "");
+/** potongan 1–3 kata dari timestamp narasi: kata kunci berdiri sendiri, potong setelah tanda baca */
+const SUBS: Chunk[] = (() => {
+  const W = TIMING.words as { w: string; from: number; to: number }[];
+  const out: Chunk[] = [];
+  let cur: typeof W = [];
+  const flush = () => { if (cur.length) { const k = cur.find((x) => KEYS.includes(norm(x.w))); out.push({ t: cur.map((x) => x.w).join(" "), a: cur[0].from, b: 0, key: k?.w }); cur = []; } };
+  W.forEach((x) => {
+    const isKey = KEYS.includes(norm(x.w));
+    if (isKey || cur.length >= 2 || (cur.length === 1 && cur[0].w.length + x.w.length > 16)) flush();
+    cur.push(x);
+    if (isKey || /[.,!?…:]$/.test(x.w)) flush();
+  });
+  flush();
+  out.forEach((c, i) => { c.b = i + 1 < out.length ? out[i + 1].a : TIMING.total; });
+  return out;
+})();
 const Subtitle: React.FC = () => {
   const f = useCurrentFrame();
   const c = SUBS.find((s) => f >= s.a && f < s.b);
@@ -500,8 +512,9 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
   const cam = camAt(f);
   const tp = tankPose(f);
   const welcome = useMemo(texWelcome, []);
-  const blink = f % 97 > 92;
-  const talk = f >= 58 && f < 118 ? Math.abs(Math.sin(f * 0.9)) * 0.9 : 0;
+  const blink = Math.floor(f) % 97 > 92;
+  const fv = useCurrentFrame();
+  const talk = (TIMING.words as { from: number; to: number }[]).some((w, i) => i >= 7 && i <= 10 && fv >= w.from && fv < w.to) ? Math.abs(Math.sin(fv * 1.3)) * 0.9 : 0;
   // grading per babak: netral dingin di hook -> keemasan saat reveal
   const warm = smooth((f - 40) / 110);
   const nose: Vec3 = [0, -1.9, 3.3];
@@ -577,7 +590,7 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
 };
 
 export const UjiAcuan: React.FC<{ withAudio?: boolean }> = ({ withAudio = true }) => {
-  const f = useCurrentFrame();
+  const f = toDesign(useCurrentFrame());
   return (
     <AbsoluteFill style={{ background: "#e9cfa6" }}>
       <ThreeCanvas width={1080} height={1920} shadows camera={{ fov: 34, near: 0.1, far: 900, position: [7.5, 0.6, -9.5] }} gl={{ antialias: false }}>
