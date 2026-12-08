@@ -16,6 +16,7 @@ import type { Expr, Outfit, Soldier } from "./tokoh";
 
 export type { Expr, Outfit, Soldier };
 const INK = "#15100c";
+export const TOPI_3D = true; // penutup kepala = objek 3D bercahaya (bukan gambar datar)
 const CW = 768, CH = 1152; // ukuran kanvas kartu (lebar agar lengan terentang tidak terpotong)
 const PX = 1.62 / 960; // meter per piksel (tokoh ±960 px = 1,62 m)
 const shade = (c: string, k: number) => "#" + new THREE.Color(c).multiplyScalar(k).getHexString();
@@ -289,8 +290,90 @@ export function gambarTokoh(c: CanvasRenderingContext2D, s: Soldier, p: Pose) {
   hg.addColorStop(0, "#ffffff"); hg.addColorStop(0.7, o.skin ?? "#f8f6f0"); hg.addColorStop(1, shade(o.skin ?? "#f8f6f0", 0.82));
   c.fillStyle = hg; c.fill(); ink(c, 11);
   wajah(c, cx, headCy + 22, s.expr, s.mouth ?? 0, !!s.blink, p.look);
-  topi(c, cx, headCy, R, s);
+  if (!TOPI_3D) topi(c, cx, headCy, R, s);
 }
+
+/* ---------------------------------------------------------------- penutup kepala 3D (toon + garis tinta) */
+const HR = 142 * PX; // jari-jari kepala (m)
+const ramp3 = (() => { const d = new Uint8Array([120, 120, 120, 255, 200, 200, 200, 255, 255, 255, 255, 255]); const t = new THREE.DataTexture(d, 3, 1, THREE.RGBAFormat); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
+const INK3 = new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide });
+const ribTex = (() => { let t: THREE.CanvasTexture | null = null; return () => { if (t) return t; const cv = document.createElement("canvas"); cv.width = 64; cv.height = 16; const c = cv.getContext("2d")!; c.fillStyle = "#ffffff"; c.fillRect(0, 0, 64, 16); for (let x = 0; x < 64; x += 16) { const g = c.createLinearGradient(x, 0, x + 16, 0); g.addColorStop(0, "#9a9a9a"); g.addColorStop(0.5, "#ffffff"); g.addColorStop(1, "#9a9a9a"); c.fillStyle = g; c.fillRect(x, 0, 16, 16); } t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; return t; }; })();
+const toon3Cache = new Map<string, THREE.Material>();
+const toon3 = (col: string, rib = 0) => { const k = col + rib; if (!toon3Cache.has(k)) { const m = new THREE.MeshToonMaterial({ color: col, gradientMap: ramp3 }); if (rib) { const t = ribTex().clone(); t.repeat.set(rib, 1); t.needsUpdate = true; m.map = t; } toon3Cache.set(k, m); } return toon3Cache.get(k)!; };
+const lathe = (pts: [number, number][], seg = 48) => new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x * HR, y * HR)), seg);
+const G3 = (() => {
+  const capT = Math.acos(0.3); // tutup kepala sampai 0,3R di atas pusat (alis tetap terlihat)
+  const star = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + (i * Math.PI) / 5, r = (i % 2 ? 0.42 : 1) * HR * 0.16; i ? star.lineTo(Math.cos(a) * r, Math.sin(a) * r) : star.moveTo(Math.cos(a) * r, Math.sin(a) * r); }
+  const vis = new THREE.Shape(); const a0 = -1.15, a1 = 1.15;
+  vis.absarc(0, 0, HR * 1.34, a0, a1, false); vis.absarc(0, 0, HR * 1.0, a1, a0, true);
+  const pom = new THREE.IcosahedronGeometry(HR * 0.24, 3); { const p = pom.attributes.position as THREE.BufferAttribute; for (let i = 0; i < p.count; i++) { const v = new THREE.Vector3().fromBufferAttribute(p, i); const n = 1 + 0.18 * Math.sin(v.x * 140) * Math.sin(v.y * 130) * Math.sin(v.z * 150); v.multiplyScalar(n); p.setXYZ(i, v.x, v.y, v.z); } pom.computeVertexNormals(); }
+  return {
+    dome: new THREE.SphereGeometry(HR * 1.05, 40, 20, 0, Math.PI * 2, 0, capT),
+    band: lathe([[1.0, 0.24], [1.12, 0.26], [1.15, 0.38], [1.13, 0.52], [1.02, 0.55]]),
+    pom,
+    crown: lathe([[1.0, 0.42], [1.03, 0.7], [1.32, 0.98], [1.34, 1.05], [0.0, 1.08]]),
+    capBand: lathe([[1.0, 0.4], [1.06, 0.42], [1.07, 0.66], [1.02, 0.68]]),
+    cord: new THREE.TorusGeometry(HR * 1.095, HR * 0.035, 8, 48),
+    visor: new THREE.ExtrudeGeometry(vis, { depth: HR * 0.06, bevelEnabled: true, bevelSize: HR * 0.02, bevelThickness: HR * 0.02, bevelSegments: 2, curveSegments: 24 }),
+    star: new THREE.ExtrudeGeometry(star, { depth: HR * 0.05, bevelEnabled: true, bevelSize: HR * 0.015, bevelThickness: HR * 0.015, bevelSegments: 2 }),
+    hair: new THREE.SphereGeometry(HR * 1.04, 40, 20, 0, Math.PI * 2, 0, Math.acos(0.42)),
+    beret: new THREE.SphereGeometry(HR * 1.15, 32, 16),
+    stalk: new THREE.CylinderGeometry(HR * 0.04, HR * 0.05, HR * 0.2, 8),
+    helm: new THREE.SphereGeometry(HR * 1.13, 40, 20, 0, Math.PI * 2, 0, Math.acos(0.05)),
+    rim: new THREE.TorusGeometry(HR * 1.13, HR * 0.07, 10, 48),
+  };
+})();
+const M3: React.FC<{ g: THREE.BufferGeometry; m: THREE.Material; k?: number; p?: Vec3; r?: Vec3; s?: Vec3 }> = ({ g, m, k = 1.05, p, r, s }) => (
+  <group position={p} rotation={r} scale={s}>
+    <mesh geometry={g} material={m} castShadow />
+    <mesh geometry={g} material={INK3} scale={[k, k, k]} />
+  </group>
+);
+const Topi3D: React.FC<{ s: Soldier }> = ({ s }) => {
+  const hc = s.hatColor;
+  if (s.hat === "kupluk") {
+    const col = hc ?? "#c8463a";
+    return (
+      <group>
+        <M3 g={G3.dome} m={toon3(col, 28)} k={1.045} s={[1, 1.14, 0.96]} />
+        <M3 g={G3.band} m={toon3(new THREE.Color(col).multiplyScalar(0.86).getStyle(), 48)} k={1.04} s={[1, 1, 0.92]} />
+        <M3 g={G3.pom} m={toon3("#f6efe2")} k={1.06} p={[0, HR * 1.28, -HR * 0.05]} />
+      </group>
+    );
+  }
+  if (s.hat === "polisi") {
+    const col = hc ?? "#22283a";
+    return (
+      <group>
+        <M3 g={G3.crown} m={toon3(col)} k={1.035} s={[1, 1, 0.92]} />
+        <M3 g={G3.capBand} m={toon3(new THREE.Color(col).multiplyScalar(0.55).getStyle())} k={1.03} s={[1, 1, 0.93]} />
+        <mesh geometry={G3.cord} position={[0, HR * 0.55, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[1, 0.93, 1]}><meshStandardMaterial color="#e0bf5a" metalness={0.7} roughness={0.3} /></mesh>
+        <M3 g={G3.visor} m={new THREE.MeshStandardMaterial({ color: "#0c0d10", metalness: 0.4, roughness: 0.18 })} k={1.04} p={[0, HR * 0.43, 0]} r={[Math.PI / 2 + 0.12, 0, Math.PI / 2]} s={[0.9, 0.62, 1]} />
+        <mesh geometry={G3.star} position={[0, HR * 0.84, HR * 1.12]} rotation={[-0.3, 0, 0]}><meshStandardMaterial color="#e8c050" metalness={0.75} roughness={0.25} /></mesh>
+      </group>
+    );
+  }
+  if (s.hat === "rambut") return <M3 g={G3.hair} m={toon3(hc ?? "#4a3020", 40)} k={1.04} s={[1.02, 1.08, 0.95]} />;
+  if (s.hat === "beret") {
+    const col = hc ?? "#2a2b26";
+    return (
+      <group position={[HR * 0.12, HR * 0.68, 0]} rotation={[0.08, 0, -0.18]}>
+        <M3 g={G3.beret} m={toon3(col)} k={1.04} s={[1, 0.3, 0.96]} />
+        <M3 g={G3.stalk} m={toon3(col)} k={1.1} p={[0, HR * 0.38, 0]} />
+      </group>
+    );
+  }
+  if (s.hat === "helm") {
+    const col = hc ?? "#556142";
+    return (
+      <group>
+        <M3 g={G3.helm} m={toon3(col)} k={1.04} s={[1, 1, 0.95]} />
+        <M3 g={G3.rim} m={toon3(col)} k={1.04} p={[0, HR * 0.05, 0]} r={[Math.PI / 2, 0, 0]} s={[1, 0.95, 1]} />
+      </group>
+    );
+  }
+  return null;
+};
 
 /* ---------------------------------------------------------------- komponen kartu */
 export const Kapsul: React.FC<{ s: Soldier & { remot?: boolean }; position: Vec3; rotY?: number; bob?: number; tint?: string }> = ({ s, position, rotY = 0, bob = 0, tint = "#ffffff" }) => {
@@ -321,6 +404,7 @@ export const Kapsul: React.FC<{ s: Soldier & { remot?: boolean }; position: Vec3
       <mesh material={mat} customDepthMaterial={depth} position={[0, H / 2 - 20 * PX, 0]} castShadow>
         <planeGeometry args={[Wd, H]} />
       </mesh>
+      {TOPI_3D && <group position={[0, (796 - pose.bob) * PX, 0]}><Topi3D s={s} /></group>}
       {!s.half && (
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.012, 0.02]}>
           <circleGeometry args={[0.34, 24]} />
