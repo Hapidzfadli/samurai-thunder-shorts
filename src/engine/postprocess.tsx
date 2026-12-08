@@ -23,6 +23,8 @@ export type CineLook = {
   vignette?: { offset?: number; darkness?: number }; // bawaan {0.3, 0.35}
   /** grading sinematik split-toning: warna bayangan & sorotan (hex), amount 0..1, plus lift/gain halus. Opsional. */
   grade?: { shadows: string; highlights: string; amount?: number };
+  /** peta lingkungan sendiri (mis. langit golden hour) menggantikan RoomEnvironment untuk IBL & pantulan. Opsional. */
+  envMap?: THREE.Texture | null;
 };
 
 /** Garis tinta dari deteksi tepi kedalaman + grading kontras/saturasi (gaya ilustrasi tegas). */
@@ -92,7 +94,7 @@ export const CinePost: React.FC<{ look: CineLook }> = ({ look }) => {
   }, [gl]);
   gl.toneMapping = THREE.ACESFilmicToneMapping;
   gl.toneMappingExposure = look.exposure ?? 1.0;
-  scene.environment = (look.env ?? 0) > 0 ? env : null;
+  scene.environment = (look.env ?? 0) > 0 ? (look.envMap ?? env) : null;
   (scene as THREE.Scene & { environmentIntensity?: number }).environmentIntensity = look.env ?? 0;
   useEffect(() => () => env.dispose(), [env]);
 

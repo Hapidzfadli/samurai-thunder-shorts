@@ -23,6 +23,7 @@ import { KalibrasiKit } from "./videos/hacker-gagal/kalibrasi";
 import { KalibrasiBlendkitModel, KalibrasiBlendkitTekstur } from "./videos/blendkit/kalibrasi";
 import { PratinjauLatarHacker, LATAR_HACKER_PICKS } from "./videos/hacker-gagal/latar";
 import { HackerGagal, PratinjauHacker, HG_PICKS, HG_FRAMES } from "./videos/hacker-gagal";
+import { UjiAcuan, PratinjauUjiAcuan, UJI_ACUAN_FRAMES, UJI_ACUAN_PICKS } from "./videos/uji-acuan";
 import { UjiBadanHidup, UJI_BADAN_FRAMES, UjiWajahHidup, UJI_FRAMES } from "./videos/marshall/uji";
 import { SheetWajahHidup, StripKedip } from "./characters/sheets/WajahHidupSheet";
 import { RoySullivan, PratinjauRoy, PratinjauCepatRoy, PRATINJAU_STEP, ROY_PICKS, ROY_FRAMES } from "./videos/roy-sullivan";
@@ -115,6 +116,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="KalibrasiKit" component={KalibrasiKit} durationInFrames={1} fps={60} width={2200} height={1500} />
       <Composition id="SheetBadanHidup" component={SheetBadanHidup} durationInFrames={1} fps={60} width={1000} height={1000} />
       <Composition id="UjiBadanHidup" component={UjiBadanHidup} durationInFrames={UJI_BADAN_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="UjiAcuan" component={UjiAcuan} durationInFrames={UJI_ACUAN_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
+      <Composition id="PratinjauUjiAcuan" component={PratinjauUjiAcuan} durationInFrames={UJI_ACUAN_PICKS.length} fps={30} width={1080} height={1920} />
       <Composition id="UjiWajahHidup" component={UjiWajahHidup} durationInFrames={UJI_FRAMES} fps={60} width={1080} height={1920} />
       <Composition id="StripKedip" component={StripKedip} durationInFrames={1} fps={60} width={1900} height={520} />
       <Composition id="SheetWajahHidup" component={SheetWajahHidup} durationInFrames={1} fps={60} width={1900} height={980} />
