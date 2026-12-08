@@ -175,7 +175,7 @@ export const AirParit: React.FC<{ f: number; y: number; width: number; sun: Vec3
       waterColor: 0x5a3e22,
       distortionScale: 1.6,
       fog: true,
-      alpha: 0.6,
+      alpha: 0.42,
     });
     w.rotation.x = -Math.PI / 2;
     (w.material as THREE.ShaderMaterial).transparent = true; // air keruh: lumpur cokelat terlihat di bawah pantulan
@@ -188,7 +188,7 @@ export const AirParit: React.FC<{ f: number; y: number; width: number; sun: Vec3
       <primitive object={water} position={[0, y, 0]} />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, y - 0.06, 0]} receiveShadow>
         <planeGeometry args={[300, width]} />
-        <meshStandardMaterial color="#5b3f24" roughness={0.55} />
+        <meshStandardMaterial color="#6a4a2a" roughness={0.5} />
       </mesh>
     </group>
   );
@@ -221,7 +221,7 @@ export const Riak: React.FC<{ f: number; from: number; at: Vec3[]; period?: numb
         return (
           <mesh key={`${i}${k}`} position={[p[0], p[1] + 0.02, p[2]]} rotation={[-Math.PI / 2, 0, 0]} scale={[r, r * 0.8, 1]}>
             <ringGeometry args={[0.92, 1.0, 40]} />
-            <meshBasicMaterial color="#d9c2a0" transparent opacity={0.35 * (1 - ph)} depthWrite={false} />
+            <meshBasicMaterial color="#b89a74" transparent opacity={0.22 * (1 - ph)} depthWrite={false} />
           </mesh>
         );
       }))}
@@ -342,7 +342,7 @@ export const Bunga: React.FC<{ spots: { x: number; z: number }[] }> = ({ spots }
   return <Instanced geo={G.dot} mat={M.flower} items={items} shadow={false} />;
 };
 export const Kerikil: React.FC<{ spots: { x: number; y?: number; z: number; s: number }[] }> = ({ spots }) => {
-  const items = useMemo(() => spots.map((s, i) => ({ p: [s.x, (s.y ?? 0) + s.s * 0.25, s.z] as Vec3, r: [rnd(i) * 3, rnd(i * 2) * 3, rnd(i * 3) * 3] as Vec3, s: [s.s, s.s * 0.6, s.s * 0.85] as Vec3, c: ["#b9a68a", "#9c8a70", "#cdb894", "#8a7a64", "#a8936f"][i % 5] })), [spots]);
+  const items = useMemo(() => spots.map((s, i) => ({ p: [s.x, (s.y ?? 0) + s.s * 0.25, s.z] as Vec3, r: [rnd(i) * 3, rnd(i * 2) * 3, rnd(i * 3) * 3] as Vec3, s: [s.s, s.s * 0.6, s.s * 0.85] as Vec3, c: ["#9e8a6e", "#87765e", "#ae9a78", "#7a6a56", "#937f60"][i % 5] })), [spots]);
   return <Instanced geo={G.peb} mat={M.peb} items={items} />;
 };
 
@@ -423,7 +423,7 @@ export function tataAlam(half: number) {
   });
   const kerikil = Array.from({ length: 700 }, (_, i) => {
     const side = rnd(i * 5.3) > 0.5 ? 1 : -1;
-    return { x: -26 + rnd(i * 2.9) * 52, z: side * (half + 0.2 + Math.pow(rnd(i * 6.1), 2) * 18), s: 0.03 + Math.pow(rnd(i * 8.7), 3) * 0.22 };
+    return { x: -26 + rnd(i * 2.9) * 52, z: side * (half + 0.2 + Math.pow(rnd(i * 6.1), 2) * 18), s: 0.03 + Math.pow(rnd(i * 8.7), 3) * 0.16 };
   });
   const genangan = [
     { x: -3.5, z: -8.2, r: 0.9 }, { x: 4.6, z: -11.5, r: 1.3 }, { x: -1.8, z: 7.6, r: 0.8 }, { x: 6.5, z: 9.5, r: 1.1 }, { x: 1.4, z: -16.5, r: 1.0 },
