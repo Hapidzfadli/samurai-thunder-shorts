@@ -9,7 +9,7 @@ Seluruh aturan produksi disusun modular di folder **`rules/`**:
 
 - [`rules/README.md`](./rules/README.md) — **Standar Inti 12 syarat (berlaku 8 Des 2026)**, alur kerja wajib, **pola storytelling 5 babak & pembawaan narator gaya Kereta Pasir**, serta aturan retensi Shorts.
 - [`rules/visual-style.md`](./rules/visual-style.md) — **Standar Utama Hybrid PBR 3D + DoF Bokeh Dinamis + Kaya Efek (`fx.tsx`)**, palet terkalibrasi, & pipeline Blender → `.glb`.
-- [`rules/gaya-sinematik.md`](./rules/gaya-sinematik.md) — **Gaya sinematik acuan video tank "doormat" (1,2 jt views)**: kamera terbang terus di satu dunia, fly-through tanpa potongan, miring terkendali ±8–15°, guncangan hanya saat benturan, motion blur, efek air/lumpur/debu, golden hour, tokoh 2.5D, subtitle satu kata, narasi cepat.
+- [`rules/gaya-sinematik.md`](./rules/gaya-sinematik.md) — **Gaya sinematik acuan video tank "doormat" (1,2 jt views)**: kamera terbang terus di satu dunia, fly-through tanpa potongan, miring terkendali ±8–15°, guncangan hanya saat benturan, motion blur, efek air/lumpur/debu, golden hour, tokoh 2.5D, subtitle pop 1–3 kata + aksen kuning, frame 0 in medias res, gag teks diegetik, grading per babak, musik terus + SFX ±1/dtk, narasi cepat.
 - [`rules/camera.md`](./rules/camera.md) — Miring kamera terkendali (bawaan `roll = 0`, ±8–15° saat terbang), kamera freestyle + Steadicam (basis 30 fps) yang mengikuti tiap klausa narasi, & variasi POV dramatis.
 - [`rules/character-action.md`](./rules/character-action.md) — Mesin karakter `drawRetro`/`RetroCard` (`res={2}`, **wajib `faceCam: true` Y-dunia anti-gepeng**, 4 arah + 9 ekspresi), `retroMotion`, aksi fisik nyata, & lip-sync.
 - [`rules/audio-voice.md`](./rules/audio-voice.md) — Narator VoxCPM2 (`dodi` multi-emosi + `ara`), **3-lapis spatial stereo SFX (`sfx_engine.py`, `FPS = 30` untuk video baru)**, jeda bedah `0,45 dtk`, & mastering `-14 LUFS`.
@@ -22,16 +22,14 @@ Seluruh aturan produksi disusun modular di folder **`rules/`**:
 
 | Folder | Tanggung Jawab |
 |---|---|
-| `src/engine/` | Inti 3D (`fx.tsx` + `ImpactBurst`/`DustBurst`/`DebrisBurst`/`ComicVfx`/`ScreenCallout`/`WorldCallout3D`, `postprocess.tsx` HDRI per mood + N8AO + DoF, `glbLoader` `KitProvider`/`InstancedKit`/`AnimatedGlb` 60 fps Draco/Meshopt, `ui/Subtitle` keyword highlight + spring pop) |
+| `src/engine/` | Inti 3D (`fx.tsx` efek sinematik, `postprocess.tsx` ACES+IBL+N8AO+Bloom+DoF dinamis, `toon`, `primitives`, `glbLoader`, `timing`, `fps`, `ui/Watermark`, `ui/Subtitle`) |
 | `src/camera/` | `CameraRig` (`roll = 0`), kamera freestyle + Steadicam (`freestyle.ts`), helper sinematik (`cinemaShots.tsx`) |
-| `src/style/` | `pbrMat` (`normalMap`, `roughnessMap`, `aoMap`, UV repeat, `usePbrTextures`) & `retroMat`, `RetroSky`, tekstur kanvas (`textures.ts`), perabot & properti |
-| `src/characters/` | `drawRetro` (4 arah + 9 ekspresi), `faceLife` (`faceAt`/`lipSync`), `bodyLife` (`bodyAt`), `CharacterCard` (`BeanCard` / `RetroCard` `contactShadow` lembut + `RetroInHand`), `retroMotion` (`act()`, `idleAlive()`, pegas & gerak sekunder) |
-| `src/kits/` & `docs/` | Katalog & QA skala aset CC0 60 fps (`KitCatalog.tsx`), daftar inventaris & pemakaian lengkap: [`docs/KIT_CATALOG.md`](./docs/KIT_CATALOG.md) |
+| `src/style/` | `pbrMat` & `retroMat`, `RetroSky` (palet pegunungan biru + awan krem), tekstur kanvas (`textures.ts`), perabot & properti |
+| `src/characters/` | `drawRetro` (4 arah + 9 ekspresi), `CharacterCard` (`BeanCard` billboard Y-dunia anti-gepeng / `RetroCard` / `RetroInHand`), `retroMotion`, lembar acuan |
 | `src/videos/` | Modul mandiri per video — **acuan utama: `kereta-pasir/`** (60 fps, fakta/teknik) & **`sawah-tikus/`** (60 fps, fiksi toon + kit CC0) + arsip 30 fps (`kotak-komputer/`, `lubang-nasi/`, `kursi-balon/`) |
-| `public/` | Aset siap pakai: `models/kit/` (162 model 3D 6 kategori), `hdri/` (6 HDRI Poly Haven CC0), `textures/pbr/` (10 set PBR), `sfx/` (54 SFX prosedural + 18 foley Kenney CC0), `draco/` |
 | `blender/` | Helper bersama (`common/helpers.py`) & skrip pembangunan dunia 3D PBR per video |
-| `scripts/` | Pipeline audio (`audio/sfx_engine.py` + `vo_polish()`, `audio/sfx_kit.py` -> `public/sfx/`, `voice_vox.py`, `build_<slug>.py`), naskah (`naskah/`), & skrip render (`render/`) |
-| `exports/` | Video MP4 final & lembar QA (`exports/qa/`, termasuk `exports/qa/kit-catalog-qa.jpg`) |
+| `scripts/` | Pipeline audio (`audio/sfx_engine.py`, `voice_vox.py`, `build_<slug>.py`), naskah (`naskah/`), & skrip render Colab/lokal (`render/`) |
+| `exports/` | Video MP4 final & lembar QA (`exports/qa/`) |
 
 ## Ringkasan Aturan Emas (Gaya Utama "Kereta Pasir")
 0. **Hook Gaya Kotak Komputer (acuan performa ±30 rb)**: tokoh manusia besar di frame 0 melakukan hal absurd pada dirinya sendiri, kalimat pertama "Pria ini [hal absurd]...", kisah nyata terverifikasi; lihat `rules/README.md`. Sawah Tikus hanya acuan teknik, bukan hook.
