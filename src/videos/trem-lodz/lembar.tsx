@@ -7,8 +7,8 @@ import { Kapsul, type Soldier } from "../uji-acuan/kit";
 import { BOCAH, POLISI } from "./index";
 
 const PENUMPANG: Soldier[] = [
-  { body: "#d2552c", outfit: { style: "kemeja", shirt: "#fff2d8", pants: "#3a4258" }, hat: "rambut", hatColor: "#3a2a1a", expr: "kaget" },
-  { body: "#f6f0e2", outfit: { style: "kaos", accent: "#3a6ad8", pants: "#2e3a62" }, hat: "rambut", hatColor: "#8a6a3a", expr: "datar" },
+  { body: "#d2552c", outfit: { style: "kemeja", shirt: "#fff2d8", pants: "#3a4258" }, hat: "rambut", hatColor: "#3a2416", gayaRambut: "jambul", expr: "kaget" } as Soldier,
+  { body: "#f6f0e2", outfit: { style: "kaos", accent: "#3a6ad8", pants: "#2e3a62" }, hat: "rambut", hatColor: "#c88a2a", gayaRambut: "spike", expr: "datar" } as Soldier,
   { body: "#4a9a3a", outfit: { style: "jaket", shirt: "#f4e4b8", accent: "#7a3a1a", pants: "#4a3a2a" }, hat: "beret", hatColor: "#6a2a2a", expr: "senang" },
 ];
 export const LembarTokohLodz: React.FC = () => (
