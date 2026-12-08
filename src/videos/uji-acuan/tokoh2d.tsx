@@ -82,7 +82,7 @@ function garisSendi(c: CanvasRenderingContext2D, x0: number, y0: number, len: nu
 }
 
 /* ---------------------------------------------------------------- wajah */
-function wajah(c: CanvasRenderingContext2D, cx: number, cy: number, e: Expr, mouth: number, blink: boolean, look: number) {
+export function wajah(c: CanvasRenderingContext2D, cx: number, cy: number, e: Expr, mouth: number, blink: boolean, look: number) {
   const lx = look * 12;
   c.lineCap = "round"; c.lineJoin = "round";
   // alis tebal

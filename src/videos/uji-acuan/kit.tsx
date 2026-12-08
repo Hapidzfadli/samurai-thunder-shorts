@@ -8,6 +8,7 @@ import React, { useMemo } from "react";
 import { AbsoluteFill, continueRender, delayRender, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
+import { clone as skeletonClone } from "three/examples/jsm/utils/SkeletonUtils.js";
 import { useGlbScene } from "../../engine/glbLoader";
 import { getSoftPuffTex } from "../../engine/fx";
 import type { Vec3 } from "../../engine/types";
@@ -104,7 +105,7 @@ export function useSkyEnv(sun: Vec3 = SUN_DIR) {
 /* ---------------------------------------------------------------- aset glb gaya acuan */
 export const Glb: React.FC<{ path: string; position?: Vec3; rotation?: Vec3; scale?: number; children?: React.ReactNode }> = ({ path, position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, children }) => {
   const sc = useGlbScene(path);
-  const obj = useMemo(() => sc?.clone(true), [sc]);
+  const obj = useMemo(() => { if (!sc) return sc; let skin = false; sc.traverse((o) => { if ((o as THREE.SkinnedMesh).isSkinnedMesh) skin = true; }); return skin ? (skeletonClone(sc) as THREE.Object3D) : sc.clone(true); }, [sc]);
   return (
     <group position={position} rotation={rotation} scale={scale}>
       {obj && <primitive object={obj} />}
