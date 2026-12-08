@@ -49,3 +49,32 @@ Acuan visual & kamera untuk **semua video baru**, diukur frame-demi-frame (optic
 - Momen benturan diperiksa per 0,1 dtk (partikel, gelombang, guncangan, suara tepat di frame yang sama).
 - Subtitle: ukur posisi/tinggi huruf di 6 still dan pastikan pop 3 frame; grade: rata-rata saturasi/kecerahan per 2 dtk harus menunjukkan busur mood cerita.
 - Audio: hitung onset SFX (≥ 0,8 per dtk di bagian cerita) dan selisih level musik vs. suara.
+
+## 8. Resep visual (bedah tekstur, cahaya, bentuk aset)
+Hasil pengamatan close-up frame acuan dan cara membuatnya di pipeline kita (Blender untuk aset/bake, Three.js untuk render).
+
+**Bentuk aset**
+- *Stylized low–mid poly*: bentuk sederhana dan proporsional nyata, tetapi **semua tepi dibevel** (bevel 2–3 segmen, ±1–2% ukuran benda) sehingga sorot cahaya terlihat di sudut. Batu bulat halus (*smooth shading*), peti kayu dengan papan dimodelkan, keranjang anyaman, tank dengan panel/baut/las dimodelkan sebagai geometri, bukan sekadar normal map.
+- Cara: Blender modifier `Bevel` + `Weighted Normal` sebelum ekspor `.glb` (`standarkan_aset.py`); di Three.js pakai `RBox`/geometri ber-bevel, jangan `boxGeometry` polos.
+- **Vegetasi kartu alfa**: rumput, semak, jaring kamuflase = bidang bertekstur alfa (alpha-test) berlapis, digoyang angin pelan. Pohon latar sederhana (kerucut/silinder) dan makin pucat ke cakrawala.
+
+**Tekstur**
+- Albedo **bergaya lukis**: warna dasar rata + variasi lembut (noise besar), *edge wear* tipis di tepi, kotoran di bagian bawah. Detail mikro (pori, karat kecil) hampir tidak ada; yang terlihat adalah blok warna dan gradasi.
+- Dinding parit/tebing: **lapisan strata** jingga-cokelat horizontal + bintik kerikil. Tanah: dua–tiga warna dicampur dengan *mask* noise + jejak roda (decal).
+- Lumpur/air: **basah = roughness rendah** (0,1–0,25) sehingga memantulkan langit; tanah kering roughness 0,8–0,95.
+- Cara: tekstur PBR 1–2K dari Blendkit/Poly Haven lalu disederhanakan (blur 2–4 px, saturasi +15%), atau *bake* dari node Blender ke albedo/roughness/normal 1024–2048 px.
+
+**Cahaya (paling menentukan)**
+- **Satu matahari rendah kuat** (elevasi 15–30°), warna jingga-kuning, bayangan tajam dengan penumbra lembut, panjang ke arah kamera atau menyamping.
+- **Cahaya pantul (GI) kuat**: sisi bayangan tidak hitam, tetapi kebiruan dari langit dan kekuningan dari tanah (*color bleeding*). **AO tebal** di sudut, bawah peti, kontak roda.
+- **Kabut atmosfer**: latar jauh memudar ke warna langit (aerial perspective), plus haze tipis yang memisahkan lapisan depan–tengah–belakang.
+- Cara di Three.js: `DirectionalLight` hangat + bayangan lunak (PCSS/`shadow.radius`, map 4096) + HDRI golden hour sebagai IBL + `HemisphereLight` biru/kuning + N8AO kuat + `FogExp2` warna langit + Bloom ringan. Untuk GI sejati: **bake lightmap/AO di Blender Cycles** (CPU/GPU Colab, sudah terbukti jalan) ke tekstur kedua (`uv2`, `lightMap`/`aoMap`) untuk set statis; benda bergerak tetap pakai cahaya real-time.
+
+**Tokoh**
+- Badan **3D sungguhan**: kapsul/kacang berbayang dengan **garis tinta hitam** (outline *inverted hull*), lengan & kaki silinder tipis bergaris, topi/helm 3D. Kepala bola putih dengan **wajah 2D sebagai decal** (mata, alis, mulut). Hanya tokoh yang punya outline; dunia tanpa outline → tokoh selalu menonjol.
+- Cara: mesh kapsul + `MeshToonMaterial`/pbr kasar + hull terbalik hitam (skala 1,03, `side: BackSide`), wajah memakai kanvas `drawRetro` sebagai tekstur di bola kepala. Ini menggantikan `RetroCard` datar saat mesinnya siap (§4).
+
+**Kamera & lensa**
+- Lensa sedang–tele (setara 35–85 mm), DoF dangkal pada close-up, **motion blur berat** saat kamera/benda cepat, vignette tipis, grain halus.
+
+**Kemungkinan alat acuan**: hasil GI, motion blur, dan bayangannya khas render path-tracing/real-time GI (Blender Cycles/EEVEE atau Unreal Engine 5). Kita mendekatinya dengan bake Blender + Three.js; bila ingin setara penuh, render set di Blender Cycles Colab T4 (lebih lambat, lihat `rules/render-colab.md`).
