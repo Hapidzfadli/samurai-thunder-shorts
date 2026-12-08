@@ -9,6 +9,22 @@ Panduan standar produksi kanal **PZClip** (`1080×1920`, **`60 fps`** untuk semu
 *Arsip 30 fps sebelumnya (tidak diubah):*
 - Kotak Komputer v6 ([`src/videos/kotak-komputer/`](../src/videos/kotak-komputer/)) · Lubang Nasi 15 CM v5 ([`src/videos/lubang-nasi/`](../src/videos/lubang-nasi/)) · Kursi Balon 4.900 M v1 ([`src/videos/kursi-balon/`](../src/videos/kursi-balon/))
 
+## Standar Inti PZClip (wajib untuk semua video baru, ditetapkan 8 Des 2026)
+Dua belas syarat di bawah ini adalah patokan QA: video belum boleh dirender final bila salah satunya belum terpenuhi.
+
+1. **Durasi maksimal 50 detik** (`≤ 3.000 frame` @60 fps), target 42–50 dtk. Naskah ±110–125 kata (pada ±150 kata/menit). Bila suara melebihi 50 dtk, **pangkas naskah**; jangan mempercepat audio lebih dari 1,1×.
+2. **Dunia 3D, karakter 2.5D.** Tokoh tetap kartu 2D bulat (`RetroCard`, `faceCam: true`) tanpa diubah desainnya, tetapi **menyatu dengan dunia 3D**: bayangan kontak di lantai, warna kartu mengikuti cahaya adegan (tint, sisi gelap, rim), dan ikut kedalaman bidang (DoF).
+3. **Gaya animasi toon.** Gerak dilebih-lebihkan tetapi tetap terbaca: antisipasi sebelum aksi, *squash & stretch*, lewat sedikit lalu kembali (*overshoot*), *follow-through*, dan pose penting ditahan 6–10 frame. Kamera dan properti bergerak dengan prinsip yang sama (pegas, *ease*), tidak linear kaku.
+4. **Aset menarik: kombinasi Blender + Three.js.** Benda utama (kendaraan, bangunan, pohon, perabot) dari Blender: aset Blendkit trending yang distandarkan (`rules/asset-blendkit.md`) atau rakitan sendiri, diekspor `.glb`. Detail kecil, layar, dan efek dibuat prosedural di Three.js. Hindari bentuk primitif polos yang terlihat "kotak-kotak".
+5. **Narasi dan adegan harus cocok.** Setiap klausa narasi punya aksi atau benda yang terlihat di layar **tepat saat kata itu diucapkan** (toleransi ±0,2 dtk, berdasarkan timestamp kata). Angka, nama benda, dan aksi yang disebut wajib tampak (di layar, pada properti, atau lewat gestur). Montase pun begitu: tiap item memperlihatkan aksinya sampai tuntas, bukan sekadar pergantian shot.
+6. **Pencahayaan jelas dan realistis.** Empat lapis cahaya (key hangat, fill lembut, rim dingin, bounce) ditambah cahaya praktis (lampu, layar, jendela) yang benar-benar menerangi sekitarnya. Wajah tokoh selalu terbaca, tanpa area hitam pekat atau putih terbakar yang luas. Bayangan lembut dengan bayangan kontak. Adegan gelap tetap punya sumber cahaya yang terlihat.
+7. **Tekstur jelas.** Permukaan besar (lantai, dinding, jalan, tanah) memakai tekstur PBR (albedo, normal, roughness) minimal 1024 px, diulang sesuai ukuran nyata (±1–2 m per pola), tanpa buram atau melar. Tulisan di layar, papan, dan tanda dibuat besar dan tajam (kanvas ≥ 768 px).
+8. **Latar ramai, properti halus.** Tiap set berisi ±40–80 benda dalam tiga lapis (depan, tengah, belakang). Tepi properti dibulatkan (`RBox`/bevel), silinder ≥ 24 segmen, tanpa sudut patah kasar, celah, atau *z-fighting*. Ramai tetapi tertata: warna selaras palet adegan dan tidak menutupi tokoh.
+9. **Ukuran benda sesuai skala nyata** terhadap tokoh (tinggi manusia 1,75 m × `SKALA_DUNIA`). Rujukan: meja 0,75 m, dudukan kursi 0,45 m, pintu 2,0 m, kaleng 0,12 m, cangkir 0,10 m, laptop 0,35 m lebar, motor 1,9 m panjang, mobil 4,5 m, dinding rumah 3 m. Wajib dicek di lembar kalibrasi sebelum menyusun adegan.
+10. **Posisi tokoh terhadap kamera diperhatikan.** Tokoh utama ≥ 40% tinggi layar pada shot medium/close (≥ 45% di 3 dtk pertama), mata di sekitar garis sepertiga atas, tidak terhalang benda depan, tidak terpotong tepi, dan tidak tertutup subtitle (zona y 1380–1500 px) atau HUD (y < 260 px). Kartu 2D selalu menghadap kamera atau 3/4, tidak pernah dari samping atau belakang.
+11. **Cerita relevan dengan zaman sekarang**: dekat dengan keseharian penonton Indonesia saat ini (HP, wifi dan kuota, ojol, dompet digital, kerja remote, AI, belanja online, kos, macet, harga naik). Bahasa lisan kekinian tanpa kata kasar; tanpa merek atau logo asli.
+12. **Lebih detail.** Setiap shot punya minimal satu detail kecil yang hidup (uap kopi, LED berkedip, kabel atau daun bergoyang, debu dalam sinar, kucing bergerak), dan semua tokoh latar ikut bergerak.
+
 ## Daftar Aturan per Topik
 
 | Modul | File | Cakupan |
@@ -32,11 +48,11 @@ Bukti lapangan: Kotak Komputer (±30 rb) jauh mengalahkan Sawah Tikus (±1 rb). 
 
 ## Alur Cerita & Pembawaan Narator Utama (Pola Wajib 5 Babak)
 Setiap video baru wajib mengikuti pola storytelling + visual + narasi gaya **Kereta Pasir**:
-1. **Babak 1 — Hook Anomali Instan (0–4 dtk):** langsung aksi aneh/penasaran + judul anomali singkat + *sub-bass punch* + kamera menukik ke detail kunci (tanpa intro/salam).
-2. **Babak 2 — Konteks X-Ray + Rival + *Running Gag* (4–15 dtk):** jelaskan mekanisme atau taruhan lewat **cutaway X-Ray 3D lokal** + badge pil diegetik; perkenalkan tokoh rival/pembanding yang meremehkan + sisipkan 1 *running gag* visual mungil (mis. hewan/benda tak terduga) untuk *callback* di akhir.
-3. **Babak 3 — Eskalasi 3 Tahap + HUD Progres + Pergantian Mood (15–35 dtk):** uji konflik dalam 3 tingkat kesulitan dengan **HUD progres di atas layar**, pergantian cuaca/pencahayaan dramatis (*golden hour* → cerah → mendung/hujan/malam), serta efek fisik nyata (percikan api, uap, hujan, getaran kamera).
-4. **Babak 4 — *Pattern Interrupt* Analogi 3 Detik + Macro Fisika (35–43 dtk):** beri **jeda bedah `0,45 dtk`**, lompat ke set analogi sehari-hari yang kontras cerah (~3–3,5 dtk) agar penonton langsung paham prinsip sains/logikanya, lalu kembali tajam ke *macro close-up* masalah utama.
-5. **Babak 5 — Klimaks Payoff + *Callback* Punchline (43–58 dtk):** elemen yang tadinya diremehkan bekerja penuh dengan visual X-Ray/efek memukau, membalikkan keadaan telak, lalu **jeda bedah `0,35–0,45 dtk`** → kalimat penutup pendek berupa *callback* lucu (tanpa "kesimpulannya" dan tanpa ajakan subscribe).
+1. **Babak 1 — Hook Anomali Instan (0–3 dtk):** langsung aksi aneh/penasaran + judul anomali singkat + *sub-bass punch* + kamera menukik ke detail kunci (tanpa intro/salam).
+2. **Babak 2 — Konteks X-Ray + Rival + *Running Gag* (3–12 dtk):** jelaskan mekanisme atau taruhan lewat **cutaway X-Ray 3D lokal** + badge pil diegetik; perkenalkan tokoh rival/pembanding yang meremehkan + sisipkan 1 *running gag* visual mungil (mis. hewan/benda tak terduga) untuk *callback* di akhir.
+3. **Babak 3 — Eskalasi 3 Tahap + HUD Progres + Pergantian Mood (12–28 dtk):** uji konflik dalam 3 tingkat kesulitan dengan **HUD progres di atas layar**, pergantian cuaca/pencahayaan dramatis (*golden hour* → cerah → mendung/hujan/malam), serta efek fisik nyata (percikan api, uap, hujan, getaran kamera).
+4. **Babak 4 — *Pattern Interrupt* Analogi 3 Detik + Macro Fisika (28–35 dtk):** beri **jeda bedah `0,45 dtk`**, lompat ke set analogi sehari-hari yang kontras cerah (~3–3,5 dtk) agar penonton langsung paham prinsip sains/logikanya, lalu kembali tajam ke *macro close-up* masalah utama.
+5. **Babak 5 — Klimaks Payoff + *Callback* Punchline (35–50 dtk):** elemen yang tadinya diremehkan bekerja penuh dengan visual X-Ray/efek memukau, membalikkan keadaan telak, lalu **jeda bedah `0,35–0,45 dtk`** → kalimat penutup pendek berupa *callback* lucu (tanpa "kesimpulannya" dan tanpa ajakan subscribe).
 - **Pembawaan Narator (`dodi` VoxCPM2):** kombinasikan gaya dinamis **`tegang`**, **`narasi`**, **`tegas`**, dan **`santai`** per baris naskah agar intonasi hidup seperti pencerita dokumenter ringan; kalimat padat 7–15 kata, jeda rapat `0,06–0,14 dtk` (kecuali 2 jeda bedah `0,45 dtk`), dan **setiap klausa narasi harus langsung terlihat aksi/efek/perubahan kameranya di layar**.
 
 ---
@@ -53,7 +69,7 @@ Setiap video baru wajib mengikuti pola storytelling + visual + narasi gaya **Ker
 ## Aturan Retensi YouTube Shorts
 
 - **Frame Rate `60 fps` (video baru)**: komposisi Remotion `fps={60}`, skrip audio `FPS = 60` (`timing.json` → `"fps": 60`), `t30(frame)` & `mouthFreq()` dari `src/engine/fps.ts`.
-- **Durasi MAKSIMAL `60 detik` (`≤ 3.600 frame` @60 fps, target 50–58 dtk)**: cerita wajib padat dan tuntas dalam 1 menit.
+- **Durasi MAKSIMAL `50 detik` (`≤ 3.000 frame` @60 fps, target 42–50 dtk)**: cerita wajib padat dan tuntas; pangkas naskah, jangan mempercepat audio lebih dari 1,1×.
 - **3 Detik Pertama Wajib Memikat (frame `0–180` @60 fps)**: frame 0 langsung aksi paling unik + gerak kamera + judul anomali + sub-bass punch.
 - **Tempo Aksi & Visual Selalu Hidup**: tidak boleh ada momen diam > `1 dtk`; gunakan transisi `SteamWipe` 3D antar babak besar.
 - **Topik sensitif/nyata**: tokoh terduga tetap dijaga fiktif bila perlu, gunakan bahasa faktual ("diduga", "menurut laporan").

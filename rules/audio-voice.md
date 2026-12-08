@@ -29,7 +29,7 @@ Cadangan bila butuh suara tambahan yang kontras:
   3. Menerapkan **desain SFX 3 lapis**: **sub-bass (`20–80 Hz`)** untuk bobot hook detik `0.0` & klimaks, **body mekanik/Doppler (`200–2500 Hz`)**, serta **air/sparkle (`8–16 kHz`)** untuk uap, pasir, hujan, dan percikan api,
   4. Menerapkan **stereo spasial lebar** (`put_sweep` kiri→kanan untuk kendaraan/objek melintas + `bed_stereo` untuk suasana hujan/angin/uap; target lebar stereo `0,28–0,50`), sambil menjaga vokal tetap mantap di tengah,
   5. Menerapkan *automatic sidechain ducking* pada musik & SFX di bawah suara VO, lalu menormalkan ke **`-14 LUFS`** (`LRA ~1.5–2.2 LU`, `public/audio/<slug>_master.mp3`, `44.1 kHz`, `192 kbps`).
-- **Tempo**: bila ritme video terasa lambat atau melewati batas durasi target `≤ 60 dtk`, percepat audio master dengan `ffmpeg atempo` (maks `~1.25–1.28×` agar suara tetap natural) dan skalakan ulang timestamp `timing.json` dengan faktor yang sama!
+- **Tempo**: bila ritme video terasa lambat atau melewati batas durasi target `≤ 50 dtk`, percepat audio master dengan `ffmpeg atempo` (maks `~1.25–1.28×` agar suara tetap natural) dan skalakan ulang timestamp `timing.json` dengan faktor yang sama!
 
 - **Polish VO** (`vo_polish(y, sr, amount=1.0)` di `sfx_engine.py`): highpass 80 Hz → EQ biquad (−3,5 dB @250 Hz, +3 dB @3,2 kHz, shelf +2,5 dB @10 kHz) → de-esser berfase nol 5–9 kHz → kompresor 3:1 → reverb kamar ±5 %. Panggil pada klip VO sebelum `put()`; ukur dulu (rentang dinamika & pita) bila mengubah parameter. Belum dipasang otomatis di `build_*.py`.
 

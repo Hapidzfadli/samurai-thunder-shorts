@@ -1,13 +1,13 @@
 # Panduan Produksi YouTube Shorts — PZClip
 
-Bahasa komunikasi: **Bahasa Indonesia**. Format standar utama semua video baru: **`1080×1920`, `60 fps`**, **Gaya Utama "Kereta Pasir" (Hybrid PBR 3D + DoF Bokeh + Karakter 2D Bulat `faceCam` + Kaya Efek FX + Storytelling Visual Sinkron Narasi)**.  
+Bahasa komunikasi: **Bahasa Indonesia**. Format standar utama semua video baru: **`1080×1920`, `60 fps`, maksimal 50 detik, dunia 3D + karakter 2.5D, animasi toon**, **Gaya Utama "Kereta Pasir" (Hybrid PBR 3D + DoF Bokeh + Karakter 2D Bulat `faceCam` + Kaya Efek FX + Storytelling Visual Sinkron Narasi)**.  
 Acuan emas utama: **[`src/videos/kereta-pasir/`](./src/videos/kereta-pasir/)** → [`exports/kereta-pasir-60fps-v1.mp4`](./exports/kereta-pasir-60fps-v1.mp4) *(arsip 30 fps lama: Kotak Komputer, Lubang Nasi & Kursi Balon tidak diubah)*.
 
 > **Satuan waktu = detik.** Semua batas di `rules/` ditulis dalam detik, angka frame dalam kurung dihitung pada `60 fps`. Di kode pakai `sec()`, `t30()`, `mouthFreq()` dari `src/engine/fps.ts`.
 
 Seluruh aturan produksi disusun modular di folder **`rules/`**:
 
-- [`rules/README.md`](./rules/README.md) — Alur kerja wajib, **pola storytelling 5 babak & pembawaan narator gaya Kereta Pasir**, serta aturan retensi Shorts.
+- [`rules/README.md`](./rules/README.md) — **Standar Inti 12 syarat (berlaku 8 Des 2026)**, alur kerja wajib, **pola storytelling 5 babak & pembawaan narator gaya Kereta Pasir**, serta aturan retensi Shorts.
 - [`rules/visual-style.md`](./rules/visual-style.md) — **Standar Utama Hybrid PBR 3D + DoF Bokeh Dinamis + Kaya Efek (`fx.tsx`)**, palet terkalibrasi, & pipeline Blender → `.glb`.
 - [`rules/camera.md`](./rules/camera.md) — Aturan keras `roll = 0`, kamera freestyle + Steadicam (kalibrasi 60 fps) yang mengikuti tiap klausa narasi, & variasi POV dramatis.
 - [`rules/character-action.md`](./rules/character-action.md) — Mesin karakter `drawRetro`/`RetroCard` (`res={2}`, **wajib `faceCam: true` Y-dunia anti-gepeng**, 4 arah + 9 ekspresi), `retroMotion`, aksi fisik nyata, & lip-sync.
@@ -38,6 +38,7 @@ Seluruh aturan produksi disusun modular di folder **`rules/`**:
    **Gerakan hidup wajib (§2b `character-action.md`)**: tiap tokoh di layar memakai `faceAt` (mood, kelopak/alis kontinu, kedip alami, kepala berpegas) + `bodyAt` (berat badan, gestur, jalan berbobot) + `lipSync` dari timestamp kata; tokoh latar ikut hidup.
 4. **Kamera `roll = 0` Mengikuti Tiap Klausa Narasi**: sudut dinamis kaya variasi (diagonal tinggi, makro 1 objek besar, rendah setinggi rel/lantai, aerial, close-up ekspresi) + Steadicam breathing + tremor fisik saat objek melesat/bergetar.
 5. **Audio 3-Lapis Spatial Stereo (`-14 LUFS`)**: VoxCPM2 GPU (`VOX_FPS=60`, skor Whisper ≥ 0,95) + sub-bass hook detik 0 + sapuan stereo (`put_sweep`) & ruang stereo lebar (`bed_stereo`) + musik ducking.
-6. **Durasi ≤ 60 dtk & Hook 3 Detik**: target 50–58 detik (`≤ 3.600 frame` @60 fps); frame 0 langsung aksi utama + judul anomali + sub-bass punch tanpa intro/salam.
+6. **Durasi ≤ 50 dtk & Hook 3 Detik**: target 42–50 detik (`≤ 3.000 frame` @60 fps), pangkas naskah bila lebih (audio maks 1,1×); frame 0 langsung aksi utama + judul anomali + sub-bass punch tanpa intro/salam.
 7. **Animasi Halus & Cahaya 4 Lapis**: pose dihaluskan temporal @60 fps, kamera dihaluskan per-shot (`evaluateCamShots`), transisi parameter pakai smoothstep; tiap adegan wajib cahaya key hangat rendah + rim dingin + fill dikurangi + bounce (lihat `rules/visual-style.md` §2b–2c, `camera.md` §3, `character-action.md` §3b). Jangan mengaku "diperhalus di Blender" bila Blender tidak tersedia.
 8. **QA Ketat & Render Colab T4 GPU**: wajib cek lembar kontak still lokal & MP4 final (`1080×1920`, `60 fps`, `< 100 MB`); di Colab wajib `bash scripts/render/colab_setup_gpu.sh` + `--gl=angle-egl --concurrency=$(nproc)`, lalu `colab stop` (`0.00/hr`).
+9. **Standar Inti 12 Syarat (`rules/README.md`)**: narasi ↔ adegan cocok per kata (±0,2 dtk), cahaya jelas & realistis, tekstur PBR ≥ 1024 px, latar ramai dengan properti halus (`RBox`/bevel), skala benda nyata terhadap tokoh, posisi tokoh terhadap kamera (≥ 40% tinggi layar, zona aman subtitle/HUD), animasi toon (antisipasi, squash & stretch, overshoot), aset Blender + Three.js, cerita relevan zaman sekarang, detail kecil yang hidup di tiap shot.

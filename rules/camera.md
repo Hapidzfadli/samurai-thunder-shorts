@@ -28,3 +28,11 @@ Gunakan sistem di `src/camera/freestyle.ts` agar kamera tidak pernah terasa kaku
 - Ukuran tokoh utama aksi minimal **45–50% tinggi layar** pada momen fokus.
 - Susun kelompok karakter secara bertingkat (depan–belakang) atau rapatkan dalam lebar `≤ ±1,3 m` agar tidak ada tokoh yang terpotong di tepi layar.
 - Pastikan tidak ada tiang, jeruji, kursi, atau kusen yang tepat menutupi wajah/aksi utama (selalu cek lewat lembar kontak still!).
+
+## 5. Posisi Tokoh terhadap Kamera (Standar Inti 8 Des 2026)
+- **Ukuran di layar**: tokoh utama ≥ 40% tinggi layar pada shot medium/close, ≥ 45% di 3 dtk pertama. Shot lebar boleh lebih kecil, tetapi tokoh tetap terbaca (≥ 15%) dan berada di area terang.
+- **Jarak kamera per jenis shot** (dalam skala dunia, tokoh 2,2 unit): close-up 1,2–2 m, medium 2,5–4 m, wide 6–12 m. Pilih fov 28–40° untuk close/medium agar wajah tidak terdistorsi.
+- **Komposisi**: mata di sekitar garis sepertiga atas; ruang kepala cukup; tokoh tidak terpotong di sendi (leher, lutut).
+- **Zona aman 9:16**: jangan letakkan wajah di zona subtitle (y 1380–1500 px) atau di bawah HUD (y < 260 px); periksa di lembar kontak dengan overlay aktif.
+- **Tidak terhalang**: benda latar depan (foreground framing) boleh mengisi tepi frame tetapi tidak menutupi wajah atau aksi utama; uji tiap shot di still pada frame kata kunci narasi.
+- **Arah kartu 2D**: tokoh menghadap kamera atau 3/4; kamera tidak boleh melihat kartu dari samping (> 60°) atau dari belakang.

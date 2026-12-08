@@ -1,5 +1,12 @@
 # Gaya Visual Utama: Hybrid PBR + Bokeh DoF + Kaya Efek (Acuan: Kereta Pasir 60 fps)
 
+## 0. Standar Inti Visual (8 Des 2026; ringkasan lengkap di `rules/README.md`)
+- **Dunia 3D + karakter 2.5D**: kartu tokoh diberi bayangan kontak (`BayangKontak`), tint/sisi gelap/rim mengikuti cahaya set (`cardFor` per set & mood), dan ikut DoF.
+- **Cahaya jelas & realistis**: key hangat rendah + fill (± 30–50% key) + rim dingin + bounce; cahaya praktis (layar, lampu meja, jendela) wajib punya `pointLight`/`spotLight` nyata di dekatnya. Exposure & grading per adegan (`CinePost` `exposure`/`grade`/`vignette`), jangan satu setelan untuk semua. Uji: wajah tokoh di still harus terbaca di layar HP pada kecerahan sedang.
+- **Tekstur jelas**: tekstur PBR Blendkit (`public/models/kit/blendkit/tekstur/`) atau kanvas ≥ 1024 px untuk permukaan besar, `repeat` sesuai ukuran nyata, anisotropi 4–8; jangan memakai warna polos untuk lantai/dinding/jalan yang memenuhi frame.
+- **Properti halus**: `RBox` (sudut membulat) sebagai pengganti `Box` untuk perabot & trim, silinder ≥ 24 segmen, permukaan bertekstur ringan (`grime`, `kayu`) bukan warna datar; tidak ada sambungan bercelah atau bidang bertumpuk berkedip.
+- **Skala nyata**: semua kit dikalibrasi terhadap manusia 1,75 m (`KalibrasiKit`/`KalibrasiBlendkitModel`) sebelum adegan disusun; tabel skala per kit dicatat di `kit.ts` video.
+
 ## 1. Standar Gaya Utama Semua Video Baru
 Semua video baru wajib mengikuti gaya visual **Kereta Pasir (`src/videos/kereta-pasir/`)**:
 

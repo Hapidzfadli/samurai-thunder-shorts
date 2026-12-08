@@ -7,7 +7,7 @@ Acuan **teknik produksi** dunia toon + kit CC0 (bukan acuan hook: tayangan hanya
 1. Pemeran + properti → `Sheet…` (still) → persetujuan.
 2. Latar lebih dulu (`latar.tsx`), pratinjau 6 shot → persetujuan.
 3. Naskah JSON → `build_<slug>.py` (timing sementara 0,34 dtk/kata) → adegan lengkap + pratinjau 18 still (`Pratinjau<Slug>`, `prev*.sh`) → perbaiki sendiri berulang sampai sesuai.
-4. Suara VoxCPM2 di Colab T4 → `build_<slug>.py` lagi (mix penuh + `timing.json` asli, 50–58 dtk) → pratinjau ulang.
+4. Suara VoxCPM2 di Colab T4 → `build_<slug>.py` lagi (mix penuh + `timing.json` asli, ≤ 50 dtk) → pratinjau ulang.
 5. Render Colab T4 → mux → QA 18 frame dari MP4 → `colab stop`.
 
 ## 2. Dunia toon (tanpa garis tepi)

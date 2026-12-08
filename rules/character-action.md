@@ -41,6 +41,17 @@ const body = bodyAt(f, { seed, stances: [[0,"tegak"],[170,"sombong"]], gestures:
 **QA wajib sebelum render panjang**: render lembar `SheetWajahHidup` (sebelum/sesudah), `StripKedip` (kedip frame demi frame) dan `SheetBadanHidup` (sikap, gestur, siklus jalan); cek still dari momen jalan, bicara, gestur. Bila mengubah `drawRetro.ts`, render lembar pemeran video lama sebelum & sesudah lalu bandingkan **pixel demi pixel** (harus identik: semua parameter rig bersifat opsional).
 **Batas yang diketahui**: rig wajah baru hanya tampak depan/3-4 (tampak samping masih gaya lama); alis tertutup poni rendah (diberi tepi putih tipis; naikkan rambut bila perlu); lip-sync masih heuristik (suku kata ≈ panjang kata / 3,3); `bodyAt` untuk jalan ke arah kamera dan menyamping, belum berlari.
 
+## 2c. Prinsip Animasi Toon (Standar Inti 8 Des 2026)
+Semua gerak tokoh, properti, dan kamera mengikuti prinsip animasi kartun agar hidup tetapi tetap terbaca:
+- **Antisipasi**: gerak kecil berlawanan sebelum aksi besar (jongkok sebelum lompat, tangan ditarik sebelum banting), 6–12 frame.
+- **Squash & stretch**: `squash` badan saat mendarat/terkejut, memanjang saat melompat/meraih; jaga volume.
+- **Overshoot & settle**: gerak berakhir lewat sedikit lalu kembali dengan pegas (`spring`), tidak berhenti mendadak.
+- **Follow-through**: bagian sekunder (tudung, rambut, tali, kabel, daun) tertinggal sebentar lalu menyusul.
+- **Tahan pose (hold)** 6–10 frame di momen penting agar penonton sempat membaca ekspresi.
+- **Lengkung gerak (arcs)** untuk tangan, kepala, dan benda terlempar; hindari gerak lurus linier.
+- **Tempo komedi**: aksi cepat, reaksi tertahan sejenak, lalu *punch*; selaras dengan kata kunci narasi (Standar Inti no. 5).
+- Properti bergerak (kaleng menggelinding, kertas jatuh, pintu terbanting) memakai prinsip yang sama: antisipasi, pantulan, dan settle.
+
 ## 3. Tempo Aksi Gesit
 Karakter harus terasa **cekatan dan lincah**, bukan lambat seperti boneka:
 - Semua durasi di bawah dalam **detik** (frame @60 fps dalam kurung). Pustaka `retroMotion` berbasis 30 fps → panggil dengan `t30(frame)`.
