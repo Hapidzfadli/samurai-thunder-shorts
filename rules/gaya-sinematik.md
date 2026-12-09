@@ -25,9 +25,9 @@
 - **Dunia padat dan berlapis**: tanah bertekstur (lapisan tanah di dinding parit, batu, rumput), barisan pohon dan bangunan di latar belakang sampai cakrawala, properti tematik di tengah (karung pasir, kawat, tumpukan selongsong, jaring kamuflase), detail kecil di depan. Ikuti Standar Inti no. 7–9 (`rules/README.md`).
 
 ## 4. Tokoh 2.5D
-- Kepala bulat dengan **wajah kartun 2D**, badan berbentuk kapsul yang ikut cahaya dan bayangan dunia 3D, berpakaian sesuai peran (baret, seragam). Tokoh latar banyak dan ikut bergerak.
+- Tokoh = **ilustrasi 2D dari kode** (`tokoh2d.tsx`, gaya "bocah hacker"): kepala bulat dengan **wajah kartun 2D**, garis tinta tebal, berpakaian sesuai peran. Tokoh latar banyak dan ikut bergerak.
 - **Skala tokoh vs. subjek besar**: di acuan, tokoh sering kecil (±10–20% tinggi layar) karena subjeknya kendaraan besar. Aturan kita: tokoh **utama** tetap ≥ 40% tinggi layar di hook & close-up (Standar Inti no. 10); shot lebar/aerial yang memamerkan skala benda besar boleh tokoh kecil, asal wajahnya tetap terbaca (kontras, tidak tertutup) dan shot itu ≤ 3 dtk.
-- Sampai badan kapsul 3D dibangun di engine, gunakan `RetroCard` (`faceCam: true`) dengan bayangan kontak, tint/rim sesuai cahaya set, dan DoF (Standar Inti no. 2).
+- Kartu tokoh 2D selalu punya bayangan kontak, ikut DoF & grading set (Standar Inti no. 2). Kapsul 3D tidak dipakai.
 
 ## 5. Narasi & subtitle
 - **Hook** sama dengan pola kita: kalimat pertama "Pria ini [hal absurd] …" dengan aksi absurd terlihat di frame 0.
@@ -72,8 +72,7 @@ Hasil pengamatan close-up frame acuan dan cara membuatnya di pipeline kita (Blen
 - Cara di Three.js: `DirectionalLight` hangat + bayangan lunak (PCSS/`shadow.radius`, map 4096) + HDRI golden hour sebagai IBL + `HemisphereLight` biru/kuning + N8AO kuat + `FogExp2` warna langit + Bloom ringan. Untuk GI sejati: **bake lightmap/AO di Blender Cycles** (CPU/GPU Colab, sudah terbukti jalan) ke tekstur kedua (`uv2`, `lightMap`/`aoMap`) untuk set statis; benda bergerak tetap pakai cahaya real-time.
 
 **Tokoh**
-- Badan **3D sungguhan**: kapsul/kacang berbayang dengan **garis tinta hitam** (outline *inverted hull*), lengan & kaki silinder tipis bergaris, topi/helm 3D. Kepala bola putih dengan **wajah 2D sebagai decal** (mata, alis, mulut). Hanya tokoh yang punya outline; dunia tanpa outline → tokoh selalu menonjol.
-- Cara: mesh kapsul + `MeshToonMaterial`/pbr kasar + hull terbalik hitam (skala 1,03, `side: BackSide`), wajah memakai kanvas `drawRetro` sebagai tekstur di bola kepala. Ini menggantikan `RetroCard` datar saat mesinnya siap (§4).
+- **Ilustrasi 2D dari kode** (`src/videos/uji-acuan/tokoh2d.tsx` `gambarTokoh`/`Kapsul`, hewan `hewan2d.tsx`): garis tinta tebal hanya pada tokoh, dunia tanpa outline → tokoh selalu menonjol. Detail di `character-action.md` §0.
 
 **Kamera & lensa**
 - Lensa sedang–tele (setara 35–85 mm), DoF dangkal pada close-up, **motion blur berat** saat kamera/benda cepat, vignette tipis, grain halus.
