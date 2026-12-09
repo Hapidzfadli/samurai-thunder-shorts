@@ -75,7 +75,7 @@ export const Percik: React.FC<{ f: number; t0: number; at: Vec3; n?: number; pow
       const tt = Math.max(0, t - rnd(seed + i * 9.3) * 0.06);
       const vx = Math.cos(a) * Math.cos(el) * v, vz = Math.sin(a) * Math.cos(el) * v, vy = Math.sin(el) * v;
       let y = at[1] + vy * tt - 4.9 * tt * tt; const landed = y < at[1]; y = Math.max(at[1], y);
-      const r = t < 0 || t > dur ? 0 : (0.02 + Math.pow(rnd(seed + i * 6.6), 2) * 0.07) * (landed ? 0.5 : 1);
+      const r = t < 0 || t > dur ? 0 : (0.012 + Math.pow(rnd(seed + i * 6.6), 2) * 0.035) * (landed ? 0.5 : 1);
       tmp.compose(new THREE.Vector3(at[0] + vx * tt, y, at[2] + vz * tt), new THREE.Quaternion(), new THREE.Vector3(r, landed ? r * 0.35 : r * 1.6, r));
       im.setMatrixAt(i, tmp);
     }
