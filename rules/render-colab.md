@@ -31,7 +31,7 @@ sebelum menjalankan Remotion. Tanpa ini, Chromium diam-diam jatuh ke CPU Mesa (`
 npx remotion render src/index.ts <Komposisi> out/silent.mp4 \
   --gl=angle-egl --concurrency=$(nproc) --muted --crf=19 --x264-preset=fast
 ```
-- **Performa & Concurrency (T4)**: gunakan `--concurrency=$(nproc)` (2 pada T4 Standard 2 vCPU, 4 pada mesin 4+ vCPU; Remotion menolak angka lebih besar dari jumlah vCPU). Video `30 fps` berdurasi ≤ 50 dtk berisi `≤ 1.500` frame (±4–7 menit di T4, kira-kira separuh waktu render 60 fps).
+- **Performa & Concurrency (T4)**: gunakan `--concurrency=$(nproc)` (2 pada T4 Standard 2 vCPU, 4 pada mesin 4+ vCPU; Remotion menolak angka lebih besar dari jumlah vCPU). Video `30 fps` berdurasi 60–100 dtk berisi `≤ 3.000` frame (±8–14 menit di T4, kira-kira separuh waktu render 60 fps).
 - **Ukuran file `< 100 MB` (GitHub)**: pada `30 fps`, gunakan `--crf=19` (atau `--crf=20..22` bila mendekati 100 MB) agar tetap tajam namun nyaman di bawah batas GitHub.
 - Setelah selesai, mux dengan audio master memakai `ffmpeg -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart`.
 

@@ -1,6 +1,6 @@
 # Gaya Narasi "Gimana Kalo…" + Voiceover Halus
 
-> **Catatan (8 Des 2026):** standar utama kini acuan "Tank Doormat" (`rules/README.md`). Gaya "Gimana kalo…" adalah **alternatif kalimat/hook** untuk topik eksperimen pikiran; tempo, visual, dan audio tetap mengikuti acuan tank (±170–180 kata/menit).
+> **Catatan (9 Des 2026):** standar durasi, tempo, jeda, intonasi, dan struktur kini ada di [`standar-cerita.md`](./standar-cerita.md); dokumen ini = rincian **format A (komedi eskalasi)** saja. Bila angka di sini berbeda dengan `standar-cerita.md`, yang berlaku `standar-cerita.md`.
 
 Format alternatif selain hook "Pria ini …" (`rules/README.md`): **eksperimen pikiran berantai** yang terasa seperti ngobrol dengan penonton. Acuan: analisis video "kucing + roti mentega" (63 dtk, 24 kalimat) — dipakai sebagai pola penulisan & karakter suara, **bukan** meniru suara orang tertentu.
 
@@ -28,7 +28,7 @@ Video "HowCome" (kucing + roti mentega, 63 dtk) ditetapkan sebagai **acuan gaya 
 ## 2. Bahasa & ritme
 - **Orang kedua "kamu"**, Indonesia lisan: *kalo, gak, pengen, dateng, sambel, nyampe-nyampe, doang, banget*. Tanpa "Anda", tanpa bahasa baku.
 - **Kalimat pendek**: rata-rata **6–7 kata**, 2–2,5 dtk; satu gagasan per kalimat. Kalimat terakhir sebelum payoff boleh sampai 12 kata.
-- **Jeda antar kalimat ±0,3 dtk**, hampir tanpa ruang kosong; jeda bedah 0,45 dtk hanya sebelum pembalikan.
+- **Jeda antar kalimat 0,2–0,55 dtk** (median ±0,33), tanpa ruang kosong > 0,7 dtk; jeda dramatis ±0,5 dtk hanya sebelum pembalikan.
 - **Kecepatan ±150 kata/menit** (Dodi bawaan 137 → pakai preset halus).
 - **Angka dibaca lengkap** ("seribu dua puluh empat"), singkatan dieja agar Whisper ≥ 0,95.
 - **Aturan lucu**: logika tetap konsisten di dunia absurd (setiap solusi punya efek samping nyata); satu *running gag* kecil (benda/zat yang "doyan" sesuatu) yang kembali dua kali.

@@ -30,10 +30,10 @@
 - Kartu tokoh 2D selalu punya bayangan kontak, ikut DoF & grading set (Standar Inti no. 2). Kapsul 3D tidak dipakai.
 
 ## 5. Narasi & subtitle
-- **Hook** sama dengan pola kita: kalimat pertama "Pria ini [hal absurd] …" dengan aksi absurd terlihat di frame 0.
+- **Hook kalimat**: mengikuti `standar-cerita.md` §7 (bukan lagi "Pria ini …"); aksi absurd/aturan aneh tetap terlihat di frame 0.
 - **Frame 0 langsung di tengah aksi (in medias res)**: kamera sudah bergerak dan benda sudah beraksi (acuan: tank sudah menukik ke parit berlumpur di 0,13 dtk). Tanpa fade-in, tanpa judul layar penuh, tanpa establishing shot diam.
 - **Gag teks diegetik**: tempelkan lelucon visual pada benda di dunia 3D yang menjawab kata narasi (acuan: tulisan "WELCOME" dicat di atap tank saat narasi "doormat"). Teks dicat/ditempel sebagai tekstur (decal) mengikuti cahaya, bukan overlay 2D. Minimal 1 gag per video.
-- **Tempo cepat**: ±170–180 kata/menit (setara ±230 kata/menit narasi Inggris acuan), kalimat pendek, nyaris tanpa jeda; tiap kata kunci muncul sebagai aksi di layar (Standar Inti no. 5).
+- **Tempo narasi**: ikuti `standar-cerita.md` §2–§4 (130–150 kata/menit, kalimat 4–10 kata, jeda 0,2–0,55 dtk; angka tempo tank lama tidak berlaku); tiap kata kunci muncul sebagai aksi di layar (Standar Inti no. 5).
 - **Subtitle potongan 1–3 kata** (terukur: ganti potongan tiap ±0,2–0,7 dtk mengikuti kata): huruf sans tebal membulat putih dengan garis + bayangan gelap, tanpa kotak latar; tinggi huruf ±3% tinggi layar (≈ 56–60 px pada 1920), pusat di ±68–72% tinggi layar.
 - **Animasi pop tiap potongan**: muncul skala 1,18 → 1,0 dalam 3 frame (±0,1 dtk) dengan *ease-out*, tanpa fade. Kata kunci **kuning** memudar masuk ±0,25 dtk, tahan selama kata diucapkan, lalu memudar kembali ke putih ±0,3 dtk (bukan langsung).
 - Watermark kecil di pojok kiri atas.
