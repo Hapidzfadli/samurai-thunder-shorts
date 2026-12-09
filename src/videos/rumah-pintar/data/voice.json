@@ -1,0 +1,1036 @@
+{
+ "fps": 30,
+ "totalFrames": 1206,
+ "scenes": [
+  {
+   "scene": "s01_hook",
+   "from": 8,
+   "to": 129,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Pria ini dikunci di luar rumahnya sendiri... oleh kulkasnya.",
+     "score": 0.979,
+     "file": "out/voice/rumah_pintar/s01_hook_0.wav",
+     "wordsSec": [
+      [
+       "Bria",
+       0.0,
+       0.32
+      ],
+      [
+       "ini",
+       0.32,
+       0.54
+      ],
+      [
+       "di",
+       0.54,
+       0.68
+      ],
+      [
+       "kunci",
+       0.68,
+       1.0
+      ],
+      [
+       "di",
+       1.0,
+       1.1
+      ],
+      [
+       "luar",
+       1.1,
+       1.36
+      ],
+      [
+       "rumahnya",
+       1.36,
+       1.68
+      ],
+      [
+       "sendiri",
+       1.68,
+       2.04
+      ],
+      [
+       "oleh",
+       2.04,
+       2.64
+      ],
+      [
+       "kulkasnya.",
+       2.64,
+       3.38
+      ]
+     ],
+     "from": 8,
+     "to": 115,
+     "words": [
+      {
+       "w": "Bria",
+       "from": 8,
+       "to": 17
+      },
+      {
+       "w": "ini",
+       "from": 17,
+       "to": 24
+      },
+      {
+       "w": "di",
+       "from": 24,
+       "to": 28
+      },
+      {
+       "w": "kunci",
+       "from": 28,
+       "to": 38
+      },
+      {
+       "w": "di",
+       "from": 38,
+       "to": 40
+      },
+      {
+       "w": "luar",
+       "from": 40,
+       "to": 48
+      },
+      {
+       "w": "rumahnya",
+       "from": 48,
+       "to": 58
+      },
+      {
+       "w": "sendiri",
+       "from": 58,
+       "to": 69
+      },
+      {
+       "w": "oleh",
+       "from": 69,
+       "to": 87
+      },
+      {
+       "w": "kulkasnya.",
+       "from": 87,
+       "to": 109
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s02_kenapa",
+   "from": 129,
+   "to": 343,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Namanya Dimas, hacker kamar. Tetangganya tiap malam memutar dangdut keras-keras sampai kaca bergetar.",
+     "score": 1.0,
+     "file": "out/voice/rumah_pintar/s02_kenapa_0.wav",
+     "wordsSec": [
+      [
+       "Namanya",
+       0.0,
+       0.32
+      ],
+      [
+       "Dimas,",
+       0.32,
+       0.88
+      ],
+      [
+       "hacker",
+       1.26,
+       1.6
+      ],
+      [
+       "kamar,",
+       1.6,
+       2.18
+      ],
+      [
+       "tetangganya",
+       2.66,
+       3.22
+      ],
+      [
+       "tiap",
+       3.22,
+       3.44
+      ],
+      [
+       "malam",
+       3.44,
+       3.7
+      ],
+      [
+       "memutar",
+       3.7,
+       4.0
+      ],
+      [
+       "dangdut",
+       4.0,
+       4.52
+      ],
+      [
+       "keras",
+       4.52,
+       5.08
+      ],
+      [
+       "-keras",
+       5.08,
+       5.42
+      ],
+      [
+       "sampai",
+       5.42,
+       5.68
+      ],
+      [
+       "kaca",
+       5.68,
+       6.02
+      ],
+      [
+       "bergetar.",
+       6.02,
+       6.52
+      ]
+     ],
+     "from": 129,
+     "to": 330,
+     "words": [
+      {
+       "w": "Namanya",
+       "from": 129,
+       "to": 138
+      },
+      {
+       "w": "Dimas,",
+       "from": 138,
+       "to": 155
+      },
+      {
+       "w": "hacker",
+       "from": 166,
+       "to": 177
+      },
+      {
+       "w": "kamar,",
+       "from": 177,
+       "to": 194
+      },
+      {
+       "w": "tetangganya",
+       "from": 208,
+       "to": 225
+      },
+      {
+       "w": "tiap",
+       "from": 225,
+       "to": 232
+      },
+      {
+       "w": "malam",
+       "from": 232,
+       "to": 240
+      },
+      {
+       "w": "memutar",
+       "from": 240,
+       "to": 249
+      },
+      {
+       "w": "dangdut",
+       "from": 249,
+       "to": 264
+      },
+      {
+       "w": "keras",
+       "from": 264,
+       "to": 281
+      },
+      {
+       "w": "-keras",
+       "from": 281,
+       "to": 291
+      },
+      {
+       "w": "sampai",
+       "from": 291,
+       "to": 299
+      },
+      {
+       "w": "kaca",
+       "from": 299,
+       "to": 309
+      },
+      {
+       "w": "bergetar.",
+       "from": 309,
+       "to": 324
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s03_rencana",
+   "from": 343,
+   "to": 481,
+   "lines": [
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Jadi Dimas meretas rumah pintar tetangga. Tiga klik, satu enter, beres.",
+     "score": 0.99,
+     "file": "out/voice/rumah_pintar/s03_rencana_0.wav",
+     "wordsSec": [
+      [
+       "Jadi",
+       0.0,
+       0.16
+      ],
+      [
+       "dimas",
+       0.16,
+       0.5
+      ],
+      [
+       "mertas",
+       0.5,
+       0.9
+      ],
+      [
+       "rumah",
+       0.9,
+       1.06
+      ],
+      [
+       "pintar",
+       1.06,
+       1.42
+      ],
+      [
+       "tetangga.",
+       1.42,
+       1.86
+      ],
+      [
+       "Tiga",
+       2.02,
+       2.28
+      ],
+      [
+       "klik,",
+       2.28,
+       2.54
+      ],
+      [
+       "satu",
+       2.7,
+       2.9
+      ],
+      [
+       "enter,",
+       2.9,
+       3.16
+      ],
+      [
+       "beres.",
+       3.38,
+       3.9
+      ]
+     ],
+     "from": 343,
+     "to": 467,
+     "words": [
+      {
+       "w": "Jadi",
+       "from": 343,
+       "to": 348
+      },
+      {
+       "w": "dimas",
+       "from": 348,
+       "to": 358
+      },
+      {
+       "w": "mertas",
+       "from": 358,
+       "to": 370
+      },
+      {
+       "w": "rumah",
+       "from": 370,
+       "to": 375
+      },
+      {
+       "w": "pintar",
+       "from": 375,
+       "to": 386
+      },
+      {
+       "w": "tetangga.",
+       "from": 386,
+       "to": 399
+      },
+      {
+       "w": "Tiga",
+       "from": 404,
+       "to": 412
+      },
+      {
+       "w": "klik,",
+       "from": 412,
+       "to": 419
+      },
+      {
+       "w": "satu",
+       "from": 424,
+       "to": 430
+      },
+      {
+       "w": "enter,",
+       "from": 430,
+       "to": 438
+      },
+      {
+       "w": "beres.",
+       "from": 445,
+       "to": 460
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s04_salah",
+   "from": 481,
+   "to": 648,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Masalahnya, dia salah ketik satu angka di alamat IP. Yang diretas... rumahnya sendiri.",
+     "score": 1.0,
+     "file": "out/voice/rumah_pintar/s04_salah_0.wav",
+     "wordsSec": [
+      [
+       "masalahnya",
+       0.0,
+       0.5
+      ],
+      [
+       "dia",
+       0.5,
+       0.68
+      ],
+      [
+       "salah",
+       0.68,
+       0.94
+      ],
+      [
+       "ketik",
+       0.94,
+       1.46
+      ],
+      [
+       "satu",
+       1.46,
+       1.7
+      ],
+      [
+       "angka",
+       1.7,
+       2.12
+      ],
+      [
+       "di",
+       2.12,
+       2.3
+      ],
+      [
+       "alamat",
+       2.3,
+       2.62
+      ],
+      [
+       "IP",
+       2.62,
+       2.96
+      ],
+      [
+       "yang",
+       2.96,
+       3.48
+      ],
+      [
+       "di",
+       3.48,
+       3.62
+      ],
+      [
+       "retas",
+       3.62,
+       4.02
+      ],
+      [
+       "rumahnya",
+       4.02,
+       4.6
+      ],
+      [
+       "sendiri.",
+       4.6,
+       4.9
+      ]
+     ],
+     "from": 481,
+     "to": 634,
+     "words": [
+      {
+       "w": "masalahnya",
+       "from": 481,
+       "to": 496
+      },
+      {
+       "w": "dia",
+       "from": 496,
+       "to": 501
+      },
+      {
+       "w": "salah",
+       "from": 501,
+       "to": 509
+      },
+      {
+       "w": "ketik",
+       "from": 509,
+       "to": 525
+      },
+      {
+       "w": "satu",
+       "from": 525,
+       "to": 532
+      },
+      {
+       "w": "angka",
+       "from": 532,
+       "to": 544
+      },
+      {
+       "w": "di",
+       "from": 544,
+       "to": 550
+      },
+      {
+       "w": "alamat",
+       "from": 550,
+       "to": 559
+      },
+      {
+       "w": "IP",
+       "from": 559,
+       "to": 570
+      },
+      {
+       "w": "yang",
+       "from": 570,
+       "to": 585
+      },
+      {
+       "w": "di",
+       "from": 585,
+       "to": 589
+      },
+      {
+       "w": "retas",
+       "from": 589,
+       "to": 601
+      },
+      {
+       "w": "rumahnya",
+       "from": 601,
+       "to": 619
+      },
+      {
+       "w": "sendiri.",
+       "from": 619,
+       "to": 628
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s05_kacau",
+   "from": 648,
+   "to": 799,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Pintu terkunci. Penyiram menyala ke mukanya. Robot vakum mengejarnya keliling halaman.",
+     "score": 0.966,
+     "file": "out/voice/rumah_pintar/s05_kacau_0.wav",
+     "wordsSec": [
+      [
+       "Pintu",
+       0.0,
+       0.28
+      ],
+      [
+       "terkunci,",
+       0.28,
+       0.66
+      ],
+      [
+       "penyeram",
+       0.98,
+       1.4
+      ],
+      [
+       "menyala",
+       1.4,
+       1.7
+      ],
+      [
+       "kemukannya.",
+       1.7,
+       2.24
+      ],
+      [
+       "Robot",
+       2.54,
+       2.76
+      ],
+      [
+       "Fakum",
+       2.76,
+       3.18
+      ],
+      [
+       "mengejarnya",
+       3.18,
+       3.66
+      ],
+      [
+       "ke",
+       3.66,
+       3.82
+      ],
+      [
+       "liling",
+       3.82,
+       4.02
+      ],
+      [
+       "halaman.",
+       4.02,
+       4.36
+      ]
+     ],
+     "from": 648,
+     "to": 785,
+     "words": [
+      {
+       "w": "Pintu",
+       "from": 648,
+       "to": 656
+      },
+      {
+       "w": "terkunci,",
+       "from": 656,
+       "to": 668
+      },
+      {
+       "w": "penyeram",
+       "from": 677,
+       "to": 690
+      },
+      {
+       "w": "menyala",
+       "from": 690,
+       "to": 699
+      },
+      {
+       "w": "kemukannya.",
+       "from": 699,
+       "to": 715
+      },
+      {
+       "w": "Robot",
+       "from": 724,
+       "to": 731
+      },
+      {
+       "w": "Fakum",
+       "from": 731,
+       "to": 743
+      },
+      {
+       "w": "mengejarnya",
+       "from": 743,
+       "to": 758
+      },
+      {
+       "w": "ke",
+       "from": 758,
+       "to": 763
+      },
+      {
+       "w": "liling",
+       "from": 763,
+       "to": 769
+      },
+      {
+       "w": "halaman.",
+       "from": 769,
+       "to": 779
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s06_eskalasi",
+   "from": 799,
+   "to": 979,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Lampu taman berkedip, pintu garasi naik turun, dan speaker rumahnya ikut memutar... dangdut.",
+     "score": 1.0,
+     "file": "out/voice/rumah_pintar/s06_eskalasi_0.wav",
+     "wordsSec": [
+      [
+       "Lampu",
+       0.0,
+       0.36
+      ],
+      [
+       "taman",
+       0.36,
+       0.58
+      ],
+      [
+       "berkedip,",
+       0.58,
+       1.18
+      ],
+      [
+       "pintu",
+       1.58,
+       1.92
+      ],
+      [
+       "garasi",
+       1.92,
+       2.26
+      ],
+      [
+       "naik",
+       2.26,
+       2.52
+      ],
+      [
+       "turun,",
+       2.52,
+       2.9
+      ],
+      [
+       "dan",
+       3.26,
+       3.3
+      ],
+      [
+       "speaker",
+       3.3,
+       3.58
+      ],
+      [
+       "rumahnya",
+       3.58,
+       4.12
+      ],
+      [
+       "ikut",
+       4.12,
+       4.46
+      ],
+      [
+       "memutar",
+       4.46,
+       4.86
+      ],
+      [
+       "dangdut.",
+       4.86,
+       5.42
+      ]
+     ],
+     "from": 799,
+     "to": 966,
+     "words": [
+      {
+       "w": "Lampu",
+       "from": 799,
+       "to": 810
+      },
+      {
+       "w": "taman",
+       "from": 810,
+       "to": 816
+      },
+      {
+       "w": "berkedip,",
+       "from": 816,
+       "to": 834
+      },
+      {
+       "w": "pintu",
+       "from": 846,
+       "to": 856
+      },
+      {
+       "w": "garasi",
+       "from": 856,
+       "to": 867
+      },
+      {
+       "w": "naik",
+       "from": 867,
+       "to": 874
+      },
+      {
+       "w": "turun,",
+       "from": 874,
+       "to": 886
+      },
+      {
+       "w": "dan",
+       "from": 897,
+       "to": 898
+      },
+      {
+       "w": "speaker",
+       "from": 898,
+       "to": 906
+      },
+      {
+       "w": "rumahnya",
+       "from": 906,
+       "to": 922
+      },
+      {
+       "w": "ikut",
+       "from": 922,
+       "to": 933
+      },
+      {
+       "w": "memutar",
+       "from": 933,
+       "to": 945
+      },
+      {
+       "w": "dangdut.",
+       "from": 945,
+       "to": 961
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s07_payoff",
+   "from": 979,
+   "to": 1103,
+   "lines": [
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Yang akhirnya membukakan pintu? Tetangganya, sambil joget.",
+     "score": 0.968,
+     "file": "out/voice/rumah_pintar/s07_payoff_0.wav",
+     "wordsSec": [
+      [
+       "Yang",
+       0.0,
+       0.22
+      ],
+      [
+       "akhirnya",
+       0.22,
+       0.78
+      ],
+      [
+       "membuka",
+       0.78,
+       1.16
+      ],
+      [
+       "pintu,",
+       1.16,
+       1.76
+      ],
+      [
+       "tetangganya",
+       2.04,
+       2.72
+      ],
+      [
+       "sambil",
+       2.72,
+       3.22
+      ],
+      [
+       "joget.",
+       3.22,
+       3.58
+      ]
+     ],
+     "from": 979,
+     "to": 1090,
+     "words": [
+      {
+       "w": "Yang",
+       "from": 979,
+       "to": 986
+      },
+      {
+       "w": "akhirnya",
+       "from": 986,
+       "to": 1003
+      },
+      {
+       "w": "membuka",
+       "from": 1003,
+       "to": 1014
+      },
+      {
+       "w": "pintu,",
+       "from": 1014,
+       "to": 1032
+      },
+      {
+       "w": "tetangganya",
+       "from": 1040,
+       "to": 1061
+      },
+      {
+       "w": "sambil",
+       "from": 1061,
+       "to": 1076
+      },
+      {
+       "w": "joget.",
+       "from": 1076,
+       "to": 1087
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s08_callback",
+   "from": 1103,
+   "to": 1198,
+   "lines": [
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Sekarang kulkasnya cuma mau dibuka... oleh tetangga.",
+     "score": 1.0,
+     "file": "out/voice/rumah_pintar/s08_callback_0.wav",
+     "wordsSec": [
+      [
+       "Sekarang",
+       0.0,
+       0.36
+      ],
+      [
+       "kulkasnya",
+       0.36,
+       0.78
+      ],
+      [
+       "cuma",
+       0.78,
+       1.02
+      ],
+      [
+       "mau",
+       1.02,
+       1.24
+      ],
+      [
+       "dibuka",
+       1.24,
+       1.66
+      ],
+      [
+       "oleh",
+       1.66,
+       2.0
+      ],
+      [
+       "tetangga.",
+       2.0,
+       2.52
+      ]
+     ],
+     "from": 1103,
+     "to": 1185,
+     "words": [
+      {
+       "w": "Sekarang",
+       "from": 1103,
+       "to": 1114
+      },
+      {
+       "w": "kulkasnya",
+       "from": 1114,
+       "to": 1126
+      },
+      {
+       "w": "cuma",
+       "from": 1126,
+       "to": 1134
+      },
+      {
+       "w": "mau",
+       "from": 1134,
+       "to": 1140
+      },
+      {
+       "w": "dibuka",
+       "from": 1140,
+       "to": 1153
+      },
+      {
+       "w": "oleh",
+       "from": 1153,
+       "to": 1163
+      },
+      {
+       "w": "tetangga.",
+       "from": 1163,
+       "to": 1179
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

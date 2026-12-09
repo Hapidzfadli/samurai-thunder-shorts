@@ -1,0 +1,520 @@
+{
+ "fps": 30,
+ "total": 1137,
+ "lineStarts": [
+  6,
+  115,
+  319,
+  446,
+  603,
+  744,
+  917,
+  1030
+ ],
+ "words": [
+  {
+   "w": "Pria",
+   "from": 5,
+   "to": 15,
+   "line": 0
+  },
+  {
+   "w": "ini",
+   "from": 15,
+   "to": 22,
+   "line": 0
+  },
+  {
+   "w": "dikunci",
+   "from": 22,
+   "to": 35,
+   "line": 0
+  },
+  {
+   "w": "di",
+   "from": 35,
+   "to": 38,
+   "line": 0
+  },
+  {
+   "w": "luar",
+   "from": 38,
+   "to": 46,
+   "line": 0
+  },
+  {
+   "w": "rumahnya",
+   "from": 46,
+   "to": 56,
+   "line": 0
+  },
+  {
+   "w": "sendiri…",
+   "from": 56,
+   "to": 67,
+   "line": 0
+  },
+  {
+   "w": "oleh",
+   "from": 67,
+   "to": 85,
+   "line": 0
+  },
+  {
+   "w": "kulkasnya.",
+   "from": 85,
+   "to": 107,
+   "line": 0
+  },
+  {
+   "w": "Namanya",
+   "from": 115,
+   "to": 125,
+   "line": 1
+  },
+  {
+   "w": "Dimas,",
+   "from": 125,
+   "to": 141,
+   "line": 1
+  },
+  {
+   "w": "hacker",
+   "from": 153,
+   "to": 163,
+   "line": 1
+  },
+  {
+   "w": "kamar.",
+   "from": 163,
+   "to": 180,
+   "line": 1
+  },
+  {
+   "w": "Tetangganya",
+   "from": 195,
+   "to": 212,
+   "line": 1
+  },
+  {
+   "w": "tiap",
+   "from": 212,
+   "to": 218,
+   "line": 1
+  },
+  {
+   "w": "malam",
+   "from": 218,
+   "to": 226,
+   "line": 1
+  },
+  {
+   "w": "memutar",
+   "from": 226,
+   "to": 235,
+   "line": 1
+  },
+  {
+   "w": "dangdut",
+   "from": 235,
+   "to": 251,
+   "line": 1
+  },
+  {
+   "w": "keras-keras",
+   "from": 251,
+   "to": 278,
+   "line": 1
+  },
+  {
+   "w": "sampai",
+   "from": 278,
+   "to": 285,
+   "line": 1
+  },
+  {
+   "w": "kaca",
+   "from": 285,
+   "to": 296,
+   "line": 1
+  },
+  {
+   "w": "bergetar.",
+   "from": 296,
+   "to": 311,
+   "line": 1
+  },
+  {
+   "w": "Jadi",
+   "from": 319,
+   "to": 324,
+   "line": 2
+  },
+  {
+   "w": "Dimas",
+   "from": 324,
+   "to": 334,
+   "line": 2
+  },
+  {
+   "w": "meretas",
+   "from": 334,
+   "to": 346,
+   "line": 2
+  },
+  {
+   "w": "rumah",
+   "from": 346,
+   "to": 351,
+   "line": 2
+  },
+  {
+   "w": "pintar",
+   "from": 351,
+   "to": 362,
+   "line": 2
+  },
+  {
+   "w": "tetangga.",
+   "from": 362,
+   "to": 375,
+   "line": 2
+  },
+  {
+   "w": "Tiga",
+   "from": 380,
+   "to": 387,
+   "line": 2
+  },
+  {
+   "w": "klik,",
+   "from": 387,
+   "to": 395,
+   "line": 2
+  },
+  {
+   "w": "satu",
+   "from": 400,
+   "to": 406,
+   "line": 2
+  },
+  {
+   "w": "enter,",
+   "from": 406,
+   "to": 414,
+   "line": 2
+  },
+  {
+   "w": "beres.",
+   "from": 420,
+   "to": 436,
+   "line": 2
+  },
+  {
+   "w": "Masalahnya,",
+   "from": 446,
+   "to": 461,
+   "line": 3
+  },
+  {
+   "w": "dia",
+   "from": 461,
+   "to": 466,
+   "line": 3
+  },
+  {
+   "w": "salah",
+   "from": 466,
+   "to": 474,
+   "line": 3
+  },
+  {
+   "w": "ketik",
+   "from": 474,
+   "to": 490,
+   "line": 3
+  },
+  {
+   "w": "satu",
+   "from": 490,
+   "to": 497,
+   "line": 3
+  },
+  {
+   "w": "angka",
+   "from": 497,
+   "to": 510,
+   "line": 3
+  },
+  {
+   "w": "di",
+   "from": 510,
+   "to": 515,
+   "line": 3
+  },
+  {
+   "w": "alamat",
+   "from": 515,
+   "to": 525,
+   "line": 3
+  },
+  {
+   "w": "IP.",
+   "from": 525,
+   "to": 535,
+   "line": 3
+  },
+  {
+   "w": "Yang",
+   "from": 535,
+   "to": 550,
+   "line": 3
+  },
+  {
+   "w": "diretas…",
+   "from": 550,
+   "to": 567,
+   "line": 3
+  },
+  {
+   "w": "rumahnya",
+   "from": 567,
+   "to": 584,
+   "line": 3
+  },
+  {
+   "w": "sendiri.",
+   "from": 584,
+   "to": 593,
+   "line": 3
+  },
+  {
+   "w": "Pintu",
+   "from": 603,
+   "to": 611,
+   "line": 4
+  },
+  {
+   "w": "terkunci.",
+   "from": 611,
+   "to": 623,
+   "line": 4
+  },
+  {
+   "w": "Penyiram",
+   "from": 632,
+   "to": 645,
+   "line": 4
+  },
+  {
+   "w": "menyala",
+   "from": 645,
+   "to": 654,
+   "line": 4
+  },
+  {
+   "w": "ke",
+   "from": 654,
+   "to": 670,
+   "line": 4
+  },
+  {
+   "w": "mukanya.",
+   "from": 679,
+   "to": 686,
+   "line": 4
+  },
+  {
+   "w": "Robot",
+   "from": 686,
+   "to": 698,
+   "line": 4
+  },
+  {
+   "w": "vakum",
+   "from": 698,
+   "to": 713,
+   "line": 4
+  },
+  {
+   "w": "mengejarnya",
+   "from": 713,
+   "to": 718,
+   "line": 4
+  },
+  {
+   "w": "keliling",
+   "from": 718,
+   "to": 724,
+   "line": 4
+  },
+  {
+   "w": "halaman.",
+   "from": 724,
+   "to": 734,
+   "line": 4
+  },
+  {
+   "w": "Lampu",
+   "from": 744,
+   "to": 755,
+   "line": 5
+  },
+  {
+   "w": "taman",
+   "from": 755,
+   "to": 761,
+   "line": 5
+  },
+  {
+   "w": "berkedip,",
+   "from": 761,
+   "to": 779,
+   "line": 5
+  },
+  {
+   "w": "pintu",
+   "from": 791,
+   "to": 801,
+   "line": 5
+  },
+  {
+   "w": "garasi",
+   "from": 801,
+   "to": 812,
+   "line": 5
+  },
+  {
+   "w": "naik",
+   "from": 812,
+   "to": 819,
+   "line": 5
+  },
+  {
+   "w": "turun,",
+   "from": 819,
+   "to": 831,
+   "line": 5
+  },
+  {
+   "w": "dan",
+   "from": 842,
+   "to": 843,
+   "line": 5
+  },
+  {
+   "w": "speaker",
+   "from": 843,
+   "to": 851,
+   "line": 5
+  },
+  {
+   "w": "rumahnya",
+   "from": 851,
+   "to": 867,
+   "line": 5
+  },
+  {
+   "w": "ikut",
+   "from": 867,
+   "to": 878,
+   "line": 5
+  },
+  {
+   "w": "memutar…",
+   "from": 878,
+   "to": 890,
+   "line": 5
+  },
+  {
+   "w": "dangdut.",
+   "from": 890,
+   "to": 906,
+   "line": 5
+  },
+  {
+   "w": "Yang",
+   "from": 917,
+   "to": 924,
+   "line": 6
+  },
+  {
+   "w": "akhirnya",
+   "from": 924,
+   "to": 940,
+   "line": 6
+  },
+  {
+   "w": "membukakan",
+   "from": 940,
+   "to": 952,
+   "line": 6
+  },
+  {
+   "w": "pintu?",
+   "from": 952,
+   "to": 970,
+   "line": 6
+  },
+  {
+   "w": "Tetangganya,",
+   "from": 978,
+   "to": 999,
+   "line": 6
+  },
+  {
+   "w": "sambil",
+   "from": 999,
+   "to": 1014,
+   "line": 6
+  },
+  {
+   "w": "joget.",
+   "from": 1014,
+   "to": 1024,
+   "line": 6
+  },
+  {
+   "w": "Sekarang",
+   "from": 1030,
+   "to": 1041,
+   "line": 7
+  },
+  {
+   "w": "kulkasnya",
+   "from": 1041,
+   "to": 1053,
+   "line": 7
+  },
+  {
+   "w": "cuma",
+   "from": 1053,
+   "to": 1061,
+   "line": 7
+  },
+  {
+   "w": "mau",
+   "from": 1061,
+   "to": 1067,
+   "line": 7
+  },
+  {
+   "w": "dibuka…",
+   "from": 1067,
+   "to": 1080,
+   "line": 7
+  },
+  {
+   "w": "oleh",
+   "from": 1080,
+   "to": 1090,
+   "line": 7
+  },
+  {
+   "w": "tetangga.",
+   "from": 1090,
+   "to": 1106,
+   "line": 7
+  }
+ ]
+}
