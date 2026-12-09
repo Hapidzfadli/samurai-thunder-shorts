@@ -23,7 +23,7 @@ Format: `1080×1920`, **`30 fps`**, Bahasa Indonesia, durasi **60–100 dtk** (t
 9. **Dunia padat berlapis**: depan (rumput/pagar/kawat kabur oleh DoF), tengah (properti tematik ±40–80 benda), belakang (barisan pohon/bangunan sampai cakrawala). Minimal satu detail bergerak di tiap shot (debu, asap, daun, air, tokoh latar).
 10. **Skala nyata dan posisi tokoh**: semua benda berskala nyata terhadap manusia 1,75 m. Subjek cerita (tokoh atau benda besar) selalu terbaca; tokoh utama ≥ 40% tinggi layar di close-up ekspresi dan 3 dtk pertama bila subjeknya manusia; shot lebar yang memamerkan skala boleh tokoh 10–20% asal wajahnya terbaca, maksimal 3 dtk. Wajah tidak di zona subtitle (y 1300–1400 px).
 11. **Gag teks diegetik**: minimal satu lelucon visual berupa tulisan/benda di dunia 3D yang menjawab kata narasi (acuan: "WELCOME" dicat di atap tank saat kata "doormat"), dibuat sebagai decal yang ikut cahaya.
-12. **Audio acuan**: narasi 130–150 kata/menit dengan jeda & intonasi sesuai `standar-cerita.md` §3–§4, narator "standar" (bukan `dodi`), musik tonal terus berjalan dengan ducking ringan (−3 sampai −6 dB), SFX padat ±1 per detik tepat di frame aksinya, whoosh di tiap gerak kamera cepat, `-14 LUFS`.
+12. **Audio acuan**: narasi 130–150 kata/menit dengan jeda & intonasi sesuai `standar-cerita.md` §3–§4, narator = suara pribadi pengguna (bukan `dodi`), musik tonal terus berjalan dengan ducking ringan (−3 sampai −6 dB), SFX padat ±1 per detik tepat di frame aksinya, whoosh di tiap gerak kamera cepat, `-14 LUFS`.
 
 ## Daftar Aturan per Topik
 
@@ -54,7 +54,7 @@ Format: `1080×1920`, **`30 fps`**, Bahasa Indonesia, durasi **60–100 dtk** (t
 2. **Kenapa & bagaimana (3–15 dtk)**: kamera terbang memperlihatkan alasannya langsung di dunia (cara kerja, mekanisme, taruhan), tiap klausa = gerak kamera atau aksi baru. Tanpa insert 2D/diagram bila bisa diperlihatkan di dunia.
 3. **Gag & eskalasi (15–30 dtk)**: lelucon (julukan, ironi) diperlihatkan sebagai gag diegetik; skala naik (satu → banyak, kecil → besar) dengan crane/aerial; mood cahaya bergeser ke tegang.
 4. **Payoff + callback (akhir)**: hasil nyata yang mengejutkan, ditutup kalimat pendek lucu yang memanggil kembali gag/hook. Tanpa "kesimpulannya" dan tanpa ajakan subscribe.
-- **Pembawaan narator**: narator standar (bukan `dodi`; `audio-voice.md` §1), 130–150 kata/menit, kalimat 4–10 kata, jeda antar kalimat 0,2–0,55 dtk, intonasi per fungsi kalimat (`standar-cerita.md` §4). Emosi per baris naskah (`halus`/`narasi`/`tegang`/`bisik`) dipakai agar intonasi hidup.
+- **Pembawaan narator**: narator suara pribadi pengguna (bukan `dodi`; `audio-voice.md` §1), 130–150 kata/menit, kalimat 4–10 kata, jeda antar kalimat 0,2–0,55 dtk, intonasi per fungsi kalimat (`standar-cerita.md` §4). Emosi per baris naskah (`halus`/`narasi`/`tegang`/`bisik`) dipakai agar intonasi hidup.
 
 ## Alur Produksi Wajib
 1. **Riset & konsep**: verifikasi fakta, peta dunia satu kesatuan (lokasi bersambung), daftar shot fly-through per klausa, daftar gag diegetik, daftar benturan/efek fisik.

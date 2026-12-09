@@ -135,5 +135,6 @@ PENUTUP (1 kalimat):           Habis ini, mau [aksi lanjutan]? / (C: tanpa)
 ## 11. Dampak ke produksi & yang tidak ditiru
 - **Render**: hingga 3.000 frame @30 fps (±8–14 menit di T4, kira-kira dua kali video 50 dtk); jalankan `colab stop` setelahnya.
 - **Visual**: adegan per kalimat/klausa (±25–35 beat), kamera tetap fly-through shot 3–10 dtk; tokoh default Hacker Gagal.
-- **Tidak ditiru**: suara narator acuan (suara kita = `dodi`/`ara`/suara pribadi pengguna berizin), isi cerita & lelucon, merek, visual 3D dan subtitle satu kata mereka. Tiap video wajib topik dan lelucon orisinal.
+- **Narator**: suara pribadi pengguna (klon lewat `tambah_suara.py`, `audio-voice.md` §1); `dodi`/`ara` cadangan. Suara kreator lain tidak diklon.
+- **Tidak ditiru**: isi cerita & lelucon, merek, visual 3D dan subtitle satu kata mereka. Tiap video wajib topik dan lelucon orisinal.
 - Rincian pengisi suara & pasca-proses: [`audio-voice.md`](./audio-voice.md), [`narasi-gimana-kalo.md`](./narasi-gimana-kalo.md) (khusus format A).
