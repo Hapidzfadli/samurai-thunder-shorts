@@ -46,7 +46,7 @@ const SPEAKER12: Vec3 = [1.78, 0.15, 3.6];
 const TETANGGA_TERAS: Vec3 = [14.9, 0.15, 4.5];
 const GARASI: Vec3 = [5.8, 0, 3.17];
 const LINGKAR = { c: [-1.25, 0, 7.0] as Vec3, r: 2.0 }; // jalur lari Dimas dikejar robot
-const DIMAS_AKHIR: Vec3 = [1.15, 0.15, 4.85];
+const DIMAS_AKHIR: Vec3 = [1.75, 0.15, 4.45];
 const PENYIRAM: Vec3[] = [[1.9, 0, 5.5], [-3.1, 0, 6.1]];
 const LAMPU: Vec3[] = [[0.0, 0, 6.2], [1.4, 0, 6.2], [0.0, 0, 8.6], [1.4, 0, 8.6]];
 
@@ -67,31 +67,31 @@ const SHOTS: Shot[] = [
   { from: FB0, keys: [
     k(FB0, 0.6, 1.85, 5.9, -1.0, 1.55, 3.6, 32, 9),
     k(FB0 + 24, -1.55, 1.85, 4.7, -2.3, 1.45, 2.4, 32, 11),
-    k(K(1, "hacker"), -2.3, 1.62, 3.4, -2.3, 1.42, 1.75, 34, 3),
-    k(K(1, "tetangganya") - 6, -2.3, 1.58, 3.05, -2.3, 1.45, 1.75, 32, 0),
+    k(K(1, "hacker"), -2.05, 1.62, 3.55, -2.3, 1.45, 1.75, 36, 3),
+    k(K(1, "tetangganya") - 6, -2.0, 1.58, 3.3, -2.3, 1.48, 1.75, 34, 0),
     k(K(1, "tetangganya") + 10, -1.3, 2.0, 4.8, 3.0, 1.6, 4.6, 36, -10),
     k(K(1, "dangdut"), 7.0, 2.6, 8.8, 13.9, 1.2, 4.3, 36, -12),
     k(K(1, "keras"), 11.4, 1.45, 7.3, 14.3, 1.25, 4.4, 32, -3),
-    k(K(1, "kaca"), 12.0, 1.7, 5.65, 11.7, 1.62, 3.2, 30, 0),
-    k(LS[2] - 1, 12.1, 1.7, 5.35, 11.7, 1.62, 3.2, 28, 0),
+    k(K(1, "kaca"), 12.6, 1.6, 7.6, 12.2, 1.5, 3.2, 34, 0),
+    k(LS[2] - 1, 12.55, 1.6, 7.2, 12.2, 1.5, 3.2, 33, 0),
   ] },
   // 3 RENCANA: dari balik bahu ke layar laptop, klik-klik-ENTER, lalu memutar ke wajah sombong
   { from: LS[2] - 1, keys: [
-    k(LS[2] - 1, -1.95, 1.7, 1.05, -2.3, 1.0, 2.7, 34, -7),
-    k(LS[2] + 22, -2.1, 1.56, 1.35, -2.3, 1.02, 2.7, 30, -2),
-    k(K(2, "tiga"), -2.2, 1.36, 1.72, -2.3, 1.02, 2.71, 26, 0),
-    k(K(2, "enter"), -2.22, 1.33, 1.82, -2.3, 1.02, 2.71, 25, 0),
-    k(K(2, "enter") + 7, -1.85, 1.42, 1.98, -2.3, 1.38, 1.75, 28, 4),
-    k(K(2, "beres"), -1.42, 1.5, 2.72, -2.3, 1.5, 1.78, 30, 0),
-    k(LS[3] - 1, -1.38, 1.5, 2.8, -2.3, 1.5, 1.78, 30, 0),
+    k(LS[2] - 1, -1.55, 1.85, 1.0, -2.3, 1.0, 2.7, 34, -7),
+    k(LS[2] + 22, -1.68, 1.72, 1.3, -2.3, 1.02, 2.7, 30, -2),
+    k(K(2, "tiga"), -1.8, 1.55, 1.6, -2.3, 1.02, 2.71, 26, 0),
+    k(K(2, "enter"), -1.84, 1.52, 1.7, -2.3, 1.02, 2.71, 25, 0),
+    k(K(2, "enter") + 7, -1.7, 1.5, 2.3, -2.3, 1.5, 1.78, 30, 4),
+    k(K(2, "beres"), -1.55, 1.55, 3.0, -2.3, 1.55, 1.78, 32, 0),
+    k(LS[3] - 1, -1.52, 1.55, 3.05, -2.3, 1.55, 1.78, 32, 0),
   ] },
   // 4 SALAH KETIK: makro layar (IP .12), lalu tarik mundur keluar jendela sampai kotak surat No. 12
   { from: LS[3] - 1, keys: [
-    k(LS[3] - 1, -2.3, 1.1, 2.2, -2.3, 1.02, 2.71, 24, 0),
-    k(K(3, "salah"), -2.31, 1.09, 2.24, -2.3, 1.02, 2.71, 22, 0),
-    k(K(3, "angka"), -2.36, 1.07, 2.32, -2.36, 1.0, 2.71, 19, 0),
-    k(K(3, "yang"), -2.3, 1.1, 2.22, -2.3, 1.02, 2.71, 24, 0),
-    k(K(3, "diretas"), -2.3, 1.5, 3.05, -2.3, 1.12, 2.45, 32, 0),
+    k(LS[3] - 1, -2.3, 1.12, 2.02, -2.3, 1.02, 2.71, 26, 0),
+    k(K(3, "salah"), -2.3, 1.1, 2.12, -2.3, 1.02, 2.71, 25, 0),
+    k(K(3, "angka"), -2.3, 1.08, 2.2, -2.3, 1.02, 2.71, 24, 0),
+    k(K(3, "yang"), -1.45, 1.6, 3.0, -2.3, 1.55, 1.78, 34, 0),
+    k(K(3, "diretas"), -1.7, 1.75, 3.3, -2.3, 1.5, 1.78, 34, 0),
     k(K(3, "rumahnya"), -1.9, 1.9, 6.2, -1.6, 1.3, 3.0, 34, -6),
     k(K(3, "sendiri"), -1.15, 1.3, 11.4, -1.55, 1.05, 9.9, 30, 0),
     k(FB1, -1.12, 1.32, 11.25, -1.55, 1.05, 9.9, 29, 0),
@@ -110,7 +110,7 @@ const SHOTS: Shot[] = [
   { from: LS[5] - 1, keys: [
     k(LS[5] - 1, 1.2, 4.8, 12.6, -0.8, 0.7, 6.5, 38, 4),
     k(K(5, "taman"), 2.2, 2.8, 10.9, 0.7, 0.6, 7.3, 34, -4),
-    k(K(5, "garasi"), 9.6, 2.5, 11.2, 5.8, 1.3, 3.4, 34, -7),
+    k(K(5, "garasi"), 6.6, 1.5, 8.8, 5.8, 1.2, 3.4, 34, -7),
     k(K(5, "dan"), 6.2, 6.0, 17.6, 1.8, 1.8, 4.2, 36, 0),
     k(K(5, "dangdut"), 4.2, 7.8, 21.0, 2.0, 2.0, 4.0, 38, 0),
     k(LS[6] - 1, 3.8, 7.4, 20.2, 2.4, 1.6, 5.4, 38, 0),
@@ -119,17 +119,17 @@ const SHOTS: Shot[] = [
   { from: LS[6] - 1, keys: [
     k(LS[6] - 1, 5.6, 1.15, 12.9, 3.2, 1.15, 10.3, 32, -6),
     k(LS[6] + 32, 2.5, 1.3, 9.7, 0.9, 1.25, 6.4, 32, -3),
-    k(K(6, "tetangganya"), 2.35, 1.45, 6.9, 0.75, 1.35, 3.95, 30, 0),
-    k(K(6, "joget"), 2.6, 1.4, 7.25, 0.85, 1.3, 4.15, 32, 0),
-    k(LS[7] - 1, 2.4, 1.45, 6.7, 0.4, 1.35, 4.15, 30, 0),
+    k(K(6, "tetangganya"), -0.5, 1.45, 7.0, 0.85, 1.3, 4.1, 32, 0),
+    k(K(6, "joget"), -0.7, 1.4, 7.3, 0.9, 1.25, 4.2, 34, 0),
+    k(LS[7] - 1, -0.55, 1.45, 6.9, 0.7, 1.3, 4.15, 32, 0),
   ] },
   // 8 CALLBACK: layar kulkas ganti pemilik, Dimas melongo
   { from: LS[7] - 1, keys: [
-    k(LS[7] - 1, 1.7, 1.55, 6.05, -0.1, 1.42, 4.0, 30, 4),
-    k(K(7, "kulkasnya"), 0.9, 1.6, 5.3, -0.28, 1.5, 4.01, 27, 0),
-    k(K(7, "dibuka"), 0.95, 1.62, 5.45, -0.2, 1.42, 4.0, 30, 0),
-    k(K(7, "tetangga"), 1.9, 1.5, 6.6, 0.2, 1.35, 4.3, 32, 0),
-    k(TOTAL, 1.95, 1.5, 6.7, 0.2, 1.35, 4.3, 32, 0),
+    k(LS[7] - 1, -0.9, 1.6, 6.2, -0.15, 1.45, 4.0, 30, 4),
+    k(K(7, "kulkasnya"), -1.25, 1.6, 5.55, -0.22, 1.5, 4.01, 27, 0),
+    k(K(7, "dibuka"), 1.1, 1.62, 6.1, 0.0, 1.42, 4.1, 32, 0),
+    k(K(7, "tetangga"), 2.4, 1.5, 7.2, 0.75, 1.25, 4.2, 36, 0),
+    k(TOTAL, 2.5, 1.5, 7.4, 0.75, 1.25, 4.2, 36, 0),
   ] },
 ];
 const camAt = (f: number) => {
@@ -211,7 +211,7 @@ const dimas = (f: number): Keadaan => {
     const z = lerp(3.75, 4.2, back);
     const hop = f >= SLAM && f < SLAM + 10 ? Math.sin(((f - SLAM) / 10) * Math.PI) * 0.22 : 0;
     const turn = smooth((f - SLAM - 6) / 14);
-    let rotY = lerp(0, 1.95, turn);
+    let rotY = lerp(0, 0.6, turn); // berbalik menghadap kamera (wajah terbaca)
     const tarik = f > 34 && f < K(0, "oleh") ? Math.abs(Math.sin((f - 34) * 0.35)) : 0;
     const lihatKulkas = smooth((f - K(0, "oleh") + 4) / 12);
     rotY = lerp(rotY, -0.55, lihatKulkas);
@@ -247,7 +247,7 @@ const dimas = (f: number): Keadaan => {
     // berhenti di teras kanan, basah kuyup, menunggu
     const t = smooth((f - LARI1) / 16);
     pos = [lerp(pc[0], DIMAS_AKHIR[0], t), lerp(0, DIMAS_AKHIR[1], t), lerp(pc[2], DIMAS_AKHIR[2], t)];
-    rotY = lerp(rotY, f >= LS[7] - 4 ? -2.25 : -0.5, t);
+    rotY = lerp(rotY, f >= LS[7] - 4 ? -0.3 : -0.65, t);
     walk = t < 1 ? walk : -1;
     run = 1 - t;
   }
@@ -481,7 +481,7 @@ const statusKulkas = (f: number) => {
 };
 
 /* ---------------------------------------------------------------- efek: air penyiram, percikan, not dangdut */
-const AIR = new THREE.MeshStandardMaterial({ color: "#bfe6ff", roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.8 });
+const AIR = new THREE.MeshStandardMaterial({ color: "#bfe6ff", roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.6 });
 const TETES = new THREE.SphereGeometry(1, 8, 6);
 /** pancaran air parabola dari nosel ke sasaran (sasaran bisa berputar) */
 const Pancaran: React.FC<{ f: number; dari: Vec3; ke: (f: number) => Vec3; n?: number; t0: number; t1: number; tinggi?: number }> = ({ f, dari, ke, n = 90, t0, t1, tinggi = 0.6 }) => {
@@ -499,7 +499,7 @@ const Pancaran: React.FC<{ f: number; dari: Vec3; ke: (f: number) => Vec3; n?: n
       const tt = age;
       const p: Vec3 = [lerp(dari[0], T[0], tt), lerp(dari[1] + 0.18, T[1], tt) + Math.sin(tt * Math.PI) * tinggi, lerp(dari[2], T[2], tt)];
       const jitter = (rnd(i * 3.7) - 0.5) * 0.08;
-      const r = aktif && born >= t0 ? 0.012 + rnd(i) * 0.014 : 0;
+      const r = aktif && born >= t0 ? 0.006 + rnd(i) * 0.007 : 0;
       m.compose(new THREE.Vector3(p[0] + jitter, p[1] + jitter * 0.5, p[2] - jitter), new THREE.Quaternion(), new THREE.Vector3(r, r * 1.8, r));
       im.setMatrixAt(i, m);
     }
@@ -519,7 +519,7 @@ const Percik: React.FC<{ f: number; t0: number; at: Vec3; n?: number; power?: nu
       const a = rnd(seed + i) * Math.PI * 2, el = 0.3 + rnd(seed + i * 2.7) * 1.0, v = power * (0.4 + rnd(seed + i * 4.1) * 0.8);
       const tt = Math.max(0, t - rnd(seed + i * 9.3) * 0.05);
       const y = at[1] + Math.sin(el) * v * tt - 4.9 * tt * tt;
-      const r = t < 0 || t > 1.2 || y < 0 ? 0 : 0.012 + rnd(seed + i * 6.6) * 0.02;
+      const r = t < 0 || t > 1.2 || y < 0 ? 0 : 0.007 + rnd(seed + i * 6.6) * 0.01;
       m.compose(new THREE.Vector3(at[0] + Math.cos(a) * Math.cos(el) * v * tt, y, at[2] + Math.sin(a) * Math.cos(el) * v * tt + 0.3 * tt), new THREE.Quaternion(), new THREE.Vector3(r, r * 1.4, r));
       im.setMatrixAt(i, m);
     }
