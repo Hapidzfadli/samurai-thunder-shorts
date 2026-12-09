@@ -33,7 +33,7 @@ const KOSONG = [{ x: S[0], z: S[2], r: 3.2 }, { x: S[0], z: S[2] - 4, r: 5.5 }, 
 
 /* ---------------------------------------------------------------- momen (frame = kata VO, 30 fps) */
 const M = {
-  kampung: 6, turun2: 112, dulu: 131,
+  kampung: 6, sumur0: 68, sebatang: 94, turun2: 112, dulu: 131, potongAwal: 108,
   kembali: 185, menyala1: 214,
   padamAturan: 245, ditutup: 276, tigaHari: 287,
   raka: 353, tertawa: 412, sumurKok: 449,
@@ -55,30 +55,24 @@ const M = {
   r2: 2556, r5: 2594, r7: 2685, kembaliMengecil: 2716,
   ternyata: 2755, sudahTurun: 2813, selesai: 2890,
 };
-const potongDi = (f: number) => f < 237 || (f >= M.m2 - 30 && f < M.karso + 40) || (f >= M.udara && f < M.ditarik + 22) || (f >= M.menurunkanRaka + 12 && f < M.ternyata + 60);
+const potongDi = (f: number) => (f >= M.potongAwal && f < 237) || (f >= M.m2 - 30 && f < M.karso + 40) || (f >= M.udara && f < M.ditarik + 22) || f >= M.menurunkanRaka + 12;
 
 /* ---------------------------------------------------------------- sprite: nama baru + pengganti sementara */
 const ADA = new Set(SEMUA_SPRITE);
 /** Pengganti sementara dari lembar yang sudah ada (Dimas → Raka, Pak RT → Karso) sampai lembar Gemini baru dipasang.
  *  string = lembar sejenis (frame sama); [lembar, frame per indeks 1..8] = pose pinjaman yang paling mirip. */
 const GANTI: Record<string, string | [string, number[]]> = {
-  raka_putar: "dimas_putar", raka_jalan: "dimas_jalan", raka_jalan_depan: "dimas_jalan_depan", raka_jalan_belakang: "dimas_jalan_belakang",
-  raka_tertawa: ["dimas_lompat", [3, 4, 3, 4, 3, 4, 3, 4]], // sorak tertawa
-  raka_buka_papan: ["dimas_lompat", [8, 1, 1, 1, 1, 1, 1, 1]], // jongkok mengangkat papan
-  raka_turun_tali: ["dimas_putar", [5, 5, 5, 5, 5, 5, 5, 5]], // tampak belakang menempel dinding
-  raka_lemas: ["dimas_tabrak", [5, 5, 6, 6, 5, 5, 6, 6]], // pusing berkunang-kunang
-  raka_ditarik: ["dimas_lompat", [6, 7, 6, 7, 6, 7, 6, 7]], // kaki menggantung
-  raka_batuk: ["dimas_lumpur", [7, 8, 7, 8, 7, 8, 7, 8]], // duduk lemas, baju kotor dasar sumur
-  raka_turunkan_lilin: "dimas_putar", raka_bingung: "dimas_putar",
-  karso_putar: "rt_putar", karso_jalan: "rt_jalan", karso_jalan_depan: "rt_lari_depan", karso_jalan_belakang: "rt_lari_belakang",
-  karso_turunkan_lilin: "rt_putar",
-  karso_tutup_papan: ["rt_terpeleset", [8, 8, 8, 8, 8, 8, 8, 1]], // berlutut menutup papan lalu berdiri
-  karso_tarik_tali: ["rt_marah", [3, 3, 3, 3, 3, 3, 3, 3]], // membungkuk menahan tali
-  karso_bicara: ["rt_umumkan", [5, 6, 7, 8, 5, 6, 7, 8]], // menunjuk & berkacak pinggang
-  karso_naik_tali: "rt_putar",
+  raka_turunkan_lilin: ["raka_putar", [3, 3, 3, 3, 3, 3, 3, 3]], // belum ada lembar: tampak samping
+  raka_bingung: ["raka_putar", [2, 2, 2, 2, 2, 2, 2, 2]],
 };
-/** pose pinjaman yang menghadap kiri (selebihnya menghadap kanan / depan) */
-const HADAP_KIRI = new Set(["dimas_lompat1", "dimas_lompat8", "rt_marah3"]);
+/** lembar bertali: geser x tali di gambar terhadap titik kaki (m) per frame & tinggi genggaman teratas (m) */
+const TALI_SPRITE: Record<string, { dx: number[]; atas: number }> = {
+  raka_turun_tali: { dx: [0.015, 0.071, 0.068, 0.042, 0.043, -0.083, -0.071, -0.086], atas: 1.48 },
+  raka_lemas: { dx: [0.005, 0.006, -0.001, -0.001, -0.013, 0.022, 0.028, -0.003], atas: 1.47 },
+  raka_ditarik: { dx: [-0.187, -0.149, -0.172, -0.203, -0.192, -0.182, -0.148, -0.114], atas: 1.29 },
+  karso_naik_tali: { dx: [-0.024, 0.155, 0.16, -0.088, 0.116, -0.098, -0.128, -0.09], atas: 1.5 },
+};
+const taliSprite = (n: string) => { const m = /^(.*?)(\d)$/.exec(n); const t = m ? TALI_SPRITE[m[1]] : undefined; return t && m ? { dx: t.dx[+m[2] - 1], atas: t.atas } : { dx: 0, atas: 1.45 }; };
 /** nama sprite frame ke-i (1..8); bila lembar baru belum ada, pakai pengganti */
 const sp = (awalan: string, i: number): NamaSprite => {
   const k = Math.max(1, Math.min(8, Math.round(i)));
@@ -113,7 +107,8 @@ const KE_KANAN = Math.PI / 2; // arah gerak +x (sprite samping menghadap kanan)
 const lilinY = (f: number): number | null => {
   if (f < M.raka) {
     // hook: lilin turun dari bibir ke −2,2 lalu naik kembali menyala; aturan: padam di bibir
-    if (f < 151) return lerp(-0.55, -2.25, smooth(f / 151));
+    if (f < 100) return TINGGI_BIBIR + 0.4 - smooth(f / 100) * 0.2;
+    if (f < 151) return lerp(TINGGI_BIBIR + 0.2, -2.25, smooth((f - 100) / 51));
     if (f < 228) return lerp(-2.25, TINGGI_BIBIR + 0.45, smooth((f - 151) / 74));
     return TINGGI_BIBIR + 0.45;
   }
@@ -161,6 +156,7 @@ const apiAt = (f: number): KeadaanApi => {
 
 /* ---------------------------------------------------------------- RAKA */
 const RAKA_TALI_X = 0.0;
+const TALI2_X = -0.42; // tali kedua (sumur.tsx)
 const kakiRaka = (f: number) => keyLerp([[M.rakaTurun, TINGGI_BIBIR - 0.2], [M.satuM, -1.0], [M.duaM, -2.0], [M.kepala + 10, -2.25], [M.dariAtas, -2.55], [M.ditarik, -2.6], [M.ditarik + 26, TINGGI_BIBIR + 0.1]], f);
 const rakaAt = (f: number): Tokoh => {
   if (f < M.raka) return null;
@@ -171,9 +167,10 @@ const rakaAt = (f: number): Tokoh => {
   if (f < M.membuka - 30) return { n: sp("raka_putar", 1), p: w(1.55, 0.02, -0.75) };
   if (f < M.membuka) { const j = jalan([[M.membuka - 30, 1.55, -0.75], [M.membuka - 4, 1.2, -0.25]], f); return { n: ulang("raka_jalan", f, 10), p: j.p, arah: -KE_KANAN }; }
   if (f < M.rakaTurun) return { n: sekali("raka_buka_papan", M.membuka, f, 6), p: w(1.2, 0.02, -0.25), arah: -KE_KANAN };
-  if (f < M.kepala) return { n: ulang("raka_turun_tali", f, 7), p: w(RAKA_TALI_X, kakiRaka(f), 0.02), bayangan: false };
-  if (f < M.ditarik) return { n: ulang("raka_lemas", f, 4), p: w(RAKA_TALI_X, kakiRaka(f), 0.02), bayangan: false, g: { goyang: 0.6 } };
-  if (f < M.ditarik + 26) return { n: ulang("raka_ditarik", f, 6), p: w(RAKA_TALI_X, kakiRaka(f), 0.02), bayangan: false };
+  if (f < M.ditarik + 26) {
+    const n = f < M.kepala ? ulang("raka_turun_tali", f, 7) : f < M.ditarik ? ulang("raka_lemas", f, 4) : ulang("raka_ditarik", f, 6);
+    return { n, p: w(RAKA_TALI_X - taliSprite(n).dx, kakiRaka(f), 0.02), bayangan: false, g: f >= M.kepala && f < M.ditarik ? { goyang: 0.4 } : undefined };
+  }
   if (f < M.tigaHariKemudian) return { n: ulang("raka_batuk", f, 8), p: w(1.35, 0.02, -0.7), arah: -KE_KANAN };
   if (f < M.ternyata + 20) return { n: ulang("raka_turunkan_lilin", f, 3, 1, 8), p: w(-0.95, 0.02, -0.15), arah: KE_KANAN };
   // ending: berdiri, menoleh ke sandal Pak Karso
@@ -183,17 +180,37 @@ const rakaAt = (f: number): Tokoh => {
 /* ---------------------------------------------------------------- PAK KARSO */
 const karsoAt = (f: number): Tokoh => {
   const di = w(KARSO_SUMUR[0], 0.02, KARSO_SUMUR[1]);
-  if (f < M.raka) return { n: f < 228 ? ulang("karso_turunkan_lilin", f, 4) : sp("karso_putar", 2), p: di, arah: KE_KANAN };
+  if (f < M.raka) return { n: f < 228 ? ulang("karso_turunkan_lilin", f, 4, 2, 8) : sp("karso_putar", 2), p: di, arah: KE_KANAN };
   if (f < M.pagi) return { n: sp("karso_putar", 2), p: di, g: { napas: 1 } };
-  if (f < M.karso + 30) return { n: ulang("karso_turunkan_lilin", f, f < M.m2 ? 4 : 2), p: di, arah: KE_KANAN };
+  if (f < M.karso + 30) return { n: ulang("karso_turunkan_lilin", f, f < M.m2 ? 4 : 2, 2, 8), p: di, arah: KE_KANAN };
   if (f < M.tapi) return { n: sekali("karso_tutup_papan", M.menutup - 6, f, 7), p: di, arah: KE_KANAN };
   if (f < M.sore) return { n: sp("karso_putar", 3), p: w(-1.6, 0.02, -0.6), g: { napas: 1 } };
   if (f < M.membuka) { const j = jalan([[M.sore, -1.6, -0.6], [M.pulang, -2.4, 1.2], [M.membuka, -5.2, 5.8]], f); return { n: ulang("karso_jalan_belakang", f, 8), p: j.p, g: { bob: 0.015 } }; }
   if (f < M.dariAtas - 30) return null;
-  if (f < M.ditarik) return { n: ulang("karso_turunkan_lilin", f, 3), p: di, arah: KE_KANAN };
+  if (f < M.ditarik) return { n: ulang("karso_turunkan_lilin", f, 3, 2, 8), p: di, arah: KE_KANAN };
   if (f < M.berkata) return { n: ulang("karso_tarik_tali", f, 10), p: w(-1.45, 0.02, -0.35), arah: KE_KANAN };
   if (f < M.tigaHariKemudian) return { n: ulang("karso_bicara", f, 5), p: w(-0.85, 0.02, -0.8), arah: KE_KANAN, g: { napas: 1 } };
-  return null; // tiga hari kemudian: Pak Karso tidak tampak (sudah turun lebih dulu)
+  if (f < M.ternyata) return null; // tiga hari kemudian: Pak Karso tidak tampak (tali kedua sudah terpasang)
+  // TERNYATA: Pak Karso sudah turun lebih dulu — ia memanjat naik di tali kedua
+  const n = ulang("karso_naik_tali", f, 5);
+  const kaki = keyLerp([[M.ternyata, -7.3], [M.selesai, -6.0], [T.total, -5.0]], f);
+  return { n, p: w(TALI2_X - taliSprite(n).dx, kaki, 0.1), bayangan: false };
+};
+
+/* ---------------------------------------------------------------- warga pembuka: kampung hidup (tampak depan setengah atas) */
+const wargaAt = (f: number): Tokoh[] => {
+  if (f >= M.potongAwal) return [];
+  const a = jalan([[0, 5.2, 2.8], [M.potongAwal, 2.0, 2.3]], f);
+  const b = jalan([[0, -6.0, 3.6], [M.potongAwal, -3.0, 2.9]], f);
+  const c = jalan([[0, 2.9, 9.0], [M.potongAwal, 2.7, 5.2]], f);
+  return [
+    { n: ulang("ijah_jalan", f, 9), p: a.p, arah: a.arah, g: { bob: 0.015 } },
+    { n: ulang("rt_jalan", f, 9), p: b.p, arah: b.arah, g: { bob: 0.015 } },
+    { n: ulang("dimas_jalan_depan", f, 10), p: c.p, g: { bob: 0.02 } },
+    { n: ulang("kambing_makan", f, 6), p: w(-3.8, 0.02, 1.4), arah: KE_KANAN },
+    { n: ulang("ayam_patuk", f, 8), p: w(2.1, 0.02, -1.5), arah: -KE_KANAN },
+    { n: ulang("ayam_patuk", f + 11, 8), p: w(2.7, 0.02, -1.1), arah: KE_KANAN },
+  ];
 };
 
 /* ---------------------------------------------------------------- warga (Bu Ijah) ikut tertawa kecil */
@@ -207,8 +224,10 @@ const ijahAt = (f: number): Tokoh => {
 type Shot = { from: number; keys: number[][] };
 const k = (f: number, ...v: number[]) => [f, ...v];
 const SHOTS: Shot[] = [
-  // 1 HOOK (potongan): lilin sudah turun di lubang, Pak Karso di bibir sumur, kampung di atas
-  { from: 0, keys: [k(0, 0.2, 0.35, -5.6, -0.45, -0.25, 0, 44, -6), k(70, 0.5, -0.7, -4.6, -0.1, -1.1, 0, 42, -3), k(151, 0.55, -1.65, -3.7, 0, -2.1, 0, 40, 0), k(200, 0.75, -0.4, -3.9, 0, -0.2, 0, 42, 2), k(236, 0.9, 1.15, -4.0, -0.2, 0.95, 0, 42, 0)] },
+  // 1 KAMPUNG: tampak depan setengah atas — warga beraktivitas, kamera terbang turun ke sumur & Pak Karso
+  { from: 0, keys: [k(0, 1.2, 8.5, -15.5, 0.2, 0.4, 3.5, 44, -5), k(M.sumur0, 0.9, 4.6, -9.6, 0, 0.6, 1.2, 43, -2), k(M.potongAwal - 1, 0.5, 1.75, -4.6, -0.2, 0.75, 0, 42, 0)] },
+  // 1b POTONGAN: lilin turun ke dalam lubang, lalu harus kembali menyala
+  { from: M.potongAwal, keys: [k(M.potongAwal, 0.5, 0.9, -4.3, 0, 0.1, 0, 42, 0), k(151, 0.55, -1.65, -3.7, 0, -2.1, 0, 40, 0), k(200, 0.75, -0.4, -3.9, 0, -0.2, 0, 42, 2), k(236, 0.9, 1.15, -4.0, -0.2, 0.95, 0, 42, 0)] },
   // 2 ATURAN: padam → papan dibanting → "DITUTUP 3 HARI"
   { from: 237, keys: [k(237, -1.4, 1.9, -3.4, 0, 0.95, 0, 42, -4), k(M.ditutup, -1.2, 2.3, -2.9, 0, 0.8, 0, 42, 0), k(M.tigaHari + 8, -0.6, 2.4, -2.2, 0.1, 0.8, 0.1, 40, 0), k(352, -0.55, 2.45, -2.15, 0.1, 0.8, 0.1, 40, 0)] },
   // 3 RAKA datang dari gang, tertawa; warga ikut
@@ -245,10 +264,10 @@ const SHOTS: Shot[] = [
   { from: M.tigaHariKemudian, keys: [k(M.tigaHariKemudian, 2.4, 1.9, -4.2, -0.5, 0.7, 0, 44, -4), k(M.menurunkanRaka, 1.3, 1.4, -3.7, -0.5, 0.75, 0, 42, 0), k(M.r2 - 21, 0.6, -0.3, -3.6, 0, -0.9, 0, 42, 0)] },
   // 19 HITUNG ULANG di potongan: 2 m, 5 m, 7 m mengecil — tali kedua menjulur ke gelap
   { from: M.r2 - 20, keys: [k(M.r2 - 20, 0.5, -0.9, -3.2, 0, -1.4, 0, 40, 0), k(M.r2, 0.45, -1.55, -2.9, 0, -2.0, 0, 40, 0), k(M.r5, 0.5, -4.55, -2.8, 0, -5.0, 0, 40, -3), k(M.r7, 0.35, -6.7, -2.3, -0.1, -7.0, 0, 36, 0), k(M.kembaliMengecil + 10, 0.3, -6.75, -2.0, -0.2, -7.05, 0, 34, 0), k(M.ternyata - 1, 0.3, -6.8, -2.0, -0.25, -7.1, 0, 34, 0)] },
-  // 20 TERNYATA: ikuti tali kedua ke dalam gelap, lalu ke atas: sandal Pak Karso di bibir sumur
-  { from: M.ternyata, keys: [k(M.ternyata, 0.2, -6.9, -2.4, -0.42, -7.3, 0.1, 36, 0), k(M.sudahTurun - 4, -0.1, AIR_Y + 0.9, -2.2, -0.38, AIR_Y + 0.2, 0.2, 34, 0), k(M.sudahTurun, -3.6, 1.4, -4.6, -1.0, 0.6, -0.5, 42, 0), k(M.selesai, -3.4, 1.8, -4.4, -0.8, 0.5, -0.4, 42, 0), k(T.total, -3.6, 2.8, -4.8, -0.5, -0.2, 0, 44, 0)] },
+  // 20 TERNYATA: ikuti tali kedua ke dalam gelap — Pak Karso memanjat naik; tarik mundur: Raka di atas, Karso di tali
+  { from: M.ternyata, keys: [k(M.ternyata, 0.2, -6.9, -2.4, -0.3, -7.0, 0.1, 36, 0), k(M.sudahTurun, -0.35, -6.1, -2.9, -0.42, -6.4, 0.1, 38, 0), k(M.selesai, -0.3, -4.6, -6.8, -0.35, -4.4, 0.1, 44, 0), k(T.total, -0.1, -2.7, -10.8, -0.25, -2.6, 0, 46, 0)] },
 ];
-const potongShot = (f: number) => potongDi(f) && !(f >= M.sudahTurun);
+const potongShot = potongDi;
 const shotOf = (f: number) => { let i = 0; SHOTS.forEach((s, j) => { if (f >= s.from) i = j; }); return i; };
 const camAt = (f: number) => {
   const s = SHOTS[shotOf(f)];
@@ -320,7 +339,7 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
   const yPeraga = keyLerp([[M.memadamkan - 30, -0.6], [M.api, -2.0], [M.ditarik, -2.0]], f);
   const apiPeraga: KeadaanApi = f < M.api + 2 ? { nyala: 1, miring: smooth((f - M.api + 12) / 12) * 0.3 } : { nyala: 0, asap: (f - M.api - 2) / 40 };
   const lilinBibir = f >= M.mati - 4 && f < M.tigaHariKemudian; // sisipan: lilin mati di bibir sumur
-  const tokoh: Tokoh[] = [raka, karso, ijah];
+  const tokoh: Tokoh[] = [raka, karso, ijah, ...wargaAt(f)];
   return (
     <>
       <Rig cam={cam} shake={shakeAt(f)} />
@@ -335,8 +354,9 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
 
       {/* ---- sumur */}
       <group position={S}>
-        <Sumur potong={potong} f={f} sandal={f >= M.tigaHariKemudian} taliKedua={f >= M.tigaHariKemudian} udeng={f >= M.tigaHariKemudian} tali={yl !== null ? { bawah: yl + 0.14, x: lilinX(f) } : null} />
+        <Sumur potong={potong} f={f} sandal={false} taliKedua={f >= M.tigaHariKemudian} udeng={false} tali={yl !== null ? { bawah: yl + 0.14, x: lilinX(f) } : null} />
         <Papan k={papanK} tulisan={tulisan} />
+        {f >= M.rakaTurun && f < M.ditarik + 26 && (() => { const atas = kakiRaka(f) + taliSprite(raka?.n ?? "").atas - 0.05, L = KATROL_Y - atas; return <mesh position={[RAKA_TALI_X, (KATROL_Y + atas) / 2, 0.02]}><cylinderGeometry args={[0.011, 0.011, L, 6]} /><meshStandardMaterial color="#b89a68" roughness={0.95} /></mesh>; })()}
         <Kodok p={[-0.22, AIR_Y + 0.12, 0.3]} rot={0.6} />
         {yl !== null && <Lilin p={[lilinX(f), yl, 0]} api={api} f={f} />}
         {f >= M.memadamkan - 30 && f < M.ditarik && <Lilin p={[-0.25, yPeraga, 0.2]} api={apiPeraga} f={f} tali={0.8 - yPeraga} />}
@@ -366,7 +386,7 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
       </group>
 
       {/* ---- tokoh */}
-      {tokoh.map((t, i) => t && <Sprite key={i} n={t.n} position={t.p} f={f} arah={t.arah} hadap={HADAP_KIRI.has(t.n) ? -1 : 1} gerak={t.g} bayangan={t.bayangan ?? true} />)}
+      {tokoh.map((t, i) => t && <Sprite key={i} n={t.n} position={t.p} f={f} arah={t.arah} hadap={1} gerak={t.g} bayangan={t.bayangan ?? true} />)}
 
       {/* ---- efek: asap lilin padam, debu papan dibanting, debu papan dibuka */}
       {f >= M.ditutup && f < M.ditutup + 70 && <Kepulan f={f} t0={M.ditutup + 6} t1={M.ditutup + 26} at={w(0, TINGGI_BIBIR + 0.1, 0)} warna="#d8c098" ukuran={0.7} naik={0.4} laju={10} opac={0.35} seed={3} />}
@@ -391,7 +411,7 @@ const AkhirKartu: React.FC<{ f: number }> = ({ f }) => {
   return <div style={{ position: "absolute", left: 0, right: 0, bottom: 190, textAlign: "center", fontFamily, fontSize: 40, color: "#fff", opacity: o, textShadow: "0 3px 10px rgba(0,0,0,0.6)" }}>Hati-hati gas CO₂ di sumur tua</div>;
 };
 
-const DIPAKAI = SEMUA_SPRITE.filter((n) => /^(raka_|karso_|dimas_(putar|jalan|jalan_depan|jalan_belakang|lompat|tabrak|lumpur)\d|rt_(putar|jalan|umumkan|lari_depan|lari_belakang|terpeleset|marah)\d|ijah_(putar|tertawa|jalan_belakang)\d)/.test(n));
+const DIPAKAI = SEMUA_SPRITE.filter((n) => /^(raka_|karso_|dimas_(putar|jalan|jalan_depan|jalan_belakang|lompat|tabrak|lumpur)\d|rt_(putar|jalan|umumkan|lari_depan|lari_belakang|terpeleset|marah)\d|ijah_(putar|tertawa|jalan|jalan_belakang)\d|kambing_makan\d|ayam_patuk\d|rt_jalan\d|dimas_jalan_depan\d)/.test(n));
 
 export const SumurLilin: React.FC<{ withAudio?: boolean }> = ({ withAudio = true }) => {
   const f = useCurrentFrame();
