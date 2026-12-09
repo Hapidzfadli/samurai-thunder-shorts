@@ -6,8 +6,8 @@ Repositori produksi video YouTube Shorts vertikal (`1080×1920`, `60 fps` untuk 
 
 | Video | Komposisi | Durasi | File Final | Lembar QA |
 |---|---|---:|---|---|
-| **KOTAK KOMPUTER ITU BERSIN** *(kirim paket diri sendiri)* | `KotakKomputer` | 52,0 dtk (`1.560f`) | [`exports/kotak-komputer-satu-shot-v6.mp4`](https://github.com/Hapidzfadli/samurai-thunder-shorts/releases/download/video-kotak-komputer-satu-shot-v6/kotak-komputer-satu-shot-v6.mp4) | [`exports/qa/kotak-komputer-v6-qa.jpg`](./exports/qa/kotak-komputer-v6-qa.jpg) |
-| **KABUR LEWAT LUBANG 15 CM** *(kabur dari penjara 34 detik)* | `LubangNasi` | 83,7 dtk (`2.510f`) | [`exports/lubang-nasi-15cm-34dtk-v5.mp4`](https://github.com/Hapidzfadli/samurai-thunder-shorts/releases/download/video-lubang-nasi-15cm-34dtk-v5/lubang-nasi-15cm-34dtk-v5.mp4) | [`exports/qa/lubang-nasi-v5-qa.jpg`](./exports/qa/lubang-nasi-v5-qa.jpg) |
+| **KOTAK KOMPUTER ITU BERSIN** *(kirim paket diri sendiri)* | `KotakKomputer` | 52,0 dtk (`1.560f`) | [`exports/kotak-komputer-satu-shot-v6.mp4`](https://github.com/Hapidzfadli/pzclip-video/blob/main/kotak-komputer-satu-shot-v6.mp4) | [`exports/qa/kotak-komputer-v6-qa.jpg`](./exports/qa/kotak-komputer-v6-qa.jpg) |
+| **KABUR LEWAT LUBANG 15 CM** *(kabur dari penjara 34 detik)* | `LubangNasi` | 83,7 dtk (`2.510f`) | [`exports/lubang-nasi-15cm-34dtk-v5.mp4`](https://github.com/Hapidzfadli/pzclip-video/blob/main/lubang-nasi-15cm-34dtk-v5.mp4) | [`exports/qa/lubang-nasi-v5-qa.jpg`](./exports/qa/lubang-nasi-v5-qa.jpg) |
 
 ---
 

@@ -48,7 +48,7 @@ npx remotion render src/index.ts <Komposisi> out/silent.mp4 \
 - **Hambatan di T4 = 2 vCPU, bukan GPU** (GPU ±20–30%). Encoder x264 bawaan Remotion memakan ±70% CPU dengan `--x264-preset=fast`. Pakai `--x264-preset=ultrafast --image-format=jpeg --jpeg-quality=85 --crf=21`, lalu encode ulang lokal `ffmpeg -c:v libx264 -preset medium -crf 23 -c:a copy -movflags +faststart` agar < 100 MB (Pawang Hujan 71 dtk: 107 MB → 47 MB).
 - **Jangan `| tail`** keluaran render di skrip latar: progres tertahan sampai selesai. Tulis langsung ke log.
 - Saat render jalan, `colab exec` bisa macet (kernel kehabisan CPU); pantau dengan `colab download /content/job.log`.
-- **Video final tidak di-commit**: unggah ke GitHub Release `video-<nama>` dan tambahkan barisnya di `exports/VIDEOS.md`.
+- **Video final tidak di-commit di repo ini**: push ke repo privat `Hapidzfadli/pzclip-video` (satu video per push, < 100 MB; GitHub Release dan konektor Drive tidak bisa dipakai dari sesi cloud) dan tambahkan barisnya di `exports/VIDEOS.md`.
 
 ### Keamanan Sesi Colab
 - Jalankan proses render panjang dengan `nohup bash render.sh > render.log 2>&1 </dev/null &` agar langsung melepaskan kernel Jupyter; pantau progres lewat `colab download` (HTTPS) daripada menahan loop di `colab exec`.

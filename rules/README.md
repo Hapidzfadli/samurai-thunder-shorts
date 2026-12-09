@@ -4,7 +4,7 @@
 >
 > Acuan lama (Kereta Pasir, Kotak Komputer, Sawah Tikus, Hacker Gagal) kini **arsip teknik**. Kodenya boleh dipakai ulang, tetapi gayanya tidak lagi menjadi patokan. Bila aturan lama bertentangan dengan dokumen ini atau `gaya-sinematik.md`, yang berlaku adalah aturan acuan tank.
 
-**Acuan implementasi (kode):** klip uji "Keset" [`src/videos/uji-acuan/`](../src/videos/uji-acuan/) → [`uji-gaya-acuan-30fps.mp4`](https://github.com/Hapidzfadli/samurai-thunder-shorts/releases/download/video-uji-gaya-acuan-30fps/uji-gaya-acuan-30fps.mp4) (detail alam, linimasa ikut narasi, subtitle dari kata; lihat `gaya-sinematik.md` §9).
+**Acuan implementasi (kode):** klip uji "Keset" [`src/videos/uji-acuan/`](../src/videos/uji-acuan/) → [`uji-gaya-acuan-30fps.mp4`](https://github.com/Hapidzfadli/pzclip-video/blob/main/uji-gaya-acuan-30fps.mp4) (detail alam, linimasa ikut narasi, subtitle dari kata; lihat `gaya-sinematik.md` §9).
 
 > **Pembaruan 9 Des 2026 — cerita & narasi:** durasi, tempo, jeda, intonasi, struktur cerita, hook kalimat, dan narator kini mengikuti [`standar-cerita.md`](./standar-cerita.md) (3 audio acuan pengguna), **menggantikan** angka tank (≤ 50 dtk, 170–180 kata/menit, "Pria ini …", alur 4 bagian). Aturan visual tank tetap.
 

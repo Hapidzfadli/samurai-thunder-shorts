@@ -80,7 +80,7 @@ Hasil pengamatan close-up frame acuan dan cara membuatnya di pipeline kita (Blen
 **Kemungkinan alat acuan**: hasil GI, motion blur, dan bayangannya khas render path-tracing/real-time GI (Blender Cycles/EEVEE atau Unreal Engine 5). Kita mendekatinya dengan bake Blender + Three.js; bila ingin setara penuh, render set di Blender Cycles Colab T4 (lebih lambat, lihat `rules/render-colab.md`).
 
 ## 9. Acuan implementasi: klip uji "Keset" (8 Des 2026, disetujui user)
-Contoh kerja yang lolos standar ini: **[`src/videos/uji-acuan/`](../src/videos/uji-acuan/)** → [`uji-gaya-acuan-30fps.mp4`](https://github.com/Hapidzfadli/samurai-thunder-shorts/releases/download/video-uji-gaya-acuan-30fps/uji-gaya-acuan-30fps.mp4) (komposisi `UjiAcuan`). Video baru menyalin pola dan modulnya, bukan mulai dari nol.
+Contoh kerja yang lolos standar ini: **[`src/videos/uji-acuan/`](../src/videos/uji-acuan/)** → [`uji-gaya-acuan-30fps.mp4`](https://github.com/Hapidzfadli/pzclip-video/blob/main/uji-gaya-acuan-30fps.mp4) (komposisi `UjiAcuan`). Video baru menyalin pola dan modulnya, bukan mulai dari nol.
 
 **Detail alam wajib** (modul [`alam.tsx`](../src/videos/uji-acuan/alam.tsx), semua deterministik per frame):
 - **Air**: permukaan `Water` (three/examples) berpantulan nyata + normal map riak bergerak (`time = detik × 0,45`), **keruh**: transparan (`alpha` ±0,4) di atas dasar lumpur cokelat; riak melingkar berulang di sekitar benda yang terendam (`Riak`); genangan kecil mengilap di tanah (`Genangan`).
