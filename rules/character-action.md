@@ -22,6 +22,12 @@ dari lembar pemeran Dimas Genteng (`LembarDimasGenteng` → `exports/qa/dimas-ge
   diam kaku: selalu ada kedip, napas/goyang kecil, mulut ikut narasi saat bicara (§2b berlaku).
 - **Wajib lembar pemeran** (komposisi `Lembar<Video>` seperti `src/videos/dimas-genteng/lembar.tsx`) untuk disetujui
   pengguna sebelum adegan dibangun.
+- **Gerakan = fungsi kode** di [`src/videos/uji-acuan/gerakan2d.tsx`](../src/videos/uji-acuan/gerakan2d.tsx): tiap gerakan
+  (`JALAN`, `LARI`, `LAMBAI`, `TUNJUK`, `KAGET`, `LOMPAT`, `MENCUCI`, …) memberi tambahan data tokoh per fase `t` (pose
+  lengan/siku/kaki lewat `s.pose`, ekspresi, mulut, aksesori, `angkat` untuk lompatan). Di adegan:
+  `<Kapsul s={{ ...TOKOH, ...gerakDi(MENCUCI, f, f0) }} />`. Gerakan baru dibuat **seperlunya** dari Daftar Gerakan
+  papan cerita (rules/README.md Alur Produksi langkah 2) dan wajib tampil di **Lembar Gerakan** (`<LembarGerakan>`,
+  satu baris per gerakan, 6 frame contoh) untuk disetujui bersama lembar pemeran.
 - **Kamera**: tokoh utama utuh di bingkai setiap detik, tinggi ±35–60% layar, jarak ≥ 2,5 m (fov 40–46), tidak tertutup
   tiang/dinding; QA wajib lembar **1 frame per detik** dari MP4 sebelum dikirim.
 - **Suara hewan**: rekaman asli berlisensi bebas (domain publik/CC0), mis. `public/sfx/kambing_embik1-4.wav`.
