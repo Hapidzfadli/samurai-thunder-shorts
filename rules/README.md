@@ -34,7 +34,7 @@ Format: `1080×1920`, **`30 fps`**, Bahasa Indonesia, maksimal **50 dtk** (targe
 | **Suara & audio** | [`audio-voice.md`](./audio-voice.md) | VoxCPM2, tempo cepat, musik terus + SFX padat, `-14 LUFS` |
 | **Narasi** | [`narasi-gimana-kalo.md`](./narasi-gimana-kalo.md) | Gaya kalimat alternatif "Gimana kalo…" |
 | **Aset** | [`asset-blendkit.md`](./asset-blendkit.md), [`dunia-toon-kit.md`](./dunia-toon-kit.md) | Blendkit trending, kit CC0, skala nyata |
-| **QA & render** | [`render-colab.md`](./render-colab.md) | Lembar kontak, Colab T4, spesifikasi akhir |
+| **QA & render** | [`render-colab.md`](./render-colab.md) | Lembar kontak, Colab L4, spesifikasi akhir |
 
 ---
 
@@ -55,8 +55,8 @@ Format: `1080×1920`, **`30 fps`**, Bahasa Indonesia, maksimal **50 dtk** (targe
 1. **Riset & konsep**: verifikasi fakta, peta dunia satu kesatuan (lokasi bersambung), daftar shot fly-through per klausa, daftar gag diegetik, daftar benturan/efek fisik.
 2. **Persetujuan awal satu paket**: cerita, tokoh, dunia, shot, efek.
 3. **Bangun dunia & pratinjau**: aset Blender ber-bevel + bake cahaya untuk set statis → `.glb`; susun adegan 30 fps; lembar kontak `Pratinjau<X>` 18 frame + pengukuran gerak kamera; perbaiki sampai lolos 12 syarat.
-4. **Suara & audio** (Colab T4): `VOX_DEVICE=cuda VOX_FPS=30 python3 scripts/audio/voice_vox.py`, Whisper ≥ 0,95, mix musik terus + SFX padat, `-14 LUFS`.
-5. **Render final Colab T4**: `bash scripts/render/colab_setup_gpu.sh`, `--gl=angle-egl --concurrency=$(nproc) --crf=19`, QA dari MP4 final (`ffprobe`, `ebur128`, lembar kontak, optical flow).
+4. **Suara & audio** (Colab L4): `VOX_DEVICE=cuda VOX_FPS=30 python3 scripts/audio/voice_vox.py`, Whisper ≥ 0,95, mix musik terus + SFX padat, `-14 LUFS`.
+5. **Render final Colab L4**: `bash scripts/render/colab_setup_gpu.sh`, `--gl=angle-egl --concurrency=$(nproc) --crf=19`, QA dari MP4 final (`ffprobe`, `ebur128`, lembar kontak, optical flow).
 6. **Hentikan runtime & push**: `colab usage` = `0.00/jam`, commit, kirim link + rekomendasi judul.
 
 ## Aturan Retensi YouTube Shorts

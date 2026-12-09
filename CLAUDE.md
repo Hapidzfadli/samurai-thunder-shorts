@@ -1,7 +1,7 @@
 # Panduan Produksi YouTube Shorts — PZClip
 
 Bahasa komunikasi: **Bahasa Indonesia**. Format standar semua video baru: **`1080×1920`, `30 fps`, maksimal 50 detik (target 30–45)**, **Gaya Utama "Tank Doormat"**: satu dunia 3D yang dijelajahi kamera terbang, cahaya golden hour bergaya GI, aset stylized ber-bevel bertekstur lukis, tokoh 2.5D kapsul bergaris tinta dengan wajah 2D, narasi cepat, musik terus + SFX padat.
-Acuan emas: video tank Churchill ARK "the doormat" (1,2 jt tayangan), diukur frame demi frame di **[`rules/gaya-sinematik.md`](./rules/gaya-sinematik.md)**. Acuan implementasi kode: klip uji **[`src/videos/uji-acuan/`](./src/videos/uji-acuan/)** → `exports/uji-gaya-acuan-30fps.mp4` (alam lengkap, narasi `dodi`, linimasa sinkron kata; `rules/gaya-sinematik.md` §9). Suara & render selalu di Colab T4 (`rules/render-colab.md` §1b). Video lama (Kereta Pasir, Kotak Komputer, Sawah Tikus, Hacker Gagal, dll.) = arsip teknik, tidak diubah.
+Acuan emas: video tank Churchill ARK "the doormat" (1,2 jt tayangan), diukur frame demi frame di **[`rules/gaya-sinematik.md`](./rules/gaya-sinematik.md)**. Acuan implementasi kode: klip uji **[`src/videos/uji-acuan/`](./src/videos/uji-acuan/)** → `exports/uji-gaya-acuan-30fps.mp4` (alam lengkap, narasi `dodi`, linimasa sinkron kata; `rules/gaya-sinematik.md` §9). Suara & render selalu di Colab L4 (`rules/render-colab.md` §1b). Video lama (Kereta Pasir, Kotak Komputer, Sawah Tikus, Hacker Gagal, dll.) = arsip teknik, tidak diubah.
 
 > **Satuan waktu = detik.** Semua batas di `rules/` ditulis dalam detik, angka frame dalam kurung dihitung pada `30 fps` (video baru sejak 8 Des 2026; video 60 fps sebelumnya tidak diubah). Di kode pakai `sec()`, `t30()`, `mouthFreq()` dari `src/engine/fps.ts`.
 
@@ -16,7 +16,7 @@ Seluruh aturan produksi disusun modular di folder **`rules/`**:
 - [`rules/dunia-toon-kit.md`](./rules/dunia-toon-kit.md) — **Gaya dunia toon tanpa garis + kit CC0 (Quaternius)** untuk cerita fiksi/alam: alur kerja bertahap, skala nyata, kamera zoom makhluk kecil, bug yang pernah terjadi. Acuan teknik (bukan hook): **[`src/videos/sawah-tikus/`](./src/videos/sawah-tikus/)** → [`exports/sawah-tikus-60fps-v1.mp4`](./exports/sawah-tikus-60fps-v1.mp4).
 - [`rules/narasi-gimana-kalo.md`](./rules/narasi-gimana-kalo.md) — **Gaya narasi "Gimana kalo…"** — acuan video berikutnya: "HowCome" (hanya gaya; eksperimen pikiran berantai, orang kedua, kalimat 6–7 kata, ±150 kata/mnt) + **voiceover halus** (`vo_halus.py`, emosi `halus`), tanpa meniru suara orang tertentu.
 - [`rules/asset-blendkit.md`](./rules/asset-blendkit.md) — **Standar aset Blendkit (BlenderKit) trending**: mobil, bangunan, rel, alam, tekstur PBR & langit; pipeline `scripts/kit/blendkit_standar.py` + Blender (`standarkan_aset.py`), skala nyata, anggaran segitiga/tekstur, API key di luar repo.
-- [`rules/render-colab.md`](./rules/render-colab.md) — QA lembar kontak still & MP4 (`30 fps`), aktivasi GPU NVIDIA Colab T4 (`scripts/render/colab_setup_gpu.sh`), & optimasi render.
+- [`rules/render-colab.md`](./rules/render-colab.md) — QA lembar kontak still & MP4 (`30 fps`), aktivasi GPU NVIDIA Colab L4 (`scripts/render/colab_setup_gpu.sh`), & optimasi render.
 
 ## Peta Cepat Kode
 
@@ -43,4 +43,4 @@ Seluruh aturan produksi disusun modular di folder **`rules/`**:
 6. **Efek fisik**: air/lumpur/debu/puing dengan antisipasi → lontar → pantul → diam, tepat di frame benturan bersama guncangan & SFX.
 7. **Subtitle & teks**: pop 1–3 kata di ±70% tinggi layar, aksen kuning memudar; minimal satu gag teks diegetik; watermark kecil kiri atas.
 8. **Audio**: musik terus + ducking ringan, SFX ±1/dtk, whoosh kamera, VoxCPM2 Whisper ≥ 0,95, `-14 LUFS`.
-9. **Durasi & QA**: ≤ 50 dtk (target 30–45), lembar kontak + optical flow, render Colab T4 (`colab_setup_gpu.sh`, `--gl=angle-egl`), MP4 `1080×1920` `30 fps` `< 100 MB`, `colab stop`.
+9. **Durasi & QA**: ≤ 50 dtk (target 30–45), lembar kontak + optical flow, render Colab L4 (`colab_setup_gpu.sh`, `--gl=angle-egl`), MP4 `1080×1920` `30 fps` `< 100 MB`, `colab stop`.

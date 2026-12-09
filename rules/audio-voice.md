@@ -20,7 +20,7 @@ Cadangan bila butuh suara tambahan yang kontras:
 - **Satuan = Kalimat Utuh**: jangan memecah satu kalimat menjadi potongan pendek lalu disambung (terdengar patah-patah). Beri jeda pecahan hanya untuk efek komedi yang disengaja.
 - **Mode Referensi + Tag Gaya**: gunakan emosi `narasi`, `santai`, `tegang`, `tegas`, `bisik` (di kolom 1 baris naskah). Jangan menggunakan mode `prompt_text` karena tag gaya ikut terbaca.
 - **Kualitas final**: `steps` bawaan **20** (uji buta 6 Des 2026: pilihan user = VoxCPM2 gaya `tegang`, `steps=20`; Chatterbox-Indonesian & `narasi` kalah). Gunakan `steps=10` hanya untuk draf cepat.
-- **Verifikasi Whisper**: tiap kalimat di-generate beberapa take (standar 4 take di GPU T4); `faster-whisper` memilih take dengan skor kecocokan tertinggi dan menyimpan timestamp per kata ke `src/videos/<slug>/data/voice.json` dengan default **`FPS = 30`** (`VOX_FPS=30`; video 60 fps lama memakai `VOX_FPS=60`).
+- **Verifikasi Whisper**: tiap kalimat di-generate beberapa take (standar 4 take di GPU L4); `faster-whisper` memilih take dengan skor kecocokan tertinggi dan menyimpan timestamp per kata ke `src/videos/<slug>/data/voice.json` dengan default **`FPS = 30`** (`VOX_FPS=30`; video 60 fps lama memakai `VOX_FPS=60`).
 - **Cache Klip**: potongan per kalimat disimpan di `out/voice/<slug>/<scene>_<idx>.wav`. Jika menambah kalimat di tengah, perhatikan indeks cache agar tidak tertimpa.
 
 ## 2b. Narasi ↔ Adegan ↔ Subtitle (pola klip uji, 8 Des 2026)
