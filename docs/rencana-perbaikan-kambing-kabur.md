@@ -1,6 +1,6 @@
 # Rencana Perbaikan — "Kambing Pak RT Kabur"
 
-Versi saat ini: `exports/kambing-kabur-30fps.mp4` (44 dtk), lembar cek per detik `exports/qa/kambing-kabur-qa.jpg`.
+Versi saat ini: [`kambing-kabur-30fps.mp4`](https://github.com/Hapidzfadli/samurai-thunder-shorts/releases/download/video-kambing-kabur-30fps/kambing-kabur-30fps.mp4) (44 dtk), lembar cek per detik `exports/qa/kambing-kabur-qa.jpg`.
 
 ## A. Bingkai kamera yang masih kurang (dari cek per detik)
 

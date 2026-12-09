@@ -31,3 +31,8 @@ voices/yt_*.wav
 voices/id_prompts/pribadi_*
 out/voice/pribadi_*
 public/audio/*_master.mp3
+
+# Video final tidak di-commit: unggah ke GitHub Releases (exports/VIDEOS.md)
+*.mp4
+*.mov
+*.webm

@@ -43,6 +43,13 @@ npx remotion render src/index.ts <Komposisi> out/silent.mp4 \
 - **Shadow Map**: maksimal `2048×2048`.
 - **N8AO**: selalu `halfRes = true`.
 
+### Paket & Kecepatan Render (dicatat 9 Des 2026, video Pawang Hujan)
+- **Paket**: `bash scripts/render/paket_colab.sh public/audio/<slug>_master.mp3` → `out/paket/part_*` (≤ 30 MB per potong; `colab upload` menolak ±100 MB dengan `400 Bad Request`). Di Colab: `cat /content/part_* > /content/pkg.tgz && tar xizf …` (`-i` wajib, paket = dua arsip disambung).
+- **Hambatan di T4 = 2 vCPU, bukan GPU** (GPU ±20–30%). Encoder x264 bawaan Remotion memakan ±70% CPU dengan `--x264-preset=fast`. Pakai `--x264-preset=ultrafast --image-format=jpeg --jpeg-quality=85 --crf=21`, lalu encode ulang lokal `ffmpeg -c:v libx264 -preset medium -crf 23 -c:a copy -movflags +faststart` agar < 100 MB (Pawang Hujan 71 dtk: 107 MB → 47 MB).
+- **Jangan `| tail`** keluaran render di skrip latar: progres tertahan sampai selesai. Tulis langsung ke log.
+- Saat render jalan, `colab exec` bisa macet (kernel kehabisan CPU); pantau dengan `colab download /content/job.log`.
+- **Video final tidak di-commit**: unggah ke GitHub Release `video-<nama>` dan tambahkan barisnya di `exports/VIDEOS.md`.
+
 ### Keamanan Sesi Colab
 - Jalankan proses render panjang dengan `nohup bash render.sh > render.log 2>&1 </dev/null &` agar langsung melepaskan kernel Jupyter; pantau progres lewat `colab download` (HTTPS) daripada menahan loop di `colab exec`.
 - **Jangan** jalankan `pkill -f chrome` atau `pkill -f run.sh` di Colab (dapat mematikan runtime).
