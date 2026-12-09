@@ -20,6 +20,7 @@ from scipy import ndimage as nd
 ap = argparse.ArgumentParser()
 ap.add_argument("lembar"); ap.add_argument("nama"); ap.add_argument("n", nargs="?", type=int, default=8)
 ap.add_argument("--keluar", default="out/sprite/bersih")
+ap.add_argument("--tanpa-buang-bayangan", action="store_true", help="lewati buang elips abu (kumis/gigi putih ikut terhapus)")
 a = ap.parse_args()
 os.makedirs(a.keluar, exist_ok=True)
 
@@ -37,7 +38,7 @@ abu = (rgb.max(-1) > 165) & (rgb.max(-1) - rgb.min(-1) < 24) & m
 la, _ = nd.label(abu)
 for i, o in enumerate(nd.find_objects(la)):
     h, w = o[0].stop - o[0].start, o[1].stop - o[1].start
-    if w > 60 and h < w * 0.45:
+    if w > 60 and h < w * 0.45 and not a.tanpa_buang_bayangan:
         A[..., 3][o][la[o] == i + 1] = 0
 m = A[..., 3] > 100
 lab, n = nd.label(m); ob = nd.find_objects(lab); sz = nd.sum(m, lab, range(1, n + 1))
