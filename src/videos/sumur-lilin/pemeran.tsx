@@ -16,27 +16,27 @@ import type { Warga } from "./kartu";
 
 const KULIT = "#e3ab7c", KULIT_TUA = "#c98d5e";
 export const RAKA: Warga = {
-  body: "#d9a22a", hat: "rambut", hatColor: "#1d1511", gayaRambut: "spike", expr: "datar", scale: 1.04,
+  body: "#d9a22a", hat: "rambut", hatColor: "#1d1511", gayaRambut: "spike", expr: "datar", scale: 0.95,
   outfit: { style: "kaos", accent: "#cf9524", gloves: KULIT, tangan: "polos", shoes: "#2f2f33" },
   handuk: "#f6f2e8", tambalan: "#a8741c", celana: { warna: "#5f6d36", model: "gulung" }, alas: "sandal", kulit: KULIT,
 };
 export const KARSO: Warga = {
-  body: "#5d6f86", hat: "none", expr: "datar", scale: 0.97, kumis: true, kumisAbu: true, uban: true, keriput: true, udeng: "#6e3c1c", gulungTali: true,
+  body: "#5d6f86", hat: "none", expr: "datar", scale: 0.89, kumis: true, kumisAbu: true, uban: true, keriput: true, udeng: "#6e3c1c", gulungTali: true,
   outfit: { style: "kemeja", shirt: "#ece6d6", gloves: KULIT_TUA, tangan: "polos", shoes: "#5a3c22" },
   celana: { warna: "#26231f", model: "komprang" }, alas: "sandal", kulit: KULIT_TUA,
 };
 export const IJAH: Warga = {
-  body: "#ea6a8c", hat: "sanggul", expr: "datar", rol: true, scale: 0.95,
+  body: "#ea6a8c", hat: "sanggul", expr: "datar", rol: true, scale: 0.87,
   outfit: { style: "daster", accent: "#ffe27a", shirt: "#ffffff", rok: "#ea6a8c", shoes: "#c84a3a", gloves: "#ecbc94", tangan: "polos" },
   alas: "sandal", kulit: "#ecbc94",
 };
 export const RT: Warga = {
-  body: "#9a4a22", hat: "peci", expr: "datar", kumis: true,
+  body: "#9a4a22", hat: "peci", expr: "datar", kumis: true, scale: 0.91,
   outfit: { style: "batik", accent: "#f0b040", shirt: "#f6dca0", sarung: "#2f7a62", shoes: "#5a3a22", gloves: "#d8a070", tangan: "polos", buncit: true },
   alas: "sandal", kulit: "#d8a070",
 };
 export const PEMUDA: Warga = {
-  body: "#4f87b8", hat: "none", caping: true, expr: "senang", scale: 0.96,
+  body: "#4f87b8", hat: "none", caping: true, expr: "senang", scale: 0.88,
   outfit: { style: "kaos", accent: "#3d6f9c", gloves: "#d89a66", tangan: "polos" },
   celana: { warna: "#2f3138", model: "pendek" }, alas: "nyeker", kulit: "#d89a66",
 };

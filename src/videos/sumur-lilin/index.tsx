@@ -21,7 +21,7 @@ import { Kepulan } from "../dimas-genteng/efek";
 import { SEMUA_SPRITE, Sprite, useMuatSprite, type Gerak, type NamaSprite } from "../dimas-genteng/sprite";
 import { KartuHewan } from "../uji-acuan/hewan2d";
 import { Kapsul } from "./kartu";
-import { TANGAN_TALI, kartuDari } from "./pemeran";
+import { RAKA, TANGAN_TALI, kartuDari } from "./pemeran";
 import { AIR_Y, DALAM, KATROL_Y, Kodok, LapisanCO2, Lilin, Papan, Sumur, TINGGI_BIBIR, type KeadaanApi } from "./sumur";
 import TIMING from "./data/timing.json";
 
@@ -361,7 +361,7 @@ const Adegan: React.FC<{ f: number; kode?: boolean }> = ({ f, kode = false }) =>
       <group position={S}>
         <Sumur potong={potong} f={f} sandal={false} taliKedua={f >= M.tigaHariKemudian} udeng={false} tali={yl !== null ? { bawah: yl + 0.14, x: lilinX(f) } : null} />
         <Papan k={papanK} tulisan={tulisan} />
-        {f >= M.rakaTurun && f < M.ditarik + 26 && (() => { const atas = kakiRaka(f) + (kode ? TANGAN_TALI * 1.04 : taliSprite(raka?.n ?? "").atas - 0.05), L = KATROL_Y - atas; return <mesh position={[RAKA_TALI_X, (KATROL_Y + atas) / 2, 0.02]}><cylinderGeometry args={[0.011, 0.011, L, 6]} /><meshStandardMaterial color="#b89a68" roughness={0.95} /></mesh>; })()}
+        {f >= M.rakaTurun && f < M.ditarik + 26 && (() => { const atas = kakiRaka(f) + (kode ? TANGAN_TALI * (RAKA.scale ?? 1) : taliSprite(raka?.n ?? "").atas - 0.05), L = KATROL_Y - atas; return <mesh position={[RAKA_TALI_X, (KATROL_Y + atas) / 2, 0.02]}><cylinderGeometry args={[0.011, 0.011, L, 6]} /><meshStandardMaterial color="#b89a68" roughness={0.95} /></mesh>; })()}
         <Kodok p={[-0.22, AIR_Y + 0.12, 0.3]} rot={0.6} />
         {yl !== null && <Lilin p={[lilinX(f), yl, 0]} api={api} f={f} />}
         {f >= M.memadamkan - 30 && f < M.ditarik && <Lilin p={[-0.25, yPeraga, 0.2]} api={apiPeraga} f={f} tali={0.8 - yPeraga} />}
