@@ -20,8 +20,9 @@ import { Kampung } from "../dimas-genteng/dunia";
 import { Kepulan } from "../dimas-genteng/efek";
 import { SEMUA_SPRITE, Sprite, useMuatSprite, type Gerak, type NamaSprite } from "../dimas-genteng/sprite";
 import { KartuHewan } from "../uji-acuan/hewan2d";
-import { Kapsul } from "./kartu";
-import { RAKA, TANGAN_TALI, kartuDari } from "./pemeran";
+import { RetroCard } from "../../characters/CharacterCard";
+import { retroJoints, type RetroParams } from "../../characters/drawRetro";
+import { retroDari } from "./pemeran";
 import { AIR_Y, DALAM, KATROL_Y, Kodok, LapisanCO2, Lilin, Papan, Sumur, TINGGI_BIBIR, type KeadaanApi } from "./sumur";
 import TIMING from "./data/timing.json";
 
@@ -161,6 +162,13 @@ const apiAt = (f: number): KeadaanApi => {
 
 /* ---------------------------------------------------------------- RAKA */
 const RAKA_TALI_X = 0.0;
+/** tinggi genggaman tangan di atas telapak (m) untuk kartu Retro yang menggantung di tali */
+const tanganTali = (h: { p: RetroParams; h: number } | { hewan: unknown } | null) => {
+  if (!h || !("p" in h)) return 1.6;
+  const j = retroJoints(h.p);
+  const y = Math.min(j.hand[0][1], j.hand[1][1]);
+  return h.h * (0.975 - y / 1000);
+};
 const TALI2_X = -0.42; // tali kedua (sumur.tsx)
 const kakiRaka = (f: number) => keyLerp([[M.rakaTurun, TINGGI_BIBIR - 0.2], [M.satuM, -1.0], [M.duaM, -2.0], [M.kepala + 10, -2.25], [M.dariAtas, -2.55], [M.ditarik, -2.6], [M.ditarik + 26, TINGGI_BIBIR + 0.1]], f);
 const rakaAt = (f: number): Tokoh => {
@@ -345,6 +353,10 @@ const Adegan: React.FC<{ f: number; kode?: boolean }> = ({ f, kode = false }) =>
   const apiPeraga: KeadaanApi = f < M.api + 2 ? { nyala: 1, miring: smooth((f - M.api + 12) / 12) * 0.3 } : { nyala: 0, asap: (f - M.api - 2) / 40 };
   const lilinBibir = f >= M.mati - 4 && f < M.tigaHariKemudian; // sisipan: lilin mati di bibir sumur
   const tokoh: Tokoh[] = [raka, karso, ijah, ...wargaAt(f)];
+  // versi kode: pemeran gaya Retro (4 tampak) — sisi cahaya matahari relatif terhadap layar
+  const sisiCahaya = (p: Vec3): 1 | -1 => { const k = Math.atan2(cam.pos[0] - p[0], cam.pos[2] - p[2]); return SUN_DIR[0] * Math.cos(k) - SUN_DIR[2] * Math.sin(k) >= 0 ? 1 : -1; };
+  const kartuOf = (t: Tokoh) => (t && kode ? retroDari(t.n, f, t.aj ?? t.arah, Math.atan2(cam.pos[0] - t.p[0], cam.pos[2] - t.p[2]), sisiCahaya(t.p), t.n.startsWith("karso_bicara")) : null);
+  const rakaKartu = kartuOf(raka);
   return (
     <>
       <Rig cam={cam} shake={shakeAt(f)} />
@@ -361,7 +373,7 @@ const Adegan: React.FC<{ f: number; kode?: boolean }> = ({ f, kode = false }) =>
       <group position={S}>
         <Sumur potong={potong} f={f} sandal={false} taliKedua={f >= M.tigaHariKemudian} udeng={false} tali={yl !== null ? { bawah: yl + 0.14, x: lilinX(f) } : null} />
         <Papan k={papanK} tulisan={tulisan} />
-        {f >= M.rakaTurun && f < M.ditarik + 26 && (() => { const atas = kakiRaka(f) + (kode ? TANGAN_TALI * (RAKA.scale ?? 1) : taliSprite(raka?.n ?? "").atas - 0.05), L = KATROL_Y - atas; return <mesh position={[RAKA_TALI_X, (KATROL_Y + atas) / 2, 0.02]}><cylinderGeometry args={[0.011, 0.011, L, 6]} /><meshStandardMaterial color="#b89a68" roughness={0.95} /></mesh>; })()}
+        {f >= M.rakaTurun && f < M.ditarik + 26 && (() => { const atas = kakiRaka(f) + (kode ? tanganTali(rakaKartu) : taliSprite(raka?.n ?? "").atas - 0.05), L = KATROL_Y - atas; return <mesh position={[RAKA_TALI_X, (KATROL_Y + atas) / 2, 0.02]}><cylinderGeometry args={[0.011, 0.011, L, 6]} /><meshStandardMaterial color="#b89a68" roughness={0.95} /></mesh>; })()}
         <Kodok p={[-0.22, AIR_Y + 0.12, 0.3]} rot={0.6} />
         {yl !== null && <Lilin p={[lilinX(f), yl, 0]} api={api} f={f} />}
         {f >= M.memadamkan - 30 && f < M.ditarik && <Lilin p={[-0.25, yPeraga, 0.2]} api={apiPeraga} f={f} tali={0.8 - yPeraga} />}
@@ -395,13 +407,16 @@ const Adegan: React.FC<{ f: number; kode?: boolean }> = ({ f, kode = false }) =>
       {!kode && tokoh.map((t, i) => t && <Sprite key={i} n={t.n} position={t.p} f={f} arah={t.arah} hadap={1} gerak={t.g} bayangan={t.bayangan ?? true} />)}
       {kode && tokoh.map((t, i) => {
         if (!t) return null;
-        const h = kartuDari(t.n, f, t.aj ?? t.arah, t.n.startsWith("karso_bicara"));
+        const h = t === raka ? rakaKartu : kartuOf(t);
         if (!h) return null;
         const keKam = Math.atan2(cam.pos[0] - t.p[0], cam.pos[2] - t.p[2]);
-        if ("h" in h) return <KartuHewan key={i} h={h.h} position={t.p} rotY={h.rotY ?? keKam} />;
+        if ("hewan" in h) return <KartuHewan key={i} h={h.hewan} position={t.p} rotY={h.rotY ?? keKam} />;
         // menggantung di tali: kartu tepat di depan tali (tali lewat di antara kedua genggaman)
-        const p: Vec3 = h.tali ? [w(t.n.startsWith("karso") ? TALI2_X : RAKA_TALI_X, 0, 0)[0], t.p[1], t.p[2] - 0.05] : t.p;
-        return <Kapsul key={i} s={h.s} position={p} rotY={h.rotY ?? keKam} bayangan={!h.tali && (t.bayangan ?? true)} />;
+        const p: Vec3 = h.tali ? [w(h.siapa === "karso" ? TALI2_X : RAKA_TALI_X, 0, 0)[0], t.p[1], t.p[2] - 0.05] : t.p;
+        const dalam = p[1] < S[1] - 0.3; // di dalam lubang sumur: cahaya dingin redup
+        const sore = f >= M.sore && f < M.tigaHariKemudian;
+        const card = dalam ? { tint: "#d8dcea", shade: "#5a5a7a", rim: "#ffd8a0" } : sore ? { tint: "#ffe2c4", shade: "#8a6a8e", rim: "#ffb070" } : { tint: "#fff4e4", shade: "#b8a6c4", rim: "#ffd49a" };
+        return <RetroCard key={i} p={h.p} position={p} height={h.h} card={{ ...card, faceCam: true, realShadow: !h.tali, contactShadow: !h.tali && (t.bayangan ?? true), lightSide: h.p.light ?? 1 }} />;
       })}
 
       {/* ---- efek: asap lilin padam, debu papan dibanting, debu papan dibuka */}
