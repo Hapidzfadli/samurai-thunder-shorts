@@ -14,6 +14,7 @@ blender/tex_*/
 # Klip suara mentah sementara & bobot model TTS berukuran besar
 public/audio/*_voice.wav
 public/audio/*_voice.mp3
+public/audio/*_elevenlabs.mp3
 voices/*.onnx
 voices/*.bin
 voices/yt_*.wav
@@ -29,3 +30,9 @@ voices/yt_*.wav
 # Suara pribadi user (klon, repo publik): jangan di-commit
 voices/id_prompts/pribadi_*
 out/voice/pribadi_*
+public/audio/*_master.mp3
+
+# Video final tidak di-commit: unggah ke GitHub Releases (exports/VIDEOS.md)
+*.mp4
+*.mov
+*.webm
