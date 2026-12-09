@@ -28,6 +28,7 @@ import torch
 
 ROOT = Path(__file__).resolve().parents[2]
 FPS = int(os.environ.get("VOX_FPS", "30"))
+STEPS = int(os.environ.get("VOX_STEPS", "20"))
 WORK = ROOT / "out" / "voice"
 WORK.mkdir(parents=True, exist_ok=True)
 CAST = json.loads((ROOT / "voices" / "pengisi_suara.json").read_text())
@@ -40,11 +41,14 @@ STYLE = {
     "bisik": "whispering, sly, quiet",
     "halus": "soft-spoken, calm, gentle, smooth, warm intimate storyteller, relaxed pace, soft consonants",
 }
-_NUM = r"\b(se|satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|sepuluh|sebelas|belas|puluh|ratus|ribu|juta|nol)\b"
+_NUM = r"\b(?:ke)?(se|satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|sepuluh|sebelas|seratus|seribu|setengah|koma|belas|puluh|ratus|ribu|juta|nol)\b"
 
 
 def letters(x: str) -> str:
-    return re.sub(r"[^a-z]", "", re.sub(_NUM, " ", x.lower()))
+    s = re.sub(r"\bdr\.?\b", "dokter", x.lower())
+    s = re.sub(r"\bkm\b", "kilometer", s)
+    s = re.sub(r"\bke[\s-]*\d+\b", " ", s)
+    return re.sub(r"[^a-z]", "", re.sub(_NUM, " ", s))
 
 
 class Voice:
@@ -52,7 +56,7 @@ class Voice:
         from voxcpm import VoxCPM
         from faster_whisper import WhisperModel
 
-        torch.set_num_threads(4)
+        torch.set_num_threads(min(4, os.cpu_count() or 2))
         self.cast = {}
         for k, v in CAST["voices"].items():
             if not (ROOT / v["file"]).exists():  # suara pribadi tidak ada di repo publik: lewati bila berkasnya tak ada
@@ -65,7 +69,17 @@ class Voice:
         dev = os.environ.get("VOX_DEVICE", "cpu")  # Colab GPU: VOX_DEVICE=cuda
         self.tts = VoxCPM.from_pretrained("openbmb/VoxCPM2", load_denoiser=False, optimize=False, device=dev)
         self.sr = self.tts.tts_model.sample_rate
-        self.asr = WhisperModel("small", device="cpu", compute_type="int8")
+        asr_dev = os.environ.get("VOX_ASR_DEVICE", "cuda" if dev == "cuda" else "cpu")
+        asr_ct = os.environ.get("VOX_ASR_COMPUTE", "float16" if asr_dev == "cuda" else "int8")
+        try:
+            self.asr = WhisperModel("small", device=asr_dev, compute_type=asr_ct)
+            if asr_dev == "cuda":
+                list(self.asr.transcribe(np.zeros(4000, np.float32), language="id", beam_size=1)[0])
+        except Exception as exc:
+            print(f"[ASR] Fallback ke CPU int8 ({asr_dev}/{asr_ct} gagal: {exc})", flush=True)
+            asr_dev, asr_ct = "cpu", "int8"
+            self.asr = WhisperModel("small", device="cpu", compute_type="int8")
+        print(f"[ASR] Whisper small aktif ({asr_dev}/{asr_ct})", flush=True)
         self.use_style_tags = use_style_tags
 
     def hear(self, y: np.ndarray, sr: int):
@@ -76,7 +90,7 @@ class Voice:
         words = [(w.word.strip(), float(w.start), float(w.end)) for s in segs for w in s.words]
         return " ".join(w[0] for w in words), words
 
-    def line(self, text: str, style: str = "narasi", n: int = 3, steps: int = 20, voice: str = DEFAULT_VOICE):
+    def line(self, text: str, style: str = "narasi", n: int = 3, steps: int = STEPS, voice: str = DEFAULT_VOICE):
         tag = STYLE.get(style, style)
         full = (f"({tag})" if (tag and self.use_style_tags) else "") + text
         if voice in self.cast:
@@ -93,7 +107,7 @@ class Voice:
             print(f"    take {i + 1}/{n}: {score:.2f} <- {heard}", flush=True)
             if best is None or score > best[0]:
                 best = (score, y, words)
-            if score > 0.97:
+            if score >= 0.96:
                 break
         return best
 
@@ -122,7 +136,7 @@ def build(script_path: Path, name: str):
                 score = difflib.SequenceMatcher(None, letters(text), letters(heard)).ratio()
                 print(f"    (cache) {score:.2f} <- {heard}", flush=True)
             else:
-                score, y, words = v.line(text, style, n=sc.get("takes", 3), voice=voice)
+                score, y, words = v.line(text, style, n=sc.get("takes", 3), steps=sc.get("steps", STEPS), voice=voice)
             y = y.copy()
             y[:fade] *= np.linspace(0, 1, fade)
             y[-fade:] *= np.linspace(1, 0, fade)

@@ -109,7 +109,11 @@ def _loopify(x: np.ndarray, fade: float = 0.25) -> np.ndarray:
 def kit(name: str, **override) -> np.ndarray:
     """Array mono float32 ber-peak 0.9 (SR 44100). Parameter bisa ditimpa, mis. kit('hujan', dur=8)."""
     if name not in _R:
-        raise KeyError(f"SFX '{name}' tidak ada. Pilihan: {', '.join(_R)}")
+        # kit B (efek gaya main: desir_cepat, debam, hud_hitung, ...) — dipakai skrip video dari branch main
+        import sfx_kit_b
+        if name in sfx_kit_b.REGISTRY:
+            return sfx_kit_b.kit(name, **override)
+        raise KeyError(f"SFX '{name}' tidak ada. Pilihan: {', '.join(_R)} + {', '.join(sfx_kit_b.REGISTRY)}")
     fn, kw, _, loop, _ = _R[name]
     y = np.asarray(fn(**{**kw, **override}), dtype=np.float32)
     if y.ndim == 2:

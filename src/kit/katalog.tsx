@@ -7,7 +7,8 @@ import React, { useMemo } from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import * as THREE from "three";
-import { Kit3DProvider, KitActor, KitProp, useKit, CinePost } from "../engine";
+import { Kit3DProvider, KitActor, KitProp, CinePost } from "../engine";
+import { useKit } from "../engine/kit3d";
 import type { Vec3 } from "../engine";
 
 export type Cell = { name: string; label?: string; clip?: string };
