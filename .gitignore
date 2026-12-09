@@ -14,6 +14,7 @@ blender/tex_*/
 # Klip suara mentah sementara & bobot model TTS berukuran besar
 public/audio/*_voice.wav
 public/audio/*_voice.mp3
+public/audio/*_elevenlabs.mp3
 voices/*.onnx
 voices/*.bin
 voices/yt_*.wav
