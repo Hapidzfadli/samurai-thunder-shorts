@@ -253,7 +253,7 @@ const Adegan: React.FC<{ f: number; fv: number; hide?: string }> = ({ f, fv, hid
       <Denyut f={f} t0={M.denyut1} dur={DUR_DENYUT} pts={JALUR1} warna="#5affb0" />
       {f >= M.lompat - 2 && f < M.lompat + 70 && (
         <>
-          <Percik f={f} t0={M.lompat} at={[POS.kubangan[0] + 0.2, 0.06, POS.kubangan[2]]} n={140} power={4.5} seed={21} warna="#6a4a2a" />
+          <Percik f={f} t0={M.lompat} at={[POS.kubangan[0] + 0.2, 0.06, POS.kubangan[2]]} n={45} power={3.2} seed={21} warna="#6a4a2a" dur={1.0} />
           <Kepulan f={f} t0={M.lompat} t1={M.lompat + 6} at={[POS.kubangan[0], 0.2, POS.kubangan[2]]} warna="#8a6a4a" ukuran={1.1} naik={0.4} laju={14} opac={0.5} seed={3} />
         </>
       )}
