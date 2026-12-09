@@ -113,12 +113,25 @@ M = dict(splash0=20, peluit=166, tunjuk=200, lariKb=236, lompatPagar=384, tabrak
          rtLari=834, pleset=880, rtNyemplung=898, kotakJatuh=915, ember=976, pulang=1013, makan=1182)
 
 
+_EMBIK = []
+for _k in range(1, 5):  # rekaman embik kambing asli (Wikimedia Commons "Herd of goats bleating", domain publik)
+    _sr, _y = wavfile.read(os.path.join(ROOT, f"public/sfx/kambing_embik{_k}.wav"))
+    _y = _y.astype(np.float32) / 32768
+    if _sr != E.SR:
+        _y = np.interp(np.linspace(0, len(_y) - 1, int(len(_y) * E.SR / _sr)), np.arange(len(_y)), _y).astype(np.float32)
+    _EMBIK.append(_y)
+
+
 def mbek(dur=0.7, f0=520.0):
-    t = np.arange(int(E.SR * dur)) / E.SR
-    f = f0 * (1 + 0.06 * np.sin(2 * np.pi * 9 * t)) * (1 - 0.15 * t / dur)
-    ph = 2 * np.pi * np.cumsum(f) / E.SR
-    y = (2 * ((ph / (2 * np.pi)) % 1) - 1) * np.minimum(1, t / 0.04) * np.minimum(1, (dur - t) / 0.15)
-    return E.bp(y.astype(np.float32), 400, 2600) * 0.8
+    """embik kambing asli: pilih rekaman menurut f0 (variasi), potong sesuai durasi + geser nada sedikit"""
+    y = _EMBIK[int(f0) % len(_EMBIK)]
+    rate = 0.9 + (f0 % 100) / 500  # ±10% nada
+    y = np.interp(np.arange(0, len(y) - 1, rate), np.arange(len(y)), y).astype(np.float32)
+    n = min(len(y), int(E.SR * max(dur, 0.6)))
+    out = y[:n].copy()
+    fo = int(0.08 * E.SR)
+    out[-fo:] *= np.linspace(1, 0, fo)
+    return out * 0.9
 
 
 def peluit(dur=0.6, f0=2900.0):

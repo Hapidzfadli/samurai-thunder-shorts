@@ -50,12 +50,22 @@ const PAPAN: Vec3 = [-13.6, 1.45, -6.3];
 const lerpV = (a: Vec3, b: Vec3, t: number): Vec3 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 /** lintasan berkunci [frame, x, z]: posisi linear + arah gerak (rad, konvensi Sprite.arah) */
 const lintas = (keys: [number, number, number][], f: number): { p: Vec3; arah: number; gerak: boolean } => {
+  // lintasan melengkung: Catmull-Rom melalui titik kunci, arah hadap = turunan kurva (tikungan membulat)
+  const n = keys.length;
+  const P = (i: number) => keys[Math.max(0, Math.min(n - 1, i))];
   if (f <= keys[0][0]) { const [, x, z] = keys[0]; const [, x1, z1] = keys[1]; return { p: [x, 0.06, z], arah: Math.atan2(x1 - x, z1 - z), gerak: false }; }
-  for (let i = 1; i < keys.length; i++) {
-    const [f0, x0, z0] = keys[i - 1], [f1, x1, z1] = keys[i];
-    if (f <= f1) { const k = (f - f0) / Math.max(1, f1 - f0); return { p: [x0 + (x1 - x0) * k, 0.06, z0 + (z1 - z0) * k], arah: Math.atan2(x1 - x0, z1 - z0), gerak: x1 !== x0 || z1 !== z0 }; }
+  for (let i = 1; i < n; i++) {
+    const [f0] = P(i - 1), [f1] = P(i);
+    if (f <= f1) {
+      const t = (f - f0) / Math.max(1, f1 - f0);
+      const a = P(i - 2), b = P(i - 1), c = P(i), d = P(i + 1);
+      const cr = (k: 1 | 2) => 0.5 * (2 * b[k] + (-a[k] + c[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (-a[k] + 3 * b[k] - 3 * c[k] + d[k]) * t * t * t);
+      const dr = (k: 1 | 2) => 0.5 * ((-a[k] + c[k]) + 2 * (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t + 3 * (-a[k] + 3 * b[k] - 3 * c[k] + d[k]) * t * t);
+      const dx = dr(1), dz = dr(2);
+      return { p: [cr(1), 0.06, cr(2)], arah: Math.abs(dx) + Math.abs(dz) > 1e-6 ? Math.atan2(dx, dz) : Math.atan2(c[1] - b[1], c[2] - b[2]), gerak: true };
+    }
   }
-  const n = keys.length; const [, x, z] = keys[n - 1]; const [, xa, za] = keys[n - 2];
+  const [, x, z] = keys[n - 1]; const [, xa, za] = keys[n - 2];
   return { p: [x, 0.06, z], arah: Math.atan2(x - xa, z - za), gerak: false };
 };
 /** urutan sekali main: frame a..b pada fps tertentu lalu tahan */
@@ -63,7 +73,8 @@ const sekali = (awalan: string, f0: number, f: number, fps: number, a = 1, b = 8
 const ulangDari = (awalan: string, f: number, fps: number, a: number, b: number) => `${awalan}${a + (Math.floor((f / 30) * fps) % (b - a + 1))}` as NamaSprite;
 const busur = (k: number, h: number) => Math.sin(Math.max(0, Math.min(1, k)) * Math.PI) * h;
 
-type Tokoh = { n: NamaSprite; p: Vec3; arah?: number; g?: Gerak; bayangan?: boolean } | null;
+type Siklus = { k: "dimas" | "rt" | "ijah" | "kambing"; g: "jalan" | "lari"; fps: number };
+type Tokoh = { n: NamaSprite; p: Vec3; arah?: number; g?: Gerak; bayangan?: boolean; cyc?: Siklus } | null;
 
 /* ---------------------------------------------------------------- DIMAS */
 const lompatDimas = (f: number): { p: Vec3; n: NamaSprite } => {
@@ -83,16 +94,16 @@ const dimasAt = (f: number): Tokoh => {
     if (f < M.mendarat0 + 4) return { n: "dimas_nyelam8", p: MENDARAT, arah: kubArah };
     return { n: sekali("dimas_lumpur", 40, f, 3, 1, 4), p: MENDARAT, arah: kubArah };
   }
-  if (f < 252) { const l = lintas([[153, 11.4, -0.8], [252, 15.5, -2.6]], f); return { n: siklus("dimas_jalan", f, 10), p: l.p, arah: l.arah, g: { bob: 0.02 } }; }
+  if (f < 252) { const l = lintas([[153, 11.4, -0.8], [252, 15.5, -2.6]], f); return { n: siklus("dimas_jalan", f, 10), p: l.p, arah: l.arah, g: { bob: 0.02 }, cyc: { k: "dimas", g: "jalan", fps: 10 } }; }
   if (f < 280) return { n: ulangDari("dimas_ekspresi", f, 5, 3, 4), p: [15.5, 0.06, -2.6] };
   if (f < L.kejar) return { n: ulangDari("dimas_ekspresi", f, 4, 5, 6), p: [15.5, 0.06, -2.6], arah: Math.PI / 2 };
-  if (f < 434) { const l = lintas([[318, 15.0, -1.6], [322, 13.6, -0.6], [428, -7.6, 1.2], [441, -8.95, 5.0]], f); return { n: siklus("dimas_lari", f, 16), p: l.p, arah: l.arah }; }
+  if (f < 434) { const l = lintas([[318, 15.0, -1.6], [322, 13.6, -0.6], [428, -7.6, 1.2], [441, -8.95, 5.0]], f); return { n: siklus("dimas_lari", f, 16), p: l.p, arah: l.arah, cyc: { k: "dimas", g: "lari", fps: 16 } }; }
   if (f < 460) { const l = lintas([[434, -8.3, 4.1], [441, -8.95, 5.0], [456, -8.6, 4.55]], f); return { n: sekali("dimas_tabrak", 434, f, 12), p: l.p, arah: Math.atan2(-1.35, 2.0) }; }
   if (f < 598) return { n: "dimas_tabrak8", p: [-8.6, 0.06, 4.55], arah: Math.atan2(-1.35, 2.0), bayangan: false };
-  if (f < M.dimasMasuk) { const l = lintas([[598, -8.6, 4.55], [M.dimasMasuk, PINTU_AYAM[0], PINTU_AYAM[2] + 0.15]], f); return { n: siklus("dimas_lari", f, 16), p: l.p, arah: l.arah }; }
+  if (f < M.dimasMasuk) { const l = lintas([[598, -8.6, 4.55], [M.dimasMasuk, PINTU_AYAM[0], PINTU_AYAM[2] + 0.15]], f); return { n: siklus("dimas_lari", f, 16), p: l.p, arah: l.arah, cyc: { k: "dimas", g: "lari", fps: 16 } }; }
   if (f < M.keluar) return null; // di dalam kandang ayam
   if (f < 668) return { n: sekali("dimas_bulu", M.keluar, f, 9), p: [-10.6, 0.06, 4.45] };
-  if (f < 736) { const l = lintas([[668, -10.6, 4.45], [690, -9.5, 2.9], [712, -11.0, -0.6], [736, -13.2, -1.0]], f); return { n: siklus("dimas_lari", f, 16), p: l.p, arah: l.arah }; }
+  if (f < 736) { const l = lintas([[668, -10.6, 4.45], [690, -9.5, 2.9], [712, -11.0, -0.6], [736, -13.2, -1.0]], f); return { n: siklus("dimas_lari", f, 16), p: l.p, arah: l.arah, cyc: { k: "dimas", g: "lari", fps: 16 } }; }
   if (f < M.mendarat) { const j = lompatDimas(f); return { n: j.n, p: j.p, arah: kubArah, bayangan: true, g: { bayangan: true } }; }
   if (f < 834) return { n: "dimas_lumpur1", p: MENDARAT, arah: kubArah };
   if (f < L.ember) return { n: sekali("dimas_lumpur", 840, f, 2.2, 2, 5), p: MENDARAT, arah: kubArah };
@@ -107,11 +118,11 @@ const kambingAt = (f: number): Tokoh => {
     return { n: f > 55 && f < 75 ? "kambing_pulang2" : "kambing_pulang1", p: [-11.7, 0.06, -5.5], arah: -Math.PI / 2, g: { napas: 1.5 } };
   }
   if (f < 232) return null;
-  if (f < M.lompatPagar) { const l = lintas([[232, 27, 0.9], [275, 8, 1.0], [M.lompatPagar, -4.4, 2.1]], f); return { n: siklus("kambing_lari", f, 16), p: l.p, arah: l.arah }; }
+  if (f < M.lompatPagar) { const l = lintas([[232, 27, 0.9], [275, 8, 1.0], [M.lompatPagar, -4.4, 2.1]], f); return { n: siklus("kambing_lari", f, 16), p: l.p, arah: l.arah, cyc: { k: "kambing", g: "lari", fps: 16 } }; }
   if (f < 400) { const k = (f - M.lompatPagar) / 16; const p = lerpV([-4.4, 0.06, 2.1], [-5.2, 0.06, 4.3], k); p[1] += busur(k, 1.25); return { n: (k < 0.3 ? "kambing_lumpur3" : k < 0.7 ? "kambing_lumpur4" : "kambing_lumpur5") as NamaSprite, p, arah: Math.atan2(-0.8, 2.2) }; }
-  if (f < M.kbMasuk) { const l = lintas([[400, -5.2, 4.3], [440, -6.6, 6.4], [560, -9.6, 6.7], [M.kbMasuk, PINTU_AYAM[0], PINTU_AYAM[2]]], f); return { n: f < 440 || f > 560 ? siklus("kambing_lari", f, 14) : siklus("kambing_jalan", f, 8), p: l.p, arah: l.arah }; }
+  if (f < M.kbMasuk) { const l = lintas([[400, -5.2, 4.3], [440, -6.6, 6.4], [560, -9.6, 6.7], [M.kbMasuk, PINTU_AYAM[0], PINTU_AYAM[2]]], f); return { n: f < 440 || f > 560 ? siklus("kambing_lari", f, 14) : siklus("kambing_jalan", f, 8), p: l.p, arah: l.arah, cyc: f < 440 || f > 560 ? { k: "kambing", g: "lari", fps: 14 } : undefined }; }
   if (f < M.kbKeluar) return null; // di dalam kandang ayam
-  if (f < 702) { const l = lintas([[M.kbKeluar, PINTU_AYAM[0], PINTU_AYAM[2]], [650, -9.5, 2.9], [672, -10.6, -0.8], [688, -13.2, -2.6], [702, -12.9, -5.1]], f); return { n: siklus("kambing_lari", f, 16), p: l.p, arah: l.arah }; }
+  if (f < 702) { const l = lintas([[M.kbKeluar, PINTU_AYAM[0], PINTU_AYAM[2]], [650, -9.5, 2.9], [672, -10.6, -0.8], [688, -13.2, -2.6], [702, -12.9, -5.1]], f); return { n: siklus("kambing_lari", f, 16), p: l.p, arah: l.arah, cyc: { k: "kambing", g: "lari", fps: 16 } }; }
   if (f < M.geser) return { n: f > 686 && f < 700 ? "kambing_lumpur1" : f > 770 ? "kambing_pulang1" : siklus("kambing_jalan", f, 3, 2), p: [-12.9, 0.06, -5.1], arah: Math.PI / 2, g: { napas: 1.4 } };
   if (f < 806) { const k = (f - M.geser) / 14; const p = lerpV([-12.9, 0.06, -5.1], [-11.7, 0.06, -5.5], k); p[1] += busur(k, 0.45); return { n: (k < 0.5 ? "kambing_lumpur4" : "kambing_lumpur5") as NamaSprite, p, arah: Math.PI / 2 }; }
   if (f < M.pulang) return { n: f > 1000 && f < 1010 ? "kambing_pulang2" : "kambing_pulang1", p: [-11.7, 0.06, -5.5], arah: f > 990 ? Math.PI / 2 + 0.6 : -Math.PI / 2, g: { napas: 1.5 } };
@@ -131,7 +142,7 @@ const rtAt = (f: number): Tokoh => {
     return { n: ulangDari("rt_umumkan", f, 3, 7, 8), p, arah: -Math.PI / 2 };
   }
   if (f < L.rt) return null;
-  if (f < M.pleset) { const l = lintas([[L.rt, -5.6, -0.9], [868, -12.4, -1.5], [M.pleset, -12.9, -2.9]], f); return { n: siklus("rt_lari", f, 14), p: l.p, arah: l.arah }; }
+  if (f < M.pleset) { const l = lintas([[L.rt, -5.6, -0.9], [868, -12.4, -1.5], [M.pleset, -12.9, -2.9]], f); return { n: siklus("rt_lari", f, 14), p: l.p, arah: l.arah, cyc: { k: "rt", g: "lari", fps: 14 } }; }
   if (f < M.rtNyemplung) { const k = (f - M.pleset) / (M.rtNyemplung - M.pleset); const p = lerpV([-12.9, 0.06, -2.9], RT_LUMPUR, k); p[1] += busur(k, 0.5); return { n: sekali("rt_terpeleset", M.pleset, f, 14, 2, 5), p, arah: Math.PI }; }
   if (f < 905) return { n: "rt_terpeleset6", p: RT_LUMPUR, arah: Math.PI };
   if (f < 1100) return { n: sekali("rt_lumpur", 905, f, 2.4, 1, 6), p: RT_LUMPUR };
@@ -142,11 +153,11 @@ const rtAt = (f: number): Tokoh => {
 const IJAH_GAP: Vec3 = [-13.7, 0.06, -3.2];
 const ijahAt = (f: number): Tokoh => {
   if (f >= 500 && f < L.ayam + 40) {
-    if (f < M.ijahKaget) { const l = lintas([[500, -6.2, 5.0], [M.ijahKaget, -7.2, 4.1]], f); return { n: siklus("ijah_jalan", f, 9), p: l.p, arah: l.arah }; }
+    if (f < M.ijahKaget) { const l = lintas([[500, -6.2, 5.0], [M.ijahKaget, -7.2, 4.1]], f); return { n: siklus("ijah_jalan", f, 9), p: l.p, arah: l.arah, cyc: { k: "ijah", g: "jalan", fps: 9 } }; }
     return { n: f < M.ijahKaget + 6 ? "ijah_kaget3" : ulangDari("ijah_kaget", f, 5, 5, 6), p: [-7.2, 0.06, 4.1] };
   }
   if (f < L.ember) return null;
-  if (f < M.ember) { const l = lintas([[L.ember, -9.0, -1.4], [966, -12.9, -2.4], [M.ember, IJAH_GAP[0], IJAH_GAP[2]]], f); return { n: siklus("ijah_jalan", f, 10), p: l.p, arah: l.arah }; }
+  if (f < M.ember) { const l = lintas([[L.ember, -10.0, -1.2], [966, -12.9, -2.4], [M.ember, IJAH_GAP[0], IJAH_GAP[2]]], f); return { n: siklus("ijah_jalan", f, 10), p: l.p, arah: l.arah, cyc: { k: "ijah", g: "jalan", fps: 10 } }; }
   if (f < L.akhir) return { n: ulangDari("ijah_ember", f, f < 1060 ? 10 : 5, 1, 8), p: IJAH_GAP, arah: -Math.PI / 2 };
   return { n: siklus("ijah_tertawa", f - L.akhir, 7), p: IJAH_GAP, arah: -Math.PI / 2 };
 };
@@ -182,7 +193,7 @@ const SHOTS: Shot[] = [
   // A hook: rendah dari sisi kubangan -> lumpur muncrat -> crane & terbang ke pos ronda
   { from: 0, keys: [[0, -15.2, 1.25, -6.2, -13.1, 0.85, -2.9, 44, -8], [24, -15.2, 1.2, -6.2, -12.7, 0.45, -4.9, 50, -2], [80, -15.2, 1.25, -6.2, -12.5, 0.45, -5.0, 52, 0], [112, -14.4, 2.6, -6.0, -12.5, 0.4, -4.9, 50, 0], [152, 3, 5.5, -1.2, 15.5, 1.6, -3.5, 42, 10]] },
   // B pos ronda: Dimas jalan, Pak RT meniup peluit, kambing melesat, nasi kotak
-  { from: 153, keys: [[153, 9.0, 2.6, 1.6, 12.4, 1.1, -1.2, 44, 4], [188, 11.8, 1.6, 2.4, 13.1, 1.0, -1.5, 40, 0], [218, 15.0, 1.6, 0.6, 17.6, 1.0, -3.6, 42, 0], [248, 14.6, 1.6, 2.6, 17.0, 0.8, -0.8, 46, -4], [285, 15.8, 1.4, 0.4, 16.6, 0.9, -3.0, 40, 0], [317, 15.7, 1.4, 0.6, 16.6, 0.85, -3.0, 38, 0]] },
+  { from: 153, keys: [[153, 9.0, 2.6, 1.6, 12.4, 1.1, -1.2, 44, 4], [188, 11.8, 1.6, 2.4, 13.1, 1.0, -1.5, 40, 0], [218, 15.0, 1.6, 0.6, 17.6, 1.0, -3.6, 42, 0], [248, 14.6, 1.6, 2.6, 17.0, 0.8, -0.8, 46, -4], [285, 15.0, 1.5, 0.9, 16.2, 0.95, -2.9, 42, 0], [317, 15.0, 1.5, 1.0, 16.2, 0.9, -2.9, 40, 0]] },
   // C kejar-kejaran: kamera ikut di sisi gang
   { from: 318, kejar: true },
   // D jemuran: tabrak tiang, cucian menimbun, Bu Ijah kaget
@@ -194,7 +205,8 @@ const SHOTS: Shot[] = [
   // G Pak RT lari, kepleset, nyemplung; nasi kotak terlempar ke kandang
   { from: 834, keys: [[834, -15.2, 1.5, -5.5, -11.6, 1.0, -1.4, 40, 0], [880, -15.2, 1.3, -5.5, -12.9, 0.8, -3.0, 40, 0], [905, -15.2, 1.5, -5.6, -12.9, 0.6, -4.1, 46, 0], [943, -15.3, 1.6, -5.7, -12.9, 0.6, -4.0, 46, 0]] },
   // H Bu Ijah menggoyang ember -> kambing pulang sendiri
-  { from: 944, keys: [[944, -10.4, 1.7, -5.6, -10.6, 1.1, -1.6, 44, 0], [972, -10.8, 1.6, -5.9, -12.8, 1.0, -2.9, 42, 0], [990, -10.9, 1.6, -6.0, -13.0, 0.9, -3.6, 44, 0], [1013, -11.0, 1.6, -5.8, -12.6, 0.6, -5.4, 46, 0], [1059, -11.6, 1.7, -5.2, -15.0, 0.6, -6.9, 42, 0]] },
+  { from: 944, keys: [[944, -15.6, 1.6, -4.6, -11.0, 1.1, -1.6, 44, 0], [976, -15.6, 1.55, -4.5, -13.5, 1.0, -3.0, 42, 0], [1012, -15.5, 1.55, -4.5, -13.4, 0.95, -3.3, 42, 0]] },
+  { from: 1013, keys: [[1013, -11.0, 1.6, -5.8, -12.6, 0.6, -5.4, 46, 0], [1059, -11.6, 1.7, -5.2, -15.0, 0.6, -6.9, 42, 0]] },
   // I papan tulisan di kandang
   { from: 1060, keys: [[1060, -13.2, 2.7, -3.8, -13.7, 1.2, -6.35, 44, 0], [1140, -13.3, 2.55, -4.1, -13.7, 1.3, -6.35, 40, 0], [1175, -13.4, 2.4, -4.3, -14.1, 0.8, -6.7, 42, 0]] },
   // J kambing makan nasi kotak -> mundur: Dimas & Pak RT berlumur lumpur, Bu Ijah tertawa
@@ -211,6 +223,36 @@ const camAt = (f: number) => {
   }
   const [px, py, pz, lx, ly, lz, fov, roll] = spline(s.keys!, f);
   return { pos: [px, py, pz] as Vec3, look: [lx, ly, lz] as Vec3, fov, roll };
+};
+/* ---------------------------------------------------------------- tampak 8 arah + belok mulus */
+// siklus jalan/lari punya tampak samping (bawaan), depan & belakang (lembar baru); saat tampak berganti
+// (mis. samping -> belakang, kiri -> kanan) diselipkan 5 frame tampak 3/4 dari lembar "putar" 8 arah.
+const ADA: Record<string, Record<string, boolean>> = { dimas: { jalan: true, lari: true }, rt: { jalan: false, lari: true }, ijah: { jalan: true, lari: false }, kambing: { jalan: false, lari: true } };
+const N_SIKLUS: Record<string, number> = { ijah_jalan_belakang: 6 };
+const normA = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
+const relKamera = (t: NonNullable<Tokoh>, cam: Vec3) => normA((t.arah ?? 0) - Math.atan2(cam[0] - t.p[0], cam[2] - t.p[2]));
+const labelTampak = (rel: number, cyc: Siklus) => {
+  const c = Math.cos(rel);
+  if (ADA[cyc.k][cyc.g] && c > 0.72) return "depan";
+  if (ADA[cyc.k][cyc.g] && c < -0.72) return "belakang";
+  return Math.sin(rel) >= 0 ? "kanan" : "kiri";
+};
+const putarIdx = (rel: number) => (((Math.round(rel / (Math.PI / 4)) % 8) + 8) % 8) + 1;
+const TRANSISI = 5;
+const tampak = (fn: (f: number) => Tokoh, f: number): Tokoh => {
+  const t = fn(f);
+  if (!t || !t.cyc || t.arah === undefined) return t;
+  const rel = relKamera(t, camAt(f).pos);
+  const lab = labelTampak(rel, t.cyc);
+  for (let k = 1; k <= TRANSISI; k++) {
+    const fk = f - k;
+    if (fk < 0 || shotOf(fk) !== shotOf(f)) break;
+    const tk = fn(fk);
+    if (!tk || !tk.cyc || tk.arah === undefined) break;
+    if (labelTampak(relKamera(tk, camAt(fk).pos), tk.cyc) !== lab) return { ...t, n: `${t.cyc.k}_putar${putarIdx(rel)}` as NamaSprite, arah: undefined, g: { ...t.g, bob: 0.03 } };
+  }
+  if (lab === "depan" || lab === "belakang") { const nm = `${t.cyc.k}_${t.cyc.g}_${lab}`; return { ...t, n: siklus(nm, f, t.cyc.fps, N_SIKLUS[nm] ?? 8), arah: undefined }; }
+  return t;
 };
 /** guncangan hanya saat benturan */
 const shakeAt = (f: number): Vec3 => {
@@ -236,7 +278,7 @@ const MOOD = (f: number) => {
   };
 };
 
-const DIPAKAI = SEMUA_SPRITE.filter((n) => /^(dimas_(jalan|lari|ekspresi|nyelam|lumpur|tabrak|bulu)|rt_(umumkan|lari|terpeleset|lumpur)|ijah_(jalan|kaget|ember|tertawa)|kambing_(lari|jalan|lumpur|pulang|makan)|ayam_(patuk|terbang))\d$/.test(n));
+const DIPAKAI = SEMUA_SPRITE.filter((n) => /^(dimas_(jalan|lari|ekspresi|nyelam|lumpur|tabrak|bulu|putar|jalan_depan|jalan_belakang|lari_depan|lari_belakang)|rt_(umumkan|lari|terpeleset|lumpur|putar|lari_depan|lari_belakang)|ijah_(jalan|kaget|ember|tertawa|putar|jalan_depan|jalan_belakang)|kambing_(lari|jalan|lumpur|pulang|makan|putar|lari_depan|lari_belakang)|ayam_(patuk|terbang))\d$/.test(n));
 
 const teksLed = (f: number) => (Math.floor(f / 45) % 2 ? "HADIAH:\nNASI KOTAK" : "DICARI:\nKAMBING");
 
@@ -250,7 +292,7 @@ const Adegan: React.FC<{ f: number; fv: number }> = ({ f, fv }) => {
   const target = useMemo(() => new THREE.Object3D(), []);
   target.position.set(...cam.look); target.updateMatrixWorld();
   const mood = MOOD(f);
-  const tokoh: Tokoh[] = [dimasAt(f), kambingAt(f), rtAt(f), ijahAt(f), ...AYAM.map((_, i) => ayamAt(i, f))];
+  const tokoh: Tokoh[] = [tampak(dimasAt, f), tampak(kambingAt, f), tampak(rtAt, f), tampak(ijahAt, f), ...AYAM.map((_, i) => ayamAt(i, f))];
   const cucianK = f >= M.cucian ? Math.min(1, (f - M.cucian) / 34) : 0;
   const nasi = nasiAt(f);
   const getarAyam = f >= M.kbMasuk && f < M.kbKeluar + 6 ? 0.5 : f >= M.dimasMasuk && f < M.keluar ? 1 : 0;
