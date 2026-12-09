@@ -3,18 +3,110 @@
  * ambient occlusion (N8AO halfRes), bloom lampu, depth of field opsional,
  * SMAA, vignette, sorot cahaya volumetrik palsu (LightShaft), dan debu (Dust).
  */
-import React, { useEffect, useMemo } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { RGBELoader } from "three/examples/jsm/loaders/RGBELoader.js";
 import { BlendFunction, BloomEffect, DepthOfFieldEffect, Effect, EffectAttribute, EffectComposer, EffectPass, RenderPass, SMAAEffect, VignetteEffect } from "postprocessing";
 // @ts-expect-error n8ao tanpa deklarasi tipe
 import { N8AOPostPass } from "n8ao";
+import { continueRender, delayRender, staticFile } from "remotion";
 import type { Vec3 } from "./types";
+
+export type HdriMood = "siang" | "senja" | "mendung" | "hujan" | "malam" | "interior" | "studio";
+
+export const HDRI_MOODS: Record<HdriMood, string> = {
+  siang: "hdri/siang.hdr",
+  senja: "hdri/senja.hdr",
+  mendung: "hdri/mendung.hdr",
+  hujan: "hdri/mendung.hdr",
+  malam: "hdri/malam.hdr",
+  interior: "hdri/interior.hdr",
+  studio: "hdri/studio.hdr",
+};
+
+export function resolveHdriPath(hdri: HdriMood | string): string {
+  return hdri in HDRI_MOODS ? HDRI_MOODS[hdri as HdriMood] : hdri;
+}
+
+const hdriPromiseCache = new WeakMap<THREE.WebGLRenderer, Map<string, Promise<THREE.Texture>>>();
+const hdriResolvedCache = new WeakMap<THREE.WebGLRenderer, Map<string, THREE.Texture>>();
+const hdriRtCache = new WeakMap<THREE.WebGLRenderer, Map<string, THREE.WebGLRenderTarget>>();
+const pmremQueue = new WeakMap<THREE.WebGLRenderer, Promise<void>>();
+let _rgbeLoader: RGBELoader | null = null;
+
+/** Memuat HDRI equirectangular dari `public/` dan meng-generate PMREM environment map (di-cache per renderer). */
+export function loadHdriPmrem(gl: THREE.WebGLRenderer, relPath: string): Promise<THREE.Texture> {
+  let pMap = hdriPromiseCache.get(gl);
+  if (!pMap) {
+    pMap = new Map();
+    hdriPromiseCache.set(gl, pMap);
+  }
+  let rMap = hdriResolvedCache.get(gl);
+  if (!rMap) {
+    rMap = new Map();
+    hdriResolvedCache.set(gl, rMap);
+  }
+  let rtMap = hdriRtCache.get(gl);
+  if (!rtMap) {
+    rtMap = new Map();
+    hdriRtCache.set(gl, rtMap);
+  }
+  const existing = pMap.get(relPath);
+  if (existing) return existing;
+
+  if (!_rgbeLoader) {
+    _rgbeLoader = new RGBELoader().setDataType(THREE.HalfFloatType);
+  }
+  const p = new Promise<THREE.Texture>((resolve, reject) => {
+    _rgbeLoader!.load(
+      staticFile(relPath),
+      (equirect) => {
+        const prev = pmremQueue.get(gl) ?? Promise.resolve();
+        const next = prev.catch(() => undefined).then(() => {
+          const oldTarget = gl.getRenderTarget();
+          const oldAutoClear = gl.autoClear;
+          const oldToneMapping = gl.toneMapping;
+          const oldScissorTest = gl.getScissorTest();
+          gl.setRenderTarget(null);
+          gl.setScissorTest(false);
+          gl.autoClear = true;
+          gl.toneMapping = THREE.NoToneMapping;
+          gl.state.reset();
+          const pmrem = new THREE.PMREMGenerator(gl);
+          pmrem.compileEquirectangularShader();
+          const rt = pmrem.fromEquirectangular(equirect);
+          const envTex = rt.texture;
+          equirect.dispose();
+          pmrem.dispose();
+          gl.toneMapping = oldToneMapping;
+          gl.autoClear = oldAutoClear;
+          gl.setScissorTest(oldScissorTest);
+          gl.setRenderTarget(oldTarget);
+          gl.state.reset();
+          rtMap!.set(relPath, rt);
+          rMap!.set(relPath, envTex);
+          resolve(envTex);
+        });
+        pmremQueue.set(gl, next);
+      },
+      undefined,
+      reject,
+    );
+  });
+  pMap.set(relPath, p);
+  return p;
+}
 
 export type CineLook = {
   exposure?: number;      // 1.0 netral
   env?: number;           // kekuatan IBL (0 = mati)
+  hdri?: HdriMood | string; // mood HDRI Poly Haven CC0 ("siang"|"senja"|"mendung"|"hujan"|"malam"|"interior"|"studio") atau path relatif
+  preloadHdris?: (HdriMood | string)[]; // preload sekuensial sebelum frame pertama dirender
+  hdriBackground?: boolean; // tampilkan HDRI sebagai latar langit kabur
+  hdriBlur?: number;        // kekaburan latar HDRI (0..1)
+  hdriRotation?: number;    // rotasi sumbu Y environment map (radian)
   ao?: number;            // intensitas ambient occlusion (0 = mati)
   aoRadius?: number;      // meter
   bloom?: number;         // intensitas bloom (0 = mati)
@@ -85,21 +177,177 @@ class InkEffect extends Effect {
 }
 
 export const CinePost: React.FC<{ look: CineLook }> = ({ look }) => {
-  const { gl, scene, camera, size } = useThree();
-  const env = useMemo(() => {
+  const { gl, scene, camera, size, invalidate, advance } = useThree();
+  const lookRef = useRef(look);
+  lookRef.current = look;
+  const roomEnv = useMemo(() => {
     const pm = new THREE.PMREMGenerator(gl);
     const t = pm.fromScene(new RoomEnvironment(), 0.04).texture;
     pm.dispose();
     return t;
   }, [gl]);
+  useEffect(() => () => roomEnv.dispose(), [roomEnv]);
+
+  const preloadKey = (look.preloadHdris ?? []).map(resolveHdriPath).filter(Boolean).join("|");
+  const [preloadHandle] = useState<number | null>(() => {
+    if (!preloadKey) return null;
+    const r = hdriResolvedCache.get(gl);
+    const need = preloadKey.split("|").some((p) => !r?.get(p));
+    return need ? delayRender("hdri preload") : null;
+  });
+  const preloadDoneRef = useRef(preloadHandle === null);
+
+  const hdriPath = look.hdri ? resolveHdriPath(look.hdri) : null;
+  const cachedHdri = hdriPath ? hdriResolvedCache.get(gl)?.get(hdriPath) ?? null : null;
+  const [hdriTex, setHdriTex] = useState<THREE.Texture | null>(cachedHdri);
+  const [initHandle] = useState<number | null>(() =>
+    hdriPath && !cachedHdri ? delayRender(`hdri ${hdriPath}`) : null,
+  );
+  const initConsumedRef = useRef(false);
+  const pendingRef = useRef<{ path: string; handle: number } | null>(null);
+
+  useEffect(() => {
+    if (preloadHandle === null || preloadDoneRef.current) return;
+    const paths = preloadKey ? Array.from(new Set(preloadKey.split("|").filter(Boolean))) : [];
+    if (paths.length === 0) {
+      preloadDoneRef.current = true;
+      continueRender(preloadHandle);
+      return;
+    }
+    let alive = true;
+    (async () => {
+      try {
+        for (const p of paths) {
+          if (!alive) break;
+          if (!hdriResolvedCache.get(gl)?.get(p)) {
+            await loadHdriPmrem(gl, p);
+          }
+        }
+        if (alive) {
+          const curPath = lookRef.current.hdri ? resolveHdriPath(lookRef.current.hdri) : null;
+          if (curPath) {
+            const hit = hdriResolvedCache.get(gl)?.get(curPath) ?? null;
+            if (hit) setHdriTex(hit);
+          }
+          invalidate();
+          requestAnimationFrame(() => {
+            if (!alive) return;
+            invalidate();
+            advance(performance.now() / 1000, true);
+            requestAnimationFrame(() => {
+              invalidate();
+              advance(performance.now() / 1000, true);
+              if (!preloadDoneRef.current) {
+                preloadDoneRef.current = true;
+                continueRender(preloadHandle);
+              }
+            });
+          });
+          return;
+        }
+      } catch (err) {
+        console.error("HDRI preload failed:", err);
+      }
+      if (!preloadDoneRef.current) {
+        preloadDoneRef.current = true;
+        continueRender(preloadHandle);
+      }
+    })();
+    return () => {
+      alive = false;
+      if (!preloadDoneRef.current) {
+        preloadDoneRef.current = true;
+        continueRender(preloadHandle);
+      }
+    };
+  }, [gl, preloadKey, preloadHandle, invalidate, advance]);
+
+  useEffect(() => {
+    const claimInitOrDelay = (label: string) => {
+      if (initHandle !== null && !initConsumedRef.current) {
+        initConsumedRef.current = true;
+        return initHandle;
+      }
+      return delayRender(label);
+    };
+    if (!hdriPath) {
+      if (initHandle !== null && !initConsumedRef.current) {
+        initConsumedRef.current = true;
+        continueRender(initHandle);
+      }
+      setHdriTex(null);
+      return;
+    }
+    const hit = hdriResolvedCache.get(gl)?.get(hdriPath);
+    if (hit) {
+      if (initHandle !== null && !initConsumedRef.current) {
+        initConsumedRef.current = true;
+        continueRender(initHandle);
+      }
+      setHdriTex(hit);
+      return;
+    }
+    let alive = true;
+    const handle = claimInitOrDelay(`hdri ${hdriPath}`);
+    pendingRef.current = { path: hdriPath, handle };
+    loadHdriPmrem(gl, hdriPath)
+      .then((tex) => {
+        if (!alive) {
+          continueRender(handle);
+          return;
+        }
+        setHdriTex(tex);
+        invalidate();
+        requestAnimationFrame(() => {
+          invalidate();
+          advance(performance.now() / 1000, true);
+          requestAnimationFrame(() => {
+            invalidate();
+            advance(performance.now() / 1000, true);
+            if (pendingRef.current?.handle === handle) pendingRef.current = null;
+            continueRender(handle);
+          });
+        });
+      })
+      .catch((err) => {
+        console.error("HDRI load failed:", err);
+        if (pendingRef.current?.handle === handle) pendingRef.current = null;
+        continueRender(handle);
+      });
+    return () => {
+      alive = false;
+      if (pendingRef.current?.handle === handle) {
+        pendingRef.current = null;
+        continueRender(handle);
+      }
+    };
+  }, [gl, hdriPath, initHandle, invalidate, advance]);
+
+  const resolvedNow = hdriPath ? (hdriResolvedCache.get(gl)?.get(hdriPath) ?? hdriTex) : null;
+  const activeEnv = hdriPath ? resolvedNow ?? roomEnv : roomEnv;
+  const setBgRef = useRef(false);
   gl.toneMapping = THREE.ACESFilmicToneMapping;
   gl.toneMappingExposure = look.exposure ?? 1.0;
-  scene.environment = (look.env ?? 0) > 0 ? (look.envMap ?? env) : null;
-  (scene as THREE.Scene & { environmentIntensity?: number }).environmentIntensity = look.env ?? 0;
-  useEffect(() => () => env.dispose(), [env]);
+  scene.environment = (look.env ?? 0) > 0 ? (look.envMap ?? activeEnv) : null;
+  const extScene = scene as THREE.Scene & {
+    environmentIntensity?: number;
+    environmentRotation?: THREE.Euler;
+    backgroundBlurriness?: number;
+  };
+  extScene.environmentIntensity = look.env ?? 0;
+  if (extScene.environmentRotation) {
+    extScene.environmentRotation.set(0, look.hdriRotation ?? 0, 0);
+  }
+  if (look.hdriBackground && resolvedNow) {
+    scene.background = resolvedNow;
+    extScene.backgroundBlurriness = look.hdriBlur ?? 0.08;
+    setBgRef.current = true;
+  } else if (setBgRef.current) {
+    scene.background = null;
+    extScene.backgroundBlurriness = 0;
+    setBgRef.current = false;
+  }
 
-  const lookRef = React.useRef(look);
-  lookRef.current = look;
   const hasDof = Boolean(look.dof);
 
   const { composer, dofEffect } = useMemo(() => {

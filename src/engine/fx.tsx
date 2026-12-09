@@ -491,3 +491,496 @@ export const RainStreaks: React.FC<{
     </instancedMesh>
   );
 };
+
+/* ------------------------------------------------------------------ 7. ImpactBurst & DustBurst */
+/** Ledakan/hantaman ring shockwave + kilatan pusat + paku bintang radial deterministik (`progress` 0..1). */
+export const ImpactBurst: React.FC<{
+  origin: Vec3;
+  progress: number;
+  scale?: number;
+  color?: string;
+  ringColor?: string;
+  spikes?: number;
+}> = ({ origin, progress, scale = 1.0, color = "#fff3b0", ringColor = "#ffffff", spikes = 10 }) => {
+  const glowTex = useMemo(() => getSoftPuffTex(), []);
+  const p = Math.max(0, Math.min(1, progress));
+  const spikeDirs = useMemo(
+    () =>
+      Array.from({ length: spikes }, (_, i) => {
+        const a = (i / spikes) * Math.PI * 2;
+        const elev = (i % 2 === 0 ? 0.28 : 0.08);
+        return { a, elev, len: (0.45 + (i % 3) * 0.16) * scale };
+      }),
+    [spikes, scale],
+  );
+  if (p <= 0.005 || p >= 0.995) return null;
+  const easeOut = 1 - Math.pow(1 - p, 3);
+  const fade = Math.sin(p * Math.PI) * (1 - p * 0.4);
+  const ringR = (0.18 + easeOut * 1.45) * scale;
+  const tubeR = Math.max(0.008, (1 - p) * 0.065 * scale);
+  const flashSc = (0.45 + Math.sin(Math.min(1, p * 2.2) * Math.PI) * 1.1) * scale;
+
+  return (
+    <group position={origin} renderOrder={19}>
+      {/* Gelombang kejut torus */}
+      <mesh rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[ringR, tubeR, 8, 32]} />
+        <meshBasicMaterial color={new THREE.Color(ringColor).multiplyScalar(1.6)} transparent opacity={fade * 0.9} depthWrite={false} toneMapped={false} />
+      </mesh>
+      {/* Kilat inti lembut */}
+      <sprite scale={[flashSc * 2.2, flashSc * 2.2, 1]}>
+        <spriteMaterial map={glowTex} color={color} transparent opacity={fade * 0.95} depthWrite={false} blending={THREE.AdditiveBlending} />
+      </sprite>
+      {/* Jarum ledakan bintang radial */}
+      {spikeDirs.map((sp, i) => {
+        const dist = (0.15 + easeOut * 1.1) * scale;
+        const x = Math.cos(sp.a) * dist;
+        const y = Math.sin(sp.elev * Math.PI) * dist * 0.55;
+        const z = Math.sin(sp.a) * dist;
+        return (
+          <mesh key={i} position={[x, y, z]} rotation={[0, -sp.a, Math.PI / 2 - sp.elev]}>
+            <coneGeometry args={[0.032 * scale * (1 - p * 0.6), sp.len * (1 - p * 0.45), 5]} />
+            <meshBasicMaterial color={new THREE.Color(color).multiplyScalar(1.8)} transparent opacity={fade} depthWrite={false} toneMapped={false} />
+          </mesh>
+        );
+      })}
+    </group>
+  );
+};
+
+/** Kepulan debu melingkar di lantai/titik benturan memakai sprite radial lembut (`progress` 0..1). */
+export const DustBurst: React.FC<{
+  origin: Vec3;
+  progress: number;
+  count?: number;
+  radius?: number;
+  rise?: number;
+  size?: number;
+  color?: string;
+  opacity?: number;
+  seed?: number;
+}> = ({
+  origin,
+  progress,
+  count = 14,
+  radius = 1.25,
+  rise = 0.65,
+  size = 0.72,
+  color = "#e6dcc8",
+  opacity = 0.68,
+  seed = 7,
+}) => {
+  const puffTex = useMemo(() => getSoftPuffTex(), []);
+  const puffs = useMemo(
+    () =>
+      Array.from({ length: count }, (_, i) => {
+        const h = (n: number) => {
+          const v = Math.sin((i + 1 + seed * 13) * n) * 43758.5453;
+          return v - Math.floor(v);
+        };
+        return {
+          ang: (i / count) * Math.PI * 2 + (h(19.1) - 0.5) * 0.35,
+          distMul: 0.65 + h(43.7) * 0.55,
+          riseMul: 0.5 + h(71.3) * 0.8,
+          scMul: 0.7 + h(97.9) * 0.65,
+        };
+      }),
+    [count, seed],
+  );
+  const p = Math.max(0, Math.min(1, progress));
+  if (p <= 0.005 || p >= 0.995) return null;
+  const easeOut = 1 - Math.pow(1 - p, 2.5);
+  const fade = Math.sin(Math.min(1, p * 3.0) * (Math.PI / 2)) * (1 - p);
+
+  return (
+    <group position={origin} renderOrder={15}>
+      {puffs.map((pf, i) => {
+        const r = easeOut * radius * pf.distMul;
+        const y = easeOut * rise * pf.riseMul + 0.12;
+        const sc = size * pf.scMul * (0.55 + easeOut * 0.9);
+        return (
+          <sprite key={i} position={[Math.cos(pf.ang) * r, y, Math.sin(pf.ang) * r]} scale={[sc, sc, 1]}>
+            <spriteMaterial map={puffTex} color={color} transparent opacity={opacity * fade} depthWrite={false} />
+          </sprite>
+        );
+      })}
+    </group>
+  );
+};
+
+/* ------------------------------------------------------------------ 8. DebrisBurst (Serpihan 3D Balistik Instanced) */
+/** Semburan serpihan/puing 3D dengan gravitasi, putaran acak, dan pantulan lantai deterministik (`progress` 0..1). */
+export const DebrisBurst: React.FC<{
+  origin: Vec3;
+  progress: number;
+  count?: number;
+  spread?: number;
+  height?: number;
+  size?: number;
+  floorY?: number;
+  color?: string;
+  seed?: number;
+}> = ({ origin, progress, count = 22, spread = 1.9, height = 2.2, size = 0.09, floorY = 0, color = "#b8966a", seed = 31 }) => {
+  const ref = useRef<THREE.InstancedMesh>(null);
+  const dummy = useMemo(() => new THREE.Object3D(), []);
+  const chunks = useMemo(
+    () =>
+      Array.from({ length: count }, (_, i) => {
+        const h = (n: number) => {
+          const v = Math.sin((i + 1 + seed * 17) * n) * 43758.5453;
+          return v - Math.floor(v);
+        };
+        const ang = h(13.7) * Math.PI * 2;
+        const spd = (0.45 + h(29.1) * 0.75) * spread;
+        return {
+          vx: Math.cos(ang) * spd,
+          vz: Math.sin(ang) * spd,
+          vy: (0.55 + h(53.3) * 0.85) * height * 2.2,
+          rx: (h(71.9) - 0.5) * 14,
+          ry: (h(83.1) - 0.5) * 14,
+          rz: (h(97.7) - 0.5) * 14,
+          sc: size * (0.55 + h(113.3) * 0.85),
+          stretch: 0.6 + h(131.1) * 0.9,
+        };
+      }),
+    [count, spread, height, size, seed],
+  );
+
+  const p = Math.max(0, Math.min(1, progress));
+  useLayoutEffect(() => {
+    const mesh = ref.current;
+    if (!mesh || p <= 0.005 || p >= 0.995) return;
+    const g = 9.8 * Math.max(0.6, height * 0.5);
+    const shrink = p > 0.72 ? 1 - (p - 0.72) / 0.28 : 1;
+    chunks.forEach((c, i) => {
+      const rawY = origin[1] + c.vy * p - 0.5 * g * p * p;
+      const minY = floorY + c.sc * 0.5;
+      const y = rawY < minY ? minY + Math.abs(rawY - minY) * 0.35 : rawY;
+      dummy.position.set(origin[0] + c.vx * p, y, origin[2] + c.vz * p);
+      dummy.rotation.set(c.rx * p, c.ry * p, c.rz * p);
+      dummy.scale.set(c.sc * shrink, c.sc * c.stretch * shrink, c.sc * 0.8 * shrink);
+      dummy.updateMatrix();
+      mesh.setMatrixAt(i, dummy.matrix);
+    });
+    mesh.instanceMatrix.needsUpdate = true;
+  }, [chunks, origin, p, height, floorY, dummy]);
+
+  if (p <= 0.005 || p >= 0.995) return null;
+  return (
+    <instancedMesh ref={ref} args={[undefined, undefined, count]} castShadow receiveShadow renderOrder={16}>
+      <dodecahedronGeometry args={[0.5, 0]} />
+      <meshStandardMaterial color={color} roughness={0.82} metalness={0.08} />
+    </instancedMesh>
+  );
+};
+
+/* ------------------------------------------------------------------ 9. ComicVfx (Simbol Komik 2D di Ruang 3D) */
+export type ComicVfxKind = "shock" | "question" | "anger" | "sweat" | "sparkle" | "bam";
+const _comicTexCache = new Map<string, THREE.CanvasTexture>();
+
+function getComicVfxTex(kind: ComicVfxKind, color: string, label?: string): THREE.CanvasTexture {
+  const key = `${kind}|${color}|${label ?? ""}`;
+  const hit = _comicTexCache.get(key);
+  if (hit) return hit;
+
+  const cv = document.createElement("canvas");
+  cv.width = 256;
+  cv.height = 256;
+  const c = cv.getContext("2d")!;
+  c.clearRect(0, 0, 256, 256);
+  c.lineJoin = "round";
+  c.lineCap = "round";
+
+  if (kind === "shock" || kind === "question") {
+    const txt = kind === "shock" ? "?!" : "?";
+    c.font = "900 154px Anton, Impact, Arial Black, sans-serif";
+    c.textAlign = "center";
+    c.textBaseline = "middle";
+    c.lineWidth = 22;
+    c.strokeStyle = "#22160f";
+    c.strokeText(txt, 128, 134);
+    c.fillStyle = color;
+    c.fillText(txt, 128, 134);
+  } else if (kind === "anger") {
+    c.strokeStyle = "#22160f";
+    c.lineWidth = 22;
+    const drawVein = () => {
+      for (let i = 0; i < 4; i++) {
+        c.save();
+        c.translate(128, 128);
+        c.rotate((i * Math.PI) / 2 + Math.PI / 4);
+        c.beginPath();
+        c.moveTo(26, -68);
+        c.quadraticCurveTo(26, -26, 68, -26);
+        c.stroke();
+        c.restore();
+      }
+    };
+    drawVein();
+    c.strokeStyle = color;
+    c.lineWidth = 11;
+    drawVein();
+  } else if (kind === "sweat") {
+    const drop = (x: number, y: number, sc: number, rot: number) => {
+      c.save();
+      c.translate(x, y);
+      c.rotate(rot);
+      c.scale(sc, sc);
+      c.beginPath();
+      c.moveTo(0, -48);
+      c.quadraticCurveTo(32, 6, 24, 30);
+      c.arc(0, 26, 24, 0.15, Math.PI - 0.15);
+      c.quadraticCurveTo(-32, 6, 0, -48);
+      c.closePath();
+      c.fillStyle = color;
+      c.fill();
+      c.lineWidth = 9;
+      c.strokeStyle = "#22160f";
+      c.stroke();
+      c.fillStyle = "#ffffff";
+      c.beginPath();
+      c.ellipse(-7, 16, 5, 11, -0.2, 0, Math.PI * 2);
+      c.fill();
+      c.restore();
+    };
+    drop(100, 128, 1.15, -0.25);
+    drop(166, 98, 0.72, 0.25);
+  } else if (kind === "sparkle") {
+    const star = (cx: number, cy: number, r: number) => {
+      c.save();
+      c.translate(cx, cy);
+      c.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2;
+        const rad = i % 2 === 0 ? r : r * 0.28;
+        if (i === 0) c.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+        else c.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+      }
+      c.closePath();
+      c.fillStyle = color;
+      c.fill();
+      c.lineWidth = 7;
+      c.strokeStyle = "#22160f";
+      c.stroke();
+      c.restore();
+    };
+    star(118, 134, 72);
+    star(188, 66, 36);
+    star(62, 74, 24);
+  } else if (kind === "bam") {
+    c.beginPath();
+    const pts = 14;
+    for (let i = 0; i < pts; i++) {
+      const a = (i / pts) * Math.PI * 2;
+      const rad = i % 2 === 0 ? 112 : 76;
+      const x = 128 + Math.cos(a) * rad;
+      const y = 128 + Math.sin(a) * rad * 0.78;
+      if (i === 0) c.moveTo(x, y);
+      else c.lineTo(x, y);
+    }
+    c.closePath();
+    c.fillStyle = color;
+    c.fill();
+    c.lineWidth = 10;
+    c.strokeStyle = "#22160f";
+    c.stroke();
+    c.font = "900 58px Anton, Impact, Arial Black, sans-serif";
+    c.textAlign = "center";
+    c.textBaseline = "middle";
+    c.lineWidth = 12;
+    c.strokeStyle = "#22160f";
+    const txt = label ?? "BAM!";
+    c.strokeText(txt, 128, 132);
+    c.fillStyle = "#ffffff";
+    c.fillText(txt, 128, 132);
+  }
+
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  _comicTexCache.set(key, tex);
+  return tex;
+}
+
+/** Efek visual komik 2D tajam di ruang 3D (tanda kejut ?!, tanda marah, keringat, kilau, starburst BAM!). */
+export const ComicVfx: React.FC<{
+  kind: ComicVfxKind;
+  position: Vec3;
+  progress?: number;
+  size?: number;
+  color?: string;
+  label?: string;
+}> = ({ kind, position, progress = 0.5, size = 0.75, color, label }) => {
+  const defaultColor =
+    kind === "anger" ? "#ff4d57" : kind === "sweat" ? "#7be3ff" : kind === "bam" ? "#ff7b29" : "#ffe047";
+  const c = color ?? defaultColor;
+  const tex = useMemo(() => getComicVfxTex(kind, c, label), [kind, c, label]);
+  const p = Math.max(0, Math.min(1, progress));
+  if (p <= 0.005 || p >= 0.995) return null;
+  const pop = p < 0.25 ? 0.35 + (p / 0.25) * 0.85 : p < 0.45 ? 1.2 - ((p - 0.25) / 0.2) * 0.2 : 1.0;
+  const fade = p > 0.82 ? Math.max(0, 1 - (p - 0.82) / 0.18) : Math.min(1, p * 6);
+  const floatY = kind === "sweat" ? -p * 0.14 : Math.sin(p * Math.PI) * 0.08;
+  const sc = size * pop;
+  return (
+    <sprite position={[position[0], position[1] + floatY, position[2]]} scale={[sc, sc, 1]} renderOrder={22}>
+      <spriteMaterial map={tex} transparent opacity={fade} depthWrite={false} depthTest={false} toneMapped={false} />
+    </sprite>
+  );
+};
+
+/* ------------------------------------------------------------------ 10. World-to-Screen Callout & WorldCallout3D */
+export type CamLike = { pos: Vec3; look: Vec3; fov: number };
+
+/** Memproyeksikan titik dunia 3D menjadi koordinat piksel layar 2D (sinkron penuh dengan CameraRig `roll=0`). */
+export function projectWorldToScreen(
+  worldPos: Vec3,
+  cam: CamLike,
+  width = 1080,
+  height = 1920,
+): { x: number; y: number; visible: boolean; depth: number } {
+  const camera = new THREE.PerspectiveCamera(cam.fov, width / Math.max(1, height), 0.1, 2000);
+  camera.position.set(cam.pos[0], cam.pos[1], cam.pos[2]);
+  const vertical = Math.abs(cam.look[0] - cam.pos[0]) < 1e-3 && Math.abs(cam.look[2] - cam.pos[2]) < 1e-3;
+  camera.up.set(0, vertical ? 0 : 1, vertical ? -1 : 0);
+  camera.lookAt(cam.look[0], cam.look[1], cam.look[2]);
+  camera.updateMatrixWorld(true);
+  camera.updateProjectionMatrix();
+
+  const v = new THREE.Vector3(worldPos[0], worldPos[1], worldPos[2]).project(camera);
+  const x = (v.x * 0.5 + 0.5) * width;
+  const y = (-v.y * 0.5 + 0.5) * height;
+  const visible = v.z >= -1 && v.z <= 1;
+  return { x, y, visible, depth: v.z };
+}
+
+/** Callout UI 2D (garis penunjuk + titik jangkar + badge pil) yang menempel presisi pada objek 3D. */
+export const ScreenCallout: React.FC<{
+  worldPos: Vec3;
+  cam: CamLike;
+  label: React.ReactNode;
+  sublabel?: React.ReactNode;
+  color?: string;
+  textColor?: string;
+  offset?: [number, number];
+  progress?: number;
+  width?: number;
+  height?: number;
+}> = ({
+  worldPos,
+  cam,
+  label,
+  sublabel,
+  color = "#fbbf24",
+  textColor = "#1f1508",
+  offset = [0, -130],
+  progress = 1,
+  width = 1080,
+  height = 1920,
+}) => {
+  const proj = projectWorldToScreen(worldPos, cam, width, height);
+  const p = Math.max(0, Math.min(1, progress));
+  if (!proj.visible || p <= 0.01) return null;
+
+  const ax = Math.max(36, Math.min(width - 36, proj.x));
+  const ay = Math.max(36, Math.min(height - 36, proj.y));
+  const bx = Math.max(130, Math.min(width - 130, ax + offset[0]));
+  const by = Math.max(70, Math.min(height - 70, ay + offset[1]));
+  const pop = p < 0.35 ? 0.65 + (p / 0.35) * 0.45 : p < 0.6 ? 1.1 - ((p - 0.35) / 0.25) * 0.1 : 1.0;
+
+  return (
+    <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+      <svg width={width} height={height} style={{ position: "absolute", inset: 0, opacity: p }}>
+        <line x1={ax} y1={ay} x2={bx} y2={by} stroke="#22160f" strokeWidth={7} strokeLinecap="round" />
+        <line x1={ax} y1={ay} x2={bx} y2={by} stroke={color} strokeWidth={3.5} strokeLinecap="round" />
+        <circle cx={ax} cy={ay} r={9} fill={color} stroke="#22160f" strokeWidth={3.5} />
+      </svg>
+      <div
+        style={{
+          position: "absolute",
+          left: bx,
+          top: by,
+          transform: `translate(-50%, -50%) scale(${pop})`,
+          opacity: p,
+          background: color,
+          color: textColor,
+          border: "4px solid #22160f",
+          borderRadius: 999,
+          padding: "8px 20px",
+          fontFamily: "Inter, Arial Black, sans-serif",
+          fontWeight: 900,
+          fontSize: 28,
+          lineHeight: 1.15,
+          whiteSpace: "nowrap",
+          boxShadow: "0 6px 0 rgba(34,22,15,0.55)",
+          textAlign: "center",
+        }}
+      >
+        <div>{label}</div>
+        {sublabel && <div style={{ fontSize: 19, fontWeight: 700, opacity: 0.86 }}>{sublabel}</div>}
+      </div>
+    </div>
+  );
+};
+
+const _calloutBadgeCache = new Map<string, THREE.CanvasTexture>();
+function getCalloutBadgeTex(text: string, bg: string, fg: string): THREE.CanvasTexture {
+  const key = `${text}|${bg}|${fg}`;
+  const hit = _calloutBadgeCache.get(key);
+  if (hit) return hit;
+  const cv = document.createElement("canvas");
+  cv.width = 512;
+  cv.height = 144;
+  const c = cv.getContext("2d")!;
+  c.clearRect(0, 0, 512, 144);
+  c.fillStyle = bg;
+  c.strokeStyle = "#22160f";
+  c.lineWidth = 10;
+  c.beginPath();
+  c.roundRect(12, 14, 488, 116, 58);
+  c.fill();
+  c.stroke();
+  c.fillStyle = fg;
+  c.font = "900 48px Inter, Arial Black, sans-serif";
+  c.textAlign = "center";
+  c.textBaseline = "middle";
+  c.fillText(text, 256, 74, 440);
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  _calloutBadgeCache.set(key, tex);
+  return tex;
+}
+
+/** Callout penunjuk langsung di ruang 3D (garis + jangkar + sprite badge) untuk ikut terhalang/depth 3D. */
+export const WorldCallout3D: React.FC<{
+  anchor: Vec3;
+  offset?: Vec3;
+  label: string;
+  color?: string;
+  textColor?: string;
+  scale?: number;
+  opacity?: number;
+}> = ({ anchor, offset = [0, 0.85, 0], label, color = "#fbbf24", textColor = "#1f1508", scale = 1.0, opacity = 1.0 }) => {
+  const tex = useMemo(() => getCalloutBadgeTex(label, color, textColor), [label, color, textColor]);
+  const lineGeo = useMemo(() => {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute([anchor[0], anchor[1], anchor[2], anchor[0] + offset[0], anchor[1] + offset[1], anchor[2] + offset[2]], 3));
+    return g;
+  }, [anchor[0], anchor[1], anchor[2], offset[0], offset[1], offset[2]]);
+  if (opacity <= 0.01) return null;
+  return (
+    <group renderOrder={21}>
+      <lineSegments geometry={lineGeo}>
+        <lineBasicMaterial color={color} transparent opacity={opacity} toneMapped={false} />
+      </lineSegments>
+      <mesh position={anchor}>
+        <sphereGeometry args={[0.045 * scale, 10, 8]} />
+        <meshBasicMaterial color={color} transparent opacity={opacity} toneMapped={false} />
+      </mesh>
+      <sprite position={[anchor[0] + offset[0], anchor[1] + offset[1], anchor[2] + offset[2]]} scale={[1.35 * scale, 0.38 * scale, 1]}>
+        <spriteMaterial map={tex} transparent opacity={opacity} depthWrite={false} toneMapped={false} />
+      </sprite>
+    </group>
+  );
+};
+

@@ -181,22 +181,44 @@ const isBackView = (p: RetroParams) => Boolean(p.back || p.view === "back");
 const isSideRight = (p: RetroParams) => (p.view === "side" || p.view === "sideR") && !isBackView(p);
 const isSideLeft = (p: RetroParams) => p.view === "sideL" && !isBackView(p);
 
+const applyCanvasTransform = (pt: Pt, p: RetroParams): Pt => {
+  const sq = p.squash ?? 0;
+  const ln = p.lean ?? 0;
+  if (!sq && !ln) return pt;
+  let dx = pt[0] - 300;
+  let dy = pt[1] - GROUND;
+  if (sq) {
+    dx *= 1 + sq * 0.6;
+    dy *= 1 - sq;
+  }
+  if (ln) {
+    const th = R_(ln);
+    const cosA = Math.cos(th);
+    const sinA = Math.sin(th);
+    const rx = dx * cosA - dy * sinA;
+    const ry = dx * sinA + dy * cosA;
+    dx = rx;
+    dy = ry;
+  }
+  return [300 + dx, GROUND + dy];
+};
+
 export const retroHandCanvas = (p: RetroParams, side: "L" | "R"): Pt => {
   if (isSideRight(p)) {
     const sr = sideRig(p);
-    return sr.hand[side === "L" ? 0 : 1];
+    return applyCanvasTransform(sr.hand[side === "L" ? 0 : 1], p);
   }
   if (isSideLeft(p)) {
     const sr = sideRig(p);
     const [hx, hy] = sr.hand[side === "L" ? 1 : 0];
-    return [600 - hx, hy];
+    return applyCanvasTransform([600 - hx, hy], p);
   }
   const r = rig(p);
   const sh = side === "L" ? r.shL : r.shR;
   const a = (side === "L" ? p.armL : p.armR) ?? [side === "L" ? -16 : 16, side === "L" ? 8 : -8];
   const L = r.s.arm / 2;
   const el = tip(sh[0], sh[1], L, a[0]);
-  return tip(el[0], el[1], L, a[0] + a[1]);
+  return applyCanvasTransform(tip(el[0], el[1], L, a[0] + a[1]), p);
 };
 
 /* ---------------------------------------------------------- bagian tubuh */

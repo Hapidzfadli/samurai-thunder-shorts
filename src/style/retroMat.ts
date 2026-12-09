@@ -7,7 +7,10 @@
 /*   - butiran kertas halus agar tidak terlihat "plastik 3D"            */
 /* Tetap menerima lampu, bayangan nyata, IBL & lightmap three.js.       */
 /* ================================================================== */
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
+import { continueRender, delayRender, staticFile } from "remotion";
 
 export type RetroLook = {
   shadow: string; // warna bayangan (dikalikan ke albedo)
@@ -106,11 +109,35 @@ export const blindsGobo = (slats = 9, gap = 0.45) => {
   return BLINDS;
 };
 
-/** Material PBR semi-realistis untuk dunia 3D Hybrid (logam/kuningan mengilap, rel basah, aspal bertekstur) dipadukan dengan karakter 2D RetroCard. */
+/** Material PBR semi-realistis untuk dunia 3D Hybrid (logam/kuningan mengilap, rel basah, aspal/bata bertekstur PBR lengkap). */
+
 const pbrCache = new Map<string, THREE.MeshStandardMaterial>();
+const texSetCache = new Map<string, Promise<PbrTextureSet>>();
+const texSetResolved = new Map<string, PbrTextureSet>();
+
+export type PbrTextureSet = {
+  map: THREE.Texture | null;
+  normalMap: THREE.Texture | null;
+  roughnessMap: THREE.Texture | null;
+  aoMap: THREE.Texture | null;
+};
+
 export type PbrMatOpts = {
   color?: string;
   map?: THREE.Texture | null;
+  normalMap?: THREE.Texture | null;
+  normalScale?: number | [number, number];
+  roughnessMap?: THREE.Texture | null;
+  aoMap?: THREE.Texture | null;
+  aoMapIntensity?: number;
+  aoChannel?: number;
+  metalnessMap?: THREE.Texture | null;
+  bumpMap?: THREE.Texture | null;
+  bumpScale?: number;
+  alphaMap?: THREE.Texture | null;
+  alphaTest?: number;
+  repeat?: number | [number, number];
+  offset?: [number, number];
   rough?: number;
   metal?: number;
   emissive?: string;
@@ -120,15 +147,72 @@ export type PbrMatOpts = {
   transparent?: boolean;
   opacity?: number;
 };
+
+const toVec2 = (v: number | [number, number] | undefined, fallback: [number, number]): [number, number] =>
+  typeof v === "number" ? [v, v] : v ?? fallback;
+
+/** Menyetel RepeatWrapping + UV repeat/offset secara aman tanpa menimpa tekstur dasar milik pemanggil lain. */
+export const applyUvRepeat = (
+  tex: THREE.Texture | null | undefined,
+  repeat?: number | [number, number],
+  offset?: [number, number],
+): THREE.Texture | null => {
+  if (!tex) return null;
+  const rep = toVec2(repeat, [tex.repeat.x, tex.repeat.y]);
+  const off = offset ?? [tex.offset.x, tex.offset.y];
+  const needsClone =
+    tex.wrapS !== THREE.RepeatWrapping ||
+    tex.wrapT !== THREE.RepeatWrapping ||
+    Math.abs(tex.repeat.x - rep[0]) > 1e-4 ||
+    Math.abs(tex.repeat.y - rep[1]) > 1e-4 ||
+    Math.abs(tex.offset.x - off[0]) > 1e-4 ||
+    Math.abs(tex.offset.y - off[1]) > 1e-4;
+  const target = needsClone ? tex.clone() : tex;
+  target.wrapS = THREE.RepeatWrapping;
+  target.wrapT = THREE.RepeatWrapping;
+  target.repeat.set(rep[0], rep[1]);
+  target.offset.set(off[0], off[1]);
+  target.anisotropy = Math.max(target.anisotropy || 1, 4);
+  if (needsClone) target.needsUpdate = true;
+  return target;
+};
+
 export const pbrMat = (o: PbrMatOpts = {}): THREE.MeshStandardMaterial => {
-  const k = o.map
-    ? null
-    : `pbr|${o.color}|${o.rough}|${o.metal}|${o.emissive}|${o.ei}|${o.envIntensity}|${o.side}|${o.transparent}|${o.opacity}`;
-  if (k && pbrCache.has(k)) return pbrCache.get(k)!;
+  const rep = o.repeat ? toVec2(o.repeat, [1, 1]) : null;
+  const off = o.offset ?? null;
+  const ns = toVec2(o.normalScale, [1, 1]);
+  const aoChan = o.aoChannel ?? 0;
+  const k = `pbr|${o.color}|${o.map?.uuid ?? ""}|${o.normalMap?.uuid ?? ""}|${ns.join(",")}|${o.roughnessMap?.uuid ?? ""}|${o.aoMap?.uuid ?? ""}|${o.aoMapIntensity ?? ""}|${aoChan}|${o.metalnessMap?.uuid ?? ""}|${o.bumpMap?.uuid ?? ""}|${o.bumpScale ?? ""}|${o.alphaMap?.uuid ?? ""}|${o.alphaTest ?? ""}|${rep ? rep.join(",") : ""}|${off ? off.join(",") : ""}|${o.rough}|${o.metal}|${o.emissive}|${o.ei}|${o.envIntensity}|${o.side}|${o.transparent}|${o.opacity}`;
+  if (pbrCache.has(k)) return pbrCache.get(k)!;
+
+  const prep = (t: THREE.Texture | null | undefined) => (rep || off ? applyUvRepeat(t, rep ?? undefined, off ?? undefined) : t ?? null);
+  const map = prep(o.map);
+  const normalMap = prep(o.normalMap);
+  const roughnessMap = prep(o.roughnessMap);
+  let aoMap = prep(o.aoMap);
+  if (aoMap && aoMap.channel !== aoChan) {
+    aoMap = aoMap === o.aoMap ? aoMap.clone() : aoMap;
+    aoMap.channel = aoChan;
+    aoMap.needsUpdate = true;
+  }
+  const metalnessMap = prep(o.metalnessMap);
+  const bumpMap = prep(o.bumpMap);
+  const alphaMap = prep(o.alphaMap);
+
   const m = new THREE.MeshStandardMaterial({
     color: o.color ?? "#ffffff",
-    map: o.map ?? null,
-    roughness: o.rough ?? 0.45,
+    map,
+    normalMap,
+    normalScale: new THREE.Vector2(ns[0], ns[1]),
+    roughnessMap,
+    aoMap,
+    aoMapIntensity: o.aoMapIntensity ?? 1.0,
+    metalnessMap,
+    bumpMap,
+    bumpScale: o.bumpScale ?? 0.02,
+    alphaMap,
+    alphaTest: o.alphaTest ?? 0,
+    roughness: o.rough ?? (roughnessMap ? 1.0 : 0.45),
     metalness: o.metal ?? 0.15,
     emissive: o.emissive ?? "#000000",
     emissiveIntensity: o.ei ?? 0,
@@ -137,6 +221,123 @@ export const pbrMat = (o: PbrMatOpts = {}): THREE.MeshStandardMaterial => {
     transparent: o.transparent ?? false,
     opacity: o.opacity ?? 1,
   });
-  if (k) pbrCache.set(k, m);
+  pbrCache.set(k, m);
   return m;
 };
+
+let _texLoader: THREE.TextureLoader | null = null;
+function loadSingleTex(relPath: string, srgb: boolean): Promise<THREE.Texture | null> {
+  if (!_texLoader) _texLoader = new THREE.TextureLoader();
+  return new Promise((resolve) => {
+    _texLoader!.load(
+      staticFile(relPath),
+      (t) => {
+        t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+        t.wrapS = THREE.RepeatWrapping;
+        t.wrapT = THREE.RepeatWrapping;
+        t.anisotropy = 4;
+        t.needsUpdate = true;
+        resolve(t);
+      },
+      undefined,
+      () => resolve(null),
+    );
+  });
+}
+
+/** Memuat paket tekstur PBR (`textures/pbr/<slug>/albedo|normal|roughness|ao.jpg`) sekali dengan cache Promise. */
+export function loadPbrTextureSetCached(setPath: string, hasAo = true): Promise<PbrTextureSet> {
+  const clean = setPath.replace(/\/+$/, "");
+  const key = `${clean}|ao=${hasAo ? 1 : 0}`;
+  let p = texSetCache.get(key);
+  if (!p) {
+    p = Promise.all([
+      loadSingleTex(`${clean}/albedo.jpg`, true),
+      loadSingleTex(`${clean}/normal.jpg`, false),
+      loadSingleTex(`${clean}/roughness.jpg`, false),
+      hasAo ? loadSingleTex(`${clean}/ao.jpg`, false) : Promise.resolve(null),
+    ]).then(([map, normalMap, roughnessMap, aoMap]) => {
+      const res: PbrTextureSet = { map, normalMap, roughnessMap, aoMap };
+      texSetResolved.set(key, res);
+      return res;
+    });
+    texSetCache.set(key, p);
+  }
+  return p;
+}
+
+/** Hook Remotion-safe untuk memuat set tekstur PBR dengan repeat UV opsional + delayRender. */
+export function usePbrTextures(
+  setPath: string,
+  opts?: { repeat?: number | [number, number]; offset?: [number, number]; hasAo?: boolean },
+): PbrTextureSet {
+  const clean = setPath.replace(/\/+$/, "");
+  const hasAo = opts?.hasAo ?? true;
+  const key = `${clean}|ao=${hasAo ? 1 : 0}`;
+  const cached = texSetResolved.get(key) ?? null;
+  const [baseSet, setBaseSet] = useState<PbrTextureSet | null>(cached);
+  const { invalidate, advance } = useThree();
+  const [handle] = useState(() => (cached ? null : delayRender(`pbr ${clean}`)));
+  const releasedRef = useRef(Boolean(cached));
+
+  useEffect(() => {
+    if (texSetResolved.has(key)) {
+      setBaseSet(texSetResolved.get(key)!);
+      return;
+    }
+    let alive = true;
+    loadPbrTextureSetCached(clean, hasAo).then((s) => {
+      if (alive) setBaseSet(s);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [clean, hasAo, key]);
+
+  useEffect(() => {
+    if (!baseSet || handle === null || releasedRef.current) return;
+    invalidate();
+    let dead = false;
+    const id = requestAnimationFrame(() => {
+      if (dead) return;
+      invalidate();
+      advance(performance.now() / 1000, true);
+      requestAnimationFrame(() => {
+        if (dead) return;
+        invalidate();
+        advance(performance.now() / 1000, true);
+        if (!releasedRef.current) {
+          releasedRef.current = true;
+          continueRender(handle);
+        }
+      });
+    });
+    return () => {
+      dead = true;
+      cancelAnimationFrame(id);
+    };
+  }, [baseSet, handle, invalidate, advance]);
+
+  useEffect(() => {
+    return () => {
+      if (!releasedRef.current && handle !== null) {
+        releasedRef.current = true;
+        continueRender(handle);
+      }
+    };
+  }, [handle]);
+
+  const rep = opts?.repeat;
+  const off = opts?.offset;
+  return useMemo<PbrTextureSet>(() => {
+    if (!baseSet) return { map: null, normalMap: null, roughnessMap: null, aoMap: null };
+    if (!rep && !off) return baseSet;
+    return {
+      map: applyUvRepeat(baseSet.map, rep, off),
+      normalMap: applyUvRepeat(baseSet.normalMap, rep, off),
+      roughnessMap: applyUvRepeat(baseSet.roughnessMap, rep, off),
+      aoMap: applyUvRepeat(baseSet.aoMap, rep, off),
+    };
+  }, [baseSet, rep, off]);
+}
+

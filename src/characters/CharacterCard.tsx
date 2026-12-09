@@ -24,6 +24,25 @@ export const CARD = {
   yaw: 0,
 };
 
+let _softShadowTex: THREE.CanvasTexture | null = null;
+export function getSoftShadowTex(): THREE.CanvasTexture {
+  if (_softShadowTex) return _softShadowTex;
+  const cv = document.createElement("canvas");
+  cv.width = 128;
+  cv.height = 128;
+  const c = cv.getContext("2d")!;
+  const g = c.createRadialGradient(64, 64, 2, 64, 64, 58);
+  g.addColorStop(0.0, "rgba(255,255,255,1.0)");
+  g.addColorStop(0.35, "rgba(255,255,255,0.62)");
+  g.addColorStop(0.68, "rgba(255,255,255,0.18)");
+  g.addColorStop(1.0, "rgba(255,255,255,0.0)");
+  c.fillStyle = g;
+  c.fillRect(0, 0, 128, 128);
+  _softShadowTex = new THREE.CanvasTexture(cv);
+  _softShadowTex.needsUpdate = true;
+  return _softShadowTex;
+}
+
 export type BeanCardProps = {
   position: Vec3;
   height?: number;
@@ -31,6 +50,10 @@ export type BeanCardProps = {
   flip?: boolean;
   roll?: number;
   shadow?: boolean;
+  contactShadow?: boolean;
+  contactShadowOpacity?: number;
+  contactShadowScale?: number;
+  contactShadowColor?: string;
   tint?: string;
   faceCam?: boolean;
   yaw?: number;
@@ -41,7 +64,7 @@ export type BeanCardProps = {
   res?: number;
 };
 
-/** Kartu karakter 2D di ruang 3D dengan dukungan bayangan nyata (customDepthMaterial), rim light, & billboard Y dunia anti-gepeng. */
+/** Kartu karakter 2D di ruang 3D dengan dukungan bayangan nyata, contact shadow lembut, rim light, & billboard Y dunia anti-gepeng. */
 export const BeanCard: React.FC<BeanCardProps> = ({
   position,
   height = 2.0,
@@ -49,6 +72,10 @@ export const BeanCard: React.FC<BeanCardProps> = ({
   flip = false,
   roll = 0,
   shadow = true,
+  contactShadow,
+  contactShadowOpacity,
+  contactShadowScale = 1.0,
+  contactShadowColor = "#140e24",
   tint = "#fff1e0",
   faceCam = true,
   yaw = 0,
@@ -60,6 +87,7 @@ export const BeanCard: React.FC<BeanCardProps> = ({
 }) => {
   const camera = useThree((s) => s.camera);
   const groupRef = useRef<THREE.Group>(null);
+  const shadowTex = useMemo(() => getSoftShadowTex(), []);
   const { ctx, tex, buf } = useMemo(() => {
     const cv = document.createElement("canvas");
     cv.width = BW * res;
@@ -150,6 +178,10 @@ export const BeanCard: React.FC<BeanCardProps> = ({
   useFrame(orientToCam);
 
   const w = (height * BW) / BH;
+  const showContact = contactShadow ?? shadow;
+  const csOpacity = contactShadowOpacity ?? (realShadow ? 0.36 : 0.52);
+  const csRadius = 0.68 * (height / 2.0) * contactShadowScale;
+
   return (
     <group ref={groupRef} position={position} rotation={[0, faceCam ? 0 : yaw, 0]}>
       <group rotation={[0, 0, roll]}>
@@ -158,10 +190,19 @@ export const BeanCard: React.FC<BeanCardProps> = ({
           {rimMat ? <primitive object={rimMat} attach="material" /> : <meshBasicMaterial map={tex} transparent alphaTest={0.05} toneMapped={false} color={tint} side={THREE.DoubleSide} />}
         </mesh>
       </group>
-      {shadow && !realShadow && (
-        <mesh position={[0.1, 0.015, 0.05]} rotation={[-Math.PI / 2, 0, 0]} scale={[1, 0.4, 1]}>
-          <circleGeometry args={[0.55 * (height / 2.0), 20]} />
-          <meshBasicMaterial color="#1a1030" transparent opacity={0.38} />
+      {showContact && (
+        <mesh position={[0, 0.003, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[1.25, 0.58, 1]} renderOrder={1}>
+          <circleGeometry args={[csRadius, 32]} />
+          <meshBasicMaterial
+            map={shadowTex}
+            color={contactShadowColor}
+            transparent
+            opacity={csOpacity}
+            alphaTest={0.01}
+            depthWrite={false}
+            polygonOffset
+            polygonOffsetFactor={-4}
+          />
         </mesh>
       )}
     </group>
