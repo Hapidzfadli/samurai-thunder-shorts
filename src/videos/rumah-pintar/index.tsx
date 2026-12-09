@@ -14,7 +14,7 @@ import { Rig } from "../../camera";
 import { Watermark } from "../../engine/ui/Watermark";
 import type { Vec3 } from "../../engine/types";
 import { CinePost } from "../uji-acuan/cinepost";
-import { Debu, SKY_FRAG, canvasTex, clamp01, lerp, rnd, smooth, spline, useSkyEnv } from "../uji-acuan";
+import { Debu, SKY_FRAG, canvasTex, clamp01, lerp, rnd, smooth, spline, useSkyEnv } from "../uji-acuan/kit";
 import { Aset, Dunia, INT, RP } from "./dunia";
 import { Tokoh, type Ekspresi, type Pose } from "./tokoh";
 import { FB0, FB1, K, KE, LS, SLAM, TOTAL, WORDS, bicara } from "./linimasa";

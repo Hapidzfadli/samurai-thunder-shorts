@@ -9,6 +9,7 @@ Dibuat oleh `scripts/kit/blendkit_standar.py`. Nama pakai: `blendkit/<kategori>/
 | `blendkit/alam/pine-tree-monterey` | Pine Tree Monterey | Andrei Petrukovich | royalty_free | 15.26x17.58x16.93 | 20507 | 2734 |
 | `blendkit/alam/rocks` | Rocks | Patrik  | royalty_free | 1.57x0.41x1.36 | 14995 | 715 |
 | `blendkit/alam/tree-fern-large` | Tree Fern Large | Amanpreet Bajwa | royalty_free | 9.12x11.74x8.52 | 15000 | 3057 |
+| `blendkit/ayam/beautiful-comic-rooster` | Beautiful comic rooster | Joachim Bornemann | royalty_free | 0.42x0.45x0.4 | 29995 | 3072 |
 | `blendkit/bangunan/modern-one-storey-house` | Modern One Storey House | Blaž Mraz | royalty_free | 15.02x3.1x13.58 | 20979 | 7086 |
 | `blendkit/bangunan/office-building` | Office Building | Abraham Ballesteros | royalty_free | 9.0x27.18x9.0 | 19996 | 2500 |
 | `blendkit/bangunan/old-chinese-roof-house` | Old Chinese Roof House | Free poly | cc_zero | 15.33x7.53x8.81 | 20000 | 2701 |
@@ -18,6 +19,8 @@ Dibuat oleh `scripts/kit/blendkit_standar.py`. Nama pakai: `blendkit/<kategori>/
 | `blendkit/jalan/stylish-bench` | Stylish bench | Dovydas Alytas | royalty_free | 2.1x1.2x0.87 | 8000 | 720 |
 | `blendkit/jalan/traffic-cone-orange` | Traffic Cone Orange | Iteration Unlimited  | royalty_free | 0.45x0.91x0.45 | 1208 | 294 |
 | `blendkit/jalan/vintage-victorian-street-lamp-003` | Vintage Victorian Street Lamp 003 | Davide Tirindelli | royalty_free | 1.57x3.57x1.37 | 8000 | 869 |
+| `blendkit/karakter/andrew-asli` | Andrew (asli, scan manusia) | Kyb3r Project | royalty_free | 0.61x1.82x0.48 | 29998 | 1055 |
+| `blendkit/karakter/andrew-programer` | Andrew diubah: hoodie hitam + kacamata + headphone | Kyb3r Project (diubah oleh PZClip) | royalty_free | 0.61x1.85x0.48 | 31450 | 1152 |
 | `blendkit/langit/pink-sky` | Pink sky | Free poly | cc_zero | - | - | 209 |
 | `blendkit/langit/snow-field-clear-sky` | Snow Field Clear Sky | Nandu M | cc_zero | - | - | 224 |
 | `blendkit/langit/warm-yellow-sky` | Warm yellow sky | Free poly | cc_zero | - | - | 177 |

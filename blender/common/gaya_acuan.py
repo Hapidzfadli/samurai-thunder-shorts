@@ -326,6 +326,13 @@ def bake_albedo(o, res=1024):
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
     sc.cycles.device = "CPU"
+    if os.environ.get("BAKE_GPU"):  # Colab T4: bake jauh lebih cepat dengan CUDA/OptiX
+        pr = bpy.context.preferences.addons["cycles"].preferences
+        pr.compute_device_type = os.environ.get("BAKE_GPU", "CUDA")
+        pr.get_devices()
+        for d in pr.devices:
+            d.use = d.type != "CPU"
+        sc.cycles.device = "GPU"
     sc.cycles.samples = 16
     with bpy.context.temp_override(object=o, active_object=o, selected_objects=[o], selected_editable_objects=[o]):
         bpy.ops.object.select_all(action="DESELECT")

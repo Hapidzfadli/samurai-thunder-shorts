@@ -5,7 +5,7 @@
 /* Sudut sendi = sudut DUNIA (0 = ke bawah, + = ke depan/kanan).        */
 /* Tampak samping menghadap KANAN (flip kartu untuk kiri).              */
 /* ================================================================== */
-import { RetroParams, retroHandCanvas, retroJoints } from "./drawRetro";
+import { RetroParams, retroHandCanvas, retroJoints, retroRigInfo } from "./drawRetro";
 
 export type PP = Partial<RetroParams>;
 type Pt = [number, number];
@@ -88,8 +88,8 @@ export const walkFront = (ph: number, back = false, amp = 1): PP => {
 export const phaseOf = (dist: number, h: number, run = false) => dist / (h * (run ? 1.7 : 1.15));
 
 /* ------------------------------------------------------------------ aksi berbasis pose kunci */
-export type Prop = { kind: "ball" | "box" | "crate" | "chair" | "bag" | "hammer" | "crowbar" | "paper" | "flash" | "crateOpen" | "crateCut" | "camera" | "hat" | "railing" | "swing"; at: Pt; rot?: number; layer?: "back" | "front"; size?: number; on?: boolean };
-export type Action = { id: string; label: string; dur: number; view: "side" | "front"; pose: (t: number) => PP; props?: (t: number, p: RetroParams) => Prop[]; loop?: boolean };
+export type Prop = { kind: "ball" | "box" | "crate" | "chair" | "bag" | "hammer" | "crowbar" | "paper" | "flash" | "crateOpen" | "crateCut" | "camera" | "hat" | "railing" | "swing" | "fork" | "stetho" | "glass" | "grinder" | "wing"; at: Pt; rot?: number; layer?: "back" | "front"; size?: number; on?: boolean };
+export type Action = { id: string; label: string; dur: number; view: "side" | "front"; pose: (t: number, who?: RetroParams) => PP; props?: (t: number, p: RetroParams) => Prop[]; loop?: boolean };
 
 const mid = (a: Pt, b: Pt): Pt => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
 const SIT: PP = { legL: [88, -88], legR: [92, -92], armL: [52, 48], armR: [58, 40], pitch: 0 };
@@ -389,10 +389,131 @@ ACTIONS.push(
   ], BASE_FRONT) },
 );
 
+
+/* ---------------------------------------------------------------- aksi khusus "Dia Makan Satu Pesawat" (Lotito) */
+/** kf khusus Lotito: seperti `kf` tetapi `mouthOpen` ikut di-interpolasi (tidak loncat di titik tengah) */
+const kfM = (t: number, keys: Key[], base: PP): PP => {
+  const o = kf(t, keys, base);
+  const full = keys.map(([f, p]) => [f, ((p.mouthOpen ?? (base.mouthOpen as number | undefined) ?? 0) as number)] as [number, number]);
+  if (t <= full[0][0]) { o.mouthOpen = full[0][1]; return o; }
+  for (let i = 0; i < full.length - 1; i++) { const [t0, m0] = full[i], [t1, m1] = full[i + 1]; if (t <= t1) { o.mouthOpen = m0 + (m1 - m0) * ease((t - t0) / Math.max(1e-6, t1 - t0)); return o; } }
+  o.mouthOpen = full[full.length - 1][1];
+  return o;
+};
+/* ---------- IK lengan 2 ruas (tampak depan): tangan benar-benar menuju target di kanvas ---------- */
+const DEG = 180 / Math.PI;
+/** sudut [bahu, siku-relatif] agar tangan sampai di `tg`; `out` = sisi tekukan siku (+1 kanan kanvas, −1 kiri) */
+export const ik2 = (sh: Pt, tg: Pt, L: number, out: 1 | -1): [number, number] => {
+  const dx = tg[0] - sh[0], dy = tg[1] - sh[1];
+  const d = Math.min(Math.hypot(dx, dy), 2 * L * 0.995);
+  let phi = Math.atan2(dx, dy);
+  if (out > 0 && phi < -Math.PI / 2) phi += 2 * Math.PI; // buka ke [−90°, 270°) agar tak melompat saat tangan di atas bahu
+  if (out < 0 && phi > Math.PI / 2) phi -= 2 * Math.PI;
+  const g = Math.acos(d / (2 * L));
+  const opts: [number, number][] = [[phi + g, phi - g], [phi - g, phi + g]];
+  const ex = (o: [number, number]) => sh[0] + L * Math.sin(o[0]);
+  // cabang kontinu: siku selalu di sisi bawah (tidak pernah berbalik saat tangan melewati garis bahu)
+  void ex;
+  const best = out > 0 ? opts[1] : opts[0];
+  return [best[0] * DEG, (best[1] - best[0]) * DEG];
+};
+const lerp2 = (a: Pt, b: Pt, k: number): Pt => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+const bump = (t: number, a: number, b: number, c: number, d: number) => (t < a ? 0 : t < b ? ease((t - a) / (b - a)) : t < c ? 1 : t < d ? 1 - ease((t - c) / (d - c)) : 0);
+const rigOf = (who: RetroParams | undefined, extra: PP) => retroRigInfo({ build: "pir", ...(who ?? {}), ...BASE_FRONT, ...extra } as RetroParams);
+const EAT_N = 56;
+/** 0..1: seberapa tinggi tangan/garpu terangkat ke mulut (dipakai pose & properti 3D) */
+export const GULP_N = 80;
+export const eatLift = (id: string, t: number) => (id === "drink" ? bump(t, 0, 14, 32, 46) : id === "gulp" ? bump(t, 0, 14, 58, 70) : bump(t, 0, 14, 21, 36));
+/** siklus makan realistis: tangan turun ke perut → naik ke mulut → mulut menganga → gigit → turun sambil mengunyah */
+const eatPose = (t: number, who: RetroParams | undefined, N: number, id = "chew"): PP => {
+  const lift = eatLift(id, t);
+  const c = id === "gulp" ? 58 : 21; // saat tangan mulai turun
+  const chewAmp = ease((t - (c - 2)) / 3) * (1 - ease((t - (N - 4)) / 4));
+  const bob = 2.2 * lift + 1.4 * Math.abs(sinT(t, 8)) * chewAmp;
+  const info = rigOf(who, { bob });
+  const hx = info.head[0], hy = info.head[1], R = info.R;
+  const restR: Pt = [info.cx + info.bw * 0.5 + 8, info.bodyTop + info.bh * 0.66];
+  const mouthR: Pt = [hx + R * 0.5, hy + R * 0.78];
+  const armR = lerp2(ik2(info.shR, restR, info.seg, 1), ik2(info.shR, mouthR, info.seg, 1), lift); // interpolasi di ruang sendi → busur mulus, tanpa ayunan bahu
+  const tgL: Pt = [info.cx - info.bw * 0.46 - 6, info.bodyTop + info.bh * (0.6 - 0.1 * lift)];
+  const pre = t < 8 ? 0.1 : t < 15 ? 0.1 + 0.85 * ease((t - 8) / 7) : t < c - 6 ? 0.95 : t < c - 2 ? 0.95 * (1 - ease((t - (c - 6)) / 4)) : 0.1;
+  const chew = 0.5 + 0.3 * sinT(t - (c - 2), 8);
+  return {
+    ...BASE_FRONT, bob, armR, armL: ik2(info.shL, tgL, info.seg, -1),
+    mouthOpen: pre * (1 - chewAmp) + chew * chewAmp, headTilt: 4.5 * lift + 2 * sinT(t, 8) * chewAmp, squash: 0.01 * sinT(t, 8) * chewAmp, expr: "senang",
+  };
+};
+const chew = (t: number, who?: RetroParams): PP => eatPose(t, who, EAT_N);
+const forkUp = (t: number, who?: RetroParams): PP => eatPose(t, who, 48);
+const gulp = (t: number, who?: RetroParams): PP => eatPose(t, who, GULP_N, "gulp");
+/** minum: tangan membawa gelas ke mulut, kepala tengadah, minum, lalu turun */
+const drink = (t: number, who?: RetroParams): PP => {
+  const lift = bump(t, 0, 14, 32, 46);
+  const info = rigOf(who, { bob: 2 * lift });
+  const hx = info.head[0], hy = info.head[1], R = info.R;
+  const restR: Pt = [info.cx + info.bw * 0.5 + 8, info.bodyTop + info.bh * 0.66];
+  const armR = lerp2(ik2(info.shR, restR, info.seg, 1), ik2(info.shR, [hx + R * 0.52, hy + R * 0.9], info.seg, 1), lift);
+  const tgL: Pt = [info.cx - info.bw * 0.46 - 6, info.bodyTop + info.bh * 0.6];
+  return {
+    ...BASE_FRONT, bob: 2 * lift, armR, armL: ik2(info.shL, tgL, info.seg, -1),
+    headTilt: -12 * lift, mouthOpen: 0.1 + 0.3 * lift, expr: lift > 0.6 ? "senang" : "datar", squash: -0.012 * lift,
+  };
+};
+/** mengusap perut puas: telapak benar-benar melingkar di perut */
+const rubBelly = (t: number, who?: RetroParams): PP => {
+  const info = rigOf(who, { squash: -0.02 });
+  const th = (t / 36) * TAU;
+  const tgR: Pt = [info.cx + info.bw * 0.08 + 30 * Math.cos(th), info.bodyTop + info.bh * 0.66 + 20 * Math.sin(th)];
+  const tgL: Pt = [info.cx - info.bw * 0.5 - 8, info.bodyTop + info.bh * 0.62];
+  return {
+    ...BASE_FRONT, armR: ik2(info.shR, tgR, info.seg, 1), armL: ik2(info.shL, tgL, info.seg, -1),
+    squash: -0.02 + 0.01 * sinT(t, 18), headTilt: 2 * sinT(t, 36), expr: "senang", mouthOpen: 0.15,
+  };
+};
+/** menelan: dagu naik, tenggorokan turun, bahu naik, lega */
+const swallow = (t: number): PP => kfM(t, [
+  [0, { mouthOpen: 0.1 }],
+  [8, { mouthOpen: 0, headTilt: -7, bob: 3 }],
+  [15, { mouthOpen: 0, headTilt: -9, bob: 6, squash: -0.03 }],
+  [22, { mouthOpen: 0, headTilt: 0, bob: 0, squash: 0.04, expr: "senang" }],
+  [30, { mouthOpen: 0.15, expr: "senang" }],
+], BASE_FRONT);
+/** dokter menempelkan stetoskop ke perut lalu menggeleng takjub */
+const stetho = (t: number): PP => kfM(t, [
+  [0, { armR: [20, -20], armL: [-18, 10], expr: "datar" }],
+  [16, { armR: [28, -96], armL: [-18, 10], expr: "datar", headTilt: 4 }],
+  [26, { armR: [28, -96], armL: [-18, 10], expr: "kaget", headTilt: -3 }],
+  [36, { armR: [28, -96], armL: [-18, 10], expr: "kaget", headTilt: 5 }],
+  [46, { armR: [28, -96], armL: [-18, 10], expr: "kaget", headTilt: -5 }],
+], BASE_FRONT);
+/** menggerinda: dua tangan ke depan menahan gerinda, badan sedikit membungkuk, getar halus */
+const grind = (t: number): PP => ({
+  ...BASE_SIDE, pitch: 7 + 1.5 * sinT(t, 4), armL: [74, 28], armR: [78, 22], legL: [16, -14], legR: [-10, -8], bob: 0.8 * sinT(t, 4), expr: "datar",
+});
+/** mengangguk puas */
+const nodHappy = (t: number): PP => ({ ...BASE_FRONT, pitch: 2 + 4 * sinT(t, 30), headTilt: 2 * sinT(t, 30), bob: 2 * Math.abs(sinT(t, 30)), expr: "nyengir", armL: [-18, 10], armR: [18, -10] });
+const handBelly = (p: RetroParams): Pt => handR(p);
+ACTIONS.push(
+  { id: "chew", label: "MAKAN: SUAP GARPU → MULUT → KUNYAH", dur: EAT_N, view: "front", loop: true, pose: chew,
+    props: (t, p) => { const k = eatLift("chew", t); return [{ kind: "fork", at: handR(p), rot: -0.55 - 0.9 * k, size: 0.7 }]; } },
+  { id: "gulp", label: "MASUKKAN SATU PESAWAT UTUH KE MULUT (tahan di mulut)", dur: GULP_N, view: "front", pose: gulp },
+  { id: "swallow", label: "MENELAN (dagu naik, bahu naik)", dur: 30, view: "front", pose: swallow },
+  { id: "drink", label: "MINUM AIR DARI GELAS BESAR", dur: 48, view: "front", pose: drink,
+    props: (t, p) => { const k = eatLift("drink", t); return [{ kind: "glass", at: [handR(p)[0], handR(p)[1] - 24], rot: -0.5 * k, size: 1 }]; } },
+  { id: "rubBelly", label: "MENGUSAP PERUT PUAS", dur: 36, view: "front", loop: true, pose: rubBelly },
+  { id: "forkUp", label: "SATU SUAPAN GARPU RAKSASA (gigit)", dur: 48, view: "front", pose: forkUp,
+    props: (t, p) => { const k = eatLift("forkUp", t); return [{ kind: "fork", at: handR(p), rot: -0.55 - 0.9 * k, size: 0.7 }]; } },
+  { id: "stetho", label: "DOKTER: STETOSKOP DI PERUT, MENGGELENG TAKJUB", dur: 46, view: "front", pose: stetho,
+    props: (_t, p) => [{ kind: "stetho", at: handBelly(p), size: 1 }] },
+  { id: "grind", label: "MENGGERINDA LOGAM (percikan)", dur: 20, view: "side", loop: true, pose: grind,
+    props: (_t, p) => [{ kind: "grinder", at: mid(handR(p), handL(p)), size: 1, on: true }] },
+  { id: "nodHappy", label: "MENGANGGUK PUAS", dur: 30, view: "front", loop: true, pose: nodHappy },
+);
+
 /** Mengambil pose siap pakai dari pustaka `ACTIONS` berdasarkan id dan frame `t`. */
 export const poseOf = (id: string, t: number, who: RetroParams): RetroParams => {
   const a = ACTIONS.find((x) => x.id === id)!;
-  return { ...who, ...(a.view === "side" ? BASE_SIDE : BASE_FRONT), light: -1, ...a.pose(t) } as RetroParams;
+  return { ...who, ...(a.view === "side" ? BASE_SIDE : BASE_FRONT), light: -1, ...a.pose(t, who) } as RetroParams;
 };
 
 /* ================================================================== */

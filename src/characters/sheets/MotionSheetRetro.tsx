@@ -190,6 +190,36 @@ export const drawProp = (c: CanvasRenderingContext2D, pr: Prop) => {
       c.closePath(); c.fill();
     }
   }
+  if (pr.kind === "fork") {
+    c.strokeStyle = INK; c.lineWidth = 8; c.fillStyle = "#c8ccd4";
+    c.fillRect(-7 * z, -120 * z, 14 * z, 130 * z); c.strokeRect(-7 * z, -120 * z, 14 * z, 130 * z);
+    c.fillRect(-32 * z, -178 * z, 64 * z, 16 * z); c.strokeRect(-32 * z, -178 * z, 64 * z, 16 * z);
+    [-26, -9, 9, 26].forEach((tx) => { c.fillRect((tx - 5) * z, -240 * z, 10 * z, 66 * z); c.strokeRect((tx - 5) * z, -240 * z, 10 * z, 66 * z); });
+  }
+  if (pr.kind === "wing") {
+    c.fillStyle = "#e8ecef";
+    c.beginPath(); c.moveTo(-40 * z, 6 * z); c.lineTo(46 * z, -26 * z); c.lineTo(36 * z, 8 * z); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = "#c8453a"; c.fillRect(-4 * z, -8 * z, 22 * z, 6 * z);
+  }
+  if (pr.kind === "stetho") {
+    c.strokeStyle = INK; c.lineWidth = 8; c.fillStyle = "#cfd3d8";
+    c.beginPath(); c.arc(0, 0, 22 * z, 0, 7); c.fill(); c.stroke();
+    c.strokeStyle = "#2a2a2a"; c.lineWidth = 6;
+    c.beginPath(); c.moveTo(0, -22 * z); c.quadraticCurveTo(-90 * z, -120 * z, -40 * z, -230 * z); c.stroke();
+  }
+  if (pr.kind === "glass") {
+    c.fillStyle = "rgba(150,200,235,0.85)";
+    c.beginPath(); c.moveTo(-34 * z, -70 * z); c.lineTo(34 * z, -70 * z); c.lineTo(28 * z, 40 * z); c.lineTo(-28 * z, 40 * z); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = "rgba(255,255,255,0.6)"; c.fillRect(-26 * z, -60 * z, 10 * z, 80 * z);
+  }
+  if (pr.kind === "grinder") {
+    c.fillStyle = "#d0562a"; c.fillRect(-60 * z, -26 * z, 120 * z, 52 * z); c.strokeRect(-60 * z, -26 * z, 120 * z, 52 * z);
+    c.fillStyle = "#9aa0a8"; c.beginPath(); c.arc(76 * z, 0, 30 * z, 0, 7); c.fill(); c.stroke();
+    if (pr.on) {
+      c.fillStyle = "#ffd84a";
+      for (let i = 0; i < 11; i++) { const a = -0.9 + i * 0.18; c.fillRect(100 * z + Math.cos(a) * (30 + (i % 4) * 24) * z, Math.sin(a) * (30 + (i % 3) * 22) * z - 8 * z, 9 * z, 9 * z); }
+    }
+  }
   if (pr.kind === "swing") {
     c.strokeStyle = "#6a6a64"; c.lineWidth = 5;
     c.beginPath(); c.moveTo(-26 * z, -500 * z); c.lineTo(-26 * z, 0); c.moveTo(26 * z, -500 * z); c.lineTo(26 * z, 0); c.stroke();

@@ -1,100 +1,96 @@
-# Katalog Kit Efek Suara CC0 (PZClip)
+# Katalog Kit Efek Suara (CC0, prosedural)
 
-Total: **54 efek** prosedural CC0 (`44,1 kHz`, mono, puncak `0,9`), tersebar di **8 kategori**.
 
-- Pemakaian Python: `from sfx_kit import kit` -> `put(out, kit("petir_retak"), t, 0.9)` atau `bed(out, kit("hujan", dur=8), t0, t1, 0.35)`
-- Pemakaian Remotion: `<Audio src={staticFile("sfx/cuaca/petir_retak.wav")} />`
+## cuaca
 
-## Kategori `cuaca` (7)
+| nama | durasi | loop | keterangan |
+|---|---|---|---|
+| `petir_retak` | 1.6 dtk |  | Retak petir tajam dekat |
+| `petir_gemuruh` | 4.0 dtk |  | Gemuruh petir panjang menjauh |
+| `hujan` | 5.75 dtk | ya | Hujan deras |
+| `hujan_teredam` | 5.75 dtk | ya | Hujan dari dalam ruangan |
+| `angin` | 5.75 dtk | ya | Angin berdesir |
+| `gelombang` | 5.75 dtk | ya | Ombak pantai |
+| `jangkrik` | 5.75 dtk | ya | Jangkrik malam |
 
-| Nama | Durasi | Loop | File | Deskripsi |
-|---|---:|:---:|---|---|
-| `hujan` | 6.00 dtk | Ya | `sfx/cuaca/hujan.wav` | Hujan sedang berulang halus |
-| `hujan_deras` | 6.00 dtk | Ya | `sfx/cuaca/hujan_deras.wav` | Hujan badai deras berulang |
-| `angin` | 6.00 dtk | Ya | `sfx/cuaca/angin.wav` | Embusan angin luar ruangan |
-| `angin_kencang` | 5.00 dtk | Ya | `sfx/cuaca/angin_kencang.wav` | Angin kencang menderu |
-| `petir_retak` | 2.40 dtk | Tidak | `sfx/cuaca/petir_retak.wav` | Sambaran petir retak tajam + gema |
-| `guntur` | 3.20 dtk | Tidak | `sfx/cuaca/guntur.wav` | Guntur jauh menggema |
-| `ombak` | 6.00 dtk | Ya | `sfx/cuaca/ombak.wav` | Deburan ombak laut berulang |
+## listrik_api
 
-## Kategori `listrik_api` (7)
+| nama | durasi | loop | keterangan |
+|---|---|---|---|
+| `sengat` | 0.75 dtk |  | Sengatan/sambaran listrik |
+| `statis_naik` | 0.45 dtk |  | Listrik statis menegang sebelum sambaran |
+| `api_berderak` | 4.75 dtk | ya | Api berderak |
+| `desis` | 1.2 dtk |  | Desis uap/api padam |
+| `percikan_gesek` | 1.6 dtk |  | Percikan logam bergesek |
 
-| Nama | Durasi | Loop | File | Deskripsi |
-|---|---:|:---:|---|---|
-| `api_percik` | 1.40 dtk | Tidak | `sfx/listrik_api/api_percik.wav` | Percikan api & gesekan logam |
-| `api_unggun` | 5.00 dtk | Ya | `sfx/listrik_api/api_unggun.wav` | Kobaran & letupan kayu bakar |
-| `ledakan` | 1.90 dtk | Tidak | `sfx/listrik_api/ledakan.wav` | Ledakan berat sub-bass + blast |
-| `listrik_dengung` | 4.00 dtk | Ya | `sfx/listrik_api/listrik_dengung.wav` | Dengung transformator/tegangan tinggi |
-| `listrik_sengat` | 0.42 dtk | Tidak | `sfx/listrik_api/listrik_sengat.wav` | Sengatan busur listrik singkat |
-| `uap_semprot` | 0.55 dtk | Tidak | `sfx/listrik_api/uap_semprot.wav` | Semburan uap tekanan tinggi (SteamWipe) |
-| `desis_panas` | 1.60 dtk | Tidak | `sfx/listrik_api/desis_panas.wav` | Desis penggorengan/logam panas |
+## benda
 
-## Kategori `benda` (9)
+| nama | durasi | loop | keterangan |
+|---|---|---|---|
+| `tuang_air` | 1.5 dtk |  | Air dituang |
+| `cipratan_kecil` | 0.55 dtk |  | Cipratan kecil |
+| `cipratan_besar` | 2.4 dtk |  | Cipratan/jatuh ke air besar |
+| `kaca_pecah` | 0.9 dtk |  | Kaca pecah |
+| `beton_runtuh` | 1.6 dtk |  | Beton runtuh |
+| `logam_berderit` | 2.2 dtk |  | Logam berderit tertekan |
+| `kabel_putus` | 1.3 dtk |  | Kabel menegang lalu putus |
+| `baut_lepas` | 0.22 dtk |  | Baut/pen terlepas |
+| `pasir_tuang` | 1.8 dtk |  | Pasir dituang |
+| `kertas` | 0.7 dtk |  | Kertas/lembar digeser |
+| `ketuk_kayu` | 1.04 dtk |  | Ketukan kayu beruntun |
+| `pintu` | 0.9 dtk |  | Pintu menutup |
+| `ayunan_berderit` | 1.4 dtk |  | Rantai/ayunan berderit |
+| `denting` | 1.2 dtk |  | Denting benda kecil jatuh |
 
-| Nama | Durasi | Loop | File | Deskripsi |
-|---|---:|:---:|---|---|
-| `hentak_bass` | 0.65 dtk | Tidak | `sfx/benda/hentak_bass.wav` | Hantaman sub-bass sinematik hook/klimaks |
-| `debam` | 0.25 dtk | Tidak | `sfx/benda/debam.wav` | Benda jatuh/terbentur tumpul |
-| `klik_kayu` | 0.12 dtk | Tidak | `sfx/benda/klik_kayu.wav` | Ketukan kayu/mekanik singkat |
-| `kentongan` | 1.04 dtk | Tidak | `sfx/benda/kentongan.wav` | Kentongan bambu beruntun |
-| `pintu_derit` | 0.90 dtk | Tidak | `sfx/benda/pintu_derit.wav` | Derit engsel pintu tua |
-| `pintu_banting` | 0.55 dtk | Tidak | `sfx/benda/pintu_banting.wav` | Pintu terbanting keras |
-| `kaca_pecah` | 0.85 dtk | Tidak | `sfx/benda/kaca_pecah.wav` | Kaca pecah berhamburan |
-| `logam_bentur` | 0.90 dtk | Tidak | `sfx/benda/logam_bentur.wav` | Benturan besi/logam nyaring |
-| `kertas_robek` | 0.70 dtk | Tidak | `sfx/benda/kertas_robek.wav` | Kertas diremas/dilempar |
+## gerak
 
-## Kategori `gerak` (7)
+| nama | durasi | loop | keterangan |
+|---|---|---|---|
+| `pukul` | 0.4 dtk |  | Pukulan/tampar tumpul |
+| `langkah` | 1.42 dtk |  | Langkah kaki berurutan |
+| `gedebuk` | 0.25 dtk |  | Jatuh/benturan berat |
+| `telan` | 0.25 dtk |  | Menelan ludah |
+| `swoosh` | 0.35 dtk |  | Sapuan cepat (transisi/ayunan) |
+| `melesat` | 0.35 dtk |  | Benda melesat lewat |
+| `pop` | 0.12 dtk |  | Letupan kecil lucu |
+| `boing` | 0.35 dtk |  | Memantul pegas |
+| `decit` | 0.4 dtk |  | Decit karet/sepatu |
+| `kamera_jepret` | 0.45 dtk |  | Jepretan kamera |
 
-| Nama | Durasi | Loop | File | Deskripsi |
-|---|---:|:---:|---|---|
-| `langkah_kaki` | 1.61 dtk | Tidak | `sfx/gerak/langkah_kaki.wav` | Langkah kaki 4 ketuk ritmis |
-| `desir_cepat` | 0.35 dtk | Tidak | `sfx/gerak/desir_cepat.wav` | Swoosh gerakan cepat / transisi kamera |
-| `lesat` | 0.35 dtk | Tidak | `sfx/gerak/lesat.wav` | Benda kecil melesat cepat |
-| `pantul_komik` | 0.35 dtk | Tidak | `sfx/gerak/pantul_komik.wav` | Efek pegas/komik memantul |
-| `teguk` | 0.25 dtk | Tidak | `sfx/gerak/teguk.wav` | Menelan/kaget komik |
-| `pasir_tuang` | 1.80 dtk | Tidak | `sfx/gerak/pasir_tuang.wav` | Butiran pasir/beras dituang |
-| `gemerisik` | 1.20 dtk | Tidak | `sfx/gerak/gemerisik.wav` | Gemerisik dedaunan/pakaian |
+## ui
 
-## Kategori `ui` (7)
+| nama | durasi | loop | keterangan |
+|---|---|---|---|
+| `tik` | 0.12 dtk |  | Tik jam/HUD halus |
+| `bip` | 0.12 dtk |  | Bip tinggi |
+| `hud` | 0.22 dtk |  | Penanda progres HUD naik |
+| `gong` | 2.2 dtk |  | Gong punchline |
+| `sub_drop` | 0.65 dtk |  | Sub-bass punch hook detik 0 |
+| `uap_sapu` | 0.55 dtk |  | Uap menyapu (transisi) |
 
-| Nama | Durasi | Loop | File | Deskripsi |
-|---|---:|:---:|---|---|
-| `pop` | 0.12 dtk | Tidak | `sfx/ui/pop.wav` | Pop gelembung/callout muncul |
-| `bip` | 0.12 dtk | Tidak | `sfx/ui/bip.wav` | Bip digital bersih |
-| `hud_hitung` | 0.22 dtk | Tidak | `sfx/ui/hud_hitung.wav` | Bunyi HUD progres/tahap |
-| `kamera_jepret` | 0.45 dtk | Tidak | `sfx/ui/kamera_jepret.wav` | Jepret kamera + kilat |
-| `lonceng_ting` | 1.10 dtk | Tidak | `sfx/ui/lonceng_ting.wav` | Ting lonceng ide/jawaban benar |
-| `kilau_berhasil` | 0.85 dtk | Tidak | `sfx/ui/kilau_berhasil.wav` | Arpeggio kilau sukses/payoff |
-| `alarm_salah` | 0.42 dtk | Tidak | `sfx/ui/alarm_salah.wav` | Buzz peringatan gagal/salah |
+## kendaraan
 
-## Kategori `kendaraan` (7)
+| nama | durasi | loop | keterangan |
+|---|---|---|---|
+| `klakson` | 0.6 dtk |  | Klakson mobil |
+| `mesin` | 3.75 dtk | ya | Mesin menderu |
+| `truk_tiba` | 4.0 dtk |  | Truk mendekat & berhenti |
+| `kereta_lewat` | 2.8 dtk |  | Kereta lewat |
+| `kipas` | 3.75 dtk | ya | Kipas/baling berputar |
+| `roda_putar` | 3.2 dtk |  | Roda keberuntungan berputar melambat |
 
-| Nama | Durasi | Loop | File | Deskripsi |
-|---|---:|:---:|---|---|
-| `kereta_lewat` | 2.60 dtk | Tidak | `sfx/kendaraan/kereta_lewat.wav` | Kereta uap melintas Doppler 3 lapis |
-| `mesin` | 5.00 dtk | Ya | `sfx/kendaraan/mesin.wav` | Mesin kendaraan/lokomotif idle berulang |
-| `mesin_ngebut` | 2.50 dtk | Tidak | `sfx/kendaraan/mesin_ngebut.wav` | Mesin akselerasi putaran tinggi |
-| `klakson` | 0.55 dtk | Tidak | `sfx/kendaraan/klakson.wav` | Klakson mobil klasik dua nada |
-| `rem_decit` | 1.20 dtk | Tidak | `sfx/kendaraan/rem_decit.wav` | Decit rem mendadak/ban selip |
-| `baling_kipas` | 4.00 dtk | Ya | `sfx/kendaraan/baling_kipas.wav` | Putaran kipas/baling-baling |
-| `drone_dengung` | 4.00 dtk | Ya | `sfx/kendaraan/drone_dengung.wav` | Dengung baling-baling drone |
+## makhluk
 
-## Kategori `makhluk` (5)
+| nama | durasi | loop | keterangan |
+|---|---|---|---|
+| `beruang_geram` | 1.1 dtk |  | Geraman beruang |
+| `burung_hantu` | 0.9 dtk |  | Hu-hu burung hantu |
 
-| Nama | Durasi | Loop | File | Deskripsi |
-|---|---:|:---:|---|---|
-| `burung_hantu` | 0.90 dtk | Tidak | `sfx/makhluk/burung_hantu.wav` | Suara hu-huu burung hantu malam |
-| `jangkrik` | 5.00 dtk | Ya | `sfx/makhluk/jangkrik.wav` | Jangkrik malam berulang |
-| `cit_tikus` | 0.70 dtk | Tidak | `sfx/makhluk/cit_tikus.wav` | Cicit tikus/hewan kecil |
-| `kicau_burung` | 0.90 dtk | Tidak | `sfx/makhluk/kicau_burung.wav` | Kicau burung pagi 3 nada |
-| `serangga_dengung` | 3.50 dtk | Ya | `sfx/makhluk/serangga_dengung.wav` | Dengung lebah/serangga terbang |
+## suasana
 
-## Kategori `suasana` (5)
-
-| Nama | Durasi | Loop | File | Deskripsi |
-|---|---:|:---:|---|---|
-| `ruang` | 5.00 dtk | Ya | `sfx/suasana/ruang.wav` | Ambience ruangan hening |
-| `ruang_ramai` | 5.00 dtk | Ya | `sfx/suasana/ruang_ramai.wav` | Suasana ruangan dengan gumaman pelan |
-| `kabel_tegang` | 1.30 dtk | Tidak | `sfx/suasana/kabel_tegang.wav` | Kabel baja putus/denting tegang |
-| `logam_mengerang` | 2.20 dtk | Tidak | `sfx/suasana/logam_mengerang.wav` | Derit rangka besi menahan beban |
-| `beton_runtuh` | 1.60 dtk | Tidak | `sfx/suasana/beton_runtuh.wav` | Runtuhan batu/beton keras |
+| nama | durasi | loop | keterangan |
+|---|---|---|---|
+| `keramaian` | 2.5 dtk |  | Penonton riuh/tepuk |
+| `ruang` | 5.75 dtk | ya | Desis ruangan (room tone) |
+| `dengung` | 5.75 dtk | ya | Dengung tegang |
+| `rustle` | 1.2 dtk |  | Gesekan daun/kain |

@@ -1,0 +1,14 @@
+[
+ {"scene": "s01_hook", "takes": 4, "lines": [["tegang", "Bocah ini membajak trem satu kota... pakai remot TV.", "dodi"]]},
+ {"scene": "s02_konteks", "takes": 4, "lines": [
+   ["narasi", "Lodz, Polandia, tahun dua ribu delapan. Umurnya baru empat belas tahun.", "dodi"],
+   ["narasi", "Diam-diam dia menyelinap ke depo trem, mempelajari cara wesel rel berpindah.", "dodi"],
+   ["santai", "Lalu dia mengutak-atik remot TV, sampai bisa memindahkan wesel dari pinggir jalan.", "dodi"]]},
+ {"scene": "s03_eskalasi", "takes": 4, "lines": [
+   ["tegas", "Satu klik, trem berbelok ke jalur yang salah.", "dodi"],
+   ["tegang", "Klik lagi, trem kedua melompat dari rel.", "dodi"],
+   ["tegas", "Empat trem anjlok. Belasan penumpang terluka.", "dodi"]]},
+ {"scene": "s05_klimaks", "takes": 4, "lines": [
+   ["santai", "Waktu ditangkap, alasannya sederhana: kota ini dia anggap kereta mainan raksasa.", "dodi"],
+   ["santai", "Bedanya... kereta mainan tidak membawa penumpang.", "dodi"]]}
+]

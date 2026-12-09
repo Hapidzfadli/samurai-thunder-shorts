@@ -1,231 +1,173 @@
-"""Kit 54 Efek Suara CC0 Prosedural Siap Pakai (`scripts/audio/sfx_kit.py` -> `public/sfx/`).
+"""Kit efek suara siap pakai (CC0 — dibuat prosedural dari sfx_engine.py, tanpa sampel pihak ketiga).
 
-Pemakaian di skrip mixer Python (`build_<slug>.py`):
-    from sfx_kit import kit
-    put(out, kit("petir_retak"), t, 0.9)
-    bed(out, kit("hujan", dur=8), t0, t1, 0.35)
-
-CLI:
-    python3 scripts/audio/sfx_kit.py list
-    python3 scripts/audio/sfx_kit.py render
-    python3 scripts/audio/sfx_kit.py info petir_retak
+Pakai:
+  python3 scripts/audio/sfx_kit.py list                 # daftar katalog
+  python3 scripts/audio/sfx_kit.py render [nama ...]    # tulis public/sfx/<kategori>/<nama>.wav + manifest.json
+  python3 scripts/audio/sfx_kit.py play-sheet           # satu WAV demo berurutan (cek telinga)
+Di skrip build_<slug>.py:
+  from sfx_kit import kit
+  put(out, kit("petir_retak"), t, 0.9)          # array mono float32, SR 44100
+  put(out, kit("hujan", dur=8), t0)             # parameter bisa ditimpa
+Di Remotion: <Audio src={staticFile("sfx/cuaca/petir_retak.wav")} /> (lihat public/sfx/manifest.json).
+Loop = bisa diulang mulus (ujung dicross-fade); one-shot = sekali bunyi.
 """
-import argparse
-import json
-import sys
-import wave
-from dataclasses import dataclass
+from __future__ import annotations
+import json, sys, wave
 from pathlib import Path
-from typing import Any, Callable, Dict
-
 import numpy as np
-
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).parent))
 import sfx_engine as E
 
-SFX_DIR = ROOT / "public" / "sfx"
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "public" / "sfx"
 SR = E.SR
 
+# nama: (fungsi, kwargs bawaan, kategori, loop?, deskripsi)
+_R = {}
+def _r(name, fn, cat, desc, loop=False, **kw):
+    _R[name] = (fn, kw, cat, loop, desc)
 
-@dataclass(frozen=True)
-class SfxEntry:
-    name: str
-    category: str
-    fn: Callable[..., np.ndarray]
-    loop: bool
-    desc: str
-    defaults: Dict[str, Any]
-
-
-REGISTRY: Dict[str, SfxEntry] = {}
-
-
-def _r(name: str, category: str, fn: Callable[..., np.ndarray], loop: bool = False, desc: str = "", **defaults: Any) -> None:
-    REGISTRY[name] = SfxEntry(name=name, category=category, fn=fn, loop=loop, desc=desc, defaults=defaults)
-
-
-# ---------------------------------------------------------------------------
-# 54 Efek Prosedural CC0 (8 kategori: cuaca, listrik_api, benda, gerak, ui, kendaraan, makhluk, suasana)
-# ---------------------------------------------------------------------------
-
-# 1. cuaca (7)
-_r("hujan", "cuaca", E.sfx_rain, loop=True, desc="Hujan sedang berulang halus", dur=6.0, heavy=False, seed=101)
-_r("hujan_deras", "cuaca", E.sfx_rain, loop=True, desc="Hujan badai deras berulang", dur=6.0, heavy=True, seed=103)
-_r("angin", "cuaca", lambda dur=6.0, seed=1: E.norm(E.make_loopable(E.sfx_wind(dur, seed)), 0.9), loop=True, desc="Embusan angin luar ruangan", dur=6.0, seed=1)
-_r("angin_kencang", "cuaca", E.sfx_wind_howl, loop=True, desc="Angin kencang menderu", dur=5.0, seed=105)
-_r("petir_retak", "cuaca", E.sfx_thunder_crack, loop=False, desc="Sambaran petir retak tajam + gema", dur=2.4, seed=111)
-_r("guntur", "cuaca", E.sfx_thunder_rumble, loop=False, desc="Guntur jauh menggema", dur=3.2, seed=115)
-_r("ombak", "cuaca", lambda dur=6.0, seed=941: E.norm(E.make_loopable(E.sfx_waves(dur, seed)), 0.9), loop=True, desc="Deburan ombak laut berulang", dur=6.0, seed=941)
-
-# 2. listrik_api (7)
-_r("api_percik", "listrik_api", E.sfx_sparks_screech, loop=False, desc="Percikan api & gesekan logam", dur=1.4, seed=811)
-_r("api_unggun", "listrik_api", E.sfx_fire_crackle, loop=True, desc="Kobaran & letupan kayu bakar", dur=5.0, seed=121)
-_r("ledakan", "listrik_api", E.sfx_explosion, loop=False, desc="Ledakan berat sub-bass + blast", dur=1.9, seed=125)
-_r("listrik_dengung", "listrik_api", E.sfx_electric_hum, loop=True, desc="Dengung transformator/tegangan tinggi", dur=4.0, f0=100.0, seed=131)
-_r("listrik_sengat", "listrik_api", E.sfx_zap, loop=False, desc="Sengatan busur listrik singkat", dur=0.42, seed=135)
-_r("uap_semprot", "listrik_api", E.sfx_steam_wipe, loop=False, desc="Semburan uap tekanan tinggi (SteamWipe)", dur=0.55, seed=831)
-_r("desis_panas", "listrik_api", E.sfx_sizzle, loop=False, desc="Desis penggorengan/logam panas", dur=1.6, seed=139)
-
-# 3. benda (9)
-_r("hentak_bass", "benda", E.sfx_sub_drop, loop=False, desc="Hantaman sub-bass sinematik hook/klimaks", dur=0.65, f0=95.0, f1=30.0)
-_r("debam", "benda", E.sfx_thump, loop=False, desc="Benda jatuh/terbentur tumpul", seed=3, f=70.0)
-_r("klik_kayu", "benda", E.sfx_tik, loop=False, desc="Ketukan kayu/mekanik singkat", f=2200.0, seed=7, d=0.04)
-_r("kentongan", "benda", E.sfx_wood_knock, loop=False, desc="Kentongan bambu beruntun", n_hits=4, gap=0.16)
-_r("pintu_derit", "benda", E.sfx_door, loop=False, desc="Derit engsel pintu tua", seed=8)
-_r("pintu_banting", "benda", E.sfx_door_slam, loop=False, desc="Pintu terbanting keras", seed=141)
-_r("kaca_pecah", "benda", E.sfx_glass_break, loop=False, desc="Kaca pecah berhamburan", dur=0.85, seed=145)
-_r("logam_bentur", "benda", E.sfx_metal_clang, loop=False, desc="Benturan besi/logam nyaring", dur=0.9, f0=520.0, seed=149)
-_r("kertas_robek", "benda", E.sfx_paper, loop=False, desc="Kertas diremas/dilempar", seed=19)
-
-# 4. gerak (7)
-_r("langkah_kaki", "gerak", E.sfx_footsteps, loop=False, desc="Langkah kaki 4 ketuk ritmis", n_steps=4, gap=0.34, seed=155)
-_r("desir_cepat", "gerak", E.sfx_swoosh, loop=False, desc="Swoosh gerakan cepat / transisi kamera", dur=0.35, seed=20)
-_r("lesat", "gerak", E.sfx_whiz, loop=False, desc="Benda kecil melesat cepat", seed=16)
-_r("pantul_komik", "gerak", E.sfx_boing, loop=False, desc="Efek pegas/komik memantul", f0=380.0, dur=0.35)
-_r("teguk", "gerak", E.sfx_gulp, loop=False, desc="Menelan/kaget komik")
-_r("pasir_tuang", "gerak", E.sfx_sand_pour, loop=False, desc="Butiran pasir/beras dituang", dur=1.8, seed=821)
-_r("gemerisik", "gerak", E.sfx_rustle, loop=False, desc="Gemerisik dedaunan/pakaian", dur=1.2, seed=2)
-
-# 5. ui (7)
-_r("pop", "ui", E.sfx_pop, loop=False, desc="Pop gelembung/callout muncul", f=600.0)
-_r("bip", "ui", E.sfx_beep, loop=False, desc="Bip digital bersih", f=1760.0, dur=0.12)
-_r("hud_hitung", "ui", E.sfx_hud, loop=False, desc="Bunyi HUD progres/tahap", n=2)
-_r("kamera_jepret", "ui", E.sfx_camera_snap, loop=False, desc="Jepret kamera + kilat", seed=961)
-_r("lonceng_ting", "ui", E.sfx_bell_ding, loop=False, desc="Ting lonceng ide/jawaban benar", dur=1.1, f0=1320.0)
-_r("kilau_berhasil", "ui", E.sfx_sparkle_chime, loop=False, desc="Arpeggio kilau sukses/payoff", dur=0.85)
-_r("alarm_salah", "ui", E.sfx_error_buzz, loop=False, desc="Buzz peringatan gagal/salah", dur=0.42)
-
-# 6. kendaraan (7)
-_r("kereta_lewat", "kendaraan", E.sfx_train_pass, loop=False, desc="Kereta uap melintas Doppler 3 lapis", dur=2.6, seed=801)
-_r("mesin", "kendaraan", lambda dur=5.0, f0=38.0, seed=11, rev=1.0: E.norm(E.make_loopable(E.sfx_engine(dur, f0, seed, rev)), 0.9), loop=True, desc="Mesin kendaraan/lokomotif idle berulang", dur=5.0, f0=38.0, seed=11, rev=1.0)
-_r("mesin_ngebut", "kendaraan", lambda dur=2.5, f0=42.0, seed=12, rev=1.65: E.sfx_engine(dur, f0, seed, rev), loop=False, desc="Mesin akselerasi putaran tinggi", dur=2.5, f0=42.0, seed=12, rev=1.65)
-_r("klakson", "kendaraan", E.sfx_car_horn, loop=False, desc="Klakson mobil klasik dua nada", dur=0.55)
-_r("rem_decit", "kendaraan", E.sfx_brake_screech, loop=False, desc="Decit rem mendadak/ban selip", dur=1.2, seed=165)
-_r("baling_kipas", "kendaraan", lambda dur=4.0: E.norm(E.make_loopable(E.sfx_fan(dur)), 0.9), loop=True, desc="Putaran kipas/baling-baling", dur=4.0)
-_r("drone_dengung", "kendaraan", lambda dur=4.0: E.norm(E.make_loopable(E.sfx_drone(dur)), 0.9), loop=True, desc="Dengung baling-baling drone", dur=4.0)
-
-# 7. makhluk (5)
-_r("burung_hantu", "makhluk", E.sfx_hoot, loop=False, desc="Suara hu-huu burung hantu malam", dur=0.9)
-_r("jangkrik", "makhluk", lambda dur=5.0, seed=61: E.norm(E.make_loopable(E.sfx_crickets(dur, seed)), 0.9), loop=True, desc="Jangkrik malam berulang", dur=5.0, seed=61)
-_r("cit_tikus", "makhluk", E.sfx_squeak, loop=False, desc="Cicit tikus/hewan kecil", dur=0.7)
-_r("kicau_burung", "makhluk", E.sfx_bird_chirp, loop=False, desc="Kicau burung pagi 3 nada", dur=0.9, seed=171)
-_r("serangga_dengung", "makhluk", E.sfx_buzz_insect, loop=True, desc="Dengung lebah/serangga terbang", dur=3.5, seed=175)
-
-# 8. suasana (5)
-_r("ruang", "suasana", lambda dur=5.0, seed=40: E.norm(E.make_loopable(E.sfx_room(dur, seed, murmur=False)), 0.9), loop=True, desc="Ambience ruangan hening", dur=5.0, seed=40)
-_r("ruang_ramai", "suasana", lambda dur=5.0, seed=42: E.norm(E.make_loopable(E.sfx_room(dur, seed, murmur=True)), 0.9), loop=True, desc="Suasana ruangan dengan gumaman pelan", dur=5.0, seed=42)
-_r("kabel_tegang", "suasana", E.sfx_cable_twang, loop=False, desc="Kabel baja putus/denting tegang", dur=1.3, f0=190.0)
-_r("logam_mengerang", "suasana", E.sfx_metal_groan, loop=False, desc="Derit rangka besi menahan beban", dur=2.2, seed=901)
-_r("beton_runtuh", "suasana", E.sfx_concrete_crash, loop=False, desc="Runtuhan batu/beton keras", dur=1.6, seed=931)
+# --- cuaca
+_r("petir_retak", E.sfx_thunder_crack, "cuaca", "Retak petir tajam dekat")
+_r("petir_gemuruh", E.sfx_thunder_roll, "cuaca", "Gemuruh petir panjang menjauh")
+_r("hujan", E.sfx_rain, "cuaca", "Hujan deras", loop=True, dur=6.0)
+_r("hujan_teredam", E.sfx_rain, "cuaca", "Hujan dari dalam ruangan", loop=True, dur=6.0, muffled=True)
+_r("angin", E.sfx_wind, "cuaca", "Angin berdesir", loop=True, dur=6.0)
+_r("gelombang", E.sfx_waves, "cuaca", "Ombak pantai", loop=True, dur=6.0)
+_r("jangkrik", E.sfx_crickets, "cuaca", "Jangkrik malam", loop=True, dur=6.0)
+# --- listrik & api
+_r("sengat", E.sfx_zap, "listrik_api", "Sengatan/sambaran listrik")
+_r("statis_naik", E.sfx_static_rise, "listrik_api", "Listrik statis menegang sebelum sambaran")
+_r("api_berderak", E.sfx_fire_crackle, "listrik_api", "Api berderak", loop=True, dur=5.0)
+_r("desis", E.sfx_sizzle, "listrik_api", "Desis uap/api padam")
+_r("percikan_gesek", E.sfx_sparks_screech, "listrik_api", "Percikan logam bergesek")
+# --- air & benda
+_r("tuang_air", E.sfx_water_pour, "benda", "Air dituang")
+_r("cipratan_kecil", E.sfx_splash_small, "benda", "Cipratan kecil")
+_r("cipratan_besar", E.sfx_big_splash, "benda", "Cipratan/jatuh ke air besar")
+_r("kaca_pecah", E.sfx_glass, "benda", "Kaca pecah")
+_r("beton_runtuh", E.sfx_concrete_crash, "benda", "Beton runtuh")
+_r("logam_berderit", E.sfx_metal_groan, "benda", "Logam berderit tertekan")
+_r("kabel_putus", E.sfx_cable_twang, "benda", "Kabel menegang lalu putus")
+_r("baut_lepas", E.sfx_bolt_pop, "benda", "Baut/pen terlepas")
+_r("pasir_tuang", E.sfx_sand_pour, "benda", "Pasir dituang")
+_r("kertas", E.sfx_paper, "benda", "Kertas/lembar digeser")
+_r("ketuk_kayu", E.sfx_wood_knock, "benda", "Ketukan kayu beruntun")
+_r("pintu", E.sfx_door, "benda", "Pintu menutup")
+_r("ayunan_berderit", E.sfx_swing_creak, "benda", "Rantai/ayunan berderit")
+_r("denting", E.sfx_tinkle, "benda", "Denting benda kecil jatuh")
+# --- gerak & tubuh
+_r("pukul", E.sfx_whack, "gerak", "Pukulan/tampar tumpul")
+_r("langkah", E.sfx_steps, "gerak", "Langkah kaki berurutan")
+_r("gedebuk", E.sfx_thump, "gerak", "Jatuh/benturan berat")
+_r("telan", E.sfx_gulp, "gerak", "Menelan ludah")
+_r("swoosh", E.sfx_swoosh, "gerak", "Sapuan cepat (transisi/ayunan)")
+_r("melesat", E.sfx_whiz, "gerak", "Benda melesat lewat")
+_r("pop", E.sfx_pop, "gerak", "Letupan kecil lucu")
+_r("boing", E.sfx_boing, "gerak", "Memantul pegas")
+_r("decit", E.sfx_squeak, "gerak", "Decit karet/sepatu", dur=0.4)
+_r("kamera_jepret", E.sfx_camera_snap, "gerak", "Jepretan kamera")
+# --- UI & penekanan
+_r("tik", E.sfx_tik, "ui", "Tik jam/HUD halus")
+_r("bip", E.sfx_beep, "ui", "Bip tinggi")
+_r("hud", E.sfx_hud, "ui", "Penanda progres HUD naik")
+_r("gong", E.sfx_gong, "ui", "Gong punchline")
+_r("sub_drop", E.sfx_sub_drop, "ui", "Sub-bass punch hook detik 0")
+_r("uap_sapu", E.sfx_steam_wipe, "ui", "Uap menyapu (transisi)")
+# --- kendaraan & mesin
+_r("klakson", E.sfx_car_horn, "kendaraan", "Klakson mobil")
+_r("mesin", E.sfx_engine, "kendaraan", "Mesin menderu", loop=True, dur=4.0)
+_r("truk_tiba", E.sfx_truck_arrive, "kendaraan", "Truk mendekat & berhenti")
+_r("kereta_lewat", E.sfx_train_pass, "kendaraan", "Kereta lewat")
+_r("kipas", E.sfx_fan, "kendaraan", "Kipas/baling berputar", loop=True, dur=4.0)
+_r("roda_putar", E.sfx_wheel_spin, "kendaraan", "Roda keberuntungan berputar melambat")
+# --- makhluk & suasana
+_r("beruang_geram", E.sfx_bear_growl, "makhluk", "Geraman beruang")
+_r("burung_hantu", E.sfx_hoot, "makhluk", "Hu-hu burung hantu")
+_r("keramaian", E.sfx_crowd, "suasana", "Penonton riuh/tepuk")
+_r("ruang", E.sfx_room, "suasana", "Desis ruangan (room tone)", loop=True, dur=6.0)
+_r("dengung", E.sfx_drone, "suasana", "Dengung tegang", loop=True, dur=6.0)
+_r("rustle", E.sfx_rustle, "suasana", "Gesekan daun/kain", dur=1.2)
 
 
-def kit(name: str, **overrides: Any) -> np.ndarray:
-    """Bangkitkan klip SFX mono 44.1 kHz puncak 0.9 berdasar nama terdaftar (parameter bisa ditimpa)."""
-    if name not in REGISTRY:
-        raise KeyError(f"SFX '{name}' tidak ada di kit. Gunakan sfx_kit.py list untuk melihat {len(REGISTRY)} efek.")
-    entry = REGISTRY[name]
-    params = {**entry.defaults, **overrides}
-    req_dur = float(params["dur"]) if (entry.loop and "dur" in params) else None
-    if req_dur is not None:
-        # Tambah sedikit panjang sebelum cross-fade agar panjang hasil persis req_dur
-        params["dur"] = req_dur + 0.25
-    y = entry.fn(**params).astype(np.float32)
-    if req_dur is not None:
-        target = int(round(req_dur * SR))
-        if len(y) > target:
-            y = y[:target]
-    return E.norm(y, 0.9)
+def names(cat: str | None = None):
+    return [n for n, v in _R.items() if cat is None or v[2] == cat]
 
 
-def _write_wav(path: Path, y: np.ndarray) -> None:
+def _loopify(x: np.ndarray, fade: float = 0.25) -> np.ndarray:
+    """Cross-fade ujung ke awal supaya mulus saat diulang."""
+    n = int(fade * SR)
+    if len(x) <= 3 * n:
+        return x
+    head, tail = x[:n].copy(), x[-n:].copy()
+    w = np.linspace(0, 1, n, dtype=np.float32)
+    y = x[:-n].copy()
+    y[:n] = head * w + tail * (1 - w)
+    return y
+
+
+def kit(name: str, **override) -> np.ndarray:
+    """Array mono float32 ber-peak 0.9 (SR 44100). Parameter bisa ditimpa, mis. kit('hujan', dur=8)."""
+    if name not in _R:
+        # kit B (efek gaya main: desir_cepat, debam, hud_hitung, ...) — dipakai skrip video dari branch main
+        import sfx_kit_b
+        if name in sfx_kit_b.REGISTRY:
+            return sfx_kit_b.kit(name, **override)
+        raise KeyError(f"SFX '{name}' tidak ada. Pilihan: {', '.join(_R)} + {', '.join(sfx_kit_b.REGISTRY)}")
+    fn, kw, _, loop, _ = _R[name]
+    y = np.asarray(fn(**{**kw, **override}), dtype=np.float32)
+    if y.ndim == 2:
+        y = y.mean(axis=1)
+    y = E.norm(y, 0.9).astype(np.float32)
+    return _loopify(y) if loop else y
+
+
+def _write(path: Path, y: np.ndarray):
     path.parent.mkdir(parents=True, exist_ok=True)
-    pcm = np.clip(np.round(y * 32767.0), -32767, 32767).astype(np.int16)
-    with wave.open(str(path), "wb") as wf:
-        wf.setnchannels(1)
-        wf.setsampwidth(2)
-        wf.setframerate(SR)
-        wf.writeframes(pcm.tobytes())
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((np.clip(y, -1, 1) * 32767).astype(np.int16).tobytes())
 
 
-def render_all() -> None:
-    manifest: Dict[str, Any] = {
-        "license": "CC0 1.0 (Procedural DSP — scripts/audio/sfx_engine.py)",
-        "sampleRate": SR,
-        "channels": 1,
-        "peakNorm": 0.9,
-        "count": len(REGISTRY),
-        "effects": {},
-    }
-    by_cat: Dict[str, list] = {}
-    for entry in REGISTRY.values():
-        y = kit(entry.name)
-        rel = f"{entry.category}/{entry.name}.wav"
-        out_path = SFX_DIR / rel
-        _write_wav(out_path, y)
-        dur = round(len(y) / SR, 3)
-        peak = round(float(np.max(np.abs(y))), 4)
-        info = {
-            "category": entry.category,
-            "path": f"sfx/{rel}",
-            "durationSec": dur,
-            "loop": entry.loop,
-            "peak": peak,
-            "bytes": out_path.stat().st_size,
-            "defaults": entry.defaults,
-            "description": entry.desc,
-        }
-        manifest["effects"][entry.name] = info
-        by_cat.setdefault(entry.category, []).append((entry.name, info))
-
-    SFX_DIR.mkdir(parents=True, exist_ok=True)
-    (SFX_DIR / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False))
-
-    lines = [
-        "# Katalog Kit Efek Suara CC0 (PZClip)",
-        "",
-        f"Total: **{len(REGISTRY)} efek** prosedural CC0 (`44,1 kHz`, mono, puncak `0,9`), tersebar di **{len(by_cat)} kategori**.",
-        "",
-        "- Pemakaian Python: `from sfx_kit import kit` -> `put(out, kit(\"petir_retak\"), t, 0.9)` atau `bed(out, kit(\"hujan\", dur=8), t0, t1, 0.35)`",
-        "- Pemakaian Remotion: `<Audio src={staticFile(\"sfx/cuaca/petir_retak.wav\")} />`",
-        "",
-    ]
-    for cat, items in by_cat.items():
-        lines.append(f"## Kategori `{cat}` ({len(items)})")
-        lines.append("")
-        lines.append("| Nama | Durasi | Loop | File | Deskripsi |")
-        lines.append("|---|---:|:---:|---|---|")
-        for nm, info in items:
-            lp = "Ya" if info["loop"] else "Tidak"
-            lines.append(f"| `{nm}` | {info['durationSec']:.2f} dtk | {lp} | `{info['path']}` | {info['description']} |")
-        lines.append("")
-    (SFX_DIR / "KATALOG.md").write_text("\n".join(lines))
-    print(f"Selesai merender {len(REGISTRY)} efek WAV ke {SFX_DIR} + manifest.json + KATALOG.md")
+def render(only=None):
+    man = []
+    for n, (fn, kw, cat, loop, desc) in _R.items():
+        if only and n not in only:
+            continue
+        y = kit(n)
+        p = OUT / cat / f"{n}.wav"
+        _write(p, y)
+        man.append({"nama": n, "kategori": cat, "file": f"sfx/{cat}/{n}.wav",
+                    "durasi": round(len(y) / SR, 2), "loop": loop, "deskripsi": desc})
+    if not only:
+        (OUT / "manifest.json").write_text(json.dumps(man, ensure_ascii=False, indent=1))
+        lines = ["# Katalog Kit Efek Suara (CC0, prosedural)\n"]
+        for cat in dict.fromkeys(m["kategori"] for m in man):
+            lines += [f"\n## {cat}\n", "| nama | durasi | loop | keterangan |", "|---|---|---|---|"]
+            lines += [f"| `{m['nama']}` | {m['durasi']} dtk | {'ya' if m['loop'] else ''} | {m['deskripsi']} |"
+                      for m in man if m["kategori"] == cat]
+        (OUT / "KATALOG.md").write_text("\n".join(lines) + "\n")
+    print(f"{len(man)} SFX -> {OUT.relative_to(ROOT)}")
+    return man
 
 
-def main() -> None:
-    ap = argparse.ArgumentParser(description="Kit Efek Suara Prosedural CC0 PZClip")
-    ap.add_argument("cmd", choices=["list", "render", "info"], nargs="?", default="list")
-    ap.add_argument("name", nargs="?", help="Nama efek (khusus perintah info)")
-    args = ap.parse_args()
-
-    if args.cmd == "render":
-        render_all()
-        return
-
-    if args.cmd == "info":
-        if not args.name or args.name not in REGISTRY:
-            print("Nama efek tidak ditemukan:", args.name)
-            sys.exit(1)
-        e = REGISTRY[args.name]
-        print(json.dumps({"name": e.name, "category": e.category, "loop": e.loop, "desc": e.desc, "defaults": e.defaults}, indent=2, ensure_ascii=False))
-        return
-
-    print(f"Total {len(REGISTRY)} efek prosedural CC0:")
-    for e in REGISTRY.values():
-        tag = "LOOP" if e.loop else "1-SH"
-        print(f"  [{e.category:<11}] {e.name:<18} ({tag})  {e.desc}")
+def demo():
+    parts = []
+    for n in _R:
+        y = kit(n)
+        parts += [y[: int(3.5 * SR)], np.zeros(int(0.35 * SR), np.float32)]
+    _write(OUT / "_demo.wav", np.concatenate(parts))
+    print("demo ->", (OUT / "_demo.wav").relative_to(ROOT))
 
 
 if __name__ == "__main__":
-    main()
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "list"
+    if cmd == "list":
+        for c in dict.fromkeys(v[2] for v in _R.values()):
+            print(f"[{c}]")
+            for n in names(c):
+                print(f"  {n:18s}{'(loop) ' if _R[n][3] else '       '}{_R[n][4]}")
+    elif cmd == "render":
+        render(sys.argv[2:] or None)
+    elif cmd == "play-sheet":
+        demo()

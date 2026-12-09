@@ -26,6 +26,8 @@ export type CineLook = {
   grade?: { shadows: string; highlights: string; amount?: number };
   /** peta lingkungan sendiri (mis. langit golden hour) menggantikan RoomEnvironment untuk IBL & pantulan. Opsional. */
   envMap?: THREE.Texture | null;
+  /** motion blur kamera (gaya acuan): pose kamera frame sebelumnya; tiap piksel direproyeksi lewat depth. null/undefined = mati (mis. di frame potongan). */
+  blur?: { prev: { pos: Vec3; look: Vec3; fov: number; roll?: number }; shutter?: number } | null;
 };
 
 /** Garis tinta dari deteksi tepi kedalaman + grading kontras/saturasi (gaya ilustrasi tegas). */
@@ -49,6 +51,31 @@ void mainImage(const in vec4 inputColor, const in vec2 uv, const in float depth,
   c = mix(c, ink, e * uStr);
   outputColor = vec4(c, inputColor.a);
 }`;
+/** Motion blur kamera: rekonstruksi posisi dunia dari depth, proyeksi ulang ke kamera frame sebelumnya → vektor kecepatan per piksel. */
+const BLUR_FRAG = `
+uniform mat4 uInvPV; uniform mat4 uPrevPV; uniform float uShutter;
+void mainImage(const in vec4 inputColor, const in vec2 uv, const in float depth, out vec4 outputColor) {
+  vec4 w = uInvPV * vec4(uv * 2.0 - 1.0, depth * 2.0 - 1.0, 1.0);
+  w /= w.w;
+  vec4 pp = uPrevPV * w;
+  vec2 prev = pp.xy / max(pp.w, 1e-4) * 0.5 + 0.5;
+  vec2 v = (uv - prev) * uShutter;
+  float L = length(v);
+  if (pp.w <= 0.0 || L < 0.0006) { outputColor = inputColor; return; }
+  v *= min(1.0, 0.03 / L);
+  vec4 acc = vec4(0.0);
+  for (int i = 0; i < 12; i++) { float t = float(i) / 11.0 - 0.5; acc += texture2D(inputBuffer, uv + v * t); }
+  outputColor = vec4((acc / 12.0).rgb, inputColor.a);
+}`;
+class BlurEffect extends Effect {
+  constructor() {
+    super("CamBlurEffect", BLUR_FRAG, {
+      attributes: EffectAttribute.DEPTH | EffectAttribute.CONVOLUTION,
+      uniforms: new Map<string, THREE.Uniform>([["uInvPV", new THREE.Uniform(new THREE.Matrix4())], ["uPrevPV", new THREE.Uniform(new THREE.Matrix4())], ["uShutter", new THREE.Uniform(0)]]),
+    });
+  }
+}
+const PREV_CAM = new THREE.PerspectiveCamera();
 /** Split-toning sinematik: bayangan & sorotan diberi rona berbeda (opsional per adegan/shot). */
 const GRADE_FRAG = `
 uniform vec3 uSh; uniform vec3 uHi; uniform float uAmt;
@@ -103,7 +130,7 @@ export const CinePost: React.FC<{ look: CineLook }> = ({ look }) => {
   lookRef.current = look;
   const hasDof = Boolean(look.dof);
 
-  const { composer, dofEffect } = useMemo(() => {
+  const { composer, dofEffect, blurFx } = useMemo(() => {
     const c = new EffectComposer(gl, { frameBufferType: THREE.HalfFloatType, multisampling: 0 });
     c.addPass(new RenderPass(scene, camera));
     if ((look.ao ?? 0) > 0) {
@@ -136,8 +163,10 @@ export const CinePost: React.FC<{ look: CineLook }> = ({ look }) => {
     fx.push(new VignetteEffect({ offset: lookRef.current.vignette?.offset ?? 0.3, darkness: lookRef.current.vignette?.darkness ?? 0.35 }));
     // @ts-expect-error spread efek
     c.addPass(new EffectPass(camera, ...fx));
+    const bf = new BlurEffect();
+    c.addPass(new EffectPass(camera, bf));
     c.setSize(size.width, size.height);
-    return { composer: c, dofEffect: d };
+    return { composer: c, dofEffect: d, blurFx: bf };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [gl, scene, camera, size.width, size.height, look.ao, look.aoRadius, look.bloom, hasDof, Boolean(look.ink), Boolean(look.grade), look.grade?.shadows, look.grade?.highlights, look.grade?.amount, look.vignette?.offset, look.vignette?.darkness]);
   useEffect(() => () => composer.dispose(), [composer]);
@@ -149,6 +178,19 @@ export const CinePost: React.FC<{ look: CineLook }> = ({ look }) => {
       dofEffect.cocMaterial.worldFocusRange = curDof.range ?? 5.0;
       dofEffect.bokehScale = curDof.blur ?? 3.6;
     }
+    const bl = lookRef.current.blur;
+    const u = blurFx.uniforms;
+    if (bl) {
+      const cam = camera as THREE.PerspectiveCamera;
+      const pc = PREV_CAM;
+      pc.fov = bl.prev.fov; pc.aspect = cam.aspect; pc.near = cam.near; pc.far = cam.far; pc.updateProjectionMatrix();
+      const rr = (Math.max(-20, Math.min(20, bl.prev.roll || 0)) * Math.PI) / 180;
+      pc.position.set(...bl.prev.pos); pc.up.set(Math.sin(rr), Math.cos(rr), 0); pc.lookAt(...bl.prev.look); pc.updateMatrixWorld();
+      cam.updateMatrixWorld();
+      (u.get("uPrevPV")!.value as THREE.Matrix4).multiplyMatrices(pc.projectionMatrix, pc.matrixWorldInverse);
+      (u.get("uInvPV")!.value as THREE.Matrix4).multiplyMatrices(cam.matrixWorld, cam.projectionMatrixInverse);
+      u.get("uShutter")!.value = bl.shutter ?? 0.5;
+    } else u.get("uShutter")!.value = 0;
     composer.render();
   }, 1);
   return null;

@@ -37,7 +37,7 @@ export type RetroParams = {
   pantsFrac?: number;
   hair?: "cap" | "bun" | "bob" | "side" | "bald" | "flat";
   hairColor?: string;
-  hat?: "none" | "bowler" | "fedora" | "police" | "cap" | "caping" | "ranger";
+  hat?: "none" | "bowler" | "fedora" | "police" | "cap" | "caping" | "ranger" | "hood";
   hatColor?: string;
   glasses?: "none" | "round";
   mustache?: boolean;
@@ -78,6 +78,7 @@ export type RetroParams = {
   browL?: [number, number]; // [kemiringan derajat (+ = ujung dalam turun/marah), angkat -1..1] ditambahkan ke ekspresi
   browR?: [number, number];
   lookY?: number; // -1..1 lirikan vertikal
+  gloves?: string; // warna sarung tinju (ke dua tangan); undefined = tangan bulat tinta biasa
   mouth?: { open: number; smile: number; smirk?: number; teeth?: number }; // open 0..1, smile -1..1, smirk -1..1 (+ = sisi kanan naik), teeth 0..1
   bob?: number;
   headTilt?: number;
@@ -263,6 +264,19 @@ const drawLegs = (c: CanvasRenderingContext2D, p: RetroParams, r: Rig) => {
   });
 };
 
+/** Sarung tinju: bulatan besar berwarna + ibu jari + manset putih di pergelangan, arah mengikuti lengan bawah. */
+const glove = (c: CanvasRenderingContext2D, hd: Pt, from: Pt, col: string) => {
+  const ang = Math.atan2(hd[1] - from[1], hd[0] - from[0]);
+  c.save(); c.translate(hd[0], hd[1]); c.rotate(ang);
+  c.fillStyle = "#f4f0ea"; c.strokeStyle = INK; c.lineWidth = 6;
+  c.beginPath(); c.roundRect(-30, -17, 18, 34, 6); c.fill(); c.stroke();           // manset
+  c.fillStyle = col;
+  c.beginPath(); c.ellipse(14, 0, 34, 31, 0, 0, Math.PI * 2); c.fill(); c.stroke(); // badan sarung
+  c.beginPath(); c.ellipse(8, -20, 15, 11, -0.3, 0, Math.PI * 2); c.fill(); c.stroke(); // ibu jari
+  c.fillStyle = "rgba(255,255,255,0.3)"; c.beginPath(); c.ellipse(20, -11, 11, 6, -0.4, 0, Math.PI * 2); c.fill();
+  c.restore();
+};
+
 const drawArm = (c: CanvasRenderingContext2D, p: RetroParams, r: Rig, side: "L" | "R") => {
   const sh = side === "L" ? r.shL : r.shR;
   const a = (side === "L" ? p.armL : p.armR) ?? [side === "L" ? -16 : 16, side === "L" ? 8 : -8];
@@ -270,12 +284,15 @@ const drawArm = (c: CanvasRenderingContext2D, p: RetroParams, r: Rig, side: "L" 
   const el = tip(sh[0], sh[1], L, a[0]);
   const hd = tip(el[0], el[1], L, a[0] + a[1]);
   limb(c, sh, el, hd);
-  // tangan: bulatan tinta pekat + kilap
+  // tangan: bulatan tinta pekat + kilap (atau sarung tinju bila `gloves`)
   c.save();
-  c.fillStyle = INK;
-  c.beginPath(); c.arc(hd[0], hd[1], 19, 0, Math.PI * 2); c.fill();
-  c.fillStyle = "rgba(255,255,255,0.22)";
-  c.beginPath(); c.arc(hd[0] - 6, hd[1] - 7, 5, 0, Math.PI * 2); c.fill();
+  if (p.gloves) glove(c, hd, el, p.gloves);
+  else {
+    c.fillStyle = INK;
+    c.beginPath(); c.arc(hd[0], hd[1], 19, 0, Math.PI * 2); c.fill();
+    c.fillStyle = "rgba(255,255,255,0.22)";
+    c.beginPath(); c.arc(hd[0] - 6, hd[1] - 7, 5, 0, Math.PI * 2); c.fill();
+  }
   c.restore();
 };
 
@@ -706,6 +723,17 @@ const drawHat = (
     [-1, 1].forEach((d) => { c.beginPath(); c.moveTo(cx + offX + d * R * 0.12, cy - R * 1.4); c.quadraticCurveTo(cx + offX + d * R * 0.32, cy - R * 1.12, cx + offX + d * R * 0.3, cy - R * 0.86); c.stroke(); });
     c.restore();
     ink(c, crown, 11);
+  } else if (hat === "hood") {
+    // Tudung hoodie: cincin lebar mengelilingi kepala (lubang wajah di depan), tali tarik di depan
+    const offX = mode === "side" ? -R * 0.06 : 0;
+    const ring = new Path2D();
+    ring.ellipse(cx + offX, cy - R * 0.1, R * 1.22, R * 1.2, 0, 0, Math.PI * 2);
+    if (mode !== "back") ring.ellipse(cx + offX * 0.4, cy + R * 0.1, R * 0.86, R * 0.88, 0, 0, Math.PI * 2, true);
+    paint(c, ring, col, [cx - R * 1.25, cy - R * 1.3, cx + R * 1.25, cy + R * 1.1], light, { cel: 0.3 }); ink(c, ring, 11);
+    if (mode === "front") {
+      c.strokeStyle = "#e8e2d4"; c.lineWidth = 5; c.lineCap = "round";
+      [-1, 1].forEach((d) => { c.beginPath(); c.moveTo(cx + d * R * 0.34, cy + R * 0.92); c.quadraticCurveTo(cx + d * R * 0.38, cy + R * 1.2, cx + d * R * 0.3, cy + R * 1.42); c.stroke(); });
+    }
   } else if (hat === "police") {
     const crown = new Path2D();
     crown.moveTo(cx - R * 0.9, cy - R * 0.5);
@@ -1017,9 +1045,10 @@ const sideBodyPath = (s: Shape, top: number, bot: number, fr: number, bk: number
   return blobPath(pts);
 };
 
-const drawArmSide = (c: CanvasRenderingContext2D, sr: SideRig, i: number) => {
+const drawArmSide = (c: CanvasRenderingContext2D, sr: SideRig, i: number, gloves?: string) => {
   limb2(c, sr.sh, sr.elbowL[i], sr.handL[i]);
   const h = sr.handL[i];
+  if (gloves) { glove(c, h, sr.elbowL[i], gloves); return; }
   c.save(); c.fillStyle = INK; c.beginPath(); c.arc(h[0], h[1], 19, 0, Math.PI * 2); c.fill();
   c.fillStyle = "rgba(255,255,255,0.22)"; c.beginPath(); c.arc(h[0] - 6, h[1] - 7, 5, 0, Math.PI * 2); c.fill(); c.restore();
 };
@@ -1175,7 +1204,7 @@ const drawRetroSide = (c: CanvasRenderingContext2D, p: RetroParams, mirrorLeft =
   });
   c.save();
   c.translate(hip[0], hip[1]); c.rotate(th);
-  drawArmSide(c, sr, 0); // lengan jauh
+  drawArmSide(c, sr, 0, p.gloves); // lengan jauh
   // badan
   const path = sideBodyPath(s, top, bot, fr, bk);
   const H = bot - top, bd = s.bw * 0.56;
@@ -1229,7 +1258,7 @@ const drawRetroSide = (c: CanvasRenderingContext2D, p: RetroParams, mirrorLeft =
   c.save(); c.clip(path); c.fillStyle = "rgba(60,30,70,0.28)"; c.beginPath(); c.ellipse(sr.headL[0] - light * 8, sr.headL[1] + s.R * 0.98, s.R * 0.85, s.R * 0.3, 0, 0, 7); c.fill(); c.restore();
   drawHeadSide(c, { ...p, light }, sr.headL[0], sr.headL[1], s.R);
   c.restore();
-  drawArmSide(c, sr, 1); // lengan dekat digambar paling depan (boleh menutupi kepala saat diangkat)
+  drawArmSide(c, sr, 1, p.gloves); // lengan dekat digambar paling depan (boleh menutupi kepala saat diangkat)
   c.restore();
   c.restore();
 };

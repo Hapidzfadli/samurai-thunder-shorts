@@ -1,0 +1,1357 @@
+{
+ "fps": 60,
+ "totalFrames": 3346,
+ "scenes": [
+  {
+   "scene": "s01_hook",
+   "from": 15,
+   "to": 298,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Hacker ini mencoba meretas wifi tetangga... dan gagal empat puluh tujuh kali.",
+     "score": 0.989,
+     "file": "out/voice/hacker_gagal/s01_hook_0.wav",
+     "wordsSec": [
+      [
+       "Hacker",
+       0.0,
+       0.3
+      ],
+      [
+       "ini",
+       0.3,
+       0.52
+      ],
+      [
+       "mencoba",
+       0.52,
+       0.9
+      ],
+      [
+       "mertas",
+       0.9,
+       1.36
+      ],
+      [
+       "wifi",
+       1.36,
+       1.56
+      ],
+      [
+       "tetangga",
+       1.56,
+       2.18
+      ],
+      [
+       "dan",
+       2.18,
+       2.64
+      ],
+      [
+       "gagal",
+       2.64,
+       3.1
+      ],
+      [
+       "47",
+       3.1,
+       3.52
+      ],
+      [
+       "kali.",
+       3.52,
+       4.04
+      ]
+     ],
+     "from": 15,
+     "to": 271,
+     "words": [
+      {
+       "w": "Hacker",
+       "from": 15,
+       "to": 33
+      },
+      {
+       "w": "ini",
+       "from": 33,
+       "to": 46
+      },
+      {
+       "w": "mencoba",
+       "from": 46,
+       "to": 69
+      },
+      {
+       "w": "mertas",
+       "from": 69,
+       "to": 97
+      },
+      {
+       "w": "wifi",
+       "from": 97,
+       "to": 109
+      },
+      {
+       "w": "tetangga",
+       "from": 109,
+       "to": 146
+      },
+      {
+       "w": "dan",
+       "from": 146,
+       "to": 173
+      },
+      {
+       "w": "gagal",
+       "from": 173,
+       "to": 201
+      },
+      {
+       "w": "47",
+       "from": 201,
+       "to": 226
+      },
+      {
+       "w": "kali.",
+       "from": 226,
+       "to": 257
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s02_konflik",
+   "from": 298,
+   "to": 1241,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Namanya Dimas, hacker amatir yang yakin dirinya jenius.",
+     "score": 1.0,
+     "file": "out/voice/hacker_gagal/s02_konflik_0.wav",
+     "wordsSec": [
+      [
+       "Namanya",
+       0.0,
+       0.36
+      ],
+      [
+       "Dimas,",
+       0.36,
+       0.76
+      ],
+      [
+       "hacker",
+       1.0,
+       1.24
+      ],
+      [
+       "amatir",
+       1.24,
+       1.82
+      ],
+      [
+       "yang",
+       1.82,
+       2.06
+      ],
+      [
+       "yakin",
+       2.06,
+       2.4
+      ],
+      [
+       "dirinya",
+       2.4,
+       2.72
+      ],
+      [
+       "jenius.",
+       2.72,
+       3.12
+      ]
+     ],
+     "from": 298,
+     "to": 499,
+     "words": [
+      {
+       "w": "Namanya",
+       "from": 298,
+       "to": 319
+      },
+      {
+       "w": "Dimas,",
+       "from": 319,
+       "to": 343
+      },
+      {
+       "w": "hacker",
+       "from": 358,
+       "to": 372
+      },
+      {
+       "w": "amatir",
+       "from": 372,
+       "to": 407
+      },
+      {
+       "w": "yang",
+       "from": 407,
+       "to": 421
+      },
+      {
+       "w": "yakin",
+       "from": 421,
+       "to": 442
+      },
+      {
+       "w": "dirinya",
+       "from": 442,
+       "to": 461
+      },
+      {
+       "w": "jenius.",
+       "from": 461,
+       "to": 485
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Targetnya wifi Bu Tini, tetangga sebelah rumah.",
+     "score": 0.987,
+     "file": "out/voice/hacker_gagal/s02_konflik_1.wav",
+     "wordsSec": [
+      [
+       "Targetnya",
+       0.0,
+       0.5
+      ],
+      [
+       "Wi",
+       0.5,
+       0.72
+      ],
+      [
+       "-Fi",
+       0.72,
+       0.96
+      ],
+      [
+       "buti",
+       0.96,
+       1.4
+      ],
+      [
+       "ini",
+       1.4,
+       1.52
+      ],
+      [
+       "tetangga",
+       1.52,
+       2.26
+      ],
+      [
+       "sebelah",
+       2.26,
+       2.66
+      ],
+      [
+       "rumah.",
+       2.66,
+       2.8
+      ]
+     ],
+     "from": 515,
+     "to": 697,
+     "words": [
+      {
+       "w": "Targetnya",
+       "from": 515,
+       "to": 545
+      },
+      {
+       "w": "Wi",
+       "from": 545,
+       "to": 558
+      },
+      {
+       "w": "-Fi",
+       "from": 558,
+       "to": 573
+      },
+      {
+       "w": "buti",
+       "from": 573,
+       "to": 599
+      },
+      {
+       "w": "ini",
+       "from": 599,
+       "to": 606
+      },
+      {
+       "w": "tetangga",
+       "from": 606,
+       "to": 651
+      },
+      {
+       "w": "sebelah",
+       "from": 651,
+       "to": 675
+      },
+      {
+       "w": "rumah.",
+       "from": 675,
+       "to": 683
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Percobaan pertama, password dua belas tiga empat lima enam tujuh delapan. Salah.",
+     "score": 1.0,
+     "file": "out/voice/hacker_gagal/s02_konflik_2.wav",
+     "wordsSec": [
+      [
+       "Percobaan",
+       0.0,
+       0.5
+      ],
+      [
+       "pertama.",
+       0.5,
+       0.8
+      ],
+      [
+       "Password",
+       1.32,
+       1.74
+      ],
+      [
+       "12",
+       1.74,
+       2.12
+      ],
+      [
+       "-345",
+       2.12,
+       2.92
+      ],
+      [
+       "-678.",
+       2.92,
+       4.0
+      ],
+      [
+       "Salah.",
+       4.44,
+       5.06
+      ]
+     ],
+     "from": 713,
+     "to": 1026,
+     "words": [
+      {
+       "w": "Percobaan",
+       "from": 713,
+       "to": 743
+      },
+      {
+       "w": "pertama.",
+       "from": 743,
+       "to": 761
+      },
+      {
+       "w": "Password",
+       "from": 792,
+       "to": 817
+      },
+      {
+       "w": "12",
+       "from": 817,
+       "to": 840
+      },
+      {
+       "w": "-345",
+       "from": 840,
+       "to": 888
+      },
+      {
+       "w": "-678.",
+       "from": 888,
+       "to": 953
+      },
+      {
+       "w": "Salah.",
+       "from": 979,
+       "to": 1017
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "dodi",
+     "text": "Percobaan dua sampai sepuluh? Salah semua.",
+     "score": 1.0,
+     "file": "out/voice/hacker_gagal/s02_konflik_3.wav",
+     "wordsSec": [
+      [
+       "Percobaan",
+       0.0,
+       0.62
+      ],
+      [
+       "dua",
+       0.62,
+       0.82
+      ],
+      [
+       "sampai",
+       0.82,
+       1.34
+      ],
+      [
+       "sepuluh,",
+       1.34,
+       1.96
+      ],
+      [
+       "salah",
+       2.02,
+       2.32
+      ],
+      [
+       "semua.",
+       2.32,
+       2.68
+      ]
+     ],
+     "from": 1041,
+     "to": 1214,
+     "words": [
+      {
+       "w": "Percobaan",
+       "from": 1041,
+       "to": 1078
+      },
+      {
+       "w": "dua",
+       "from": 1078,
+       "to": 1090
+      },
+      {
+       "w": "sampai",
+       "from": 1090,
+       "to": 1122
+      },
+      {
+       "w": "sepuluh,",
+       "from": 1122,
+       "to": 1159
+      },
+      {
+       "w": "salah",
+       "from": 1162,
+       "to": 1180
+      },
+      {
+       "w": "semua.",
+       "from": 1180,
+       "to": 1202
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s03_eskalasi",
+   "from": 1241,
+   "to": 2239,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Gagal sembilan belas kali. Di percobaan kedua puluh, kode rahasianya nyasar ke grup WhatsApp keluarga.",
+     "score": 0.985,
+     "file": "out/voice/hacker_gagal/s03_eskalasi_0.wav",
+     "wordsSec": [
+      [
+       "gagal",
+       0.0,
+       0.38
+      ],
+      [
+       "19",
+       0.38,
+       0.82
+      ],
+      [
+       "kali",
+       0.82,
+       1.34
+      ],
+      [
+       "di",
+       1.34,
+       1.72
+      ],
+      [
+       "percobaan",
+       1.72,
+       2.26
+      ],
+      [
+       "kedua",
+       2.26,
+       2.56
+      ],
+      [
+       "puluh",
+       2.56,
+       2.94
+      ],
+      [
+       "koder",
+       2.94,
+       3.24
+      ],
+      [
+       "rahasiannya",
+       3.24,
+       3.88
+      ],
+      [
+       "nyasar",
+       3.88,
+       4.3
+      ],
+      [
+       "ke",
+       4.3,
+       4.42
+      ],
+      [
+       "grup",
+       4.42,
+       4.62
+      ],
+      [
+       "WhatsApp",
+       4.62,
+       5.0
+      ],
+      [
+       "keluarga.",
+       5.0,
+       5.54
+      ]
+     ],
+     "from": 1241,
+     "to": 1585,
+     "words": [
+      {
+       "w": "gagal",
+       "from": 1241,
+       "to": 1264
+      },
+      {
+       "w": "19",
+       "from": 1264,
+       "to": 1290
+      },
+      {
+       "w": "kali",
+       "from": 1290,
+       "to": 1321
+      },
+      {
+       "w": "di",
+       "from": 1321,
+       "to": 1344
+      },
+      {
+       "w": "percobaan",
+       "from": 1344,
+       "to": 1377
+      },
+      {
+       "w": "kedua",
+       "from": 1377,
+       "to": 1395
+      },
+      {
+       "w": "puluh",
+       "from": 1395,
+       "to": 1417
+      },
+      {
+       "w": "koder",
+       "from": 1417,
+       "to": 1435
+      },
+      {
+       "w": "rahasiannya",
+       "from": 1435,
+       "to": 1474
+      },
+      {
+       "w": "nyasar",
+       "from": 1474,
+       "to": 1499
+      },
+      {
+       "w": "ke",
+       "from": 1499,
+       "to": 1506
+      },
+      {
+       "w": "grup",
+       "from": 1506,
+       "to": 1518
+      },
+      {
+       "w": "WhatsApp",
+       "from": 1518,
+       "to": 1541
+      },
+      {
+       "w": "keluarga.",
+       "from": 1541,
+       "to": 1573
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Percobaan ketiga puluh, dia unduh alat hacker canggih. Ternyata minta langganan bulanan.",
+     "score": 0.97,
+     "file": "out/voice/hacker_gagal/s03_eskalasi_1.wav",
+     "wordsSec": [
+      [
+       "Percobaan",
+       0.0,
+       0.54
+      ],
+      [
+       "ke",
+       0.54,
+       0.64
+      ],
+      [
+       "-30,",
+       0.64,
+       1.08
+      ],
+      [
+       "dia",
+       1.46,
+       1.62
+      ],
+      [
+       "unduh",
+       1.62,
+       2.08
+      ],
+      [
+       "alat",
+       2.08,
+       2.36
+      ],
+      [
+       "hacker",
+       2.36,
+       2.62
+      ],
+      [
+       "canggih,",
+       2.62,
+       3.26
+      ],
+      [
+       "ternyata",
+       3.44,
+       4.1
+      ],
+      [
+       "minta",
+       4.1,
+       4.48
+      ],
+      [
+       "langganan",
+       4.48,
+       4.94
+      ],
+      [
+       "bulanan.",
+       4.94,
+       5.3
+      ]
+     ],
+     "from": 1601,
+     "to": 1937,
+     "words": [
+      {
+       "w": "Percobaan",
+       "from": 1601,
+       "to": 1633
+      },
+      {
+       "w": "ke",
+       "from": 1633,
+       "to": 1639
+      },
+      {
+       "w": "-30,",
+       "from": 1639,
+       "to": 1666
+      },
+      {
+       "w": "dia",
+       "from": 1689,
+       "to": 1698
+      },
+      {
+       "w": "unduh",
+       "from": 1698,
+       "to": 1726
+      },
+      {
+       "w": "alat",
+       "from": 1726,
+       "to": 1743
+      },
+      {
+       "w": "hacker",
+       "from": 1743,
+       "to": 1758
+      },
+      {
+       "w": "canggih,",
+       "from": 1758,
+       "to": 1797
+      },
+      {
+       "w": "ternyata",
+       "from": 1807,
+       "to": 1847
+      },
+      {
+       "w": "minta",
+       "from": 1847,
+       "to": 1870
+      },
+      {
+       "w": "langganan",
+       "from": 1870,
+       "to": 1897
+      },
+      {
+       "w": "bulanan.",
+       "from": 1897,
+       "to": 1919
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "dodi",
+     "text": "Percobaan keempat puluh, antena dari wajan malah bikin satu rumah mati lampu.",
+     "score": 0.952,
+     "file": "out/voice/hacker_gagal/s03_eskalasi_2.wav",
+     "wordsSec": [
+      [
+       "Percobaan",
+       0.0,
+       0.5
+      ],
+      [
+       "ke",
+       0.5,
+       0.58
+      ],
+      [
+       "40,",
+       0.58,
+       1.0
+      ],
+      [
+       "antena",
+       1.36,
+       1.76
+      ],
+      [
+       "dari",
+       1.76,
+       1.92
+      ],
+      [
+       "wajan",
+       1.92,
+       2.34
+      ],
+      [
+       "malah",
+       2.34,
+       2.8
+      ],
+      [
+       "bikin",
+       2.8,
+       3.1
+      ],
+      [
+       "satu",
+       3.1,
+       3.3
+      ],
+      [
+       "rumah",
+       3.3,
+       3.54
+      ],
+      [
+       "mati",
+       3.54,
+       3.84
+      ],
+      [
+       "lampu.",
+       3.84,
+       4.18
+      ]
+     ],
+     "from": 1952,
+     "to": 2212,
+     "words": [
+      {
+       "w": "Percobaan",
+       "from": 1952,
+       "to": 1982
+      },
+      {
+       "w": "ke",
+       "from": 1982,
+       "to": 1987
+      },
+      {
+       "w": "40,",
+       "from": 1987,
+       "to": 2012
+      },
+      {
+       "w": "antena",
+       "from": 2034,
+       "to": 2058
+      },
+      {
+       "w": "dari",
+       "from": 2058,
+       "to": 2068
+      },
+      {
+       "w": "wajan",
+       "from": 2068,
+       "to": 2093
+      },
+      {
+       "w": "malah",
+       "from": 2093,
+       "to": 2120
+      },
+      {
+       "w": "bikin",
+       "from": 2120,
+       "to": 2138
+      },
+      {
+       "w": "satu",
+       "from": 2138,
+       "to": 2150
+      },
+      {
+       "w": "rumah",
+       "from": 2150,
+       "to": 2165
+      },
+      {
+       "w": "mati",
+       "from": 2165,
+       "to": 2183
+      },
+      {
+       "w": "lampu.",
+       "from": 2183,
+       "to": 2203
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s04_analogi",
+   "from": 2239,
+   "to": 2474,
+   "lines": [
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Ini seperti memanjat pagar tinggi, padahal pintunya tidak dikunci.",
+     "score": 1.0,
+     "file": "out/voice/hacker_gagal/s04_analogi_0.wav",
+     "wordsSec": [
+      [
+       "Ini",
+       0.0,
+       0.22
+      ],
+      [
+       "seperti",
+       0.22,
+       0.46
+      ],
+      [
+       "memanjat",
+       0.46,
+       1.02
+      ],
+      [
+       "pagar",
+       1.02,
+       1.34
+      ],
+      [
+       "tinggi,",
+       1.34,
+       1.72
+      ],
+      [
+       "padahal",
+       1.86,
+       2.24
+      ],
+      [
+       "pintunya",
+       2.24,
+       2.64
+      ],
+      [
+       "tidak",
+       2.64,
+       2.82
+      ],
+      [
+       "di",
+       2.82,
+       2.96
+      ],
+      [
+       "kunci.",
+       2.96,
+       3.28
+      ]
+     ],
+     "from": 2239,
+     "to": 2447,
+     "words": [
+      {
+       "w": "Ini",
+       "from": 2239,
+       "to": 2252
+      },
+      {
+       "w": "seperti",
+       "from": 2252,
+       "to": 2266
+      },
+      {
+       "w": "memanjat",
+       "from": 2266,
+       "to": 2300
+      },
+      {
+       "w": "pagar",
+       "from": 2300,
+       "to": 2319
+      },
+      {
+       "w": "tinggi,",
+       "from": 2319,
+       "to": 2342
+      },
+      {
+       "w": "padahal",
+       "from": 2350,
+       "to": 2373
+      },
+      {
+       "w": "pintunya",
+       "from": 2373,
+       "to": 2397
+      },
+      {
+       "w": "tidak",
+       "from": 2397,
+       "to": 2408
+      },
+      {
+       "w": "di",
+       "from": 2408,
+       "to": 2416
+      },
+      {
+       "w": "kunci.",
+       "from": 2416,
+       "to": 2435
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s05_klimaks",
+   "from": 2474,
+   "to": 3338,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Percobaan keempat puluh tujuh, Dimas menyerah dan jatuh ke meja.",
+     "score": 0.938,
+     "file": "out/voice/hacker_gagal/s05_klimaks_0.wav",
+     "wordsSec": [
+      [
+       "Percobaan",
+       0.0,
+       0.48
+      ],
+      [
+       "ke",
+       0.48,
+       0.56
+      ],
+      [
+       "-47",
+       0.56,
+       1.06
+      ],
+      [
+       "dimas",
+       1.06,
+       1.94
+      ],
+      [
+       "menyerah",
+       1.94,
+       2.36
+      ],
+      [
+       "dan",
+       2.36,
+       2.48
+      ],
+      [
+       "jatuh",
+       2.48,
+       2.78
+      ],
+      [
+       "ke",
+       2.78,
+       2.86
+      ],
+      [
+       "meja.",
+       2.86,
+       3.16
+      ]
+     ],
+     "from": 2474,
+     "to": 2676,
+     "words": [
+      {
+       "w": "Percobaan",
+       "from": 2474,
+       "to": 2503
+      },
+      {
+       "w": "ke",
+       "from": 2503,
+       "to": 2508
+      },
+      {
+       "w": "-47",
+       "from": 2508,
+       "to": 2538
+      },
+      {
+       "w": "dimas",
+       "from": 2538,
+       "to": 2591
+      },
+      {
+       "w": "menyerah",
+       "from": 2591,
+       "to": 2616
+      },
+      {
+       "w": "dan",
+       "from": 2616,
+       "to": 2623
+      },
+      {
+       "w": "jatuh",
+       "from": 2623,
+       "to": 2641
+      },
+      {
+       "w": "ke",
+       "from": 2641,
+       "to": 2646
+      },
+      {
+       "w": "meja.",
+       "from": 2646,
+       "to": 2664
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "ara",
+     "text": "Mas, saya lihat log router-nya... kasihan. Passwordnya ayam goreng satu dua tiga.",
+     "score": 1.0,
+     "file": "out/voice/hacker_gagal/s05_klimaks_1.wav",
+     "wordsSec": [
+      [
+       "Mas,",
+       0.0,
+       0.3
+      ],
+      [
+       "saya",
+       0.66,
+       0.98
+      ],
+      [
+       "lihat",
+       0.98,
+       1.36
+      ],
+      [
+       "log",
+       1.36,
+       1.86
+      ],
+      [
+       "-router",
+       1.86,
+       2.54
+      ],
+      [
+       "-nya,",
+       2.54,
+       2.76
+      ],
+      [
+       "kasihan,",
+       3.1,
+       3.76
+      ],
+      [
+       "password",
+       3.92,
+       4.28
+      ],
+      [
+       "-nya,",
+       4.28,
+       4.64
+      ],
+      [
+       "ayam",
+       4.98,
+       5.3
+      ],
+      [
+       "goreng123",
+       5.3,
+       6.38
+      ]
+     ],
+     "from": 2692,
+     "to": 3085,
+     "words": [
+      {
+       "w": "Mas,",
+       "from": 2692,
+       "to": 2710
+      },
+      {
+       "w": "saya",
+       "from": 2731,
+       "to": 2750
+      },
+      {
+       "w": "lihat",
+       "from": 2750,
+       "to": 2773
+      },
+      {
+       "w": "log",
+       "from": 2773,
+       "to": 2803
+      },
+      {
+       "w": "-router",
+       "from": 2803,
+       "to": 2844
+      },
+      {
+       "w": "-nya,",
+       "from": 2844,
+       "to": 2857
+      },
+      {
+       "w": "kasihan,",
+       "from": 2878,
+       "to": 2917
+      },
+      {
+       "w": "password",
+       "from": 2927,
+       "to": 2948
+      },
+      {
+       "w": "-nya,",
+       "from": 2948,
+       "to": 2970
+      },
+      {
+       "w": "ayam",
+       "from": 2990,
+       "to": 3010
+      },
+      {
+       "w": "goreng123",
+       "from": 3010,
+       "to": 3074
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Dimas akhirnya dapat wifi... yang lemotnya luar biasa.",
+     "score": 1.0,
+     "file": "out/voice/hacker_gagal/s05_klimaks_2.wav",
+     "wordsSec": [
+      [
+       "Dimas",
+       0.0,
+       0.36
+      ],
+      [
+       "akhirnya",
+       0.36,
+       0.78
+      ],
+      [
+       "dapat",
+       0.78,
+       0.96
+      ],
+      [
+       "Wi",
+       0.96,
+       1.26
+      ],
+      [
+       "-Fi",
+       1.26,
+       1.56
+      ],
+      [
+       "yang",
+       1.56,
+       2.02
+      ],
+      [
+       "lemotnya",
+       2.02,
+       2.6
+      ],
+      [
+       "luar",
+       2.6,
+       2.88
+      ],
+      [
+       "biasa.",
+       2.88,
+       3.26
+      ]
+     ],
+     "from": 3101,
+     "to": 3311,
+     "words": [
+      {
+       "w": "Dimas",
+       "from": 3101,
+       "to": 3122
+      },
+      {
+       "w": "akhirnya",
+       "from": 3122,
+       "to": 3148
+      },
+      {
+       "w": "dapat",
+       "from": 3148,
+       "to": 3158
+      },
+      {
+       "w": "Wi",
+       "from": 3158,
+       "to": 3176
+      },
+      {
+       "w": "-Fi",
+       "from": 3176,
+       "to": 3194
+      },
+      {
+       "w": "yang",
+       "from": 3194,
+       "to": 3222
+      },
+      {
+       "w": "lemotnya",
+       "from": 3222,
+       "to": 3257
+      },
+      {
+       "w": "luar",
+       "from": 3257,
+       "to": 3274
+      },
+      {
+       "w": "biasa.",
+       "from": 3274,
+       "to": 3296
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -14,9 +14,28 @@ import { SheetPemeranTacoma, SheetPropertiTacoma, SheetGerakTacoma } from "./vid
 import { OmbakLiar, OMBAK_FPS, OMBAK_FRAMES } from "./videos/ombak-liar";
 import { SheetGayaRetro, UjiGayaRetro } from "./characters/sheets/StyleGuideRetro";
 import { UjiBangunanRetro } from "./characters/sheets/BuildingStyleRetro";
-import { SheetGerakRetro } from "./characters/sheets/MotionSheetRetro";
-import { SheetWajahHidup, StripKedip } from "./characters/sheets/WajahHidupSheet";
+import { PratinjauLatarLotito } from "./videos/lotito/latar";
+import { KatalogKarakter, KatalogKit, KIT_LIST } from "./kit/katalog";
+import { Lotito, PratinjauLotito, StripLotito, LOTITO_FRAMES, LOTITO_PICKS } from "./videos/lotito";
+import { SheetPemeranLotito, SheetGerakLotito, SheetPropertiLotito } from "./videos/lotito/sheets";
+import { SheetPemeranMarshall, SheetPropertiMarshall } from "./videos/marshall/sheets";
 import { SheetBadanHidup } from "./characters/sheets/BadanHidupSheet";
+import { SheetPemeranHacker, SheetGerakHacker, SheetPropertiHacker } from "./videos/hacker-gagal/sheets";
+import { KalibrasiKit } from "./videos/hacker-gagal/kalibrasi";
+import { KalibrasiBlendkitModel, KalibrasiBlendkitTekstur } from "./videos/blendkit/kalibrasi";
+import { PratinjauLatarHacker, LATAR_HACKER_PICKS } from "./videos/hacker-gagal/latar";
+import { HackerGagal, PratinjauHacker, HG_PICKS, HG_FRAMES } from "./videos/hacker-gagal";
+import { LembarTokohLodz } from "./videos/trem-lodz/lembar";
+import { LembarDimasGenteng } from "./videos/dimas-genteng/lembar";
+import { LembarAsetKampung } from "./videos/dimas-genteng/lembar-aset";
+import { LembarTokoh25 } from "./videos/dimas-genteng/lembar25";
+import { DimasGenteng, PratinjauDimasGenteng, DIMAS_GENTENG_FRAMES, DG_PICKS } from "./videos/dimas-genteng";
+import { KambingKabur, PratinjauKambingKabur, KAMBING_KABUR_FRAMES, KK_PICKS } from "./videos/kambing-kabur";
+import { TremLodz, PratinjauTremLodz, TREM_LODZ_FRAMES, TREM_PICKS } from "./videos/trem-lodz";
+import { UjiBadanHidup, UJI_BADAN_FRAMES, UjiWajahHidup, UJI_FRAMES } from "./videos/marshall/uji";
+import { SheetWajahHidup, StripKedip } from "./characters/sheets/WajahHidupSheet";
+import { RoySullivan, PratinjauRoy, PratinjauCepatRoy, PRATINJAU_STEP, ROY_PICKS, ROY_FRAMES } from "./videos/roy-sullivan";
+import { SheetGerakRetro } from "./characters/sheets/MotionSheetRetro";
 import {
   KotakKomputer,
   KOMPLEKS_FRAMES,
@@ -140,6 +159,43 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="PratinjauLatarSawah" component={PratinjauLatarSawah} durationInFrames={LATAR_PICKS} fps={60} width={1080} height={1920} />
       <Composition id="SheetPemeranSawah" component={SheetPemeranSawah} durationInFrames={1} fps={60} width={2400} height={1000} />
       <Composition id="SheetPropertiSawah" component={SheetPropertiSawah} durationInFrames={1} fps={60} width={2400} height={1400} />
+      <Composition id="SheetPemeranHacker" component={SheetPemeranHacker} durationInFrames={1} fps={60} width={2400} height={1100} />
+      <Composition id="SheetGerakHacker" component={SheetGerakHacker} durationInFrames={1} fps={60} width={1600} height={900} />
+      <Composition id="SheetPropertiHacker" component={SheetPropertiHacker} durationInFrames={1} fps={60} width={2400} height={1500} />
+      <Composition id="HackerGagal" component={HackerGagal} durationInFrames={HG_FRAMES} fps={60} width={1080} height={1920} defaultProps={{ withAudio: false }} />
+      <Composition id="PratinjauHacker" component={PratinjauHacker} durationInFrames={HG_PICKS.length} fps={60} width={1080} height={1920} />
+      <Composition id="PratinjauLatarHacker" component={PratinjauLatarHacker} durationInFrames={LATAR_HACKER_PICKS} fps={60} width={1080} height={1920} />
+      <Composition id="KalibrasiBlendkitModel" component={KalibrasiBlendkitModel} durationInFrames={1} fps={60} width={2200} height={1100} defaultProps={{ kat: "mobil" }} />
+      <Composition id="KalibrasiBlendkitTekstur" component={KalibrasiBlendkitTekstur} durationInFrames={1} fps={60} width={2200} height={1500} />
+      <Composition id="KalibrasiKit" component={KalibrasiKit} durationInFrames={1} fps={60} width={2200} height={1500} />
+      <Composition id="UjiBadanHidup" component={UjiBadanHidup} durationInFrames={UJI_BADAN_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="LembarTokohLodz" component={LembarTokohLodz} durationInFrames={1} fps={30} width={2400} height={1100} />
+      <Composition id="TremLodz" component={TremLodz} durationInFrames={TREM_LODZ_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
+      <Composition id="PratinjauTremLodz" component={PratinjauTremLodz} durationInFrames={TREM_PICKS.length} fps={30} width={1080} height={1920} />
+      <Composition id="LembarDimasGenteng" component={LembarDimasGenteng} durationInFrames={1} fps={30} width={3000} height={1100} />
+      <Composition id="LembarAsetKampung" component={LembarAsetKampung} durationInFrames={1} fps={30} width={3000} height={1500} />
+      <Composition id="LembarTokoh25" component={LembarTokoh25} durationInFrames={1} fps={30} width={3000} height={1300} />
+      <Composition id="DimasGenteng" component={DimasGenteng} durationInFrames={DIMAS_GENTENG_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
+      <Composition id="PratinjauDimasGenteng" component={PratinjauDimasGenteng} durationInFrames={DG_PICKS.length} fps={30} width={1080} height={1920} />
+      <Composition id="KambingKabur" component={KambingKabur} durationInFrames={KAMBING_KABUR_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
+      <Composition id="PratinjauKambingKabur" component={PratinjauKambingKabur} durationInFrames={KK_PICKS.length} fps={30} width={1080} height={1920} />
+      <Composition id="UjiAcuan" component={UjiAcuan} durationInFrames={UJI_ACUAN_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
+      <Composition id="PratinjauUjiAcuan" component={PratinjauUjiAcuan} durationInFrames={UJI_ACUAN_PICKS.length} fps={30} width={1080} height={1920} />
+      <Composition id="UjiWajahHidup" component={UjiWajahHidup} durationInFrames={UJI_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="SheetPemeranMarshall" component={SheetPemeranMarshall} durationInFrames={1} fps={60} width={2400} height={1100} />
+      <Composition id="SheetPropertiMarshall" component={SheetPropertiMarshall} durationInFrames={1} fps={60} width={2400} height={1180} />
+      <Composition id="SheetPemeranLotito" component={SheetPemeranLotito} durationInFrames={1} fps={60} width={2400} height={1160} />
+      <Composition id="SheetPropertiLotito" component={SheetPropertiLotito} durationInFrames={1} fps={60} width={2400} height={1500} />
+      <Composition id="Lotito" component={Lotito} durationInFrames={LOTITO_FRAMES} fps={60} width={1080} height={1920} />
+      <Composition id="PratinjauLotito" component={PratinjauLotito} durationInFrames={LOTITO_PICKS.length} fps={60} width={1080} height={1920} />
+      <Composition id="RoySullivan" component={RoySullivan} durationInFrames={ROY_FRAMES} fps={60} width={1080} height={1920} defaultProps={{ withAudio: false }} />
+      <Composition id="PratinjauCepatRoy" component={PratinjauCepatRoy} durationInFrames={Math.ceil(ROY_FRAMES / PRATINJAU_STEP)} fps={60 / PRATINJAU_STEP} width={1080} height={1920} />
+      <Composition id="PratinjauRoy" component={PratinjauRoy} durationInFrames={ROY_PICKS.length} fps={60} width={1080} height={1920} />
+      <Composition id="StripLotito" component={StripLotito} durationInFrames={12} fps={60} width={1080} height={1920} defaultProps={{ start: 0, step: 6 }} />
+      {KIT_LIST.map((k) => <Composition key={k} id={`Katalog-${k}`} component={KatalogKit} defaultProps={{ kit: k }} durationInFrames={1} fps={60} width={1080} height={1920} />)}
+      <Composition id="KatalogKarakter" component={KatalogKarakter} durationInFrames={240} fps={60} width={1080} height={1920} />
+      <Composition id="PratinjauLatarLotito" component={PratinjauLatarLotito} durationInFrames={6} fps={60} width={1080} height={1920} />
+      <Composition id="SheetGerakLotito" component={SheetGerakLotito} durationInFrames={1} fps={60} width={2400} height={2200} />
       <Composition id="SheetGerakTacoma" component={SheetGerakTacoma} durationInFrames={1} fps={60} width={2400} height={2200} />
       <Composition id="SheetPemeranLubangNasi" component={SheetPemeranLubangNasi} durationInFrames={1} fps={30} width={2400} height={1150} />
 
@@ -175,10 +231,8 @@ export const RemotionRoot: React.FC = () => {
         <Composition key={i} id={`SheetGerakRetro${i + 1}`} component={SheetGerakRetro} defaultProps={{ part: i }} durationInFrames={1} fps={30} width={2400} height={i < 3 ? 2430 : 980} />
       ))}
       <Composition id="WatermarkSaja" component={Watermark} durationInFrames={1} fps={30} width={1080} height={1920} />
-      <Composition id="UjiAcuan" component={UjiAcuan} durationInFrames={UJI_ACUAN_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
       <Composition id="RumahPintar" component={RumahPintar} durationInFrames={RUMAH_PINTAR_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
       <Composition id="PratinjauRumahPintar" component={PratinjauRumahPintar} durationInFrames={RUMAH_PINTAR_PICKS.length} fps={30} width={1080} height={1920} />
-      <Composition id="PratinjauUjiAcuan" component={PratinjauUjiAcuan} durationInFrames={UJI_ACUAN_PICKS.length} fps={30} width={1080} height={1920} />
       <Composition id="KitCatalog" component={KitCatalog} durationInFrames={KIT_CATALOG_FRAMES} fps={60} width={1920} height={1080} />
     </>
   );

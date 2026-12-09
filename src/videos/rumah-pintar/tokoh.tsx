@@ -7,7 +7,18 @@
 import React, { useMemo } from "react";
 import * as THREE from "three";
 import type { Vec3 } from "../../engine/types";
-import { Inked, canvasTex, toonMat } from "../uji-acuan";
+import { canvasTex } from "../uji-acuan/kit";
+
+/* garis tinta (hull terbalik) & material toon — salinan lokal dari uji-acuan lama */
+const INK = new THREE.MeshBasicMaterial({ color: "#14100c", side: THREE.BackSide });
+const Inked: React.FC<{ geo: THREE.BufferGeometry; mat: THREE.Material; k?: number; ky?: number; position?: Vec3; rotation?: Vec3; scale?: Vec3 }> = ({ geo, mat, k = 1.07, ky, position, rotation, scale }) => (
+  <group position={position} rotation={rotation} scale={scale}>
+    <mesh geometry={geo} material={mat} castShadow receiveShadow />
+    <mesh geometry={geo} material={INK} scale={[k, ky ?? k, k]} />
+  </group>
+);
+const matCache = new Map<string, THREE.MeshStandardMaterial>();
+const toonMat = (c: string, r = 0.75) => { const k = c + r; if (!matCache.has(k)) matCache.set(k, new THREE.MeshStandardMaterial({ color: c, roughness: r })); return matCache.get(k)!; };
 
 export type Ekspresi = "datar" | "sombong" | "senang" | "kaget" | "marah" | "panik";
 

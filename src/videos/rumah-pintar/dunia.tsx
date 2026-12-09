@@ -8,7 +8,7 @@ import React, { useMemo } from "react";
 import * as THREE from "three";
 import type { Vec3 } from "../../engine/types";
 import { useGlbScene } from "../../engine/glbLoader";
-import { canvasTex, rnd } from "../uji-acuan";
+import { canvasTex, rnd } from "../uji-acuan/kit";
 import { Awan, Bunga, Pohon, Rumput, Semak } from "../uji-acuan/alam";
 
 export const RP = "models/kit/rumah-pintar/";

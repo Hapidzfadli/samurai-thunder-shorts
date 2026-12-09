@@ -32,6 +32,10 @@ export type WordSubtitleProps = {
   wordSize?: number;
   wordPadX?: number;
   popScaleMin?: number;
+  /** warna aksen untuk kata kunci (undefined = putih); kata beraksen dapat pop lebih kuat */
+  accent?: (w: string) => string | undefined;
+  /** latar pil gelap tipis di belakang kata (kontras di adegan terang/sibuk) */
+  pill?: boolean;
   /** Kata kunci yang disorot warna khusus (array kata atau map kata -> warna hex). */
   highlights?: string[] | Record<string, string>;
   highlightColor?: string;
@@ -80,6 +84,8 @@ export const WordSubtitle: React.FC<WordSubtitleProps> = ({
   wordSize = 112,
   wordPadX = 0,
   popScaleMin = 0.82,
+  accent,
+  pill = false,
   highlights,
   highlightColor = "#ffd84a",
   highlightScale = 1.12,
@@ -96,7 +102,7 @@ export const WordSubtitle: React.FC<WordSubtitleProps> = ({
 
   const titleOp = interpolate(f, titleFrames, [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const titleY = interpolate(f, [0, titleSlideFrames], [titleSlideY, 0], { extrapolateRight: "clamp" });
-
+  const acc = cur && accent ? accent(cur.w.toLowerCase().replace(/[.,!?…]+$/, "")) : undefined;
   let pop = 1;
   let hopY = 0;
   if (cur) {
@@ -114,9 +120,9 @@ export const WordSubtitle: React.FC<WordSubtitleProps> = ({
     }
   }
 
-  const hiCol = cur ? resolveHighlight(cur.w, highlights, highlightColor, highlightNumbers) : null;
+  const hiCol = acc ?? (cur ? resolveHighlight(cur.w, highlights, highlightColor, highlightNumbers) : null);
   const finalScale = pop * (hiCol ? highlightScale : 1);
-  const tiltDeg = popTilt && cur ? (curIdx % 2 === 0 ? -1.8 : 1.8) : 0;
+  const tiltDeg = acc && cur ? interpolate(f - cur.a, [0, 4, 10], [-4, 2, 0], { extrapolateRight: "clamp" }) : popTilt && cur ? (curIdx % 2 === 0 ? -1.8 : 1.8) : 0;
 
   return (
     <AbsoluteFill style={{ background: "transparent", pointerEvents: "none" }}>
@@ -156,13 +162,14 @@ export const WordSubtitle: React.FC<WordSubtitleProps> = ({
             fontFamily: "Inter, Arial Black, sans-serif",
             fontWeight: 900,
             fontSize: wordSize,
+            letterSpacing: 1,
             color: hiCol ?? "#fff",
             WebkitTextStroke: "8px #2a1a10",
             paintOrder: "stroke",
-            textShadow: hiCol ? "0 8px 0 rgba(40,20,10,0.75)" : "0 7px 0 rgba(40,20,10,0.6)",
+            textShadow: hiCol ? `0 8px 0 rgba(40,20,10,0.75), 0 0 24px ${hiCol}66` : "0 7px 0 rgba(40,20,10,0.6)",
           }}
         >
-          {cur.w.replace(/[.,!?…]+$/, "")}
+          {pill ? <span style={{ background: "rgba(12,16,32,0.38)", borderRadius: 26, padding: "2px 30px 10px", boxDecorationBreak: "clone" }}>{cur.w.replace(/[.,!?…]+$/, "")}</span> : cur.w.replace(/[.,!?…]+$/, "")}
         </div>
       )}
     </AbsoluteFill>
