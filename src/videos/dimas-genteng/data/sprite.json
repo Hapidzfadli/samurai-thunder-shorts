@@ -1790,5 +1790,885 @@
 "kakiY": 0.0011,
 "px": 1844,
 "mpp": 0.000884
+},
+"dimas_jalan_belakang1": {
+"w": 478,
+"h": 1238,
+"kakiX": 0.5031,
+"kakiY": 0.0032,
+"px": 1233,
+"mpp": 0.001395
+},
+"dimas_jalan_belakang2": {
+"w": 394,
+"h": 1226,
+"kakiX": 0.4365,
+"kakiY": 0.0008,
+"px": 1222,
+"mpp": 0.001395
+},
+"dimas_jalan_belakang3": {
+"w": 386,
+"h": 1242,
+"kakiX": 0.5078,
+"kakiY": 0.0024,
+"px": 1237,
+"mpp": 0.001395
+},
+"dimas_jalan_belakang4": {
+"w": 414,
+"h": 1242,
+"kakiX": 0.5145,
+"kakiY": 0.0016,
+"px": 1238,
+"mpp": 0.001395
+},
+"dimas_jalan_belakang5": {
+"w": 466,
+"h": 1238,
+"kakiX": 0.4903,
+"kakiY": 0.0024,
+"px": 1234,
+"mpp": 0.001395
+},
+"dimas_jalan_belakang6": {
+"w": 382,
+"h": 1234,
+"kakiX": 0.5016,
+"kakiY": 0.0016,
+"px": 1230,
+"mpp": 0.001395
+},
+"dimas_jalan_belakang7": {
+"w": 400,
+"h": 1238,
+"kakiX": 0.478,
+"kakiY": 0.0024,
+"px": 1233,
+"mpp": 0.001395
+},
+"dimas_jalan_belakang8": {
+"w": 478,
+"h": 1244,
+"kakiX": 0.4948,
+"kakiY": 0.0024,
+"px": 1236,
+"mpp": 0.001395
+},
+"dimas_jalan_depan1": {
+"w": 434,
+"h": 1238,
+"kakiX": 0.4562,
+"kakiY": 0.0032,
+"px": 1232,
+"mpp": 0.001396
+},
+"dimas_jalan_depan2": {
+"w": 424,
+"h": 1232,
+"kakiX": 0.5299,
+"kakiY": 0.0032,
+"px": 1226,
+"mpp": 0.001396
+},
+"dimas_jalan_depan3": {
+"w": 432,
+"h": 1250,
+"kakiX": 0.4632,
+"kakiY": 0.0,
+"px": 1248,
+"mpp": 0.001396
+},
+"dimas_jalan_depan4": {
+"w": 454,
+"h": 1242,
+"kakiX": 0.5375,
+"kakiY": 0.0016,
+"px": 1238,
+"mpp": 0.001396
+},
+"dimas_jalan_depan5": {
+"w": 452,
+"h": 1236,
+"kakiX": 0.5285,
+"kakiY": 0.0008,
+"px": 1233,
+"mpp": 0.001396
+},
+"dimas_jalan_depan6": {
+"w": 422,
+"h": 1232,
+"kakiX": 0.4691,
+"kakiY": 0.0016,
+"px": 1228,
+"mpp": 0.001396
+},
+"dimas_jalan_depan7": {
+"w": 428,
+"h": 1252,
+"kakiX": 0.4852,
+"kakiY": 0.0024,
+"px": 1247,
+"mpp": 0.001396
+},
+"dimas_jalan_depan8": {
+"w": 434,
+"h": 1238,
+"kakiX": 0.5441,
+"kakiY": 0.0024,
+"px": 1233,
+"mpp": 0.001396
+},
+"dimas_lari_belakang1": {
+"w": 418,
+"h": 876,
+"kakiX": 0.5121,
+"kakiY": 0.0023,
+"px": 872,
+"mpp": 0.001915
+},
+"dimas_lari_belakang2": {
+"w": 372,
+"h": 882,
+"kakiX": 0.4704,
+"kakiY": 0.0023,
+"px": 878,
+"mpp": 0.001915
+},
+"dimas_lari_belakang3": {
+"w": 370,
+"h": 894,
+"kakiX": 0.3189,
+"kakiY": 0.0045,
+"px": 887,
+"mpp": 0.001915
+},
+"dimas_lari_belakang4": {
+"w": 410,
+"h": 830,
+"kakiX": 0.515,
+"kakiY": 0.0048,
+"px": 824,
+"mpp": 0.001915
+},
+"dimas_lari_belakang5": {
+"w": 382,
+"h": 876,
+"kakiX": 0.5707,
+"kakiY": 0.0023,
+"px": 872,
+"mpp": 0.001915
+},
+"dimas_lari_belakang6": {
+"w": 350,
+"h": 886,
+"kakiX": 0.6957,
+"kakiY": 0.0045,
+"px": 878,
+"mpp": 0.001915
+},
+"dimas_lari_belakang7": {
+"w": 370,
+"h": 888,
+"kakiX": 0.4419,
+"kakiY": 0.0034,
+"px": 881,
+"mpp": 0.001915
+},
+"dimas_lari_belakang8": {
+"w": 420,
+"h": 878,
+"kakiX": 0.481,
+"kakiY": 0.0034,
+"px": 872,
+"mpp": 0.001915
+},
+"dimas_lari_depan1": {
+"w": 430,
+"h": 990,
+"kakiX": 0.4105,
+"kakiY": 0.003,
+"px": 983,
+"mpp": 0.001699
+},
+"dimas_lari_depan2": {
+"w": 400,
+"h": 984,
+"kakiX": 0.4275,
+"kakiY": 0.003,
+"px": 979,
+"mpp": 0.001699
+},
+"dimas_lari_depan3": {
+"w": 426,
+"h": 988,
+"kakiX": 0.4385,
+"kakiY": 0.0051,
+"px": 979,
+"mpp": 0.001699
+},
+"dimas_lari_depan4": {
+"w": 450,
+"h": 976,
+"kakiX": 0.5239,
+"kakiY": 0.002,
+"px": 972,
+"mpp": 0.001699
+},
+"dimas_lari_depan5": {
+"w": 426,
+"h": 992,
+"kakiX": 0.5927,
+"kakiY": 0.004,
+"px": 986,
+"mpp": 0.001699
+},
+"dimas_lari_depan6": {
+"w": 402,
+"h": 982,
+"kakiX": 0.5734,
+"kakiY": 0.0031,
+"px": 978,
+"mpp": 0.001699
+},
+"dimas_lari_depan7": {
+"w": 426,
+"h": 980,
+"kakiX": 0.4538,
+"kakiY": 0.0031,
+"px": 975,
+"mpp": 0.001699
+},
+"dimas_lari_depan8": {
+"w": 436,
+"h": 944,
+"kakiX": 0.5677,
+"kakiY": 0.0053,
+"px": 935,
+"mpp": 0.001699
+},
+"dimas_putar1": {
+"w": 464,
+"h": 1284,
+"kakiX": 0.5,
+"kakiY": 0.0016,
+"px": 1279,
+"mpp": 0.00136
+},
+"dimas_putar2": {
+"w": 430,
+"h": 1306,
+"kakiX": 0.5914,
+"kakiY": 0.0015,
+"px": 1301,
+"mpp": 0.00136
+},
+"dimas_putar3": {
+"w": 384,
+"h": 1278,
+"kakiX": 0.5781,
+"kakiY": 0.0016,
+"px": 1273,
+"mpp": 0.00136
+},
+"dimas_putar4": {
+"w": 406,
+"h": 1284,
+"kakiX": 0.5484,
+"kakiY": 0.0023,
+"px": 1279,
+"mpp": 0.00136
+},
+"dimas_putar5": {
+"w": 462,
+"h": 1282,
+"kakiX": 0.4989,
+"kakiY": 0.0,
+"px": 1279,
+"mpp": 0.00136
+},
+"dimas_putar6": {
+"w": 410,
+"h": 1282,
+"kakiX": 0.4506,
+"kakiY": 0.0016,
+"px": 1278,
+"mpp": 0.00136
+},
+"dimas_putar7": {
+"w": 380,
+"h": 1278,
+"kakiX": 0.4276,
+"kakiY": 0.0016,
+"px": 1273,
+"mpp": 0.00136
+},
+"dimas_putar8": {
+"w": 430,
+"h": 1306,
+"kakiX": 0.403,
+"kakiY": 0.0038,
+"px": 1300,
+"mpp": 0.00136
+},
+"ijah_jalan_belakang1": {
+"w": 602,
+"h": 1500,
+"kakiX": 0.4709,
+"kakiY": 0.0013,
+"px": 1496,
+"mpp": 0.001049
+},
+"ijah_jalan_belakang2": {
+"w": 602,
+"h": 1510,
+"kakiX": 0.5291,
+"kakiY": 0.0013,
+"px": 1505,
+"mpp": 0.001049
+},
+"ijah_jalan_belakang3": {
+"w": 602,
+"h": 1498,
+"kakiX": 0.4626,
+"kakiY": 0.0013,
+"px": 1491,
+"mpp": 0.001049
+},
+"ijah_jalan_belakang4": {
+"w": 604,
+"h": 1504,
+"kakiX": 0.5298,
+"kakiY": 0.0013,
+"px": 1497,
+"mpp": 0.001049
+},
+"ijah_jalan_belakang5": {
+"w": 604,
+"h": 1496,
+"kakiX": 0.4644,
+"kakiY": 0.002,
+"px": 1491,
+"mpp": 0.001049
+},
+"ijah_jalan_belakang6": {
+"w": 600,
+"h": 1508,
+"kakiX": 0.4667,
+"kakiY": 0.0013,
+"px": 1504,
+"mpp": 0.001049
+},
+"ijah_jalan_depan1": {
+"w": 468,
+"h": 1202,
+"kakiX": 0.5534,
+"kakiY": 0.0017,
+"px": 1198,
+"mpp": 0.001311
+},
+"ijah_jalan_depan2": {
+"w": 464,
+"h": 1206,
+"kakiX": 0.528,
+"kakiY": 0.0017,
+"px": 1202,
+"mpp": 0.001311
+},
+"ijah_jalan_depan3": {
+"w": 460,
+"h": 1210,
+"kakiX": 0.5413,
+"kakiY": 0.0008,
+"px": 1207,
+"mpp": 0.001311
+},
+"ijah_jalan_depan4": {
+"w": 464,
+"h": 1210,
+"kakiX": 0.5237,
+"kakiY": 0.0017,
+"px": 1207,
+"mpp": 0.001311
+},
+"ijah_jalan_depan5": {
+"w": 468,
+"h": 1212,
+"kakiX": 0.562,
+"kakiY": 0.0017,
+"px": 1207,
+"mpp": 0.001311
+},
+"ijah_jalan_depan6": {
+"w": 454,
+"h": 1212,
+"kakiX": 0.5419,
+"kakiY": 0.0017,
+"px": 1207,
+"mpp": 0.001311
+},
+"ijah_jalan_depan7": {
+"w": 464,
+"h": 1206,
+"kakiX": 0.5636,
+"kakiY": 0.0025,
+"px": 1201,
+"mpp": 0.001311
+},
+"ijah_jalan_depan8": {
+"w": 468,
+"h": 1212,
+"kakiX": 0.5609,
+"kakiY": 0.0017,
+"px": 1208,
+"mpp": 0.001311
+},
+"ijah_putar1": {
+"w": 512,
+"h": 1274,
+"kakiX": 0.5273,
+"kakiY": 0.0024,
+"px": 1269,
+"mpp": 0.001245
+},
+"ijah_putar2": {
+"w": 438,
+"h": 1270,
+"kakiX": 0.5445,
+"kakiY": 0.0031,
+"px": 1262,
+"mpp": 0.001245
+},
+"ijah_putar3": {
+"w": 374,
+"h": 1246,
+"kakiX": 0.5749,
+"kakiY": 0.004,
+"px": 1239,
+"mpp": 0.001245
+},
+"ijah_putar4": {
+"w": 436,
+"h": 1250,
+"kakiX": 0.4839,
+"kakiY": 0.0032,
+"px": 1246,
+"mpp": 0.001245
+},
+"ijah_putar5": {
+"w": 504,
+"h": 1254,
+"kakiX": 0.4792,
+"kakiY": 0.004,
+"px": 1246,
+"mpp": 0.001245
+},
+"ijah_putar6": {
+"w": 420,
+"h": 1250,
+"kakiX": 0.4679,
+"kakiY": 0.0032,
+"px": 1246,
+"mpp": 0.001245
+},
+"ijah_putar7": {
+"w": 374,
+"h": 1246,
+"kakiX": 0.4278,
+"kakiY": 0.0032,
+"px": 1240,
+"mpp": 0.001245
+},
+"ijah_putar8": {
+"w": 484,
+"h": 1268,
+"kakiX": 0.4917,
+"kakiY": 0.0016,
+"px": 1262,
+"mpp": 0.001245
+},
+"kambing_lari_belakang1": {
+"w": 452,
+"h": 642,
+"kakiX": 0.3596,
+"kakiY": 0.0078,
+"px": 636,
+"mpp": 0.001494
+},
+"kambing_lari_belakang2": {
+"w": 438,
+"h": 602,
+"kakiX": 0.1942,
+"kakiY": 0.0033,
+"px": 598,
+"mpp": 0.001494
+},
+"kambing_lari_belakang3": {
+"w": 454,
+"h": 640,
+"kakiX": 0.3273,
+"kakiY": 0.0031,
+"px": 636,
+"mpp": 0.001494
+},
+"kambing_lari_belakang4": {
+"w": 364,
+"h": 624,
+"kakiX": 0.3832,
+"kakiY": 0.0032,
+"px": 619,
+"mpp": 0.001494
+},
+"kambing_lari_belakang5": {
+"w": 354,
+"h": 632,
+"kakiX": 0.337,
+"kakiY": 0.0032,
+"px": 628,
+"mpp": 0.001494
+},
+"kambing_lari_belakang6": {
+"w": 426,
+"h": 634,
+"kakiX": 0.6573,
+"kakiY": 0.0047,
+"px": 629,
+"mpp": 0.001494
+},
+"kambing_lari_belakang7": {
+"w": 448,
+"h": 598,
+"kakiX": 0.6173,
+"kakiY": 0.0033,
+"px": 594,
+"mpp": 0.001494
+},
+"kambing_lari_belakang8": {
+"w": 432,
+"h": 602,
+"kakiX": 0.1941,
+"kakiY": 0.0017,
+"px": 599,
+"mpp": 0.001494
+},
+"kambing_lari_depan1": {
+"w": 394,
+"h": 762,
+"kakiX": 0.5762,
+"kakiY": 0.0026,
+"px": 757,
+"mpp": 0.001255
+},
+"kambing_lari_depan2": {
+"w": 402,
+"h": 736,
+"kakiX": 0.5443,
+"kakiY": 0.0041,
+"px": 733,
+"mpp": 0.001255
+},
+"kambing_lari_depan3": {
+"w": 384,
+"h": 746,
+"kakiX": 0.5728,
+"kakiY": 0.0013,
+"px": 745,
+"mpp": 0.001255
+},
+"kambing_lari_depan4": {
+"w": 378,
+"h": 706,
+"kakiX": 0.4987,
+"kakiY": 0.0071,
+"px": 699,
+"mpp": 0.001255
+},
+"kambing_lari_depan5": {
+"w": 380,
+"h": 766,
+"kakiX": 0.4901,
+"kakiY": 0.0039,
+"px": 760,
+"mpp": 0.001255
+},
+"kambing_lari_depan6": {
+"w": 394,
+"h": 752,
+"kakiX": 0.3934,
+"kakiY": 0.0013,
+"px": 746,
+"mpp": 0.001255
+},
+"kambing_lari_depan7": {
+"w": 396,
+"h": 744,
+"kakiX": 0.4121,
+"kakiY": 0.0027,
+"px": 741,
+"mpp": 0.001255
+},
+"kambing_lari_depan8": {
+"w": 396,
+"h": 756,
+"kakiX": 0.4174,
+"kakiY": 0.0053,
+"px": 750,
+"mpp": 0.001255
+},
+"kambing_putar1": {
+"w": 298,
+"h": 616,
+"kakiX": 0.495,
+"kakiY": 0.0032,
+"px": 612,
+"mpp": 0.001633
+},
+"kambing_putar2": {
+"w": 486,
+"h": 618,
+"kakiX": 0.3994,
+"kakiY": 0.0049,
+"px": 613,
+"mpp": 0.001633
+},
+"kambing_putar3": {
+"w": 620,
+"h": 604,
+"kakiX": 0.3903,
+"kakiY": 0.0033,
+"px": 600,
+"mpp": 0.001633
+},
+"kambing_putar4": {
+"w": 438,
+"h": 616,
+"kakiX": 0.3842,
+"kakiY": 0.0049,
+"px": 611,
+"mpp": 0.001633
+},
+"kambing_putar5": {
+"w": 272,
+"h": 614,
+"kakiX": 0.4968,
+"kakiY": 0.0033,
+"px": 612,
+"mpp": 0.001633
+},
+"kambing_putar6": {
+"w": 438,
+"h": 614,
+"kakiX": 0.6117,
+"kakiY": 0.0033,
+"px": 610,
+"mpp": 0.001633
+},
+"kambing_putar7": {
+"w": 622,
+"h": 602,
+"kakiX": 0.611,
+"kakiY": 0.0033,
+"px": 600,
+"mpp": 0.001633
+},
+"kambing_putar8": {
+"w": 448,
+"h": 616,
+"kakiX": 0.6033,
+"kakiY": 0.0016,
+"px": 613,
+"mpp": 0.001633
+},
+"rt_lari_belakang1": {
+"w": 454,
+"h": 814,
+"kakiX": 0.5488,
+"kakiY": 0.0012,
+"px": 809,
+"mpp": 0.001928
+},
+"rt_lari_belakang2": {
+"w": 370,
+"h": 830,
+"kakiX": 0.4574,
+"kakiY": 0.0024,
+"px": 824,
+"mpp": 0.001928
+},
+"rt_lari_belakang3": {
+"w": 424,
+"h": 858,
+"kakiX": 0.5401,
+"kakiY": 0.0023,
+"px": 855,
+"mpp": 0.001928
+},
+"rt_lari_belakang4": {
+"w": 410,
+"h": 798,
+"kakiX": 0.5064,
+"kakiY": 0.0038,
+"px": 792,
+"mpp": 0.001928
+},
+"rt_lari_belakang5": {
+"w": 436,
+"h": 850,
+"kakiX": 0.5665,
+"kakiY": 0.0024,
+"px": 845,
+"mpp": 0.001928
+},
+"rt_lari_belakang6": {
+"w": 364,
+"h": 828,
+"kakiX": 0.5394,
+"kakiY": 0.0024,
+"px": 824,
+"mpp": 0.001928
+},
+"rt_lari_belakang7": {
+"w": 408,
+"h": 864,
+"kakiX": 0.435,
+"kakiY": 0.0035,
+"px": 858,
+"mpp": 0.001928
+},
+"rt_lari_belakang8": {
+"w": 452,
+"h": 816,
+"kakiX": 0.5479,
+"kakiY": 0.0037,
+"px": 809,
+"mpp": 0.001928
+},
+"rt_lari_depan1": {
+"w": 450,
+"h": 974,
+"kakiX": 0.4692,
+"kakiY": 0.0031,
+"px": 970,
+"mpp": 0.001608
+},
+"rt_lari_depan2": {
+"w": 446,
+"h": 984,
+"kakiX": 0.352,
+"kakiY": 0.002,
+"px": 980,
+"mpp": 0.001608
+},
+"rt_lari_depan3": {
+"w": 444,
+"h": 976,
+"kakiX": 0.5215,
+"kakiY": 0.002,
+"px": 972,
+"mpp": 0.001608
+},
+"rt_lari_depan4": {
+"w": 458,
+"h": 956,
+"kakiX": 0.5282,
+"kakiY": 0.0031,
+"px": 949,
+"mpp": 0.001608
+},
+"rt_lari_depan5": {
+"w": 452,
+"h": 948,
+"kakiX": 0.4677,
+"kakiY": 0.0,
+"px": 944,
+"mpp": 0.001608
+},
+"rt_lari_depan6": {
+"w": 446,
+"h": 982,
+"kakiX": 0.6457,
+"kakiY": 0.002,
+"px": 978,
+"mpp": 0.001608
+},
+"rt_lari_depan7": {
+"w": 446,
+"h": 982,
+"kakiX": 0.4822,
+"kakiY": 0.0031,
+"px": 977,
+"mpp": 0.001608
+},
+"rt_lari_depan8": {
+"w": 452,
+"h": 980,
+"kakiX": 0.5256,
+"kakiY": 0.002,
+"px": 974,
+"mpp": 0.001608
+},
+"rt_putar1": {
+"w": 478,
+"h": 1236,
+"kakiX": 0.4937,
+"kakiY": 0.004,
+"px": 1231,
+"mpp": 0.001316
+},
+"rt_putar2": {
+"w": 424,
+"h": 1238,
+"kakiX": 0.5719,
+"kakiY": 0.0016,
+"px": 1233,
+"mpp": 0.001316
+},
+"rt_putar3": {
+"w": 330,
+"h": 1218,
+"kakiX": 0.503,
+"kakiY": 0.0033,
+"px": 1213,
+"mpp": 0.001316
+},
+"rt_putar4": {
+"w": 392,
+"h": 1216,
+"kakiX": 0.5383,
+"kakiY": 0.0025,
+"px": 1211,
+"mpp": 0.001316
+},
+"rt_putar5": {
+"w": 468,
+"h": 1218,
+"kakiX": 0.5011,
+"kakiY": 0.0033,
+"px": 1210,
+"mpp": 0.001316
+},
+"rt_putar6": {
+"w": 392,
+"h": 1216,
+"kakiX": 0.4566,
+"kakiY": 0.0025,
+"px": 1211,
+"mpp": 0.001316
+},
+"rt_putar7": {
+"w": 328,
+"h": 1218,
+"kakiX": 0.5,
+"kakiY": 0.0033,
+"px": 1213,
+"mpp": 0.001316
+},
+"rt_putar8": {
+"w": 422,
+"h": 1240,
+"kakiX": 0.4265,
+"kakiY": 0.0032,
+"px": 1234,
+"mpp": 0.001316
 }
 }
