@@ -74,12 +74,35 @@ const texKain = (warna: string, motif: number) => canvasTex(128, 160, (c) => {
 });
 
 /* ---------------------------------------------------------------- tanah, gang, selokan */
-const Tanah: React.FC = () => {
+/** lubang di tanah (opsional, dipakai video Sumur Lilin): sumur bulat + parit potongan melintang */
+export type Lubang = { x: number; z: number; r: number; parit?: { x0: number; x1: number; z0: number; z1: number } };
+const geoTanah = (lubang?: Lubang) => {
+  if (!lubang) return new THREE.PlaneGeometry(260, 200);
+  // bentuk di bidang XY lalu diputar -90° di X: y bentuk = -z dunia
+  const sh = new THREE.Shape(); sh.moveTo(-130, -100); sh.lineTo(130, -100); sh.lineTo(130, 100); sh.lineTo(-130, 100); sh.closePath();
+  const h = new THREE.Path();
+  const { x, z, r, parit: P } = lubang;
+  if (P) {
+    // lubang gabungan: persegi parit + setengah lingkaran sumur di sisi seberang garis potong
+    const zc = z; const sisi = P.z1 > zc + 0.01 ? 1 : -1; // parit di sisi z<zc (sisi=-1) atau z>zc
+    h.moveTo(P.x0, -P.z0); h.lineTo(P.x1, -P.z0); h.lineTo(P.x1, -P.z1); h.lineTo(P.x0, -P.z1); h.closePath();
+    void sisi;
+  } else h.absarc(x, -z, r, 0, Math.PI * 2, true);
+  sh.holes.push(h);
+  if (P) { const c = new THREE.Path(); c.absarc(x, -z, r, 0, Math.PI * 2, true); sh.holes.push(c); }
+  const g = new THREE.ShapeGeometry(sh, 64);
+  const pos = g.attributes.position, uv = g.attributes.uv;
+  for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) + 130) / 260, (pos.getY(i) + 100) / 200);
+  return g;
+};
+const Tanah: React.FC<{ lubang?: Lubang }> = ({ lubang }) => {
   const pav = useMemo(() => { const t = texPaving(); t.repeat.set(110, 2.2); return t; }, []);
   const tanah = useMemo(() => { const t = texTanahHD(); for (const x of [t.col, t.bump]) x.repeat.set(40, 10); return t; }, []);
+  const kunci = lubang ? `${lubang.x},${lubang.z},${lubang.r},${lubang.parit ? Object.values(lubang.parit).join(",") : ""}` : "";
+  const geo = useMemo(() => geoTanah(lubang), [kunci]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <group>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.0, 0]} receiveShadow><planeGeometry args={[260, 200]} /><meshStandardMaterial map={tanah.col} bumpMap={tanah.bump} bumpScale={1.5} roughness={0.95} /></mesh>
+      <mesh geometry={geo} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.0, 0]} receiveShadow><meshStandardMaterial map={tanah.col} bumpMap={tanah.bump} bumpScale={1.5} roughness={0.95} /></mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.06, 0]} receiveShadow><planeGeometry args={[110, 4.4]} /><meshStandardMaterial map={pav} roughness={0.85} /></mesh>
       {/* selokan: kanal beton + air gelap mengilap */}
       {[-1, 1].map((s) => (
@@ -325,15 +348,16 @@ const KampungLatar: React.FC = () => {
 };
 
 /* ---------------------------------------------------------------- dunia lengkap (statis + lampu & jemuran beranimasi) */
-export const Kampung: React.FC<{ f: number; gerbang: number; lampu: (k: number) => number; disko: number; teksLed: string; ledWarna?: string; kibas?: number; kertas?: boolean; cucian?: { k: number; ke: Vec3 } }> = ({ f, gerbang, lampu, disko, teksLed, ledWarna, kibas = 0, kertas = true, cucian }) => {
+export const Kampung: React.FC<{ f: number; gerbang: number; lampu: (k: number) => number; disko: number; teksLed: string; ledWarna?: string; kibas?: number; kertas?: boolean; cucian?: { k: number; ke: Vec3 }; lubang?: Lubang; kosong?: { x: number; z: number; r: number }[] }> = ({ f, gerbang, lampu, disko, teksLed, ledWarna, kibas = 0, kertas = true, cucian, lubang, kosong = [] }) => {
+  const bebas = (x: number, z: number, m = 0) => kosong.every((k) => Math.hypot(x - k.x, z - k.z) > k.r + m);
   const alam = useMemo(() => {
     const trees = Array.from({ length: 50 }, (_, i) => ({ x: -60 + rnd(i) * 120, z: (i % 2 ? 1 : -1) * (14 + rnd(i * 3) * 16), h: 6 + rnd(i * 5) * 4, type: "bulat" as const, seed: i }));
     const semak = Array.from({ length: 70 }, (_, i) => ({ x: -40 + rnd(i * 1.3) * 80, z: (i % 2 ? 1 : -1) * (3.4 + rnd(i * 2.1) * 0.5), s: 0.4 + rnd(i * 4) * 0.4 })).filter((s) => Math.abs(s.x - POS.kubangan[0]) > 2.5);
     const rumput = Array.from({ length: 700 }, (_, i) => ({ x: -45 + rnd(i * 1.7) * 90, z: (rnd(i * 2.9) > 0.5 ? 1 : -1) * (2.95 + Math.pow(rnd(i * 3.1), 1.5) * 9), s: 0.22 + rnd(i * 5.7) * 0.3 }));
     const bunga = Array.from({ length: 160 }, (_, i) => ({ x: -40 + rnd(i * 4.3) * 80, z: (rnd(i * 6.1) > 0.5 ? 1 : -1) * (3.3 + rnd(i * 7.7) * 3) }));
     const kerikil = Array.from({ length: 300 }, (_, i) => ({ x: -40 + rnd(i * 2.3) * 80, z: (rnd(i * 5.9) > 0.5 ? 1 : -1) * (2.9 + rnd(i * 8.1) * 4), s: 0.03 + Math.pow(rnd(i * 9.3), 3) * 0.12 }));
-    return { trees, semak, rumput, bunga, kerikil };
-  }, []);
+    return { trees: trees.filter((t) => bebas(t.x, t.z, 1.5)), semak: semak.filter((t) => bebas(t.x, t.z)), rumput: rumput.filter((t) => bebas(t.x, t.z)), bunga: bunga.filter((t) => bebas(t.x, t.z)), kerikil: kerikil.filter((t) => bebas(t.x, t.z)) };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const kabelListrik = useMemo(() => {
     const t = [...TIANG_LISTRIK].sort((a, b) => a[0] - b[0]);
     const out: THREE.Vector3[][] = [];
@@ -345,7 +369,7 @@ export const Kampung: React.FC<{ f: number; gerbang: number; lampu: (k: number) 
   }, []);
   return (
     <group>
-      <Tanah />
+      <Tanah lubang={lubang} />
       <KampungLatar />
       {/* sisi selatan (muka +z) */}
       <Glb path={A("rumah_b")} position={[-25, 0, -9]} />

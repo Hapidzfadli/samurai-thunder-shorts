@@ -1,0 +1,1233 @@
+{
+"fps": 30,
+"total": 2975,
+"anchors": [
+[
+0,
+0
+],
+[
+2975,
+2975
+]
+],
+"lineStarts": [
+0,
+151,
+237,
+353,
+449,
+507,
+598,
+658,
+730,
+826,
+863,
+1001,
+1046,
+1143,
+1257,
+1321,
+1361,
+1468,
+1546,
+1626,
+1724,
+1816,
+1888,
+2001,
+2077,
+2182,
+2250,
+2305,
+2361,
+2453,
+2556,
+2594,
+2656,
+2755
+],
+"words": [
+{
+"w": "Di",
+"from": 0,
+"to": 6
+},
+{
+"w": "kampung",
+"from": 6,
+"to": 17
+},
+{
+"w": "ini,",
+"from": 17,
+"to": 30
+},
+{
+"w": "tak",
+"from": 32,
+"to": 40
+},
+{
+"w": "ada",
+"from": 40,
+"to": 46
+},
+{
+"w": "yang",
+"from": 46,
+"to": 50
+},
+{
+"w": "boleh",
+"from": 50,
+"to": 55
+},
+{
+"w": "turun",
+"from": 55,
+"to": 64
+},
+{
+"w": "ke",
+"from": 64,
+"to": 68
+},
+{
+"w": "sumur",
+"from": 68,
+"to": 78
+},
+{
+"w": "sebelum",
+"from": 78,
+"to": 94
+},
+{
+"w": "sebatang",
+"from": 94,
+"to": 106
+},
+{
+"w": "lilin",
+"from": 106,
+"to": 112
+},
+{
+"w": "turun",
+"from": 112,
+"to": 124
+},
+{
+"w": "lebih",
+"from": 124,
+"to": 131
+},
+{
+"w": "dulu.",
+"from": 131,
+"to": 137
+},
+{
+"w": "Dan",
+"from": 151,
+"to": 155
+},
+{
+"w": "lilin",
+"from": 155,
+"to": 164
+},
+{
+"w": "itu",
+"from": 164,
+"to": 176
+},
+{
+"w": "harus",
+"from": 176,
+"to": 185
+},
+{
+"w": "kembali",
+"from": 185,
+"to": 197
+},
+{
+"w": "dalam",
+"from": 197,
+"to": 204
+},
+{
+"w": "keadaan",
+"from": 204,
+"to": 214
+},
+{
+"w": "menyala.",
+"from": 214,
+"to": 227
+},
+{
+"w": "Kalau",
+"from": 237,
+"to": 243
+},
+{
+"w": "padam,",
+"from": 243,
+"to": 257
+},
+{
+"w": "sumurnya",
+"from": 264,
+"to": 276
+},
+{
+"w": "ditutup",
+"from": 276,
+"to": 287
+},
+{
+"w": "3",
+"from": 287,
+"to": 293
+},
+{
+"w": "hari,",
+"from": 293,
+"to": 305
+},
+{
+"w": "tanpa",
+"from": 312,
+"to": 324
+},
+{
+"w": "tawar.",
+"from": 324,
+"to": 346
+},
+{
+"w": "Raka,",
+"from": 353,
+"to": 364
+},
+{
+"w": "penggali",
+"from": 368,
+"to": 378
+},
+{
+"w": "muda",
+"from": 378,
+"to": 386
+},
+{
+"w": "dari",
+"from": 386,
+"to": 393
+},
+{
+"w": "kota,",
+"from": 393,
+"to": 403
+},
+{
+"w": "tertawa",
+"from": 412,
+"to": 420
+},
+{
+"w": "paling",
+"from": 420,
+"to": 427
+},
+{
+"w": "keras.",
+"from": 427,
+"to": 440
+},
+{
+"w": "Sumur",
+"from": 449,
+"to": 462
+},
+{
+"w": "kok",
+"from": 462,
+"to": 466
+},
+{
+"w": "ditanya",
+"from": 466,
+"to": 475
+},
+{
+"w": "lilin?",
+"from": 475,
+"to": 491
+},
+{
+"w": "Pagi",
+"from": 507,
+"to": 517
+},
+{
+"w": "itu,",
+"from": 517,
+"to": 526
+},
+{
+"w": "Pak",
+"from": 533,
+"to": 533
+},
+{
+"w": "Karso",
+"from": 533,
+"to": 543
+},
+{
+"w": "menurunkan",
+"from": 543,
+"to": 559
+},
+{
+"w": "lilinnya",
+"from": 559,
+"to": 571
+},
+{
+"w": "dengan",
+"from": 571,
+"to": 579
+},
+{
+"w": "tali.",
+"from": 579,
+"to": 595
+},
+{
+"w": "2",
+"from": 598,
+"to": 605
+},
+{
+"w": "meter,",
+"from": 605,
+"to": 618
+},
+{
+"w": "masih",
+"from": 629,
+"to": 634
+},
+{
+"w": "menyala.",
+"from": 634,
+"to": 647
+},
+{
+"w": "4",
+"from": 658,
+"to": 666
+},
+{
+"w": "meter,",
+"from": 666,
+"to": 682
+},
+{
+"w": "apinya",
+"from": 692,
+"to": 698
+},
+{
+"w": "mulai",
+"from": 698,
+"to": 707
+},
+{
+"w": "miring.",
+"from": 707,
+"to": 722
+},
+{
+"w": "6",
+"from": 730,
+"to": 737
+},
+{
+"w": "meter,",
+"from": 737,
+"to": 752
+},
+{
+"w": "api",
+"from": 761,
+"to": 767
+},
+{
+"w": "mengecil",
+"from": 767,
+"to": 780
+},
+{
+"w": "sebesar",
+"from": 780,
+"to": 794
+},
+{
+"w": "biji",
+"from": 794,
+"to": 803
+},
+{
+"w": "jagung.",
+"from": 803,
+"to": 819
+},
+{
+"w": "7,",
+"from": 826,
+"to": 838
+},
+{
+"w": "padam.",
+"from": 850,
+"to": 863
+},
+{
+"w": "Pak",
+"from": 863,
+"to": 883
+},
+{
+"w": "Karso",
+"from": 883,
+"to": 893
+},
+{
+"w": "langsung",
+"from": 893,
+"to": 905
+},
+{
+"w": "menutup",
+"from": 905,
+"to": 915
+},
+{
+"w": "sumur",
+"from": 915,
+"to": 924
+},
+{
+"w": "dengan",
+"from": 924,
+"to": 932
+},
+{
+"w": "papan,",
+"from": 932,
+"to": 946
+},
+{
+"w": "tanpa",
+"from": 951,
+"to": 961
+},
+{
+"w": "penjelasan.",
+"from": 961,
+"to": 984
+},
+{
+"w": "Tapi,",
+"from": 1001,
+"to": 1001
+},
+{
+"w": "Raka",
+"from": 1009,
+"to": 1012
+},
+{
+"w": "dibayar",
+"from": 1012,
+"to": 1021
+},
+{
+"w": "per",
+"from": 1021,
+"to": 1028
+},
+{
+"w": "hari.",
+"from": 1028,
+"to": 1037
+},
+{
+"w": "3",
+"from": 1046,
+"to": 1051
+},
+{
+"w": "hari",
+"from": 1051,
+"to": 1056
+},
+{
+"w": "menganggur",
+"from": 1056,
+"to": 1073
+},
+{
+"w": "berarti",
+"from": 1073,
+"to": 1088
+},
+{
+"w": "3",
+"from": 1088,
+"to": 1100
+},
+{
+"w": "hari",
+"from": 1100,
+"to": 1108
+},
+{
+"w": "tanpa",
+"from": 1108,
+"to": 1118
+},
+{
+"w": "uang.",
+"from": 1118,
+"to": 1135
+},
+{
+"w": "Sore",
+"from": 1143,
+"to": 1150
+},
+{
+"w": "itu,",
+"from": 1150,
+"to": 1160
+},
+{
+"w": "saat",
+"from": 1168,
+"to": 1171
+},
+{
+"w": "semua",
+"from": 1171,
+"to": 1178
+},
+{
+"w": "pulang,",
+"from": 1178,
+"to": 1193
+},
+{
+"w": "Raka",
+"from": 1201,
+"to": 1205
+},
+{
+"w": "membuka",
+"from": 1205,
+"to": 1219
+},
+{
+"w": "papannya",
+"from": 1219,
+"to": 1233
+},
+{
+"w": "sendiri.",
+"from": 1233,
+"to": 1242
+},
+{
+"w": "Udara",
+"from": 1257,
+"to": 1264
+},
+{
+"w": "di",
+"from": 1264,
+"to": 1268
+},
+{
+"w": "dalam",
+"from": 1268,
+"to": 1274
+},
+{
+"w": "sumur",
+"from": 1274,
+"to": 1285
+},
+{
+"w": "terasa",
+"from": 1285,
+"to": 1295
+},
+{
+"w": "diam.",
+"from": 1295,
+"to": 1306
+},
+{
+"w": "Terlalu",
+"from": 1321,
+"to": 1336
+},
+{
+"w": "diam.",
+"from": 1336,
+"to": 1346
+},
+{
+"w": "Di",
+"from": 1361,
+"to": 1365
+},
+{
+"w": "dasarnya,",
+"from": 1365,
+"to": 1380
+},
+{
+"w": "seekor",
+"from": 1390,
+"to": 1399
+},
+{
+"w": "kodok",
+"from": 1399,
+"to": 1408
+},
+{
+"w": "tergeletak,",
+"from": 1408,
+"to": 1430
+},
+{
+"w": "tidak",
+"from": 1435,
+"to": 1440
+},
+{
+"w": "bergerak.",
+"from": 1440,
+"to": 1463
+},
+{
+"w": "Raka",
+"from": 1468,
+"to": 1477
+},
+{
+"w": "turun",
+"from": 1477,
+"to": 1486
+},
+{
+"w": "1",
+"from": 1486,
+"to": 1493
+},
+{
+"w": "meter,",
+"from": 1493,
+"to": 1502
+},
+{
+"w": "2",
+"from": 1514,
+"to": 1523
+},
+{
+"w": "meter.",
+"from": 1523,
+"to": 1537
+},
+{
+"w": "Kepalanya",
+"from": 1546,
+"to": 1557
+},
+{
+"w": "mulai",
+"from": 1557,
+"to": 1566
+},
+{
+"w": "berat,",
+"from": 1566,
+"to": 1580
+},
+{
+"w": "nafasnya",
+"from": 1586,
+"to": 1601
+},
+{
+"w": "pendek.",
+"from": 1601,
+"to": 1618
+},
+{
+"w": "Dari",
+"from": 1626,
+"to": 1634
+},
+{
+"w": "atas,",
+"from": 1634,
+"to": 1648
+},
+{
+"w": "sebatang",
+"from": 1653,
+"to": 1663
+},
+{
+"w": "lilin",
+"from": 1663,
+"to": 1670
+},
+{
+"w": "turun",
+"from": 1670,
+"to": 1683
+},
+{
+"w": "pelan",
+"from": 1683,
+"to": 1693
+},
+{
+"w": "di",
+"from": 1693,
+"to": 1699
+},
+{
+"w": "samping",
+"from": 1699,
+"to": 1709
+},
+{
+"w": "wajahnya.",
+"from": 1709,
+"to": 1724
+},
+{
+"w": "Lilin",
+"from": 1724,
+"to": 1743
+},
+{
+"w": "itu",
+"from": 1743,
+"to": 1748
+},
+{
+"w": "padam",
+"from": 1748,
+"to": 1761
+},
+{
+"w": "tepat",
+"from": 1761,
+"to": 1775
+},
+{
+"w": "di",
+"from": 1775,
+"to": 1780
+},
+{
+"w": "depan",
+"from": 1780,
+"to": 1786
+},
+{
+"w": "hidungnya.",
+"from": 1786,
+"to": 1801
+},
+{
+"w": "Yang",
+"from": 1816,
+"to": 1817
+},
+{
+"w": "mengendap",
+"from": 1817,
+"to": 1829
+},
+{
+"w": "di",
+"from": 1829,
+"to": 1833
+},
+{
+"w": "dasar",
+"from": 1833,
+"to": 1841
+},
+{
+"w": "sumur",
+"from": 1841,
+"to": 1849
+},
+{
+"w": "itu",
+"from": 1849,
+"to": 1856
+},
+{
+"w": "bukan",
+"from": 1856,
+"to": 1864
+},
+{
+"w": "setan.",
+"from": 1864,
+"to": 1877
+},
+{
+"w": "Itu",
+"from": 1888,
+"to": 1894
+},
+{
+"w": "karbon",
+"from": 1894,
+"to": 1904
+},
+{
+"w": "dioksida,",
+"from": 1904,
+"to": 1925
+},
+{
+"w": "gas",
+"from": 1933,
+"to": 1936
+},
+{
+"w": "tanpa",
+"from": 1936,
+"to": 1947
+},
+{
+"w": "bau",
+"from": 1947,
+"to": 1954
+},
+{
+"w": "yang",
+"from": 1954,
+"to": 1959
+},
+{
+"w": "lebih",
+"from": 1959,
+"to": 1968
+},
+{
+"w": "berat",
+"from": 1968,
+"to": 1974
+},
+{
+"w": "dari",
+"from": 1974,
+"to": 1981
+},
+{
+"w": "udara.",
+"from": 1981,
+"to": 1993
+},
+{
+"w": "Ia",
+"from": 2001,
+"to": 2006
+},
+{
+"w": "menumpuk",
+"from": 2006,
+"to": 2020
+},
+{
+"w": "di",
+"from": 2020,
+"to": 2025
+},
+{
+"w": "bawah",
+"from": 2025,
+"to": 2036
+},
+{
+"w": "seperti",
+"from": 2036,
+"to": 2046
+},
+{
+"w": "air",
+"from": 2046,
+"to": 2055
+},
+{
+"w": "yang",
+"from": 2055,
+"to": 2060
+},
+{
+"w": "tak",
+"from": 2060,
+"to": 2063
+},
+{
+"w": "terlihat",
+"from": 2063,
+"to": 2077
+},
+{
+"w": "dan",
+"from": 2077,
+"to": 2085
+},
+{
+"w": "memadamkan",
+"from": 2085,
+"to": 2104
+},
+{
+"w": "api",
+"from": 2104,
+"to": 2112
+},
+{
+"w": "lebih",
+"from": 2112,
+"to": 2119
+},
+{
+"w": "dulu,",
+"from": 2119,
+"to": 2127
+},
+{
+"w": "sebagai",
+"from": 2138,
+"to": 2146
+},
+{
+"w": "peringatan.",
+"from": 2146,
+"to": 2163
+},
+{
+"w": "Raka",
+"from": 2182,
+"to": 2187
+},
+{
+"w": "ditarik",
+"from": 2187,
+"to": 2197
+},
+{
+"w": "keluar,",
+"from": 2197,
+"to": 2207
+},
+{
+"w": "terbatuk",
+"from": 2216,
+"to": 2227
+},
+{
+"w": "-batuk.",
+"from": 2227,
+"to": 2241
+},
+{
+"w": "Pak",
+"from": 2250,
+"to": 2251
+},
+{
+"w": "Karso",
+"from": 2251,
+"to": 2262
+},
+{
+"w": "hanya",
+"from": 2262,
+"to": 2269
+},
+{
+"w": "berkata",
+"from": 2269,
+"to": 2279
+},
+{
+"w": "pelan,",
+"from": 2279,
+"to": 2296
+},
+{
+"w": "Lilin",
+"from": 2305,
+"to": 2316
+},
+{
+"w": "itu",
+"from": 2316,
+"to": 2324
+},
+{
+"w": "bukan",
+"from": 2324,
+"to": 2332
+},
+{
+"w": "ritual.",
+"from": 2332,
+"to": 2348
+},
+{
+"w": "Lilin",
+"from": 2361,
+"to": 2374
+},
+{
+"w": "itu",
+"from": 2374,
+"to": 2384
+},
+{
+"w": "yang",
+"from": 2384,
+"to": 2394
+},
+{
+"w": "mati",
+"from": 2394,
+"to": 2407
+},
+{
+"w": "menggantikan",
+"from": 2407,
+"to": 2422
+},
+{
+"w": "kamu.",
+"from": 2422,
+"to": 2434
+},
+{
+"w": "3",
+"from": 2453,
+"to": 2459
+},
+{
+"w": "hari",
+"from": 2459,
+"to": 2464
+},
+{
+"w": "kemudian,",
+"from": 2464,
+"to": 2483
+},
+{
+"w": "Raka",
+"from": 2491,
+"to": 2494
+},
+{
+"w": "sendiri",
+"from": 2494,
+"to": 2506
+},
+{
+"w": "yang",
+"from": 2506,
+"to": 2511
+},
+{
+"w": "menurunkan",
+"from": 2511,
+"to": 2524
+},
+{
+"w": "lilin",
+"from": 2524,
+"to": 2531
+},
+{
+"w": "pertama.",
+"from": 2531,
+"to": 2545
+},
+{
+"w": "2",
+"from": 2556,
+"to": 2562
+},
+{
+"w": "meter,",
+"from": 2562,
+"to": 2573
+},
+{
+"w": "menyala.",
+"from": 2584,
+"to": 2594
+},
+{
+"w": "5",
+"from": 2594,
+"to": 2611
+},
+{
+"w": "meter,",
+"from": 2611,
+"to": 2624
+},
+{
+"w": "menyala.",
+"from": 2633,
+"to": 2648
+},
+{
+"w": "Lalu",
+"from": 2656,
+"to": 2668
+},
+{
+"w": "di",
+"from": 2668,
+"to": 2674
+},
+{
+"w": "kedalaman",
+"from": 2674,
+"to": 2685
+},
+{
+"w": "7,",
+"from": 2685,
+"to": 2699
+},
+{
+"w": "apinya",
+"from": 2711,
+"to": 2716
+},
+{
+"w": "kembali",
+"from": 2716,
+"to": 2730
+},
+{
+"w": "mengecil.",
+"from": 2730,
+"to": 2745
+},
+{
+"w": "Ternyata",
+"from": 2755,
+"to": 2773
+},
+{
+"w": "pagi",
+"from": 2773,
+"to": 2785
+},
+{
+"w": "itu,",
+"from": 2785,
+"to": 2794
+},
+{
+"w": "Pak",
+"from": 2797,
+"to": 2802
+},
+{
+"w": "Karso",
+"from": 2802,
+"to": 2813
+},
+{
+"w": "sudah",
+"from": 2813,
+"to": 2822
+},
+{
+"w": "turun",
+"from": 2822,
+"to": 2832
+},
+{
+"w": "lebih",
+"from": 2832,
+"to": 2839
+},
+{
+"w": "dulu.",
+"from": 2839,
+"to": 2846
+}
+],
+"lines": [
+"Di kampung ini, tak ada yang boleh turun ke sumur sebelum sebatang lilin turun lebih dulu.",
+"Dan lilin itu harus kembali dalam keadaan menyala.",
+"Kalau padam, sumurnya ditutup 3 hari, tanpa tawar.",
+"Raka, penggali muda dari kota, tertawa paling keras.",
+"Sumur kok ditanya lilin?",
+"Pagi itu, Pak Karso menurunkan lilinnya dengan tali.",
+"2 meter, masih menyala.",
+"4 meter, apinya mulai miring.",
+"6 meter, api mengecil sebesar biji jagung.",
+"7, padam.",
+"Pak Karso langsung menutup sumur dengan papan, tanpa penjelasan.",
+"Tapi, Raka dibayar per hari.",
+"3 hari menganggur berarti 3 hari tanpa uang.",
+"Sore itu, saat semua pulang, Raka membuka papannya sendiri.",
+"Udara di dalam sumur terasa diam.",
+"Terlalu diam.",
+"Di dasarnya, seekor kodok tergeletak, tidak bergerak.",
+"Raka turun 1 meter, 2 meter.",
+"Kepalanya mulai berat, nafasnya pendek.",
+"Dari atas, sebatang lilin turun pelan di samping wajahnya.",
+"Lilin itu padam tepat di depan hidungnya.",
+"Yang mengendap di dasar sumur itu bukan setan.",
+"Itu karbon dioksida, gas tanpa bau yang lebih berat dari udara.",
+"Ia menumpuk di bawah seperti air yang tak terlihat",
+"dan memadamkan api lebih dulu, sebagai peringatan.",
+"Raka ditarik keluar, terbatuk-batuk.",
+"Pak Karso hanya berkata pelan,",
+"Lilin itu bukan ritual.",
+"Lilin itu yang mati menggantikan kamu.",
+"3 hari kemudian, Raka sendiri yang menurunkan lilin pertama.",
+"2 meter, menyala.",
+"5 meter, menyala.",
+"Lalu di kedalaman 7, apinya kembali mengecil.",
+"Ternyata pagi itu, Pak Karso sudah turun lebih dulu."
+]
+}

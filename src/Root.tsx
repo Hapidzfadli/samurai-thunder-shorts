@@ -1,5 +1,6 @@
 import "@fontsource/anton/400.css";
 import { UjiAcuan, PratinjauUjiAcuan, UJI_ACUAN_FRAMES, UJI_ACUAN_PICKS } from "./videos/uji-acuan";
+import { SumurLilin, PratinjauSumurLilin, SUMUR_LILIN_FRAMES, SL_PICKS } from "./videos/sumur-lilin";
 import { RumahPintar, PratinjauRumahPintar, RUMAH_PINTAR_FRAMES, RUMAH_PINTAR_PICKS } from "./videos/rumah-pintar";
 import "@fontsource/inter/600.css";
 import "@fontsource/inter/800.css";
@@ -231,6 +232,8 @@ export const RemotionRoot: React.FC = () => {
         <Composition key={i} id={`SheetGerakRetro${i + 1}`} component={SheetGerakRetro} defaultProps={{ part: i }} durationInFrames={1} fps={30} width={2400} height={i < 3 ? 2430 : 980} />
       ))}
       <Composition id="WatermarkSaja" component={Watermark} durationInFrames={1} fps={30} width={1080} height={1920} />
+      <Composition id="SumurLilin" component={SumurLilin} durationInFrames={SUMUR_LILIN_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
+      <Composition id="PratinjauSumurLilin" component={PratinjauSumurLilin} durationInFrames={SL_PICKS.length} fps={30} width={1080} height={1920} />
       <Composition id="RumahPintar" component={RumahPintar} durationInFrames={RUMAH_PINTAR_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
       <Composition id="PratinjauRumahPintar" component={PratinjauRumahPintar} durationInFrames={RUMAH_PINTAR_PICKS.length} fps={30} width={1080} height={1920} />
       <Composition id="KitCatalog" component={KitCatalog} durationInFrames={KIT_CATALOG_FRAMES} fps={60} width={1920} height={1080} />
