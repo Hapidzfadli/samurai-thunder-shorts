@@ -30,3 +30,4 @@ voices/yt_*.wav
 # Suara pribadi user (klon, repo publik): jangan di-commit
 voices/id_prompts/pribadi_*
 out/voice/pribadi_*
+public/audio/*_master.mp3

@@ -49,7 +49,7 @@ function spline(keys: number[][], f: number): number[] {
   });
 }
 const SUBS = buildSubs(TIMING as Timing, ["hujan", "sabunnya", "gerimis", "kering", "basah", "kebanjiran", "nangis", "pasir", "kinclong", "marah", "bmkg", "akurat", "pawang", "detergen", "jemuran"]);
-export const PH_AUDIO = "audio/pawang_hujan_motor_elevenlabs.mp3";
+export const PH_AUDIO = "audio/pawang_hujan_master.mp3";
 
 const CARD_PBR = { ...CARD, faceCam: true, tint: "#fffdf8", shade: "#b8b4cc", rim: "#fde68a", lightSide: 1, contactShadow: true };
 const ls = (i: number) => (TIMING.lineStarts as number[])[i];
