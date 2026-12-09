@@ -99,6 +99,7 @@ const jalan = (keys: [number, number, number][], f: number) => {
 };
 
 /* ---------------------------------------------------------------- posisi tetap (lokal) */
+const kakiKarsoNaik = (f: number) => keyLerp([[M.ternyata, -7.3], [M.selesai, -6.0], [T.total, -5.0]], f);
 const KARSO_SUMUR: [number, number] = [-1.25, -0.15];
 const RAKA_TONTON: [number, number] = [1.75, -0.85];
 const KE_KANAN = Math.PI / 2; // arah gerak +x (sprite samping menghadap kanan)
@@ -193,7 +194,7 @@ const karsoAt = (f: number): Tokoh => {
   if (f < M.ternyata) return null; // tiga hari kemudian: Pak Karso tidak tampak (tali kedua sudah terpasang)
   // TERNYATA: Pak Karso sudah turun lebih dulu — ia memanjat naik di tali kedua
   const n = ulang("karso_naik_tali", f, 5);
-  const kaki = keyLerp([[M.ternyata, -7.3], [M.selesai, -6.0], [T.total, -5.0]], f);
+  const kaki = kakiKarsoNaik(f);
   return { n, p: w(TALI2_X - taliSprite(n).dx, kaki, 0.1), bayangan: false };
 };
 
@@ -225,7 +226,7 @@ type Shot = { from: number; keys: number[][] };
 const k = (f: number, ...v: number[]) => [f, ...v];
 const SHOTS: Shot[] = [
   // 1 KAMPUNG: tampak depan setengah atas — warga beraktivitas, kamera terbang turun ke sumur & Pak Karso
-  { from: 0, keys: [k(0, 1.2, 8.5, -15.5, 0.2, 0.4, 3.5, 44, -5), k(M.sumur0, 0.9, 4.6, -9.6, 0, 0.6, 1.2, 43, -2), k(M.potongAwal - 1, 0.5, 1.75, -4.6, -0.2, 0.75, 0, 42, 0)] },
+  { from: 0, keys: [k(0, 1.0, 6.4, -11.8, 0.3, 0.6, 3.0, 44, -5), k(M.sumur0, 0.8, 3.9, -8.2, 0, 0.7, 1.0, 43, -2), k(M.potongAwal - 1, 0.5, 1.75, -4.6, -0.2, 0.75, 0, 42, 0)] },
   // 1b POTONGAN: lilin turun ke dalam lubang, lalu harus kembali menyala
   { from: M.potongAwal, keys: [k(M.potongAwal, 0.5, 0.9, -4.3, 0, 0.1, 0, 42, 0), k(151, 0.55, -1.65, -3.7, 0, -2.1, 0, 40, 0), k(200, 0.75, -0.4, -3.9, 0, -0.2, 0, 42, 2), k(236, 0.9, 1.15, -4.0, -0.2, 0.95, 0, 42, 0)] },
   // 2 ATURAN: padam → papan dibanting → "DITUTUP 3 HARI"
@@ -265,7 +266,7 @@ const SHOTS: Shot[] = [
   // 19 HITUNG ULANG di potongan: 2 m, 5 m, 7 m mengecil — tali kedua menjulur ke gelap
   { from: M.r2 - 20, keys: [k(M.r2 - 20, 0.5, -0.9, -3.2, 0, -1.4, 0, 40, 0), k(M.r2, 0.45, -1.55, -2.9, 0, -2.0, 0, 40, 0), k(M.r5, 0.5, -4.55, -2.8, 0, -5.0, 0, 40, -3), k(M.r7, 0.35, -6.7, -2.3, -0.1, -7.0, 0, 36, 0), k(M.kembaliMengecil + 10, 0.3, -6.75, -2.0, -0.2, -7.05, 0, 34, 0), k(M.ternyata - 1, 0.3, -6.8, -2.0, -0.25, -7.1, 0, 34, 0)] },
   // 20 TERNYATA: ikuti tali kedua ke dalam gelap — Pak Karso memanjat naik; tarik mundur: Raka di atas, Karso di tali
-  { from: M.ternyata, keys: [k(M.ternyata, 0.2, -6.9, -2.4, -0.3, -7.0, 0.1, 36, 0), k(M.sudahTurun, -0.35, -6.1, -2.9, -0.42, -6.4, 0.1, 38, 0), k(M.selesai, -0.3, -4.6, -6.8, -0.35, -4.4, 0.1, 44, 0), k(T.total, -0.1, -2.7, -10.8, -0.25, -2.6, 0, 46, 0)] },
+  { from: M.ternyata, keys: [k(M.ternyata, 0.2, -6.9, -2.4, -0.3, -7.0, 0.1, 36, 0), k(M.sudahTurun, -0.35, -5.9, -4.3, -0.42, -6.1, 0.1, 40, 0), k(M.selesai, -0.3, -4.0, -7.4, -0.35, -3.8, 0.1, 44, 0), k(T.total, -0.1, -1.7, -9.8, -0.25, -1.6, 0, 46, 0)] },
 ];
 const potongShot = potongDi;
 const shotOf = (f: number) => { let i = 0; SHOTS.forEach((s, j) => { if (f >= s.from) i = j; }); return i; };
@@ -381,6 +382,7 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
           </mesh>
         ))}
         {/* pendar dingin di dasar agar potongan dalam tetap terbaca */}
+        {f >= M.ternyata && <pointLight position={[-0.3, kakiKarsoNaik(f) + 1.3, -0.9]} color="#ffc890" intensity={2.2} distance={3.5} decay={1.3} />}
         {potong && <pointLight position={[0.2, -4.5, -1.2]} color="#9ab8d8" intensity={1.4} distance={8} decay={1.2} />}
         {potong && <pointLight position={[0.2, -8.2, -1.0]} color="#8aa8c8" intensity={1.0} distance={4} decay={1.2} />}
       </group>
@@ -411,7 +413,7 @@ const AkhirKartu: React.FC<{ f: number }> = ({ f }) => {
   return <div style={{ position: "absolute", left: 0, right: 0, bottom: 190, textAlign: "center", fontFamily, fontSize: 40, color: "#fff", opacity: o, textShadow: "0 3px 10px rgba(0,0,0,0.6)" }}>Hati-hati gas CO₂ di sumur tua</div>;
 };
 
-const DIPAKAI = SEMUA_SPRITE.filter((n) => /^(raka_|karso_|dimas_(putar|jalan|jalan_depan|jalan_belakang|lompat|tabrak|lumpur)\d|rt_(putar|jalan|umumkan|lari_depan|lari_belakang|terpeleset|marah)\d|ijah_(putar|tertawa|jalan|jalan_belakang)\d|kambing_makan\d|ayam_patuk\d|rt_jalan\d|dimas_jalan_depan\d)/.test(n));
+const DIPAKAI = SEMUA_SPRITE.filter((n) => /^(raka_|karso_|ijah_(putar|tertawa|jalan|jalan_belakang)\d|kambing_makan\d|ayam_patuk\d|rt_jalan\d|dimas_jalan_depan\d)/.test(n));
 
 export const SumurLilin: React.FC<{ withAudio?: boolean }> = ({ withAudio = true }) => {
   const f = useCurrentFrame();
