@@ -59,18 +59,32 @@ const potongDi = (f: number) => f < 237 || (f >= M.m2 - 30 && f < M.karso + 40) 
 
 /* ---------------------------------------------------------------- sprite: nama baru + pengganti sementara */
 const ADA = new Set(SEMUA_SPRITE);
-const GANTI: Record<string, string> = {
+/** Pengganti sementara dari lembar yang sudah ada (Dimas → Raka, Pak RT → Karso) sampai lembar Gemini baru dipasang.
+ *  string = lembar sejenis (frame sama); [lembar, frame per indeks 1..8] = pose pinjaman yang paling mirip. */
+const GANTI: Record<string, string | [string, number[]]> = {
   raka_putar: "dimas_putar", raka_jalan: "dimas_jalan", raka_jalan_depan: "dimas_jalan_depan", raka_jalan_belakang: "dimas_jalan_belakang",
-  raka_tertawa: "dimas_putar", raka_buka_papan: "dimas_putar", raka_turun_tali: "dimas_putar", raka_lemas: "dimas_putar", raka_ditarik: "dimas_putar",
-  raka_batuk: "dimas_putar", raka_turunkan_lilin: "dimas_putar", raka_bingung: "dimas_putar",
+  raka_tertawa: ["dimas_lompat", [3, 4, 3, 4, 3, 4, 3, 4]], // sorak tertawa
+  raka_buka_papan: ["dimas_lompat", [8, 1, 1, 1, 1, 1, 1, 1]], // jongkok mengangkat papan
+  raka_turun_tali: ["dimas_putar", [5, 5, 5, 5, 5, 5, 5, 5]], // tampak belakang menempel dinding
+  raka_lemas: ["dimas_tabrak", [5, 5, 6, 6, 5, 5, 6, 6]], // pusing berkunang-kunang
+  raka_ditarik: ["dimas_lompat", [6, 7, 6, 7, 6, 7, 6, 7]], // kaki menggantung
+  raka_batuk: ["dimas_lumpur", [7, 8, 7, 8, 7, 8, 7, 8]], // duduk lemas, baju kotor dasar sumur
+  raka_turunkan_lilin: "dimas_putar", raka_bingung: "dimas_putar",
   karso_putar: "rt_putar", karso_jalan: "rt_jalan", karso_jalan_depan: "rt_lari_depan", karso_jalan_belakang: "rt_lari_belakang",
-  karso_turunkan_lilin: "rt_putar", karso_tutup_papan: "rt_putar", karso_tarik_tali: "rt_putar", karso_bicara: "rt_umumkan", karso_naik_tali: "rt_putar",
+  karso_turunkan_lilin: "rt_putar",
+  karso_tutup_papan: ["rt_terpeleset", [8, 8, 8, 8, 8, 8, 8, 1]], // berlutut menutup papan lalu berdiri
+  karso_tarik_tali: ["rt_marah", [3, 3, 3, 3, 3, 3, 3, 3]], // membungkuk menahan tali
+  karso_bicara: ["rt_umumkan", [5, 6, 7, 8, 5, 6, 7, 8]], // menunjuk & berkacak pinggang
+  karso_naik_tali: "rt_putar",
 };
-/** nama sprite frame ke-i (1..8); bila lembar baru belum ada, pakai pengganti (tampak depan) */
+/** pose pinjaman yang menghadap kiri (selebihnya menghadap kanan / depan) */
+const HADAP_KIRI = new Set(["dimas_lompat1", "dimas_lompat8", "rt_marah3"]);
+/** nama sprite frame ke-i (1..8); bila lembar baru belum ada, pakai pengganti */
 const sp = (awalan: string, i: number): NamaSprite => {
   const k = Math.max(1, Math.min(8, Math.round(i)));
   if (ADA.has(`${awalan}${k}`)) return `${awalan}${k}` as NamaSprite;
   const g = GANTI[awalan] ?? "dimas_putar";
+  if (Array.isArray(g)) return `${g[0]}${g[1][k - 1]}` as NamaSprite;
   if (g.endsWith("_putar") && !awalan.endsWith("_putar")) return `${g}1` as NamaSprite;
   return `${g}${ADA.has(`${g}${k}`) ? k : 1}` as NamaSprite;
 };
@@ -352,7 +366,7 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
       </group>
 
       {/* ---- tokoh */}
-      {tokoh.map((t, i) => t && <Sprite key={i} n={t.n} position={t.p} f={f} arah={t.arah} hadap={1} gerak={t.g} bayangan={t.bayangan ?? true} />)}
+      {tokoh.map((t, i) => t && <Sprite key={i} n={t.n} position={t.p} f={f} arah={t.arah} hadap={HADAP_KIRI.has(t.n) ? -1 : 1} gerak={t.g} bayangan={t.bayangan ?? true} />)}
 
       {/* ---- efek: asap lilin padam, debu papan dibanting, debu papan dibuka */}
       {f >= M.ditutup && f < M.ditutup + 70 && <Kepulan f={f} t0={M.ditutup + 6} t1={M.ditutup + 26} at={w(0, TINGGI_BIBIR + 0.1, 0)} warna="#d8c098" ukuran={0.7} naik={0.4} laju={10} opac={0.35} seed={3} />}
@@ -377,7 +391,7 @@ const AkhirKartu: React.FC<{ f: number }> = ({ f }) => {
   return <div style={{ position: "absolute", left: 0, right: 0, bottom: 190, textAlign: "center", fontFamily, fontSize: 40, color: "#fff", opacity: o, textShadow: "0 3px 10px rgba(0,0,0,0.6)" }}>Hati-hati gas CO₂ di sumur tua</div>;
 };
 
-const DIPAKAI = SEMUA_SPRITE.filter((n) => /^(raka_|karso_|dimas_(putar|jalan|jalan_depan|jalan_belakang)\d|rt_(putar|jalan|umumkan|lari_depan|lari_belakang)\d|ijah_(putar|tertawa|jalan_belakang)\d)/.test(n));
+const DIPAKAI = SEMUA_SPRITE.filter((n) => /^(raka_|karso_|dimas_(putar|jalan|jalan_depan|jalan_belakang|lompat|tabrak|lumpur)\d|rt_(putar|jalan|umumkan|lari_depan|lari_belakang|terpeleset|marah)\d|ijah_(putar|tertawa|jalan_belakang)\d)/.test(n));
 
 export const SumurLilin: React.FC<{ withAudio?: boolean }> = ({ withAudio = true }) => {
   const f = useCurrentFrame();
