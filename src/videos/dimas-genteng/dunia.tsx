@@ -182,7 +182,7 @@ export const LampuHias: React.FC<{ nyala: (k: number) => number; disko: number }
 };
 
 /* ---------------------------------------------------------------- jemuran: kain bergoyang */
-const Jemuran: React.FC<{ f: number; kibas?: number }> = ({ f, kibas = 0 }) => {
+const Jemuran: React.FC<{ f: number; kibas?: number; cucian?: { k: number; ke: Vec3 } }> = ({ f, kibas = 0, cucian }) => {
   const kain = useMemo(() => [["#e84a3a", 1], ["#f2e8d0", 0], ["#3a7ad8", 2], ["#f0c040", 1], ["#58b06a", 0], ["#ea6a8c", 2]].map(([c, m]) => texKain(c as string, m as number)), []);
   return (
     <group position={POS.jemuran}>
@@ -190,6 +190,18 @@ const Jemuran: React.FC<{ f: number; kibas?: number }> = ({ f, kibas = 0 }) => {
       {kain.map((t, i) => {
         const x = -1.35 + i * 0.52, z = i % 2 ? 0.3 : -0.3;
         const sw = Math.sin(f * 0.12 + i) * 0.12 + kibas * Math.sin(f * 0.9 + i * 2) * 0.6;
+        // cucian berjatuhan menimbun titik `ke` (koordinat dunia): jatuh melengkung, lalu tergeletak datar bertumpuk
+        const j = cucian ? Math.max(0, Math.min(1, cucian.k * 1.5 - i * 0.09)) : 0;
+        if (j > 0 && cucian) {
+          const tx = cucian.ke[0] - POS.jemuran[0] + Math.sin(i * 2.3) * 0.32, tz = cucian.ke[2] - POS.jemuran[2] + Math.cos(i * 1.7) * 0.25;
+          const e = j * j;
+          const px = x + (tx - x) * j, pz = -z + (tz + z) * j, py = 1.5 + (0.06 + i * 0.035 - 1.5) * e + Math.sin(j * Math.PI) * 0.35;
+          return (
+            <group key={i} position={[px, py, pz]} rotation={[-Math.PI / 2 * e, (i * 1.3) * j, Math.sin(i * 2.1) * 0.6 * (1 - e)]}>
+              <mesh castShadow><planeGeometry args={[0.44, 0.7, 1, 4]} /><meshStandardMaterial map={t} side={THREE.DoubleSide} roughness={0.85} /></mesh>
+            </group>
+          );
+        }
         return (
           <group key={i} position={[x, 1.86, -z]} rotation={[sw, 0, 0]}>
             <mesh position={[0, -0.36, 0]} castShadow><planeGeometry args={[0.44, 0.7, 1, 4]} /><meshStandardMaterial map={t} side={THREE.DoubleSide} roughness={0.85} /></mesh>
@@ -313,7 +325,7 @@ const KampungLatar: React.FC = () => {
 };
 
 /* ---------------------------------------------------------------- dunia lengkap (statis + lampu & jemuran beranimasi) */
-export const Kampung: React.FC<{ f: number; gerbang: number; lampu: (k: number) => number; disko: number; teksLed: string; ledWarna?: string; kibas?: number; kertas?: boolean }> = ({ f, gerbang, lampu, disko, teksLed, ledWarna, kibas = 0, kertas = true }) => {
+export const Kampung: React.FC<{ f: number; gerbang: number; lampu: (k: number) => number; disko: number; teksLed: string; ledWarna?: string; kibas?: number; kertas?: boolean; cucian?: { k: number; ke: Vec3 } }> = ({ f, gerbang, lampu, disko, teksLed, ledWarna, kibas = 0, kertas = true, cucian }) => {
   const alam = useMemo(() => {
     const trees = Array.from({ length: 50 }, (_, i) => ({ x: -60 + rnd(i) * 120, z: (i % 2 ? 1 : -1) * (14 + rnd(i * 3) * 16), h: 6 + rnd(i * 5) * 4, type: "bulat" as const, seed: i }));
     const semak = Array.from({ length: 70 }, (_, i) => ({ x: -40 + rnd(i * 1.3) * 80, z: (i % 2 ? 1 : -1) * (3.4 + rnd(i * 2.1) * 0.5), s: 0.4 + rnd(i * 4) * 0.4 })).filter((s) => Math.abs(s.x - POS.kubangan[0]) > 2.5);
@@ -360,7 +372,7 @@ export const Kampung: React.FC<{ f: number; gerbang: number; lampu: (k: number) 
       {kabelListrik.map((pts, i) => <Kabel key={i} pts={pts} />)}
       {TIANG_LAMPU.map((p, i) => <Glb key={i} path={A("tiang_lampu")} position={p} rotation={[0, p[2] > 0 ? Math.PI / 2 : -Math.PI / 2, 0]} />)}
       <LampuHias nyala={lampu} disko={disko} />
-      <Jemuran f={f} kibas={kibas} />
+      <Jemuran f={f} kibas={kibas} cucian={cucian} />
       <PapanLed teks={teksLed} warna={ledWarna} kertas={kertas} />
       {/* kubangan lumpur di depan kandang */}
       <group position={POS.kubangan}>

@@ -1,0 +1,1164 @@
+{
+ "fps": 30,
+ "totalFrames": 1312,
+ "scenes": [
+  {
+   "scene": "s01_hook",
+   "from": 8,
+   "to": 165,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Pria ini nyemplung lumpur gara-gara seekor kambing. Padahal itu bukan kambingnya.",
+     "score": 0.978,
+     "file": "out/voice/kambing-kabur/s01_hook_0.wav",
+     "wordsSec": [
+      [
+       "Priya",
+       0.0,
+       0.32
+      ],
+      [
+       "ini",
+       0.32,
+       0.54
+      ],
+      [
+       "nyemplung",
+       0.54,
+       0.92
+      ],
+      [
+       "lumpur",
+       0.92,
+       1.34
+      ],
+      [
+       "gara",
+       1.34,
+       1.64
+      ],
+      [
+       "-gara",
+       1.64,
+       1.96
+      ],
+      [
+       "seikor",
+       1.96,
+       2.36
+      ],
+      [
+       "kambing,",
+       2.36,
+       2.82
+      ],
+      [
+       "padahal",
+       3.0,
+       3.52
+      ],
+      [
+       "itu",
+       3.52,
+       3.76
+      ],
+      [
+       "bukan",
+       3.76,
+       4.06
+      ],
+      [
+       "kambingnya.",
+       4.06,
+       4.66
+      ]
+     ],
+     "from": 8,
+     "to": 152,
+     "words": [
+      {
+       "w": "Priya",
+       "from": 8,
+       "to": 17
+      },
+      {
+       "w": "ini",
+       "from": 17,
+       "to": 24
+      },
+      {
+       "w": "nyemplung",
+       "from": 24,
+       "to": 35
+      },
+      {
+       "w": "lumpur",
+       "from": 35,
+       "to": 48
+      },
+      {
+       "w": "gara",
+       "from": 48,
+       "to": 57
+      },
+      {
+       "w": "-gara",
+       "from": 57,
+       "to": 66
+      },
+      {
+       "w": "seikor",
+       "from": 66,
+       "to": 78
+      },
+      {
+       "w": "kambing,",
+       "from": 78,
+       "to": 92
+      },
+      {
+       "w": "padahal",
+       "from": 98,
+       "to": 113
+      },
+      {
+       "w": "itu",
+       "from": 113,
+       "to": 120
+      },
+      {
+       "w": "bukan",
+       "from": 120,
+       "to": 129
+      },
+      {
+       "w": "kambingnya.",
+       "from": 129,
+       "to": 147
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s02_konteks",
+   "from": 165,
+   "to": 337,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Namanya Dimas. Kambing Pak RT kabur, dan yang bisa menangkapnya dapat nasi kotak.",
+     "score": 0.985,
+     "file": "out/voice/kambing-kabur/s02_konteks_0.wav",
+     "wordsSec": [
+      [
+       "Namanya",
+       0.0,
+       0.46
+      ],
+      [
+       "Dimas,",
+       0.46,
+       0.96
+      ],
+      [
+       "kambing",
+       1.48,
+       2.34
+      ],
+      [
+       "P",
+       2.34,
+       2.48
+      ],
+      [
+       ".R",
+       2.48,
+       2.62
+      ],
+      [
+       ".T.",
+       2.62,
+       2.76
+      ],
+      [
+       "Kabur",
+       2.82,
+       3.2
+      ],
+      [
+       "dan",
+       3.2,
+       3.46
+      ],
+      [
+       "yang",
+       3.46,
+       3.58
+      ],
+      [
+       "bisa",
+       3.58,
+       3.78
+      ],
+      [
+       "menangkapnya",
+       3.78,
+       4.34
+      ],
+      [
+       "dapat",
+       4.34,
+       4.52
+      ],
+      [
+       "nasi",
+       4.52,
+       4.84
+      ],
+      [
+       "kotak.",
+       4.84,
+       5.16
+      ]
+     ],
+     "from": 165,
+     "to": 323,
+     "words": [
+      {
+       "w": "Namanya",
+       "from": 165,
+       "to": 179
+      },
+      {
+       "w": "Dimas,",
+       "from": 179,
+       "to": 194
+      },
+      {
+       "w": "kambing",
+       "from": 209,
+       "to": 235
+      },
+      {
+       "w": "P",
+       "from": 235,
+       "to": 239
+      },
+      {
+       "w": ".R",
+       "from": 239,
+       "to": 244
+      },
+      {
+       "w": ".T.",
+       "from": 244,
+       "to": 248
+      },
+      {
+       "w": "Kabur",
+       "from": 250,
+       "to": 261
+      },
+      {
+       "w": "dan",
+       "from": 261,
+       "to": 269
+      },
+      {
+       "w": "yang",
+       "from": 269,
+       "to": 272
+      },
+      {
+       "w": "bisa",
+       "from": 272,
+       "to": 278
+      },
+      {
+       "w": "menangkapnya",
+       "from": 278,
+       "to": 295
+      },
+      {
+       "w": "dapat",
+       "from": 295,
+       "to": 301
+      },
+      {
+       "w": "nasi",
+       "from": 301,
+       "to": 310
+      },
+      {
+       "w": "kotak.",
+       "from": 310,
+       "to": 320
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s03_eskalasi",
+   "from": 337,
+   "to": 956,
+   "lines": [
+    {
+     "style": "tegas",
+     "voice": "dodi",
+     "text": "Dimas langsung lari paling depan. Kambingnya lompat pagar, Dimas tidak.",
+     "score": 1.0,
+     "file": "out/voice/kambing-kabur/s03_eskalasi_0.wav",
+     "wordsSec": [
+      [
+       "Dimas",
+       0.0,
+       0.32
+      ],
+      [
+       "langsung",
+       0.32,
+       0.6
+      ],
+      [
+       "lari",
+       0.6,
+       0.9
+      ],
+      [
+       "paling",
+       0.9,
+       1.04
+      ],
+      [
+       "depan.",
+       1.04,
+       1.42
+      ],
+      [
+       "Kambingnya",
+       1.64,
+       2.02
+      ],
+      [
+       "lompat",
+       2.02,
+       2.3
+      ],
+      [
+       "pagar.",
+       2.3,
+       2.68
+      ],
+      [
+       "Dimas",
+       2.82,
+       3.1
+      ],
+      [
+       "tidak.",
+       3.1,
+       3.28
+      ]
+     ],
+     "from": 337,
+     "to": 442,
+     "words": [
+      {
+       "w": "Dimas",
+       "from": 337,
+       "to": 346
+      },
+      {
+       "w": "langsung",
+       "from": 346,
+       "to": 355
+      },
+      {
+       "w": "lari",
+       "from": 355,
+       "to": 364
+      },
+      {
+       "w": "paling",
+       "from": 364,
+       "to": 368
+      },
+      {
+       "w": "depan.",
+       "from": 368,
+       "to": 380
+      },
+      {
+       "w": "Kambingnya",
+       "from": 386,
+       "to": 398
+      },
+      {
+       "w": "lompat",
+       "from": 398,
+       "to": 406
+      },
+      {
+       "w": "pagar.",
+       "from": 406,
+       "to": 417
+      },
+      {
+       "w": "Dimas",
+       "from": 422,
+       "to": 430
+      },
+      {
+       "w": "tidak.",
+       "from": 430,
+       "to": 435
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "dodi",
+     "text": "Dia nabrak tiang jemuran, dan terkubur cucian Bu Ijah.",
+     "score": 0.977,
+     "file": "out/voice/kambing-kabur/s03_eskalasi_1.wav",
+     "wordsSec": [
+      [
+       "dia",
+       0.0,
+       0.2
+      ],
+      [
+       "nabrak",
+       0.2,
+       0.62
+      ],
+      [
+       "tiang",
+       0.62,
+       0.88
+      ],
+      [
+       "gemuran",
+       0.88,
+       1.28
+      ],
+      [
+       "dan",
+       1.28,
+       1.66
+      ],
+      [
+       "terkubur",
+       1.66,
+       2.26
+      ],
+      [
+       "cucian",
+       2.26,
+       2.88
+      ],
+      [
+       "Bu",
+       2.88,
+       3.04
+      ],
+      [
+       "Ijah.",
+       3.04,
+       3.38
+      ]
+     ],
+     "from": 450,
+     "to": 556,
+     "words": [
+      {
+       "w": "dia",
+       "from": 450,
+       "to": 456
+      },
+      {
+       "w": "nabrak",
+       "from": 456,
+       "to": 469
+      },
+      {
+       "w": "tiang",
+       "from": 469,
+       "to": 477
+      },
+      {
+       "w": "gemuran",
+       "from": 477,
+       "to": 489
+      },
+      {
+       "w": "dan",
+       "from": 489,
+       "to": 500
+      },
+      {
+       "w": "terkubur",
+       "from": 500,
+       "to": 518
+      },
+      {
+       "w": "cucian",
+       "from": 518,
+       "to": 537
+      },
+      {
+       "w": "Bu",
+       "from": 537,
+       "to": 542
+      },
+      {
+       "w": "Ijah.",
+       "from": 542,
+       "to": 552
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "dodi",
+     "text": "Kambing kabur lewat kandang ayam. Dimas ikut masuk, keluar penuh bulu.",
+     "score": 0.982,
+     "file": "out/voice/kambing-kabur/s03_eskalasi_2.wav",
+     "wordsSec": [
+      [
+       "Kambing",
+       0.0,
+       0.38
+      ],
+      [
+       "kabur",
+       0.38,
+       0.78
+      ],
+      [
+       "lewat",
+       0.78,
+       1.06
+      ],
+      [
+       "kandang",
+       1.06,
+       1.44
+      ],
+      [
+       "ayam.",
+       1.44,
+       1.82
+      ],
+      [
+       "Dimasikut",
+       1.98,
+       2.56
+      ],
+      [
+       "masuk,",
+       2.56,
+       2.8
+      ],
+      [
+       "keluar",
+       3.14,
+       3.3
+      ],
+      [
+       "penuh",
+       3.3,
+       3.64
+      ],
+      [
+       "gulu.",
+       3.64,
+       3.82
+      ]
+     ],
+     "from": 564,
+     "to": 684,
+     "words": [
+      {
+       "w": "Kambing",
+       "from": 564,
+       "to": 575
+      },
+      {
+       "w": "kabur",
+       "from": 575,
+       "to": 587
+      },
+      {
+       "w": "lewat",
+       "from": 587,
+       "to": 596
+      },
+      {
+       "w": "kandang",
+       "from": 596,
+       "to": 607
+      },
+      {
+       "w": "ayam.",
+       "from": 607,
+       "to": 618
+      },
+      {
+       "w": "Dimasikut",
+       "from": 623,
+       "to": 640
+      },
+      {
+       "w": "masuk,",
+       "from": 640,
+       "to": 648
+      },
+      {
+       "w": "keluar",
+       "from": 658,
+       "to": 663
+      },
+      {
+       "w": "penuh",
+       "from": 663,
+       "to": 673
+      },
+      {
+       "w": "gulu.",
+       "from": 673,
+       "to": 678
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Kambing terpojok di kubangan. Dimas melompat sekuat tenaga, kambingnya geser sedikit.",
+     "score": 1.0,
+     "file": "out/voice/kambing-kabur/s03_eskalasi_3.wav",
+     "wordsSec": [
+      [
+       "Kambing",
+       0.0,
+       0.34
+      ],
+      [
+       "terpojok",
+       0.34,
+       0.9
+      ],
+      [
+       "di",
+       0.9,
+       1.02
+      ],
+      [
+       "Kubangan.",
+       1.02,
+       1.42
+      ],
+      [
+       "Dimas",
+       1.78,
+       2.2
+      ],
+      [
+       "melompat",
+       2.2,
+       2.64
+      ],
+      [
+       "sekuat",
+       2.64,
+       3.0
+      ],
+      [
+       "tenaga,",
+       3.0,
+       3.34
+      ],
+      [
+       "kambingnya",
+       3.56,
+       4.06
+      ],
+      [
+       "geser",
+       4.06,
+       4.44
+      ],
+      [
+       "sedikit.",
+       4.44,
+       4.76
+      ]
+     ],
+     "from": 692,
+     "to": 840,
+     "words": [
+      {
+       "w": "Kambing",
+       "from": 692,
+       "to": 702
+      },
+      {
+       "w": "terpojok",
+       "from": 702,
+       "to": 719
+      },
+      {
+       "w": "di",
+       "from": 719,
+       "to": 722
+      },
+      {
+       "w": "Kubangan.",
+       "from": 722,
+       "to": 734
+      },
+      {
+       "w": "Dimas",
+       "from": 745,
+       "to": 758
+      },
+      {
+       "w": "melompat",
+       "from": 758,
+       "to": 771
+      },
+      {
+       "w": "sekuat",
+       "from": 771,
+       "to": 782
+      },
+      {
+       "w": "tenaga,",
+       "from": 782,
+       "to": 792
+      },
+      {
+       "w": "kambingnya",
+       "from": 798,
+       "to": 813
+      },
+      {
+       "w": "geser",
+       "from": 813,
+       "to": 825
+      },
+      {
+       "w": "sedikit.",
+       "from": 825,
+       "to": 834
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Pak RT lari menolong, kepleset, ikut nyemplung.",
+     "score": 0.974,
+     "file": "out/voice/kambing-kabur/s03_eskalasi_4.wav",
+     "wordsSec": [
+      [
+       "Pak",
+       0.0,
+       0.16
+      ],
+      [
+       "Ertela",
+       0.16,
+       0.66
+      ],
+      [
+       "Ri",
+       0.66,
+       0.84
+      ],
+      [
+       "menolong",
+       0.84,
+       1.4
+      ],
+      [
+       "ke",
+       1.4,
+       1.66
+      ],
+      [
+       "pleset",
+       1.66,
+       2.12
+      ],
+      [
+       "ikut",
+       2.12,
+       2.56
+      ],
+      [
+       "nyemplung.",
+       2.56,
+       2.96
+      ]
+     ],
+     "from": 848,
+     "to": 942,
+     "words": [
+      {
+       "w": "Pak",
+       "from": 848,
+       "to": 853
+      },
+      {
+       "w": "Ertela",
+       "from": 853,
+       "to": 868
+      },
+      {
+       "w": "Ri",
+       "from": 868,
+       "to": 873
+      },
+      {
+       "w": "menolong",
+       "from": 873,
+       "to": 890
+      },
+      {
+       "w": "ke",
+       "from": 890,
+       "to": 898
+      },
+      {
+       "w": "pleset",
+       "from": 898,
+       "to": 912
+      },
+      {
+       "w": "ikut",
+       "from": 912,
+       "to": 925
+      },
+      {
+       "w": "nyemplung.",
+       "from": 925,
+       "to": 937
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s05_klimaks",
+   "from": 956,
+   "to": 1304,
+   "lines": [
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Lalu Bu Ijah datang, cuma menggoyang ember. Kambingnya pulang sendiri.",
+     "score": 1.0,
+     "file": "out/voice/kambing-kabur/s05_klimaks_0.wav",
+     "wordsSec": [
+      [
+       "Lalu",
+       0.0,
+       0.2
+      ],
+      [
+       "Bu",
+       0.2,
+       0.32
+      ],
+      [
+       "Ijah",
+       0.32,
+       0.58
+      ],
+      [
+       "datang",
+       0.58,
+       0.94
+      ],
+      [
+       "cuma",
+       0.94,
+       1.16
+      ],
+      [
+       "menggoyang",
+       1.16,
+       1.7
+      ],
+      [
+       "ember.",
+       1.7,
+       2.1
+      ],
+      [
+       "Kambingnya",
+       2.32,
+       2.78
+      ],
+      [
+       "pulang",
+       2.78,
+       3.06
+      ],
+      [
+       "sendiri.",
+       3.06,
+       3.32
+      ]
+     ],
+     "from": 956,
+     "to": 1066,
+     "words": [
+      {
+       "w": "Lalu",
+       "from": 956,
+       "to": 962
+      },
+      {
+       "w": "Bu",
+       "from": 962,
+       "to": 965
+      },
+      {
+       "w": "Ijah",
+       "from": 965,
+       "to": 973
+      },
+      {
+       "w": "datang",
+       "from": 973,
+       "to": 984
+      },
+      {
+       "w": "cuma",
+       "from": 984,
+       "to": 991
+      },
+      {
+       "w": "menggoyang",
+       "from": 991,
+       "to": 1007
+      },
+      {
+       "w": "ember.",
+       "from": 1007,
+       "to": 1019
+      },
+      {
+       "w": "Kambingnya",
+       "from": 1025,
+       "to": 1039
+      },
+      {
+       "w": "pulang",
+       "from": 1039,
+       "to": 1048
+      },
+      {
+       "w": "sendiri.",
+       "from": 1048,
+       "to": 1055
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Di kandangnya ada tulisan: kalau kabur, panggil pakai ember.",
+     "score": 1.0,
+     "file": "out/voice/kambing-kabur/s05_klimaks_1.wav",
+     "wordsSec": [
+      [
+       "di",
+       0.0,
+       0.14
+      ],
+      [
+       "kandangnya",
+       0.14,
+       0.62
+      ],
+      [
+       "ada",
+       0.62,
+       0.8
+      ],
+      [
+       "tulisan,",
+       0.8,
+       1.26
+      ],
+      [
+       "kalau",
+       1.52,
+       1.74
+      ],
+      [
+       "kabur,",
+       1.74,
+       2.22
+      ],
+      [
+       "panggil",
+       2.38,
+       2.7
+      ],
+      [
+       "pakai",
+       2.7,
+       2.9
+      ],
+      [
+       "ember.",
+       2.9,
+       3.26
+      ]
+     ],
+     "from": 1073,
+     "to": 1178,
+     "words": [
+      {
+       "w": "di",
+       "from": 1073,
+       "to": 1078
+      },
+      {
+       "w": "kandangnya",
+       "from": 1078,
+       "to": 1092
+      },
+      {
+       "w": "ada",
+       "from": 1092,
+       "to": 1097
+      },
+      {
+       "w": "tulisan,",
+       "from": 1097,
+       "to": 1111
+      },
+      {
+       "w": "kalau",
+       "from": 1119,
+       "to": 1126
+      },
+      {
+       "w": "kabur,",
+       "from": 1126,
+       "to": 1140
+      },
+      {
+       "w": "panggil",
+       "from": 1145,
+       "to": 1154
+      },
+      {
+       "w": "pakai",
+       "from": 1154,
+       "to": 1160
+      },
+      {
+       "w": "ember.",
+       "from": 1160,
+       "to": 1171
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Dan nasi kotaknya? Sudah dimakan kambing duluan.",
+     "score": 1.0,
+     "file": "out/voice/kambing-kabur/s05_klimaks_2.wav",
+     "wordsSec": [
+      [
+       "dan",
+       0.0,
+       0.18
+      ],
+      [
+       "nasi",
+       0.18,
+       0.62
+      ],
+      [
+       "kotaknya",
+       0.62,
+       1.2
+      ],
+      [
+       "sudah",
+       1.2,
+       1.7
+      ],
+      [
+       "dimakan",
+       1.7,
+       2.28
+      ],
+      [
+       "kambing",
+       2.28,
+       2.74
+      ],
+      [
+       "duluan",
+       2.74,
+       3.16
+      ]
+     ],
+     "from": 1186,
+     "to": 1291,
+     "words": [
+      {
+       "w": "dan",
+       "from": 1186,
+       "to": 1191
+      },
+      {
+       "w": "nasi",
+       "from": 1191,
+       "to": 1204
+      },
+      {
+       "w": "kotaknya",
+       "from": 1204,
+       "to": 1222
+      },
+      {
+       "w": "sudah",
+       "from": 1222,
+       "to": 1237
+      },
+      {
+       "w": "dimakan",
+       "from": 1237,
+       "to": 1254
+      },
+      {
+       "w": "kambing",
+       "from": 1254,
+       "to": 1268
+      },
+      {
+       "w": "duluan",
+       "from": 1268,
+       "to": 1280
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
