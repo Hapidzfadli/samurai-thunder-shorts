@@ -41,13 +41,13 @@ const REAR_DROP = 37; // ekor tank jatuh
 const DECK_Y = -2.2 + 1.55; // tinggi spatbor tank di parit = jalan pasukan
 
 /* ---------------------------------------------------------------- util */
-const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
-const smooth = (x: number) => { const t = clamp01(x); return t * t * (3 - 2 * t); };
-const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
+export const smooth = (x: number) => { const t = clamp01(x); return t * t * (3 - 2 * t); };
+export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+export const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
 /** Catmull-Rom per komponen di antara keyframe [frame, ...nilai]. */
-function spline(keys: number[][], f: number): number[] {
+export function spline(keys: number[][], f: number): number[] {
   if (f <= keys[0][0]) return keys[0].slice(1);
   const n = keys.length;
   if (f >= keys[n - 1][0]) return keys[n - 1].slice(1);
@@ -65,7 +65,7 @@ function spline(keys: number[][], f: number): number[] {
 }
 
 /* ---------------------------------------------------------------- tekstur kanvas bergaya lukis */
-function canvasTex(w: number, h: number, draw: (c: CanvasRenderingContext2D) => void, repeat?: [number, number]) {
+export function canvasTex(w: number, h: number, draw: (c: CanvasRenderingContext2D) => void, repeat?: [number, number]) {
   const cv = document.createElement("canvas");
   cv.width = w;
   cv.height = h;
@@ -126,20 +126,20 @@ const texRumput = () => canvasTex(128, 128, (c) => {
 });
 
 /* ---------------------------------------------------------------- langit + IBL golden hour */
-const SKY_FRAG = `varying vec3 vP; uniform vec3 uSun; uniform float uDisc;
+export const SKY_FRAG = `varying vec3 vP; uniform vec3 uSun; uniform float uDisc;
 void main(){ vec3 d = normalize(vP); float h = clamp(d.y, -0.1, 1.0);
   vec3 hor = vec3(0.98,0.78,0.55), zen = vec3(0.38,0.62,0.90);
   vec3 c = mix(hor, zen, pow(clamp(h,0.0,1.0), 0.55));
   float s = max(dot(d, normalize(uSun)), 0.0); c += vec3(1.0,0.75,0.45) * (pow(s, 400.0) * uDisc + pow(s, 8.0) * 0.25);
   gl_FragColor = vec4(c, 1.0); }`;
 const SUN_DIR: Vec3 = [-0.55, 0.36, -0.75]; // elevasi ±21°, dari depan-kiri (bayangan panjang ke arah kamera)
-const skyMat = (disc = 4.0) => new THREE.ShaderMaterial({
+export const skyMat = (disc = 4.0) => new THREE.ShaderMaterial({
   side: THREE.BackSide, depthWrite: false, fog: false,
   uniforms: { uSun: { value: new THREE.Vector3(...SUN_DIR) }, uDisc: { value: disc } },
   vertexShader: "varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }",
   fragmentShader: SKY_FRAG,
 });
-function useSkyEnv() {
+export function useSkyEnv() {
   const gl = useThree((s) => s.gl);
   return useMemo(() => {
     const sc = new THREE.Scene();
@@ -154,7 +154,7 @@ function useSkyEnv() {
 }
 
 /* ---------------------------------------------------------------- aset glb gaya acuan */
-const Glb: React.FC<{ path: string; position?: Vec3; rotation?: Vec3; scale?: number; children?: React.ReactNode }> = ({ path, position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, children }) => {
+export const Glb: React.FC<{ path: string; position?: Vec3; rotation?: Vec3; scale?: number; children?: React.ReactNode }> = ({ path, position = [0, 0, 0], rotation = [0, 0, 0], scale = 1, children }) => {
   const sc = useGlbScene(path);
   const obj = useMemo(() => sc?.clone(true), [sc]);
   return (
@@ -202,8 +202,8 @@ function faceTex(expr: Expr, mouth: number, blink: boolean) {
   faceCache.set(key, t);
   return t;
 }
-const INK = new THREE.MeshBasicMaterial({ color: "#14100c", side: THREE.BackSide });
-const Inked: React.FC<{ geo: THREE.BufferGeometry; mat: THREE.Material; k?: number; ky?: number; position?: Vec3; rotation?: Vec3; scale?: Vec3 }> = ({ geo, mat, k = 1.07, ky, position, rotation, scale }) => (
+export const INK = new THREE.MeshBasicMaterial({ color: "#14100c", side: THREE.BackSide });
+export const Inked: React.FC<{ geo: THREE.BufferGeometry; mat: THREE.Material; k?: number; ky?: number; position?: Vec3; rotation?: Vec3; scale?: Vec3 }> = ({ geo, mat, k = 1.07, ky, position, rotation, scale }) => (
   <group position={position} rotation={rotation} scale={scale}>
     <mesh geometry={geo} material={mat} castShadow receiveShadow />
     <mesh geometry={geo} material={INK} scale={[k, ky ?? k, k]} />
@@ -220,7 +220,7 @@ const GEO = {
   mug: new THREE.CylinderGeometry(0.05, 0.045, 0.1, 14),
 };
 const matCache = new Map<string, THREE.MeshStandardMaterial>();
-const toonMat = (c: string, r = 0.75) => { const k = c + r; if (!matCache.has(k)) matCache.set(k, new THREE.MeshStandardMaterial({ color: c, roughness: r })); return matCache.get(k)!; };
+export const toonMat = (c: string, r = 0.75) => { const k = c + r; if (!matCache.has(k)) matCache.set(k, new THREE.MeshStandardMaterial({ color: c, roughness: r })); return matCache.get(k)!; };
 
 type Soldier = { body: string; hat: "beret" | "helm"; expr: Expr; mouth?: number; blink?: boolean; walk?: number; wave?: number; mug?: boolean; half?: boolean };
 const Kapsul: React.FC<{ s: Soldier; position: Vec3; rotY?: number; bob?: number }> = ({ s, position, rotY = 0, bob = 0 }) => {
@@ -284,7 +284,7 @@ const tankPose = (f: number) => { const [y, z, pitch] = spline(TANK_KEYS, f); re
 /* ---------------------------------------------------------------- partikel lumpur & debu */
 const MUD_GEO = new THREE.IcosahedronGeometry(1, 1);
 const MUD_MAT = new THREE.MeshStandardMaterial({ color: "#6a4a2a", roughness: 0.12, transparent: true, opacity: 0.92 });
-const Cipratan: React.FC<{ f: number; t0: number; at: Vec3; n: number; power: number; seed: number }> = ({ f, t0, at, n, power, seed }) => {
+export const Cipratan: React.FC<{ f: number; t0: number; at: Vec3; n: number; power: number; seed: number }> = ({ f, t0, at, n, power, seed }) => {
   const ref = React.useRef<THREE.InstancedMesh>(null);
   const t = (f - t0) / FPS;
   const m = new THREE.Matrix4();
@@ -309,7 +309,7 @@ const Cipratan: React.FC<{ f: number; t0: number; at: Vec3; n: number; power: nu
   return <instancedMesh ref={ref} args={[MUD_GEO, MUD_MAT, n]} castShadow />;
 };
 /** mahkota cipratan: dinding air terbuka yang naik, melebar, lalu runtuh */
-const Mahkota: React.FC<{ f: number; t0: number; at: Vec3; size?: number }> = ({ f, t0, at, size = 1 }) => {
+export const Mahkota: React.FC<{ f: number; t0: number; at: Vec3; size?: number }> = ({ f, t0, at, size = 1 }) => {
   const t = (f - t0) / FPS;
   if (t < 0 || t > 1.1) return null;
   const up = Math.sin(Math.min(1, t / 0.9) * Math.PI);
@@ -339,7 +339,7 @@ const Gelombang: React.FC<{ f: number; t0: number; at: Vec3 }> = ({ f, t0, at })
     </group>
   );
 };
-const Debu: React.FC<{ f: number; t0: number; at: Vec3; n?: number; size?: number; color?: string; seed?: number }> = ({ f, t0, at, n = 10, size = 1.6, color = "#d8b88a", seed = 1 }) => {
+export const Debu: React.FC<{ f: number; t0: number; at: Vec3; n?: number; size?: number; color?: string; seed?: number }> = ({ f, t0, at, n = 10, size = 1.6, color = "#d8b88a", seed = 1 }) => {
   const tex = useMemo(() => getSoftPuffTex(), []);
   const t = (f - t0) / FPS;
   if (t < 0 || t > 3) return null;

@@ -8,7 +8,8 @@ Aset:
   rumah         rumah 1 lantai 8 x 6,5 m + garasi 3,6 m, jendela kamar terbuka (kamera bisa masuk), plafon, sekat kamar
   pintu         daun pintu depan 0,98 x 2,12 m (titik asal tengah-bawah; engsel di x = -0,49)
   pintu_garasi  panel garasi 2,96 x 2,36 m (bergerak naik-turun)
-  kulkas        kulkas pintar 0,8 x 0,7 x 1,86 m (layar wajah ditempel di Three.js)
+  kulkas        kulkas pintar 0,8 x 0,7 x 1,86 m tanpa pintu atas (rongga + rak)
+  kulkas_pintu  pintu atas kulkas berengsel (layar wajah ditempel di Three.js)
   robot_vakum   robot vakum r 0,17 m
   speaker       speaker pesta 0,56 x 0,46 x 1,12 m
   laptop        laptop terbuka (layar ditempel di Three.js)
@@ -188,13 +189,21 @@ def pintu_garasi():
 
 
 def kulkas():
+    """badan + pintu bawah; pintu atas terpisah (kulkas_pintu) agar bisa dibuka di adegan."""
     add("body", g.box("badan", (0.8, 0.7, 1.86), (0, 0, 0.93), bev=0.06))
-    add("body", g.box("pintu_atas", (0.78, 0.04, 1.18), (0, -0.37, 1.24), bev=0.03))
+    add("dalam", g.box("rongga", (0.68, 0.02, 1.02), (0, -0.351, 1.24), bev=0.01))
+    for z in (0.95, 1.25, 1.55):
+        add("dalam", g.box("rak", (0.66, 0.3, 0.015), (0, -0.2, z), bev=0.004))
     add("body", g.box("pintu_bawah", (0.78, 0.04, 0.6), (0, -0.37, 0.33), bev=0.03))
-    for z0, h in ((1.24, 0.75), (0.38, 0.35)):
-        add("logam", g.box("gagang", (0.04, 0.06, h), (0.31, -0.42, z0), bev=0.015))
-    add("gelap", g.box("bingkai_layar", (0.42, 0.02, 0.32), (-0.08, -0.395, 1.42), bev=0.02))
+    add("logam", g.box("gagang", (0.04, 0.06, 0.35), (0.31, -0.42, 0.38), bev=0.015))
     add("gelap", g.box("kaki", (0.74, 0.62, 0.05), (0, 0, 0.025), bev=0.01))
+
+
+def kulkas_pintu():
+    """pintu atas kulkas 0,78 x 1,18 m (titik asal tengah-bawah = x 0, z 0,65 di kulkas; engsel x = -0,39)."""
+    add("body", g.box("pintu_atas", (0.78, 0.04, 1.18), (0, -0.37, 1.24), bev=0.03))
+    add("logam", g.box("gagang", (0.04, 0.06, 0.75), (0.31, -0.42, 1.24), bev=0.015))
+    add("gelap", g.box("bingkai_layar", (0.42, 0.02, 0.32), (-0.08, -0.395, 1.42), bev=0.02))
 
 
 def robot_vakum():
@@ -277,6 +286,12 @@ ASET = {
         "body": ("#e8ecef", "#ffffff", "#8a8f94", 0.35, 0.15, 0.05, 0.4, 0.12, 2, 1024),
         "logam": ("#9aa1a8", "#eef2f5", "#4a4f54", 0.25, 0.7, 0.05, 0.5, 0.0, 4, 256),
         "gelap": ("#1c1f24", "#4a5058", "#0c0d10", 0.3, 0.1, 0.05, 0.3, 0.0, 4, 256),
+        "dalam": ("#dfe8ee", "#ffffff", "#9aa6ae", 0.4, 0.0, 0.04, 0.2, 0.0, 3, 256),
+    }),
+    "kulkas_pintu": (kulkas_pintu, {
+        "body": ("#e8ecef", "#ffffff", "#8a8f94", 0.35, 0.15, 0.05, 0.4, 0.12, 2, 512),
+        "logam": ("#9aa1a8", "#eef2f5", "#4a4f54", 0.25, 0.7, 0.05, 0.5, 0.0, 4, 128),
+        "gelap": ("#1c1f24", "#4a5058", "#0c0d10", 0.3, 0.1, 0.05, 0.3, 0.0, 4, 128),
     }),
     "robot_vakum": (robot_vakum, {
         "body": ("#f2f2f0", "#ffffff", "#8a8a88", 0.35, 0.05, 0.05, 0.4, 0.2, 3, 512),
