@@ -1,11 +1,33 @@
 # Karakter 2.5D & Aturan Aksi Fisik — acuan "Tank Doormat"
 
-## 0. Target Gaya Tokoh (acuan)
-- **Badan kapsul/kacang 3D** yang terkena cahaya dan bayangan dunia, **garis tinta hitam** (outline *inverted hull*: salinan mesh skala ±1,03, `side: BackSide`, hitam), lengan & kaki batang silinder tipis bergaris, topi/helm/baret 3D, pakaian sesuai peran lewat warna badan + aksesori 3D.
-- **Kepala bola putih dengan wajah 2D** (mata, alis, mulut dari kanvas `drawRetro`/`faceAt` sebagai tekstur di bola kepala), ekspresi kartun jelas.
-- **Hanya tokoh yang bergaris tinta**; dunia tanpa outline, sehingga tokoh selalu menonjol.
-- Banyak tokoh latar yang ikut bergerak (berjalan, menunjuk, mengangkat barang), dilihat dari segala arah termasuk top-down.
-- **Sementara** (sampai mesin tokoh kapsul selesai dan disetujui): pakai sistem `RetroCard` di bawah, dengan bayangan kontak, tint/rim sesuai cahaya set, dan DoF. Semua aturan gerakan hidup (§2b), animasi toon (§2c), dan aksi fisik (§4) tetap berlaku untuk kedua sistem.
+## 0. Standar Gaya Tokoh: ILUSTRASI 2D DARI KODE (berlaku 9 Des 2026)
+Semua tokoh video baru **digambar dari kode** sebagai kartu ilustrasi 2D di dunia 3D — gaya "bocah hacker"
+dari lembar pemeran Dimas Genteng (`LembarDimasGenteng` → `exports/qa/dimas-genteng-tokoh.png`).
+**Tidak memakai** kapsul 3D, tokoh 3D/2.5D berangka, maupun sprite gambar luar (Gemini) — semuanya sudah ditolak pengguna.
+
+- **Mesin**: [`src/videos/uji-acuan/tokoh2d.tsx`](../src/videos/uji-acuan/tokoh2d.tsx) — `gambarTokoh()` menggambar ulang tokoh
+  tiap frame di kanvas; komponen `Kapsul` (nama historis, isinya kartu 2D) memasangnya di dunia (selalu menghadap kamera,
+  bayangan kontak di kaki, mata melirik ke arah hadap). Hewan: [`hewan2d.tsx`](../src/videos/uji-acuan/hewan2d.tsx) `KartuHewan`
+  (`kambing`, `ayam`; `walk`, `lumpur`, `kepak`, `kaget`, `mbek`). Diimpor lewat `../uji-acuan/kit`.
+- **Ciri gaya**: kepala bulat putih bergradasi halus + garis tinta tebal, mata besar/titik + alis tebal, wajah 2D
+  (`wajah()`), badan pakaian kotak membulat bergradasi tepi, lengan & kaki **garis hitam** (siku/lutut menekuk),
+  tangan kulit polos (`tangan: "polos"`) atau sarung tangan, sepatu/sandal bersol gelap.
+- **Ciri khas per tokoh** lewat data `Soldier` (contoh lengkap: [`src/videos/dimas-genteng/cast.ts`](../src/videos/dimas-genteng/cast.ts)):
+  `hat` (`hoodie`, `peci`, `sanggul`, `kupluk`, `helm`, `beret`, …), `outfit.style` (`hoodie`, `batik`, `daster`, …;
+  `sarung`/`rok`, `buncit`, `kerah`), aksesori `kacamata`, `headphone`, `kumis`, `peluit`, `rol`, `ember`, `wajan`,
+  `mic`, `remot`, `basah`. Tokoh baru = tambah entri `Soldier` baru; fitur gambar baru ditambahkan di `tokoh2d.tsx`
+  (bersama, opsional, tidak mengubah tokoh lama).
+- **Gerak & ekspresi**: `expr` (`senang`, `sombong`, `kaget`, `marah`, `lesu`, `datar`, …), `mouth` (lip-sync 0..1),
+  `blink`, `walk` (fase langkah), `wave`/`armL` (lengan), `siku`, `half` (setengah badan di jendela). Tokoh tidak boleh
+  diam kaku: selalu ada kedip, napas/goyang kecil, mulut ikut narasi saat bicara (§2b berlaku).
+- **Wajib lembar pemeran** (komposisi `Lembar<Video>` seperti `src/videos/dimas-genteng/lembar.tsx`) untuk disetujui
+  pengguna sebelum adegan dibangun.
+- **Kamera**: tokoh utama utuh di bingkai setiap detik, tinggi ±35–60% layar, jarak ≥ 2,5 m (fov 40–46), tidak tertutup
+  tiang/dinding; QA wajib lembar **1 frame per detik** dari MP4 sebelum dikirim.
+- **Suara hewan**: rekaman asli berlisensi bebas (domain publik/CC0), mis. `public/sfx/kambing_embik1-4.wav`.
+
+Sistem `RetroCard`/`drawRetro` di bawah (§1) adalah **arsip teknik** video lama; aturan gerakan dasar (§2),
+gerakan hidup (§2b), animasi toon (§2c) dan aksi fisik (§4) tetap berlaku untuk tokoh 2D kode.
 
 ## 1. Sistem Karakter (`src/characters/`)
 - **Mesin Gambar (`drawRetro.ts`)**: kepala bulat putih dengan bayangan cel lavender satu sisi, rambut bergradasi + kilap, mata ekspresif (`senang`, `licik`, `datar`, `kaget`, `marah`, `takut`, `meringis`, `sedih`, `nyengir`), pakaian berdetail (`lapel`, `collar`, `tie`, `pocket`, `pen`, `badge`, `nametag`, `apron`, `belt`, `hat`, `glasses`), garis tinta tebal.

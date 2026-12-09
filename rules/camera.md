@@ -40,4 +40,4 @@ Gunakan sistem di `src/camera/freestyle.ts` agar kamera tidak pernah terasa kaku
 - **Komposisi**: mata di sekitar garis sepertiga atas; ruang kepala cukup; tokoh tidak terpotong di sendi (leher, lutut).
 - **Zona aman 9:16**: jangan letakkan wajah di zona subtitle (y 1300–1400 px) atau di bawah HUD (y < 260 px); periksa di lembar kontak dengan overlay aktif.
 - **Tidak terhalang**: benda latar depan (foreground framing) boleh mengisi tepi frame tetapi tidak menutupi wajah atau aksi utama; uji tiap shot di still pada frame kata kunci narasi.
-- **Arah tokoh**: selama masih memakai kartu 2D, tokoh menghadap kamera atau 3/4 (tidak dari samping > 60° atau belakang). Tokoh kapsul 3D boleh dilihat dari segala arah, termasuk top-down.
+- **Arah tokoh**: tokoh = kartu ilustrasi 2D dari kode, jadi kamera melihat tokoh dari depan atau 3/4 (tidak dari samping > 60°, belakang, atau top-down); arah jalan ditunjukkan lewat lirikan mata, condong badan & pembalikan kartu.
