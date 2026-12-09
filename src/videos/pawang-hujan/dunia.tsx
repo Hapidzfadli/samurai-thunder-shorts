@@ -56,7 +56,7 @@ export const Hujan: React.FC<{ f: number; center: Vec3; box: [number, number, nu
 };
 
 /* ---------------------------------------------------------------- awan besar (mengikuti kamera) + awan mungil pribadi */
-const PUFFS: [number, number, number, number][] = Array.from({ length: 18 }, (_, i) => [(rnd(i + 1) - 0.5) * 70, 13 + rnd(i + 9) * 6, -28 + rnd(i + 17) * 34, 6 + rnd(i + 31) * 7]);
+const PUFFS: [number, number, number, number][] = Array.from({ length: 18 }, (_, i) => [(rnd(i + 1) - 0.5) * 70, 27 + rnd(i + 9) * 8, -28 + rnd(i + 17) * 34, 6 + rnd(i + 31) * 7]);
 /* lapisan awan cumulus di cakrawala (selalu ada, mengikuti kamera): menghidupkan langit yang polos */
 const BANK: [number, number, number, number][] = Array.from({ length: 46 }, (_, i) => {
   const a = rnd(i + 3) * Math.PI * 2, d = 110 + rnd(i + 21) * 120;
