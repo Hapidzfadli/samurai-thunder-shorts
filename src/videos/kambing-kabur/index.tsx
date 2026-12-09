@@ -95,8 +95,8 @@ const dimasAt = (f: number): Tokoh => {
     return { n: sekali("dimas_lumpur", 40, f, 3, 1, 4), p: MENDARAT, arah: kubArah };
   }
   if (f < 252) { const l = lintas([[153, 11.4, -0.8], [252, 15.5, -2.6]], f); return { n: siklus("dimas_jalan", f, 10), p: l.p, arah: l.arah, g: { bob: 0.02 }, cyc: { k: "dimas", g: "jalan", fps: 10 } }; }
-  if (f < 280) return { n: ulangDari("dimas_ekspresi", f, 5, 3, 4), p: [15.5, 0.06, -2.6] };
-  if (f < L.kejar) return { n: ulangDari("dimas_ekspresi", f, 4, 5, 6), p: [15.5, 0.06, -2.6], arah: Math.PI / 2 };
+  if (f < 280) return { n: f < 264 ? "dimas_putar2" : "dimas_putar1", p: [15.5, 0.06, -2.6], g: { napas: 1.5 } };
+  if (f < L.kejar) return { n: "dimas_putar3", p: [15.5, 0.06, -2.6], g: { napas: 1.5, condong: -0.05 } };
   if (f < 434) { const l = lintas([[318, 15.0, -1.6], [322, 13.6, -0.6], [428, -7.6, 1.2], [441, -8.95, 5.0]], f); return { n: siklus("dimas_lari", f, 16), p: l.p, arah: l.arah, cyc: { k: "dimas", g: "lari", fps: 16 } }; }
   if (f < 460) { const l = lintas([[434, -8.3, 4.1], [441, -8.95, 5.0], [456, -8.6, 4.55]], f); return { n: sekali("dimas_tabrak", 434, f, 12), p: l.p, arah: Math.atan2(-1.35, 2.0) }; }
   if (f < 598) return { n: "dimas_tabrak8", p: [-8.6, 0.06, 4.55], arah: Math.atan2(-1.35, 2.0), bayangan: false };
@@ -191,7 +191,7 @@ const nasiAt = (f: number): { p: Vec3; rot: Vec3; buka: number; sisa: number } |
 type Shot = { from: number; keys?: number[][]; kejar?: boolean };
 const SHOTS: Shot[] = [
   // A hook: rendah dari sisi kubangan -> lumpur muncrat -> crane & terbang ke pos ronda
-  { from: 0, keys: [[0, -15.2, 1.25, -6.2, -13.1, 0.85, -2.9, 44, -8], [24, -15.2, 1.2, -6.2, -12.7, 0.45, -4.9, 50, -2], [80, -15.2, 1.25, -6.2, -12.5, 0.45, -5.0, 52, 0], [112, -14.4, 2.6, -6.0, -12.5, 0.4, -4.9, 50, 0], [152, 3, 5.5, -1.2, 15.5, 1.6, -3.5, 42, 10]] },
+  { from: 0, keys: [[0, -15.2, 1.25, -6.2, -12.8, 0.9, -2.7, 46, -8], [24, -15.2, 1.2, -6.2, -12.7, 0.45, -4.9, 50, -2], [80, -15.2, 1.25, -6.2, -12.5, 0.45, -5.0, 52, 0], [112, -14.4, 2.6, -6.0, -12.5, 0.4, -4.9, 50, 0], [152, 3, 5.5, -1.2, 15.5, 1.6, -3.5, 42, 10]] },
   // B pos ronda: Dimas jalan, Pak RT meniup peluit, kambing melesat, nasi kotak
   { from: 153, keys: [[153, 9.0, 2.6, 1.6, 12.4, 1.1, -1.2, 44, 4], [188, 11.8, 1.6, 2.4, 13.1, 1.0, -1.5, 40, 0], [218, 15.0, 1.6, 0.6, 17.6, 1.0, -3.6, 42, 0], [248, 14.6, 1.6, 2.6, 17.0, 0.8, -0.8, 46, -4], [285, 15.0, 1.5, 0.9, 16.2, 0.95, -2.9, 42, 0], [317, 15.0, 1.5, 1.0, 16.2, 0.9, -2.9, 40, 0]] },
   // C kejar-kejaran: kamera ikut di sisi gang
