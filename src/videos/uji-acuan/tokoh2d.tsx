@@ -22,7 +22,16 @@ const PX = 1.62 / 960; // meter per piksel (tokoh ±960 px = 1,62 m)
 const shade = (c: string, k: number) => "#" + new THREE.Color(c).multiplyScalar(k).getHexString();
 const mix = (a: string, b: string, k: number) => "#" + new THREE.Color(a).lerp(new THREE.Color(b), k).getHexString();
 
-type Pose = { armL: number; armR: number; elbowL: number; elbowR: number; legL: number; legR: number; bob: number; look: number };
+export type Pose = { armL: number; armR: number; elbowL: number; elbowR: number; legL: number; legR: number; bob: number; look: number };
+/** pose dasar dari data tokoh (langkah `walk`, lambai `wave`, siku, mug) + tambahan `s.pose` dari pustaka gerakan */
+export function poseDari(s: Soldier, look = 0): Pose {
+  const w = s.walk ?? -1, sw = w >= 0 ? Math.sin(w) * 0.42 : 0, arm = s.wave ?? 0, x = s.pose ?? {};
+  return {
+    legL: sw + (x.legL ?? 0), legR: -sw + (x.legR ?? 0), armL: -sw * 0.6 - 0.02 + (x.armL ?? 0), armR: sw * 0.6 + arm * 1.9 + (x.armR ?? 0),
+    elbowL: 0.25 + (x.elbowL ?? 0), elbowR: (s.siku ?? (s.mug ? 1.1 : -0.25 - arm * 0.3)) + (x.elbowR ?? 0),
+    bob: (w >= 0 ? -Math.abs(Math.cos(w)) * 8 : 0) + (x.bob ?? 0), look,
+  };
+}
 
 function rr(c: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
   c.beginPath(); c.roundRect(x, y, w, h, r);
@@ -597,11 +606,7 @@ export const Kapsul: React.FC<{ s: Soldier & { remot?: boolean }; position: Vec3
     const toCam = Math.atan2(camera.position.x - position[0], camera.position.z - position[2]);
     let rel = rotY - toCam; rel = Math.atan2(Math.sin(rel), Math.cos(rel));
     const look = Math.max(-1, Math.min(1, Math.sin(rel) * 1.4));
-    const w = s.walk ?? -1, sw = w >= 0 ? Math.sin(w) * 0.42 : 0, arm = s.wave ?? 0;
-    const pose: Pose = {
-      legL: sw, legR: -sw, armL: -sw * 0.6 - 0.02, armR: sw * 0.6 + arm * 1.9,
-      elbowL: 0.25, elbowR: s.siku ?? (s.mug ? 1.1 : -0.25 - arm * 0.3), bob: w >= 0 ? -Math.abs(Math.cos(w)) * 8 : 0, look,
-    };
+    const pose = poseDari(s, look);
     bobPx.current = pose.bob;
     const k = JSON.stringify([s, pose.legL.toFixed(2), pose.armR.toFixed(2), pose.armL.toFixed(2), pose.look.toFixed(2), pose.bob.toFixed(1)]);
     if (k !== key.current) { key.current = k; gambarTokoh(cv.getContext("2d")!, s, pose); tex.needsUpdate = true; }
