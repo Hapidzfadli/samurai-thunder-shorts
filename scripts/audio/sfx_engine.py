@@ -524,365 +524,306 @@ def music_bed(total: float, ip_t, ip_v, mutes) -> np.ndarray:
 
 
 # ---------------------------------------------------------------------------
-# Polish VO & Pengukuran Kualitas Pita/Dinamika
+# Pustaka SFX badai & petir (video Roy Sullivan; semua sintetis & deterministik)
 # ---------------------------------------------------------------------------
-def _rbj_peaking(fc: float, gain_db: float, q: float, sr: int):
-    """Koefisien biquad RBJ peaking EQ (b, a)."""
-    A = 10.0 ** (gain_db / 40.0)
-    w0 = 2.0 * np.pi * fc / sr
-    alpha = np.sin(w0) / (2.0 * q)
-    cw = np.cos(w0)
-    b0 = 1.0 + alpha * A
-    b1 = -2.0 * cw
-    b2 = 1.0 - alpha * A
-    a0 = 1.0 + alpha / A
-    a1 = -2.0 * cw
-    a2 = 1.0 - alpha / A
-    return np.array([b0 / a0, b1 / a0, b2 / a0], np.float64), np.array([1.0, a1 / a0, a2 / a0], np.float64)
+def _env_exp(n: int, k: float) -> np.ndarray:
+    return np.exp(-np.arange(n) / SR * k).astype(np.float32)
 
 
-def _rbj_highshelf(fc: float, gain_db: float, slope: float, sr: int):
-    """Koefisien biquad RBJ high-shelf EQ (b, a)."""
-    A = 10.0 ** (gain_db / 40.0)
-    w0 = 2.0 * np.pi * fc / sr
-    cw = np.cos(w0)
-    sw = np.sin(w0)
-    alpha = sw / 2.0 * np.sqrt((A + 1.0 / A) * (1.0 / slope - 1.0) + 2.0)
-    sqA = 2.0 * np.sqrt(A) * alpha
-    b0 = A * ((A + 1.0) + (A - 1.0) * cw + sqA)
-    b1 = -2.0 * A * ((A - 1.0) + (A + 1.0) * cw)
-    b2 = A * ((A + 1.0) + (A - 1.0) * cw - sqA)
-    a0 = (A + 1.0) - (A - 1.0) * cw + sqA
-    a1 = 2.0 * ((A - 1.0) - (A + 1.0) * cw)
-    a2 = (A + 1.0) - (A - 1.0) * cw - sqA
-    return np.array([b0 / a0, b1 / a0, b2 / a0], np.float64), np.array([1.0, a1 / a0, a2 / a0], np.float64)
+def sfx_thunder_crack(dur: float = 1.6, seed: int = 1101) -> np.ndarray:
+    """Dentuman petir dekat: retakan tajam lalu gemuruh berat."""
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    crack = bp(nz(n, seed), 700, 9000) * np.exp(-t * 26) * np.minimum(1.0, t / 0.002)
+    snap = hp(nz(n, seed + 1), 3500) * np.exp(-t * 70) * 0.6
+    boom = lp(nz(n, seed + 2), 170) * np.exp(-t * 2.4) * np.minimum(1.0, t / 0.012) * 2.0
+    sub = np.sin(2 * np.pi * (70 - 38 * (1 - np.exp(-t * 5))) * t) * np.exp(-t * 3.0) * 0.9
+    return norm((crack * 1.1 + snap + boom + sub).astype(np.float32), 0.97)
 
 
-def _smooth_env(abs_sig: np.ndarray, att_ms: float, rel_ms: float, sr: int) -> np.ndarray:
-    """Detektor amplop peak/RMS cepat untuk de-esser & kompresor."""
-    att = float(np.exp(-1.0 / max(1.0, sr * att_ms * 1e-3)))
-    rel = float(np.exp(-1.0 / max(1.0, sr * rel_ms * 1e-3)))
-    env = np.empty_like(abs_sig, dtype=np.float32)
-    cur = 0.0
-    for i, v in enumerate(abs_sig):
-        vf = float(v)
-        c = att if vf > cur else rel
-        cur = c * cur + (1.0 - c) * vf
-        env[i] = cur
-    return env
+def sfx_thunder_roll(dur: float = 4.0, seed: int = 1111) -> np.ndarray:
+    """Gemuruh guntur jauh: berombak, memudar lambat."""
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    rng = np.random.default_rng(seed)
+    bumps = np.zeros(n, np.float32)
+    for _ in range(int(dur * 2.2)):
+        c = rng.uniform(0.0, dur * 0.8)
+        bumps += (np.exp(-((t - c) / rng.uniform(0.18, 0.5)) ** 2) * rng.uniform(0.3, 1.0)).astype(np.float32)
+    x = lp(nz(n, seed + 1), 140) * (0.25 + bumps) * np.minimum(1.0, t / 0.25) * np.exp(-t / (dur * 0.55))
+    return norm(x.astype(np.float32), 0.8)
 
 
-def measure_vo_stats(y: np.ndarray, sr: int = SR) -> dict:
-    """Mengukur statistik level, rentang dinamika, dan energi pita suara VO untuk QA."""
-    x = np.asarray(y, dtype=np.float32)
-    if x.ndim > 1:
-        x = np.mean(x, axis=1)
-    if len(x) < 64:
-        return {"peak_db": -99.0, "rms_db": -99.0, "crest_db": 0.0, "dr_db": 0.0, "bands_db": {}}
-    peak = float(np.max(np.abs(x)) + 1e-9)
-    rms = float(np.sqrt(np.mean(x ** 2)) + 1e-9)
-    hop = max(1, int(sr * 0.04))
-    n_blk = max(1, len(x) // hop)
-    blk = np.sqrt(np.mean(x[: n_blk * hop].reshape(n_blk, hop) ** 2, axis=1) + 1e-12)
-    active = blk[blk > rms * 0.15]
-    if len(active) >= 4:
-        p95 = 20.0 * np.log10(float(np.percentile(active, 95)) + 1e-9)
-        p20 = 20.0 * np.log10(float(np.percentile(active, 20)) + 1e-9)
-        dr = float(max(0.0, p95 - p20))
+def sfx_rain(dur: float, seed: int = 1121, muffled: bool = False) -> np.ndarray:
+    """Hujan lebat (derau berwarna + tetes acak); muffled = terdengar dari dalam ruangan."""
+    n = int(SR * dur)
+    base = bp(nz(n, seed), 1200, 9000) * 0.5 + hp(nz(n, seed + 1), 5000) * 0.18
+    t = np.arange(n) / SR
+    base *= 0.8 + 0.2 * np.sin(2 * np.pi * 0.35 * t + seed)
+    if muffled:
+        base = lp(base, 1400) * 0.9 + lp(nz(n, seed + 2), 220) * 0.25
+    return norm(base.astype(np.float32), 0.5)
+
+
+def sfx_zap(dur: float = 0.75, seed: int = 1131) -> np.ndarray:
+    """Sengatan listrik: dengung 100 Hz + derak acak + kerlip."""
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    rng = np.random.default_rng(seed)
+    gate = (rng.random(n // 220 + 1) > 0.38).astype(np.float32)
+    gate = np.repeat(gate, 220)[:n]
+    buzz = signal.sawtooth(2 * np.pi * np.cumsum(100 + 15 * np.sin(2 * np.pi * 31 * t)) / SR) * 0.4
+    crackle = bp(nz(n, seed + 1), 1800, 9000) * gate * 0.9
+    hum = np.sin(2 * np.pi * 50 * t) * 0.35
+    env = np.minimum(1.0, t / 0.004) * np.where(t < dur * 0.55, 1.0, np.exp(-(t - dur * 0.55) * 7))
+    return norm(((buzz + crackle + hum) * env).astype(np.float32), 0.9)
+
+
+def sfx_static_rise(dur: float = 0.45, seed: int = 1141) -> np.ndarray:
+    """Antisipasi sambaran: desis listrik statis naik + nada tinggi merayap."""
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    k = (t / dur) ** 2
+    x = hp(nz(n, seed), 3000) * k * 0.6 + np.sin(2 * np.pi * np.cumsum(1500 + 3200 * k) / SR) * k * 0.35
+    return norm(x.astype(np.float32), 0.6)
+
+
+def sfx_fire_crackle(dur: float, seed: int = 1151) -> np.ndarray:
+    """Api berderak: gemuruh rendah + letupan kecil acak."""
+    n = int(SR * dur)
+    rng = np.random.default_rng(seed)
+    x = lp(nz(n, seed + 1), 420) * 0.35 * (0.7 + 0.3 * np.sin(np.linspace(0, dur * 7, n)))
+    for _ in range(int(dur * 14)):
+        i = int(rng.uniform(0, max(1, dur - 0.05)) * SR)
+        m = min(int(rng.uniform(0.004, 0.02) * SR), n - i)
+        if m > 0:
+            x[i:i + m] += (rng.standard_normal(m) * np.exp(-np.arange(m) / SR * rng.uniform(150, 400)) * rng.uniform(0.3, 1.0)).astype(np.float32)
+    return norm(x, 0.55)
+
+
+def sfx_sizzle(dur: float = 1.2, seed: int = 1161) -> np.ndarray:
+    """Desis air kena api/gosong."""
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    x = hp(nz(n, seed), 4000) * np.exp(-t * 1.8) * (0.6 + 0.4 * np.abs(np.sin(2 * np.pi * 23 * t))) + lp(nz(n, seed + 1), 600) * np.exp(-t * 5) * 0.3
+    return norm(x.astype(np.float32), 0.6)
+
+
+def sfx_water_pour(dur: float = 1.5, seed: int = 1171) -> np.ndarray:
+    """Air dituang dari kaleng: aliran + gelembung."""
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    flow = bp(nz(n, seed), 500, 3800) * (0.75 + 0.25 * np.sin(2 * np.pi * 9 * t))
+    bub = np.sin(2 * np.pi * np.cumsum(500 + 600 * np.abs(np.sin(2 * np.pi * 6.5 * t))) / SR) * 0.08 * (np.sin(2 * np.pi * 11 * t) > 0.4)
+    env = np.minimum(1.0, t / 0.08) * np.minimum(1.0, (dur - t) / 0.2)
+    return norm(((flow + bub) * env).astype(np.float32), 0.6)
+
+
+def sfx_glass(dur: float = 0.9, seed: int = 1181) -> np.ndarray:
+    """Kaca jendela pecah + serpihan berdenting."""
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    rng = np.random.default_rng(seed)
+    x = hp(nz(n, seed), 2500) * np.exp(-t * 18)
+    for _ in range(26):
+        i = int(rng.uniform(0.02, dur * 0.8) * SR)
+        m = min(int(0.12 * SR), n - i)
+        f = rng.uniform(2800, 7800)
+        if m > 0:
+            x[i:i + m] += (np.sin(2 * np.pi * f * np.arange(m) / SR) * np.exp(-np.arange(m) / SR * 40) * rng.uniform(0.1, 0.5)).astype(np.float32)
+    return norm(x.astype(np.float32), 0.8)
+
+
+def sfx_bear_growl(dur: float = 1.1, seed: int = 1191) -> np.ndarray:
+    """Geraman beruang: pita rendah bergetar + desah napas."""
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    f = 78 + 14 * np.sin(2 * np.pi * 3.2 * t) - 12 * t / dur
+    saw = signal.sawtooth(2 * np.pi * np.cumsum(f) / SR) * (0.55 + 0.45 * np.sin(2 * np.pi * 26 * t) ** 2)
+    form = bp(saw.astype(np.float32), 180, 900) + bp(nz(n, seed), 400, 1400) * 0.25
+    env = np.minimum(1.0, t / 0.12) * np.exp(-np.maximum(0, t - dur * 0.6) * 4)
+    return norm((form * env).astype(np.float32), 0.85)
+
+
+def sfx_steps(n_steps: int = 4, gap: float = 0.28, f: float = 90.0, seed: int = 1201) -> np.ndarray:
+    """Langkah berat (beruang) atau sepatu di tanah basah."""
+    L = int((n_steps * gap + 0.3) * SR)
+    x = np.zeros(L, np.float32)
+    for k in range(n_steps):
+        s = sfx_thump(seed + k, f * (0.9 + 0.2 * ((k * 37) % 5) / 5)) * (0.7 + 0.3 * (k % 2))
+        i = int(k * gap * SR)
+        m = min(len(s), L - i)
+        if m > 0:
+            x[i:i + m] += s[:m]
+    return norm(x, 0.8)
+
+
+def sfx_whack(seed: int = 1211) -> np.ndarray:
+    """Pukulan ranting: ayunan + hantaman kayu."""
+    n = int(SR * 0.4)
+    t = np.arange(n) / SR
+    sw = bp(nz(n, seed), 800, 5000) * np.exp(-((t - 0.07) / 0.05) ** 2) * 0.5
+    hit = np.sin(2 * np.pi * 210 * t) * np.exp(-t * 28) * (t > 0.1) + bp(nz(n, seed + 1), 500, 3000) * np.exp(-np.maximum(0, t - 0.1) * 60) * (t > 0.1)
+    return norm((sw + hit).astype(np.float32), 0.85)
+
+
+def sfx_splash_small(dur: float = 0.55, seed: int = 1221) -> np.ndarray:
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    x = bp(nz(n, seed), 300, 6000) * np.exp(-t * 7) + np.sin(2 * np.pi * (180 + 60 * np.exp(-t * 14)) * t) * np.exp(-t * 14) * 0.5
+    return norm(x.astype(np.float32), 0.7)
+
+
+def sfx_truck_arrive(dur: float = 4.0, seed: int = 1231) -> np.ndarray:
+    """Truk mendekat di jalan basah (mesin naik + desis ban) lalu mengerem pelan."""
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    rev = 1.0 + 0.55 * np.minimum(1.0, t / (dur * 0.7)) - 0.4 * np.clip((t - dur * 0.75) / (dur * 0.25), 0, 1)
+    eng = sfx_engine(dur, 34.0, seed, 1.0)
+    f = 34.0 * rev
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    x = (signal.sawtooth(ph) * 0.5 + np.sin(ph * 0.5) * 0.4)
+    x = lp(x.astype(np.float32), 800) * 0.7 + eng[:n] * 0.25
+    road = hp(lp(nz(n, seed + 1), 4500), 700) * 0.35 * np.minimum(1.0, t / 1.0) * (1 - 0.7 * np.clip((t - dur * 0.8) / (dur * 0.2), 0, 1))
+    swell = np.minimum(1.0, t / 0.8) ** 1.5 * np.minimum(1.0, (dur - t) / 0.4)
+    return norm(((x + road) * swell).astype(np.float32), 0.8)
+
+
+def sfx_wheel_spin(dur: float = 3.2, seed: int = 1241) -> np.ndarray:
+    """Roda undian: klik-klik makin melambat."""
+    n = int(SR * dur)
+    x = np.zeros(n, np.float32)
+    tk = sfx_tik(2400, seed, 0.02)
+    t = 0.0
+    gap = 0.045
+    while t < dur - 0.05:
+        i = int(t * SR)
+        m = min(len(tk), n - i)
+        x[i:i + m] += tk[:m] * (0.5 + 0.5 * (1 - t / dur))
+        gap *= 1.045
+        t += gap
+    return norm(x, 0.7)
+
+
+def sfx_crowd(dur: float = 2.5, seed: int = 1251) -> np.ndarray:
+    """Sorak-sorai penonton + tepuk tangan."""
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    voices = bp(nz(n, seed), 350, 2800) * (0.5 + 0.5 * np.sin(2 * np.pi * 3.3 * t + 1) ** 2)
+    claps = hp(nz(n, seed + 1), 2000) * (np.random.default_rng(seed + 2).random(n // 900 + 1) > 0.55).astype(np.float32).repeat(900)[:n] * 0.5
+    env = np.minimum(1.0, t / 0.25) * np.minimum(1.0, (dur - t) / 0.7)
+    return norm(((voices + claps) * env).astype(np.float32), 0.7)
+
+
+def sfx_gong(dur: float = 2.2) -> np.ndarray:
+    """Gong komik untuk punchline."""
+    n = int(SR * dur)
+    t = np.arange(n) / SR
+    x = sum(np.sin(2 * np.pi * f * t + i) * a for i, (f, a) in enumerate([(98, 1.0), (147, 0.6), (233, 0.5), (391, 0.35), (587, 0.2)])) * np.exp(-t * 1.8)
+    return norm((x * np.minimum(1.0, t / 0.004)).astype(np.float32), 0.8)
+
+
+def music_storm(total: float, ip_t, ip_v, mutes) -> np.ndarray:
+    """Musik latar badai: drone minor + denyut sub + ostinato petik (gelap-jenaka)."""
+    N = int(SR * total) + SR
+    out = np.zeros((N, 2), np.float32)
+    bpm = 104.0
+    beat = 60.0 / bpm
+    roots = [55.0, 55.0, 43.65, 49.0]
+    ost = [220.0, 261.63, 329.63, 261.63, 293.66, 261.63, 220.0, 196.0]
+
+    def muted(t):
+        return any(a <= t <= b for a, b in mutes)
+
+    def pluck(f, d=0.28):
+        m = int(SR * d)
+        t = np.arange(m) / SR
+        return lp((signal.sawtooth(2 * np.pi * f * t) * 0.5 + np.sin(2 * np.pi * f * t)).astype(np.float32) * np.exp(-t * 11), 2600)
+
+    def kick(d=0.3):
+        m = int(SR * d)
+        t = np.arange(m) / SR
+        return (np.sin(2 * np.pi * (46 + 60 * np.exp(-t * 24)) * t) * np.exp(-t * 11)).astype(np.float32)
+
+    def hat(seed):
+        m = int(SR * 0.05)
+        return (hp(nz(m, seed), 6500) * np.exp(-np.arange(m) / SR * 80)).astype(np.float32)
+
+    k, t = 0, 0.0
+    while t < total:
+        inten = float(np.interp(t, ip_t, ip_v))
+        if not muted(t) and inten > 0.03:
+            bar, pos = k // 4, k % 4
+            root = roots[bar % 4]
+            if pos == 0:
+                m = int(SR * beat * 4)
+                tt = np.arange(m) / SR
+                d = (np.sin(2 * np.pi * root * tt) + 0.5 * np.sin(2 * np.pi * root * 1.5 * tt) + 0.25 * np.sin(2 * np.pi * root * 2 * tt)) * np.minimum(1.0, tt / 0.3) * np.minimum(1.0, (beat * 4 - tt) / 0.3)
+                put(out, d.astype(np.float32) * 0.28 * inten, t, 1.0, 0.0)
+            if pos in (0, 2):
+                put(out, kick() * 0.7 * inten, t, 1.0, 0.0)
+            put(out, hat(k) * 0.25 * inten, t + beat * 0.5, 1.0, 0.25)
+            if inten > 0.3:
+                f = ost[(k + bar) % len(ost)]
+                put(out, pluck(f) * 0.28 * inten, t, 1.0, -0.25)
+                put(out, pluck(f * 1.5) * 0.14 * inten, t + beat * 0.5, 1.0, 0.3)
+        k += 1
+        t += beat
+    return out
+
+
+# ---------------------------------------------------------------- polish suara narator
+def _biquad(x: np.ndarray, kind: str, f0: float, gain_db: float, q: float = 0.9) -> np.ndarray:
+    """EQ biquad RBJ ('peak', 'lowshelf', 'hishelf') — standar studio, tanpa trik pengurangan berfase."""
+    A = 10 ** (gain_db / 40.0); w0 = 2 * np.pi * f0 / SR; al = np.sin(w0) / (2 * q); c = np.cos(w0)
+    if kind == "peak":
+        b = [1 + al * A, -2 * c, 1 - al * A]; a = [1 + al / A, -2 * c, 1 - al / A]
+    elif kind == "lowshelf":
+        sq = 2 * np.sqrt(A) * al
+        b = [A * ((A + 1) - (A - 1) * c + sq), 2 * A * ((A - 1) - (A + 1) * c), A * ((A + 1) - (A - 1) * c - sq)]
+        a = [(A + 1) + (A - 1) * c + sq, -2 * ((A - 1) + (A + 1) * c), (A + 1) + (A - 1) * c - sq]
+    elif kind == "hishelf":
+        sq = 2 * np.sqrt(A) * al
+        b = [A * ((A + 1) + (A - 1) * c + sq), -2 * A * ((A - 1) + (A + 1) * c), A * ((A + 1) + (A - 1) * c - sq)]
+        a = [(A + 1) - (A - 1) * c + sq, 2 * ((A - 1) - (A + 1) * c), (A + 1) - (A - 1) * c - sq]
     else:
-        dr = 0.0
-
-    def band_db(kind, f):
-        sos = signal.butter(4, f, btype=kind, fs=sr, output="sos")
-        b = signal.sosfilt(sos, x)
-        return round(float(20.0 * np.log10(np.sqrt(np.mean(b ** 2)) + 1e-9)), 2)
-
-    return {
-        "peak_db": round(float(20.0 * np.log10(peak)), 2),
-        "rms_db": round(float(20.0 * np.log10(rms)), 2),
-        "crest_db": round(float(20.0 * np.log10(peak / rms)), 2),
-        "dr_db": round(dr, 2),
-        "bands_db": {
-            "sub_lt80": band_db("low", 80.0),
-            "mud_180_350": band_db("band", [180.0, 350.0]),
-            "presence_2k_5k": band_db("band", [2000.0, 5000.0]),
-            "sibilance_5k_9k": band_db("band", [5000.0, 9000.0]),
-            "air_gt9k": band_db("high", 9000.0),
-        },
-    }
+        raise ValueError(f"jenis EQ tidak dikenal: {kind} (peak | lowshelf | hishelf)")
+    return signal.lfilter(np.array(b) / a[0], np.array(a) / a[0], x).astype(np.float32)
 
 
 def vo_polish(y: np.ndarray, sr: int = SR, amount: float = 1.0) -> np.ndarray:
-    """Memoles klip VO: highpass 80 Hz -> EQ biquad (-3.5 dB @250 Hz, +3 dB @3.2 kHz, shelf +2.5 dB @10 kHz)
-    -> de-esser berfase nol 5-9 kHz -> kompresor 3:1 -> reverb kamar +-5%.
-    """
-    dry = np.asarray(y, dtype=np.float32)
-    if dry.size < 64 or amount <= 0.0:
-        return dry.copy()
-    if dry.ndim > 1:
-        return np.stack([vo_polish(dry[:, c], sr, amount) for c in range(dry.shape[1])], axis=1).astype(np.float32)
-
-    x = dry.astype(np.float64)
-    orig_rms = float(np.sqrt(np.mean(x ** 2)) + 1e-9)
-    # 1. Highpass 80 Hz (bersihkan gemuruh rendah / plosif)
-    sos_hp = signal.butter(4, 80.0, btype="high", fs=sr, output="sos")
-    x = signal.sosfiltfilt(sos_hp, x) if len(x) > 48 else signal.sosfilt(sos_hp, x)
-
-    # 2. Rantai EQ biquad: -3.5 dB @250 Hz, +3.0 dB @3200 Hz, shelf +2.5 dB @10 kHz
-    for b, a in (
-        _rbj_peaking(250.0, -3.5, 1.2, sr),
-        _rbj_peaking(3200.0, 3.0, 1.1, sr),
-        _rbj_highshelf(10000.0, 2.5, 0.7, sr),
-    ):
-        x = signal.lfilter(b, a, x)
-
-    # 3. De-esser berfase nol 5-9 kHz (split-band tanpa geser fase)
-    sos_sib = signal.butter(4, [5000.0, 9000.0], btype="band", fs=sr, output="sos")
-    sib = signal.sosfiltfilt(sos_sib, x) if len(x) > 64 else signal.sosfilt(sos_sib, x)
-    sib_env = _smooth_env(np.abs(sib).astype(np.float32), 3.0, 35.0, sr).astype(np.float64)
-    nz_sib = sib_env[sib_env > 1e-4]
-    sib_thr = float(np.percentile(nz_sib, 78)) * 1.05 if len(nz_sib) > 16 else 0.05
-    over_sib = np.maximum(0.0, sib_env - max(sib_thr, 1e-4))
-    sib_gain = 1.0 / (1.0 + (over_sib / max(sib_thr, 1e-4)) * 2.8)
-    x = (x - sib) + sib * sib_gain
-
-    # 4. Kompresor 3:1 (soft-knee) untuk konsistensi vokal
-    env = _smooth_env(np.abs(x).astype(np.float32), 8.0, 80.0, sr).astype(np.float64)
-    in_rms = float(np.sqrt(np.mean(x ** 2)) + 1e-9)
-    thr_lin = max(1e-4, in_rms * 0.65)
-    ratio = 3.0
-    env_safe = np.maximum(env, 1e-9)
-    gain_comp = np.where(env_safe > thr_lin, (thr_lin / env_safe) ** (1.0 - 1.0 / ratio), 1.0)
-    x = x * gain_comp
-    # Samakan tingkat kenyaringan terhadap RMS asal (+0.5 dB presence) dengan batas puncak aman
-    out_rms = float(np.sqrt(np.mean(x ** 2)) + 1e-9)
-    x *= min(2.4, (orig_rms * 1.05) / out_rms)
-
-    # 5. Reverb kamar ringan +-5%
-    ir_len = min(int(sr * 0.22), max(64, len(x)))
-    t_ir = np.arange(ir_len, dtype=np.float64) / sr
-    rng = np.random.default_rng(404)
-    ir = rng.standard_normal(ir_len) * np.exp(-t_ir * 22.0)
-    for ms, g in ((7.0, 0.55), (13.0, 0.42), (21.0, 0.30), (31.0, 0.20)):
-        idx = int(sr * ms * 1e-3)
-        if idx < ir_len:
-            ir[idx] += g
-    sos_ir = signal.butter(2, [300.0, 5500.0], btype="band", fs=sr, output="sos")
-    ir = signal.sosfilt(sos_ir, ir)
-    ir /= np.sqrt(np.sum(ir ** 2)) + 1e-9
-    wet = signal.fftconvolve(x, ir, mode="full")[: len(x)]
-    x = 0.95 * x + 0.05 * wet
-
-    # Soft limiter berambang (hanya menekan puncak > 0.86 agar RMS vokal tetap penuh)
-    ceil_thr = 0.86
-    ceil_head = 0.08
-    ax = np.abs(x)
-    over = np.maximum(0.0, ax - ceil_thr)
-    x = np.where(ax > ceil_thr, np.sign(x) * (ceil_thr + ceil_head * np.tanh(over / ceil_head)), x)
-
-    amt = float(np.clip(amount, 0.0, 1.0))
-    res = (1.0 - amt) * dry + amt * x.astype(np.float32)
-    return np.clip(res, -0.99, 0.99).astype(np.float32)
-
-
-# ---------------------------------------------------------------------------
-# Generator SFX Tambahan untuk Kit Efek Suara (`scripts/audio/sfx_kit.py`)
-# ---------------------------------------------------------------------------
-def make_loopable(x: np.ndarray, xf_sec: float = 0.25) -> np.ndarray:
-    """Cross-fade equal-power antara ekor dan kepala klip agar looping mulus tanpa klik."""
-    n_xf = min(int(SR * xf_sec), len(x) // 4)
-    if n_xf < 16:
-        return x.astype(np.float32)
-    head = x[:n_xf].astype(np.float32)
-    tail = x[-n_xf:].astype(np.float32)
-    body = x[n_xf:-n_xf].astype(np.float32)
-    th = np.linspace(0.0, np.pi * 0.5, n_xf, dtype=np.float32)
-    seam = tail * np.cos(th) + head * np.sin(th)
-    return np.concatenate([seam, body]).astype(np.float32)
-
-
-def sfx_rain(dur: float = 6.0, heavy: bool = False, seed: int = 101) -> np.ndarray:
-    n = int(SR * dur)
-    base = hp(nz(n, seed), 2200) * (0.65 if heavy else 0.45) + bp(nz(n, seed + 1), 650, 2400) * (0.45 if heavy else 0.28)
-    if heavy:
-        t = np.arange(n) / SR
-        base *= 0.88 + 0.12 * np.sin(2 * np.pi * 0.45 * t)
-    return norm(make_loopable(base.astype(np.float32)), 0.72 if heavy else 0.56)
-
-
-def sfx_wind_howl(dur: float = 5.0, seed: int = 105) -> np.ndarray:
-    n = int(SR * dur)
-    t = np.arange(n) / SR
-    f = 240 + 130 * np.sin(2 * np.pi * 0.35 * t) + 45 * np.sin(2 * np.pi * 0.9 * t)
-    howl = np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.22 + bp(nz(n, seed), 180, 900) * (0.55 + 0.45 * np.sin(2 * np.pi * 0.4 * t) ** 2)
-    return norm(make_loopable(howl.astype(np.float32)), 0.72)
-
-
-def sfx_thunder_crack(dur: float = 2.4, seed: int = 111) -> np.ndarray:
-    """Petir retak tajam + guntur menggema rendah."""
-    n = int(SR * dur)
-    t = np.arange(n) / SR
-    crack = hp(nz(n, seed), 900) * np.exp(-t * 28.0) * 1.15
-    snap = bp(nz(n, seed + 1), 320, 3200) * np.exp(-t * 11.0) * 0.85
-    rumble = lp(nz(n, seed + 2), 160) * np.minimum(1.0, t / 0.04) * np.exp(-t * 1.45) * 1.3
-    sub = np.sin(2 * np.pi * (46 - 18 * np.minimum(1.0, t)) * t) * np.exp(-t * 2.8) * 0.55
-    return norm((crack + snap + rumble + sub).astype(np.float32), 0.95)
-
-
-def sfx_thunder_rumble(dur: float = 3.2, seed: int = 115) -> np.ndarray:
-    n = int(SR * dur)
-    t = np.arange(n) / SR
-    mod = 0.65 + 0.35 * np.sin(2 * np.pi * 2.7 * t) * np.exp(-t * 0.5)
-    rumble = lp(nz(n, seed), 180) * mod * np.minimum(1.0, t / 0.18) * np.exp(-t * 0.95)
-    return norm(rumble.astype(np.float32), 0.88)
-
-
-def sfx_fire_crackle(dur: float = 5.0, seed: int = 121) -> np.ndarray:
-    n = int(SR * dur)
-    rng = np.random.default_rng(seed)
-    roar = bp(nz(n, seed), 120, 950) * 0.42
-    pops = np.zeros(n, np.float32)
-    for _ in range(int(dur * 18)):
-        i = int(rng.uniform(0, dur - 0.05) * SR)
-        m = min(int(0.035 * SR), n - i)
-        t = np.arange(m) / SR
-        pops[i:i + m] += bp(rng.standard_normal(m).astype(np.float32), 2200, 9500) * np.exp(-t * 110) * rng.uniform(0.4, 1.2)
-    return norm(make_loopable((roar + pops * 0.7).astype(np.float32)), 0.75)
-
-
-def sfx_explosion(dur: float = 1.9, seed: int = 125) -> np.ndarray:
-    n = int(SR * dur)
-    t = np.arange(n) / SR
-    boom = np.sin(2 * np.pi * (85 * np.exp(-t * 5.0) + 28) * t) * np.exp(-t * 2.5)
-    blast = lp(nz(n, seed), 450) * np.exp(-t * 3.2) * 1.1 + bp(nz(n, seed + 1), 600, 4800) * np.exp(-t * 5.5) * 0.75
-    return norm((boom + blast).astype(np.float32), 0.96)
-
-
-def sfx_electric_hum(dur: float = 4.0, f0: float = 100.0, seed: int = 131) -> np.ndarray:
-    n = int(SR * dur)
-    t = np.arange(n) / SR
-    hum = (np.sin(2 * np.pi * f0 * t) * 0.55 + np.sin(2 * np.pi * f0 * 2 * t) * 0.3 + np.sin(2 * np.pi * f0 * 3 * t) * 0.18)
-    buzz = bp(nz(n, seed), 1800, 5200) * (0.2 + 0.15 * np.sin(2 * np.pi * 17 * t))
-    return norm(make_loopable((hum + buzz * 0.35).astype(np.float32)), 0.58)
-
-
-def sfx_zap(dur: float = 0.42, seed: int = 135) -> np.ndarray:
-    n = int(SR * dur)
-    t = np.arange(n) / SR
-    f = 420 + 1800 * np.exp(-t * 14.0)
-    arc = signal.sawtooth(2 * np.pi * np.cumsum(f) / SR) * 0.45 + bp(nz(n, seed), 2500, 11000) * 0.75
-    env = np.minimum(1.0, t / 0.005) * np.exp(-t * 8.5)
-    return norm((arc * env).astype(np.float32), 0.90)
-
-
-def sfx_sizzle(dur: float = 1.6, seed: int = 139) -> np.ndarray:
-    n = int(SR * dur)
-    t = np.arange(n) / SR
-    env = np.minimum(1.0, t / 0.06) * np.minimum(1.0, (dur - t) / 0.2)
-    x = hp(nz(n, seed), 3200) * (0.7 + 0.3 * np.sin(2 * np.pi * 19 * t))
-    return norm((x * env).astype(np.float32), 0.75)
-
-
-def sfx_door_slam(seed: int = 141) -> np.ndarray:
-    n = int(SR * 0.55)
-    t = np.arange(n) / SR
-    thud = np.sin(2 * np.pi * (95 * np.exp(-t * 18) + 42) * t) * np.exp(-t * 14)
-    crack = lp(nz(n, seed), 1400) * np.exp(-t * 24) * 0.85
-    return norm((thud + crack).astype(np.float32), 0.94)
-
-
-def sfx_glass_break(dur: float = 0.85, seed: int = 145) -> np.ndarray:
-    n = int(SR * dur)
-    t = np.arange(n) / SR
-    rng = np.random.default_rng(seed)
-    crash = hp(nz(n, seed), 2800) * np.exp(-t * 12) * 0.7
-    shards = np.zeros(n, np.float32)
-    for _ in range(18):
-        i = int(rng.uniform(0.02, 0.45) * SR)
-        m = min(int(0.14 * SR), n - i)
-        tt = np.arange(m) / SR
-        f = rng.uniform(3200, 8800)
-        shards[i:i + m] += np.sin(2 * np.pi * f * tt) * np.exp(-tt * 38) * rng.uniform(0.25, 0.8)
-    return norm((crash + shards * 0.65).astype(np.float32), 0.90)
-
-
-def sfx_metal_clang(dur: float = 0.9, f0: float = 520.0, seed: int = 149) -> np.ndarray:
-    n = int(SR * dur)
-    t = np.arange(n) / SR
-    ratios = (1.0, 1.56, 2.38, 3.17, 4.42)
-    ring = sum(np.sin(2 * np.pi * f0 * r * t) * np.exp(-t * (4.5 + k * 2.2)) / (k + 1) for k, r in enumerate(ratios))
-    hit = bp(nz(n, seed), 1400, 6500) * np.exp(-t * 55) * 0.6
-    return norm((ring + hit).astype(np.float32), 0.92)
-
-
-def sfx_footsteps(n_steps: int = 4, gap: float = 0.36, seed: int = 155) -> np.ndarray:
-    total = int(SR * (n_steps * gap + 0.25))
-    out = np.zeros(total, np.float32)
-    for i in range(n_steps):
-        m = int(SR * 0.14)
-        t = np.arange(m) / SR
-        step = lp(nz(m, seed + i), 900) * np.exp(-t * 36) + np.sin(2 * np.pi * (110 + (i % 2) * 14) * t) * np.exp(-t * 42) * 0.55
-        a = int(i * gap * SR)
-        out[a:a + m] += step.astype(np.float32)
-    return norm(out, 0.82)
-
-
-def sfx_bell_ding(dur: float = 1.1, f0: float = 1320.0) -> np.ndarray:
-    n = int(SR * dur)
-    t = np.arange(n) / SR
-    x = (np.sin(2 * np.pi * f0 * t) + 0.4 * np.sin(2 * np.pi * f0 * 2.0 * t) * np.exp(-t * 4) + 0.2 * np.sin(2 * np.pi * f0 * 3.01 * t) * np.exp(-t * 7)) * np.exp(-t * 3.6)
-    return norm(x.astype(np.float32), 0.82)
-
-
-def sfx_sparkle_chime(dur: float = 0.85) -> np.ndarray:
-    n = int(SR * dur)
-    out = np.zeros(n, np.float32)
-    notes = (1046.5, 1318.5, 1568.0, 2093.0)
-    for k, f in enumerate(notes):
-        i = int(k * 0.08 * SR)
-        m = n - i
-        t = np.arange(m) / SR
-        out[i:] += (np.sin(2 * np.pi * f * t) * np.exp(-t * 6.5) * 0.45).astype(np.float32)
-    return norm(out, 0.80)
-
-
-def sfx_error_buzz(dur: float = 0.42) -> np.ndarray:
-    n = int(SR * dur)
-    t = np.arange(n) / SR
-    x = (signal.sawtooth(2 * np.pi * 165 * t) * 0.5 + signal.sawtooth(2 * np.pi * 173 * t) * 0.4) * np.minimum(1.0, t / 0.01) * np.minimum(1.0, (dur - t) / 0.05)
-    return norm(lp(x.astype(np.float32), 1800), 0.72)
-
-
-def sfx_brake_screech(dur: float = 1.2, seed: int = 165) -> np.ndarray:
-    n = int(SR * dur)
-    t = np.arange(n) / SR
-    f = 1950 - 380 * (t / dur) + 45 * np.sin(2 * np.pi * 18 * t)
-    tone = np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.5 + np.sin(2 * np.pi * np.cumsum(f * 1.48) / SR) * 0.3
-    grit = bp(nz(n, seed), 1800, 6200) * 0.35
-    env = np.minimum(1.0, t / 0.05) * np.minimum(1.0, (dur - t) / 0.14)
-    return norm(((tone + grit) * env).astype(np.float32), 0.82)
-
-
-def sfx_bird_chirp(dur: float = 0.9, seed: int = 171) -> np.ndarray:
-    n = int(SR * dur)
-    out = np.zeros(n, np.float32)
-    rng = np.random.default_rng(seed)
-    for k, off in enumerate((0.04, 0.26, 0.52)):
-        i = int(off * SR)
-        m = min(int(0.14 * SR), n - i)
-        t = np.arange(m) / SR
-        f0 = 2600 + k * 350 + rng.uniform(-120, 120)
-        f = f0 + 950 * np.sin(np.pi * t / (m / SR))
-        env = np.sin(np.pi * t / (m / SR)) ** 1.3
-        out[i:i + m] += (np.sin(2 * np.pi * np.cumsum(f) / SR) * env).astype(np.float32)
-    return norm(out, 0.72)
-
-
-def sfx_buzz_insect(dur: float = 3.5, seed: int = 175) -> np.ndarray:
-    n = int(SR * dur)
-    t = np.arange(n) / SR
-    f = 190 + 25 * np.sin(2 * np.pi * 2.2 * t)
-    ph = 2 * np.pi * np.cumsum(f) / SR
-    x = (signal.sawtooth(ph) * 0.4 + bp(nz(n, seed), 500, 2200) * 0.25) * (0.65 + 0.35 * np.sin(2 * np.pi * 1.3 * t))
-    return norm(make_loopable(lp(x.astype(np.float32), 2600)), 0.52)
-
+    """Rantai penghalus VO ala studio: highpass -> EQ -> de-esser -> kompresor -> reverb tipis.
+    y mono float32 pada `sr` (44100 bawaan). amount 0..1 mengatur kekuatan (1 = penuh)."""
+    x = np.asarray(y, dtype=np.float32)
+    if sr != SR:
+        x = signal.resample(x, int(len(x) * SR / sr)).astype(np.float32)
+    x = hp(x, 80.0)
+    x = _biquad(x, "peak", 250.0, -3.5 * amount, 1.0)    # kurangi lumpur/boxy
+    x = _biquad(x, "peak", 3200.0, 3.0 * amount, 0.9)    # presence: kejelasan konsonan
+    x = _biquad(x, "hishelf", 10000.0, 2.5 * amount)     # air
+    # de-esser: pita 5-9 kHz dipisah berfase nol (sosfiltfilt) sehingga pengurangan tepat
+    sos = signal.butter(2, [5000, 9000], btype="band", fs=SR, output="sos")
+    sib = signal.sosfiltfilt(sos, x).astype(np.float32)
+    win = int(0.006 * SR)
+    env = np.sqrt(np.convolve(sib ** 2, np.ones(win, np.float32) / win, mode="same") + 1e-12)
+    thr = np.percentile(env, 70)
+    red = np.clip(thr / (env + 1e-12), 0.25, 1.0).astype(np.float32)
+    red = np.convolve(red, np.ones(win, np.float32) / win, mode="same")
+    x = x - sib * (1 - red) * amount
+    # kompresor rasio 3:1, serangan 8 ms, lepas 120 ms
+    lvl = np.abs(x)
+    a_att, a_rel = np.exp(-1 / (0.008 * SR)), np.exp(-1 / (0.12 * SR))
+    e = np.zeros_like(lvl); c = 0.0
+    for i, v in enumerate(lvl):
+        c = a_att * c + (1 - a_att) * v if v > c else a_rel * c + (1 - a_rel) * v
+        e[i] = c
+    thr_c = 0.05
+    gain = np.where(e > thr_c, (thr_c + (e - thr_c) / 3.0) / (e + 1e-9), 1.0).astype(np.float32)
+    x = x * (1 - amount + amount * gain)
+    x = x * (0.9 / (np.abs(x).max() + 1e-9))
+    # reverb ruang kecil (~0,2 dtk), campuran basah rendah
+    n = int(0.22 * SR)
+    ir = lp(nz(n, 4242) * np.exp(-np.linspace(0, 7, n)).astype(np.float32), 5000.0)
+    wet = signal.fftconvolve(x, ir / (np.abs(ir).sum() + 1e-9) * 6.0)[: len(x)].astype(np.float32)
+    x = x + 0.05 * amount * wet
+    return norm(x, 0.9).astype(np.float32)
