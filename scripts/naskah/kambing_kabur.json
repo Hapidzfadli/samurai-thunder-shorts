@@ -1,0 +1,15 @@
+[
+ {"scene": "s01_hook", "takes": 4, "lines": [["tegang", "Pria ini nyemplung lumpur gara-gara seekor kambing. Padahal itu bukan kambingnya.", "dodi"]]},
+ {"scene": "s02_konteks", "takes": 4, "lines": [
+   ["narasi", "Namanya Dimas. Kambing Pak RT kabur, dan yang bisa menangkapnya dapat nasi kotak.", "dodi"]]},
+ {"scene": "s03_eskalasi", "takes": 4, "lines": [
+   ["tegas", "Dimas langsung lari paling depan. Kambingnya lompat pagar, Dimas tidak.", "dodi"],
+   ["tegas", "Dia nabrak tiang jemuran, dan terkubur cucian Bu Ijah.", "dodi"],
+   ["tegas", "Kambing kabur lewat kandang ayam. Dimas ikut masuk, keluar penuh bulu.", "dodi"],
+   ["tegang", "Kambing terpojok di kubangan. Dimas melompat sekuat tenaga, kambingnya geser sedikit.", "dodi"],
+   ["tegang", "Pak RT lari menolong, kepleset, ikut nyemplung.", "dodi"]]},
+ {"scene": "s05_klimaks", "takes": 4, "lines": [
+   ["santai", "Lalu Bu Ijah datang, cuma menggoyang ember. Kambingnya pulang sendiri.", "dodi"],
+   ["santai", "Di kandangnya ada tulisan: kalau kabur, panggil pakai ember.", "dodi"],
+   ["santai", "Dan nasi kotaknya? Sudah dimakan kambing duluan.", "dodi"]]}
+]

@@ -28,6 +28,7 @@ import { LembarDimasGenteng } from "./videos/dimas-genteng/lembar";
 import { LembarAsetKampung } from "./videos/dimas-genteng/lembar-aset";
 import { LembarTokoh25 } from "./videos/dimas-genteng/lembar25";
 import { DimasGenteng, PratinjauDimasGenteng, DIMAS_GENTENG_FRAMES, DG_PICKS } from "./videos/dimas-genteng";
+import { KambingKabur, PratinjauKambingKabur, KAMBING_KABUR_FRAMES, KK_PICKS } from "./videos/kambing-kabur";
 import { TremLodz, PratinjauTremLodz, TREM_LODZ_FRAMES, TREM_PICKS } from "./videos/trem-lodz";
 import { UjiAcuan, PratinjauUjiAcuan, UJI_ACUAN_FRAMES, UJI_ACUAN_PICKS } from "./videos/uji-acuan";
 import { UjiBadanHidup, UJI_BADAN_FRAMES, UjiWajahHidup, UJI_FRAMES } from "./videos/marshall/uji";
@@ -130,6 +131,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="LembarTokoh25" component={LembarTokoh25} durationInFrames={1} fps={30} width={3000} height={1300} />
       <Composition id="DimasGenteng" component={DimasGenteng} durationInFrames={DIMAS_GENTENG_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
       <Composition id="PratinjauDimasGenteng" component={PratinjauDimasGenteng} durationInFrames={DG_PICKS.length} fps={30} width={1080} height={1920} />
+      <Composition id="KambingKabur" component={KambingKabur} durationInFrames={KAMBING_KABUR_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
+      <Composition id="PratinjauKambingKabur" component={PratinjauKambingKabur} durationInFrames={KK_PICKS.length} fps={30} width={1080} height={1920} />
       <Composition id="UjiAcuan" component={UjiAcuan} durationInFrames={UJI_ACUAN_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
       <Composition id="PratinjauUjiAcuan" component={PratinjauUjiAcuan} durationInFrames={UJI_ACUAN_PICKS.length} fps={30} width={1080} height={1920} />
       <Composition id="UjiWajahHidup" component={UjiWajahHidup} durationInFrames={UJI_FRAMES} fps={60} width={1080} height={1920} />
