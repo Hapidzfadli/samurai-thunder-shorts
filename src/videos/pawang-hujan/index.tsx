@@ -236,7 +236,7 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
       {/* tenda hajatan */}
       <Tenda position={[62, 0, -1.5]} flood={tenda} f={f} />
       {/* ending: detergen & dupa */}
-      <Detergen position={[43.6, 0.31, 0.5]} />
+      <Detergen position={[47.6, 0.31, 1.8]} />
       <AsapDupa at={[44.3, 0.0, 0.6]} f={f} amount={f >= ls(20) ? 1 - smooth((f - ls(22) - 10) / 40) : 0} />
       <Pelangi position={[44, 0, -14]} opacity={smooth((f - ls(23) + 10) / 40)} />
       <Hujan f={f} center={[cam.pos[0], 0, cam.pos[2] - 6]} box={[26, 11, 22]} int={rain} />
