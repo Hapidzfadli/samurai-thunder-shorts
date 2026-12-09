@@ -39,7 +39,7 @@ export const PEMUDA: RetroParams = {
   hat: "caping", hatColor: "#d8b064", hair: "flat", hairColor: "#221812", sandal: "#2a2a2a", skin: "#d89a66", expr: "datar",
 };
 /** tinggi kartu (m) per tokoh — tinggi badan nyata ±1,55–1,7 m */
-export const TINGGI: Record<string, number> = { raka: 2.15, karso: 2.0, ijah: 2.05, rt: 2.12, dimas: 2.1 };
+export const TINGGI: Record<string, number> = { raka: 1.9, karso: 1.78, ijah: 1.8, rt: 1.88, dimas: 1.85 };
 export const KAMBING: Hewan = { jenis: "kambing", warna: "#f1e8d6", belang: "#8a5a32" };
 export const AYAM: Hewan = { jenis: "ayam", warna: "#c8682a" };
 
@@ -98,7 +98,7 @@ export function retroDari(n: string, f: number, hadap: number | undefined, keKam
     if (sisi) bebas({ armL: [28, 100], armR: [40, 95], pitch: -10 + g * 4, legL: [6, -4], legR: [-6, 4] });
     else bebas({ armL: [-28, 118], armR: [28, -118], lean: g * 2.5 });
     bebas({ squash: Math.max(0, g) * 0.04, bob: Math.abs(g) * 6 });
-    exprPaksa = undefined;
+    exprPaksa = sisi ? "senang" : undefined;
   } else if (aksi === "buka_papan" || aksi === "tutup_papan") {
     const buka = aksi === "buka_papan";
     const jongkok = buka ? i <= 4 : i >= 3 && i <= 6;
