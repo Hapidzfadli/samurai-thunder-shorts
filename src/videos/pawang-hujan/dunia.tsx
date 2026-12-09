@@ -57,14 +57,36 @@ export const Hujan: React.FC<{ f: number; center: Vec3; box: [number, number, nu
 
 /* ---------------------------------------------------------------- awan besar (mengikuti kamera) + awan mungil pribadi */
 const PUFFS: [number, number, number, number][] = Array.from({ length: 18 }, (_, i) => [(rnd(i + 1) - 0.5) * 70, 13 + rnd(i + 9) * 6, -28 + rnd(i + 17) * 34, 6 + rnd(i + 31) * 7]);
+/* lapisan awan cumulus di cakrawala (selalu ada, mengikuti kamera): menghidupkan langit yang polos */
+const BANK: [number, number, number, number][] = Array.from({ length: 46 }, (_, i) => {
+  const a = rnd(i + 3) * Math.PI * 2, d = 110 + rnd(i + 21) * 120;
+  return [Math.cos(a) * d, 22 + rnd(i + 41) * 40, Math.sin(a) * d - 40, 9 + rnd(i + 57) * 13];
+});
 export const Awan: React.FC<{ cx: number; dark: number; f: number }> = ({ cx, dark, f }) => {
-  const c = useMemo(() => col("#ffffff", "#4d5566", dark), [dark]);
+  const c = useMemo(() => col("#fff6e6", "#4d5566", dark), [dark]);
+  const shade = useMemo(() => col("#f3c9a0", "#3a4254", dark), [dark]);
   return (
     <group position={[cx, 0, 0]}>
+      {BANK.map(([x, y, z, r], i) => (
+        <group key={`b${i}`} position={[x + f * 0.012 * (1 + (i % 3)), y, z]}>
+          <mesh scale={[r * 1.5, r * 0.5, r * 0.9]}>
+            <sphereGeometry args={[1, 14, 10]} />
+            <meshBasicMaterial color={c} transparent opacity={0.8} fog={false} depthWrite={false} />
+          </mesh>
+          <mesh position={[r * 0.3, r * 0.28, 0]} scale={[r * 0.9, r * 0.5, r * 0.7]}>
+            <sphereGeometry args={[1, 14, 10]} />
+            <meshBasicMaterial color={c} transparent opacity={0.95} fog={false} depthWrite={false} />
+          </mesh>
+          <mesh position={[0, -r * 0.18, 0]} scale={[r * 1.4, r * 0.22, r * 0.85]}>
+            <sphereGeometry args={[1, 12, 8]} />
+            <meshBasicMaterial color={shade} transparent opacity={0.85} fog={false} depthWrite={false} />
+          </mesh>
+        </group>
+      ))}
       {PUFFS.map(([x, y, z, r], i) => (
         <mesh key={i} position={[x + Math.sin(f * 0.004 + i) * 1.5, y - dark * 2.2, z]} scale={[r * (1 + dark * 0.7), r * 0.5 * (1 + dark * 0.4), r * 0.9]}>
           <sphereGeometry args={[1, 14, 10]} />
-          <meshStandardMaterial color={c} emissive={c} emissiveIntensity={0.28} roughness={1} transparent opacity={0.45 + dark * 0.5} fog={false} depthWrite={false} />
+          <meshStandardMaterial color={c} emissive={c} emissiveIntensity={0.28} roughness={1} transparent opacity={0.25 + dark * 0.7} fog={false} depthWrite={false} />
         </mesh>
       ))}
     </group>
@@ -320,4 +342,15 @@ export const Ember: React.FC<{ position: Vec3; pasir?: number }> = ({ position, 
 export const Detergen: React.FC<{ position: Vec3; scale?: number }> = ({ position, scale = 1 }) => {
   const tex = useMemo(() => canvasTex(256, 256, (c) => { c.fillStyle = "#2f7fd6"; c.fillRect(0, 0, 256, 256); c.fillStyle = "#ffffff"; c.fillRect(0, 70, 256, 100); c.fillStyle = "#e0402a"; c.font = "800 44px PoppinsXB, Arial Black, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("DETERGEN", 128, 122); }), []);
   return <mesh position={position} scale={scale} castShadow><boxGeometry args={[0.5, 0.62, 0.3]} /><meshStandardMaterial map={tex} roughness={0.6} /></mesh>;
+};
+
+/* gradasi biru zenit -> peach cakrawala di atas langit emas, memudar saat mendung */
+export const LangitBiru: React.FC<{ strength: number }> = ({ strength }) => {
+  const mat = useMemo(() => new THREE.ShaderMaterial({
+    vertexShader: "varying float vH; void main(){ vH = normalize(position).y; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0);} ",
+    fragmentShader: "varying float vH; uniform float uS; void main(){ float k = smoothstep(0.0, 0.4, vH); vec3 c = mix(vec3(1.0,0.83,0.62), vec3(0.18,0.46,0.88), k); gl_FragColor = vec4(c, (0.35 + 0.65*k)*uS); }",
+    transparent: true, depthWrite: false, fog: false, side: THREE.BackSide, toneMapped: false, uniforms: { uS: { value: 1 } },
+  }), []);
+  mat.uniforms.uS.value = strength;
+  return <mesh material={mat} scale={390} renderOrder={-1}><sphereGeometry args={[1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} /></mesh>;
 };

@@ -21,7 +21,7 @@ import { bodyAt, type Stance } from "../../characters/bodyLife";
 import { Glb, SUN_DIR, skyMat, useSkyEnv, smooth, clamp01, lerp, rnd, SubtitlePop, buildSubs, type Timing } from "../uji-acuan/kit";
 import TIMING from "./data/timing.json";
 import { KAMU, IBU, PETANI, BMKG, PAWANG, MEMPELAI_PRIA, MEMPELAI_WANITA, WARGA } from "./cast";
-import { Hujan, Awan, AwanMungil, Tanah, Sawah, Motor, Jemuran, Papan, Tenda, Pelangi, AsapDupa, Ember, Detergen, Busa, KIT } from "./dunia";
+import { Hujan, LangitBiru, Awan, AwanMungil, Tanah, Sawah, Motor, Jemuran, Papan, Tenda, Pelangi, AsapDupa, Ember, Detergen, Busa, KIT } from "./dunia";
 
 export const PH_FRAMES: number = TIMING.total;
 const FPS = 30;
@@ -149,8 +149,8 @@ const drawPawang = (c: CanvasRenderingContext2D, W: number, H: number) => {
 
 /* ---------------------------------------------------------------- rumah & properti latar */
 const HOUSES = [
-  ["rumah_a", -6, -13], ["rumah_b", 1.5, -14], ["rumah_c", 9.5, -13], ["rumah_a", 17, -13.5],
-  ["rumah_b", 55, -13.5], ["rumah_c", 66, -13], ["rumah_a", 76, -12.5], ["rumah_b", 84, -13],
+  ["rumah_a", -6, -22.0], ["rumah_b", 1.5, -23.0], ["rumah_c", 9.5, -22.0], ["rumah_a", 17, -22.5],
+  ["rumah_b", 55, -22.5], ["rumah_c", 66, -22.0], ["rumah_a", 76, -21.5], ["rumah_b", 84, -22.0],
 ] as const;
 const POLES = [-4, 8, 20, 32, 44, 56, 68, 80];
 
@@ -207,6 +207,7 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
       />
       <group position={[cam.pos[0], 0, cam.pos[2]]}>
         <mesh material={sky} scale={400}><sphereGeometry args={[1, 32, 16]} /></mesh>
+        <LangitBiru strength={1 - dark} />
         <mesh scale={380}><sphereGeometry args={[1, 24, 12]} /><meshBasicMaterial color="#6b7584" side={THREE.BackSide} transparent opacity={dark * 0.88} fog={false} depthWrite={false} /></mesh>
       </group>
       <Awan cx={cam.pos[0]} dark={dark} f={f} />
