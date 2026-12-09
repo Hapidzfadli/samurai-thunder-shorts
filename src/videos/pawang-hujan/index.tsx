@@ -300,7 +300,7 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
       <RetroCard p={pK} position={[kx, 0.05 + hop, kz]} height={1.75} card={CARD_PBR} />
       {f >= ls(5) + 10 && f < ls(8) + 50 && <RetroCard p={stand(IBU, "santai", [[0, "senang"], [ls(6) + 30, "kaget"], [ls(7), "senang"]], 11)} position={[ibuX[0], 0.05, ibuX[1]]} height={1.6} card={CARD_PBR} />}
       {f >= ls(6) + 10 && f < ls(7) && <RetroCard p={stand(PETANI, "tegak", [[0, "datar"]], 12)} position={[petX[0], 0.05, petX[1]]} height={1.7} card={CARD_PBR} />}
-      {((f >= ls(7) && f < ls(8) + 40) || (f >= ls(10) - 10 && f < ls(11) - 20)) && <RetroCard p={stand(PETANI, "santai", f < ls(10) ? [[0, "datar"], [ls(7) + 20, "sedih" as Mood]] : [[0, "senang"], [ls(10), "tertawa"]], 14)} position={[-3.0, 0.3, -58.5]} height={1.7} card={CARD_PBR} />}
+      {((f >= ls(7) && f < ls(8) + 40) || (f >= ls(10) - 10 && f < ls(11) - 20)) && <RetroCard p={stand(PETANI, "santai", f < ls(10) ? [[0, "datar"], [ls(7) + 20, "kaget"]] : [[0, "senang"], [ls(10), "tertawa"]], 14)} position={[-3.0, 0.3, -58.5]} height={1.7} card={CARD_PBR} />}
       {f >= ls(15) - 12 && f < ls(17) + 40 && (
         <>
           <RetroCard p={stand(PETANI, "tegang", [[0, "marah"]], 15, [[ls(15) + 30, "shake", 1]])} position={[-3.4, 0.05, -53.2]} height={1.7} card={CARD_PBR} />
