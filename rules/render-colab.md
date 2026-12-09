@@ -14,7 +14,24 @@
 - Urutan satu sesi: `colab new -s <slug> --gpu T4` → tambahkan host runtime baru (`8080-gpu-t4-…prod.r.colab.dev`) lewat `update_environment` → unggah paket `tar` (src, scripts, voices, package*.json, tsconfig, remotion.config.ts, aset `public/` yang dipakai **termasuk semua JSON yang di-`import` kode**, mis. `public/models/kit/blendkit/KATALOG.json` & `CREDITS.json`, kalau tidak bundel gagal) → paralel: `pip install --no-deps voxcpm==2.0.3 inflect addict simplejson sortedcontainers argbind && pip install faster-whisper` lalu `VOX_DEVICE=cuda VOX_FPS=30 python3 scripts/audio/voice_vox.py …` (4 take) **dan** Node + `npm ci` + `colab_setup_gpu.sh` → unduh `voice.json` + klip → mix & linimasa lokal → unggah perubahan → render → unduh → `colab stop` → `colab usage` = `0.00/hr`.
 - Proses panjang di Colab dijalankan `Popen(..., start_new_session=True)` dengan log ke `/content/*.log`; pantau dengan skrip poll kecil (`colab exec -f poll.py`) dari Monitor, bukan loop `exec` yang menahan kernel.
 
-## 2. Render GPU Google Colab (Wajib untuk Video MP4)
+## 2. STANDAR RENDER: `scripts/render/colab_render.sh` (wajib, berlaku 9 Des 2026)
+Semua render MP4 (penuh maupun klip pratinjau) **wajib** lewat satu skrip ini, supaya GPU NVIDIA selalu aktif & terverifikasi:
+```bash
+bash scripts/render/colab_render.sh <Komposisi> /content/<keluar>.mp4 [--frames=0-539 ...]
+```
+- **Driver tidak diinstal** — driver NVIDIA sudah ada di runtime GPU Colab (`/usr/lib64-nvidia`), hanya belum
+  didaftarkan untuk Chromium. Skrip memanggil `colab_setup_gpu.sh` (ldconfig + EGL & Vulkan ICD) lalu
+  **memverifikasi** lewat `npx remotion gpu --gl=angle-egl` bahwa renderer = NVIDIA. Bila Chromium jatuh ke CPU
+  (SwiftShader/Mesa/llvmpipe, 10–20× lebih lambat — log menunjukkan perkiraan "2h 38m"), render **dibatalkan**.
+- Konkurensi otomatis `min(vCPU, 5)`: T4 (2 vCPU) → 2, L4 → 5. Lebih dari 5 tab di L4 menghabiskan memori GPU →
+  "WebGL context lost" di tengah render (pernah terjadi pada 12 tab).
+- `npm ci` dilewati bila `node_modules` sudah ada (render ulang di runtime yang sama langsung mulai).
+- Log `/content/render_<Komposisi>.log`, berakhir `RENDER_SELESAI` / `RENDER_GAGAL`; pantau dengan `colab download`.
+- Jalankan terlepas dari kernel: `subprocess.Popen(["bash","-c","cd /content/r && tar xzf /content/pkg.tgz && bash scripts/render/colab_render.sh X /content/x.mp4"], start_new_session=True)` lewat `colab exec -f` — **jangan** ekstrak tar di luar Popen (exec time-out 120 dtk).
+- GPU: **L4 bila tersedia** (lebih cepat), **T4** sebagai cadangan; Real-ESRGAN & VoxCPM2 juga di GPU yang sama.
+- Hasil acuan: 1.326 frame (44 dtk, dunia kampung penuh + DoF + AO + motion blur) ≈ 8–10 menit di T4/L4.
+
+## 2a. Render GPU Google Colab (Wajib untuk Video MP4)
 - **Semua render video penuh (`.mp4`) dijalankan di Google Colab T4 GPU**, bukan CPU container (kecuali user meminta render lokal lewat `scripts/render/render_lokal.sh`).
 - **JANGAN pakai TPU (`V5E1`/`V6E1`)** — sangat lambat (±10 frame/menit) dan boros unit.
 - Sebelum membuat runtime, cek saldo `colab usage` dan minta persetujuan user.
