@@ -51,18 +51,18 @@ const titikJalur = (pts: THREE.Vector3[], k: number) => new THREE.CatmullRomCurv
 
 /* ---------------------------------------------------------------- kamera: [frame, pos xyz, look xyz, fov, roll] */
 const JD = POS.jendela;
-const SHOTS: { from: number; keys?: number[][]; ikut?: { pts: THREE.Vector3[]; t0: number; off: Vec3 }; jalan?: boolean }[] = [
+const SHOTS: { from: number; keys?: number[][]; ikut?: { pts: THREE.Vector3[]; t0: number; off: Vec3; dunia?: boolean }; jalan?: boolean }[] = [
   { from: 0, keys: [[0, 12.4, 0.9, 1.6, 14.8, 1.0, 4.5, 44, -9], [30, 12.5, 1.0, 1.4, 14.9, 1.2, 4.6, 44, -5], [58, 12.6, 1.6, 1.1, 14.9, 2.2, 5.0, 46, -2]] },
   { from: 59, keys: [[59, 8, 4.6, 1.2, 2, 5.0, -5.4, 40, 10], [104, 1.6, 5.15, -2.0, JD[0], 4.95, JD[2], 34, 0]] },
   { from: 105, keys: [[105, 17.2, 2.5, 0.6, POS.layarLed[0], 2.05, POS.layarLed[2], 34, -8], [148, 18.6, 2.2, -0.8, POS.layarLed[0], 2.05, POS.layarLed[2], 30, 0]] },
   // L2 nama: terbang masuk lewat jendela ke Dimas di meja
   { from: 149, keys: [[149, 0.3, 5.15, -1.6, 0, 5.0, -6, 42, 0], [178, 0.05, 5.05, -5.3, 0.1, 4.75, -9, 40, 0], [215, 0.9, 4.95, -7.5, 0.2, 4.7, -10.35, 40, 0], [255, 1.0, 4.9, -7.8, 0.2, 4.7, -10.35, 38, 0]] },
   // L3 target: dari balik bahu ke jendela, lalu keluar menuju papan LED
-  { from: 256, keys: [[256, 0.95, 5.45, -12.05, -0.25, 4.55, -5.5, 54, 0], [298, 0.85, 5.4, -11.9, -0.2, 4.6, -5.5, 52, 0]] },
+  { from: 256, keys: [[256, 1.25, 4.95, -7.7, 0.2, 4.65, -10.35, 40, 0], [298, 0.45, 5.0, -6.9, 0.2, 4.7, -10.35, 44, 0]] },
   { from: 299, keys: [[299, 0.1, 5.0, -6.4, 0.5, 4.6, 0, 46, 0], [318, 0.2, 4.9, -4.2, 6, 3.6, -1, 46, -6], [348, 11, 3.4, -0.4, POS.layarLed[0], 2.2, POS.layarLed[2], 40, -10], [375, 18.2, 2.2, -0.9, POS.layarLed[0], 2.05, POS.layarLed[2], 30, 0]] },
   // L4 percobaan 1: ketik ngebut (keyboard berasap) -> ikut denyut di kabel -> gerbang kandang & kambing ke lumpur
   { from: 376, keys: [[376, 1.4, 4.75, -7.5, 0.2, 4.5, -10.5, 42, 0], [438, 1.1, 4.65, -7.9, 0.2, 4.45, -10.5, 38, 0]] },
-  { from: 439, ikut: { pts: JALUR1, t0: M.denyut1, off: [2.2, 1.2, 3.4] } },
+  { from: 439, ikut: { pts: JALUR1, t0: M.denyut1, off: [1.0, 1.1, 3.3], dunia: true } },
   { from: 478, keys: [[478, -10.6, 1.7, -3.7, -15.0, 0.7, -6.4, 40, -6], [512, -10.4, 1.6, -3.6, -13.6, 0.5, -4.6, 40, 0], [548, -10.6, 1.7, -3.5, -13.4, 0.5, -4.3, 36, 0]] },
   // L5 percobaan 2: wajan antena -> lampu gang disko + Bu Ijah kaget
   { from: 549, keys: [[549, 1.4, 5.1, -7.3, 0.2, 5.1, -10.35, 42, 0], [612, 1.2, 5.05, -7.7, 0.2, 5.1, -10.35, 38, 0]] },
@@ -73,7 +73,7 @@ const SHOTS: { from: number; keys?: number[][]; ikut?: { pts: THREE.Vector3[]; t
   // L7 percobaan 4: gebrak Enter -> getaran di kabel -> pompa & menara menyembur ke Pak RT
   { from: 851, keys: [[851, 1.5, 4.8, -7.5, 0.2, 4.55, -10.5, 42, 0], [915, 1.1, 4.7, -8.1, 0.2, 4.5, -10.5, 38, 0], [929, 1.15, 4.75, -8.0, 0.2, 4.5, -10.5, 40, 0]] },
   { from: 930, ikut: { pts: JALUR4, t0: M.denyut4, off: [-2.6, 1.0, -3.0] } },
-  { from: 968, keys: [[968, 18.4, 2.2, 1.2, 15.0, 2.9, 5.4, 42, 8], [1000, 18.1, 2.0, 1.0, 14.9, 2.3, 4.8, 40, 4], [1048, 17.8, 2.1, 0.8, 14.9, 2.0, 4.6, 40, 0]] },
+  { from: 968, keys: [[968, 19.3, 2.7, 0.3, 14.9, 1.6, 5.6, 44, 8], [1000, 19.0, 2.5, 0.5, 14.8, 1.3, 4.75, 42, 4], [1048, 18.7, 2.4, 0.7, 14.75, 1.2, 4.55, 40, 0]] },
   // L8 menyerah: jalan lesu di gang yang berantakan -> kertas sandi
   { from: 1049, jalan: true },
   { from: 1149, keys: [[1149, 21.55, 1.2, -4.0, 21.6, 1.05, -4.9, 30, 0], [1180, 21.45, 1.15, -3.85, 21.6, 1.05, -4.9, 26, 0], [1210, 20.4, 1.5, -2.2, 21.2, 1.3, -4.0, 36, 0]] },
@@ -93,7 +93,11 @@ const camAt = (f: number) => {
     const k = (f - s.ikut.t0) / DUR_DENYUT;
     const head = titikJalur(s.ikut.pts, k), back = titikJalur(s.ikut.pts, k - 0.08), ahead = titikJalur(s.ikut.pts, k + 0.06);
     const dir = head.clone().sub(back).setY(0).normalize(), side = new THREE.Vector3(-dir.z, 0, dir.x);
-    const pos = head.clone().addScaledVector(dir, -2.6).addScaledVector(side, s.ikut.off[0] * 0.6).add(new THREE.Vector3(0, 0.9, 0));
+    // dunia: kamera di sisi gang (offset dunia) agar tidak pernah masuk ke dalam rumah/atap
+    const sisiGang = head.clone().addScaledVector(dir, -1.6).add(new THREE.Vector3(...(s.ikut.dunia ? s.ikut.off : ([0.6, 1.1, 3.3] as Vec3))));
+    const belakang = head.clone().addScaledVector(dir, -3.9).addScaledVector(side, s.ikut.off[0] * 0.7).add(new THREE.Vector3(0, 1.3, 0));
+    // awal jalur selalu dari sisi gang (tak masuk atap rumah Dimas), lalu baru pindah ke belakang denyut
+    const pos = s.ikut.dunia ? sisiGang : sisiGang.lerp(belakang, smooth(k / 0.4));
     return { pos: [pos.x, pos.y, pos.z] as Vec3, look: [ahead.x, ahead.y - 0.2, ahead.z] as Vec3, fov: 46, roll: -8 + k * 12 };
   }
   const [px, py, pz, lx, ly, lz, fov, roll] = spline(s.keys!, f);

@@ -118,7 +118,7 @@ export const Denyut: React.FC<{ f: number; t0: number; dur: number; pts: THREE.V
   return (
     <group>
       <mesh geometry={geo} material={mat} />
-      {t <= 1 && Array.from({ length: 7 }, (_, i) => { const p = curve.getPointAt(Math.max(0, k - i * 0.012)); const s = (0.16 - i * 0.018) * (1 + Math.sin(f * 1.3) * 0.15); return <mesh key={i} position={p} scale={s}><sphereGeometry args={[1, 12, 10]} /><meshBasicMaterial color={i ? warna : "#ffffff"} transparent opacity={1 - i * 0.12} toneMapped={false} /></mesh>; })}
+      {t <= 1 && Array.from({ length: 7 }, (_, i) => { const p = curve.getPointAt(Math.max(0, k - i * 0.012)); const s = (0.1 - i * 0.011) * (1 + Math.sin(f * 1.3) * 0.15); return <mesh key={i} position={p} scale={s}><sphereGeometry args={[1, 12, 10]} /><meshBasicMaterial color={i ? warna : "#ffffff"} transparent opacity={1 - i * 0.12} toneMapped={false} /></mesh>; })}
       {t <= 1 && <pointLight position={head} color={warna} intensity={6} distance={5} />}
     </group>
   );
