@@ -1,0 +1,56 @@
+{
+  "siang": {
+    "assetId": "kloofendal_48d_partly_cloudy_puresky",
+    "name": "Kloofendal 48d Partly Cloudy (Pure Sky)",
+    "license": "CC0 1.0 (Poly Haven)",
+    "repoPath": "hdri/siang.hdr",
+    "size1kBytes": 1435119,
+    "size2kBytes": 5451493,
+    "driveFile2k": "siang_kloofendal_48d_partly_cloudy_puresky_2k.hdr"
+  },
+  "senja": {
+    "assetId": "kiara_1_dawn",
+    "name": "Kiara 1 Dawn",
+    "license": "CC0 1.0 (Poly Haven)",
+    "repoPath": "hdri/senja.hdr",
+    "size1kBytes": 1475077,
+    "size2kBytes": 6149550,
+    "driveFile2k": "senja_kiara_1_dawn_2k.hdr"
+  },
+  "mendung": {
+    "assetId": "overcast_soil_puresky",
+    "name": "Overcast Soil (Pure Sky)",
+    "license": "CC0 1.0 (Poly Haven)",
+    "repoPath": "hdri/mendung.hdr",
+    "size1kBytes": 1195816,
+    "size2kBytes": 4568000,
+    "driveFile2k": "mendung_overcast_soil_puresky_2k.hdr"
+  },
+  "malam": {
+    "assetId": "moonless_golf",
+    "name": "Moonless Golf",
+    "license": "CC0 1.0 (Poly Haven)",
+    "repoPath": "hdri/malam.hdr",
+    "size1kBytes": 1672754,
+    "size2kBytes": 6688317,
+    "driveFile2k": "malam_moonless_golf_2k.hdr"
+  },
+  "interior": {
+    "assetId": "wooden_lounge",
+    "name": "Wooden Lounge",
+    "license": "CC0 1.0 (Poly Haven)",
+    "repoPath": "hdri/interior.hdr",
+    "size1kBytes": 1631135,
+    "size2kBytes": 6418235,
+    "driveFile2k": "interior_wooden_lounge_2k.hdr"
+  },
+  "studio": {
+    "assetId": "studio_small_09",
+    "name": "Studio Small 09",
+    "license": "CC0 1.0 (Poly Haven)",
+    "repoPath": "hdri/studio.hdr",
+    "size1kBytes": 1615248,
+    "size2kBytes": 6312947,
+    "driveFile2k": "studio_studio_small_09_2k.hdr"
+  }
+}

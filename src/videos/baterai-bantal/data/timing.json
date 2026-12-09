@@ -1,0 +1,933 @@
+{
+ "fps": 60,
+ "total": 3169,
+ "provisional": true,
+ "scenes": {
+  "s01_hook": {
+   "from": 0,
+   "to": 353,
+   "t0": 0.0,
+   "t1": 5.88
+  },
+  "s02_xray": {
+   "from": 353,
+   "to": 662,
+   "t0": 5.88,
+   "t1": 11.04
+  },
+  "s03_mabar": {
+   "from": 662,
+   "to": 862,
+   "t0": 11.04,
+   "t1": 14.36
+  },
+  "s04_tahap1": {
+   "from": 862,
+   "to": 1171,
+   "t0": 14.36,
+   "t1": 19.52
+  },
+  "s05_tahap2": {
+   "from": 1171,
+   "to": 1546,
+   "t0": 19.52,
+   "t1": 25.76
+  },
+  "s06_tahap3": {
+   "from": 1546,
+   "to": 1944,
+   "t0": 25.76,
+   "t1": 32.4
+  },
+  "s07_analogi": {
+   "from": 1944,
+   "to": 2345,
+   "t0": 32.4,
+   "t1": 39.08
+  },
+  "s08_bms": {
+   "from": 2345,
+   "to": 2916,
+   "t0": 39.08,
+   "t1": 48.6
+  },
+  "s09_callback": {
+   "from": 2916,
+   "to": 3161,
+   "t0": 48.6,
+   "t1": 52.69
+  }
+ },
+ "lines": [
+  {
+   "scene": "s01_hook",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Pernah tidur sambil cas hape di bawah bantal?",
+   "from": 1,
+   "to": 174,
+   "words": [
+    {
+     "w": "Pernah",
+     "from": 1,
+     "to": 23
+    },
+    {
+     "w": "tidur",
+     "from": 23,
+     "to": 44
+    },
+    {
+     "w": "sambil",
+     "from": 44,
+     "to": 66
+    },
+    {
+     "w": "cas",
+     "from": 66,
+     "to": 88
+    },
+    {
+     "w": "hape",
+     "from": 88,
+     "to": 109
+    },
+    {
+     "w": "di",
+     "from": 109,
+     "to": 131
+    },
+    {
+     "w": "bawah",
+     "from": 131,
+     "to": 152
+    },
+    {
+     "w": "bantal?",
+     "from": 152,
+     "to": 174
+    }
+   ]
+  },
+  {
+   "scene": "s01_hook",
+   "idx": 1,
+   "voice": "dodi",
+   "text": "Hati-hati, hape itu bisa berubah jadi bom api!",
+   "from": 176,
+   "to": 349,
+   "words": [
+    {
+     "w": "Hati-hati,",
+     "from": 176,
+     "to": 198
+    },
+    {
+     "w": "hape",
+     "from": 198,
+     "to": 220
+    },
+    {
+     "w": "itu",
+     "from": 220,
+     "to": 241
+    },
+    {
+     "w": "bisa",
+     "from": 241,
+     "to": 263
+    },
+    {
+     "w": "berubah",
+     "from": 263,
+     "to": 284
+    },
+    {
+     "w": "jadi",
+     "from": 284,
+     "to": 306
+    },
+    {
+     "w": "bom",
+     "from": 306,
+     "to": 328
+    },
+    {
+     "w": "api!",
+     "from": 328,
+     "to": 349
+    }
+   ]
+  },
+  {
+   "scene": "s02_xray",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Di dalam baterai, dua kutub listrik berhadapan rapat.",
+   "from": 354,
+   "to": 527,
+   "words": [
+    {
+     "w": "Di",
+     "from": 354,
+     "to": 376
+    },
+    {
+     "w": "dalam",
+     "from": 376,
+     "to": 397
+    },
+    {
+     "w": "baterai,",
+     "from": 397,
+     "to": 419
+    },
+    {
+     "w": "dua",
+     "from": 419,
+     "to": 440
+    },
+    {
+     "w": "kutub",
+     "from": 440,
+     "to": 462
+    },
+    {
+     "w": "listrik",
+     "from": 462,
+     "to": 484
+    },
+    {
+     "w": "berhadapan",
+     "from": 484,
+     "to": 505
+    },
+    {
+     "w": "rapat.",
+     "from": 505,
+     "to": 527
+    }
+   ]
+  },
+  {
+   "scene": "s02_xray",
+   "idx": 1,
+   "voice": "dodi",
+   "text": "Pemisahnya cuma plastik seperempat tebal rambut.",
+   "from": 529,
+   "to": 659,
+   "words": [
+    {
+     "w": "Pemisahnya",
+     "from": 529,
+     "to": 551
+    },
+    {
+     "w": "cuma",
+     "from": 551,
+     "to": 572
+    },
+    {
+     "w": "plastik",
+     "from": 572,
+     "to": 594
+    },
+    {
+     "w": "seperempat",
+     "from": 594,
+     "to": 616
+    },
+    {
+     "w": "tebal",
+     "from": 616,
+     "to": 637
+    },
+    {
+     "w": "rambut.",
+     "from": 637,
+     "to": 659
+    }
+   ]
+  },
+  {
+   "scene": "s03_mabar",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Tapi banyak yang santai ngecas sambil mabar di kasur.",
+   "from": 664,
+   "to": 858,
+   "words": [
+    {
+     "w": "Tapi",
+     "from": 664,
+     "to": 685
+    },
+    {
+     "w": "banyak",
+     "from": 685,
+     "to": 707
+    },
+    {
+     "w": "yang",
+     "from": 707,
+     "to": 728
+    },
+    {
+     "w": "santai",
+     "from": 728,
+     "to": 750
+    },
+    {
+     "w": "ngecas",
+     "from": 750,
+     "to": 772
+    },
+    {
+     "w": "sambil",
+     "from": 772,
+     "to": 793
+    },
+    {
+     "w": "mabar",
+     "from": 793,
+     "to": 815
+    },
+    {
+     "w": "di",
+     "from": 815,
+     "to": 836
+    },
+    {
+     "w": "kasur.",
+     "from": 836,
+     "to": 858
+    }
+   ]
+  },
+  {
+   "scene": "s04_tahap1",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Tahap pertama, bantal tebal mengurung panas baterai.",
+   "from": 863,
+   "to": 1014,
+   "words": [
+    {
+     "w": "Tahap",
+     "from": 863,
+     "to": 884
+    },
+    {
+     "w": "pertama,",
+     "from": 884,
+     "to": 906
+    },
+    {
+     "w": "bantal",
+     "from": 906,
+     "to": 928
+    },
+    {
+     "w": "tebal",
+     "from": 928,
+     "to": 949
+    },
+    {
+     "w": "mengurung",
+     "from": 949,
+     "to": 971
+    },
+    {
+     "w": "panas",
+     "from": 971,
+     "to": 992
+    },
+    {
+     "w": "baterai.",
+     "from": 992,
+     "to": 1014
+    }
+   ]
+  },
+  {
+   "scene": "s04_tahap1",
+   "idx": 1,
+   "voice": "dodi",
+   "text": "Cairan elektrolitnya terurai menjadi gas mudah terbakar.",
+   "from": 1016,
+   "to": 1168,
+   "words": [
+    {
+     "w": "Cairan",
+     "from": 1016,
+     "to": 1038
+    },
+    {
+     "w": "elektrolitnya",
+     "from": 1038,
+     "to": 1060
+    },
+    {
+     "w": "terurai",
+     "from": 1060,
+     "to": 1081
+    },
+    {
+     "w": "menjadi",
+     "from": 1081,
+     "to": 1103
+    },
+    {
+     "w": "gas",
+     "from": 1103,
+     "to": 1124
+    },
+    {
+     "w": "mudah",
+     "from": 1124,
+     "to": 1146
+    },
+    {
+     "w": "terbakar.",
+     "from": 1146,
+     "to": 1168
+    }
+   ]
+  },
+  {
+   "scene": "s05_tahap2",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Tahap kedua, gas terjebak menggelembungkan baterai hingga layar terangkat.",
+   "from": 1172,
+   "to": 1367,
+   "words": [
+    {
+     "w": "Tahap",
+     "from": 1172,
+     "to": 1194
+    },
+    {
+     "w": "kedua,",
+     "from": 1194,
+     "to": 1216
+    },
+    {
+     "w": "gas",
+     "from": 1216,
+     "to": 1237
+    },
+    {
+     "w": "terjebak",
+     "from": 1237,
+     "to": 1259
+    },
+    {
+     "w": "menggelembungkan",
+     "from": 1259,
+     "to": 1280
+    },
+    {
+     "w": "baterai",
+     "from": 1280,
+     "to": 1302
+    },
+    {
+     "w": "hingga",
+     "from": 1302,
+     "to": 1324
+    },
+    {
+     "w": "layar",
+     "from": 1324,
+     "to": 1345
+    },
+    {
+     "w": "terangkat.",
+     "from": 1345,
+     "to": 1367
+    }
+   ]
+  },
+  {
+   "scene": "s05_tahap2",
+   "idx": 1,
+   "voice": "dodi",
+   "text": "Inilah baterai kembung, kantong gas bertekanan di tanganmu.",
+   "from": 1369,
+   "to": 1542,
+   "words": [
+    {
+     "w": "Inilah",
+     "from": 1369,
+     "to": 1391
+    },
+    {
+     "w": "baterai",
+     "from": 1391,
+     "to": 1412
+    },
+    {
+     "w": "kembung,",
+     "from": 1412,
+     "to": 1434
+    },
+    {
+     "w": "kantong",
+     "from": 1434,
+     "to": 1456
+    },
+    {
+     "w": "gas",
+     "from": 1456,
+     "to": 1477
+    },
+    {
+     "w": "bertekanan",
+     "from": 1477,
+     "to": 1499
+    },
+    {
+     "w": "di",
+     "from": 1499,
+     "to": 1520
+    },
+    {
+     "w": "tanganmu.",
+     "from": 1520,
+     "to": 1542
+    }
+   ]
+  },
+  {
+   "scene": "s06_tahap3",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Tahap ketiga, jarum logam tajam tumbuh menusuk selaput pemisah.",
+   "from": 1547,
+   "to": 1741,
+   "words": [
+    {
+     "w": "Tahap",
+     "from": 1547,
+     "to": 1568
+    },
+    {
+     "w": "ketiga,",
+     "from": 1568,
+     "to": 1590
+    },
+    {
+     "w": "jarum",
+     "from": 1590,
+     "to": 1612
+    },
+    {
+     "w": "logam",
+     "from": 1612,
+     "to": 1633
+    },
+    {
+     "w": "tajam",
+     "from": 1633,
+     "to": 1655
+    },
+    {
+     "w": "tumbuh",
+     "from": 1655,
+     "to": 1676
+    },
+    {
+     "w": "menusuk",
+     "from": 1676,
+     "to": 1698
+    },
+    {
+     "w": "selaput",
+     "from": 1698,
+     "to": 1720
+    },
+    {
+     "w": "pemisah.",
+     "from": 1720,
+     "to": 1741
+    }
+   ]
+  },
+  {
+   "scene": "s06_tahap3",
+   "idx": 1,
+   "voice": "dodi",
+   "text": "Kutub langsung korslet, suhunya meledak ke sembilan ratus derajat!",
+   "from": 1745,
+   "to": 1939,
+   "words": [
+    {
+     "w": "Kutub",
+     "from": 1745,
+     "to": 1766
+    },
+    {
+     "w": "langsung",
+     "from": 1766,
+     "to": 1788
+    },
+    {
+     "w": "korslet,",
+     "from": 1788,
+     "to": 1810
+    },
+    {
+     "w": "suhunya",
+     "from": 1810,
+     "to": 1831
+    },
+    {
+     "w": "meledak",
+     "from": 1831,
+     "to": 1853
+    },
+    {
+     "w": "ke",
+     "from": 1853,
+     "to": 1874
+    },
+    {
+     "w": "sembilan",
+     "from": 1874,
+     "to": 1896
+    },
+    {
+     "w": "ratus",
+     "from": 1896,
+     "to": 1918
+    },
+    {
+     "w": "derajat!",
+     "from": 1918,
+     "to": 1939
+    }
+   ]
+  },
+  {
+   "scene": "s07_analogi",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Mirip bungkus keripik dipanaskan di kompor tanpa lubang.",
+   "from": 1971,
+   "to": 2144,
+   "words": [
+    {
+     "w": "Mirip",
+     "from": 1971,
+     "to": 1993
+    },
+    {
+     "w": "bungkus",
+     "from": 1993,
+     "to": 2014
+    },
+    {
+     "w": "keripik",
+     "from": 2014,
+     "to": 2036
+    },
+    {
+     "w": "dipanaskan",
+     "from": 2036,
+     "to": 2057
+    },
+    {
+     "w": "di",
+     "from": 2057,
+     "to": 2079
+    },
+    {
+     "w": "kompor",
+     "from": 2079,
+     "to": 2101
+    },
+    {
+     "w": "tanpa",
+     "from": 2101,
+     "to": 2122
+    },
+    {
+     "w": "lubang.",
+     "from": 2122,
+     "to": 2144
+    }
+   ]
+  },
+  {
+   "scene": "s07_analogi",
+   "idx": 1,
+   "voice": "dodi",
+   "text": "Bedanya, baterai melepas oksigen sendiri, apinya hidup walau ditutup!",
+   "from": 2147,
+   "to": 2341,
+   "words": [
+    {
+     "w": "Bedanya,",
+     "from": 2147,
+     "to": 2168
+    },
+    {
+     "w": "baterai",
+     "from": 2168,
+     "to": 2190
+    },
+    {
+     "w": "melepas",
+     "from": 2190,
+     "to": 2212
+    },
+    {
+     "w": "oksigen",
+     "from": 2212,
+     "to": 2233
+    },
+    {
+     "w": "sendiri,",
+     "from": 2233,
+     "to": 2255
+    },
+    {
+     "w": "apinya",
+     "from": 2255,
+     "to": 2276
+    },
+    {
+     "w": "hidup",
+     "from": 2276,
+     "to": 2298
+    },
+    {
+     "w": "walau",
+     "from": 2298,
+     "to": 2320
+    },
+    {
+     "w": "ditutup!",
+     "from": 2320,
+     "to": 2341
+    }
+   ]
+  },
+  {
+   "scene": "s08_bms",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Untungnya, baterai modern punya chip pemutus arus otomatis.",
+   "from": 2347,
+   "to": 2519,
+   "words": [
+    {
+     "w": "Untungnya,",
+     "from": 2347,
+     "to": 2368
+    },
+    {
+     "w": "baterai",
+     "from": 2368,
+     "to": 2390
+    },
+    {
+     "w": "modern",
+     "from": 2390,
+     "to": 2411
+    },
+    {
+     "w": "punya",
+     "from": 2411,
+     "to": 2433
+    },
+    {
+     "w": "chip",
+     "from": 2433,
+     "to": 2455
+    },
+    {
+     "w": "pemutus",
+     "from": 2455,
+     "to": 2476
+    },
+    {
+     "w": "arus",
+     "from": 2476,
+     "to": 2498
+    },
+    {
+     "w": "otomatis.",
+     "from": 2498,
+     "to": 2519
+    }
+   ]
+  },
+  {
+   "scene": "s08_bms",
+   "idx": 1,
+   "voice": "dodi",
+   "text": "Saat terlalu panas, pori selaputnya langsung menutup mengunci listrik.",
+   "from": 2522,
+   "to": 2716,
+   "words": [
+    {
+     "w": "Saat",
+     "from": 2522,
+     "to": 2543
+    },
+    {
+     "w": "terlalu",
+     "from": 2543,
+     "to": 2565
+    },
+    {
+     "w": "panas,",
+     "from": 2565,
+     "to": 2587
+    },
+    {
+     "w": "pori",
+     "from": 2587,
+     "to": 2608
+    },
+    {
+     "w": "selaputnya",
+     "from": 2608,
+     "to": 2630
+    },
+    {
+     "w": "langsung",
+     "from": 2630,
+     "to": 2651
+    },
+    {
+     "w": "menutup",
+     "from": 2651,
+     "to": 2673
+    },
+    {
+     "w": "mengunci",
+     "from": 2673,
+     "to": 2695
+    },
+    {
+     "w": "listrik.",
+     "from": 2695,
+     "to": 2716
+    }
+   ]
+  },
+  {
+   "scene": "s08_bms",
+   "idx": 2,
+   "voice": "dodi",
+   "text": "Asalkan dicas di meja terbuka dan diganti bila kembung.",
+   "from": 2719,
+   "to": 2913,
+   "words": [
+    {
+     "w": "Asalkan",
+     "from": 2719,
+     "to": 2740
+    },
+    {
+     "w": "dicas",
+     "from": 2740,
+     "to": 2762
+    },
+    {
+     "w": "di",
+     "from": 2762,
+     "to": 2783
+    },
+    {
+     "w": "meja",
+     "from": 2783,
+     "to": 2805
+    },
+    {
+     "w": "terbuka",
+     "from": 2805,
+     "to": 2827
+    },
+    {
+     "w": "dan",
+     "from": 2827,
+     "to": 2848
+    },
+    {
+     "w": "diganti",
+     "from": 2848,
+     "to": 2870
+    },
+    {
+     "w": "bila",
+     "from": 2870,
+     "to": 2891
+    },
+    {
+     "w": "kembung.",
+     "from": 2891,
+     "to": 2913
+    }
+   ]
+  },
+  {
+   "scene": "s09_callback",
+   "idx": 0,
+   "voice": "dodi",
+   "text": "Jadi jangan tekan baterai gendut pakai jempol, bukan mainan!",
+   "from": 2940,
+   "to": 3134,
+   "words": [
+    {
+     "w": "Jadi",
+     "from": 2940,
+     "to": 2962
+    },
+    {
+     "w": "jangan",
+     "from": 2962,
+     "to": 2983
+    },
+    {
+     "w": "tekan",
+     "from": 2983,
+     "to": 3005
+    },
+    {
+     "w": "baterai",
+     "from": 3005,
+     "to": 3026
+    },
+    {
+     "w": "gendut",
+     "from": 3026,
+     "to": 3048
+    },
+    {
+     "w": "pakai",
+     "from": 3048,
+     "to": 3070
+    },
+    {
+     "w": "jempol,",
+     "from": 3070,
+     "to": 3091
+    },
+    {
+     "w": "bukan",
+     "from": 3091,
+     "to": 3113
+    },
+    {
+     "w": "mainan!",
+     "from": 3113,
+     "to": 3134
+    }
+   ]
+  }
+ ]
+}
