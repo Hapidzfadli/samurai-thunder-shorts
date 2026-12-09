@@ -62,11 +62,11 @@ const BANK: [number, number, number, number][] = Array.from({ length: 46 }, (_, 
   const a = rnd(i + 3) * Math.PI * 2, d = 110 + rnd(i + 21) * 120;
   return [Math.cos(a) * d, 22 + rnd(i + 41) * 40, Math.sin(a) * d - 40, 9 + rnd(i + 57) * 13];
 });
-export const Awan: React.FC<{ cx: number; dark: number; f: number }> = ({ cx, dark, f }) => {
+export const Awan: React.FC<{ cx: number; cz?: number; dark: number; f: number }> = ({ cx, cz = 0, dark, f }) => {
   const c = useMemo(() => col("#fff6e6", "#4d5566", dark), [dark]);
   const shade = useMemo(() => col("#f3c9a0", "#3a4254", dark), [dark]);
   return (
-    <group position={[cx, 0, 0]}>
+    <group position={[cx, 0, cz]}>
       {BANK.map(([x, y, z, r], i) => (
         <group key={`b${i}`} position={[x + f * 0.012 * (1 + (i % 3)), y, z]}>
           <mesh scale={[r * 1.5, r * 0.5, r * 0.9]}>
@@ -110,67 +110,78 @@ export const AwanMungil: React.FC<{ at: Vec3; size?: number; f: number; rain: nu
 
 /* ---------------------------------------------------------------- tanah: rumput + gang tanah, makin gelap saat basah */
 export const Tanah: React.FC<{ wet: number }> = ({ wet }) => {
-  const grass = useMemo(() => canvasTex(512, 512, (c) => { c.fillStyle = "#a3b65c"; c.fillRect(0, 0, 512, 512); blotch(c, 220, ["#8fa84c", "#b5c46a", "#97ad52", "#c2cc78"], 8, 40, 3, 0.4); }, [70, 24]), []);
-  const dirt = useMemo(() => canvasTex(512, 256, (c) => { c.fillStyle = "#cdaa78"; c.fillRect(0, 0, 512, 256); blotch(c, 160, ["#bd9866", "#dcbb8c", "#b08a5a"], 6, 28, 5, 0.4); blotch(c, 140, ["#8c7a5a", "#e2c79c"], 2, 6, 7, 0.6); }, [60, 1]), []);
+  const grass = useMemo(() => canvasTex(512, 512, (c) => { c.fillStyle = "#a3b65c"; c.fillRect(0, 0, 512, 512); blotch(c, 220, ["#8fa84c", "#b5c46a", "#97ad52", "#c2cc78"], 8, 40, 3, 0.4); }, [90, 90]), []);
+  const dirt = useMemo(() => canvasTex(512, 512, (c) => { c.fillStyle = "#cdaa78"; c.fillRect(0, 0, 512, 512); blotch(c, 160, ["#bd9866", "#dcbb8c", "#b08a5a"], 6, 28, 5, 0.4); blotch(c, 140, ["#8c7a5a", "#e2c79c"], 2, 6, 7, 0.6); }, [5, 30]), []);
   const tint = col("#ffffff", "#8c96a0", wet * 0.85);
   return (
     <group>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[60, 0, -34]} receiveShadow>
-        <planeGeometry args={[420, 160]} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -80]} receiveShadow>
+        <planeGeometry args={[420, 340]} />
         <meshStandardMaterial map={grass} color={tint} roughness={0.95 - wet * 0.3} />
       </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[60, 0.015, 0.6]} receiveShadow>
-        <planeGeometry args={[420, 7.4]} />
+      {/* halaman/gang tanah memanjang ke belakang (arah -Z) */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.015, -26]} receiveShadow>
+        <planeGeometry args={[17, 96]} />
+        <meshStandardMaterial map={dirt} color={tint} roughness={0.92 - wet * 0.45} />
+      </mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.016, -58]} receiveShadow>
+        <planeGeometry args={[34, 12]} />
         <meshStandardMaterial map={dirt} color={tint} roughness={0.92 - wet * 0.45} />
       </mesh>
     </group>
   );
 };
 
-/* ---------------------------------------------------------------- sawah: retak kering ↔ hijau basah berair */
-export const Sawah: React.FC<{ x0: number; x1: number; z0: number; z1: number; wet: number; seed?: number }> = ({ x0, x1, z0, z1, wet, seed = 1 }) => {
-  const w = x1 - x0, d = z1 - z0, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
+/* ---------------------------------------------------------------- sawah berpetak: pematang + petak retak kering ↔ hijau berair (basah bertahap per petak) */
+export const Sawah: React.FC<{ cx: number; cz: number; w: number; d: number; nx: number; nz: number; wet: number; seed?: number }> = ({ cx, cz, w, d, nx, nz, wet, seed = 1 }) => {
+  const pw = w / nx, pd = d / nz;
   const dry = useMemo(() => canvasTex(512, 512, (c) => {
     c.fillStyle = "#b98f5b"; c.fillRect(0, 0, 512, 512);
     blotch(c, 120, ["#a67d4c", "#cba274", "#9a7244"], 10, 40, seed, 0.35);
-    c.strokeStyle = "#6c4a2a"; c.lineWidth = 3;
-    for (let i = 0; i < 46; i++) { let x = rnd(i + seed) * 512, y = rnd(i * 3 + seed) * 512; c.beginPath(); c.moveTo(x, y); for (let k = 0; k < 5; k++) { x += (rnd(i * 7 + k) - 0.5) * 70; y += (rnd(i * 5 + k) - 0.5) * 70; c.lineTo(x, y); } c.stroke(); }
-  }, [w / 8, d / 8]), [w, d, seed]);
-  const grn = useMemo(() => canvasTex(256, 256, (c) => { c.fillStyle = "#4f8a3a"; c.fillRect(0, 0, 256, 256); blotch(c, 120, ["#5f9a46", "#437a32", "#78ad52"], 4, 22, seed + 3, 0.4); }, [w / 8, d / 8]), [w, d, seed]);
-  const n = Math.floor((w * d) / 0.85);
+    c.strokeStyle = "#5c3d20"; c.lineWidth = 4;
+    for (let i = 0; i < 60; i++) { let x = rnd(i + seed) * 512, y = rnd(i * 3 + seed) * 512; c.beginPath(); c.moveTo(x, y); for (let k = 0; k < 6; k++) { x += (rnd(i * 7 + k) - 0.5) * 80; y += (rnd(i * 5 + k) - 0.5) * 80; c.lineTo(x, y); } c.stroke(); }
+  }, [pw / 7, pd / 7]), [pw, pd, seed]);
+  const grn = useMemo(() => canvasTex(256, 256, (c) => { c.fillStyle = "#4f8a3a"; c.fillRect(0, 0, 256, 256); blotch(c, 120, ["#5f9a46", "#437a32", "#78ad52"], 4, 22, seed + 3, 0.4); }, [pw / 7, pd / 7]), [pw, pd, seed]);
+  const bund = useMemo(() => canvasTex(256, 64, (c) => { c.fillStyle = "#8f7a45"; c.fillRect(0, 0, 256, 64); blotch(c, 60, ["#7d9a3c", "#a89252", "#6c8a34"], 3, 12, seed + 7, 0.5); }, [8, 1]), [seed]);
+  const wetP = (i: number, j: number) => clamp01(wet * 1.7 - ((i * 0.31 + j * 0.47) % 0.7));
+  const petak = Array.from({ length: nx * nz }, (_, k) => ({ i: k % nx, j: Math.floor(k / nx) }));
+  const dens = 0.55, perP = Math.floor(pw * pd * dens);
+  const n = perP * nx * nz;
   const ref = useRef<THREE.InstancedMesh>(null);
+  const x0 = cx - w / 2, z0 = cz - d / 2;
   useLayoutEffect(() => {
     const m = ref.current;
     if (!m) return;
     const o = new THREE.Object3D(), c = new THREE.Color();
-    for (let i = 0; i < n; i++) {
-      const gx = i % Math.floor(w / 0.9), gz = Math.floor(i / Math.floor(w / 0.9));
-      const h = lerp(0.14, 0.62, wet) * (0.8 + rnd(i + seed) * 0.4);
-      o.position.set(x0 + 0.5 + gx * 0.9 + (rnd(i * 3) - 0.5) * 0.25, h / 2, z0 + 0.5 + gz * 0.85 + (rnd(i * 5) - 0.5) * 0.2);
+    for (let k = 0; k < n; k++) {
+      const pk = Math.floor(k / perP), i = pk % nx, j = Math.floor(pk / nx), wp = wetP(i, j);
+      const h = lerp(0.1, 0.62, wp) * (0.8 + rnd(k + seed) * 0.4);
+      o.position.set(x0 + i * pw + 0.5 + rnd(k * 3) * (pw - 1), h / 2 + 0.05, z0 + j * pd + 0.5 + rnd(k * 5) * (pd - 1));
       o.scale.set(1, h / 0.5, 1);
-      o.rotation.set(0, rnd(i * 11) * 6, 0);
+      o.rotation.set(0, rnd(k * 11) * 6, 0);
       o.updateMatrix();
-      m.setMatrixAt(i, o.matrix);
-      c.set(col("#b09a52", "#6fa83c", wet * 1.1)).offsetHSL(0, 0, (rnd(i * 13) - 0.5) * 0.08);
-      m.setColorAt(i, c);
+      m.setMatrixAt(k, o.matrix);
+      c.set(col("#b09a52", "#6fa83c", wp * 1.1)).offsetHSL(0, 0, (rnd(k * 13) - 0.5) * 0.08);
+      m.setColorAt(k, c);
     }
     m.instanceMatrix.needsUpdate = true;
     if (m.instanceColor) m.instanceColor.needsUpdate = true;
-  }, [wet, n, w, x0, z0, seed]);
+  }, [wet, n, perP, nx, pw, pd, x0, z0, seed]);
   return (
     <group>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[cx, 0.03, cz]} receiveShadow>
-        <planeGeometry args={[w, d]} />
-        <meshStandardMaterial map={dry} roughness={0.95} />
-      </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[cx, 0.04, cz]} receiveShadow>
-        <planeGeometry args={[w, d]} />
-        <meshStandardMaterial map={grn} transparent opacity={smooth(wet * 1.4) * 0.9} roughness={0.5} />
-      </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[cx, 0.07, cz]}>
-        <planeGeometry args={[w, d]} />
-        <meshStandardMaterial color="#8fbad0" transparent opacity={smooth((wet - 0.3) / 0.7) * 0.45} roughness={0.08} metalness={0.2} />
-      </mesh>
+      {petak.map(({ i, j }) => {
+        const wp = wetP(i, j), px = x0 + (i + 0.5) * pw, pz = z0 + (j + 0.5) * pd;
+        return (
+          <group key={`${i}-${j}`} position={[px, 0, pz]}>
+            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.03, 0]} receiveShadow><planeGeometry args={[pw - 0.5, pd - 0.5]} /><meshStandardMaterial map={dry} roughness={0.95} /></mesh>
+            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.04, 0]}><planeGeometry args={[pw - 0.5, pd - 0.5]} /><meshStandardMaterial map={grn} transparent opacity={smooth(wp * 1.4) * 0.9} roughness={0.5} /></mesh>
+            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.09, 0]}><planeGeometry args={[pw - 0.5, pd - 0.5]} /><meshStandardMaterial color="#8fbad0" transparent opacity={smooth((wp - 0.3) / 0.7) * 0.5} roughness={0.08} metalness={0.2} /></mesh>
+          </group>
+        );
+      })}
+      {/* pematang (galengan) pemisah petak */}
+      {Array.from({ length: nx + 1 }, (_, i) => <mesh key={`bx${i}`} position={[x0 + i * pw, 0.13, cz]} castShadow receiveShadow><boxGeometry args={[0.5, 0.28, d + 0.5]} /><meshStandardMaterial map={bund} roughness={0.95} /></mesh>)}
+      {Array.from({ length: nz + 1 }, (_, j) => <mesh key={`bz${j}`} position={[cx, 0.13, z0 + j * pd]} castShadow receiveShadow><boxGeometry args={[w + 0.5, 0.28, 0.5]} /><meshStandardMaterial map={bund} roughness={0.95} /></mesh>)}
       <instancedMesh ref={ref} args={[undefined, undefined, n]} castShadow>
         <coneGeometry args={[0.09, 0.5, 5]} />
         <meshStandardMaterial roughness={0.9} />
@@ -201,11 +212,12 @@ export const Busa: React.FC<{ at: Vec3; size: [number, number, number]; amount: 
 };
 
 /* ---------------------------------------------------------------- motor bebek bergaya kartun (±1,9 m) */
-export const Motor: React.FC<{ position: Vec3; rotY?: number; color?: string; foam?: number; shine?: number; f: number; scale?: number; seed?: number }> = ({ position, rotY = 0, color = "#d6492f", foam = 0, shine = 0, f, scale = 1, seed = 1 }) => {
+export const Motor: React.FC<{ position: Vec3; rotY?: number; color?: string; foam?: number; shine?: number; f: number; scale?: number; seed?: number; spin?: number }> = ({ position, rotY = 0, color = "#d6492f", foam = 0, shine = 0, f, scale = 1, seed = 1, spin = 0 }) => {
   const body = useMemo(() => col(color, "#ffffff", shine * 0.08), [color, shine]);
   const Wheel: React.FC<{ x: number }> = ({ x }) => (
-    <group position={[x, 0.3, 0]}>
+    <group position={[x, 0.3, 0]} rotation={[0, 0, -spin]}>
       <mesh castShadow><torusGeometry args={[0.28, 0.075, 10, 24]} /><meshStandardMaterial color="#22201f" roughness={0.9} /></mesh>
+      <mesh><boxGeometry args={[0.5, 0.035, 0.05]} /><meshStandardMaterial color="#c8ccd2" metalness={0.6} roughness={0.3} /></mesh>
       <mesh rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.08, 0.08, 0.14, 12]} /><meshStandardMaterial color="#c8ccd2" metalness={0.6} roughness={0.3} /></mesh>
     </group>
   );
@@ -239,7 +251,7 @@ export const Jemuran: React.FC<{ position: Vec3; rotY?: number; f: number; wet: 
       const k = clamp01(shown - i);
       if (k <= 0) return null;
       return (
-        <group key={i} position={[-1.3 + i * 0.37, 1.72, 0.04]} rotation={[0, 0, Math.sin(f * 0.09 + i * 1.7 + seed) * (0.05 + wet * 0.07)]} scale={[k, k, k]}>
+        <group key={i} position={[-1.3 + i * 0.37, 1.72 + (1 - k) * (1 - k) * 0.9, 0.04]} rotation={[0, 0, Math.sin(f * 0.09 + i * 1.7 + seed) * (0.05 + wet * 0.07)]} scale={[k, k, k]}>
           <mesh position={[0, -0.24, 0]} castShadow>
             <boxGeometry args={[0.3, 0.46, 0.02]} />
             <meshStandardMaterial color={col(c, "#4a5870", wet * 0.55)} roughness={0.9} />

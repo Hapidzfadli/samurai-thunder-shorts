@@ -1,8 +1,8 @@
 /* ================================================================== */
 /* "PAWANG HUJAN MOTOR" — komedi eskalasi 71 dtk @30 fps.              */
-/* Satu dunia kampung memanjang di sumbu X; kamera terbang menyusuri:  */
-/* halaman kamu → gang RT → sawah → tenda hajatan → halaman pasir →    */
-/* kembali ke sawah (BMKG & pawang). Tokoh: gaya Hacker Gagal.         */
+/* Satu dunia kampung memanjang ke arah -Z (maju/mundur): halaman →     */
+/* lapangan parkir motor 5×4 → sawah berpetak di belakang rumah →      */
+/* tenda hajatan → halaman pasir → pos akhir (BMKG & pawang).          */
 /* Suara: ElevenLabs (linimasa kata di data/timing.json).              */
 /* ================================================================== */
 import React, { useMemo } from "react";
@@ -21,7 +21,7 @@ import { bodyAt, type Stance } from "../../characters/bodyLife";
 import { Glb, SUN_DIR, skyMat, useSkyEnv, smooth, clamp01, lerp, rnd, SubtitlePop, buildSubs, type Timing } from "../uji-acuan/kit";
 import TIMING from "./data/timing.json";
 import { KAMU, IBU, PETANI, BMKG, PAWANG, MEMPELAI_PRIA, MEMPELAI_WANITA, WARGA } from "./cast";
-import { Hujan, LangitBiru, Awan, AwanMungil, Tanah, Sawah, Motor, Jemuran, Papan, Tenda, Pelangi, AsapDupa, Ember, Detergen, Busa, KIT } from "./dunia";
+import { Hujan, LangitBiru, Awan, AwanMungil, Tanah, Sawah, Motor, Jemuran, Papan, Tenda, Pelangi, AsapDupa, Ember, Detergen, KIT } from "./dunia";
 
 export const PH_FRAMES: number = TIMING.total;
 const FPS = 30;
@@ -61,68 +61,110 @@ const rainAt = (f: number) => clamp01(spline(RAIN, f)[0]);
 const wetAt = (f: number) => clamp01(spline(WET, f)[0]);
 const FLOOD = (f: number) => smooth((f - ls(12)) / 70) * (1 - smooth((f - ls(13) + 20) / 25));
 
-/* ---------------------------------------------------------------- kamera: [frame, pos xyz, look xyz, fov, roll] */
+/* ---------------------------------------------------------------- kamera: [frame, pos xyz, look xyz, fov, roll] — maju/mundur sepanjang -Z, naik/turun, orbit */
 const CAM: number[][] = [
-  [0, 3.9, 1.7, 7.2, 3.0, 1.3, 0, 42, -6],
-  [90, 5.4, 1.6, 7.2, 3.4, 1.2, 0, 42, 2],
-  [ls(1), 7.6, 1.5, 7.2, 5.2, 0.9, -0.3, 42, 7],
-  [160, 6.2, 1.5, 7.2, 4.6, 1.0, -0.3, 42, 2],
-  [ls(2), 3.8, 2.0, 7.2, 4.2, 1.2, -0.5, 42, 0],
-  [250, 4.2, 2.2, 7.2, 4.2, 1.5, -0.5, 42, 0],
-  [ls(3), 3.4, 5.0, 8.5, 4.2, 3.2, -1, 42, -9],
-  [330, 4.6, 3.4, 7.2, 5.0, 2.2, -0.4, 42, -3],
-  [ls(4), 5.4, 2.0, 7.2, 5.2, 1.3, -0.3, 42, 2],
-  [ls(5) - 6, 5.6, 1.9, 7.2, 5.4, 1.2, -0.3, 42, 0],
-  [ls(5) + 20, 11.0, 2.5, 7.2, 10.6, 1.0, -0.4, 42, 8],
-  [ls(6) - 4, 12.5, 2.2, 7.2, 12.0, 1.0, -0.4, 42, 4],
-  [ls(6) + 24, 18.2, 1.6, 7.2, 17.4, 1.4, 0.2, 42, -5],
-  [ls(7), 24.4, 2.9, 7.2, 28.0, 0.6, -6.0, 42, 4],
-  [ls(7) + 50, 29.0, 2.6, 7.2, 33.0, 0.3, -7.0, 42, -3],
-  [ls(8), 21.0, 1.9, 7.2, 22.0, 1.0, 0, 42, -5],
-  [ls(9) - 20, 23.0, 2.0, 7.2, 25.0, 1.0, 0, 42, 4],
-  [ls(9) + 30, 25.5, 6.6, 8.5, 28.0, 0.8, -2.0, 42, 9],
-  [ls(10), 34.0, 2.4, 7.2, 38.0, 0.4, -8.0, 42, -6],
-  [ls(10) + 60, 38.0, 3.0, 7.2, 42.0, 0.2, -8.0, 42, 4],
-  [ls(11) - 8, 51.0, 2.6, 7.2, 56.0, 1.2, -1.0, 42, -6],
-  [ls(11) + 40, 56.0, 2.4, 7.2, 60.0, 1.3, -1.2, 42, 4],
-  [ls(12), 59.0, 2.1, 7.2, 62.0, 1.2, -1.2, 42, 0],
-  [ls(12) + 60, 60.8, 2.1, 7.2, 62.2, 1.1, -1.2, 42, 0],
-  [ls(13) - 4, 66.0, 1.9, 7.2, 68.5, 1.1, -0.6, 42, 8],
-  [ls(13) + 12, 72.0, 1.8, 7.2, 74.0, 0.95, -0.3, 42, 4],
-  [ls(14), 76.0, 1.4, 7.2, 74.2, 0.85, -0.3, 42, 0],
-  [ls(14) + 50, 76.4, 1.5, 7.2, 74.4, 0.9, -0.3, 42, 0],
-  [ls(15) - 4, 40.0, 3.2, 7.2, 36.5, 0.6, -6.0, 42, 8],
-  [ls(15) + 30, 37.8, 1.9, 7.2, 36.2, 1.3, 0.0, 42, -3],
-  [ls(16), 40.2, 1.9, 7.2, 40.4, 1.3, 0, 42, 4],
-  [ls(16) + 60, 41.4, 1.7, 7.2, 40.8, 1.3, 0, 42, 0],
-  [ls(17), 43.4, 1.7, 7.2, 43.2, 1.4, 0, 42, -4],
-  [ls(18), 42.4, 1.55, 7.2, 43.0, 1.4, 0, 42, 0],
-  [ls(19), 42.0, 2.1, 7.2, 42.0, 1.3, 0, 42, 4],
-  [ls(20), 46.4, 1.5, 7.2, 45.0, 1.3, 0, 42, -5],
-  [ls(21), 45.4, 1.5, 7.2, 44.8, 1.35, 0, 42, 0],
-  [ls(22), 44.2, 1.15, 7.2, 43.8, 0.8, 0, 42, 0],
-  [ls(23), 44.0, 3.8, 8.5, 43.6, 1.3, 0, 42, -3],
-  [ls(24), 44.0, 2.2, 7.2, 43.8, 1.5, 0, 42, 0],
-  [PH_FRAMES, 44.0, 2.2, 7.2, 43.8, 1.5, 0, 42, 0],
+  [0, -3.5, 1.7, 6.5, 0.9, 1.2, -1.4, 44, -5],
+  [90, -1.0, 1.9, 6.0, 1.6, 1.1, -1.6, 44, 2],
+  [ls(1), -5.2, 2.0, 3.8, -2.2, 0.9, -1.6, 44, 6],
+  [170, -4.6, 2.2, 4.2, -2.2, 0.9, -1.6, 44, 3],
+  [ls(2), 0.5, 2.6, 9.0, 0.6, 1.1, -1.5, 46, 0],
+  [250, 0.8, 2.8, 9.2, 0.6, 1.2, -1.5, 46, 0],
+  [ls(3), 1.0, 5.8, 10.0, 0.5, 3.0, -2.5, 46, -8],
+  [330, 3.5, 3.4, 8.0, 0.5, 2.2, -2.0, 44, -3],
+  [ls(4), 2.5, 2.2, 5.5, -2.4, 0.9, -2.0, 44, 2],
+  [414, 3.5, 2.4, 2.0, 0, 0.9, -14, 46, 0],
+  [ls(5), 6.0, 3.0, -6.0, 0, 1.0, -24, 46, 5],
+  [480, 8.0, 3.4, -9.0, 0, 1.0, -24, 46, 2],
+  [ls(6), 6.5, 2.6, -5.5, -3, 1.2, -10, 44, -4],
+  [560, 5.5, 2.6, -5.0, -3, 1.2, -10, 44, 0],
+  [ls(7), 3.0, 5.5, -25, 0, 0.5, -70, 48, 5],
+  [625, -4.0, 6.0, -46, 5, 0.3, -82, 48, -4],
+  [ls(8), -3.0, 7.0, -50, 3, 0.2, -84, 48, -4],
+  [672, 8.0, 5.0, -8, 0, 0.8, -22, 46, 6],
+  [700, 9.0, 3.4, -6.5, 0, 0.9, -21, 46, 3],
+  [ls(9), 10.0, 6.0, -4.0, 0, 1.0, -23, 48, 8],
+  [780, -9.5, 4.5, -5.0, 0, 1.0, -23, 48, -6],
+  [ls(10), -4.0, 7.0, -32, 0, 0, -82, 48, 0],
+  [850, 4.0, 6.2, -48, -4, 0, -88, 48, 5],
+  [880, 0, 9.5, -44, 0, 0, -86, 50, 0],
+  [ls(11), 6.0, 3.4, -48, 14, 1.2, -62, 46, -5],
+  [935, 10.5, 3.0, -52, 15, 1.3, -63, 46, 3],
+  [ls(12), 20.0, 3.0, -54, 15, 1.1, -63, 46, 5],
+  [1040, 12.5, 2.6, -52, 15, 1.0, -63, 44, -2],
+  [ls(13) - 8, 6.0, 5.0, -30, 0, 1.0, -12, 46, 6],
+  [ls(13) + 10, 1.4, 2.2, 1.0, -3.2, 0.9, -6, 44, 0],
+  [ls(14), 1.8, 1.9, 0.0, -3.2, 0.9, -6, 44, 0],
+  [1214, 1.4, 2.0, 0.6, -3.2, 0.95, -6, 44, 0],
+  [ls(15) - 6, 4.0, 6.0, -38, -3, 0.3, -84, 48, 8],
+  [ls(15) + 30, 0, 6.5, -44, 0, 0.3, -86, 48, -3],
+  [ls(16), 5.0, 2.4, -44, 0.6, 1.2, -54.5, 44, 4],
+  [1410, -4.0, 2.6, -45, 1.0, 1.2, -55, 44, -4],
+  [ls(17), -3.5, 2.4, -44, 2.0, 1.3, -55, 44, -3],
+  [ls(19), 6.0, 3.2, -44.5, 1.5, 1.3, -55, 46, 4],
+  [ls(20), 1.0, 2.4, -44, 3.0, 1.3, -55, 44, -3],
+  [ls(22), -1.0, 2.0, -44.5, 3.0, 0.9, -54.5, 44, 0],
+  [ls(23), 0.0, 6.0, -34, 1.5, 1.5, -55, 46, -3],
+  [ls(24), 0.5, 3.2, -38, 1.8, 1.5, -55, 46, 0],
+  [PH_FRAMES, 0.5, 3.2, -38.5, 1.8, 1.5, -55, 46, 0],
 ];
 const camAt = (f: number): Cam => {
   const [px, py, pz, lx, ly, lz, fov, roll] = spline(CAM, f);
   return { pos: [px, py, pz], look: [lx, ly, lz], fov, roll };
 };
 
-/* ---------------------------------------------------------------- penjadwalan tokoh: [frame, x, z] (lompat jauh saat kamera sedang terbang) */
-const KAMU_KEYS: number[][] = [[0, 2.5, 0.9], [380, 2.5, 0.9], [420, 9.6, 0.9], [500, 9.6, 0.9], [ls(6) - 40, 9.6, 0.9], [ls(6), 16.0, 1.0], [ls(7) - 10, 16.0, 1.0], [ls(7), 22.0, 1.0], [ls(8), 22.0, 1.0], [ls(10) - 20, 36.0, 1.0], [ls(11) - 60, 36.0, 1.0], [ls(11) - 40, 57.0, 1.2], [ls(13) - 12, 57.0, 1.2], [ls(13) - 8, 72.5, 1.0], [ls(15) - 14, 72.5, 1.0], [ls(15) - 10, 36.5, 1.0], [ls(16), 39.4, 1.0], [PH_FRAMES, 41.4, 1.0]];
+/* ---------------------------------------------------------------- tata letak: lapangan parkir 5 kolom × 4 baris, datang satu per satu */
+const SLOTX = [-4, -2, 0, 2, 4], ROWZ = [-27, -24, -21, -18], COLORDER = [2, 1, 3, 0, 4];
+const SPAWN_Z = 8, SPEED = 12; // m/dtk
+const MCOL = ["#d6492f", "#2f7fd6", "#2f9a5a", "#e0a020", "#8a4ac0"];
+const slotOf = (k: number) => ({ x: SLOTX[COLORDER[k % 5]], z: ROWZ[Math.floor(k / 5)] });
+const arriveAt = (k: number) => (k === 0 ? ls(4) + 60 : k < 5 ? ls(5) + 10 + (k - 1) * 20 : ls(8) + 30 + (k - 5) * 10);
+const YARD_MOTOR: Vec3 = [-2.6, 0, -1.8];
+const JEMUR_A: Vec3 = [3.4, 0, -2.2];
+/** posisi/arah/putaran roda motor ke-k pada frame f (null = belum muncul) */
+const motorAt = (k: number, f: number) => {
+  const { x, z } = slotOf(k), TA = arriveAt(k);
+  if (k === 0) {
+    const t0 = TA - 80, u = clamp01((f - t0) / 80);
+    if (f < t0) return { pos: YARD_MOTOR, rotY: 0, spin: 0 };
+    const s = 0.5 * u + 0.5 * (1 - (1 - u) * (1 - u)), turn = smooth(u / 0.25);
+    return { pos: [lerp(YARD_MOTOR[0], x, smooth(u * 1.1)), 0, lerp(YARD_MOTOR[2], z, s)] as Vec3, rotY: lerp(0, Math.PI / 2, turn), spin: s * 26 };
+  }
+  const D = ((SPAWN_Z - z) / SPEED) * FPS, t0 = TA - D;
+  if (f < t0) return null;
+  const u = clamp01((f - t0) / D), s = 0.5 * u + 0.5 * (1 - (1 - u) * (1 - u));
+  return { pos: [x, 0, lerp(SPAWN_Z, z, s)] as Vec3, rotY: Math.PI / 2, spin: s * (SPAWN_Z - z) / 0.36 };
+};
+const foamOf = (k: number, f: number) => {
+  const gone = 1 - smooth((f - ls(13)) / 30);
+  const st = k === 0 ? ls(1) + 10 : arriveAt(k) + 8;
+  const dur = k === 0 ? 90 : 36;
+  return smooth((f - st) / dur) * gone;
+};
+/** jemuran RT: 10 di kiri + 10 di kanan lapangan, baju muncul satu per satu */
+const JEM = Array.from({ length: 20 }, (_, m) => ({ x: m < 10 ? -8.4 : 8.4, z: -10 - (m % 10) * 3.4, rotY: m < 10 ? Math.PI / 2 : -Math.PI / 2, t0: ls(9) + 10 + m * 3 }));
+
+/* ---------------------------------------------------------------- penjadwalan tokoh: [frame, x, z]; hop dekat = geser, hop jauh = lompat */
+const KAMU_KEYS: number[][] = [
+  [ls(1) - 6, 3.9, -1.1], [ls(1) + 20, -1.5, -0.8], [ls(4) + 5, -1.5, -0.8], [ls(4) + 60, 0.4, -15.6],
+  [ls(6) - 20, 0.4, -15.6], [ls(6) + 10, -0.4, -10.8], [ls(8) + 30, -0.4, -10.8], [ls(8) + 70, 0.4, -15.6],
+  [ls(9), 0.4, -15.6], [ls(9) + 50, -1.0, -20.0], [ls(10) - 20, 1.4, -14.8], [ls(11) - 14, 1.4, -14.8],
+  [ls(11) - 12, 13.0, -60.0], [ls(13) - 14, 13.0, -60.0], [ls(13) - 12, -1.2, -5.2], [ls(15) - 14, -1.2, -5.2],
+  [ls(15) - 12, -0.6, -54.4], [PH_FRAMES, -0.6, -54.4],
+];
 const STEP_JUMP = (keys: number[][], f: number) => {
-  // posisi bertahap: geser mulus untuk hop kecil (<12 m), lompat bila lebih jauh
   let i = 0;
   while (i + 1 < keys.length && f >= keys[i + 1][0]) i++;
   const a = keys[i], b = keys[Math.min(i + 1, keys.length - 1)];
-  const far = Math.abs(b[1] - a[1]) > 12;
+  const far = Math.hypot(b[1] - a[1], b[2] - a[2]) > 18;
   const k = far ? (f >= b[0] ? 1 : 0) : smooth((f - a[0]) / Math.max(1, b[0] - a[0]));
   return [lerp(a[1], b[1], k), lerp(a[2], b[2], k), k > 0 && k < 1 ? 1 : 0];
 };
+const slide = (f: number, a: number, b: number, p0: [number, number], p1: [number, number]): [number, number] => {
+  const k = smooth((f - a) / Math.max(1, b - a));
+  return [lerp(p0[0], p1[0], k), lerp(p0[1], p1[1], k)];
+};
 
-/* ---------------------------------------------------------------- hajatan & papan gag */
+/* ---------------------------------------------------------------- papan gag */
 const drawGang = (c: CanvasRenderingContext2D, W: number, H: number) => {
   c.fillStyle = "#f5ecd0"; c.fillRect(0, 0, W, H);
   c.strokeStyle = "#3a6ea5"; c.lineWidth = 16; c.strokeRect(10, 10, W - 20, H - 20);
@@ -147,12 +189,13 @@ const drawPawang = (c: CanvasRenderingContext2D, W: number, H: number) => {
   c.fillStyle = "#ffffff"; c.font = "800 70px PoppinsXB, Arial Black, sans-serif"; c.fillText("SEJAK 1987 · GARANSI CERAH", W / 2, H * 0.74);
 };
 
-/* ---------------------------------------------------------------- rumah & properti latar */
-const HOUSES = [
-  ["rumah_a", -6, -22.0], ["rumah_b", 1.5, -23.0], ["rumah_c", 9.5, -22.0], ["rumah_a", 17, -22.5],
-  ["rumah_b", 55, -22.5], ["rumah_c", 66, -22.0], ["rumah_a", 76, -21.5], ["rumah_b", 84, -22.0],
-] as const;
-const POLES = [-4, 8, 20, 32, 44, 56, 68, 80];
+/* ---------------------------------------------------------------- rumah (lorong kiri/kanan sepanjang -Z) & tiang */
+const HOUSE_Z = [-2, -13, -24, -35, -46];
+const HOUSES = HOUSE_Z.flatMap((z, i) => [
+  { n: ["rumah_a", "rumah_b", "rumah_c"][i % 3], x: -14, z, r: Math.PI / 2 },
+  { n: ["rumah_c", "rumah_a", "rumah_b"][i % 3], x: 14, z: z - 3, r: -Math.PI / 2 },
+]);
+const POLES = [6, -8, -22, -36, -50].flatMap((z) => [{ x: -7.4, z }, { x: 7.4, z: z - 4 }]);
 
 /* ---------------------------------------------------------------- adegan 3D */
 const Adegan: React.FC<{ f: number }> = ({ f }) => {
@@ -162,31 +205,35 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
   const sky = useMemo(() => skyMat(4.0), []);
   const grey = useMemo(() => new THREE.Color("#7f8a99"), []);
   const fogCol = useMemo(() => new THREE.Color("#f0c999").lerp(grey, dark * 0.85), [dark, grey]);
-  const [kx, kz, kmove] = STEP_JUMP(KAMU_KEYS, f);
-  const blinkSeed = 3;
   const sunI = 4.0 * (1 - 0.72 * dark);
-  const near = (x: number, r = 26) => Math.abs(x - cam.pos[0]) < r;
+  const near = (x: number, z: number, r = 40) => Math.hypot(x - cam.pos[0], z - cam.pos[2]) < r;
+  const tenda = FLOOD(f);
 
-  /* ---- kamu ---- */
+  /* ---- kamu: menjemur baju satu per satu → menggosok motor → dst ---- */
+  const hangIdx = clamp01((f - 8) / 88) * 8;
+  let [kx, kz, kmove] = f < ls(1) - 6 ? [JEMUR_A[0] - 1.3 + Math.min(7, hangIdx) * 0.37 - 0.75, -1.1, 0] : STEP_JUMP(KAMU_KEYS, f);
+  const scrubbing = (f > ls(1) + 24 && f < ls(4)) || (f > ls(13) + 12 && f < ls(14) + 50) || (f > ls(8) + 70 && f < ls(11) - 14);
+  if (scrubbing) kx += Math.sin(f * 0.5) * 0.11;
+  const hangHop = f < ls(1) ? Math.abs(Math.sin(hangIdx * Math.PI)) * 0.1 : 0;
   const stK: [number, Stance][] = [[0, "santai"], [ls(2), "tegang"], [ls(8), "sombong"], [ls(11), "tegang"], [ls(14), "senang"], [ls(15), "tegang"], [ls(16), "sombong"], [ls(23), "senang"]];
   const mdK: [number, Mood][] = [[0, "nyengir"], [ls(1), "senang"], [ls(3), "kaget"], [ls(4), "curiga"], [ls(8), "sombong"], [ls(11), "kaget"], [ls(13), "nyengir"], [ls(15), "kaget"], [ls(16), "senang"], [ls(18), "sombong"], [ls(20), "kaget"], [ls(22), "sombong"], [ls(23), "tertawa"]];
-  const pK: RetroParams = { ...KAMU, ...bodyAt(f, { stances: stK, fps: FPS, seed: 1, gestures: [[ls(0) + 40, "emph", 1], [ls(1) + 30, "emph", 1], [ls(8) + 20, "tunjuk", 1], [ls(16) + 40, "tunjuk", 1], [ls(23) + 20, "cheer", 1]] }), ...faceAt(f, { moods: mdK, fps: FPS, seed: 3, hits: [[ls(3) + 20, "shake", 1], [ls(12) + 10, "shake", 1], [ls(15) + 20, "shake", 1]] }) } as RetroParams;
-  const hop = kmove ? Math.abs(Math.sin(f * 0.6)) * 0.1 : 0;
+  const emph: [number, "emph"][] = Array.from({ length: 8 }, (_, i) => [8 + i * 11, "emph"] as [number, "emph"]);
+  const pK: RetroParams = { ...KAMU, ...bodyAt(f, { stances: stK, fps: FPS, seed: 1, gestures: [...emph.map(([t]) => [t, "emph", 0.8] as [number, "emph", number]), [ls(8) + 20, "tunjuk", 1], [ls(16) + 40, "tunjuk", 1], [ls(23) + 20, "cheer", 1]] }), ...faceAt(f, { moods: mdK, fps: FPS, seed: 3, hits: [[ls(3) + 20, "shake", 1], [ls(12) + 10, "shake", 1], [ls(15) + 20, "shake", 1]] }) } as RetroParams;
+  const hop = (kmove ? Math.abs(Math.sin(f * 0.6)) * 0.1 : 0) + hangHop;
 
   const stand = (base: RetroParams, st: Stance, moods: [number, Mood][], seed: number, hits: [number, "nod" | "shake" | "tilt", number][] = []) =>
     ({ ...base, ...bodyAt(f, { stances: [[0, st]], fps: FPS, seed }), ...faceAt(f, { moods, fps: FPS, seed: seed + 5, hits }) }) as RetroParams;
 
-  /* ---- jemuran stasiun A + deret jemuran RT ---- */
-  const hangShown = Math.min(8, f / 9);
-  const motorShow = (i: number) => (i < 4 ? f >= ls(5) - 4 + i * 6 : f >= ls(8) + (i - 4) * 4);
-  const MOTORS = Array.from({ length: 20 }, (_, i) => ({ x: 8.5 + i * 1.95, c: ["#d6492f", "#2f7fd6", "#2f9a5a", "#e0a020", "#8a4ac0"][i % 5] }));
-  const footA = Math.min(1, smooth((f - ls(1) - 10) / 50) * (1 - smooth((f - ls(3) - 10) / 50)));
-  const tenda = FLOOD(f);
+  const hangShown = f < ls(1) ? Math.min(8, hangIdx + 0.3) : 8;
+  const ibuX = slide(f, ls(5) + 10, ls(6) - 10, [-5, -32], [-4.4, -9.5]);
+  const petX = slide(f, ls(6) + 10, ls(6) + 60, [4.5, -36], [-2.6, -9.8]);
+  const bmkgP = slide(f, ls(17), ls(17) + 60, [14, -57], [2.6, -54.2]);
+  const pawP = slide(f, ls(20), ls(20) + 70, [16, -56], [4.8, -54.4]);
 
   return (
     <>
       <Rig cam={cam} />
-      <fogExp2 attach="fog" args={[fogCol.getStyle(), 0.0075 + dark * 0.014]} />
+      <fogExp2 attach="fog" args={[fogCol.getStyle(), 0.0065 + dark * 0.014]} />
       <hemisphereLight args={["#9cc4e8", "#a8844f", 0.9 - dark * 0.3]} />
       <directionalLight
         position={[cam.look[0] + SUN_DIR[0] * 40, SUN_DIR[1] * 40, cam.look[2] + SUN_DIR[2] * 40]}
@@ -195,10 +242,10 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
         color="#ffc98c"
         castShadow
         shadow-mapSize={[2048, 2048]}
-        shadow-camera-left={-16}
-        shadow-camera-right={16}
-        shadow-camera-top={16}
-        shadow-camera-bottom={-16}
+        shadow-camera-left={-18}
+        shadow-camera-right={18}
+        shadow-camera-top={18}
+        shadow-camera-bottom={-18}
         shadow-camera-near={1}
         shadow-camera-far={110}
         shadow-bias={-0.0004}
@@ -210,51 +257,68 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
         <LangitBiru strength={1 - dark} />
         <mesh scale={380}><sphereGeometry args={[1, 24, 12]} /><meshBasicMaterial color="#6b7584" side={THREE.BackSide} transparent opacity={dark * 0.88} fog={false} depthWrite={false} /></mesh>
       </group>
-      <Awan cx={cam.pos[0]} dark={dark} f={f} />
+      <Awan cx={cam.pos[0]} cz={cam.pos[2]} dark={dark} f={f} />
       <Tanah wet={wet * 0.4 + dark * 0.6} />
-      <Sawah x0={22} x1={50} z0={-16} z1={-3} wet={wet} />
-      {/* rumah, tiang listrik, pagar bambu rendah */}
-      {HOUSES.filter(([, x]) => near(x, 40)).map(([n, x, z], i) => <Glb key={i} path={KIT + `kampung/${n}.glb`} position={[x, 0, z]} rotation={[0, 0, 0]} />)}
-      {POLES.filter((x) => near(x, 40)).map((x, i) => <Glb key={i} path={KIT + "kampung/tiang_listrik.glb"} position={[x, 0, -2.2]} />)}
-      {/* papan gag: RT, jadwal, pawang */}
-      <Papan position={[13.5, 0, 2.4]} rotY={-0.15} w={2.2} h={1.1} draw={drawGang} />
-      <Papan position={[41.4, 0, -0.9]} rotY={0.1} w={2.0} h={1.1} draw={drawJadwal} />
-      <Papan position={[48.0, 0, 2.4]} rotY={-0.3} w={1.9} h={1.0} draw={drawPawang} />
-      {/* stasiun A: jemuran + motor kamu */}
-      <Jemuran position={[4.6, 0, -1.6]} f={f} wet={dark} shown={hangShown} />
-      <Motor position={[5.4, 0, -0.5]} f={f} foam={footA} shine={f > ls(14) ? 0 : 0} seed={1} />
-      <AwanMungil at={[kx + 1.8, 3.7 + Math.sin(f * 0.06) * 0.08, -0.3]} size={smooth((f - ls(3)) / 40) * (1 - smooth((f - ls(5) - 10) / 40)) * 1.2} f={f} rain={rain} />
-      {/* deret motor & jemuran se-RT */}
-      {MOTORS.map((m, i) => (f < ls(13) && (i === 0 || motorShow(i)) ? (near(m.x) ? <Motor key={i} position={[m.x, 0, -0.5]} color={m.c} f={f} foam={Math.min(1, smooth((f - (i < 4 ? ls(5) : ls(8) + (i - 4) * 4)) / 24)) * (f < ls(13) ? 1 : 0)} seed={i + 2} /> : null) : null))}
-      {[8, 12, 16, 20, 24, 28, 32, 36, 40, 44].filter((x) => near(x) && f >= ls(8) + 20 && f < ls(15)).map((x, i) => <Jemuran key={x} position={[x + 0.6, 0, -1.9]} f={f} wet={dark} shown={Math.min(8, (f - ls(8) - 20 - i * 6) / 8)} seed={i} />)}
-      {/* motor setelah diganti pasir: kinclong, ember pasir */}
-      <Motor position={[74.2, 0, -0.3]} f={f} color="#d6492f" foam={0} shine={smooth((f - ls(13) - 40) / 40) * (f < ls(15) ? 1 : 0)} seed={50} />
-      <Ember position={[75.7, 0, 0.4]} pasir={f > ls(13) ? 1 : 0} />
-      {f > ls(13) + 20 && f < ls(15) && (
-        <group position={[74.2, 1.2, -0.3]}>{Array.from({ length: 24 }, (_, i) => { const t = ((f - ls(13) - 20) * 0.04 + i / 24) % 1; return <mesh key={i} position={[(rnd(i) - 0.5) * 0.9, 1.2 - t * 1.2, 0.2 + (rnd(i + 9) - 0.5) * 0.3]} scale={0.035}><sphereGeometry args={[1, 6, 5]} /><meshStandardMaterial color="#d9b878" /></mesh>; })}</group>
+      <Sawah cx={0} cz={-90} w={72} d={44} nx={6} nz={4} wet={wet} />
+      {HOUSES.filter((h) => near(h.x, h.z, 55)).map((h, i) => <Glb key={i} path={KIT + `kampung/${h.n}.glb`} position={[h.x, 0, h.z]} rotation={[0, h.r, 0]} />)}
+      {POLES.filter((q) => near(q.x, q.z, 55)).map((q, i) => <Glb key={i} path={KIT + "kampung/tiang_listrik.glb"} position={[q.x, 0, q.z]} />)}
+      <Papan position={[6.8, 0, -6.5]} rotY={-0.3} w={2.2} h={1.1} draw={drawGang} />
+      <Papan position={[3.6, 0, -58.4]} rotY={0.1} w={2.0} h={1.1} draw={drawJadwal} />
+      <Papan position={[-5.2, 0, -57.6]} rotY={0.25} w={1.9} h={1.0} draw={drawPawang} />
+
+      {/* halaman kamu: jemuran (baju jatuh satu per satu) + ember busa */}
+      <Jemuran position={JEMUR_A} f={f} wet={dark} shown={hangShown} />
+      <Ember position={[-1.0, 0, -0.5]} pasir={0} />
+      <AwanMungil at={[kx + 1.0, 3.7 + Math.sin(f * 0.06) * 0.08, kz - 1.2]} size={smooth((f - ls(3)) / 40) * (1 - smooth((f - ls(5) - 10) / 40)) * 1.2} f={f} rain={rain} />
+
+      {/* 20 motor: datang satu per satu, parkir rapi 5 kolom × 4 baris */}
+      {Array.from({ length: 20 }, (_, k) => {
+        const m = motorAt(k, f);
+        if (!m || !near(m.pos[0], m.pos[2], 45)) return null;
+        return <Motor key={k} position={m.pos} rotY={m.rotY} spin={m.spin} color={MCOL[k % 5]} f={f} foam={foamOf(k, f)} seed={k + 2} />;
+      })}
+      {/* 20 jemuran se-RT */}
+      {JEM.map((j, m) => (f >= j.t0 && f < ls(15) && near(j.x, j.z, 40) ? <Jemuran key={m} position={[j.x, 0, j.z]} rotY={j.rotY} f={f} wet={dark} shown={Math.min(8, (f - j.t0) / 6)} seed={m} /> : null))}
+
+      {/* motor setelah pasir: kinclong */}
+      {f >= ls(13) - 30 && f < ls(15) + 20 && (
+        <>
+          <Motor position={[-3.4, 0, -6]} f={f} color="#d6492f" foam={0} shine={smooth((f - ls(13) - 40) / 40)} seed={50} />
+          <Ember position={[-1.9, 0, -5.2]} pasir={f > ls(13) ? 1 : 0} />
+          {f > ls(13) + 20 && f < ls(15) && (
+            <group position={[-3.4, 1.2, -6]}>{Array.from({ length: 24 }, (_, i) => { const t = ((f - ls(13) - 20) * 0.04 + i / 24) % 1; return <mesh key={i} position={[(rnd(i) - 0.5) * 0.9, 1.2 - t * 1.2, 0.2 + (rnd(i + 9) - 0.5) * 0.3]} scale={0.035}><sphereGeometry args={[1, 6, 5]} /><meshStandardMaterial color="#d9b878" /></mesh>; })}</group>
+          )}
+        </>
       )}
-      {/* tenda hajatan */}
-      <Tenda position={[62, 0, -1.5]} flood={tenda} f={f} />
-      {/* ending: detergen & dupa */}
-      <Detergen position={[47.6, 0.31, 1.8]} />
-      <AsapDupa at={[44.3, 0.0, 0.6]} f={f} amount={f >= ls(20) ? 1 - smooth((f - ls(22) - 10) / 40) : 0} />
-      <Pelangi position={[44, 0, -14]} opacity={smooth((f - ls(23) + 10) / 40)} />
-      <Hujan f={f} center={[cam.pos[0], 0, cam.pos[2] - 6]} box={[26, 11, 22]} int={rain} />
+      <Tenda position={[15, 0, -64]} flood={tenda} f={f} />
+      <Detergen position={[7.0, 0.31, -53.4]} />
+      <AsapDupa at={[5.6, 0, -53.6]} f={f} amount={f >= ls(20) ? 1 - smooth((f - ls(22) - 10) / 40) : 0} />
+      <Pelangi position={[0, 0, -110]} opacity={smooth((f - ls(23) + 10) / 40)} />
+      <Hujan f={f} center={[(cam.pos[0] + cam.look[0]) / 2, 0, (cam.pos[2] + cam.look[2]) / 2]} box={[30, 12, 40]} int={rain} />
 
       {/* tokoh (billboard 2D gaya Hacker Gagal) */}
       <RetroCard p={pK} position={[kx, 0.05 + hop, kz]} height={1.75} card={CARD_PBR} />
-      {f >= ls(5) - 40 && f < ls(8) + 30 && near(17.6, 10) && <RetroCard p={stand(IBU, "santai", [[0, "senang"], [ls(6) + 30, "kaget"], [ls(7), "senang"]], 11)} position={[17.4, 0.05, 1.2]} height={1.6} card={CARD_PBR} />}
-      {((f >= ls(6) + 20 && f < ls(10) + 90) || (f >= ls(15) - 10 && f < ls(17))) && near(30.5 + (f > ls(14) ? 6 : 0), 14) && <RetroCard p={stand(PETANI, f < ls(10) ? "tegak" : "santai", f < ls(10) ? [[0, "datar"], [ls(10), "senang"]] : [[0, "senang"], [ls(15), "marah"]], 12)} position={[f > ls(14) ? 36.4 : 30.5, 0.05, 1.6]} height={1.7} card={CARD_PBR} />}
-      {f >= ls(15) && f < ls(17) + 20 && <RetroCard p={stand(IBU, "tegang", [[0, "marah"]], 13, [[ls(15) + 30, "shake", 1]])} position={[37.8, 0.05, 1.2]} height={1.6} card={CARD_PBR} />}
-      {WARGA.map((w, i) => f >= ls(8) + 10 && f < ls(10) + 80 && near(23.5 + i * 3.4, 12) ? <RetroCard key={i} p={stand(w, i % 2 ? "senang" : "santai", [[0, "senang"], [ls(10), "tertawa"]], 20 + i)} position={[23.5 + i * 3.4, 0.05, 1.0 + (i % 2) * 0.5]} height={1.55 + (i % 3) * 0.06} card={CARD_PBR} /> : null)}
-      {f >= ls(11) - 10 && f < ls(13) + 20 && (
+      {f >= ls(5) + 10 && f < ls(8) + 50 && <RetroCard p={stand(IBU, "santai", [[0, "senang"], [ls(6) + 30, "kaget"], [ls(7), "senang"]], 11)} position={[ibuX[0], 0.05, ibuX[1]]} height={1.6} card={CARD_PBR} />}
+      {f >= ls(6) + 10 && f < ls(7) && <RetroCard p={stand(PETANI, "tegak", [[0, "datar"]], 12)} position={[petX[0], 0.05, petX[1]]} height={1.7} card={CARD_PBR} />}
+      {((f >= ls(7) && f < ls(8) + 40) || (f >= ls(10) - 10 && f < ls(11) - 20)) && <RetroCard p={stand(PETANI, "santai", f < ls(10) ? [[0, "datar"], [ls(7) + 20, "sedih" as Mood]] : [[0, "senang"], [ls(10), "tertawa"]], 14)} position={[-3.0, 0.3, -58.5]} height={1.7} card={CARD_PBR} />}
+      {f >= ls(15) - 12 && f < ls(17) + 40 && (
         <>
-          <RetroCard p={{ ...stand(MEMPELAI_PRIA, "tegang", [[0, "kaget"], [ls(12) + 20, "kaget"]], 31), expr: "sedih" } as RetroParams} position={[60.4, 0.05 + tenda * 0.05, 0.4]} height={1.75} card={CARD_PBR} />
-          <RetroCard p={{ ...stand(MEMPELAI_WANITA, "tegang", [[0, "kaget"], [ls(12) + 20, "kaget"]], 32), expr: "sedih" } as RetroParams} position={[62.0, 0.05 + tenda * 0.05, 0.5]} height={1.65} card={CARD_PBR} />
+          <RetroCard p={stand(PETANI, "tegang", [[0, "marah"]], 15, [[ls(15) + 30, "shake", 1]])} position={[-3.4, 0.05, -53.2]} height={1.7} card={CARD_PBR} />
+          <RetroCard p={stand(IBU, "tegang", [[0, "marah"]], 13, [[ls(15) + 40, "shake", 1]])} position={[-5.2, 0.05, -53.6]} height={1.6} card={CARD_PBR} />
         </>
       )}
-      {f >= ls(17) && <RetroCard p={stand(BMKG, "tegak", [[0, "datar"], [ls(18), "kaget"], [ls(19), "senang"]], 41)} position={[f < ls(17) + 30 ? lerp(48, 43.6, smooth((f - ls(17)) / 30)) : 43.6, 0.05, 0.7]} height={1.78} card={CARD_PBR} />}
-      {f >= ls(20) && <RetroCard p={stand(PAWANG, "sombong", [[0, "sombong"], [ls(21), "marah"], [ls(22), "kaget"], [ls(23), "marah"]], 51, [[ls(22) + 20, "shake", 1]])} position={[f < ls(20) + 60 ? lerp(52, 45.2, smooth((f - ls(20)) / 60)) : 45.2, 0.05, 0.8]} height={1.75} card={CARD_PBR} />}
+      {WARGA.map((w, i) => {
+        const P: [number, number][] = [[-6, -19], [-6.2, -24], [6, -20], [6.2, -25], [-6, -14]];
+        return f >= ls(8) + 20 && f < ls(11) - 14 && near(P[i][0], P[i][1], 35) ? <RetroCard key={i} p={stand(w, i % 2 ? "senang" : "santai", [[0, "senang"], [ls(10), "tertawa"]], 20 + i)} position={[P[i][0] + Math.sin(f * 0.5 + i) * 0.1, 0.05, P[i][1]]} height={1.55 + (i % 3) * 0.06} card={CARD_PBR} /> : null;
+      })}
+      {f >= ls(11) - 10 && f < ls(13) + 10 && (
+        <>
+          <RetroCard p={{ ...stand(MEMPELAI_PRIA, "tegang", [[0, "kaget"], [ls(12) + 20, "kaget"]], 31), expr: "sedih" } as RetroParams} position={[14.2, 0.05 + tenda * 0.05, -59.6]} height={1.75} card={CARD_PBR} />
+          <RetroCard p={{ ...stand(MEMPELAI_WANITA, "tegang", [[0, "kaget"], [ls(12) + 20, "kaget"]], 32), expr: "sedih" } as RetroParams} position={[15.9, 0.05 + tenda * 0.05, -59.5]} height={1.65} card={CARD_PBR} />
+        </>
+      )}
+      {f >= ls(17) && <RetroCard p={stand(BMKG, "tegak", [[0, "datar"], [ls(18), "kaget"], [ls(19), "senang"]], 41)} position={[bmkgP[0], 0.05, bmkgP[1]]} height={1.78} card={CARD_PBR} />}
+      {f >= ls(20) && <RetroCard p={stand(PAWANG, "sombong", [[0, "sombong"], [ls(21), "marah"], [ls(22), "kaget"], [ls(23), "marah"]], 51, [[ls(22) + 20, "shake", 1]])} position={[pawP[0], 0.05, pawP[1]]} height={1.75} card={CARD_PBR} />}
 
       <CinePost
         look={{
@@ -264,7 +328,7 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
           ao: 1.5,
           aoRadius: 1.0,
           bloom: 0.2,
-          dof: { focus: cam.look, range: 12, blur: 1.8 },
+          dof: { focus: cam.look, range: 14, blur: 1.6 },
           vignette: { offset: 0.32, darkness: 0.38 },
           grade: { shadows: dark > 0.3 ? "#2c3a58" : "#3c4c70", highlights: dark > 0.3 ? "#cfe0f2" : "#ffd49a", amount: 0.2 + (1 - dark) * 0.12 },
         }}
