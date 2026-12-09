@@ -1,9 +1,24 @@
 # Karakter 2.5D & Aturan Aksi Fisik — acuan "Tank Doormat"
 
-## 0. Standar Gaya Tokoh: ILUSTRASI 2D DARI KODE (berlaku 9 Des 2026)
-Semua tokoh video baru **digambar dari kode** sebagai kartu ilustrasi 2D di dunia 3D — gaya "bocah hacker"
-dari lembar pemeran Dimas Genteng (`LembarDimasGenteng` → `exports/qa/dimas-genteng-tokoh.png`).
-**Tidak memakai** kapsul 3D, tokoh 3D/2.5D berangka, maupun sprite gambar luar (Gemini) — semuanya sudah ditolak pengguna.
+## 0. STANDAR DEFAULT TOKOH: gaya "Hacker Gagal" — `drawRetro` / `RetroCard` (berlaku 9 Des 2026)
+Semua tokoh video baru **dibuat dengan sistem `src/characters/`**: `drawRetro` (gambar) + `RetroCard` (kartu di dunia 3D),
+gaya "Hacker Gagal". Ini **default tanpa pengecualian** kecuali pengguna meminta lain. Yang sudah tersedia dan wajib dipakai:
+
+- **4 tampak**: depan (`front`), samping kanan (`sideR`), samping kiri (`sideL`), belakang (`back`) (+ 3/4 bila ada).
+- **9 ekspresi**: `senang`, `nyengir`, `licik`, `datar`, `kaget`, `takut`, `meringis`, `marah`, `sedih`.
+- **Sisi cahaya**: bayangan cel satu sisi mengikuti arah matahari golden hour (selaraskan dengan cahaya dunia).
+- **Gerak hidup**: `faceAt` (mood, kedip, lirikan), `lipSync` (mulut ikut kata Whisper), `bodyAt` (sikap, gestur, jalan), `retroMotion` (`act()`, `idleAlive()`); detail & kode di §1–§2c.
+- **Ciri khas per tokoh**: lewat data `p` (rambut, `build`, pakaian `lapel/collar/tie/apron/…`, `hat`, `glasses`), bukan kode baru per tokoh.
+- Pasang: `<RetroCard p={{ ...TOKOH, ...body, ...face }} position height card={CARD_PBR} res={2} faceCam />`.
+- **Wajib lembar pemeran** (4 tampak × 9 ekspresi) untuk disetujui pengguna sebelum adegan dibangun.
+- Tetap **tidak memakai** kapsul 3D, tokoh 3D/2.5D berangka, maupun sprite gambar luar (Gemini).
+- Penyesuaian ke Gaya Utama: tokoh latar banyak & ikut bergerak, bayangan kontak, ikut DoF & grading, dunia tanpa outline sementara tokoh tetap berkontur.
+
+> Pengganti: bagian di bawah ini (`tokoh2d.tsx` / `Kapsul`, ditetapkan sebelumnya hari yang sama) kini **arsip teknik**
+> (dipakai Dimas Genteng & `uji-acuan`). Jangan dipakai untuk tokoh baru kecuali diminta; fitur baru ditambahkan di `src/characters/`.
+
+### 0b. Arsip: ilustrasi 2D `tokoh2d.tsx` (Dimas Genteng, uji-acuan)
+Gaya "bocah hacker" dari lembar pemeran Dimas Genteng (`LembarDimasGenteng` → `exports/qa/dimas-genteng-tokoh.png`).
 
 - **Mesin**: [`src/videos/uji-acuan/tokoh2d.tsx`](../src/videos/uji-acuan/tokoh2d.tsx) — `gambarTokoh()` menggambar ulang tokoh
   tiap frame di kanvas; komponen `Kapsul` (nama historis, isinya kartu 2D) memasangnya di dunia (selalu menghadap kamera,
@@ -26,10 +41,9 @@ dari lembar pemeran Dimas Genteng (`LembarDimasGenteng` → `exports/qa/dimas-ge
   tiang/dinding; QA wajib lembar **1 frame per detik** dari MP4 sebelum dikirim.
 - **Suara hewan**: rekaman asli berlisensi bebas (domain publik/CC0), mis. `public/sfx/kambing_embik1-4.wav`.
 
-Sistem `RetroCard`/`drawRetro` di bawah (§1) adalah **arsip teknik** video lama; aturan gerakan dasar (§2),
-gerakan hidup (§2b), animasi toon (§2c) dan aksi fisik (§4) tetap berlaku untuk tokoh 2D kode.
+Aturan gerakan dasar (§2), gerakan hidup (§2b), animasi toon (§2c) dan aksi fisik (§4) berlaku untuk semua tokoh.
 
-## 1. Sistem Karakter (`src/characters/`)
+## 1. Sistem Karakter DEFAULT (`src/characters/`)
 - **Mesin Gambar (`drawRetro.ts`)**: kepala bulat putih dengan bayangan cel lavender satu sisi, rambut bergradasi + kilap, mata ekspresif (`senang`, `licik`, `datar`, `kaget`, `marah`, `takut`, `meringis`, `sedih`, `nyengir`), pakaian berdetail (`lapel`, `collar`, `tie`, `pocket`, `pen`, `badge`, `nametag`, `apron`, `belt`, `hat`, `glasses`), garis tinta tebal.
 - **Keragaman Bentuk Tubuh (`build`)**: dalam satu video, bedakan siluet antar tokoh memakai `kurus`, `sedang`, `gendut`, `pir`, `kekar`.
 - **Kartu 3D (`CharacterCard.tsx`)**:
