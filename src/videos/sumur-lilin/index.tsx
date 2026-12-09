@@ -19,6 +19,9 @@ import { SUN_DIR, SubtitlePop, buildSubs, canvasTex, fontFamily, lerp, rnd, skyM
 import { Kampung } from "../dimas-genteng/dunia";
 import { Kepulan } from "../dimas-genteng/efek";
 import { SEMUA_SPRITE, Sprite, useMuatSprite, type Gerak, type NamaSprite } from "../dimas-genteng/sprite";
+import { KartuHewan } from "../uji-acuan/hewan2d";
+import { Kapsul } from "./kartu";
+import { TANGAN_TALI, kartuDari } from "./pemeran";
 import { AIR_Y, DALAM, KATROL_Y, Kodok, LapisanCO2, Lilin, Papan, Sumur, TINGGI_BIBIR, type KeadaanApi } from "./sumur";
 import TIMING from "./data/timing.json";
 
@@ -85,7 +88,8 @@ const sp = (awalan: string, i: number): NamaSprite => {
 const ulang = (awalan: string, f: number, fps = 10, a = 1, b = 8) => sp(awalan, a + (Math.floor((Math.max(0, f) / 30) * fps) % (b - a + 1)));
 const sekali = (awalan: string, f0: number, f: number, fps = 10, a = 1, b = 8) => sp(awalan, Math.min(b, a + Math.max(0, Math.floor(((f - f0) / 30) * fps))));
 
-type Tokoh = { n: NamaSprite; p: Vec3; arah?: number; g?: Gerak; bayangan?: boolean } | null;
+/** aj = arah jalan sebenarnya (dipakai versi kartu 2D; sprite depan/belakang tidak butuh) */
+type Tokoh = { n: NamaSprite; p: Vec3; arah?: number; aj?: number; g?: Gerak; bayangan?: boolean } | null;
 const lerpV = (a: Vec3, b: Vec3, t: number): Vec3 => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
 /** jalan antar titik [frame, x, z] (lokal) — posisi + arah gerak */
 const jalan = (keys: [number, number, number][], f: number) => {
@@ -161,7 +165,7 @@ const TALI2_X = -0.42; // tali kedua (sumur.tsx)
 const kakiRaka = (f: number) => keyLerp([[M.rakaTurun, TINGGI_BIBIR - 0.2], [M.satuM, -1.0], [M.duaM, -2.0], [M.kepala + 10, -2.25], [M.dariAtas, -2.55], [M.ditarik, -2.6], [M.ditarik + 26, TINGGI_BIBIR + 0.1]], f);
 const rakaAt = (f: number): Tokoh => {
   if (f < M.raka) return null;
-  if (f < M.tertawa) { const j = jalan([[M.raka, 3.4, 6.2], [M.tertawa - 4, RAKA_TONTON[0], RAKA_TONTON[1]]], f); return { n: j.gerak ? ulang("raka_jalan_depan", f, 10) : sp("raka_putar", 1), p: j.p, g: { bob: 0.02 } }; }
+  if (f < M.tertawa) { const j = jalan([[M.raka, 3.4, 6.2], [M.tertawa - 4, RAKA_TONTON[0], RAKA_TONTON[1]]], f); return { n: j.gerak ? ulang("raka_jalan_depan", f, 10) : sp("raka_putar", 1), p: j.p, aj: j.gerak ? j.arah : undefined, g: { bob: 0.02 } }; }
   if (f < M.pagi) return { n: ulang("raka_tertawa", f, 9), p: w(RAKA_TONTON[0], 0.02, RAKA_TONTON[1]), arah: -KE_KANAN };
   if (f < M.tapi) return { n: sp("raka_putar", f > M.menutup ? 2 : 1), p: w(RAKA_TONTON[0] + 0.3, 0.02, RAKA_TONTON[1] - 0.2), g: { napas: 1.2 } };
   if (f < M.sore) return { n: ulang("raka_bingung", f, 6), p: w(1.55, 0.02, -0.75), arah: -KE_KANAN, g: { napas: 1.4 } };
@@ -186,7 +190,7 @@ const karsoAt = (f: number): Tokoh => {
   if (f < M.karso + 30) return { n: ulang("karso_turunkan_lilin", f, f < M.m2 ? 4 : 2, 2, 8), p: di, arah: KE_KANAN };
   if (f < M.tapi) return { n: sekali("karso_tutup_papan", M.menutup - 6, f, 7), p: di, arah: KE_KANAN };
   if (f < M.sore) return { n: sp("karso_putar", 3), p: w(-1.6, 0.02, -0.6), g: { napas: 1 } };
-  if (f < M.membuka) { const j = jalan([[M.sore, -1.6, -0.6], [M.pulang, -2.4, 1.2], [M.membuka, -5.2, 5.8]], f); return { n: ulang("karso_jalan_belakang", f, 8), p: j.p, g: { bob: 0.015 } }; }
+  if (f < M.membuka) { const j = jalan([[M.sore, -1.6, -0.6], [M.pulang, -2.4, 1.2], [M.membuka, -5.2, 5.8]], f); return { n: ulang("karso_jalan_belakang", f, 8), p: j.p, aj: j.arah, g: { bob: 0.015 } }; }
   if (f < M.dariAtas - 30) return null;
   if (f < M.ditarik) return { n: ulang("karso_turunkan_lilin", f, 3, 2, 8), p: di, arah: KE_KANAN };
   if (f < M.berkata) return { n: ulang("karso_tarik_tali", f, 10), p: w(-1.45, 0.02, -0.35), arah: KE_KANAN };
@@ -207,7 +211,7 @@ const wargaAt = (f: number): Tokoh[] => {
   return [
     { n: ulang("ijah_jalan", f, 9), p: a.p, arah: a.arah, g: { bob: 0.015 } },
     { n: ulang("rt_jalan", f, 9), p: b.p, arah: b.arah, g: { bob: 0.015 } },
-    { n: ulang("dimas_jalan_depan", f, 10), p: c.p, g: { bob: 0.02 } },
+    { n: ulang("dimas_jalan_depan", f, 10), p: c.p, aj: c.arah, g: { bob: 0.02 } },
     { n: ulang("kambing_makan", f, 6), p: w(-3.8, 0.02, 1.4), arah: KE_KANAN },
     { n: ulang("ayam_patuk", f, 8), p: w(2.1, 0.02, -1.5), arah: -KE_KANAN },
     { n: ulang("ayam_patuk", f + 11, 8), p: w(2.7, 0.02, -1.1), arah: KE_KANAN },
@@ -217,7 +221,7 @@ const wargaAt = (f: number): Tokoh[] => {
 /* ---------------------------------------------------------------- warga (Bu Ijah) ikut tertawa kecil */
 const ijahAt = (f: number): Tokoh => {
   if (f >= M.raka && f < M.pagi) return { n: f >= M.tertawa ? ulang("ijah_tertawa", f, 7) : sp("ijah_putar", 1), p: w(3.1, 0.02, 0.9), arah: -KE_KANAN };
-  if (f >= M.sore && f < M.membuka + 10) { const j = jalan([[M.sore, 3.1, 0.9], [M.membuka + 10, 4.4, 6.0]], f); return { n: ulang("ijah_jalan_belakang", f, 8, 1, 6), p: j.p }; }
+  if (f >= M.sore && f < M.membuka + 10) { const j = jalan([[M.sore, 3.1, 0.9], [M.membuka + 10, 4.4, 6.0]], f); return { n: ulang("ijah_jalan_belakang", f, 8, 1, 6), p: j.p, aj: j.arah }; }
   return null;
 };
 
@@ -313,7 +317,7 @@ const texLabel = (t: string, sub: string) => canvasTex(512, 256, (c) => {
 });
 
 /* ---------------------------------------------------------------- adegan */
-const Adegan: React.FC<{ f: number }> = ({ f }) => {
+const Adegan: React.FC<{ f: number; kode?: boolean }> = ({ f, kode = false }) => {
   const cam = camAt(f);
   const env = useSkyEnv(SUN_DIR);
   const sky = useMemo(() => skyMat(4.0, SUN_DIR), []);
@@ -357,7 +361,7 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
       <group position={S}>
         <Sumur potong={potong} f={f} sandal={false} taliKedua={f >= M.tigaHariKemudian} udeng={false} tali={yl !== null ? { bawah: yl + 0.14, x: lilinX(f) } : null} />
         <Papan k={papanK} tulisan={tulisan} />
-        {f >= M.rakaTurun && f < M.ditarik + 26 && (() => { const atas = kakiRaka(f) + taliSprite(raka?.n ?? "").atas - 0.05, L = KATROL_Y - atas; return <mesh position={[RAKA_TALI_X, (KATROL_Y + atas) / 2, 0.02]}><cylinderGeometry args={[0.011, 0.011, L, 6]} /><meshStandardMaterial color="#b89a68" roughness={0.95} /></mesh>; })()}
+        {f >= M.rakaTurun && f < M.ditarik + 26 && (() => { const atas = kakiRaka(f) + (kode ? TANGAN_TALI * 1.04 : taliSprite(raka?.n ?? "").atas - 0.05), L = KATROL_Y - atas; return <mesh position={[RAKA_TALI_X, (KATROL_Y + atas) / 2, 0.02]}><cylinderGeometry args={[0.011, 0.011, L, 6]} /><meshStandardMaterial color="#b89a68" roughness={0.95} /></mesh>; })()}
         <Kodok p={[-0.22, AIR_Y + 0.12, 0.3]} rot={0.6} />
         {yl !== null && <Lilin p={[lilinX(f), yl, 0]} api={api} f={f} />}
         {f >= M.memadamkan - 30 && f < M.ditarik && <Lilin p={[-0.25, yPeraga, 0.2]} api={apiPeraga} f={f} tali={0.8 - yPeraga} />}
@@ -388,7 +392,17 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
       </group>
 
       {/* ---- tokoh */}
-      {tokoh.map((t, i) => t && <Sprite key={i} n={t.n} position={t.p} f={f} arah={t.arah} hadap={1} gerak={t.g} bayangan={t.bayangan ?? true} />)}
+      {!kode && tokoh.map((t, i) => t && <Sprite key={i} n={t.n} position={t.p} f={f} arah={t.arah} hadap={1} gerak={t.g} bayangan={t.bayangan ?? true} />)}
+      {kode && tokoh.map((t, i) => {
+        if (!t) return null;
+        const h = kartuDari(t.n, f, t.aj ?? t.arah, t.n.startsWith("karso_bicara"));
+        if (!h) return null;
+        const keKam = Math.atan2(cam.pos[0] - t.p[0], cam.pos[2] - t.p[2]);
+        if ("h" in h) return <KartuHewan key={i} h={h.h} position={t.p} rotY={h.rotY ?? keKam} />;
+        // menggantung di tali: kartu tepat di depan tali (tali lewat di antara kedua genggaman)
+        const p: Vec3 = h.tali ? [w(t.n.startsWith("karso") ? TALI2_X : RAKA_TALI_X, 0, 0)[0], t.p[1], t.p[2] - 0.05] : t.p;
+        return <Kapsul key={i} s={h.s} position={p} rotY={h.rotY ?? keKam} bayangan={!h.tali && (t.bayangan ?? true)} />;
+      })}
 
       {/* ---- efek: asap lilin padam, debu papan dibanting, debu papan dibuka */}
       {f >= M.ditutup && f < M.ditutup + 70 && <Kepulan f={f} t0={M.ditutup + 6} t1={M.ditutup + 26} at={w(0, TINGGI_BIBIR + 0.1, 0)} warna="#d8c098" ukuran={0.7} naik={0.4} laju={10} opac={0.35} seed={3} />}
@@ -415,13 +429,13 @@ const AkhirKartu: React.FC<{ f: number }> = ({ f }) => {
 
 const DIPAKAI = SEMUA_SPRITE.filter((n) => /^(raka_|karso_|ijah_(putar|tertawa|jalan|jalan_belakang)\d|kambing_makan\d|ayam_patuk\d|rt_jalan\d|dimas_jalan_depan\d)/.test(n));
 
-export const SumurLilin: React.FC<{ withAudio?: boolean }> = ({ withAudio = true }) => {
+export const SumurLilin: React.FC<{ withAudio?: boolean; kode?: boolean }> = ({ withAudio = true, kode = false }) => {
   const f = useCurrentFrame();
-  const siap = useMuatSprite(DIPAKAI);
+  const siap = useMuatSprite(kode ? [] : DIPAKAI);
   return (
     <AbsoluteFill style={{ background: "#e9cfa6" }}>
       <ThreeCanvas width={1080} height={1920} shadows camera={{ fov: 42, near: 0.03, far: 1400, position: w(1, 0.4, -4.6) }} gl={{ antialias: false }}>
-        {siap && <Adegan f={f} />}
+        {siap && <Adegan f={f} kode={kode} />}
       </ThreeCanvas>
       <SubtitlePop subs={SUBS} />
       <AkhirKartu f={f} />
@@ -433,13 +447,13 @@ export const SumurLilin: React.FC<{ withAudio?: boolean }> = ({ withAudio = true
 
 /* ---------------------------------------------------------------- pratinjau: 1 frame per 2 detik (QA lembar per detik) */
 export const SL_PICKS = Array.from({ length: Math.floor(T.total / 60) + 1 }, (_, i) => Math.min(T.total - 1, i * 60 + 15));
-export const PratinjauSumurLilin: React.FC = () => {
+export const PratinjauSumurLilin: React.FC<{ kode?: boolean }> = ({ kode = false }) => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill>
       {SL_PICKS.map((p, i) => (
         <Sequence key={i} from={i - p} durationInFrames={p + 1} layout="none">
-          {f === i && <SumurLilin withAudio={false} />}
+          {f === i && <SumurLilin withAudio={false} kode={kode} />}
         </Sequence>
       ))}
     </AbsoluteFill>

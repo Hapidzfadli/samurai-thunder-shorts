@@ -1,6 +1,7 @@
 import "@fontsource/anton/400.css";
 import { UjiAcuan, PratinjauUjiAcuan, UJI_ACUAN_FRAMES, UJI_ACUAN_PICKS } from "./videos/uji-acuan";
 import { SumurLilin, PratinjauSumurLilin, SUMUR_LILIN_FRAMES, SL_PICKS } from "./videos/sumur-lilin";
+import { Uji25D } from "./videos/sumur-lilin/uji25d";
 import { RumahPintar, PratinjauRumahPintar, RUMAH_PINTAR_FRAMES, RUMAH_PINTAR_PICKS } from "./videos/rumah-pintar";
 import "@fontsource/inter/600.css";
 import "@fontsource/inter/800.css";
@@ -233,6 +234,9 @@ export const RemotionRoot: React.FC = () => {
       ))}
       <Composition id="WatermarkSaja" component={Watermark} durationInFrames={1} fps={30} width={1080} height={1920} />
       <Composition id="SumurLilin" component={SumurLilin} durationInFrames={SUMUR_LILIN_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
+      <Composition id="SumurLilin2D" component={SumurLilin} durationInFrames={SUMUR_LILIN_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true, kode: true }} />
+      <Composition id="PratinjauSumurLilin2D" component={PratinjauSumurLilin} durationInFrames={SL_PICKS.length} fps={30} width={1080} height={1920} defaultProps={{ kode: true }} />
+      <Composition id="Uji25D" component={Uji25D} durationInFrames={1} fps={30} width={1080} height={1920} />
       <Composition id="PratinjauSumurLilin" component={PratinjauSumurLilin} durationInFrames={SL_PICKS.length} fps={30} width={1080} height={1920} />
       <Composition id="RumahPintar" component={RumahPintar} durationInFrames={RUMAH_PINTAR_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
       <Composition id="PratinjauRumahPintar" component={PratinjauRumahPintar} durationInFrames={RUMAH_PINTAR_PICKS.length} fps={30} width={1080} height={1920} />
