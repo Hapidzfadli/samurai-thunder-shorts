@@ -1,0 +1,4629 @@
+{
+  "version": "2.0.0",
+  "license": "CC0 1.0 Universal (Public Domain Dedication)",
+  "scaleUnit": "1 Three.js unit = 1 meter (karakter RetroCard tinggi 1.85 ≈ 1.7m)",
+  "categories": {
+    "animals": [
+      "animals/Alpaca",
+      "animals/BlueTang",
+      "animals/Boat",
+      "animals/Bull",
+      "animals/Clownfish",
+      "animals/Cow",
+      "animals/Deer",
+      "animals/Donkey",
+      "animals/Fox",
+      "animals/Goldfish",
+      "animals/Horse",
+      "animals/Horse_White",
+      "animals/Husky",
+      "animals/Koi",
+      "animals/ShibaInu",
+      "animals/Stag",
+      "animals/Wolf"
+    ],
+    "city": [
+      "city/Brick_Window_CurvedDouble",
+      "city/Building_Large_2",
+      "city/Building_Medium_2_001",
+      "city/Building_Small_1",
+      "city/Door_1",
+      "city/Prop_ACUnit",
+      "city/Prop_Bollard",
+      "city/Prop_Drain",
+      "city/Prop_ManholeCover",
+      "city/Prop_Planter_Single",
+      "city/Sidewalk_Corner_Round_3m",
+      "city/Sidewalk_Planter",
+      "city/Sidewalk_Straight_3m",
+      "city/Stairs_Entrance_Concrete",
+      "city/Street_2Lane",
+      "city/Street_4Lane",
+      "city/Street_4WayIntersection",
+      "city/Street_Curve_2Lane",
+      "city/Street_TIntersection",
+      "city/concrete_road_barrier",
+      "city/fire_hydrant",
+      "city/metal_trash_can",
+      "city/painted_wooden_bench",
+      "city/street_lamp_01"
+    ],
+    "food": [
+      "food/Apple",
+      "food/Banana",
+      "food/Bread",
+      "food/Burger",
+      "food/Carrot",
+      "food/Cheeseburger",
+      "food/ChickenLeg",
+      "food/Chopsticks",
+      "food/CookingPot",
+      "food/CookingPot_Soup",
+      "food/Croissant",
+      "food/Cupcake",
+      "food/Donut1",
+      "food/Egg_Fried",
+      "food/Fish",
+      "food/Fork",
+      "food/FryingPan",
+      "food/KetchupBottle",
+      "food/Knife",
+      "food/Pizza",
+      "food/Pizza_Slice",
+      "food/Plate",
+      "food/Soda",
+      "food/Spoon",
+      "food/Steak",
+      "food/Sushi_Nigiri1",
+      "food/Sushi_Roll1",
+      "food/Tomato"
+    ],
+    "interior": [
+      "interior/Bathroom_Bathtub",
+      "interior/Bathroom_Shower1",
+      "interior/Bathroom_Sink",
+      "interior/Bathroom_Toilet",
+      "interior/Bathroom_WashingMachine",
+      "interior/Bed_King",
+      "interior/Bed_Single",
+      "interior/Bookshelf",
+      "interior/Carpet_1",
+      "interior/Chair_1",
+      "interior/Chair_2",
+      "interior/Couch_L",
+      "interior/Couch_Large1",
+      "interior/Desk",
+      "interior/Door_1",
+      "interior/Drawer_1",
+      "interior/Fireplace",
+      "interior/Houseplant_1",
+      "interior/Houseplant_4",
+      "interior/Kitchen_2Drawers",
+      "interior/Kitchen_Cabinet1",
+      "interior/Kitchen_Fridge",
+      "interior/Kitchen_Oven",
+      "interior/Kitchen_Sink",
+      "interior/Light_Ceiling1",
+      "interior/Light_Desk",
+      "interior/Light_Floor1",
+      "interior/NightStand_1",
+      "interior/OfficeChair",
+      "interior/Stool",
+      "interior/Table_RoundLarge",
+      "interior/Trashcan_Small1",
+      "interior/Window_Large1"
+    ],
+    "nature": [
+      "nature/Bamboo_Crop",
+      "nature/BirchTree_1",
+      "nature/BirchTree_2",
+      "nature/BirchTree_Autumn_1",
+      "nature/Bush_Common",
+      "nature/Bush_Common_Flowers",
+      "nature/Bush_Large",
+      "nature/Cactus_1",
+      "nature/Carrot_Crop",
+      "nature/Clover_1",
+      "nature/CommonTree_1",
+      "nature/CommonTree_2",
+      "nature/CommonTree_3",
+      "nature/CommonTree_4",
+      "nature/Corn_Crop",
+      "nature/DeadTree_1",
+      "nature/Fern_1",
+      "nature/Flower_3_Group",
+      "nature/Flower_4_Group",
+      "nature/Grass_Common_Short",
+      "nature/Grass_Common_Tall",
+      "nature/Grass_Wispy_Short",
+      "nature/Grass_Wispy_Tall",
+      "nature/Lilypad",
+      "nature/MapleTree_1",
+      "nature/MapleTree_2",
+      "nature/PalmTree_1",
+      "nature/PalmTree_2",
+      "nature/Pebble_Round_1",
+      "nature/Pebble_Round_2",
+      "nature/PineTree_1",
+      "nature/PineTree_2",
+      "nature/Plant_1_Big",
+      "nature/Plant_7_Big",
+      "nature/Pumpkin_Crop",
+      "nature/Rice_Crop",
+      "nature/RockPath_Round_Wide",
+      "nature/Rock_1",
+      "nature/Rock_2",
+      "nature/Rock_Medium_1",
+      "nature/Rock_Medium_2",
+      "nature/Rock_Medium_3",
+      "nature/Tomato_Crop",
+      "nature/TreeStump",
+      "nature/Wheat",
+      "nature/Willow_1",
+      "nature/WoodLog"
+    ],
+    "vehicles": [
+      "vehicles/CargoTrain_Container",
+      "vehicles/Cop",
+      "vehicles/HighSpeed_Front",
+      "vehicles/Locomotive_CoalTender",
+      "vehicles/Locomotive_Front",
+      "vehicles/Locomotive_PassengerWagon",
+      "vehicles/NormalCar1",
+      "vehicles/NormalCar2",
+      "vehicles/RailwayTrack_Straight",
+      "vehicles/SUV",
+      "vehicles/SportsCar",
+      "vehicles/SportsCar2",
+      "vehicles/Taxi"
+    ]
+  },
+  "assets": {
+    "animals/Alpaca": {
+      "name": "Alpaca",
+      "category": "animals",
+      "path": "models/kit/animals/Alpaca.glb",
+      "format": "glb",
+      "compression": "meshopt",
+      "source": "Quaternius Ultimate Animated Animals / Animated Cute Fish Pack",
+      "license": "CC0 1.0",
+      "bytes": 353560,
+      "triangles": 2060,
+      "rawSize": [
+        1.264,
+        5.398,
+        4.299
+      ],
+      "recommendedScale": 0.28,
+      "realWorldSizeM": [
+        0.354,
+        1.511,
+        1.204
+      ],
+      "animations": [
+        {
+          "name": "Attack_Headbutt",
+          "duration": 1
+        },
+        {
+          "name": "Attack_Kick",
+          "duration": 1
+        },
+        {
+          "name": "Death",
+          "duration": 1.042
+        },
+        {
+          "name": "Eating",
+          "duration": 7.5
+        },
+        {
+          "name": "Gallop",
+          "duration": 0.667
+        },
+        {
+          "name": "Gallop_Jump",
+          "duration": 1.75
+        },
+        {
+          "name": "Idle",
+          "duration": 4.167
+        },
+        {
+          "name": "Idle_2",
+          "duration": 4.167
+        },
+        {
+          "name": "Idle_Headlow",
+          "duration": 4.167
+        },
+        {
+          "name": "Idle_HitReact1",
+          "duration": 0.583
+        },
+        {
+          "name": "Idle_HitReact2",
+          "duration": 0.667
+        },
+        {
+          "name": "Jump_toIdle",
+          "duration": 1.917
+        },
+        {
+          "name": "Walk",
+          "duration": 1.458
+        }
+      ]
+    },
+    "animals/BlueTang": {
+      "name": "BlueTang",
+      "category": "animals",
+      "path": "models/kit/animals/BlueTang.glb",
+      "format": "glb",
+      "compression": "meshopt",
+      "source": "Quaternius Ultimate Animated Animals / Animated Cute Fish Pack",
+      "license": "CC0 1.0",
+      "bytes": 59436,
+      "triangles": 1323,
+      "rawSize": [
+        3.196,
+        2.87,
+        4.75
+      ],
+      "recommendedScale": 0.05,
+      "realWorldSizeM": [
+        0.16,
+        0.144,
+        0.238
+      ],
+      "animations": [
+        {
+          "name": "Attack",
+          "duration": 0.625
+        },
+        {
+          "name": "Death",
+          "duration": 3
+        },
+        {
+          "name": "Out_Of_Water",
+          "duration": 1.5
+        },
+        {
+          "name": "Swimming_Fast",
+          "duration": 1.042
+        },
+        {
+          "name": "Swimming_Impulse",
+          "duration": 1.167
+        },
+        {
+          "name": "Swimming_Normal",
+          "duration": 2.292
+        }
+      ]
+    },
+    "animals/Boat": {
+      "name": "Boat",
+      "category": "animals",
+      "path": "models/kit/animals/Boat.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Animated Animals / Animated Cute Fish Pack",
+      "license": "CC0 1.0",
+      "bytes": 3108,
+      "triangles": 206,
+      "rawSize": [
+        3.035,
+        1.306,
+        5.857
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        3.035,
+        1.306,
+        5.857
+      ],
+      "animations": []
+    },
+    "animals/Bull": {
+      "name": "Bull",
+      "category": "animals",
+      "path": "models/kit/animals/Bull.glb",
+      "format": "glb",
+      "compression": "meshopt",
+      "source": "Quaternius Ultimate Animated Animals / Animated Cute Fish Pack",
+      "license": "CC0 1.0",
+      "bytes": 444704,
+      "triangles": 2418,
+      "rawSize": [
+        2.513,
+        4.587,
+        8.069
+      ],
+      "recommendedScale": 0.3,
+      "realWorldSizeM": [
+        0.754,
+        1.376,
+        2.421
+      ],
+      "animations": [
+        {
+          "name": "Attack_Headbutt",
+          "duration": 1.033
+        },
+        {
+          "name": "Attack_Kick",
+          "duration": 1
+        },
+        {
+          "name": "Death",
+          "duration": 1
+        },
+        {
+          "name": "Eating",
+          "duration": 6
+        },
+        {
+          "name": "Gallop",
+          "duration": 0.6
+        },
+        {
+          "name": "Gallop_Jump",
+          "duration": 1.467
+        },
+        {
+          "name": "Idle",
+          "duration": 3.333
+        },
+        {
+          "name": "Idle_2",
+          "duration": 3.333
+        },
+        {
+          "name": "Idle_Headlow",
+          "duration": 3.333
+        },
+        {
+          "name": "Idle_HitReact1",
+          "duration": 0.667
+        },
+        {
+          "name": "Idle_HitReact2",
+          "duration": 0.667
+        },
+        {
+          "name": "Jump_toIdle",
+          "duration": 1.733
+        },
+        {
+          "name": "Walk",
+          "duration": 1.167
+        }
+      ]
+    },
+    "animals/Clownfish": {
+      "name": "Clownfish",
+      "category": "animals",
+      "path": "models/kit/animals/Clownfish.glb",
+      "format": "glb",
+      "compression": "meshopt",
+      "source": "Quaternius Ultimate Animated Animals / Animated Cute Fish Pack",
+      "license": "CC0 1.0",
+      "bytes": 61008,
+      "triangles": 1472,
+      "rawSize": [
+        4.32,
+        3.064,
+        5.218
+      ],
+      "recommendedScale": 0.042,
+      "realWorldSizeM": [
+        0.181,
+        0.129,
+        0.219
+      ],
+      "animations": [
+        {
+          "name": "Attack",
+          "duration": 0.625
+        },
+        {
+          "name": "Death",
+          "duration": 3
+        },
+        {
+          "name": "Out_Of_Water",
+          "duration": 1.5
+        },
+        {
+          "name": "Swimming_Fast",
+          "duration": 1.042
+        },
+        {
+          "name": "Swimming_Impulse",
+          "duration": 1.167
+        },
+        {
+          "name": "Swimming_Normal",
+          "duration": 2.292
+        }
+      ]
+    },
+    "animals/Cow": {
+      "name": "Cow",
+      "category": "animals",
+      "path": "models/kit/animals/Cow.glb",
+      "format": "glb",
+      "compression": "meshopt",
+      "source": "Quaternius Ultimate Animated Animals / Animated Cute Fish Pack",
+      "license": "CC0 1.0",
+      "bytes": 445092,
+      "triangles": 2450,
+      "rawSize": [
+        2.313,
+        4.587,
+        8.069
+      ],
+      "recommendedScale": 0.28,
+      "realWorldSizeM": [
+        0.648,
+        1.284,
+        2.259
+      ],
+      "animations": [
+        {
+          "name": "Attack_Headbutt",
+          "duration": 1.033
+        },
+        {
+          "name": "Attack_Kick",
+          "duration": 1
+        },
+        {
+          "name": "Death",
+          "duration": 1
+        },
+        {
+          "name": "Eating",
+          "duration": 6
+        },
+        {
+          "name": "Gallop",
+          "duration": 0.6
+        },
+        {
+          "name": "Gallop_Jump",
+          "duration": 1.467
+        },
+        {
+          "name": "Idle",
+          "duration": 3.333
+        },
+        {
+          "name": "Idle_2",
+          "duration": 3.333
+        },
+        {
+          "name": "Idle_Headlow",
+          "duration": 3.333
+        },
+        {
+          "name": "Idle_HitReact1",
+          "duration": 0.667
+        },
+        {
+          "name": "Idle_HitReact2",
+          "duration": 0.667
+        },
+        {
+          "name": "Jump_toIdle",
+          "duration": 1.733
+        },
+        {
+          "name": "Walk",
+          "duration": 1.167
+        }
+      ]
+    },
+    "animals/Deer": {
+      "name": "Deer",
+      "category": "animals",
+      "path": "models/kit/animals/Deer.glb",
+      "format": "glb",
+      "compression": "meshopt",
+      "source": "Quaternius Ultimate Animated Animals / Animated Cute Fish Pack",
+      "license": "CC0 1.0",
+      "bytes": 451268,
+      "triangles": 2098,
+      "rawSize": [
+        1.459,
+        4.275,
+        4.398
+      ],
+      "recommendedScale": 0.32,
+      "realWorldSizeM": [
+        0.467,
+        1.368,
+        1.407
+      ],
+      "animations": [
+        {
+          "name": "Attack_Headbutt",
+          "duration": 0.8
+        },
+        {
+          "name": "Attack_Kick",
+          "duration": 0.8
+        },
+        {
+          "name": "Death",
+          "duration": 0.833
+        },
+        {
+          "name": "Eating",
+          "duration": 6
+        },
+        {
+          "name": "Gallop",
+          "duration": 0.533
+        },
+        {
+          "name": "Gallop_Jump",
+          "duration": 1.4
+        },
+        {
+          "name": "Idle",
+          "duration": 3.333
+        },
+        {
+          "name": "Idle_2",
+          "duration": 3.333
+        },
+        {
+          "name": "Idle_Headlow",
+          "duration": 3.333
+        },
+        {
+          "name": "Idle_HitReact1",
+          "duration": 0.467
+        },
+        {
+          "name": "Idle_HitReact2",
+          "duration": 0.533
+        },
+        {
+          "name": "Jump_toIdle",
+          "duration": 1.533
+        },
+        {
+          "name": "Walk",
+          "duration": 1.167
+        }
+      ]
+    },
+    "animals/Donkey": {
+      "name": "Donkey",
+      "category": "animals",
+      "path": "models/kit/animals/Donkey.glb",
+      "format": "glb",
+      "compression": "meshopt",
+      "source": "Quaternius Ultimate Animated Animals / Animated Cute Fish Pack",
+      "license": "CC0 1.0",
+      "bytes": 504376,
+      "triangles": 1998,
+      "rawSize": [
+        1.166,
+        3.955,
+        4.709
+      ],
+      "recommendedScale": 0.32,
+      "realWorldSizeM": [
+        0.373,
+        1.266,
+        1.507
+      ],
+      "animations": [
+        {
+          "name": "Attack_Headbutt",
+          "duration": 1.6
+        },
+        {
+          "name": "Attack_Kick",
+          "duration": 0.8
+        },
+        {
+          "name": "Death",
+          "duration": 1
+        },
+        {
+          "name": "Eating",
+          "duration": 6
+        },
+        {
+          "name": "Gallop",
+          "duration": 0.533
+        },
+        {
+          "name": "Gallop_Jump",
+          "duration": 1.4
+        },
+        {
+          "name": "Idle",
+          "duration": 3.333
+        },
+        {
+          "name": "Idle_2",
+          "duration": 3.333
+        },
+        {
+          "name": "Idle_Headlow",
+          "duration": 3.333
+        },
+        {
+          "name": "Idle_HitReact1",
+          "duration": 0.467
+        },
+        {
+          "name": "Idle_HitReact2",
+          "duration": 0.533
+        },
+        {
+          "name": "Jump_toIdle",
+          "duration": 1.533
+        },
+        {
+          "name": "Walk",
+          "duration": 1.167
+        }
+      ]
+    },
+    "animals/Fox": {
+      "name": "Fox",
+      "category": "animals",
+      "path": "models/kit/animals/Fox.glb",
+      "format": "glb",
+      "compression": "meshopt",
+      "source": "Quaternius Ultimate Animated Animals / Animated Cute Fish Pack",
+      "license": "CC0 1.0",
+      "bytes": 455656,
+      "triangles": 1848,
+      "rawSize": [
+        1.054,
+        2.667,
+        5.6
+      ],
+      "recommendedScale": 0.2,
+      "realWorldSizeM": [
+        0.211,
+        0.533,
+        1.12
+      ],
+      "animations": [
+        {
+          "name": "Attack",
+          "duration": 1.333
+        },
+        {
+          "name": "Death",
+          "duration": 1.067
+        },
+        {
+          "name": "Eating",
+          "duration": 2.533
+        },
+        {
+          "name": "Gallop",
+          "duration": 0.567
+        },
+        {
+          "name": "Gallop_Jump",
+          "duration": 0.933
+        },
+        {
+          "name": "Idle",
+          "duration": 3.333
+        },
+        {
+          "name": "Idle_2",
+          "duration": 3.333
+        },
+        {
+          "name": "Idle_2_HeadLow",
+          "duration": 4
+        },
+        {
+          "name": "Idle_HitReact1",
+          "duration": 0.667
+        },
+        {
+          "name": "Idle_HitReact2",
+          "duration": 0.667
+        },
+        {
+          "name": "Jump_ToIdle",
+          "duration": 1.333
+        },
+        {
+          "name": "Walk",
+          "duration": 1.067
+        }
+      ]
+    },
+    "animals/Goldfish": {
+      "name": "Goldfish",
+      "category": "animals",
+      "path": "models/kit/animals/Goldfish.glb",
+      "format": "glb",
+      "compression": "meshopt",
+      "source": "Quaternius Ultimate Animated Animals / Animated Cute Fish Pack",
+      "license": "CC0 1.0",
+      "bytes": 66964,
+      "triangles": 1476,
+      "rawSize": [
+        3.199,
+        4.523,
+        5.586
+      ],
+      "recommendedScale": 0.045,
+      "realWorldSizeM": [
+        0.144,
+        0.204,
+        0.251
+      ],
+      "animations": [
+        {
+          "name": "Attack",
+          "duration": 0.625
+        },
+        {
+          "name": "Death",
+          "duration": 3
+        },
+        {
+          "name": "Out_Of_Water",
+          "duration": 1.5
+        },
+        {
+          "name": "Swimming_Fast",
+          "duration": 1.042
+        },
+        {
+          "name": "Swimming_Impulse",
+          "duration": 1.167
+        },
+        {
+          "name": "Swimming_Normal",
+          "duration": 2.292
+        }
+      ]
+    },
+    "animals/Horse": {
+      "name": "Horse",
+      "category": "animals",
+      "path": "models/kit/animals/Horse.glb",
+      "format": "glb",
+      "compression": "meshopt",
+      "source": "Quaternius Ultimate Animated Animals / Animated Cute Fish Pack",
+      "license": "CC0 1.0",
+      "bytes": 509348,
+      "triangles": 2179,
+      "rawSize": [
+        1.411,
+        4.825,
+        5.677
+      ],
+      "recommendedScale": 0.35,
+      "realWorldSizeM": [
+        0.494,
+        1.689,
+        1.987
+      ],
+      "animations": [
+        {
+          "name": "Attack_Headbutt",
+          "duration": 1.033
+        },
+        {
+          "name": "Attack_Kick",
+          "duration": 1
+        },
+        {
+          "name": "Death",
+          "duration": 1
+        },
+        {
+          "name": "Eating",
+          "duration": 6
+        },
+        {
+          "name": "Gallop",
+          "duration": 0.6
+        },
+        {
+          "name": "Gallop_Jump",
+          "duration": 1.467
+        },
+        {
+          "name": "Idle",
+          "duration": 3.333
+        },
+        {
+          "name": "Idle_2",
+          "duration": 3.333
+        },
+        {
+          "name": "Idle_Headlow",
+          "duration": 3.333
+        },
+        {
+          "name": "Idle_HitReact1",
+          "duration": 0.667
+        },
+        {
+          "name": "Idle_HitReact2",
+          "duration": 0.667
+        },
+        {
+          "name": "Jump_toIdle",
+          "duration": 1.733
+        },
+        {
+          "name": "Walk",
+          "duration": 1.167
+        }
+      ]
+    },
+    "animals/Horse_White": {
+      "name": "Horse_White",
+      "category": "animals",
+      "path": "models/kit/animals/Horse_White.glb",
+      "format": "glb",
+      "compression": "meshopt",
+      "source": "Quaternius Ultimate Animated Animals / Animated Cute Fish Pack",
+      "license": "CC0 1.0",
+      "bytes": 507160,
+      "triangles": 2179,
+      "rawSize": [
+        1.411,
+        4.825,
+        5.677
+      ],
+      "recommendedScale": 0.35,
+      "realWorldSizeM": [
+        0.494,
+        1.689,
+        1.987
+      ],
+      "animations": [
+        {
+          "name": "Attack_Headbutt",
+          "duration": 1.033
+        },
+        {
+          "name": "Attack_Kick",
+          "duration": 1
+        },
+        {
+          "name": "Death",
+          "duration": 1
+        },
+        {
+          "name": "Eating",
+          "duration": 6
+        },
+        {
+          "name": "Gallop",
+          "duration": 0.6
+        },
+        {
+          "name": "Gallop_Jump",
+          "duration": 1.467
+        },
+        {
+          "name": "Idle",
+          "duration": 3.333
+        },
+        {
+          "name": "Idle_2",
+          "duration": 3.333
+        },
+        {
+          "name": "Idle_Headlow",
+          "duration": 3.333
+        },
+        {
+          "name": "Idle_HitReact1",
+          "duration": 0.667
+        },
+        {
+          "name": "Idle_HitReact2",
+          "duration": 0.667
+        },
+        {
+          "name": "Jump_toIdle",
+          "duration": 1.733
+        },
+        {
+          "name": "Walk",
+          "duration": 1.167
+        }
+      ]
+    },
+    "animals/Husky": {
+      "name": "Husky",
+      "category": "animals",
+      "path": "models/kit/animals/Husky.glb",
+      "format": "glb",
+      "compression": "meshopt",
+      "source": "Quaternius Ultimate Animated Animals / Animated Cute Fish Pack",
+      "license": "CC0 1.0",
+      "bytes": 437392,
+      "triangles": 1920,
+      "rawSize": [
+        0.99,
+        3.183,
+        3.89
+      ],
+      "recommendedScale": 0.22,
+      "realWorldSizeM": [
+        0.218,
+        0.7,
+        0.856
+      ],
+      "animations": [
+        {
+          "name": "Attack",
+          "duration": 1.2
+        },
+        {
+          "name": "Death",
+          "duration": 1.067
+        },
+        {
+          "name": "Eating",
+          "duration": 2.667
+        },
+        {
+          "name": "Gallop",
+          "duration": 0.567
+        },
+        {
+          "name": "Gallop_Jump",
+          "duration": 0.933
+        },
+        {
+          "name": "Idle",
+          "duration": 3.333
+        },
+        {
+          "name": "Idle_2",
+          "duration": 3.333
+        },
+        {
+          "name": "Idle_2_HeadLow",
+          "duration": 4
+        },
+        {
+          "name": "Idle_HitReact1",
+          "duration": 0.667
+        },
+        {
+          "name": "Idle_HitReact2",
+          "duration": 0.667
+        },
+        {
+          "name": "Jump_ToIdle",
+          "duration": 1.333
+        },
+        {
+          "name": "Walk",
+          "duration": 1.067
+        }
+      ]
+    },
+    "animals/Koi": {
+      "name": "Koi",
+      "category": "animals",
+      "path": "models/kit/animals/Koi.glb",
+      "format": "glb",
+      "compression": "meshopt",
+      "source": "Quaternius Ultimate Animated Animals / Animated Cute Fish Pack",
+      "license": "CC0 1.0",
+      "bytes": 64704,
+      "triangles": 1414,
+      "rawSize": [
+        3.121,
+        4.529,
+        5.619
+      ],
+      "recommendedScale": 0.06,
+      "realWorldSizeM": [
+        0.187,
+        0.272,
+        0.337
+      ],
+      "animations": [
+        {
+          "name": "Attack",
+          "duration": 0.625
+        },
+        {
+          "name": "Death",
+          "duration": 3
+        },
+        {
+          "name": "Out_Of_Water",
+          "duration": 1.5
+        },
+        {
+          "name": "Swimming_Fast",
+          "duration": 1.042
+        },
+        {
+          "name": "Swimming_Impulse",
+          "duration": 1.167
+        },
+        {
+          "name": "Swimming_Normal",
+          "duration": 2.292
+        }
+      ]
+    },
+    "animals/ShibaInu": {
+      "name": "ShibaInu",
+      "category": "animals",
+      "path": "models/kit/animals/ShibaInu.glb",
+      "format": "glb",
+      "compression": "meshopt",
+      "source": "Quaternius Ultimate Animated Animals / Animated Cute Fish Pack",
+      "license": "CC0 1.0",
+      "bytes": 417872,
+      "triangles": 1950,
+      "rawSize": [
+        1.071,
+        3.087,
+        4.163
+      ],
+      "recommendedScale": 0.18,
+      "realWorldSizeM": [
+        0.193,
+        0.556,
+        0.749
+      ],
+      "animations": [
+        {
+          "name": "Attack",
+          "duration": 1.2
+        },
+        {
+          "name": "Death",
+          "duration": 1.067
+        },
+        {
+          "name": "Eating",
+          "duration": 2.667
+        },
+        {
+          "name": "Gallop",
+          "duration": 0.567
+        },
+        {
+          "name": "Gallop_Jump",
+          "duration": 0.933
+        },
+        {
+          "name": "Idle",
+          "duration": 3.333
+        },
+        {
+          "name": "Idle_2",
+          "duration": 3.333
+        },
+        {
+          "name": "Idle_2_HeadLow",
+          "duration": 4
+        },
+        {
+          "name": "Idle_HitReact1",
+          "duration": 0.667
+        },
+        {
+          "name": "Idle_HitReact2",
+          "duration": 0.667
+        },
+        {
+          "name": "Jump_ToIdle",
+          "duration": 1.333
+        },
+        {
+          "name": "Walk",
+          "duration": 1.067
+        }
+      ]
+    },
+    "animals/Stag": {
+      "name": "Stag",
+      "category": "animals",
+      "path": "models/kit/animals/Stag.glb",
+      "format": "glb",
+      "compression": "meshopt",
+      "source": "Quaternius Ultimate Animated Animals / Animated Cute Fish Pack",
+      "license": "CC0 1.0",
+      "bytes": 407296,
+      "triangles": 3670,
+      "rawSize": [
+        2.543,
+        5.382,
+        4.838
+      ],
+      "recommendedScale": 0.34,
+      "realWorldSizeM": [
+        0.865,
+        1.83,
+        1.645
+      ],
+      "animations": [
+        {
+          "name": "Attack_Headbutt",
+          "duration": 0.8
+        },
+        {
+          "name": "Attack_Kick",
+          "duration": 0.8
+        },
+        {
+          "name": "Death",
+          "duration": 1.1
+        },
+        {
+          "name": "Eating",
+          "duration": 12.1
+        },
+        {
+          "name": "Gallop",
+          "duration": 0.533
+        },
+        {
+          "name": "Gallop_Jump",
+          "duration": 1.4
+        },
+        {
+          "name": "Idle",
+          "duration": 3.333
+        },
+        {
+          "name": "Idle_2",
+          "duration": 3.333
+        },
+        {
+          "name": "Idle_Headlow",
+          "duration": 3.333
+        },
+        {
+          "name": "Idle_HitReact1",
+          "duration": 0.467
+        },
+        {
+          "name": "Idle_HitReact2",
+          "duration": 0.533
+        },
+        {
+          "name": "Jump_toIdle",
+          "duration": 1.533
+        },
+        {
+          "name": "Walk",
+          "duration": 1.167
+        }
+      ]
+    },
+    "animals/Wolf": {
+      "name": "Wolf",
+      "category": "animals",
+      "path": "models/kit/animals/Wolf.glb",
+      "format": "glb",
+      "compression": "meshopt",
+      "source": "Quaternius Ultimate Animated Animals / Animated Cute Fish Pack",
+      "license": "CC0 1.0",
+      "bytes": 457080,
+      "triangles": 1962,
+      "rawSize": [
+        1.056,
+        2.675,
+        5.275
+      ],
+      "recommendedScale": 0.28,
+      "realWorldSizeM": [
+        0.296,
+        0.749,
+        1.477
+      ],
+      "animations": [
+        {
+          "name": "Attack",
+          "duration": 1.333
+        },
+        {
+          "name": "Death",
+          "duration": 1.067
+        },
+        {
+          "name": "Eating",
+          "duration": 2.533
+        },
+        {
+          "name": "Gallop",
+          "duration": 0.567
+        },
+        {
+          "name": "Gallop_Jump",
+          "duration": 0.933
+        },
+        {
+          "name": "Idle",
+          "duration": 3.333
+        },
+        {
+          "name": "Idle_2",
+          "duration": 3.333
+        },
+        {
+          "name": "Idle_2_HeadLow",
+          "duration": 4
+        },
+        {
+          "name": "Idle_HitReact1",
+          "duration": 0.667
+        },
+        {
+          "name": "Idle_HitReact2",
+          "duration": 0.667
+        },
+        {
+          "name": "Jump_ToIdle",
+          "duration": 1.333
+        },
+        {
+          "name": "Walk",
+          "duration": 1.067
+        }
+      ]
+    },
+    "city/Brick_Window_CurvedDouble": {
+      "name": "Brick_Window_CurvedDouble",
+      "category": "city",
+      "path": "models/kit/city/Brick_Window_CurvedDouble.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Downtown City MegaKit / Poly Haven CC0",
+      "license": "CC0 1.0",
+      "bytes": 128164,
+      "triangles": 857,
+      "rawSize": [
+        4,
+        3,
+        0.26
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        4,
+        3,
+        0.26
+      ],
+      "animations": []
+    },
+    "city/Building_Large_2": {
+      "name": "Building_Large_2",
+      "category": "city",
+      "path": "models/kit/city/Building_Large_2.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Downtown City MegaKit / Poly Haven CC0",
+      "license": "CC0 1.0",
+      "bytes": 392984,
+      "triangles": 35661,
+      "rawSize": [
+        20.644,
+        28,
+        16.645
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        20.644,
+        28,
+        16.645
+      ],
+      "animations": []
+    },
+    "city/Building_Medium_2_001": {
+      "name": "Building_Medium_2_001",
+      "category": "city",
+      "path": "models/kit/city/Building_Medium_2_001.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Downtown City MegaKit / Poly Haven CC0",
+      "license": "CC0 1.0",
+      "bytes": 332716,
+      "triangles": 23450,
+      "rawSize": [
+        15.056,
+        25.009,
+        13.056
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        15.056,
+        25.009,
+        13.056
+      ],
+      "animations": []
+    },
+    "city/Building_Small_1": {
+      "name": "Building_Small_1",
+      "category": "city",
+      "path": "models/kit/city/Building_Small_1.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Downtown City MegaKit / Poly Haven CC0",
+      "license": "CC0 1.0",
+      "bytes": 325156,
+      "triangles": 16059,
+      "rawSize": [
+        12.46,
+        17.026,
+        14.536
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        12.46,
+        17.026,
+        14.536
+      ],
+      "animations": []
+    },
+    "city/Door_1": {
+      "name": "Door_1",
+      "category": "city",
+      "path": "models/kit/city/Door_1.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Downtown City MegaKit / Poly Haven CC0",
+      "license": "CC0 1.0",
+      "bytes": 42160,
+      "triangles": 600,
+      "rawSize": [
+        1,
+        2.2,
+        0.26
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        1,
+        2.2,
+        0.26
+      ],
+      "animations": []
+    },
+    "city/Prop_ACUnit": {
+      "name": "Prop_ACUnit",
+      "category": "city",
+      "path": "models/kit/city/Prop_ACUnit.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Downtown City MegaKit / Poly Haven CC0",
+      "license": "CC0 1.0",
+      "bytes": 88640,
+      "triangles": 132,
+      "rawSize": [
+        0.893,
+        0.6,
+        0.347
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.893,
+        0.6,
+        0.347
+      ],
+      "animations": []
+    },
+    "city/Prop_Bollard": {
+      "name": "Prop_Bollard",
+      "category": "city",
+      "path": "models/kit/city/Prop_Bollard.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Downtown City MegaKit / Poly Haven CC0",
+      "license": "CC0 1.0",
+      "bytes": 39848,
+      "triangles": 190,
+      "rawSize": [
+        0.216,
+        0.892,
+        0.227
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.216,
+        0.892,
+        0.227
+      ],
+      "animations": []
+    },
+    "city/Prop_Drain": {
+      "name": "Prop_Drain",
+      "category": "city",
+      "path": "models/kit/city/Prop_Drain.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Downtown City MegaKit / Poly Haven CC0",
+      "license": "CC0 1.0",
+      "bytes": 87808,
+      "triangles": 10,
+      "rawSize": [
+        0.585,
+        0.04,
+        0.585
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.585,
+        0.04,
+        0.585
+      ],
+      "animations": []
+    },
+    "city/Prop_ManholeCover": {
+      "name": "Prop_ManholeCover",
+      "category": "city",
+      "path": "models/kit/city/Prop_ManholeCover.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Downtown City MegaKit / Poly Haven CC0",
+      "license": "CC0 1.0",
+      "bytes": 88456,
+      "triangles": 118,
+      "rawSize": [
+        0.925,
+        0.033,
+        0.925
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.925,
+        0.033,
+        0.925
+      ],
+      "animations": []
+    },
+    "city/Prop_Planter_Single": {
+      "name": "Prop_Planter_Single",
+      "category": "city",
+      "path": "models/kit/city/Prop_Planter_Single.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Downtown City MegaKit / Poly Haven CC0",
+      "license": "CC0 1.0",
+      "bytes": 105700,
+      "triangles": 118,
+      "rawSize": [
+        2,
+        0.6,
+        2
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        2,
+        0.6,
+        2
+      ],
+      "animations": []
+    },
+    "city/Sidewalk_Corner_Round_3m": {
+      "name": "Sidewalk_Corner_Round_3m",
+      "category": "city",
+      "path": "models/kit/city/Sidewalk_Corner_Round_3m.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Downtown City MegaKit / Poly Haven CC0",
+      "license": "CC0 1.0",
+      "bytes": 40184,
+      "triangles": 161,
+      "rawSize": [
+        3.01,
+        0.15,
+        3.01
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        3.01,
+        0.15,
+        3.01
+      ],
+      "animations": []
+    },
+    "city/Sidewalk_Planter": {
+      "name": "Sidewalk_Planter",
+      "category": "city",
+      "path": "models/kit/city/Sidewalk_Planter.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Downtown City MegaKit / Poly Haven CC0",
+      "license": "CC0 1.0",
+      "bytes": 108316,
+      "triangles": 598,
+      "rawSize": [
+        1.973,
+        0.506,
+        1.765
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        1.973,
+        0.506,
+        1.765
+      ],
+      "animations": []
+    },
+    "city/Sidewalk_Straight_3m": {
+      "name": "Sidewalk_Straight_3m",
+      "category": "city",
+      "path": "models/kit/city/Sidewalk_Straight_3m.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Downtown City MegaKit / Poly Haven CC0",
+      "license": "CC0 1.0",
+      "bytes": 39372,
+      "triangles": 48,
+      "rawSize": [
+        3,
+        0.15,
+        3.01
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        3,
+        0.15,
+        3.01
+      ],
+      "animations": []
+    },
+    "city/Stairs_Entrance_Concrete": {
+      "name": "Stairs_Entrance_Concrete",
+      "category": "city",
+      "path": "models/kit/city/Stairs_Entrance_Concrete.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Downtown City MegaKit / Poly Haven CC0",
+      "license": "CC0 1.0",
+      "bytes": 68424,
+      "triangles": 88,
+      "rawSize": [
+        2,
+        1.007,
+        1.991
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        2,
+        1.007,
+        1.991
+      ],
+      "animations": []
+    },
+    "city/Street_2Lane": {
+      "name": "Street_2Lane",
+      "category": "city",
+      "path": "models/kit/city/Street_2Lane.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Downtown City MegaKit / Poly Haven CC0",
+      "license": "CC0 1.0",
+      "bytes": 225900,
+      "triangles": 179,
+      "rawSize": [
+        6,
+        0.15,
+        12
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        6,
+        0.15,
+        12
+      ],
+      "animations": []
+    },
+    "city/Street_4Lane": {
+      "name": "Street_4Lane",
+      "category": "city",
+      "path": "models/kit/city/Street_4Lane.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Downtown City MegaKit / Poly Haven CC0",
+      "license": "CC0 1.0",
+      "bytes": 226136,
+      "triangles": 165,
+      "rawSize": [
+        6,
+        0.151,
+        18
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        6,
+        0.151,
+        18
+      ],
+      "animations": []
+    },
+    "city/Street_4WayIntersection": {
+      "name": "Street_4WayIntersection",
+      "category": "city",
+      "path": "models/kit/city/Street_4WayIntersection.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Downtown City MegaKit / Poly Haven CC0",
+      "license": "CC0 1.0",
+      "bytes": 228652,
+      "triangles": 811,
+      "rawSize": [
+        24.666,
+        0.151,
+        24.666
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        24.666,
+        0.151,
+        24.666
+      ],
+      "animations": []
+    },
+    "city/Street_Curve_2Lane": {
+      "name": "Street_Curve_2Lane",
+      "category": "city",
+      "path": "models/kit/city/Street_Curve_2Lane.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Downtown City MegaKit / Poly Haven CC0",
+      "license": "CC0 1.0",
+      "bytes": 227636,
+      "triangles": 460,
+      "rawSize": [
+        12,
+        0.15,
+        12
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        12,
+        0.15,
+        12
+      ],
+      "animations": []
+    },
+    "city/Street_TIntersection": {
+      "name": "Street_TIntersection",
+      "category": "city",
+      "path": "models/kit/city/Street_TIntersection.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Downtown City MegaKit / Poly Haven CC0",
+      "license": "CC0 1.0",
+      "bytes": 228848,
+      "triangles": 751,
+      "rawSize": [
+        24.666,
+        0.151,
+        21.333
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        24.666,
+        0.151,
+        21.333
+      ],
+      "animations": []
+    },
+    "city/concrete_road_barrier": {
+      "name": "concrete_road_barrier",
+      "category": "city",
+      "path": "models/kit/city/concrete_road_barrier.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Poly Haven CC0",
+      "license": "CC0 1.0",
+      "bytes": 219604,
+      "triangles": 40778,
+      "rawSize": [
+        1.545,
+        0.831,
+        0.639
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        1.545,
+        0.831,
+        0.639
+      ],
+      "animations": []
+    },
+    "city/fire_hydrant": {
+      "name": "fire_hydrant",
+      "category": "city",
+      "path": "models/kit/city/fire_hydrant.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Poly Haven CC0",
+      "license": "CC0 1.0",
+      "bytes": 431424,
+      "triangles": 78000,
+      "rawSize": [
+        0.875,
+        0.799,
+        0.318
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.875,
+        0.799,
+        0.318
+      ],
+      "animations": []
+    },
+    "city/metal_trash_can": {
+      "name": "metal_trash_can",
+      "category": "city",
+      "path": "models/kit/city/metal_trash_can.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Poly Haven CC0",
+      "license": "CC0 1.0",
+      "bytes": 292868,
+      "triangles": 13664,
+      "rawSize": [
+        1.778,
+        0.906,
+        0.556
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        1.778,
+        0.906,
+        0.556
+      ],
+      "animations": []
+    },
+    "city/painted_wooden_bench": {
+      "name": "painted_wooden_bench",
+      "category": "city",
+      "path": "models/kit/city/painted_wooden_bench.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Poly Haven CC0",
+      "license": "CC0 1.0",
+      "bytes": 61996,
+      "triangles": 624,
+      "rawSize": [
+        1.165,
+        0.889,
+        0.497
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        1.165,
+        0.889,
+        0.497
+      ],
+      "animations": []
+    },
+    "city/street_lamp_01": {
+      "name": "street_lamp_01",
+      "category": "city",
+      "path": "models/kit/city/street_lamp_01.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Poly Haven CC0",
+      "license": "CC0 1.0",
+      "bytes": 115440,
+      "triangles": 20052,
+      "rawSize": [
+        0.704,
+        3.871,
+        0.387
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.704,
+        3.871,
+        0.387
+      ],
+      "animations": []
+    },
+    "food/Apple": {
+      "name": "Apple",
+      "category": "food",
+      "path": "models/kit/food/Apple.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Food Pack",
+      "license": "CC0 1.0",
+      "bytes": 4996,
+      "triangles": 440,
+      "rawSize": [
+        0.112,
+        0.119,
+        0.112
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.112,
+        0.119,
+        0.112
+      ],
+      "animations": []
+    },
+    "food/Banana": {
+      "name": "Banana",
+      "category": "food",
+      "path": "models/kit/food/Banana.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Food Pack",
+      "license": "CC0 1.0",
+      "bytes": 2868,
+      "triangles": 348,
+      "rawSize": [
+        0.165,
+        0.197,
+        0.043
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.165,
+        0.197,
+        0.043
+      ],
+      "animations": []
+    },
+    "food/Bread": {
+      "name": "Bread",
+      "category": "food",
+      "path": "models/kit/food/Bread.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Food Pack",
+      "license": "CC0 1.0",
+      "bytes": 3328,
+      "triangles": 286,
+      "rawSize": [
+        0.097,
+        0.119,
+        0.168
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.097,
+        0.119,
+        0.168
+      ],
+      "animations": []
+    },
+    "food/Burger": {
+      "name": "Burger",
+      "category": "food",
+      "path": "models/kit/food/Burger.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Food Pack",
+      "license": "CC0 1.0",
+      "bytes": 6856,
+      "triangles": 847,
+      "rawSize": [
+        0.231,
+        0.149,
+        0.238
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.231,
+        0.149,
+        0.238
+      ],
+      "animations": []
+    },
+    "food/Carrot": {
+      "name": "Carrot",
+      "category": "food",
+      "path": "models/kit/food/Carrot.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Food Pack",
+      "license": "CC0 1.0",
+      "bytes": 5740,
+      "triangles": 822,
+      "rawSize": [
+        0.133,
+        0.389,
+        0.13
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.133,
+        0.389,
+        0.13
+      ],
+      "animations": []
+    },
+    "food/Cheeseburger": {
+      "name": "Cheeseburger",
+      "category": "food",
+      "path": "models/kit/food/Cheeseburger.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Food Pack",
+      "license": "CC0 1.0",
+      "bytes": 6712,
+      "triangles": 588,
+      "rawSize": [
+        0.205,
+        0.131,
+        0.216
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.205,
+        0.131,
+        0.216
+      ],
+      "animations": []
+    },
+    "food/ChickenLeg": {
+      "name": "ChickenLeg",
+      "category": "food",
+      "path": "models/kit/food/ChickenLeg.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Food Pack",
+      "license": "CC0 1.0",
+      "bytes": 3536,
+      "triangles": 286,
+      "rawSize": [
+        0.196,
+        0.081,
+        0.086
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.196,
+        0.081,
+        0.086
+      ],
+      "animations": []
+    },
+    "food/Chopsticks": {
+      "name": "Chopsticks",
+      "category": "food",
+      "path": "models/kit/food/Chopsticks.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Food Pack",
+      "license": "CC0 1.0",
+      "bytes": 2884,
+      "triangles": 440,
+      "rawSize": [
+        0.228,
+        0.007,
+        0.018
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.228,
+        0.007,
+        0.018
+      ],
+      "animations": []
+    },
+    "food/CookingPot": {
+      "name": "CookingPot",
+      "category": "food",
+      "path": "models/kit/food/CookingPot.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Food Pack",
+      "license": "CC0 1.0",
+      "bytes": 2480,
+      "triangles": 260,
+      "rawSize": [
+        0.338,
+        0.151,
+        0.279
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.338,
+        0.151,
+        0.279
+      ],
+      "animations": []
+    },
+    "food/CookingPot_Soup": {
+      "name": "CookingPot_Soup",
+      "category": "food",
+      "path": "models/kit/food/CookingPot_Soup.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Food Pack",
+      "license": "CC0 1.0",
+      "bytes": 3332,
+      "triangles": 260,
+      "rawSize": [
+        0.338,
+        0.151,
+        0.279
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.338,
+        0.151,
+        0.279
+      ],
+      "animations": []
+    },
+    "food/Croissant": {
+      "name": "Croissant",
+      "category": "food",
+      "path": "models/kit/food/Croissant.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Food Pack",
+      "license": "CC0 1.0",
+      "bytes": 2044,
+      "triangles": 132,
+      "rawSize": [
+        0.183,
+        0.077,
+        0.102
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.183,
+        0.077,
+        0.102
+      ],
+      "animations": []
+    },
+    "food/Cupcake": {
+      "name": "Cupcake",
+      "category": "food",
+      "path": "models/kit/food/Cupcake.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Food Pack",
+      "license": "CC0 1.0",
+      "bytes": 5004,
+      "triangles": 412,
+      "rawSize": [
+        0.103,
+        0.13,
+        0.102
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.103,
+        0.13,
+        0.102
+      ],
+      "animations": []
+    },
+    "food/Donut1": {
+      "name": "Donut1",
+      "category": "food",
+      "path": "models/kit/food/Donut1.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Food Pack",
+      "license": "CC0 1.0",
+      "bytes": 6780,
+      "triangles": 984,
+      "rawSize": [
+        0.12,
+        0.041,
+        0.122
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.12,
+        0.041,
+        0.122
+      ],
+      "animations": []
+    },
+    "food/Egg_Fried": {
+      "name": "Egg_Fried",
+      "category": "food",
+      "path": "models/kit/food/Egg_Fried.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Food Pack",
+      "license": "CC0 1.0",
+      "bytes": 2512,
+      "triangles": 69,
+      "rawSize": [
+        0.167,
+        0.015,
+        0.156
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.167,
+        0.015,
+        0.156
+      ],
+      "animations": []
+    },
+    "food/Fish": {
+      "name": "Fish",
+      "category": "food",
+      "path": "models/kit/food/Fish.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Food Pack",
+      "license": "CC0 1.0",
+      "bytes": 5232,
+      "triangles": 432,
+      "rawSize": [
+        0.448,
+        0.042,
+        0.148
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.448,
+        0.042,
+        0.148
+      ],
+      "animations": []
+    },
+    "food/Fork": {
+      "name": "Fork",
+      "category": "food",
+      "path": "models/kit/food/Fork.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Food Pack",
+      "license": "CC0 1.0",
+      "bytes": 1932,
+      "triangles": 136,
+      "rawSize": [
+        0.029,
+        0.007,
+        0.282
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.029,
+        0.007,
+        0.282
+      ],
+      "animations": []
+    },
+    "food/FryingPan": {
+      "name": "FryingPan",
+      "category": "food",
+      "path": "models/kit/food/FryingPan.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Food Pack",
+      "license": "CC0 1.0",
+      "bytes": 3160,
+      "triangles": 214,
+      "rawSize": [
+        0.243,
+        0.035,
+        0.39
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.243,
+        0.035,
+        0.39
+      ],
+      "animations": []
+    },
+    "food/KetchupBottle": {
+      "name": "KetchupBottle",
+      "category": "food",
+      "path": "models/kit/food/KetchupBottle.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Food Pack",
+      "license": "CC0 1.0",
+      "bytes": 2288,
+      "triangles": 236,
+      "rawSize": [
+        0.07,
+        0.215,
+        0.07
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.07,
+        0.215,
+        0.07
+      ],
+      "animations": []
+    },
+    "food/Knife": {
+      "name": "Knife",
+      "category": "food",
+      "path": "models/kit/food/Knife.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Food Pack",
+      "license": "CC0 1.0",
+      "bytes": 1668,
+      "triangles": 72,
+      "rawSize": [
+        0.023,
+        0.005,
+        0.281
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.023,
+        0.005,
+        0.281
+      ],
+      "animations": []
+    },
+    "food/Pizza": {
+      "name": "Pizza",
+      "category": "food",
+      "path": "models/kit/food/Pizza.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Food Pack",
+      "license": "CC0 1.0",
+      "bytes": 7664,
+      "triangles": 1116,
+      "rawSize": [
+        0.472,
+        0.023,
+        0.47
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.472,
+        0.023,
+        0.47
+      ],
+      "animations": []
+    },
+    "food/Pizza_Slice": {
+      "name": "Pizza_Slice",
+      "category": "food",
+      "path": "models/kit/food/Pizza_Slice.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Food Pack",
+      "license": "CC0 1.0",
+      "bytes": 4472,
+      "triangles": 327,
+      "rawSize": [
+        0.15,
+        0.016,
+        0.163
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.15,
+        0.016,
+        0.163
+      ],
+      "animations": []
+    },
+    "food/Plate": {
+      "name": "Plate",
+      "category": "food",
+      "path": "models/kit/food/Plate.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Food Pack",
+      "license": "CC0 1.0",
+      "bytes": 2044,
+      "triangles": 156,
+      "rawSize": [
+        0.243,
+        0.036,
+        0.256
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.243,
+        0.036,
+        0.256
+      ],
+      "animations": []
+    },
+    "food/Soda": {
+      "name": "Soda",
+      "category": "food",
+      "path": "models/kit/food/Soda.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Food Pack",
+      "license": "CC0 1.0",
+      "bytes": 4256,
+      "triangles": 472,
+      "rawSize": [
+        0.128,
+        0.269,
+        0.128
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.128,
+        0.269,
+        0.128
+      ],
+      "animations": []
+    },
+    "food/Spoon": {
+      "name": "Spoon",
+      "category": "food",
+      "path": "models/kit/food/Spoon.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Food Pack",
+      "license": "CC0 1.0",
+      "bytes": 2028,
+      "triangles": 124,
+      "rawSize": [
+        0.055,
+        0.012,
+        0.264
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.055,
+        0.012,
+        0.264
+      ],
+      "animations": []
+    },
+    "food/Steak": {
+      "name": "Steak",
+      "category": "food",
+      "path": "models/kit/food/Steak.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Food Pack",
+      "license": "CC0 1.0",
+      "bytes": 4172,
+      "triangles": 412,
+      "rawSize": [
+        0.185,
+        0.048,
+        0.268
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.185,
+        0.048,
+        0.268
+      ],
+      "animations": []
+    },
+    "food/Sushi_Nigiri1": {
+      "name": "Sushi_Nigiri1",
+      "category": "food",
+      "path": "models/kit/food/Sushi_Nigiri1.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Food Pack",
+      "license": "CC0 1.0",
+      "bytes": 3372,
+      "triangles": 189,
+      "rawSize": [
+        0.084,
+        0.033,
+        0.038
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.084,
+        0.033,
+        0.038
+      ],
+      "animations": []
+    },
+    "food/Sushi_Roll1": {
+      "name": "Sushi_Roll1",
+      "category": "food",
+      "path": "models/kit/food/Sushi_Roll1.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Food Pack",
+      "license": "CC0 1.0",
+      "bytes": 3628,
+      "triangles": 140,
+      "rawSize": [
+        0.041,
+        0.022,
+        0.041
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.041,
+        0.022,
+        0.041
+      ],
+      "animations": []
+    },
+    "food/Tomato": {
+      "name": "Tomato",
+      "category": "food",
+      "path": "models/kit/food/Tomato.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Food Pack",
+      "license": "CC0 1.0",
+      "bytes": 3724,
+      "triangles": 344,
+      "rawSize": [
+        0.105,
+        0.088,
+        0.105
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.105,
+        0.088,
+        0.105
+      ],
+      "animations": []
+    },
+    "interior/Bathroom_Bathtub": {
+      "name": "Bathroom_Bathtub",
+      "category": "interior",
+      "path": "models/kit/interior/Bathroom_Bathtub.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate House Interior / Furniture Pack",
+      "license": "CC0 1.0",
+      "bytes": 3196,
+      "triangles": 238,
+      "rawSize": [
+        0.884,
+        0.693,
+        2.145
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.884,
+        0.693,
+        2.145
+      ],
+      "animations": []
+    },
+    "interior/Bathroom_Shower1": {
+      "name": "Bathroom_Shower1",
+      "category": "interior",
+      "path": "models/kit/interior/Bathroom_Shower1.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate House Interior / Furniture Pack",
+      "license": "CC0 1.0",
+      "bytes": 5496,
+      "triangles": 650,
+      "rawSize": [
+        1.043,
+        1.951,
+        1.041
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        1.043,
+        1.951,
+        1.041
+      ],
+      "animations": []
+    },
+    "interior/Bathroom_Sink": {
+      "name": "Bathroom_Sink",
+      "category": "interior",
+      "path": "models/kit/interior/Bathroom_Sink.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate House Interior / Furniture Pack",
+      "license": "CC0 1.0",
+      "bytes": 3748,
+      "triangles": 346,
+      "rawSize": [
+        0.764,
+        0.796,
+        0.448
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.764,
+        0.796,
+        0.448
+      ],
+      "animations": []
+    },
+    "interior/Bathroom_Toilet": {
+      "name": "Bathroom_Toilet",
+      "category": "interior",
+      "path": "models/kit/interior/Bathroom_Toilet.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate House Interior / Furniture Pack",
+      "license": "CC0 1.0",
+      "bytes": 3232,
+      "triangles": 400,
+      "rawSize": [
+        0.658,
+        1.045,
+        0.93
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.658,
+        1.045,
+        0.93
+      ],
+      "animations": []
+    },
+    "interior/Bathroom_WashingMachine": {
+      "name": "Bathroom_WashingMachine",
+      "category": "interior",
+      "path": "models/kit/interior/Bathroom_WashingMachine.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate House Interior / Furniture Pack",
+      "license": "CC0 1.0",
+      "bytes": 4332,
+      "triangles": 298,
+      "rawSize": [
+        0.711,
+        0.809,
+        0.728
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.711,
+        0.809,
+        0.728
+      ],
+      "animations": []
+    },
+    "interior/Bed_King": {
+      "name": "Bed_King",
+      "category": "interior",
+      "path": "models/kit/interior/Bed_King.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate House Interior / Furniture Pack",
+      "license": "CC0 1.0",
+      "bytes": 4160,
+      "triangles": 518,
+      "rawSize": [
+        1.685,
+        0.668,
+        2.174
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        1.685,
+        0.668,
+        2.174
+      ],
+      "animations": []
+    },
+    "interior/Bed_Single": {
+      "name": "Bed_Single",
+      "category": "interior",
+      "path": "models/kit/interior/Bed_Single.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate House Interior / Furniture Pack",
+      "license": "CC0 1.0",
+      "bytes": 3676,
+      "triangles": 402,
+      "rawSize": [
+        1.089,
+        0.745,
+        2.167
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        1.089,
+        0.745,
+        2.167
+      ],
+      "animations": []
+    },
+    "interior/Bookshelf": {
+      "name": "Bookshelf",
+      "category": "interior",
+      "path": "models/kit/interior/Bookshelf.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate House Interior / Furniture Pack",
+      "license": "CC0 1.0",
+      "bytes": 1768,
+      "triangles": 120,
+      "rawSize": [
+        1.275,
+        2.441,
+        0.416
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        1.275,
+        2.441,
+        0.416
+      ],
+      "animations": []
+    },
+    "interior/Carpet_1": {
+      "name": "Carpet_1",
+      "category": "interior",
+      "path": "models/kit/interior/Carpet_1.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate House Interior / Furniture Pack",
+      "license": "CC0 1.0",
+      "bytes": 2928,
+      "triangles": 108,
+      "rawSize": [
+        1.172,
+        0.02,
+        1.701
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        1.172,
+        0.02,
+        1.701
+      ],
+      "animations": []
+    },
+    "interior/Chair_1": {
+      "name": "Chair_1",
+      "category": "interior",
+      "path": "models/kit/interior/Chair_1.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate House Interior / Furniture Pack",
+      "license": "CC0 1.0",
+      "bytes": 2292,
+      "triangles": 216,
+      "rawSize": [
+        0.419,
+        0.972,
+        0.454
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.419,
+        0.972,
+        0.454
+      ],
+      "animations": []
+    },
+    "interior/Chair_2": {
+      "name": "Chair_2",
+      "category": "interior",
+      "path": "models/kit/interior/Chair_2.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate House Interior / Furniture Pack",
+      "license": "CC0 1.0",
+      "bytes": 3816,
+      "triangles": 350,
+      "rawSize": [
+        0.419,
+        0.929,
+        0.454
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.419,
+        0.929,
+        0.454
+      ],
+      "animations": []
+    },
+    "interior/Couch_L": {
+      "name": "Couch_L",
+      "category": "interior",
+      "path": "models/kit/interior/Couch_L.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate House Interior / Furniture Pack",
+      "license": "CC0 1.0",
+      "bytes": 6688,
+      "triangles": 1216,
+      "rawSize": [
+        3.088,
+        1.244,
+        2.38
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        3.088,
+        1.244,
+        2.38
+      ],
+      "animations": []
+    },
+    "interior/Couch_Large1": {
+      "name": "Couch_Large1",
+      "category": "interior",
+      "path": "models/kit/interior/Couch_Large1.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate House Interior / Furniture Pack",
+      "license": "CC0 1.0",
+      "bytes": 6752,
+      "triangles": 1256,
+      "rawSize": [
+        3.012,
+        1.159,
+        1.096
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        3.012,
+        1.159,
+        1.096
+      ],
+      "animations": []
+    },
+    "interior/Desk": {
+      "name": "Desk",
+      "category": "interior",
+      "path": "models/kit/interior/Desk.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate House Interior / Furniture Pack",
+      "license": "CC0 1.0",
+      "bytes": 8396,
+      "triangles": 2139,
+      "rawSize": [
+        1.002,
+        0.507,
+        0.466
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        1.002,
+        0.507,
+        0.466
+      ],
+      "animations": []
+    },
+    "interior/Door_1": {
+      "name": "Door_1",
+      "category": "interior",
+      "path": "models/kit/interior/Door_1.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate House Interior / Furniture Pack",
+      "license": "CC0 1.0",
+      "bytes": 3408,
+      "triangles": 408,
+      "rawSize": [
+        0.955,
+        2.303,
+        0.231
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.955,
+        2.303,
+        0.231
+      ],
+      "animations": []
+    },
+    "interior/Drawer_1": {
+      "name": "Drawer_1",
+      "category": "interior",
+      "path": "models/kit/interior/Drawer_1.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate House Interior / Furniture Pack",
+      "license": "CC0 1.0",
+      "bytes": 4392,
+      "triangles": 366,
+      "rawSize": [
+        1.537,
+        0.744,
+        0.615
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        1.537,
+        0.744,
+        0.615
+      ],
+      "animations": []
+    },
+    "interior/Fireplace": {
+      "name": "Fireplace",
+      "category": "interior",
+      "path": "models/kit/interior/Fireplace.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate House Interior / Furniture Pack",
+      "license": "CC0 1.0",
+      "bytes": 2596,
+      "triangles": 338,
+      "rawSize": [
+        1.787,
+        1.409,
+        0.637
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        1.787,
+        1.409,
+        0.637
+      ],
+      "animations": []
+    },
+    "interior/Houseplant_1": {
+      "name": "Houseplant_1",
+      "category": "interior",
+      "path": "models/kit/interior/Houseplant_1.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate House Interior / Furniture Pack",
+      "license": "CC0 1.0",
+      "bytes": 4388,
+      "triangles": 245,
+      "rawSize": [
+        0.423,
+        0.395,
+        0.382
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.423,
+        0.395,
+        0.382
+      ],
+      "animations": []
+    },
+    "interior/Houseplant_4": {
+      "name": "Houseplant_4",
+      "category": "interior",
+      "path": "models/kit/interior/Houseplant_4.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate House Interior / Furniture Pack",
+      "license": "CC0 1.0",
+      "bytes": 4408,
+      "triangles": 316,
+      "rawSize": [
+        0.186,
+        0.511,
+        0.186
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.186,
+        0.511,
+        0.186
+      ],
+      "animations": []
+    },
+    "interior/Kitchen_2Drawers": {
+      "name": "Kitchen_2Drawers",
+      "category": "interior",
+      "path": "models/kit/interior/Kitchen_2Drawers.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate House Interior / Furniture Pack",
+      "license": "CC0 1.0",
+      "bytes": 3404,
+      "triangles": 126,
+      "rawSize": [
+        0.556,
+        0.894,
+        0.616
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.556,
+        0.894,
+        0.616
+      ],
+      "animations": []
+    },
+    "interior/Kitchen_Cabinet1": {
+      "name": "Kitchen_Cabinet1",
+      "category": "interior",
+      "path": "models/kit/interior/Kitchen_Cabinet1.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate House Interior / Furniture Pack",
+      "license": "CC0 1.0",
+      "bytes": 2372,
+      "triangles": 60,
+      "rawSize": [
+        0.556,
+        0.862,
+        0.589
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.556,
+        0.862,
+        0.589
+      ],
+      "animations": []
+    },
+    "interior/Kitchen_Fridge": {
+      "name": "Kitchen_Fridge",
+      "category": "interior",
+      "path": "models/kit/interior/Kitchen_Fridge.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate House Interior / Furniture Pack",
+      "license": "CC0 1.0",
+      "bytes": 3556,
+      "triangles": 331,
+      "rawSize": [
+        0.714,
+        1.82,
+        0.716
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.714,
+        1.82,
+        0.716
+      ],
+      "animations": []
+    },
+    "interior/Kitchen_Oven": {
+      "name": "Kitchen_Oven",
+      "category": "interior",
+      "path": "models/kit/interior/Kitchen_Oven.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate House Interior / Furniture Pack",
+      "license": "CC0 1.0",
+      "bytes": 4556,
+      "triangles": 510,
+      "rawSize": [
+        0.556,
+        0.889,
+        0.616
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.556,
+        0.889,
+        0.616
+      ],
+      "animations": []
+    },
+    "interior/Kitchen_Sink": {
+      "name": "Kitchen_Sink",
+      "category": "interior",
+      "path": "models/kit/interior/Kitchen_Sink.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate House Interior / Furniture Pack",
+      "license": "CC0 1.0",
+      "bytes": 5448,
+      "triangles": 436,
+      "rawSize": [
+        0.556,
+        1.058,
+        0.616
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.556,
+        1.058,
+        0.616
+      ],
+      "animations": []
+    },
+    "interior/Light_Ceiling1": {
+      "name": "Light_Ceiling1",
+      "category": "interior",
+      "path": "models/kit/interior/Light_Ceiling1.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate House Interior / Furniture Pack",
+      "license": "CC0 1.0",
+      "bytes": 4140,
+      "triangles": 269,
+      "rawSize": [
+        0.242,
+        0.452,
+        0.24
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.242,
+        0.452,
+        0.24
+      ],
+      "animations": []
+    },
+    "interior/Light_Desk": {
+      "name": "Light_Desk",
+      "category": "interior",
+      "path": "models/kit/interior/Light_Desk.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate House Interior / Furniture Pack",
+      "license": "CC0 1.0",
+      "bytes": 4592,
+      "triangles": 356,
+      "rawSize": [
+        0.138,
+        0.315,
+        0.249
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.138,
+        0.315,
+        0.249
+      ],
+      "animations": []
+    },
+    "interior/Light_Floor1": {
+      "name": "Light_Floor1",
+      "category": "interior",
+      "path": "models/kit/interior/Light_Floor1.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate House Interior / Furniture Pack",
+      "license": "CC0 1.0",
+      "bytes": 3940,
+      "triangles": 226,
+      "rawSize": [
+        0.154,
+        0.882,
+        0.162
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.154,
+        0.882,
+        0.162
+      ],
+      "animations": []
+    },
+    "interior/NightStand_1": {
+      "name": "NightStand_1",
+      "category": "interior",
+      "path": "models/kit/interior/NightStand_1.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate House Interior / Furniture Pack",
+      "license": "CC0 1.0",
+      "bytes": 3004,
+      "triangles": 172,
+      "rawSize": [
+        0.524,
+        0.454,
+        0.524
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.524,
+        0.454,
+        0.524
+      ],
+      "animations": []
+    },
+    "interior/OfficeChair": {
+      "name": "OfficeChair",
+      "category": "interior",
+      "path": "models/kit/interior/OfficeChair.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate House Interior / Furniture Pack",
+      "license": "CC0 1.0",
+      "bytes": 11548,
+      "triangles": 2058,
+      "rawSize": [
+        0.397,
+        0.62,
+        0.444
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.397,
+        0.62,
+        0.444
+      ],
+      "animations": []
+    },
+    "interior/Stool": {
+      "name": "Stool",
+      "category": "interior",
+      "path": "models/kit/interior/Stool.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate House Interior / Furniture Pack",
+      "license": "CC0 1.0",
+      "bytes": 4348,
+      "triangles": 498,
+      "rawSize": [
+        0.371,
+        0.755,
+        0.391
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.371,
+        0.755,
+        0.391
+      ],
+      "animations": []
+    },
+    "interior/Table_RoundLarge": {
+      "name": "Table_RoundLarge",
+      "category": "interior",
+      "path": "models/kit/interior/Table_RoundLarge.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate House Interior / Furniture Pack",
+      "license": "CC0 1.0",
+      "bytes": 3368,
+      "triangles": 548,
+      "rawSize": [
+        2.042,
+        0.617,
+        1.067
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        2.042,
+        0.617,
+        1.067
+      ],
+      "animations": []
+    },
+    "interior/Trashcan_Small1": {
+      "name": "Trashcan_Small1",
+      "category": "interior",
+      "path": "models/kit/interior/Trashcan_Small1.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate House Interior / Furniture Pack",
+      "license": "CC0 1.0",
+      "bytes": 3552,
+      "triangles": 260,
+      "rawSize": [
+        0.277,
+        0.392,
+        0.168
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.277,
+        0.392,
+        0.168
+      ],
+      "animations": []
+    },
+    "interior/Window_Large1": {
+      "name": "Window_Large1",
+      "category": "interior",
+      "path": "models/kit/interior/Window_Large1.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate House Interior / Furniture Pack",
+      "license": "CC0 1.0",
+      "bytes": 2736,
+      "triangles": 224,
+      "rawSize": [
+        1.008,
+        0.934,
+        0.078
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        1.008,
+        0.934,
+        0.078
+      ],
+      "animations": []
+    },
+    "nature/Bamboo_Crop": {
+      "name": "Bamboo_Crop",
+      "category": "nature",
+      "path": "models/kit/nature/Bamboo_Crop.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Stylized Nature / Nature / Crops",
+      "license": "CC0 1.0",
+      "bytes": 2736,
+      "triangles": 108,
+      "rawSize": [
+        0.155,
+        0.522,
+        0.159
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.155,
+        0.522,
+        0.159
+      ],
+      "animations": []
+    },
+    "nature/BirchTree_1": {
+      "name": "BirchTree_1",
+      "category": "nature",
+      "path": "models/kit/nature/BirchTree_1.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Stylized Nature / Nature / Crops",
+      "license": "CC0 1.0",
+      "bytes": 123136,
+      "triangles": 4348,
+      "rawSize": [
+        2.708,
+        5.453,
+        1.943
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        2.708,
+        5.453,
+        1.943
+      ],
+      "animations": []
+    },
+    "nature/BirchTree_2": {
+      "name": "BirchTree_2",
+      "category": "nature",
+      "path": "models/kit/nature/BirchTree_2.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Stylized Nature / Nature / Crops",
+      "license": "CC0 1.0",
+      "bytes": 136452,
+      "triangles": 6846,
+      "rawSize": [
+        3.347,
+        7.57,
+        2.813
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        3.347,
+        7.57,
+        2.813
+      ],
+      "animations": []
+    },
+    "nature/BirchTree_Autumn_1": {
+      "name": "BirchTree_Autumn_1",
+      "category": "nature",
+      "path": "models/kit/nature/BirchTree_Autumn_1.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Stylized Nature / Nature / Crops",
+      "license": "CC0 1.0",
+      "bytes": 11584,
+      "triangles": 1686,
+      "rawSize": [
+        3.404,
+        7.147,
+        4.959
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        3.404,
+        7.147,
+        4.959
+      ],
+      "animations": []
+    },
+    "nature/Bush_Large": {
+      "name": "Bush_Large",
+      "category": "nature",
+      "path": "models/kit/nature/Bush_Large.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Stylized Nature / Nature / Crops",
+      "license": "CC0 1.0",
+      "bytes": 38992,
+      "triangles": 276,
+      "rawSize": [
+        1.903,
+        1.219,
+        0.724
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        1.903,
+        1.219,
+        0.724
+      ],
+      "animations": []
+    },
+    "nature/Cactus_1": {
+      "name": "Cactus_1",
+      "category": "nature",
+      "path": "models/kit/nature/Cactus_1.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Stylized Nature / Nature / Crops",
+      "license": "CC0 1.0",
+      "bytes": 4684,
+      "triangles": 434,
+      "rawSize": [
+        0.55,
+        1.008,
+        0.563
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.55,
+        1.008,
+        0.563
+      ],
+      "animations": []
+    },
+    "nature/Carrot_Crop": {
+      "name": "Carrot_Crop",
+      "category": "nature",
+      "path": "models/kit/nature/Carrot_Crop.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Stylized Nature / Nature / Crops",
+      "license": "CC0 1.0",
+      "bytes": 3944,
+      "triangles": 186,
+      "rawSize": [
+        0.275,
+        1.013,
+        0.275
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.275,
+        1.013,
+        0.275
+      ],
+      "animations": []
+    },
+    "nature/Corn_Crop": {
+      "name": "Corn_Crop",
+      "category": "nature",
+      "path": "models/kit/nature/Corn_Crop.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Stylized Nature / Nature / Crops",
+      "license": "CC0 1.0",
+      "bytes": 2616,
+      "triangles": 80,
+      "rawSize": [
+        0.557,
+        0.238,
+        0.238
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.557,
+        0.238,
+        0.238
+      ],
+      "animations": []
+    },
+    "nature/DeadTree_1": {
+      "name": "DeadTree_1",
+      "category": "nature",
+      "path": "models/kit/nature/DeadTree_1.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Stylized Nature / Nature / Crops",
+      "license": "CC0 1.0",
+      "bytes": 40720,
+      "triangles": 4390,
+      "rawSize": [
+        3.092,
+        6.196,
+        1.295
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        3.092,
+        6.196,
+        1.295
+      ],
+      "animations": []
+    },
+    "nature/Lilypad": {
+      "name": "Lilypad",
+      "category": "nature",
+      "path": "models/kit/nature/Lilypad.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Stylized Nature / Nature / Crops",
+      "license": "CC0 1.0",
+      "bytes": 4068,
+      "triangles": 372,
+      "rawSize": [
+        1.197,
+        0.221,
+        1.189
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        1.197,
+        0.221,
+        1.189
+      ],
+      "animations": []
+    },
+    "nature/MapleTree_1": {
+      "name": "MapleTree_1",
+      "category": "nature",
+      "path": "models/kit/nature/MapleTree_1.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Stylized Nature / Nature / Crops",
+      "license": "CC0 1.0",
+      "bytes": 100928,
+      "triangles": 3508,
+      "rawSize": [
+        6.229,
+        6.644,
+        4.904
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        6.229,
+        6.644,
+        4.904
+      ],
+      "animations": []
+    },
+    "nature/MapleTree_2": {
+      "name": "MapleTree_2",
+      "category": "nature",
+      "path": "models/kit/nature/MapleTree_2.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Stylized Nature / Nature / Crops",
+      "license": "CC0 1.0",
+      "bytes": 108716,
+      "triangles": 4480,
+      "rawSize": [
+        6.701,
+        6.714,
+        6.244
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        6.701,
+        6.714,
+        6.244
+      ],
+      "animations": []
+    },
+    "nature/PalmTree_1": {
+      "name": "PalmTree_1",
+      "category": "nature",
+      "path": "models/kit/nature/PalmTree_1.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Stylized Nature / Nature / Crops",
+      "license": "CC0 1.0",
+      "bytes": 74400,
+      "triangles": 472,
+      "rawSize": [
+        5.092,
+        5.103,
+        4.947
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        5.092,
+        5.103,
+        4.947
+      ],
+      "animations": []
+    },
+    "nature/PalmTree_2": {
+      "name": "PalmTree_2",
+      "category": "nature",
+      "path": "models/kit/nature/PalmTree_2.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Stylized Nature / Nature / Crops",
+      "license": "CC0 1.0",
+      "bytes": 73824,
+      "triangles": 368,
+      "rawSize": [
+        5.583,
+        5.28,
+        4.769
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        5.583,
+        5.28,
+        4.769
+      ],
+      "animations": []
+    },
+    "nature/PineTree_1": {
+      "name": "PineTree_1",
+      "category": "nature",
+      "path": "models/kit/nature/PineTree_1.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Stylized Nature / Nature / Crops",
+      "license": "CC0 1.0",
+      "bytes": 109808,
+      "triangles": 1720,
+      "rawSize": [
+        2.977,
+        4.502,
+        3.034
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        2.977,
+        4.502,
+        3.034
+      ],
+      "animations": []
+    },
+    "nature/PineTree_2": {
+      "name": "PineTree_2",
+      "category": "nature",
+      "path": "models/kit/nature/PineTree_2.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Stylized Nature / Nature / Crops",
+      "license": "CC0 1.0",
+      "bytes": 113040,
+      "triangles": 2188,
+      "rawSize": [
+        3.277,
+        6.909,
+        2.979
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        3.277,
+        6.909,
+        2.979
+      ],
+      "animations": []
+    },
+    "nature/Pumpkin_Crop": {
+      "name": "Pumpkin_Crop",
+      "category": "nature",
+      "path": "models/kit/nature/Pumpkin_Crop.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Stylized Nature / Nature / Crops",
+      "license": "CC0 1.0",
+      "bytes": 3992,
+      "triangles": 396,
+      "rawSize": [
+        0.676,
+        0.638,
+        0.665
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.676,
+        0.638,
+        0.665
+      ],
+      "animations": []
+    },
+    "nature/Rice_Crop": {
+      "name": "Rice_Crop",
+      "category": "nature",
+      "path": "models/kit/nature/Rice_Crop.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Stylized Nature / Nature / Crops",
+      "license": "CC0 1.0",
+      "bytes": 2988,
+      "triangles": 370,
+      "rawSize": [
+        1.042,
+        0.052,
+        0.445
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        1.042,
+        0.052,
+        0.445
+      ],
+      "animations": []
+    },
+    "nature/Rock_1": {
+      "name": "Rock_1",
+      "category": "nature",
+      "path": "models/kit/nature/Rock_1.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Stylized Nature / Nature / Crops",
+      "license": "CC0 1.0",
+      "bytes": 21008,
+      "triangles": 226,
+      "rawSize": [
+        0.711,
+        1.082,
+        0.887
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.711,
+        1.082,
+        0.887
+      ],
+      "animations": []
+    },
+    "nature/Rock_2": {
+      "name": "Rock_2",
+      "category": "nature",
+      "path": "models/kit/nature/Rock_2.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Stylized Nature / Nature / Crops",
+      "license": "CC0 1.0",
+      "bytes": 20904,
+      "triangles": 202,
+      "rawSize": [
+        1.054,
+        1.125,
+        1.076
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        1.054,
+        1.125,
+        1.076
+      ],
+      "animations": []
+    },
+    "nature/Tomato_Crop": {
+      "name": "Tomato_Crop",
+      "category": "nature",
+      "path": "models/kit/nature/Tomato_Crop.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Stylized Nature / Nature / Crops",
+      "license": "CC0 1.0",
+      "bytes": 3720,
+      "triangles": 344,
+      "rawSize": [
+        0.205,
+        0.17,
+        0.205
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.205,
+        0.17,
+        0.205
+      ],
+      "animations": []
+    },
+    "nature/TreeStump": {
+      "name": "TreeStump",
+      "category": "nature",
+      "path": "models/kit/nature/TreeStump.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Stylized Nature / Nature / Crops",
+      "license": "CC0 1.0",
+      "bytes": 4108,
+      "triangles": 231,
+      "rawSize": [
+        1.36,
+        0.622,
+        1.031
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        1.36,
+        0.622,
+        1.031
+      ],
+      "animations": []
+    },
+    "nature/Wheat": {
+      "name": "Wheat",
+      "category": "nature",
+      "path": "models/kit/nature/Wheat.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Stylized Nature / Nature / Crops",
+      "license": "CC0 1.0",
+      "bytes": 3128,
+      "triangles": 408,
+      "rawSize": [
+        0.358,
+        1.102,
+        0.357
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.358,
+        1.102,
+        0.357
+      ],
+      "animations": []
+    },
+    "nature/Willow_1": {
+      "name": "Willow_1",
+      "category": "nature",
+      "path": "models/kit/nature/Willow_1.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Stylized Nature / Nature / Crops",
+      "license": "CC0 1.0",
+      "bytes": 10352,
+      "triangles": 1928,
+      "rawSize": [
+        2.899,
+        5.692,
+        5.107
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        2.899,
+        5.692,
+        5.107
+      ],
+      "animations": []
+    },
+    "nature/WoodLog": {
+      "name": "WoodLog",
+      "category": "nature",
+      "path": "models/kit/nature/WoodLog.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Ultimate Stylized Nature / Nature / Crops",
+      "license": "CC0 1.0",
+      "bytes": 5276,
+      "triangles": 464,
+      "rawSize": [
+        0.633,
+        0.748,
+        2.67
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.633,
+        0.748,
+        2.67
+      ],
+      "animations": []
+    },
+    "vehicles/CargoTrain_Container": {
+      "name": "CargoTrain_Container",
+      "category": "vehicles",
+      "path": "models/kit/vehicles/CargoTrain_Container.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Realistic Car Pack / Train Pack",
+      "license": "CC0 1.0",
+      "bytes": 13240,
+      "triangles": 3778,
+      "rawSize": [
+        9.261,
+        2.579,
+        2.063
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        9.261,
+        2.579,
+        2.063
+      ],
+      "animations": []
+    },
+    "vehicles/Cop": {
+      "name": "Cop",
+      "category": "vehicles",
+      "path": "models/kit/vehicles/Cop.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Realistic Car Pack / Train Pack",
+      "license": "CC0 1.0",
+      "bytes": 15764,
+      "triangles": 3194,
+      "rawSize": [
+        1.778,
+        1.239,
+        3.73
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        1.778,
+        1.239,
+        3.73
+      ],
+      "animations": []
+    },
+    "vehicles/HighSpeed_Front": {
+      "name": "HighSpeed_Front",
+      "category": "vehicles",
+      "path": "models/kit/vehicles/HighSpeed_Front.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Realistic Car Pack / Train Pack",
+      "license": "CC0 1.0",
+      "bytes": 16320,
+      "triangles": 4476,
+      "rawSize": [
+        12.164,
+        1.904,
+        2.028
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        12.164,
+        1.904,
+        2.028
+      ],
+      "animations": []
+    },
+    "vehicles/Locomotive_CoalTender": {
+      "name": "Locomotive_CoalTender",
+      "category": "vehicles",
+      "path": "models/kit/vehicles/Locomotive_CoalTender.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Realistic Car Pack / Train Pack",
+      "license": "CC0 1.0",
+      "bytes": 10712,
+      "triangles": 2519,
+      "rawSize": [
+        5.212,
+        2.347,
+        2.019
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        5.212,
+        2.347,
+        2.019
+      ],
+      "animations": []
+    },
+    "vehicles/Locomotive_Front": {
+      "name": "Locomotive_Front",
+      "category": "vehicles",
+      "path": "models/kit/vehicles/Locomotive_Front.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Realistic Car Pack / Train Pack",
+      "license": "CC0 1.0",
+      "bytes": 49944,
+      "triangles": 14900,
+      "rawSize": [
+        8.089,
+        3.583,
+        2.867
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        8.089,
+        3.583,
+        2.867
+      ],
+      "animations": []
+    },
+    "vehicles/Locomotive_PassengerWagon": {
+      "name": "Locomotive_PassengerWagon",
+      "category": "vehicles",
+      "path": "models/kit/vehicles/Locomotive_PassengerWagon.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Realistic Car Pack / Train Pack",
+      "license": "CC0 1.0",
+      "bytes": 10536,
+      "triangles": 3084,
+      "rawSize": [
+        8.063,
+        2.947,
+        2.102
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        8.063,
+        2.947,
+        2.102
+      ],
+      "animations": []
+    },
+    "vehicles/NormalCar1": {
+      "name": "NormalCar1",
+      "category": "vehicles",
+      "path": "models/kit/vehicles/NormalCar1.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Realistic Car Pack / Train Pack",
+      "license": "CC0 1.0",
+      "bytes": 13936,
+      "triangles": 2918,
+      "rawSize": [
+        1.807,
+        1.177,
+        4.221
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        1.807,
+        1.177,
+        4.221
+      ],
+      "animations": []
+    },
+    "vehicles/NormalCar2": {
+      "name": "NormalCar2",
+      "category": "vehicles",
+      "path": "models/kit/vehicles/NormalCar2.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Realistic Car Pack / Train Pack",
+      "license": "CC0 1.0",
+      "bytes": 17008,
+      "triangles": 3073,
+      "rawSize": [
+        1.638,
+        1.146,
+        3.31
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        1.638,
+        1.146,
+        3.31
+      ],
+      "animations": []
+    },
+    "vehicles/RailwayTrack_Straight": {
+      "name": "RailwayTrack_Straight",
+      "category": "vehicles",
+      "path": "models/kit/vehicles/RailwayTrack_Straight.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Realistic Car Pack / Train Pack",
+      "license": "CC0 1.0",
+      "bytes": 4120,
+      "triangles": 1420,
+      "rawSize": [
+        18,
+        0.143,
+        1.26
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        18,
+        0.143,
+        1.26
+      ],
+      "animations": []
+    },
+    "vehicles/SUV": {
+      "name": "SUV",
+      "category": "vehicles",
+      "path": "models/kit/vehicles/SUV.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Realistic Car Pack / Train Pack",
+      "license": "CC0 1.0",
+      "bytes": 16076,
+      "triangles": 3250,
+      "rawSize": [
+        2.111,
+        1.528,
+        4.209
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        2.111,
+        1.528,
+        4.209
+      ],
+      "animations": []
+    },
+    "vehicles/SportsCar": {
+      "name": "SportsCar",
+      "category": "vehicles",
+      "path": "models/kit/vehicles/SportsCar.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Realistic Car Pack / Train Pack",
+      "license": "CC0 1.0",
+      "bytes": 14360,
+      "triangles": 3028,
+      "rawSize": [
+        1.804,
+        1.156,
+        3.969
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        1.804,
+        1.156,
+        3.969
+      ],
+      "animations": []
+    },
+    "vehicles/SportsCar2": {
+      "name": "SportsCar2",
+      "category": "vehicles",
+      "path": "models/kit/vehicles/SportsCar2.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Realistic Car Pack / Train Pack",
+      "license": "CC0 1.0",
+      "bytes": 15548,
+      "triangles": 3116,
+      "rawSize": [
+        1.872,
+        1.203,
+        3.927
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        1.872,
+        1.203,
+        3.927
+      ],
+      "animations": []
+    },
+    "vehicles/Taxi": {
+      "name": "Taxi",
+      "category": "vehicles",
+      "path": "models/kit/vehicles/Taxi.glb",
+      "format": "glb",
+      "compression": "draco",
+      "source": "Quaternius Realistic Car Pack / Train Pack",
+      "license": "CC0 1.0",
+      "bytes": 15244,
+      "triangles": 3242,
+      "rawSize": [
+        1.807,
+        1.311,
+        4.221
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        1.807,
+        1.311,
+        4.221
+      ],
+      "animations": []
+    },
+    "nature/Bush_Common": {
+      "name": "Bush_Common",
+      "category": "nature",
+      "path": "models/kit/nature/Bush_Common.gltf",
+      "format": "gltf",
+      "compression": "none",
+      "source": "Quaternius Stylized Nature MegaKit (Legacy Repo)",
+      "license": "CC0 1.0",
+      "bytes": 1713,
+      "triangles": 900,
+      "rawSize": [
+        1.915,
+        1.582,
+        1.965
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        1.915,
+        1.582,
+        1.965
+      ],
+      "animations": []
+    },
+    "nature/Bush_Common_Flowers": {
+      "name": "Bush_Common_Flowers",
+      "category": "nature",
+      "path": "models/kit/nature/Bush_Common_Flowers.gltf",
+      "format": "gltf",
+      "compression": "none",
+      "source": "Quaternius Stylized Nature MegaKit (Legacy Repo)",
+      "license": "CC0 1.0",
+      "bytes": 2980,
+      "triangles": 1368,
+      "rawSize": [
+        1.915,
+        1.582,
+        1.965
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        1.915,
+        1.582,
+        1.965
+      ],
+      "animations": []
+    },
+    "nature/Clover_1": {
+      "name": "Clover_1",
+      "category": "nature",
+      "path": "models/kit/nature/Clover_1.gltf",
+      "format": "gltf",
+      "compression": "none",
+      "source": "Quaternius Stylized Nature MegaKit (Legacy Repo)",
+      "license": "CC0 1.0",
+      "bytes": 1684,
+      "triangles": 379,
+      "rawSize": [
+        0.796,
+        1.145,
+        0.764
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.796,
+        1.145,
+        0.764
+      ],
+      "animations": []
+    },
+    "nature/CommonTree_1": {
+      "name": "CommonTree_1",
+      "category": "nature",
+      "path": "models/kit/nature/CommonTree_1.gltf",
+      "format": "gltf",
+      "compression": "none",
+      "source": "Quaternius Stylized Nature MegaKit (Legacy Repo)",
+      "license": "CC0 1.0",
+      "bytes": 3132,
+      "triangles": 6265,
+      "rawSize": [
+        4.311,
+        7.265,
+        4.578
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        4.311,
+        7.265,
+        4.578
+      ],
+      "animations": []
+    },
+    "nature/CommonTree_2": {
+      "name": "CommonTree_2",
+      "category": "nature",
+      "path": "models/kit/nature/CommonTree_2.gltf",
+      "format": "gltf",
+      "compression": "none",
+      "source": "Quaternius Stylized Nature MegaKit (Legacy Repo)",
+      "license": "CC0 1.0",
+      "bytes": 3129,
+      "triangles": 5648,
+      "rawSize": [
+        4.464,
+        7.643,
+        4.276
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        4.464,
+        7.643,
+        4.276
+      ],
+      "animations": []
+    },
+    "nature/CommonTree_3": {
+      "name": "CommonTree_3",
+      "category": "nature",
+      "path": "models/kit/nature/CommonTree_3.gltf",
+      "format": "gltf",
+      "compression": "none",
+      "source": "Quaternius Stylized Nature MegaKit (Legacy Repo)",
+      "license": "CC0 1.0",
+      "bytes": 3127,
+      "triangles": 3505,
+      "rawSize": [
+        4.063,
+        9.425,
+        4.241
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        4.063,
+        9.425,
+        4.241
+      ],
+      "animations": []
+    },
+    "nature/CommonTree_4": {
+      "name": "CommonTree_4",
+      "category": "nature",
+      "path": "models/kit/nature/CommonTree_4.gltf",
+      "format": "gltf",
+      "compression": "none",
+      "source": "Quaternius Stylized Nature MegaKit (Legacy Repo)",
+      "license": "CC0 1.0",
+      "bytes": 3128,
+      "triangles": 4066,
+      "rawSize": [
+        3.826,
+        9.438,
+        3.755
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        3.826,
+        9.438,
+        3.755
+      ],
+      "animations": []
+    },
+    "nature/Fern_1": {
+      "name": "Fern_1",
+      "category": "nature",
+      "path": "models/kit/nature/Fern_1.gltf",
+      "format": "gltf",
+      "compression": "none",
+      "source": "Quaternius Stylized Nature MegaKit (Legacy Repo)",
+      "license": "CC0 1.0",
+      "bytes": 1668,
+      "triangles": 288,
+      "rawSize": [
+        2.827,
+        0.84,
+        2.652
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        2.827,
+        0.84,
+        2.652
+      ],
+      "animations": []
+    },
+    "nature/Flower_3_Group": {
+      "name": "Flower_3_Group",
+      "category": "nature",
+      "path": "models/kit/nature/Flower_3_Group.gltf",
+      "format": "gltf",
+      "compression": "none",
+      "source": "Quaternius Stylized Nature MegaKit (Legacy Repo)",
+      "license": "CC0 1.0",
+      "bytes": 2951,
+      "triangles": 755,
+      "rawSize": [
+        1.488,
+        2.055,
+        1.591
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        1.488,
+        2.055,
+        1.591
+      ],
+      "animations": []
+    },
+    "nature/Flower_4_Group": {
+      "name": "Flower_4_Group",
+      "category": "nature",
+      "path": "models/kit/nature/Flower_4_Group.gltf",
+      "format": "gltf",
+      "compression": "none",
+      "source": "Quaternius Stylized Nature MegaKit (Legacy Repo)",
+      "license": "CC0 1.0",
+      "bytes": 2967,
+      "triangles": 1690,
+      "rawSize": [
+        1.781,
+        2.487,
+        1.368
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        1.781,
+        2.487,
+        1.368
+      ],
+      "animations": []
+    },
+    "nature/Grass_Common_Short": {
+      "name": "Grass_Common_Short",
+      "category": "nature",
+      "path": "models/kit/nature/Grass_Common_Short.gltf",
+      "format": "gltf",
+      "compression": "none",
+      "source": "Quaternius Stylized Nature MegaKit (Legacy Repo)",
+      "license": "CC0 1.0",
+      "bytes": 1637,
+      "triangles": 155,
+      "rawSize": [
+        0.639,
+        1.334,
+        0.737
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.639,
+        1.334,
+        0.737
+      ],
+      "animations": []
+    },
+    "nature/Grass_Common_Tall": {
+      "name": "Grass_Common_Tall",
+      "category": "nature",
+      "path": "models/kit/nature/Grass_Common_Tall.gltf",
+      "format": "gltf",
+      "compression": "none",
+      "source": "Quaternius Stylized Nature MegaKit (Legacy Repo)",
+      "license": "CC0 1.0",
+      "bytes": 1639,
+      "triangles": 326,
+      "rawSize": [
+        0.895,
+        1.873,
+        0.993
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.895,
+        1.873,
+        0.993
+      ],
+      "animations": []
+    },
+    "nature/Grass_Wispy_Short": {
+      "name": "Grass_Wispy_Short",
+      "category": "nature",
+      "path": "models/kit/nature/Grass_Wispy_Short.gltf",
+      "format": "gltf",
+      "compression": "none",
+      "source": "Quaternius Stylized Nature MegaKit (Legacy Repo)",
+      "license": "CC0 1.0",
+      "bytes": 1639,
+      "triangles": 494,
+      "rawSize": [
+        1.322,
+        1.072,
+        1.21
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        1.322,
+        1.072,
+        1.21
+      ],
+      "animations": []
+    },
+    "nature/Grass_Wispy_Tall": {
+      "name": "Grass_Wispy_Tall",
+      "category": "nature",
+      "path": "models/kit/nature/Grass_Wispy_Tall.gltf",
+      "format": "gltf",
+      "compression": "none",
+      "source": "Quaternius Stylized Nature MegaKit (Legacy Repo)",
+      "license": "CC0 1.0",
+      "bytes": 1637,
+      "triangles": 622,
+      "rawSize": [
+        1.54,
+        1.672,
+        1.594
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        1.54,
+        1.672,
+        1.594
+      ],
+      "animations": []
+    },
+    "nature/Pebble_Round_1": {
+      "name": "Pebble_Round_1",
+      "category": "nature",
+      "path": "models/kit/nature/Pebble_Round_1.gltf",
+      "format": "gltf",
+      "compression": "none",
+      "source": "Quaternius Stylized Nature MegaKit (Legacy Repo)",
+      "license": "CC0 1.0",
+      "bytes": 1499,
+      "triangles": 136,
+      "rawSize": [
+        0.5,
+        0.095,
+        0.367
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.5,
+        0.095,
+        0.367
+      ],
+      "animations": []
+    },
+    "nature/Pebble_Round_2": {
+      "name": "Pebble_Round_2",
+      "category": "nature",
+      "path": "models/kit/nature/Pebble_Round_2.gltf",
+      "format": "gltf",
+      "compression": "none",
+      "source": "Quaternius Stylized Nature MegaKit (Legacy Repo)",
+      "license": "CC0 1.0",
+      "bytes": 1497,
+      "triangles": 114,
+      "rawSize": [
+        0.449,
+        0.094,
+        0.411
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        0.449,
+        0.094,
+        0.411
+      ],
+      "animations": []
+    },
+    "nature/Plant_1_Big": {
+      "name": "Plant_1_Big",
+      "category": "nature",
+      "path": "models/kit/nature/Plant_1_Big.gltf",
+      "format": "gltf",
+      "compression": "none",
+      "source": "Quaternius Stylized Nature MegaKit (Legacy Repo)",
+      "license": "CC0 1.0",
+      "bytes": 1685,
+      "triangles": 360,
+      "rawSize": [
+        1.807,
+        2.348,
+        1.954
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        1.807,
+        2.348,
+        1.954
+      ],
+      "animations": []
+    },
+    "nature/Plant_7_Big": {
+      "name": "Plant_7_Big",
+      "category": "nature",
+      "path": "models/kit/nature/Plant_7_Big.gltf",
+      "format": "gltf",
+      "compression": "none",
+      "source": "Quaternius Stylized Nature MegaKit (Legacy Repo)",
+      "license": "CC0 1.0",
+      "bytes": 1502,
+      "triangles": 112,
+      "rawSize": [
+        1.311,
+        0.253,
+        1.362
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        1.311,
+        0.253,
+        1.362
+      ],
+      "animations": []
+    },
+    "nature/RockPath_Round_Wide": {
+      "name": "RockPath_Round_Wide",
+      "category": "nature",
+      "path": "models/kit/nature/RockPath_Round_Wide.gltf",
+      "format": "gltf",
+      "compression": "none",
+      "source": "Quaternius Stylized Nature MegaKit (Legacy Repo)",
+      "license": "CC0 1.0",
+      "bytes": 1517,
+      "triangles": 3500,
+      "rawSize": [
+        2.111,
+        0.113,
+        2.129
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        2.111,
+        0.113,
+        2.129
+      ],
+      "animations": []
+    },
+    "nature/Rock_Medium_1": {
+      "name": "Rock_Medium_1",
+      "category": "nature",
+      "path": "models/kit/nature/Rock_Medium_1.gltf",
+      "format": "gltf",
+      "compression": "none",
+      "source": "Quaternius Stylized Nature MegaKit (Legacy Repo)",
+      "license": "CC0 1.0",
+      "bytes": 1480,
+      "triangles": 342,
+      "rawSize": [
+        3.225,
+        2.26,
+        2.989
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        3.225,
+        2.26,
+        2.989
+      ],
+      "animations": []
+    },
+    "nature/Rock_Medium_2": {
+      "name": "Rock_Medium_2",
+      "category": "nature",
+      "path": "models/kit/nature/Rock_Medium_2.gltf",
+      "format": "gltf",
+      "compression": "none",
+      "source": "Quaternius Stylized Nature MegaKit (Legacy Repo)",
+      "license": "CC0 1.0",
+      "bytes": 1474,
+      "triangles": 244,
+      "rawSize": [
+        3.049,
+        1.899,
+        2.479
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        3.049,
+        1.899,
+        2.479
+      ],
+      "animations": []
+    },
+    "nature/Rock_Medium_3": {
+      "name": "Rock_Medium_3",
+      "category": "nature",
+      "path": "models/kit/nature/Rock_Medium_3.gltf",
+      "format": "gltf",
+      "compression": "none",
+      "source": "Quaternius Stylized Nature MegaKit (Legacy Repo)",
+      "license": "CC0 1.0",
+      "bytes": 1481,
+      "triangles": 522,
+      "rawSize": [
+        3.42,
+        2.316,
+        3.476
+      ],
+      "recommendedScale": 1,
+      "realWorldSizeM": [
+        3.42,
+        2.316,
+        3.476
+      ],
+      "animations": []
+    }
+  }
+}
