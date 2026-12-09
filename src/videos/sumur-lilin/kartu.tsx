@@ -420,6 +420,8 @@ export function gambarTokoh(c: CanvasRenderingContext2D, s: Warga, p: Pose) {
     if (ql) { ang = ql[0]; bend = ql[1]; }
     else if (q.jongkok) { const V = 300 - q.jongkok, a2 = -sx * 0.12; const th = Math.acos(Math.max(-1, Math.min(1, V / 150 - Math.cos(a2)))); ang = sx * th + a * 0.3; bend = a2 - ang; }
     const x0 = cx + sx * 40, y0 = hip - 10;
+    // garis kaki dulu, celana menimpanya (garis hanya tampak di bagian kaki yang terbuka)
+    const end = garisSendi(c, x0, y0, 300, ang, bend, 14);
     if (s.celana) { // celana: ruas kain tebal menutup paha (+ betis untuk komprang/gulung)
       const panj = s.celana.model === "pendek" ? 0.42 : s.celana.model === "komprang" ? 0.86 : 0.78;
       const kx = x0 + Math.sin(ang) * 150, ky = y0 + Math.cos(ang) * 150, a2 = ang + bend;
@@ -431,7 +433,6 @@ export function gambarTokoh(c: CanvasRenderingContext2D, s: Warga, p: Pose) {
       c.lineCap = "round"; c.lineJoin = "round"; c.strokeStyle = INK; c.lineWidth = tebal + 16; c.stroke(); c.strokeStyle = s.celana.warna; c.lineWidth = tebal; c.stroke();
       if (s.celana.model === "gulung") { const gx = panj > 0.5 ? tx : ex, gy = panj > 0.5 ? ty : ey; rr(c, gx - 38, gy - 14, 76, 26, 10); c.fillStyle = shade(s.celana.warna, 1.18); c.fill(); ink(c, 7); }
     }
-    const end = garisSendi(c, x0, y0, 300, ang, bend, 14);
     if ((s.alas ?? "bot") === "bot") sepatu(c, end.x, end.y + 8, boot, dir);
     else kakiTelanjang(c, end.x, end.y + 8, s.kulit ?? "#e2a676", dir, s.alas === "sandal" ? boot : undefined);
   }
