@@ -110,8 +110,8 @@ const CAM: number[][] = [
   [1505, 1.6, 2.0, -33, -1, 0.9, -39, 44, 2],
   [ls(17), -1.0, 1.1, -37.4, -1.6, 0.2, -38.6, 38, 0],
   [1565, -1.05, 1.0, -37.55, -1.6, 0.2, -38.6, 38, 0],
-  [ls(18), 4.5, 2.2, -32.8, -1.2, 0.5, -39.2, 46, -4],
-  [1640, 4.3, 2.1, -33.1, -1.2, 0.5, -39.2, 46, 0],
+  [ls(18), -5.5, 2.4, -36.3, -0.6, 0.5, -39.5, 46, -4],
+  [1640, -5.3, 2.3, -36.4, -0.6, 0.5, -39.5, 46, 0],
   [ls(19), 0, 3.6, -38.9, 0, WATER_Y, -40.1, 40, 0],
   [1728, 0, 2.9, -39.15, 0, WATER_Y, -40.1, 38, 0],
   [ls(20), 0, 1.7, -32.3, 0.2, 1.0, -39, 48, 0],
@@ -136,12 +136,12 @@ const CAM: number[][] = [
   [2700, 0, 2.2, -39.35, 0, WATER_Y, -40.1, 36, 0],
   [ls(31), 3.4, 1.8, -34.0, 0.6, 1.0, -39.3, 44, -3],
   [2790, 3.2, 1.8, -34.2, 0.6, 1.0, -39.3, 44, 0],
-  [ls(32), -1.0, 1.05, -37.45, -1.6, 0.2, -38.6, 38, 0],
-  [ls(33), -1.05, 0.95, -37.6, -1.6, 0.2, -38.6, 36, 0],
-  [2912, -1.1, 0.9, -37.65, -1.6, 0.2, -38.6, 36, 0],
-  [2938, -2.6, 4.0, -41.0, -0.2, 0.8, -37.5, 46, 4],
-  [2965, -0.8, 2.2, -44.3, 0.2, 0.9, -36.5, 44, 2],
-  [LS_FRAMES, -1.0, 2.4, -45.0, 0.4, 0.9, -35.5, 48, 0],
+  [ls(32), -1.3, 1.5, -35.2, -2.0, 0.6, -38.45, 42, 0],
+  [ls(33), -1.35, 1.45, -35.4, -1.75, 0.5, -38.5, 38, 0],
+  [2912, -1.4, 1.4, -35.6, -1.75, 0.5, -38.5, 34, 0],
+  [2930, -3.6, 3.6, -39.2, 0.3, 1.0, -41.4, 46, 4],
+  [2952, -0.4, 2.6, -45.5, 0.2, 1.0, -37.0, 48, 2],
+  [LS_FRAMES, -0.8, 2.2, -46.2, 0.3, 1.0, -36.0, 50, 0],
 ];
 const camAt = (f: number): Cam => {
   const [px, py, pz, lx, ly, lz, fov, roll] = spline(CAM, f);
@@ -232,7 +232,7 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
     if (f < ls(13)) return { p: [-3.0, -37.6], st: "senang", md: [[0, "nyengir"], [wf(12, 4), "tertawa"]], extra: {}, g: [[wf(12, 5), "cheer", 0.8]] };
     if (f < ls(15)) return { p: [1.0, -39.1], st: "santai", md: [[0, "senang"], [ls(14), "curiga"]], extra: {}, g: [] };
     if (f < ls(16)) return { p: [-2.6, -38.8], st: "tegang", md: [[0, "kaget"], [ls(15) + 40, "curiga"]], extra: { sweat: true, lean: -7, squash: 0.08 }, g: [] };
-    if (f < ls(20)) return { p: [1.6, -40.6], st: "tegang", md: [[0, "curiga"], [ls(19), "kaget"]], extra: { sweat: f < ls(19) }, g: [] };
+    if (f < ls(20)) return { p: [1.2, -41.4], st: "tegang", md: [[0, "curiga"], [ls(19), "kaget"]], extra: { sweat: f < ls(19) }, g: [] };
     if (f < ls(27)) return { p: [f < ls(21) ? 1.6 : 0.9, f < ls(21) ? -40.6 : -38.6], st: "tegang", md: [[0, "kaget"]], extra: {}, g: [] };
     if (f < ls(28)) return { p: [lerp(5.5, 8.5, smooth((f - ls(27)) / 50)), -38.8], st: "tegang", md: [[0, "datar"]], extra: {}, g: [] };
     if (f < ls(31)) return { p: [-1.0, -39.3], st: "santai", md: [[0, "datar"], [wf(29, 2) + 10, "senang"]], extra: {}, g: [[ls(28) + 15, "emph", 0.8]] };
@@ -355,7 +355,7 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
       {f >= ls(10) + 30 && f < ls(32) && near(rh.p[0], rh.p[1], 35) && (
         <RetroCard p={stand(RAKA, rh.st, rh.md, 3, f >= ls(15) && f < ls(16) ? [[ls(15) + 20, "shake", 1]] : [], rh.g, rh.extra)} position={[rh.p[0], 0.05, rh.p[1]]} height={1.74} card={CARD_PBR} />
       )}
-      {f >= ls(33) + 40 && <RetroCard p={stand(RAKA, "santai", [[0, "kaget"], [ls(33) + 80, "senang"]], 3, [[ls(33) + 70, "nod", 1]])} position={[0.6, 0.05, -39.2]} height={1.74} card={CARD_PBR} />}
+      {f >= ls(33) + 40 && <RetroCard p={stand(RAKA, "santai", [[0, "kaget"], [ls(33) + 80, "senang"]], 3, [[ls(33) + 70, "nod", 1]])} position={[0.5, 0.05, -41.4]} height={1.74} card={CARD_PBR} />}
       {f >= ls(14) && f < ls(15) && <RetroCard p={stand(ADIK, "tegang", [[0, "kaget"]], 7, [], [[ls(14) + 5, "pegang", 1]], { sweat: true })} position={[adikP[0], 0.05 + Math.abs(Math.sin(f * 0.9)) * 0.06, adikP[1]]} height={1.2} card={CARD_PBR} />}
       {f >= ls(12) - 10 && f < ls(13) && <RetroCard p={stand(ADIK, "senang", [[0, "senang"], [wf(12, 4), "tertawa"]], 7)} position={[-4.9, 0.05, -37.4]} height={1.2} card={CARD_PBR} />}
       {/* warga antre ember (baris 8) & menonton */}
