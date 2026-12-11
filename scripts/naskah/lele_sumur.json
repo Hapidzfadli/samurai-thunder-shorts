@@ -1,43 +1,223 @@
 [
- {"scene": "s01_hook", "lines": [
-  ["tegang", "Di kampung ini, tiap sumur wajib ada lelenya."],
-  ["tegang", "Lelenya nggak boleh dipancing. Nggak boleh dimakan."],
-  ["tegang", "Kalau dilanggar, sumurnya ditutup. Tanpa tawar."]]},
- {"scene": "s02_peremeh", "lines": [
-  ["santai", "Raka, anak kota yang baru pindah, ketawa."],
-  ["santai", "Sumur kok dijadiin kolam?"]]},
- {"scene": "s03_ritual", "lines": [
-  ["narasi", "Tiap subuh, Mbah Sumi tabur dedak ke sumur."],
-  ["tegang", "Satu lele naik. Dua. Tiga."],
-  ["narasi", "Tiga lele naik, timba boleh ditarik."],
-  ["narasi", "Kalau cuma dua, nggak ada yang nimba. Seharian."],
-  ["narasi", "Mbah Sumi nggak pernah jelasin kenapa."]]},
- {"scene": "s04_pelanggaran", "lines": [
-  ["narasi", "Raka bikin rumah di ujung kampung."],
-  ["narasi", "Biar hemat, kakus dia gali empat meter dari sumur."],
-  ["santai", "Tiga lele di sumurnya? Digoreng. Lumayan, lauk."]]},
- {"scene": "s05_bahaya", "lines": [
-  ["narasi", "Minggu pertama, airnya jernih. Nggak bau."],
-  ["tegang", "Minggu kedua, adiknya bolak-balik ke kakus."],
-  ["tegang", "Minggu ketiga, Raka sendiri demam, perut melilit."],
-  ["narasi", "Malam itu, Mbah Sumi datang bawa ember."],
-  ["narasi", "Isinya tiga ekor lele."],
-  ["tegang", "Dia lempar ke sumur Raka, lalu nunggu."],
-  ["tegang", "Paginya, cuma satu yang naik. Lemas."],
-  ["bisik", "Airmu sakit, Le."]]},
- {"scene": "s06_sains", "lines": [
-  ["narasi", "Ternyata bukan mistik."],
-  ["narasi", "Lele makan jentik nyamuk dan serangga yang jatuh ke sumur."],
-  ["narasi", "Lele juga ikan bandel: tahan air keruh, napasnya bisa ambil udara."],
-  ["narasi", "Kalau lele saja lemas, airnya sudah nggak layak diminum."],
-  ["narasi", "Rembesan kakus empat meter itu sudah masuk sumur."],
-  ["narasi", "Aturannya, jarak sumur dan septic tank minimal sepuluh meter."]]},
- {"scene": "s07_twist", "lines": [
-  ["narasi", "Raka pindahin kakusnya. Sumurnya dikuras tiga hari."],
-  ["narasi", "Subuh keempat, dia tabur dedak sendiri."],
-  ["tegang", "Satu. Dua. Tiga."],
-  ["bisik", "Lele itu bukan penjaga sumur."],
-  ["bisik", "Lele itu yang minum duluan, sebelum kamu."],
-  ["narasi", "Dan ember Mbah Sumi malam itu?"],
-  ["bisik", "Di bawah lelenya, ada air minum. Dari sumurnya sendiri."]]}
+ {
+  "scene": "s01_hook",
+  "lines": [
+   [
+    "tegang",
+    "Di kampung ini, tiap sumur wajib ada lelenya."
+   ],
+   [
+    "tegang",
+    "Lelenya nggak boleh dipancing. Nggak boleh dimakan."
+   ],
+   [
+    "tegang",
+    "Kalau dilanggar, sumurnya ditutup. Tanpa tawar."
+   ]
+  ]
+ },
+ {
+  "scene": "s02_peremeh",
+  "lines": [
+   [
+    "santai",
+    "Raka, anak kota yang baru pindah, ketawa."
+   ],
+   [
+    "santai",
+    "Sumur kok dijadiin kolam?"
+   ]
+  ]
+ },
+ {
+  "scene": "s03_ritual",
+  "lines": [
+   [
+    "narasi",
+    "Tiap subuh, Mbah Sumi tabur dedak ke sumur.",
+    {
+     "tokoh": "mbah",
+     "aksi": "tabur",
+     "kata": "tabur"
+    }
+   ],
+   [
+    "tegang",
+    "Satu lele naik. Dua. Tiga."
+   ],
+   [
+    "narasi",
+    "Tiga lele naik, timba boleh ditarik.",
+    {
+     "tokoh": "mbah",
+     "aksi": "timba",
+     "kata": "ditarik"
+    }
+   ],
+   [
+    "narasi",
+    "Kalau cuma dua, nggak ada yang nimba. Seharian."
+   ],
+   [
+    "narasi",
+    "Mbah Sumi nggak pernah jelasin kenapa."
+   ]
+  ]
+ },
+ {
+  "scene": "s04_pelanggaran",
+  "lines": [
+   [
+    "narasi",
+    "Raka bikin rumah di ujung kampung."
+   ],
+   [
+    "narasi",
+    "Biar hemat, kakus dia gali empat meter dari sumur.",
+    {
+     "tokoh": "raka",
+     "aksi": "gali",
+     "kata": "gali"
+    }
+   ],
+   [
+    "santai",
+    "Tiga lele di sumurnya? Digoreng. Lumayan, lauk.",
+    {
+     "tokoh": "raka",
+     "aksi": "aduk",
+     "kata": "Digoreng"
+    }
+   ]
+  ]
+ },
+ {
+  "scene": "s05_bahaya",
+  "lines": [
+   [
+    "narasi",
+    "Minggu pertama, airnya jernih. Nggak bau.",
+    {
+     "tokoh": "raka",
+     "aksi": "timba",
+     "kata": "jernih"
+    }
+   ],
+   [
+    "tegang",
+    "Minggu kedua, adiknya bolak-balik ke kakus."
+   ],
+   [
+    "tegang",
+    "Minggu ketiga, Raka sendiri demam, perut melilit.",
+    {
+     "tokoh": "raka",
+     "aksi": "nausea",
+     "kata": "demam"
+    }
+   ],
+   [
+    "narasi",
+    "Malam itu, Mbah Sumi datang bawa ember."
+   ],
+   [
+    "narasi",
+    "Isinya tiga ekor lele."
+   ],
+   [
+    "tegang",
+    "Dia lempar ke sumur Raka, lalu nunggu.",
+    {
+     "tokoh": "mbah",
+     "aksi": "throw",
+     "kata": "lempar"
+    }
+   ],
+   [
+    "tegang",
+    "Paginya, cuma satu yang naik. Lemas."
+   ],
+   [
+    "bisik",
+    "Airmu sakit, Le."
+   ]
+  ]
+ },
+ {
+  "scene": "s06_sains",
+  "lines": [
+   [
+    "narasi",
+    "Ternyata bukan mistik."
+   ],
+   [
+    "narasi",
+    "Lele makan jentik nyamuk dan serangga yang jatuh ke sumur."
+   ],
+   [
+    "narasi",
+    "Lele juga ikan bandel: tahan air keruh, napasnya bisa ambil udara."
+   ],
+   [
+    "narasi",
+    "Kalau lele saja lemas, airnya sudah nggak layak diminum."
+   ],
+   [
+    "narasi",
+    "Rembesan kakus empat meter itu sudah masuk sumur."
+   ],
+   [
+    "narasi",
+    "Aturannya, jarak sumur dan septic tank minimal sepuluh meter."
+   ]
+  ]
+ },
+ {
+  "scene": "s07_twist",
+  "lines": [
+   [
+    "narasi",
+    "Raka pindahin kakusnya. Sumurnya dikuras tiga hari.",
+    {
+     "tokoh": "raka",
+     "aksi": "push",
+     "kata": "pindahin"
+    }
+   ],
+   [
+    "narasi",
+    "Subuh keempat, dia tabur dedak sendiri.",
+    {
+     "tokoh": "raka",
+     "aksi": "tabur",
+     "kata": "tabur"
+    }
+   ],
+   [
+    "tegang",
+    "Satu. Dua. Tiga."
+   ],
+   [
+    "bisik",
+    "Lele itu bukan penjaga sumur."
+   ],
+   [
+    "bisik",
+    "Lele itu yang minum duluan, sebelum kamu.",
+    {
+     "tokoh": "raka",
+     "aksi": "timba",
+     "kata": "minum"
+    }
+   ],
+   [
+    "narasi",
+    "Dan ember Mbah Sumi malam itu?"
+   ],
+   [
+    "bisik",
+    "Di bawah lelenya, ada air minum. Dari sumurnya sendiri."
+   ]
+  ]
+ }
 ]

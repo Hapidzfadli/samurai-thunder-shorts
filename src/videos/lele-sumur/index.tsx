@@ -15,8 +15,9 @@ import type { Cam } from "../../camera";
 import { CinePost } from "../uji-acuan/cinepost";
 import { Watermark } from "../../engine/ui/Watermark";
 import type { Vec3 } from "../../engine/types";
-import { RetroCard, CARD } from "../../characters";
-import type { RetroParams } from "../../characters";
+import { RetroCard, CARD, aksiAt, aksiDariData } from "../../characters";
+import type { RetroParams, AksiRow, TimingLike } from "../../characters";
+import AKSI from "./data/aksi.json";
 import { faceAt, type Mood } from "../../characters/faceLife";
 import { bodyAt, type Stance } from "../../characters/bodyLife";
 import { Glb, SUN_DIR, skyMat, useSkyEnv, smooth, clamp01, lerp, rnd, SubtitlePop, buildSubs, type Timing } from "../uji-acuan/kit";
@@ -28,6 +29,8 @@ import {
 } from "./dunia";
 
 export const LS_FRAMES: number = TIMING.total;
+/** aksi sinkron narasi (data/aksi.json ↔ kata kerja naskah; SFX dari data/aksi_events.json) */
+const AKSI_BY = aksiDariData(AKSI as AksiRow[], TIMING as unknown as TimingLike);
 const FPS = 30;
 const ls = (i: number) => (TIMING.lineStarts as number[])[i];
 /** frame kata ke-k di baris i */
@@ -96,8 +99,8 @@ const CAM: number[][] = [
   [862, -3.0, 1.6, 3.2, -1.0, 1.15, 0.2, 40, 0],
   [ls(10), 0, 7.5, -12, 0, 0, -38, 50, 0],
   [930, 3.2, 5.0, -30, -2, 1, -42, 48, -6],
-  [ls(11), 2.0, 3.2, -33.5, 2.0, 0.5, -40, 44, 3],
-  [1040, 2.4, 3.6, -34.0, 2.0, 0.4, -40, 44, 0],
+  [ls(11), 2.0, 3.2, -33.5, 2.4, 0.5, -40, 44, 3],
+  [1040, 2.4, 3.6, -34.0, 2.6, 0.4, -40, 44, 0],
   [ls(12), -2.4, 1.8, -32.6, -3.8, 0.8, -38, 44, -3],
   [1150, -2.6, 1.8, -32.9, -3.8, 0.8, -38, 44, 0],
   [ls(13), 0.6, 2.0, -32.8, 0, 0.9, -38.5, 46, 4],
@@ -127,7 +130,9 @@ const CAM: number[][] = [
   [ls(26), 19, 5, -37.5, 5, -0.3, -41.2, 50, 0],
   [2370, 19.4, 5.2, -37.3, 5, -0.3, -41.2, 50, 0],
   [ls(27), 3, 3.4, -32.5, 7, 0.5, -40, 46, -5],
-  [2478, 4.5, 3.0, -33, 8, 0.6, -40, 44, 0],
+  [2434, 4.2, 3.0, -32.9, 8.2, 0.6, -40, 44, 0],
+  [2448, 2.6, 2.2, -35.0, 0.7, 0.9, -39.9, 44, -3],
+  [2478, 2.4, 2.1, -35.3, 0.7, 0.9, -39.9, 44, 0],
   [ls(28), -2.4, 1.7, -34.8, -0.6, 0.9, -39.6, 44, 4],
   [2545, -2.2, 1.8, -35.0, -0.6, 0.9, -39.6, 44, 1],
   [ls(29), 0, 3.6, -38.9, 0, WATER_Y, -40.1, 40, 0],
@@ -204,9 +209,11 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
   const near = (x: number, z: number, r = 40) => Math.hypot(x - cam.pos[0], z - cam.pos[2]) < r;
 
   /* ---- kakus Raka: 4 m lalu dipindah ke 10 m ---- */
-  const kakusX = lerp(4, 10, smooth((f - ls(27) - 5) / 45));
-  const kakusOn = f >= ls(11) + 20;
-  const dig = smooth((f - ls(11)) / 30);
+  // digali dulu (Raka menggali lubang di kata "gali"), bilik kakus berdiri setelahnya; didorong Raka di kata "pindahin"
+  const kakusX = lerp(4, 10, smooth((f - wf(27, 1)) / (wf(27, 3) + 6 - wf(27, 1))));
+  const kakusOn = f >= ls(12) - 10;
+  const dig = smooth((f - ls(12) + 10) / 20);
+  const lubang = f >= wf(11, 4) - 4 && f < ls(13) ? clamp01((f - wf(11, 4) + 4) / (ls(12) - wf(11, 4))) : 0;
 
   /* ---- lele sumur Mbah: hook (sudah naik), hitungan 1-2-3 ---- */
   const LM = leleInWell(f, SUMUR_MBAH, f < ls(5) - 20 ? [0, 0, 0] : [wf(6, 0), wf(6, 3), wf(6, 4)], 1);
@@ -221,6 +228,11 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
   /* ---- tokoh ---- */
   const stand = (base: RetroParams, st: Stance, moods: [number, Mood][], seed: number, hits: [number, "nod" | "shake" | "tilt", number][] = [], gestures: [number, "emph" | "shrug" | "cheer" | "wave" | "think" | "tunjuk" | "pegang", number][] = [], extra: Partial<RetroParams> = {}) =>
     ({ ...base, ...bodyAt(f, { stances: [[0, st]], fps: FPS, seed, gestures }), ...faceAt(f, { moods, fps: FPS, seed: seed + 5, hits }), ...extra }) as RetroParams;
+  /** aksi sinkron narasi: tokoh mengerjakan tindakan yang diucapkan (alat di kanvas kartu; wajan 3D = tungku) */
+  const kerja = (p: RetroParams, tokoh: string) => {
+    const a = aksiAt(f, p, AKSI_BY[tokoh] ?? [], FPS);
+    return { p: a.p, props: a.props.filter((q) => q.kind !== "wajan") };
+  };
 
   // Raka berjalan masuk kampung (koper), tertawa di sumur Mbah
   const rakaIn = smooth((f - ls(3)) / 90);
@@ -228,15 +240,16 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
   const rakaMood: [number, Mood][] = [[0, "senang"], [ls(3) + 60, "tertawa"], [ls(4), "nyengir"], [ls(9), "curiga"]];
   // Raka di rumahnya
   const rakaHome = (): { p: [number, number]; st: Stance; md: [number, Mood][]; extra: Partial<RetroParams>; g: [number, "emph" | "tunjuk" | "cheer" | "pegang" | "think" | "shrug" | "wave", number][] } => {
-    if (f < ls(12)) return { p: [2.0, -38.6], st: "santai", md: [[0, "senang"], [ls(11) + 20, "nyengir"]], extra: {}, g: [[ls(11) + 30, "tunjuk", 1]] };
-    if (f < ls(13)) return { p: [-3.0, -37.6], st: "senang", md: [[0, "nyengir"], [wf(12, 4), "tertawa"]], extra: {}, g: [[wf(12, 5), "cheer", 0.8]] };
-    if (f < ls(15)) return { p: [1.0, -39.1], st: "santai", md: [[0, "senang"], [ls(14), "curiga"]], extra: {}, g: [] };
+    if (f < ls(12)) return { p: [3.35, -39.9], st: "santai", md: [[0, "senang"], [ls(11) + 20, "nyengir"]], extra: {}, g: [] }; // menggali lubang kakus
+    if (f < ls(13)) return { p: [-3.57, -38.1], st: "senang", md: [[0, "nyengir"], [wf(12, 4), "tertawa"]], extra: {}, g: [] }; // menggoreng di tungku
+    if (f < ls(15)) return { p: [0.87, -39.65], st: "santai", md: [[0, "senang"], [ls(14), "curiga"]], extra: {}, g: [] }; // menimba
     if (f < ls(16)) return { p: [-2.6, -38.8], st: "tegang", md: [[0, "kaget"], [ls(15) + 40, "curiga"]], extra: { sweat: true, lean: -7, squash: 0.08 }, g: [] };
     if (f < ls(20)) return { p: [1.2, -41.4], st: "tegang", md: [[0, "curiga"], [ls(19), "kaget"]], extra: { sweat: f < ls(19) }, g: [] };
     if (f < ls(27)) return { p: [f < ls(21) ? 1.6 : 0.9, f < ls(21) ? -40.6 : -38.6], st: "tegang", md: [[0, "kaget"]], extra: {}, g: [] };
-    if (f < ls(28)) return { p: [lerp(5.5, 8.5, smooth((f - ls(27)) / 50)), -38.8], st: "tegang", md: [[0, "datar"]], extra: {}, g: [] };
-    if (f < ls(31)) return { p: [-1.0, -39.3], st: "santai", md: [[0, "datar"], [wf(29, 2) + 10, "senang"]], extra: {}, g: [[ls(28) + 15, "emph", 0.8]] };
-    return { p: [1.0, -38.9], st: "senang", md: [[0, "senang"], [ls(31) + 40, "nyengir"]], extra: {}, g: [[ls(31) + 30, "pegang", 0.8]] };
+    if (f < wf(27, 3) + 8) return { p: [kakusX - 0.8, -39.4], st: "tegang", md: [[0, "datar"]], extra: {}, g: [] }; // mendorong kakus
+    if (f < ls(28)) return { p: [0.89, -39.65], st: "tegang", md: [[0, "datar"]], extra: {}, g: [] }; // menguras sumur
+    if (f < ls(31)) return { p: [-1.0, -40.0], st: "santai", md: [[0, "datar"], [wf(29, 2) + 10, "senang"]], extra: {}, g: [] }; // menabur dedak sendiri
+    return { p: [0.89, -40.1], st: "senang", md: [[0, "senang"], [ls(31) + 40, "nyengir"]], extra: {}, g: [[ls(31) + 58, "pegang", 0.8]] }; // menimba lalu minum
   };
   const rh = rakaHome();
 
@@ -256,13 +269,13 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
 
   // ember Mbah: dibawa (malam), diletakkan, lele dilempar
   const emberP: Vec3 = f < ls(17) - 5 ? [mbahP[0] + 0.35, 0.55, mbahP[1] + 0.05] : [-1.6, 0, -38.6];
-  const emberLele = f < ls(18) + 20 ? 3 : 0;
-  const lempar = clamp01((f - ls(18) - 5) / 18);
+  const emberLele = f < wf(18, 1) ? 3 : 0;
+  const lempar = clamp01((f - wf(18, 1)) / 18); // lepas tepat di kata "lempar" (kontak aksi throw)
   const reveal = f >= ls(33) ? smooth((f - wf(33, 0)) / 30) : 0;
 
   /* ---- timba: ditarik pada baris 7 & Raka nimba (minggu 1, akhir) ---- */
-  const timbaMbah = f >= ls(7) && f < ls(8) ? lerp(WATER_Y + 0.1, 1.75, smooth((f - ls(7) - 10) / 50)) : 1.75;
-  const timbaRaka = f >= ls(13) && f < ls(13) + 70 ? lerp(WATER_Y + 0.1, 1.75, smooth((f - ls(13) - 8) / 45)) : f >= ls(31) && f < ls(32) ? lerp(WATER_Y + 0.1, 1.75, smooth((f - ls(31) - 8) / 40)) : 1.75;
+  const timbaMbah = f >= ls(7) && f < ls(8) + 20 ? lerp(WATER_Y + 0.1, 1.75, smooth((f - wf(7, 5) + 8) / 36)) : 1.75; // ditarik Mbah (aksi timba)
+  const timbaRaka = f >= ls(13) && f < ls(13) + 70 ? lerp(WATER_Y + 0.1, 1.75, smooth((f - ls(13) - 8) / 45)) : f >= wf(27, 4) - 6 && f < ls(28) + 10 ? lerp(WATER_Y + 0.1, 1.75, smooth((f - wf(27, 4)) / 34)) : f >= ls(31) && f < ls(32) ? lerp(WATER_Y + 0.1, 1.75, smooth((f - ls(31) - 8) / 40)) : 1.75;
 
   const grade = night > 0.5 ? { shadows: "#141c38", highlights: "#a8bce8", amount: 0.32 } : dawn > 0.5 ? { shadows: "#3a3c68", highlights: "#ffc890", amount: 0.3 } : xray > 0.5 ? { shadows: "#2c3a50", highlights: "#ffe2b0", amount: 0.22 } : { shadows: "#3c4c70", highlights: "#ffd49a", amount: 0.3 };
 
@@ -312,6 +325,13 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
         </>
       )}
       <Sumur position={SUMUR_RAKA} murk={murk} timba={timbaRaka} xray={xray} water="#6aaab0" />
+      {lubang > 0 && (
+        <group position={[4, 0, -40]}>
+          <mesh position={[0, 0.006, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={0.25 + 0.2 * lubang}><circleGeometry args={[1, 20]} /><meshStandardMaterial color="#3a2818" roughness={1} /></mesh>
+          <mesh position={[0.62, 0, -0.35]} scale={[0.32 * lubang + 0.02, 0.2 * lubang + 0.01, 0.26 * lubang + 0.02]}><sphereGeometry args={[1, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#7a5a3c" roughness={1} /></mesh>
+        </group>
+      )}
+      {f >= wf(11, 4) && f < ls(12) && [0, 1, 2].map((k) => <Percik key={`pg${k}`} f={f} t0={wf(11, 4) + k * 30} at={[4, 0.02, -40]} size={0.45} color="#8a6a48" />)}
       {kakusOn && <group position={[kakusX, 0, -40]} scale={[1, Math.max(0.01, dig), 1]}><Kakus position={[0, 0, 0]} xray={xray} f={f} door={door} /></group>}
       <Penampang xray={xray} plume={f < ls(22) ? 0 : lerp(0.35, 1, clamp01((f - ls(25) + 10) / 70)) * (1 - smooth((f - ls(27) - 20) / 40))} f={f} pitX={kakusX} />
       <Meteran from={[SUMUR_RAKA[0] + 0.8, 0, -41.3]} len={3.2} shown={f >= ls(11) + 25 && f < ls(13) ? smooth((f - ls(11) - 25) / 30) : f >= ls(25) && f < ls(26) + 10 ? 1 : 0} label="4 m" cam={cam.pos} />
@@ -333,13 +353,13 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
       {f >= ls(23) && f < ls(24) && Array.from({ length: 4 }, (_, i) => { const t = ((f - ls(23)) * 0.03 + i / 4) % 1; return <mesh key={`b${i}`} position={[0.06, WATER_Y - 0.7 + t * 0.7, -40.1]} scale={0.02 + t * 0.02}><sphereGeometry args={[1, 8, 6]} /><meshStandardMaterial color="#e8f6ff" transparent opacity={0.7} roughness={0} /></mesh>; })}
       {/* lele dilempar Mbah (busur dari ember ke sumur) */}
       {lempar > 0 && lempar < 1 && [0, 1, 2].map((i) => <Lele key={`l${i}`} position={[lerp(-1.6, (i - 1) * 0.2, lempar), 0.6 + Math.sin(lempar * Math.PI) * 1.2 - lempar * 0.9, lerp(-38.6, -40.1, lempar)]} heading={1.6} tilt={lempar * 3} f={f} scale={0.8} seed={i} />)}
-      {f >= ls(18) + 23 && f < ls(18) + 60 && <Percik f={f} t0={ls(18) + 23} at={[0, WATER_Y + 0.01, -40]} size={1.1} />}
+      {f >= wf(18, 1) + 18 && f < wf(18, 1) + 55 && <Percik f={f} t0={wf(18, 1) + 18} at={[0, WATER_Y + 0.01, -40]} size={1.1} />}
 
       {f < 80 && [8, 30, 52].map((t, i) => <Percik key={`ph${i}`} f={f} t0={t} at={[LM[i].x, WATER_Y + 0.01, LM[i].z]} size={0.6} />)}
       {/* dedak */}
       <Dedak f={f} t0={0} t1={70} from={[-0.6, 1.25, 0.2]} to={[0, WATER_Y, 0]} />
-      <Dedak f={f} t0={ls(5) + 20} t1={ls(6) + 10} from={[-0.6, 1.25, 0.2]} to={[0, WATER_Y, 0]} />
-      <Dedak f={f} t0={ls(28) + 15} t1={ls(29) + 10} from={[-0.5, 1.25, -39.6]} to={[0, WATER_Y, -40]} />
+      <Dedak f={f} t0={wf(5, 4)} t1={ls(6) + 10} from={[-0.6, 1.15, 0.2]} to={[0, WATER_Y, 0]} />
+      <Dedak f={f} t0={wf(28, 3)} t1={ls(29) + 10} from={[-0.62, 1.0, -39.88]} to={[0, WATER_Y, -40]} />
 
       {/* ember & pelita Mbah */}
       {f >= ls(16) - 10 && f < ls(19) && <EmberMbah position={emberP} f={f} lele={emberLele} />}
@@ -348,12 +368,12 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
       <Pelita position={[-6.2, 1.2, -38.8]} f={f} on={night * 0.8} />
 
       {/* tokoh (billboard 2D gaya Hacker Gagal) */}
-      {mbahShown && <RetroCard p={stand(MBAH, f >= ls(16) && f < ls(17) ? "tegang" : "tegak", mbahMood, 11, [[ls(20) + 5, "nod", 1], [ls(4) + 20, "shake", 0.6]], [[ls(5) + 25, "pegang", 1], [ls(18) + 5, "tunjuk", 1]], { hairColor: "#d8d4cc", back: f >= ls(33) + 60 })} position={[mbahP[0], 0.05 + (f >= ls(33) + 60 && pulang < 1 ? Math.abs(Math.sin(f * 0.35)) * 0.04 : 0), mbahP[1]]} height={1.5} card={CARD_PBR} />}
+      {mbahShown && <RetroCard {...kerja(stand(MBAH, f >= ls(16) && f < ls(17) ? "tegang" : "tegak", mbahMood, 11, [[ls(20) + 5, "nod", 1], [ls(4) + 20, "shake", 0.6]], [], { hairColor: "#d8d4cc", back: f >= ls(33) + 60 }), "mbah")} position={[mbahP[0], 0.05 + (f >= ls(33) + 60 && pulang < 1 ? Math.abs(Math.sin(f * 0.35)) * 0.04 : 0), mbahP[1]]} height={1.5} card={CARD_PBR} />}
       {f >= ls(3) && f < ls(10) && near(rakaA[0], rakaA[1], 30) && (
         <RetroCard p={stand(RAKA, f < ls(3) + 90 ? "santai" : "sombong", rakaMood, 3, [[ls(4) + 10, "tilt", 1]], [[ls(4) + 8, "tunjuk", 1], [ls(3) + 70, "emph", 1]])} position={[rakaA[0], 0.05 + (f < ls(3) + 90 ? Math.abs(Math.sin(f * 0.45)) * 0.05 : 0), rakaA[1]]} height={1.74} card={CARD_PBR} />
       )}
       {f >= ls(10) + 30 && f < ls(32) && near(rh.p[0], rh.p[1], 35) && (
-        <RetroCard p={stand(RAKA, rh.st, rh.md, 3, f >= ls(15) && f < ls(16) ? [[ls(15) + 20, "shake", 1]] : [], rh.g, rh.extra)} position={[rh.p[0], 0.05, rh.p[1]]} height={1.74} card={CARD_PBR} />
+        <RetroCard {...kerja(stand(RAKA, rh.st, rh.md, 3, f >= ls(15) && f < ls(16) ? [[ls(15) + 20, "shake", 1]] : [], rh.g, rh.extra), "raka")} position={[rh.p[0], 0.05, rh.p[1]]} height={1.74} card={CARD_PBR} />
       )}
       {f >= ls(33) + 40 && <RetroCard p={stand(RAKA, "santai", [[0, "kaget"], [ls(33) + 80, "senang"]], 3, [[ls(33) + 70, "nod", 1]])} position={[0.5, 0.05, -41.4]} height={1.74} card={CARD_PBR} />}
       {f >= ls(14) && f < ls(15) && <RetroCard p={stand(ADIK, "tegang", [[0, "kaget"]], 7, [], [[ls(14) + 5, "pegang", 1]], { sweat: true })} position={[adikP[0], 0.05 + Math.abs(Math.sin(f * 0.9)) * 0.06, adikP[1]]} height={1.2} card={CARD_PBR} />}
@@ -396,7 +416,9 @@ export const LeleSumur: React.FC<{ withAudio?: boolean }> = ({ withAudio = true 
   );
 };
 
-export const LS_PICKS = [0, 120, 230, 340, 430, 500, 600, 680, 760, 840, 900, 1000, 1100, 1200, 1290, 1380, 1470, 1540, 1610, 1700, 1760, 1860, 1990, 2120, 2220, 2320, 2430, 2520, 2600, 2670, 2750, 2820, 2900, 2985];
+export const LS_PICKS = [30, 520, 700, 1000, 1105, 1195, 1415, 1590, 2410, 2462, 2530, 2745];
+/** lembar kontak lama (34 frame) */
+export const LS_PICKS_LAMA = [0, 120, 230, 340, 430, 500, 600, 680, 760, 840, 900, 1000, 1100, 1200, 1290, 1380, 1470, 1540, 1610, 1700, 1760, 1860, 1990, 2120, 2220, 2320, 2430, 2520, 2600, 2670, 2750, 2820, 2900, 2985];
 export const PratinjauLeleSumur: React.FC = () => (
   <AbsoluteFill>
     {LS_PICKS.map((p, i) => (

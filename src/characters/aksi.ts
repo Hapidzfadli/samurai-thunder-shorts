@@ -95,3 +95,36 @@ export const aksiEvents = (list: AksiKey[], fps = 30): { frame: number; jenis: s
   }
   return out.sort((x, y) => x.frame - y.frame);
 };
+
+/* ---------------------------------------------------------------- daftar aksi dari data (naskah ↔ pewaktuan kata)
+ * `data/aksi.json` per video = sumber tunggal untuk adegan (aksiAt) DAN skrip audio (aksiEvents → SFX):
+ *   [{ "tokoh": "raka", "id": "gali", "at": [11, 4], "sampai": [12, 0, -8] }, …]
+ * Rujukan frame: angka = frame mutlak; [baris, kata] = frame kata ke-k di baris itu; [baris, null, +off] = awal baris + off.
+ */
+export type FrameRef = number | [number, number | null, number?];
+export type AksiRow = { tokoh: string; id: string; at: FrameRef; sampai?: FrameRef; ulang?: number; view?: AksiKey["view"]; speed?: number; alat?: boolean };
+export type TimingLike = { lineStarts: number[]; words: { from: number }[] };
+
+export const frameOf = (r: FrameRef, T: TimingLike): number => {
+  if (typeof r === "number") return r;
+  const [line, word, off = 0] = r;
+  const a = T.lineStarts[line];
+  if (word === null) return a + off;
+  const W = T.words.filter((w) => w.from >= a);
+  return W[Math.min(word, W.length - 1)].from + off;
+};
+
+/** baris data → AksiKey per tokoh (frame sudah dihitung dari pewaktuan kata) */
+export const aksiDariData = (rows: AksiRow[], T: TimingLike): Record<string, AksiKey[]> => {
+  const out: Record<string, AksiKey[]> = {};
+  for (const r of rows) {
+    const k: AksiKey = { at: frameOf(r.at, T), id: r.id };
+    if (r.sampai !== undefined) k.sampai = frameOf(r.sampai, T);
+    if (r.ulang !== undefined) k.ulang = r.ulang;
+    if (r.view) k.view = r.view;
+    if (r.speed) k.speed = r.speed;
+    if (r.alat === false) k.alat = false;
+    (out[r.tokoh] ??= []).push(k);
+  }
+  return out;
+};

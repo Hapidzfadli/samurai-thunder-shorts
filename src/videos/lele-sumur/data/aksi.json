@@ -1,0 +1,14 @@
+[
+ {"tokoh": "mbah", "id": "tabur", "at": 8, "sampai": 72, "view": "sideR"},
+ {"tokoh": "mbah", "id": "tabur", "at": [5, 4], "sampai": [6, null, 0], "view": "sideR"},
+ {"tokoh": "mbah", "id": "timba", "at": [7, 5], "sampai": [8, null, 0], "view": "sideR"},
+ {"tokoh": "raka", "id": "gali", "at": [11, 4], "sampai": [12, null, -8], "view": "sideR"},
+ {"tokoh": "raka", "id": "aduk", "at": [12, 4], "sampai": [13, null, -6], "view": "sideL"},
+ {"tokoh": "raka", "id": "timba", "at": [13, null, 12], "sampai": [13, null, 60], "view": "sideL"},
+ {"tokoh": "raka", "id": "nausea", "at": [15, 4], "sampai": [16, null, 0], "view": "front"},
+ {"tokoh": "mbah", "id": "throw", "at": [18, 1], "ulang": 1, "alat": false, "view": "sideL"},
+ {"tokoh": "raka", "id": "push", "at": [27, 1], "sampai": [27, 3], "alat": false, "view": "sideR"},
+ {"tokoh": "raka", "id": "timba", "at": [27, 4], "sampai": [28, null, -4], "view": "sideL"},
+ {"tokoh": "raka", "id": "tabur", "at": [28, 3], "sampai": [29, null, 0], "view": "sideR"},
+ {"tokoh": "raka", "id": "timba", "at": [31, null, 10], "sampai": [31, null, 50], "view": "sideL"}
+]

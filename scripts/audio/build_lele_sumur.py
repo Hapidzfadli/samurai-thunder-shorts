@@ -103,7 +103,6 @@ for i, t in enumerate(LS):
         E.put(out, kit("swoosh"), t - 0.05, 0.3, -0.4 if i % 2 else 0.4)
 for t in (8 / FPS, 30 / FPS, 52 / FPS):
     E.put(out, kit("cipratan_kecil"), t, 0.4)
-E.put(out, kit("rustle", dur=1.4), 0.05, 0.25)
 E.put(out, kit("tik"), LS[1] + 0.6, 0.3)
 E.put(out, kit("tik"), LS[1] + 1.7, 0.3)
 E.put(out, kit("ketuk_kayu"), LS[2] + 0.35, 0.55)
@@ -111,17 +110,13 @@ E.put(out, kit("gedebuk"), LS[2] + 0.55, 0.45)
 E.put(out, kit("langkah"), LS[3] + 0.4, 0.3)
 E.put(out, kit("roda_putar"), LS[3] + 0.6, 0.15)
 E.put(out, kit("pop"), LS[4] + 0.3, 0.3)
-E.put(out, kit("rustle", dur=1.6), LS[5] + 0.7, 0.3)
 for k in (0, 3, 4):
     E.put(out, kit("cipratan_kecil"), wsec(6, k), 0.5)
     E.put(out, kit("denting"), wsec(6, k) + 0.05, 0.18)
-E.put(out, kit("ayunan_berderit"), LS[7] + 0.3, 0.4)
 E.put(out, kit("tuang_air"), LS[7] + 1.9, 0.3)
 E.put(out, kit("tik"), LS[8] + 1.2, 0.25)
 E.put(out, kit("sub_drop"), LS[9] + 0.2, 0.35)
 E.put(out, kit("melesat"), LS[10], 0.35)
-E.put(out, kit("pukul"), LS[11] + 0.9, 0.4)
-E.put(out, kit("gedebuk"), LS[11] + 1.6, 0.35)
 E.put(out, kit("api_berderak", dur=3.0), wsec(12, 4) - 0.2, 0.35)
 E.put(out, kit("desis"), wsec(12, 4), 0.3)
 E.put(out, kit("tuang_air"), LS[13] + 0.5, 0.3)
@@ -131,7 +126,6 @@ E.put(out, kit("telan"), LS[15] + 1.4, 0.35)
 E.put(out, kit("burung_hantu"), LS[16] + 0.4, 0.25)
 E.put(out, kit("langkah"), LS[16] + 0.9, 0.3)
 E.put(out, kit("cipratan_kecil"), LS[17] + 0.8, 0.3)
-E.put(out, kit("cipratan_besar"), LS[18] + 0.75, 0.5)
 E.put(out, kit("cipratan_kecil"), wsec(19, 2), 0.2)
 E.put(out, kit("sub_drop"), wsec(19, 5), 0.45)
 E.put(out, kit("gong"), LS[21], 0.4)
@@ -143,15 +137,31 @@ E.put(out, kit("dengung", dur=2.0), LS[24], 0.2)
 E.put(out, kit("desis"), LS[25] + 0.4, 0.25)
 E.put(out, kit("bip"), LS[26] + 1.6, 0.3)
 E.put(out, kit("denting"), LS[26] + 2.4, 0.4)
-E.put(out, kit("gedebuk"), LS[27] + 0.6, 0.35)
 E.put(out, kit("tuang_air"), LS[27] + 1.8, 0.4)
-E.put(out, kit("rustle", dur=1.2), LS[28] + 0.6, 0.3)
 for k in range(3):
     E.put(out, kit("cipratan_kecil"), wsec(29, k), 0.5)
     E.put(out, kit("denting"), wsec(29, k) + 0.05, 0.22)
-E.put(out, kit("ayunan_berderit"), LS[31] + 0.3, 0.35)
 E.put(out, kit("telan"), LS[31] + 2.0, 0.35)
 E.put(out, kit("burung_hantu"), LS[32] + 0.2, 0.2)
+
+# ---------------------------------------------------------------- SFX aksi tokoh: frame kontak dari data/aksi_events.json
+# (dihasilkan `bash scripts/naskah/aksi_events.sh src/videos/lele-sumur/data` dari daftar aksi yang sama dengan adegan)
+AKSI_SFX = {
+    "tusuk": [("pasir_tuang", 0.32, {"dur": 0.35}), ("gedebuk", 0.18, {})],
+    "buang": [("pasir_tuang", 0.3, {"dur": 0.6})],
+    "cangkul": [("pukul", 0.35, {})],
+    "tarik": [("ayunan_berderit", 0.22, {})],
+    "tabur": [("rustle", 0.28, {"dur": 0.6})],
+    "sapu": [("rustle", 0.22, {"dur": 0.5})],
+    "sreng": [("desis", 0.16, {})],
+    "seret": [("pasir_tuang", 0.25, {"dur": 0.5})],
+    "lempar": [("swoosh", 0.3, {})],
+}
+for ev in json.load(open(os.path.join(ROOT, "src/videos/lele-sumur/data/aksi_events.json"))):
+    for name, vol, kw in AKSI_SFX.get(ev["jenis"], []):
+        E.put(out, kit(name, **kw), ev["frame"] / FPS, vol)
+    if ev["jenis"] == "lempar":  # lele mendarat di sumur 18 frame setelah lepas
+        E.put(out, kit("cipratan_besar"), (ev["frame"] + 18) / FPS, 0.5)
 E.put(out, kit("denting"), wsec(33, 0) + 0.3, 0.35)
 E.put(out, kit("gong"), LS[33] + 2.2, 0.3)
 

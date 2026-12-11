@@ -808,3 +808,15 @@ ACTIONS.push(
   { id: "aduk", label: "MENGGORENG: GOYANG WAJAN + ADUK SUTIL", dur: ADUK_N, view: "side", loop: true, pose: adukPose, hit: 0, events: [[0, "sreng"], [10, "sreng"]],
     props: (_t, p) => [{ kind: "wajan", at: handL(p), dir: dirOf(p), on: true, layer: "back" }, { kind: "sutil", at: handR(p), b: [handL(p)[0] + dirOf(p) * PAN_OFF[0], handL(p)[1] + PAN_OFF[1]], dir: dirOf(p) }] },
 );
+
+/* kontak & kejadian aksi lama agar bisa dijangkar `aksiAt` (frame @30) */
+const HIT_LAMA: Record<string, { hit: number; events?: [number, string][] }> = {
+  throw: { hit: THROW_AT, events: [[THROW_AT, "lempar"]] },
+  throwpaper: { hit: THROW_AT, events: [[THROW_AT, "lempar"]] },
+  pick: { hit: 26, events: [[26, "ambil"]] },
+  push: { hit: 0, events: [[0, "seret"], [15, "seret"]] },
+  hammer: { hit: 0, events: [[0, "palu"]] },
+  hammerStand: { hit: 0, events: [[0, "palu"]] },
+  jump: { hit: 32, events: [[32, "mendarat"]] },
+};
+ACTIONS.forEach((a) => { const h = HIT_LAMA[a.id]; if (h && a.hit === undefined) { a.hit = h.hit; a.events = a.events ?? h.events; } });
