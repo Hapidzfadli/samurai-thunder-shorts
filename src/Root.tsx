@@ -1,5 +1,6 @@
 import "@fontsource/anton/400.css";
 import { PawangHujan, PratinjauPawangHujan, PH_FRAMES, PH_PICKS } from "./videos/pawang-hujan";
+import { LeleSumur, PratinjauLeleSumur, LS_FRAMES, LS_PICKS } from "./videos/lele-sumur";
 import { UjiAcuan, PratinjauUjiAcuan, UJI_ACUAN_FRAMES, UJI_ACUAN_PICKS } from "./videos/uji-acuan";
 import "@fontsource/inter/600.css";
 import "@fontsource/inter/800.css";
@@ -181,6 +182,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="PratinjauKambingKabur" component={PratinjauKambingKabur} durationInFrames={KK_PICKS.length} fps={30} width={1080} height={1920} />
       <Composition id="PawangHujan" component={PawangHujan} durationInFrames={PH_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
       <Composition id="PratinjauPawangHujan" component={PratinjauPawangHujan} durationInFrames={PH_PICKS.length} fps={30} width={1080} height={1920} />
+      <Composition id="LeleSumur" component={LeleSumur} durationInFrames={LS_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
+      <Composition id="PratinjauLeleSumur" component={PratinjauLeleSumur} durationInFrames={LS_PICKS.length} fps={30} width={1080} height={1920} />
       <Composition id="UjiAcuan" component={UjiAcuan} durationInFrames={UJI_ACUAN_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
       <Composition id="PratinjauUjiAcuan" component={PratinjauUjiAcuan} durationInFrames={UJI_ACUAN_PICKS.length} fps={30} width={1080} height={1920} />
       <Composition id="UjiWajahHidup" component={UjiWajahHidup} durationInFrames={UJI_FRAMES} fps={60} width={1080} height={1920} />
