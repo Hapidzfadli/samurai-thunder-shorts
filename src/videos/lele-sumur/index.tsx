@@ -91,8 +91,8 @@ const CAM: number[][] = [
   [540, -2.6, 2.3, 2.8, 0, 0.6, 0, 44, 2],
   [ls(6), 0, 3.6, 1.1, 0, WATER_Y, -0.1, 40, 0],
   [630, 0, 2.9, 0.85, 0, WATER_Y, -0.1, 38, 0],
-  [ls(7), 2.7, 1.8, 2.5, 0, 1.25, 0, 44, -4],
-  [705, 2.0, 2.2, 2.0, 0, 1.45, 0, 44, 0],
+  [ls(7), 2.9, 2.0, 3.8, -0.5, 1.0, 0.1, 46, -4],
+  [705, 2.6, 2.1, 3.5, -0.5, 1.05, 0.1, 46, 0],
   [ls(8), 4.8, 2.5, 6.4, -1, 0.8, 1.8, 46, 7],
   [800, 5.8, 2.0, 5.2, -1, 0.8, 1.8, 46, 2],
   [ls(9), -3.2, 1.6, 3.4, -1.0, 1.15, 0.2, 40, 0],
@@ -129,8 +129,8 @@ const CAM: number[][] = [
   [2255, 2.0, 2.4, -31.8, 2.2, -2.6, -40, 48, 0],
   [ls(26), 19, 5, -37.5, 5, -0.3, -41.2, 50, 0],
   [2370, 19.4, 5.2, -37.3, 5, -0.3, -41.2, 50, 0],
-  [ls(27), 3, 3.4, -32.5, 7, 0.5, -40, 46, -5],
-  [2434, 4.2, 3.0, -32.9, 8.2, 0.6, -40, 44, 0],
+  [ls(27), 2.6, 3.4, -32.5, 5.4, 0.5, -40, 46, -5],
+  [2434, 4.0, 3.0, -32.9, 7.6, 0.6, -40, 46, 0],
   [2448, 2.6, 2.2, -35.0, 0.7, 0.9, -39.9, 44, -3],
   [2478, 2.4, 2.1, -35.3, 0.7, 0.9, -39.9, 44, 0],
   [ls(28), -2.4, 1.7, -34.8, -0.6, 0.9, -39.6, 44, 4],
@@ -139,8 +139,8 @@ const CAM: number[][] = [
   [2630, 0, 2.9, -39.15, 0, WATER_Y, -40.1, 38, 0],
   [ls(30), 0, 2.4, -39.3, 0, WATER_Y, -40.1, 38, 0],
   [2700, 0, 2.2, -39.35, 0, WATER_Y, -40.1, 36, 0],
-  [ls(31), 3.4, 1.8, -34.0, 0.6, 1.0, -39.3, 44, -3],
-  [2790, 3.2, 1.8, -34.2, 0.6, 1.0, -39.3, 44, 0],
+  [ls(31), 3.4, 1.8, -34.0, 1.75, 1.0, -39.7, 44, -3],
+  [2790, 3.2, 1.8, -34.2, 1.75, 1.0, -39.7, 44, 0],
   [ls(32), -1.3, 1.5, -35.2, -2.0, 0.6, -38.45, 42, 0],
   [ls(33), -1.35, 1.45, -35.4, -1.75, 0.5, -38.5, 38, 0],
   [2912, -1.4, 1.4, -35.6, -1.75, 0.5, -38.5, 34, 0],
@@ -249,7 +249,7 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
     if (f < wf(27, 3) + 8) return { p: [kakusX - 0.8, -39.4], st: "tegang", md: [[0, "datar"]], extra: {}, g: [] }; // mendorong kakus
     if (f < ls(28)) return { p: [0.89, -39.65], st: "tegang", md: [[0, "datar"]], extra: {}, g: [] }; // menguras sumur
     if (f < ls(31)) return { p: [-1.0, -40.0], st: "santai", md: [[0, "datar"], [wf(29, 2) + 10, "senang"]], extra: {}, g: [] }; // menabur dedak sendiri
-    return { p: [0.89, -40.1], st: "senang", md: [[0, "senang"], [ls(31) + 40, "nyengir"]], extra: {}, g: [[ls(31) + 58, "pegang", 0.8]] }; // menimba lalu minum
+    return { p: [1.3, -39.7], st: "senang", md: [[0, "senang"], [ls(31) + 40, "nyengir"]], extra: {}, g: [[ls(31) + 58, "pegang", 0.8]] }; // menimba lalu minum
   };
   const rh = rakaHome();
 
@@ -369,7 +369,7 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
 
       {/* tokoh (billboard 2D gaya Hacker Gagal) */}
       {mbahShown && <RetroCard {...kerja(stand(MBAH, f >= ls(16) && f < ls(17) ? "tegang" : "tegak", mbahMood, 11, [[ls(20) + 5, "nod", 1], [ls(4) + 20, "shake", 0.6]], [], { hairColor: "#d8d4cc", back: f >= ls(33) + 60 }), "mbah")} position={[mbahP[0], 0.05 + (f >= ls(33) + 60 && pulang < 1 ? Math.abs(Math.sin(f * 0.35)) * 0.04 : 0), mbahP[1]]} height={1.5} card={CARD_PBR} />}
-      {f >= ls(3) && f < ls(10) && near(rakaA[0], rakaA[1], 30) && (
+      {f >= ls(3) && f < ls(10) && !(f >= ls(7) && f < ls(8)) && near(rakaA[0], rakaA[1], 30) && (
         <RetroCard p={stand(RAKA, f < ls(3) + 90 ? "santai" : "sombong", rakaMood, 3, [[ls(4) + 10, "tilt", 1]], [[ls(4) + 8, "tunjuk", 1], [ls(3) + 70, "emph", 1]])} position={[rakaA[0], 0.05 + (f < ls(3) + 90 ? Math.abs(Math.sin(f * 0.45)) * 0.05 : 0), rakaA[1]]} height={1.74} card={CARD_PBR} />
       )}
       {f >= ls(10) + 30 && f < ls(32) && near(rh.p[0], rh.p[1], 35) && (
@@ -379,7 +379,7 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
       {f >= ls(14) && f < ls(15) && <RetroCard p={stand(ADIK, "tegang", [[0, "kaget"]], 7, [], [[ls(14) + 5, "pegang", 1]], { sweat: true })} position={[adikP[0], 0.05 + Math.abs(Math.sin(f * 0.9)) * 0.06, adikP[1]]} height={1.2} card={CARD_PBR} />}
       {f >= ls(12) - 10 && f < ls(13) && <RetroCard p={stand(ADIK, "senang", [[0, "senang"], [wf(12, 4), "tertawa"]], 7)} position={[-4.9, 0.05, -37.4]} height={1.2} card={CARD_PBR} />}
       {/* warga antre ember (baris 8) & menonton */}
-      {((f >= ls(7) && f < ls(9)) || f < ls(2) + 20) && WARGA.map((w, i) => {
+      {((f >= ls(8) && f < ls(9)) || f < ls(2) + 20) && WARGA.map((w, i) => {
         const P: [number, number][] = f < ls(2) + 20 ? [[-5.3, -10.6], [-8.6, -10.8], [-6.0, -13.8]] : [[-2.4, 2.4], [-1.3, 3.3], [-0.2, 4.1]];
         if (!near(P[i][0], P[i][1], 30)) return null;
         return <RetroCard key={i} p={stand(w, f >= ls(8) ? "duduk" : "tegak", [[0, "datar"], [ls(8) + 20, "curiga"]], 20 + i)} position={[P[i][0], 0.05, P[i][1]]} height={1.6} card={CARD_PBR} />;
