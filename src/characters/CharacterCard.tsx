@@ -9,6 +9,8 @@ import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import type { Vec3 } from "../engine/types";
 import { RetroParams, drawRetro, retroHandCanvas } from "./drawRetro";
+import { drawProp } from "./props2d";
+import type { Prop } from "./retroMotion";
 
 export const BW = 600;
 export const BH = 1000;
@@ -219,8 +221,19 @@ export const beanCanvasToWorld = (cx: number, cy: number, position: Vec3, height
 };
 
 /** Kartu karakter gaya Retro (`res=2`) di ruang 3D. */
-export const RetroCard: React.FC<{ p: RetroParams; position: Vec3; height: number; card: Partial<BeanCardProps> }> = ({ p, position, height, card }) => (
-  <BeanCard position={position} height={height} drawFn={(c) => drawRetro(c, p)} res={2} {...card} />
+export const RetroCard: React.FC<{ p: RetroParams; position: Vec3; height: number; card: Partial<BeanCardProps>; props?: Prop[] }> = ({ p, position, height, card, props }) => (
+  <BeanCard
+    position={position}
+    height={height}
+    drawFn={(c) => {
+      // alat kerja (aksiAt): lapisan belakang → tokoh → lapisan depan, di kanvas yang sama sehingga selalu di tangan
+      props?.filter((q) => q.layer === "back").forEach((q) => drawProp(c, q));
+      drawRetro(c, p);
+      props?.filter((q) => q.layer !== "back").forEach((q) => drawProp(c, q));
+    }}
+    res={2}
+    {...card}
+  />
 );
 
 /** Menempelkan properti 3D nyata tepat di tangan kiri atau kanan tokoh Retro. */

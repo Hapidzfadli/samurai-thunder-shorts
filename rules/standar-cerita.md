@@ -120,6 +120,23 @@ PAYOFF (1–2 kalimat):          Selamat, kamu udah [gelar absurd]. / [Twist mak
 PENUTUP (1 kalimat):           Habis ini, mau [aksi lanjutan]? / (C: tanpa)
 ```
 
+### 9b. Kolom aksi di naskah (wajib sejak 11 Des 2026)
+Gerakan tokoh direncanakan **bersama naskah**, bukan dipikirkan belakangan saat membangun adegan. Berkas
+`scripts/naskah/<slug>.json` memakai baris `[emosi, teks]` atau `[emosi, teks, aksi]`:
+```json
+{"scene": "motif", "lines": [
+  ["datar", "Biar hemat, kakus dia gali empat meter dari sumur.", {"tokoh": "raka", "aksi": "gali", "kata": "gali"}],
+  ["datar", "Tiap subuh, Mbah Sumi tabur dedak ke sumur.",        {"tokoh": "mbah", "aksi": "tabur", "kata": "tabur"}],
+  ["serius", "Lele makan jentik nyamuk.",                          {"tokoh": "raka", "aksi": "reaksi:think", "kata": "jentik"}]
+]}
+```
+- `aksi` = id di pustaka `ACTIONS` (`character-action.md` §5c) atau `reaksi:<gestur>` (`emph`, `think`, `shrug`, `nod`, …)
+  untuk kalimat tanpa tindakan; `kata` = kata kerja/pemicu yang menjadi frame kontak setelah pewaktuan Whisper.
+- Kalimat yang menyebut tindakan tokoh **wajib** punya `aksi` fisik (bukan sekadar reaksi). Tulis kata kerja yang bisa
+  digambar ("dia gali", "dia tarik timba") daripada ringkasan ("dia bikin kakus").
+- Sebelum suara dibuat: semua `aksi` sudah ada di pustaka (buat yang belum ada, `character-action.md` §5c).
+- Elemen tambahan setelah `teks`: **string** = nama suara pengganti (format lama `voice_vox.py`), **objek** = kolom aksi. `voice_vox.py` mengabaikan objek aksi; skrip `build_<slug>.py` yang membaca naskah wajib memakai `ln[0], ln[1]` (bukan membongkar seluruh baris).
+
 ## 10. Checklist QA narasi (lulus/gagal sebelum suara & render)
 1. Durasi VO akhir **60–100 dtk** dan sesuai format (A 60–65, B 85–95, C 95–100).
 2. Kecepatan keseluruhan **130–150 kata/menit**; saat bicara 160–190.
@@ -131,6 +148,8 @@ PENUTUP (1 kalimat):           Habis ini, mau [aksi lanjutan]? / (C: tanpa)
 8. Setiap kata kunci, angka, benda punya visual di layar (±0,2 dtk dari timestamp kata).
 9. Ada satu running gag/callback dan satu pembalikan peran/skala.
 10. Penutup sesuai format (ajakan komentar atau twist).
+11. Setiap kalimat yang menyebut tindakan tokoh punya kolom `aksi` fisik, dan aksinya sudah ada di pustaka `ACTIONS` (§9b).
+12. Setelah render: still di frame kata kerja tiap aksi menunjukkan tokoh sedang mengerjakannya (alat terlihat, kontak di kata ±0,1 dtk).
 
 ## 11. Dampak ke produksi & yang tidak ditiru
 - **Render**: hingga 3.000 frame @30 fps (±8–14 menit di T4, kira-kira dua kali video 50 dtk); jalankan `colab stop` setelahnya.

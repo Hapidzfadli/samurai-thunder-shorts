@@ -18,7 +18,7 @@ Format: `1080×1920`, **`30 fps`**, Bahasa Indonesia, durasi **60–100 dtk** (t
 4. **Aset stylized low–mid poly ber-bevel**: bentuk proporsional nyata, semua tepi dibulatkan (sorot cahaya di sudut), detail besar dimodelkan (panel, baut, papan), batu bulat halus, vegetasi kartu alfa berlapis. Benda utama dari Blender (Blendkit distandarkan atau rakitan sendiri, `rules/asset-blendkit.md`); efek dan detail kecil prosedural di Three.js.
 5. **Tekstur bergaya lukis**: albedo blok warna + gradasi lembut + *edge wear* tipis + kotoran di bawah, tanpa detail mikro ramai. Basah = mengilap (roughness 0,1–0,25), kering = buram (0,8–0,95). Permukaan besar ≥ 1024 px, diulang sesuai ukuran nyata.
 6. **Tokoh default gaya "Hacker Gagal"** (`src/characters/` `drawRetro` + `RetroCard`): 4 tampak (depan, samping kiri/kanan, belakang), 9 ekspresi, sisi cahaya, gerak hidup (`faceAt`/`bodyAt`/`lipSync`: kedip, napas, lip-sync), kepala bulat putih bergaris tinta tebal, bayangan kontak, ciri khas per tokoh lewat data. Bukan kapsul 3D, bukan sprite. `tokoh2d.tsx` = arsip. Lihat `character-action.md` §0.
-7. **Narasi dan adegan cocok per kata** (±0,2 dtk dari timestamp kata). Tiap kata kunci muncul sebagai aksi atau benda di layar; angka dan nama benda wajib tampak.
+7. **Narasi dan adegan cocok per kata** (±0,2 dtk dari timestamp kata). Tiap kata kunci muncul sebagai aksi atau benda di layar; angka dan nama benda wajib tampak. **Tindakan tokoh yang diucapkan narasi dikerjakan tokoh di layar** dengan alat, kontak tepat di kata kerja (`aksiAt`, `character-action.md` §5).
 8. **Frame 0 langsung di tengah aksi** (in medias res): kamera sudah bergerak, benda sudah beraksi. Tanpa fade-in, judul layar penuh, salam, atau establishing shot diam.
 9. **Dunia padat berlapis**: depan (rumput/pagar/kawat kabur oleh DoF), tengah (properti tematik ±40–80 benda), belakang (barisan pohon/bangunan sampai cakrawala). Minimal satu detail bergerak di tiap shot (debu, asap, daun, air, tokoh latar).
 10. **Skala nyata dan posisi tokoh**: semua benda berskala nyata terhadap manusia 1,75 m. Subjek cerita (tokoh atau benda besar) selalu terbaca; tokoh utama ≥ 40% tinggi layar di close-up ekspresi dan 3 dtk pertama bila subjeknya manusia; shot lebar yang memamerkan skala boleh tokoh 10–20% asal wajahnya terbaca, maksimal 3 dtk. Wajah tidak di zona subtitle (y 1300–1400 px).
@@ -58,9 +58,11 @@ Format: `1080×1920`, **`30 fps`**, Bahasa Indonesia, durasi **60–100 dtk** (t
 
 ## Alur Produksi Wajib
 1. **Riset & konsep**: verifikasi fakta, peta dunia satu kesatuan (lokasi bersambung), daftar shot fly-through per klausa, daftar gag diegetik, daftar benturan/efek fisik.
+1b. **Naskah + kolom aksi** (`standar-cerita.md` §9b): tiap kalimat tindakan diberi `{"tokoh","aksi","kata"}`; aksi yang belum ada di pustaka `ACTIONS` dibuat dulu dan dibuktikan di `SheetAksiKerja` (`character-action.md` §5) **sebelum** suara.
 2. **Persetujuan awal satu paket**: cerita, tokoh, dunia, shot, efek.
 3. **Bangun dunia & pratinjau**: aset Blender ber-bevel + bake cahaya untuk set statis → `.glb`; susun adegan 30 fps; lembar kontak `Pratinjau<X>` 18 frame + pengukuran gerak kamera; perbaiki sampai lolos 12 syarat.
 4. **Suara & audio** (Colab T4): `VOX_DEVICE=cuda VOX_FPS=30 python3 scripts/audio/voice_vox.py`, Whisper ≥ 0,95, mix musik terus + SFX padat, `-14 LUFS`.
+4b. **Jangkar aksi ke kata**: setelah pewaktuan kata jadi, pasang `aksiAt()` per tokoh (kontak alat = frame kata kerja, berulang sampai akhir kalimat) dan ambil SFX/efek dari `aksiEvents()` (`character-action.md` §5a–§5b).
 5. **Render final Colab T4**: `bash scripts/render/colab_setup_gpu.sh`, `--gl=angle-egl --concurrency=$(nproc) --crf=19`, QA dari MP4 final (`ffprobe`, `ebur128`, lembar kontak, optical flow).
 6. **Hentikan runtime & push**: `colab usage` = `0.00/jam`, commit, kirim link + rekomendasi judul.
 

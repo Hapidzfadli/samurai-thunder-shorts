@@ -37,6 +37,7 @@ import { UjiBadanHidup, UJI_BADAN_FRAMES, UjiWajahHidup, UJI_FRAMES } from "./vi
 import { SheetWajahHidup, StripKedip } from "./characters/sheets/WajahHidupSheet";
 import { RoySullivan, PratinjauRoy, PratinjauCepatRoy, PRATINJAU_STEP, ROY_PICKS, ROY_FRAMES } from "./videos/roy-sullivan";
 import { SheetGerakRetro } from "./characters/sheets/MotionSheetRetro";
+import { SheetAksiKerja } from "./characters/sheets/AksiSheet";
 import {
   KotakKomputer,
   KOMPLEKS_FRAMES,
@@ -235,6 +236,8 @@ export const RemotionRoot: React.FC = () => {
       {[0, 1, 2, 3].map((i) => (
         <Composition key={i} id={`SheetGerakRetro${i + 1}`} component={SheetGerakRetro} defaultProps={{ part: i }} durationInFrames={1} fps={30} width={2400} height={i < 3 ? 2430 : 980} />
       ))}
+      <Composition id="SheetAksiKerja" component={SheetAksiKerja} defaultProps={{ part: 0 }} durationInFrames={1} fps={30} width={2120} height={2900} />
+      <Composition id="SheetAksiSinkron" component={SheetAksiKerja} defaultProps={{ part: 1 }} durationInFrames={1} fps={30} width={2660} height={1460} />
       <Composition id="WatermarkSaja" component={Watermark} durationInFrames={1} fps={30} width={1080} height={1920} />
       <Composition id="KitCatalog" component={KitCatalog} durationInFrames={KIT_CATALOG_FRAMES} fps={60} width={1920} height={1080} />
     </>

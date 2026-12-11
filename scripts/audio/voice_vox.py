@@ -125,7 +125,8 @@ def build(script_path: Path, name: str):
         lines = []
         for li, ln in enumerate(sc["lines"]):
             style, text = ln[0], ln[1]
-            voice = ln[2] if len(ln) > 2 else sc.get("voice", DEFAULT_VOICE)
+            # elemen tambahan: string = nama suara (override); objek {"tokoh","aksi","kata"} = kolom aksi (diabaikan di sini)
+            voice = next((x for x in ln[2:] if isinstance(x, str)), sc.get("voice", DEFAULT_VOICE))
             t0 = time.time()
             print(f"[{sc['scene']} | {style} | {voice}] {text}", flush=True)
             cached = WORK / name / f"{sc['scene']}_{li}.wav"

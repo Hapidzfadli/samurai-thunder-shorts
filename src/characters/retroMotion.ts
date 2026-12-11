@@ -6,6 +6,7 @@
 /* Tampak samping menghadap KANAN (flip kartu untuk kiri).              */
 /* ================================================================== */
 import { RetroParams, retroHandCanvas, retroJoints, retroRigInfo } from "./drawRetro";
+import { toolTip as toolTipRaw } from "./alat2d";
 
 export type PP = Partial<RetroParams>;
 type Pt = [number, number];
@@ -88,8 +89,22 @@ export const walkFront = (ph: number, back = false, amp = 1): PP => {
 export const phaseOf = (dist: number, h: number, run = false) => dist / (h * (run ? 1.7 : 1.15));
 
 /* ------------------------------------------------------------------ aksi berbasis pose kunci */
-export type Prop = { kind: "ball" | "box" | "crate" | "chair" | "bag" | "hammer" | "crowbar" | "paper" | "flash" | "crateOpen" | "crateCut" | "camera" | "hat" | "railing" | "swing" | "fork" | "stetho" | "glass" | "grinder" | "wing"; at: Pt; rot?: number; layer?: "back" | "front"; size?: number; on?: boolean };
-export type Action = { id: string; label: string; dur: number; view: "side" | "front"; pose: (t: number, who?: RetroParams) => PP; props?: (t: number, p: RetroParams) => Prop[]; loop?: boolean };
+export type Prop = { kind: "ball" | "box" | "crate" | "chair" | "bag" | "hammer" | "crowbar" | "paper" | "flash" | "crateOpen" | "crateCut" | "camera" | "hat" | "railing" | "swing" | "fork" | "stetho" | "glass" | "grinder" | "wing"
+  | "sekop" | "cangkul" | "sapu" | "tali" | "tampah" | "wajan" | "sutil" | "biji" | "tanah" | "air";
+  at: Pt; rot?: number; layer?: "back" | "front"; size?: number; on?: boolean;
+  /** titik pegangan kedua (alat dua tangan): gagang melewati `at` → `b` lalu memanjang ke ujung alat */
+  b?: Pt;
+  /** arah hadap tokoh (+1 kanan, −1 kiri) untuk alat tak simetris (cangkul, wajan) */
+  dir?: 1 | -1;
+  /** umur partikel (frame @30) untuk biji/tanah/air yang terlontar */
+  n?: number;
+};
+export type Action = { id: string; label: string; dur: number; view: "side" | "front"; pose: (t: number, who?: RetroParams) => PP; props?: (t: number, p: RetroParams) => Prop[]; loop?: boolean;
+  /** frame (@30, dalam satu siklus) saat kontak/puncak aksi — dijangkar ke kata kerja narasi oleh `aksiAt` */
+  hit?: number;
+  /** kejadian per siklus untuk SFX & efek: [frame @30, jenis] mis. [7, "tusuk"], [21, "buang"] */
+  events?: [number, string][];
+};
 
 const mid = (a: Pt, b: Pt): Pt => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
 const SIT: PP = { legL: [88, -88], legR: [92, -92], armL: [52, 48], armR: [58, 40], pitch: 0 };
@@ -662,3 +677,134 @@ export const act = (
 };
 
 
+
+/* ---------------------------------------------------------------- AKSI KERJA (standar "Aksi Sinkron Narasi", 11 Des 2026)
+ * Siklus berulang berbasis 30 fps, tampak samping (menghadap kanan; `view: "sideL"` otomatis dicerminkan).
+ * Tiap aksi punya `hit` (frame kontak yang dijangkar ke kata kerja narasi lewat `aksiAt`) dan `events`
+ * (frame SFX/efek per siklus). Alat digambar lewat `props` → `drawProp` (alat2d.ts) melewati kedua tangan.
+ */
+const toolTipOf = (pr: Prop): Pt => toolTipRaw(pr) ?? pr.at;
+const dirOf = (p: RetroParams): 1 | -1 => (p.view === "sideL" ? -1 : 1);
+/** umur partikel (frame) sejak kejadian `at` di siklus berdurasi `dur` */
+const ageOf = (t: number, at: number, dur: number) => { const u = ((t % dur) + dur) % dur; return u >= at ? u - at : u + dur - at; };
+
+/* IK lengan tampak samping: tangan benar-benar memegang alat. Sudut lengan di drawRetro samping = sudut dunia
+ * (0 = ke bawah, 90 = ke depan, 180 = ke atas; sudah dikompensasi `pitch`), jadi cukup cari bahu lalu IK 2 ruas. */
+const shoulderSide = (P: PP, who?: RetroParams): Pt => {
+  const Q = { build: "sedang", ...(who ?? {}), ...P, view: "side", squash: 0, lean: 0, armR: [0, 0] } as RetroParams;
+  const L = retroRigInfo(Q).seg, h = retroHandCanvas(Q, "R");
+  return [h[0], h[1] - 2 * L];
+};
+const ikSide = (sh: Pt, tg: Pt, L: number): [number, number] => {
+  const dx = tg[0] - sh[0], dy = tg[1] - sh[1];
+  const d = Math.min(Math.hypot(dx, dy), 2 * L * 0.999);
+  const phi = Math.atan2(dx, dy) * (180 / Math.PI), g = Math.acos(d / (2 * L)) * (180 / Math.PI);
+  return [phi - g, 2 * g];
+};
+type ToolKey = [number, PP & { R: Pt; L: Pt }];
+/** pose kunci badan + titik genggam tangan (kanvas, menghadap kanan) → sudut lengan lewat IK */
+const toolPose = (t: number, keys: ToolKey[], who?: RetroParams): PP => {
+  let i = 0;
+  while (i < keys.length - 2 && t > keys[i + 1][0]) i++;
+  const [t0, k0] = keys[i], [t1, k1] = keys[i + 1];
+  const k = ease((t - t0) / Math.max(1e-6, t1 - t0));
+  const { R: R0, L: L0, ...b0 } = k0, { R: R1, L: L1, ...b1 } = k1;
+  const body = mixPose({ ...BASE_SIDE, ...b0 }, { ...BASE_SIDE, ...b1 }, k);
+  const sh = shoulderSide(body, who), seg = retroRigInfo({ build: "sedang", ...(who ?? {}) } as RetroParams).seg;
+  const R: Pt = [R0[0] + (R1[0] - R0[0]) * k, R0[1] + (R1[1] - R0[1]) * k];
+  const L: Pt = [L0[0] + (L1[0] - L0[0]) * k, L0[1] + (L1[1] - L0[1]) * k];
+  return { ...body, armR: ikSide(sh, R, seg), armL: ikSide(sh, L, seg) };
+};
+
+const GALI_N = 30;
+/** menggali dengan sekop: siap → tusuk (kaki menekan, f7) → ungkit (f14) → buang tanah ke depan (f21) → kembali */
+const GALI_K: ToolKey[] = [
+  [0, { pitch: 12, legL: [22, -12], legR: [-14, -6], L: [300, 640], R: [350, 730] }],
+  [7, { pitch: 26, legL: [36, -34], legR: [-10, -24], bob: -12, squash: 0.045, headTilt: -5, L: [322, 692], R: [366, 772] }],
+  [14, { pitch: 18, legL: [30, -22], legR: [-12, -14], bob: -5, headTilt: -3, L: [272, 700], R: [332, 735] }],
+  [21, { pitch: -2, legL: [20, -8], legR: [-16, -4], bob: 2, squash: -0.02, headTilt: 4, L: [298, 652], R: [340, 590] }],
+  [GALI_N, { pitch: 12, legL: [22, -12], legR: [-14, -6], L: [300, 640], R: [350, 730] }],
+];
+const gali = (t: number, who?: RetroParams): PP => toolPose(t, GALI_K, who);
+
+const CANGKUL_N = 30;
+/** mencangkul: ayun ke atas kepala (f9) → hantam tanah (f14) → tarik tanah ke belakang (f20) → siap */
+const CANGKUL_K: ToolKey[] = [
+  [0, { pitch: 14, legL: [26, -10], legR: [-18, -6], L: [292, 690], R: [340, 712] }],
+  [9, { pitch: -8, legL: [22, -6], legR: [-20, -4], bob: 6, headTilt: -5, squash: -0.03, L: [218, 352], R: [258, 330] }],
+  [14, { pitch: 30, legL: [32, -26], legR: [-14, -18], bob: -8, squash: 0.055, headTilt: -4, L: [325, 725], R: [360, 775] }],
+  [20, { pitch: 24, legL: [28, -20], legR: [-14, -14], bob: -5, L: [298, 742], R: [342, 772] }],
+  [CANGKUL_N, { pitch: 14, legL: [26, -10], legR: [-18, -6], L: [292, 690], R: [340, 712] }],
+];
+const cangkul = (t: number, who?: RetroParams): PP => toolPose(t, CANGKUL_K, who);
+
+const TIMBA_N = 24;
+/** menimba: tarik tali timba tangan bergantian (tarik di f6 & f18), badan condong ke belakang menahan beban */
+const timbaPose = (t: number, who?: RetroParams): PP => {
+  const s = Math.sin((t / TIMBA_N) * TAU), pull = Math.abs(Math.cos((t / TIMBA_N) * TAU));
+  const body: PP = { ...BASE_SIDE, pitch: -6 - 4 * pull, legL: [24, -10], legR: [-12, -8], bob: -4 * pull, squash: 0.02 * pull, headTilt: -6 + 3 * s };
+  const sh = shoulderSide(body, who), seg = retroRigInfo({ build: "sedang", ...(who ?? {}) } as RetroParams).seg;
+  return { ...body, armR: ikSide(sh, [352, 540 - 110 * s], seg), armL: ikSide(sh, [348, 540 + 110 * s], seg) };
+};
+
+const TABUR_N = 24;
+/** menabur dedak/benih dari tampah: tangan kanan mencomot (f4) → tarik (f10) → kibas lepas (f14) → kembali */
+const TABUR_K: ToolKey[] = [
+  [0, { pitch: 6, legL: [12, -6], legR: [-8, -4], L: [322, 690], R: [344, 676] }],
+  [4, { pitch: 10, legL: [12, -6], legR: [-8, -4], headTilt: -4, L: [324, 694], R: [352, 684] }],
+  [10, { pitch: 2, legL: [12, -6], legR: [-8, -4], bob: 2, L: [322, 690], R: [302, 612] }],
+  [14, { pitch: 10, legL: [16, -8], legR: [-8, -4], headTilt: 2, squash: -0.015, L: [322, 690], R: [428, 560] }],
+  [18, { pitch: 8, legL: [14, -6], legR: [-8, -4], L: [322, 690], R: [408, 584] }],
+  [TABUR_N, { pitch: 6, legL: [12, -6], legR: [-8, -4], L: [322, 690], R: [344, 676] }],
+];
+const tabur = (t: number, who?: RetroParams): PP => toolPose(t, TABUR_K, who);
+
+const SAPU_N = 20;
+/** menyapu: membungkuk, kedua tangan menyorong sapu maju (sapuan di f5) lalu menarik kembali */
+const sapuPose = (t: number, who?: RetroParams): PP => {
+  const s = Math.sin((t / SAPU_N) * TAU);
+  const body: PP = { ...BASE_SIDE, pitch: 20 + 3 * s, legL: [26, -16], legR: [-16, -10], bob: -6 - 2 * s, headTilt: -6, squash: 0.01 * Math.max(0, s) };
+  const sh = shoulderSide(body, who), seg = retroRigInfo({ build: "sedang", ...(who ?? {}) } as RetroParams).seg;
+  return { ...body, armL: ikSide(sh, [292 + 38 * s, 648], seg), armR: ikSide(sh, [342 + 38 * s, 728], seg) };
+};
+
+const ADUK_N = 20;
+const PAN_OFF: Pt = [150, 8];
+/** menggoreng: tangan kiri memegang wajan (bergoyang tiap f10), tangan kanan mengaduk melingkar dengan sutil */
+const adukPose = (t: number, who?: RetroParams): PP => {
+  const a = (t / ADUK_N) * TAU, toss = Math.max(0, Math.sin(a * 2)) ** 2;
+  const body: PP = { ...BASE_SIDE, pitch: 8, legL: [10, -6], legR: [-8, -4], bob: -toss, headTilt: -6 };
+  const sh = shoulderSide(body, who), seg = retroRigInfo({ build: "sedang", ...(who ?? {}) } as RetroParams).seg;
+  return { ...body, armL: ikSide(sh, [318, 662 - 14 * toss], seg), armR: ikSide(sh, [430 + 26 * Math.cos(a), 600 + 16 * Math.sin(a)], seg) };
+};
+
+ACTIONS.push(
+  { id: "gali", label: "MENGGALI (sekop)", dur: GALI_N, view: "side", loop: true, pose: gali, hit: 7, events: [[7, "tusuk"], [21, "buang"]],
+    props: (t, p) => {
+      const tl = { kind: "sekop" as const, at: handL(p), b: handR(p), dir: dirOf(p), on: (t % GALI_N) > 9 && (t % GALI_N) < 22 };
+      const out: Prop[] = [tl];
+      const age = ageOf(t, 21, GALI_N);
+      if (age < 20) out.push({ kind: "tanah", at: toolTipOf({ ...tl, at: handL({ ...p, ...gali(21, p) } as RetroParams), b: handR({ ...p, ...gali(21, p) } as RetroParams) }), n: age, dir: dirOf(p) });
+      return out;
+    } },
+  { id: "cangkul", label: "MENCANGKUL", dur: CANGKUL_N, view: "side", loop: true, pose: cangkul, hit: 14, events: [[14, "cangkul"]],
+    props: (t, p) => {
+      const out: Prop[] = [{ kind: "cangkul", at: handL(p), b: handR(p), rot: forearm(p, "R"), dir: dirOf(p) }];
+      const age = ageOf(t, 14, CANGKUL_N);
+      if (age < 14) { const P = { ...p, ...cangkul(14, p) } as RetroParams; out.push({ kind: "tanah", at: toolTipOf({ kind: "cangkul", at: handL(P), b: handR(P), rot: forearm(P, "R"), dir: dirOf(p) }), n: age * 0.7, dir: (-dirOf(p)) as 1 | -1, size: 0.7 }); }
+      return out;
+    } },
+  { id: "timba", label: "MENIMBA (tarik tali bergantian)", dur: TIMBA_N, view: "side", loop: true, pose: timbaPose, hit: 6, events: [[6, "tarik"], [18, "tarik"]],
+    props: (_t, p) => [{ kind: "tali", at: handR(p), b: handL(p), dir: dirOf(p), layer: "back" }] },
+  { id: "tabur", label: "MENABUR DEDAK / BENIH (tampah)", dur: TABUR_N, view: "side", loop: true, pose: tabur, hit: 14, events: [[14, "tabur"]],
+    props: (t, p) => {
+      const out: Prop[] = [{ kind: "tampah", at: handL(p), dir: dirOf(p) }];
+      const age = ageOf(t, 14, TABUR_N);
+      if (age < 22) out.push({ kind: "biji", at: handR({ ...p, ...tabur(14, p) } as RetroParams), n: age, dir: dirOf(p) });
+      return out;
+    } },
+  { id: "sapu", label: "MENYAPU", dur: SAPU_N, view: "side", loop: true, pose: sapuPose, hit: 5, events: [[5, "sapu"]],
+    props: (_t, p) => [{ kind: "sapu", at: handL(p), b: handR(p), dir: dirOf(p) }] },
+  { id: "aduk", label: "MENGGORENG: GOYANG WAJAN + ADUK SUTIL", dur: ADUK_N, view: "side", loop: true, pose: adukPose, hit: 0, events: [[0, "sreng"], [10, "sreng"]],
+    props: (_t, p) => [{ kind: "wajan", at: handL(p), dir: dirOf(p), on: true, layer: "back" }, { kind: "sutil", at: handR(p), b: [handL(p)[0] + dirOf(p) * PAN_OFF[0], handL(p)[1] + PAN_OFF[1]], dir: dirOf(p) }] },
+);

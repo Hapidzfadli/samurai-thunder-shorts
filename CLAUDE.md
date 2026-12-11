@@ -41,7 +41,7 @@ Seluruh aturan produksi disusun modular di folder **`rules/`**:
 2. **Kamera terbang di satu dunia**: shot 3–10 dtk, gerak berganti tiap klausa, fly-through antar lokasi, banking ±8–15°, guncangan hanya saat benturan, motion blur, DoF.
 3. **Cahaya golden hour bergaya GI**: satu matahari rendah, bayangan panjang, sisi bayangan berwarna, AO tebal, kabut atmosfer, grading per babak; GI set statis di-bake di Blender.
 4. **Aset & tekstur**: stylized ber-bevel, tekstur lukis, basah mengilap, vegetasi kartu alfa, dunia padat 3 lapis, skala nyata.
-5. **Tokoh default gaya "Hacker Gagal"** (`drawRetro`/`RetroCard`, 4 tampak + 9 ekspresi + sisi cahaya): ciri khas per tokoh lewat data `p`, selalu hidup (kedip, napas, lip-sync), bayangan kontak, utuh di bingkai tiap detik. Bukan kapsul 3D, bukan sprite.
+5. **Tokoh default gaya "Hacker Gagal"** (`drawRetro`/`RetroCard`, 4 tampak + 9 ekspresi + sisi cahaya): ciri khas per tokoh lewat data `p`, selalu hidup (kedip, napas, lip-sync), bayangan kontak, utuh di bingkai tiap detik. Bukan kapsul 3D, bukan sprite. **Aksi sinkron narasi**: tindakan yang diucapkan dikerjakan tokoh dengan alat, kontak tepat di kata kerja (kolom `aksi` di naskah → `aksiAt()`; `rules/character-action.md` §5).
 6. **Efek fisik**: air/lumpur/debu/puing dengan antisipasi → lontar → pantul → diam, tepat di frame benturan bersama guncangan & SFX.
 7. **Subtitle & teks**: pop 1–3 kata di ±70% tinggi layar, aksen kuning memudar; minimal satu gag teks diegetik; watermark kecil kiri atas.
 8. **Audio**: musik terus + ducking ringan, SFX ±1/dtk, whoosh kamera, VoxCPM2 Whisper ≥ 0,95, `-14 LUFS`.

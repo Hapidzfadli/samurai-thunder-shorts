@@ -8,6 +8,7 @@ gaya "Hacker Gagal". Ini **default tanpa pengecualian** kecuali pengguna meminta
 - **9 ekspresi**: `senang`, `nyengir`, `licik`, `datar`, `kaget`, `takut`, `meringis`, `marah`, `sedih`.
 - **Sisi cahaya**: bayangan cel satu sisi mengikuti arah matahari golden hour (selaraskan dengan cahaya dunia).
 - **Gerak hidup**: `faceAt` (mood, kedip, lirikan), `lipSync` (mulut ikut kata Whisper), `bodyAt` (sikap, gestur, jalan), `retroMotion` (`act()`, `idleAlive()`); detail & kode di §1–§2c.
+- **Aksi sinkron narasi**: tindakan yang disebut narasi dikerjakan tokoh dengan alat, kontak tepat di kata kerja (`aksiAt`, aksi kerja `gali cangkul timba tabur sapu aduk`); urutan kerja & API di §5.
 - **Ciri khas per tokoh**: lewat data `p` (rambut, `build`, pakaian `lapel/collar/tie/apron/…`, `hat`, `glasses`), bukan kode baru per tokoh.
 - Pasang: `<RetroCard p={{ ...TOKOH, ...body, ...face }} position height card={CARD_PBR} res={2} faceCam />`.
 - **Wajib lembar pemeran** (4 tampak × 9 ekspresi) untuk disetujui pengguna sebelum adegan dibangun.
@@ -129,3 +130,72 @@ Setiap kejadian yang disebut narasi wajib **terlihat dilakukan langkah demi lang
 - **Lip-Sync Sinkron Kata**:
   - Gunakan `talkAt(lines, scene, idx, frame, mouthFreq())` dari `src/engine/timing.ts` & `src/engine/fps.ts` (`mouthFreq(30)` = `0.92` untuk video baru 30 fps; `0.46` di video 60 fps lama) agar mulut bergerak tepat sesuai suku kata audio.
   - Reaksi wajah muncul `0–0,1 dtk` (`0–3 frame @30`) sebelum kata pemicu di narasi.
+
+## 5. Aksi Sinkron Narasi (STANDAR 11 Des 2026, wajib video baru)
+**Prinsip: tunjukkan, jangan cuma ucapkan.** Setiap kalimat narasi yang menyebut tindakan tokoh ("dia **gali** kakus",
+"Mbah **tabur** dedak", "timba **ditarik**", "lele **digoreng**") wajib terlihat **dikerjakan tokoh di layar**, dengan alat
+di tangannya dan kontak alat **tepat di kata kerjanya**. Tokoh tidak boleh hanya berdiri lalu hasilnya "tiba-tiba sudah ada"
+(pelajaran video Lele Penjaga Sumur: gali kakus, menimba, menggoreng, menguras hanya diucapkan → tokoh terasa statis).
+
+### 5a. Urutan kerja: gerakan direncanakan BERSAMA naskah, dikunci SETELAH suara jadi
+1. **Naskah + kolom aksi** (sebelum suara): tiap baris `[emosi, teks, aksi?]`, aksi = `{"tokoh", "aksi", "kata"}`
+   (format lengkap `standar-cerita.md` §9b). Pilih kata kerja yang bisa digambar. Kalimat tanpa tindakan (penjelasan
+   sains, angka) tetap diberi **reaksi** (`emph`, `think`, angguk/geleng, kaget) atau kamera beralih ke benda/penampang.
+2. **Cek pustaka aksi**: setiap `aksi` di naskah harus ada di `ACTIONS` (`src/characters/retroMotion.ts`). Bila belum ada,
+   **buat dulu di pustaka bersama** (bukan di modul video) memakai pola §5c, tampilkan di lembar `SheetAksiKerja`, baru lanjut.
+3. **Suara** (ElevenLabs/VoxCPM) → pewaktuan kata Whisper (`data/timing.json`, `wf(baris, kata)`).
+4. **Jangkar aksi ke kata kerja** dengan `aksiAt()` (§5b): frame kontak aksi = frame kata kerja; antisipasi otomatis
+   sebelum kata; berulang sampai akhir kalimat (`sampai: ls(baris+1)`); kembali ke sikap biasa ±0,2 dtk.
+5. **SFX & efek dari kejadian yang sama**: `aksiEvents(daftar)` → `[{frame, jenis}]` (`tusuk`, `buang`, `cangkul`,
+   `tarik`, `tabur`, `sapu`, `sreng`) untuk SFX di skrip audio dan `DustBurst`/`Percik` 3D di titik alat (`toolTip` →
+   `beanCanvasToWorld`). Gerak, suara, dan debu jatuh di frame yang sama.
+6. **Kamera**: aksi kerja dibaca dari **tampak samping** tokoh (kamera 60–90° dari arah hadap), tokoh + alat + titik kerja
+   (lubang, sumur, wajan) utuh di bingkai, jarak ≥ 2,5 m (bukan zoom dekat yang memotong alat).
+
+### 5b. API (`src/characters/aksi.ts`)
+```ts
+const base = { ...RAKA, ...bodyAt(f, { fps: 30, stances }), ...faceAt(f, { fps: 30, moods, talk }) } as RetroParams;
+const AKSI_RAKA: AksiKey[] = [
+  { at: wf(9, 5), id: "gali", sampai: ls(10) },              // "…kakus dia GALI empat meter…"
+  { at: wf(31, 2), id: "timba", sampai: ls(32), view: "sideL" },
+];
+const a = aksiAt(f, base, AKSI_RAKA, 30);                    // { p, props, w, id }
+<RetroCard p={a.p} props={a.props} position={…} height={1.74} card={CARD_PBR} />
+aksiEvents(AKSI_RAKA, 30);                                   // → SFX & efek
+```
+- `at` = frame kata kerja (kontak); `sampai` = akhir aksi (dibulatkan ke batas siklus); `ulang` bila tanpa `sampai`;
+  `view` `sideR`/`sideL`/`front`; `speed`; `alat: false` bila alat 3D sendiri (`RetroInHand`).
+- Hanya kunci badan yang ditimpa (`pitch bob squash headTilt lean armL armR legL legR view`), jadi **kedip, mood,
+  lip-sync tetap hidup** selama bekerja. Alat & partikel digambar di kanvas kartu yang sama (`RetroCard props`), sehingga
+  selalu menempel di tangan pada sudut kamera apa pun.
+- Alat muncul saat campuran ≥ 0,35: bila tokoh membawa alat sebelum aksi, mulai dengan `carry`/`pick` atau pasang aksi
+  sedikit lebih awal agar alat tidak "muncul" di depan kamera.
+
+### 5c. Pustaka aksi kerja (tersedia) & pola membuat aksi baru
+| id | Aksi | Siklus | Kontak (`hit`) | Kejadian | Alat/partikel |
+|---|---|---|---|---|---|
+| `gali` | menggali (sekop) | 1,0 dtk | f7 tusuk | `tusuk`@7, `buang`@21 | sekop, tanah terlempar |
+| `cangkul` | mencangkul | 1,0 dtk | f14 hantam | `cangkul`@14 | cangkul, tanah |
+| `timba` | menarik tali timba bergantian | 0,8 dtk | f6 | `tarik`@6, @18 | tali dari katrol |
+| `tabur` | menabur dedak/benih dari tampah | 0,8 dtk | f14 kibas | `tabur`@14 | tampah, biji |
+| `sapu` | menyapu | 0,67 dtk | f5 | `sapu`@5 | sapu ijuk |
+| `aduk` | menggoreng: goyang wajan + aduk sutil | 0,67 dtk | f0 | `sreng`@0, @10 | wajan berisi, sutil |
+
+Aksi lama di `ACTIONS` (palu, dorong, ambil, lempar, bawa, minum, panjat, …) juga bisa dijangkar dengan `aksiAt`.
+**Membuat aksi baru** (mis. mendayung, memanjat kelapa, menjahit, memancing):
+1. Tulis pose kunci `ToolKey` di `retroMotion.ts`: badan (`pitch`, `legL/legR`, `bob`, `squash`) + **titik genggam tangan
+   di kanvas** (`R`, `L`, menghadap kanan; tanah y = 960, pinggul x ≈ 235). Lengan dihitung otomatis dengan IK samping
+   (`toolPose` → `ikSide`), jadi tangan benar-benar memegang alat. Pose terakhir = pose pertama (siklus mulus).
+2. Prinsip toon §2c: antisipasi sebelum kontak, `squash` saat kontak, overshoot ringan, lengkung gerak.
+3. Isi `hit` (frame kontak) dan `events` (frame SFX/efek); alat di `props` lewat `drawProp` → `alat2d.ts`
+   (alat dua tangan digambar **melewati kedua tangan**: `at` = genggaman atas, `b` = genggaman bawah). Alat & partikel
+   harus tetap di dalam kanvas 600×1000 (tidak terpotong tepi kartu).
+4. Tempo §3: siklus kerja 0,6–1,0 dtk; transisi masuk/keluar 0,2 dtk.
+5. Bukti QA: tambah ke `AKSI_KERJA` di `src/characters/sheets/AksiSheet.tsx`, render `SheetAksiKerja` (8 frame per siklus)
+   dan `SheetAksiSinkron` (berdiri → aksi tepat di kata → kembali). Lulus bila tangan selalu di alat, alat tak terpotong,
+   kontak terbaca, sideL tercermin benar.
+
+### 5d. QA wajib per video
+- **Lembar "kata kerja"**: still di frame `at` setiap aksi naskah → tokoh sedang melakukan aksinya, alat terlihat, utuh di bingkai.
+- Tidak ada kalimat tindakan yang hanya diucapkan; tidak ada tokoh di layar yang diam > 1 dtk (§3).
+- SFX `aksiEvents` terdengar di frame kontak (±1 frame); efek debu/cipratan muncul di titik alat.
