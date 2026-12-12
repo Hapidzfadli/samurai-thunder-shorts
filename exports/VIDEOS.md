@@ -13,6 +13,7 @@ Video baru: render → `exports/<nama>.mp4` (lokal, di-ignore) → salin ke clon
 | hacker-gagal-60fps-v1 | 2026-12-08 | 54,1 dtk | 60 | 37 MB | [hacker-gagal-60fps-v1.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/hacker-gagal-60fps-v1.mp4) |
 | kambing-kabur-30fps | 2026-12-09 | 44,2 dtk | 30 | 42 MB | [kambing-kabur-30fps.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/kambing-kabur-30fps.mp4) |
 | kentut-balon-30fps | 2026-12-12 | 65,2 dtk | 30 | 29 MB | [kentut-balon-30fps.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/kentut-balon-30fps.mp4) |
+| kentut-balon-30fps-v2 (dunia ramai & modern) | 2026-12-12 | 65,2 dtk | 30 | 30 MB | [kentut-balon-30fps-v2.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/kentut-balon-30fps-v2.mp4) |
 | kereta-pasir-60fps-v1 | 2026-12-08 | 56,8 dtk | 60 | 66 MB | [kereta-pasir-60fps-v1.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/kereta-pasir-60fps-v1.mp4) |
 | kotak-komputer-satu-shot-v6 | 2026-12-08 | 52,0 dtk | 30 | 38 MB | [kotak-komputer-satu-shot-v6.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/kotak-komputer-satu-shot-v6.mp4) |
 | kursi-balon-4900m-v1 | 2026-12-08 | 56,0 dtk | 30 | 65 MB | [kursi-balon-4900m-v1.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/kursi-balon-4900m-v1.mp4) |
