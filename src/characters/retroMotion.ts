@@ -90,7 +90,8 @@ export const phaseOf = (dist: number, h: number, run = false) => dist / (h * (ru
 
 /* ------------------------------------------------------------------ aksi berbasis pose kunci */
 export type Prop = { kind: "ball" | "box" | "crate" | "chair" | "bag" | "hammer" | "crowbar" | "paper" | "flash" | "crateOpen" | "crateCut" | "camera" | "hat" | "railing" | "swing" | "fork" | "stetho" | "glass" | "grinder" | "wing"
-  | "sekop" | "cangkul" | "sapu" | "tali" | "tampah" | "wajan" | "sutil" | "biji" | "tanah" | "air";
+  | "sekop" | "cangkul" | "sapu" | "tali" | "tampah" | "wajan" | "sutil" | "biji" | "tanah" | "air"
+  | "bor" | "keranjang" | "sampah";
   at: Pt; rot?: number; layer?: "back" | "front"; size?: number; on?: boolean;
   /** titik pegangan kedua (alat dua tangan): gagang melewati `at` → `b` lalu memanjang ke ujung alat */
   b?: Pt;
@@ -820,3 +821,56 @@ const HIT_LAMA: Record<string, { hit: number; events?: [number, string][] }> = {
   jump: { hit: 32, events: [[32, "mendarat"]] },
 };
 ACTIONS.forEach((a) => { const h = HIT_LAMA[a.id]; if (h && a.hit === undefined) { a.hit = h.hit; a.events = a.events ?? h.events; } });
+
+/* ---------------------------------------------------------------- AKSI BIOPORI (12 Des 2026): bor tanah, cabut bor, isi sampah */
+const BOR_N = 30;
+/** fase putar gagang T bor: ±70° (tangan bersilang lewat tengah, tampak samping) */
+const borPhase = (t: number) => Math.sin((t / BOR_N) * TAU) * 1.22;
+const BOR_C: Pt = [372, 590];
+/** mengebor tanah: kedua tangan di ujung gagang T memutar bolak-balik sambil menekan (tekan di f8 & f23) */
+const borPose = (t: number, who?: RetroParams): PP => {
+  const ph = borPhase(t), press = Math.abs(Math.cos((t / BOR_N) * TAU));
+  const body: PP = { ...BASE_SIDE, pitch: 16 + 5 * press, legL: [22, -12], legR: [-14, -8], bob: -4 - 6 * press, squash: 0.03 * press, headTilt: -8 };
+  const sh = shoulderSide(body, who), seg = retroRigInfo({ build: "sedang", ...(who ?? {}) } as RetroParams).seg;
+  const w = 44 * Math.sin(ph), y = BOR_C[1] + 10 * press;
+  return { ...body, armR: ikSide(sh, [BOR_C[0] + w, y], seg), armL: ikSide(sh, [BOR_C[0] - w, y], seg) };
+};
+const CABUT_N = 40;
+/** mencabut bor berisi kompos: jongkok-genggam (f0) → tarik ke atas (f22) → tahan, tunjukkan kompos */
+const CABUT_K: ToolKey[] = [
+  [0, { pitch: 22, legL: [36, -40], legR: [-6, -34], bob: -26, squash: 0.05, L: [360, 640], R: [384, 640] }],
+  [10, { pitch: 26, legL: [40, -46], legR: [-4, -40], bob: -30, squash: 0.06, headTilt: -6, L: [360, 650], R: [384, 650] }],
+  [22, { pitch: -6, legL: [14, -6], legR: [-10, -4], bob: 2, squash: -0.03, headTilt: 6, L: [360, 470], R: [384, 470] }],
+  [CABUT_N, { pitch: -4, legL: [14, -6], legR: [-10, -4], bob: 0, headTilt: 4, L: [360, 478], R: [384, 478] }],
+];
+const cabut = (t: number, who?: RetroParams): PP => toolPose(Math.min(t, CABUT_N), CABUT_K, who);
+const ISI_N = 28;
+/** mengisi lubang dengan sampah dapur: kiri memeluk keranjang, kanan merogoh (f5) → turun ke lubang (f14, lepas) → naik */
+const ISI_K: ToolKey[] = [
+  [0, { pitch: 10, legL: [18, -10], legR: [-10, -6], L: [318, 640], R: [330, 610] }],
+  [5, { pitch: 12, legL: [18, -10], legR: [-10, -6], headTilt: -4, L: [318, 640], R: [350, 640] }],
+  [14, { pitch: 30, legL: [30, -30], legR: [-8, -22], bob: -14, squash: 0.04, headTilt: -8, L: [318, 660], R: [430, 760] }],
+  [20, { pitch: 26, legL: [28, -26], legR: [-8, -20], bob: -10, L: [318, 656], R: [424, 744] }],
+  [ISI_N, { pitch: 10, legL: [18, -10], legR: [-10, -6], L: [318, 640], R: [330, 610] }],
+];
+const isi = (t: number, who?: RetroParams): PP => toolPose(t, ISI_K, who);
+const borGrip = (p: RetroParams): Pt => mid(handR(p), handL(p));
+
+ACTIONS.push(
+  { id: "bor", label: "MENGEBOR TANAH (bor biopori, gagang T)", dur: BOR_N, view: "side", loop: true, pose: borPose, hit: 8, events: [[8, "bor"], [23, "bor"]],
+    props: (t, p) => {
+      const out: Prop[] = [{ kind: "bor", at: borGrip(p), rot: borPhase(t), dir: dirOf(p), layer: "back", n: 1 }];
+      for (const h of [8, 23]) { const age = ageOf(t, h, BOR_N); if (age < 16) out.push({ kind: "tanah", at: [borGrip(p)[0] + dirOf(p) * 10, 948], n: age, dir: (h === 8 ? dirOf(p) : -dirOf(p)) as 1 | -1, size: 0.55 }); }
+      return out;
+    } },
+  { id: "cabut", label: "MENCABUT BOR BERISI KOMPOS", dur: CABUT_N, view: "side", pose: cabut, hit: 22, events: [[22, "cabut"]],
+    props: (t, p) => [{ kind: "bor", at: borGrip(p), rot: 0, dir: dirOf(p), on: t > 14, layer: "back" }] },
+  { id: "isi", label: "MENGISI LUBANG DENGAN SAMPAH DAPUR", dur: ISI_N, view: "side", loop: true, pose: isi, hit: 14, events: [[14, "isi"]],
+    props: (t, p) => {
+      const out: Prop[] = [{ kind: "keranjang", at: handL(p), dir: dirOf(p) }];
+      const age = ageOf(t, 14, ISI_N);
+      if (age < 18) out.push({ kind: "sampah", at: handR({ ...p, ...isi(14, p) } as RetroParams), n: age, dir: dirOf(p) });
+      else if (age > 20 || age < 0) out.push({ kind: "sampah", at: handR(p), n: -1, dir: dirOf(p) });
+      return out;
+    } },
+);

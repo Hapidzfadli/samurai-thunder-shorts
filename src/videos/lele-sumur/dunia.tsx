@@ -257,10 +257,10 @@ export const Penampang: React.FC<{ xray: number; plume: number; f: number; pitX:
 };
 
 /* ---------------------------------------------------------------- meteran pita kuning di tanah dengan label */
-export const Meteran: React.FC<{ from: Vec3; len: number; shown: number; label: string; color?: string; cam: Vec3; y?: number }> = ({ from, len, shown, label, color = "#f2c230", cam, y = 0.06 }) => {
+export const Meteran: React.FC<{ from: Vec3; len: number; shown: number; label: string; color?: string; cam: Vec3; y?: number; labelScale?: number }> = ({ from, len, shown, label, color = "#f2c230", cam, y = 0.06, labelScale = 1 }) => {
   const tex = useMemo(() => canvasTex(512, 200, (c) => {
     c.fillStyle = "#1c1b22"; c.beginPath(); c.roundRect(6, 6, 500, 188, 40); c.fill();
-    c.fillStyle = color; c.font = "800 120px PoppinsXB, Arial Black, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(label, 256, 108);
+    c.fillStyle = color; c.font = "800 120px PoppinsXB, Arial Black, sans-serif"; const fs = Math.min(120, (120 * 450) / Math.max(1, c.measureText(label).width)); c.font = `800 ${fs}px PoppinsXB, Arial Black, sans-serif`; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(label, 256, 104);
   }), [label, color]);
   if (shown <= 0.01) return null;
   const L = len * shown, mx = from[0] + L / 2;
@@ -269,7 +269,7 @@ export const Meteran: React.FC<{ from: Vec3; len: number; shown: number; label: 
     <group>
       <mesh position={[from[0] + L / 2, y, from[2]]}><boxGeometry args={[L, 0.02, 0.12]} /><meshStandardMaterial color={color} roughness={0.5} emissive={color} emissiveIntensity={0.25} /></mesh>
       {Array.from({ length: Math.floor(L) + 1 }, (_, i) => <mesh key={i} position={[from[0] + i, y + 0.012, from[2]]}><boxGeometry args={[0.03, 0.02, 0.14]} /><meshBasicMaterial color="#1c1b22" /></mesh>)}
-      <mesh position={[mx, y + 0.9 + (1 - smooth(shown * 3)) * 0.3, from[2]]} rotation={[0, ry, 0]} scale={smooth(shown * 3)}><planeGeometry args={[1.5, 0.58]} /><meshBasicMaterial map={tex} transparent toneMapped={false} /></mesh>
+      <mesh position={[mx, y + 0.9 * labelScale + (1 - smooth(shown * 3)) * 0.3, from[2]]} rotation={[0, ry, 0]} scale={smooth(shown * 3) * labelScale}><planeGeometry args={[1.5, 0.58]} /><meshBasicMaterial map={tex} transparent toneMapped={false} /></mesh>
     </group>
   );
 };

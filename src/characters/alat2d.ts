@@ -144,6 +144,47 @@ export const drawToolProp = (c: CanvasRenderingContext2D, pr: Prop): boolean => 
       poly(c, [add(g.end, n, -14 * z), add(g.end, n, 14 * z), add(g.tip, n, 24 * z), add(g.tip, n, -24 * z)], "#b8bcc4", 5);
       return true;
     }
+    case "bor": {
+      // bor biopori: gagang T (memendek sesuai putaran `rot`), batang lurus ke tanah, mata spiral di bawah
+      const top = pr.at, foot = 958, len0 = (pr.n ? 460 : 380) * z; // n=1: mata bor terbenam di tanah
+      const bottom: P2 = [top[0], Math.min(foot + 40, top[1] + len0)];
+      const w = 46 * z * Math.sin(pr.rot ?? 0), cos = Math.cos(pr.rot ?? 0);
+      stick(c, [top[0], top[1] - 8 * z], bottom, 10 * z, "#9aa3ae");
+      stick(c, [top[0] - w, top[1]], [top[0] + w, top[1]], 12 * z, cos > 0 ? "#c0392b" : "#962d22");
+      const sy = Math.min(bottom[1] - 10, foot - 8);
+      if (bottom[1] < foot + 10) {
+        // mata spiral terlihat (bor dicabut): gulungan + kompos
+        c.save(); c.strokeStyle = INK; c.lineWidth = 5; c.fillStyle = "#b8bcc4";
+        for (let i = 0; i < 4; i++) { const y = sy - i * 22 * z; c.beginPath(); c.ellipse(top[0], y, 22 * z, 7 * z, 0.35, 0, Math.PI * 2); c.fill(); c.stroke(); }
+        if (pr.on) { c.fillStyle = "#3a2618"; c.beginPath(); c.ellipse(top[0], sy - 30 * z, 26 * z, 44 * z, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+          c.fillStyle = "#5a3a22"; [[-10, -50], [8, -20], [-4, 0]].forEach(([dx, dy]) => { c.beginPath(); c.arc(top[0] + dx * z, sy + dy * z, 7 * z, 0, Math.PI * 2); c.fill(); }); }
+        c.restore();
+      }
+      return true;
+    }
+    case "keranjang": {
+      const cx = pr.at[0] + dir * 30 * z, cy = pr.at[1] + 20 * z;
+      poly(c, [[cx - 58 * z, cy - 30 * z], [cx + 58 * z, cy - 30 * z], [cx + 44 * z, cy + 36 * z], [cx - 44 * z, cy + 36 * z]], "#b07a3e");
+      c.save(); c.strokeStyle = "#7a5028"; c.lineWidth = 3;
+      for (let i = 1; i < 4; i++) { const y = cy - 30 * z + i * 16 * z; c.beginPath(); c.moveTo(cx - 54 * z, y); c.lineTo(cx + 54 * z, y); c.stroke(); }
+      c.fillStyle = "#6aa84f"; c.strokeStyle = INK; c.lineWidth = 4;
+      [[-30, 0], [0, -10], [28, -2]].forEach(([dx, dy], i) => { c.fillStyle = ["#6aa84f", "#f2c230", "#c8873a"][i]; c.beginPath(); c.ellipse(cx + dx * z, cy - 32 * z + dy * z, 18 * z, 10 * z, 0.4 * i, 0, Math.PI * 2); c.fill(); c.stroke(); });
+      c.restore();
+      return true;
+    }
+    case "sampah": {
+      const n = pr.n ?? 0;
+      if (n < 0) { c.save(); c.fillStyle = "#f2c230"; c.strokeStyle = INK; c.lineWidth = 4; c.beginPath(); c.ellipse(pr.at[0], pr.at[1] + 6, 20 * z, 9 * z, 0.5, 0, Math.PI * 2); c.fill(); c.stroke(); c.restore(); return true; }
+      // jatuh hampir lurus ke lubang: kulit pisang, sayur, daun
+      c.save(); c.strokeStyle = INK; c.lineWidth = 4;
+      ["#f2c230", "#6aa84f", "#8a5a32", "#9bc46a"].forEach((col, i) => {
+        const x = pr.at[0] + dir * (i - 1.5) * 7 * z, y = Math.min(958, pr.at[1] + 6 + 0.9 * n * n + i * 6);
+        if (y >= 958) return;
+        c.fillStyle = col; c.beginPath(); c.ellipse(x, y, (16 - i * 2) * z, 8 * z, 0.6 * i + n * 0.2, 0, Math.PI * 2); c.fill(); c.stroke();
+      });
+      c.restore();
+      return true;
+    }
     case "biji": particles(c, pr, 11, "#ecd89a", 5, 5, -7, 0.75, 24); return true;
     case "tanah": particles(c, pr, 6, "#7a5236", 11, 0.5, -12, 1.2, 22); return true;
     case "air": particles(c, pr, 8, "#9ad4ff", 7, 4, -9, 1.0, 20); return true;
