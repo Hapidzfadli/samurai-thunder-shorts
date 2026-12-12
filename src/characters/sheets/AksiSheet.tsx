@@ -12,7 +12,7 @@ import { faceAt } from "../faceLife";
 import { Frame } from "./MotionSheetRetro";
 import { HARYO, JONI, WATI } from "./StyleGuideRetro";
 
-export const AKSI_KERJA = ["gali", "cangkul", "timba", "tabur", "sapu", "aduk", "bor", "cabut", "isi"];
+export const AKSI_KERJA = ["gali", "cangkul", "timba", "tabur", "sapu", "aduk", "bor", "cabut", "isi", "iket", "balonjalan", "apar"];
 const N = 8;
 const W = 260;
 
@@ -40,7 +40,7 @@ const DEMO: { who: RetroParams; list: AksiKey[]; frames: number[]; label: string
 export const SheetAksiKerja: React.FC<{ part?: number }> = ({ part = 0 }) => {
   if (part === 0) {
     const acts = AKSI_KERJA.map((id) => ACTIONS.find((a) => a.id === id)!);
-    const whos = [JONI, WATI, HARYO, WATI, JONI, HARYO, JONI, WATI, HARYO];
+    const whos = [JONI, WATI, HARYO, WATI, JONI, HARYO, JONI, WATI, HARYO, JONI, WATI, HARYO];
     return (
       <AbsoluteFill style={{ background: "linear-gradient(#ffe2c0, #f0a070 80%, #c87058)", fontFamily: "Inter, sans-serif", color: INK }}>
         {acts.map((a, r) => (

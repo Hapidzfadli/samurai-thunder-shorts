@@ -1,0 +1,13 @@
+[
+ {"tokoh": "raka", "id": "nausea", "at": [1, 2, -4], "sampai": [2, null, -6]},
+ {"tokoh": "raka", "id": "iket", "at": [2, 4], "sampai": [3, null, -2], "view": "sideR"},
+ {"tokoh": "raka", "id": "iket", "at": [3, 3], "sampai": [4, 6, -14], "view": "sideR"},
+ {"tokoh": "raka", "id": "iket", "at": [4, 6], "sampai": [5, null, 20], "view": "sideR"},
+ {"tokoh": "raka", "id": "startle", "at": [6, 1, -6], "ulang": 1},
+ {"tokoh": "raka", "id": "balonjalan", "at": [8, 3], "sampai": [9, null, 10], "view": "sideR"},
+ {"tokoh": "warga1", "id": "nausea", "at": [11, 1], "sampai": [12, null, 0]},
+ {"tokoh": "warga0", "id": "startle", "at": [11, 1, 4], "ulang": 1},
+ {"tokoh": "pakrt", "id": "apar", "at": [15, 3], "sampai": [17, null, 0], "view": "sideL"},
+ {"tokoh": "pakrt", "id": "pat", "at": [21, 3, -8], "ulang": 1, "view": "sideL"},
+ {"tokoh": "raka", "id": "cheer", "at": [22, 0, -6], "ulang": 1}
+]

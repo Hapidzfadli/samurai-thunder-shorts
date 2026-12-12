@@ -1,0 +1,92 @@
+[
+ {
+  "frame": 200,
+  "jenis": "iket",
+  "id": "iket",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 263,
+  "jenis": "iket",
+  "id": "iket",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 287,
+  "jenis": "iket",
+  "id": "iket",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 311,
+  "jenis": "iket",
+  "id": "iket",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 335,
+  "jenis": "iket",
+  "id": "iket",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 359,
+  "jenis": "iket",
+  "id": "iket",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 383,
+  "jenis": "iket",
+  "id": "iket",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 413,
+  "jenis": "iket",
+  "id": "iket",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 437,
+  "jenis": "iket",
+  "id": "iket",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 638,
+  "jenis": "langkah",
+  "id": "balonjalan",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 653,
+  "jenis": "langkah",
+  "id": "balonjalan",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 1225,
+  "jenis": "semprot",
+  "id": "apar",
+  "tokoh": "pakrt"
+ },
+ {
+  "frame": 1255,
+  "jenis": "semprot",
+  "id": "apar",
+  "tokoh": "pakrt"
+ },
+ {
+  "frame": 1285,
+  "jenis": "semprot",
+  "id": "apar",
+  "tokoh": "pakrt"
+ },
+ {
+  "frame": 1315,
+  "jenis": "semprot",
+  "id": "apar",
+  "tokoh": "pakrt"
+ }
+]

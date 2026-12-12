@@ -185,6 +185,40 @@ export const drawToolProp = (c: CanvasRenderingContext2D, pr: Prop): boolean => 
       c.restore();
       return true;
     }
+    case "balon": {
+      // balon: n=0 satu balon dipegang di leher (ikat); n>0 seikat n balon bertali di atas tangan
+      const COL = ["#ff6b8a", "#5ab0ff", "#ffd24a", "#7ed87a", "#c58aff", "#ff9a4a"];
+      const one = (x: number, y: number, k: number, col: string) => {
+        c.save(); c.fillStyle = col; c.strokeStyle = INK; c.lineWidth = 6;
+        c.beginPath(); c.ellipse(x, y - 64 * k, 48 * k, 60 * k, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+        c.beginPath(); c.moveTo(x - 8 * k, y - 2 * k); c.lineTo(x + 8 * k, y - 2 * k); c.lineTo(x, y - 10 * k); c.closePath(); c.fill(); c.stroke();
+        c.fillStyle = "rgba(255,255,255,0.6)"; c.beginPath(); c.ellipse(x - 16 * k, y - 86 * k, 9 * k, 16 * k, -0.4, 0, Math.PI * 2); c.fill();
+        c.restore();
+      };
+      const n = pr.n ?? 0;
+      if (n <= 0) { one(pr.at[0], pr.at[1] - 4 * z, z, COL[0]); return true; }
+      const pos: P2[] = Array.from({ length: n }, (_, i) => [pr.at[0] + (i - (n - 1) / 2) * 52 * z + dir * 10, pr.at[1] - 150 * z - (i % 2) * 46 * z]);
+      c.save(); c.strokeStyle = INK; c.lineWidth = 3;
+      pos.forEach((q) => { c.beginPath(); c.moveTo(pr.at[0], pr.at[1]); c.lineTo(q[0], q[1]); c.stroke(); });
+      c.restore();
+      pos.forEach((q, i) => one(q[0], q[1], 0.62 * z, COL[i % COL.length]));
+      return true;
+    }
+    case "apar": {
+      // tabung merah ditenteng tangan kiri, selang hitam ke corong di tangan kanan
+      const h = pr.at, x = h[0], y = h[1] + 14 * z;
+      c.save(); c.lineCap = "round"; c.lineJoin = "round";
+      if (pr.b) { c.strokeStyle = INK; c.lineWidth = 12 * z; c.beginPath(); c.moveTo(x + dir * 14 * z, y - 6 * z); c.quadraticCurveTo(x + dir * 70 * z, y + 120 * z, pr.b[0], pr.b[1]); c.stroke(); c.strokeStyle = "#2a2a30"; c.lineWidth = 7 * z; c.stroke(); }
+      c.restore();
+      poly(c, [[x - 30 * z, y + 18 * z], [x + 30 * z, y + 18 * z], [x + 30 * z, y + 200 * z], [x - 30 * z, y + 200 * z]], "#d8342a");
+      c.save(); c.fillStyle = "#f4f0e0"; c.strokeStyle = INK; c.lineWidth = 3; c.fillRect(x - 22 * z, y + 70 * z, 44 * z, 60 * z); c.strokeRect(x - 22 * z, y + 70 * z, 44 * z, 60 * z);
+      c.fillStyle = "#1c1b22"; c.font = `800 ${16 * z}px PoppinsXB, Arial Black, sans-serif`; c.textAlign = "center"; c.fillText("APAR", x, y + 106 * z); c.restore();
+      poly(c, [[x - 12 * z, y], [x + 12 * z, y], [x + 12 * z, y + 20 * z], [x - 12 * z, y + 20 * z]], "#2a2a30", 4);
+      poly(c, [[x - 6 * z, y - 18 * z], [x + 34 * z * dir, y - 22 * z], [x + 34 * z * dir, y - 10 * z], [x - 6 * z, y - 4 * z]], "#9aa3ae", 4);
+      if (pr.b) poly(c, [[pr.b[0] - 6 * z, pr.b[1] - 10 * z], [pr.b[0] + dir * 40 * z, pr.b[1] - 14 * z], [pr.b[0] + dir * 40 * z, pr.b[1] + 6 * z], [pr.b[0] - 6 * z, pr.b[1] + 10 * z]], "#1c1b22", 4);
+      return true;
+    }
+    case "semprot": particles(c, pr, 9, "#f4f8ff", 9, 7, -2, 0.15, 14); return true;
     case "biji": particles(c, pr, 11, "#ecd89a", 5, 5, -7, 0.75, 24); return true;
     case "tanah": particles(c, pr, 6, "#7a5236", 11, 0.5, -12, 1.2, 22); return true;
     case "air": particles(c, pr, 8, "#9ad4ff", 7, 4, -9, 1.0, 20); return true;

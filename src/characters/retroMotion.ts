@@ -91,7 +91,7 @@ export const phaseOf = (dist: number, h: number, run = false) => dist / (h * (ru
 /* ------------------------------------------------------------------ aksi berbasis pose kunci */
 export type Prop = { kind: "ball" | "box" | "crate" | "chair" | "bag" | "hammer" | "crowbar" | "paper" | "flash" | "crateOpen" | "crateCut" | "camera" | "hat" | "railing" | "swing" | "fork" | "stetho" | "glass" | "grinder" | "wing"
   | "sekop" | "cangkul" | "sapu" | "tali" | "tampah" | "wajan" | "sutil" | "biji" | "tanah" | "air"
-  | "bor" | "keranjang" | "sampah";
+  | "bor" | "keranjang" | "sampah" | "balon" | "apar" | "semprot";
   at: Pt; rot?: number; layer?: "back" | "front"; size?: number; on?: boolean;
   /** titik pegangan kedua (alat dua tangan): gagang melewati `at` → `b` lalu memanjang ke ujung alat */
   b?: Pt;
@@ -871,6 +871,47 @@ ACTIONS.push(
       const age = ageOf(t, 14, ISI_N);
       if (age < 18) out.push({ kind: "sampah", at: handR({ ...p, ...isi(14, p) } as RetroParams), n: age, dir: dirOf(p) });
       else if (age > 20 || age < 0) out.push({ kind: "sampah", at: handR(p), n: -1, dir: dirOf(p) });
+      return out;
+    } },
+);
+
+/* ---------------------------------------------------------------- AKSI KENTUT BALON (12 Des 2026): ikat balon, bawa balon, pegang APAR */
+const IKET_N = 24;
+/** mengikat leher balon: kiri memegang leher (balon di atas), kanan melilit (f4–f10) → tarik kencang (f12) → lepas */
+const IKET_K: ToolKey[] = [
+  [0, { pitch: 4, legL: [10, -4], legR: [-8, -4], headTilt: -4, L: [384, 600], R: [400, 640] }],
+  [4, { pitch: 6, legL: [10, -4], legR: [-8, -4], headTilt: -6, L: [384, 600], R: [424, 596] }],
+  [8, { pitch: 6, legL: [10, -4], legR: [-8, -4], headTilt: -6, L: [384, 600], R: [360, 612] }],
+  [12, { pitch: 2, legL: [10, -4], legR: [-8, -4], headTilt: 2, bob: 2, squash: -0.02, L: [380, 590], R: [404, 676] }],
+  [18, { pitch: 4, legL: [10, -4], legR: [-8, -4], headTilt: -2, L: [384, 598], R: [404, 660] }],
+  [IKET_N, { pitch: 4, legL: [10, -4], legR: [-8, -4], headTilt: -4, L: [384, 600], R: [400, 640] }],
+];
+const iket = (t: number, who?: RetroParams): PP => toolPose(t, IKET_K, who);
+/** berjalan (samping) sambil mengangkat seikat balon di tangan kanan */
+const balonJalan = (t: number, who?: RetroParams): PP => {
+  const body = walkSide(t / 30);
+  const sh = shoulderSide(body, who), seg = retroRigInfo({ build: "sedang", ...(who ?? {}) } as RetroParams).seg;
+  return { ...body, armR: ikSide(sh, [372, 446 + 6 * Math.sin((t / 30) * TAU * 2)], seg) };
+};
+const APAR_N = 30;
+/** membawa alat pemadam (APAR): kiri menenteng tabung, kanan mengarahkan selang ke depan; semprot kecil di f15 */
+const APAR_K: ToolKey[] = [
+  [0, { pitch: 4, legL: [12, -6], legR: [-10, -4], L: [318, 690], R: [440, 600] }],
+  [15, { pitch: 8, legL: [14, -8], legR: [-10, -4], bob: -3, squash: 0.02, L: [320, 694], R: [452, 594] }],
+  [APAR_N, { pitch: 4, legL: [12, -6], legR: [-10, -4], L: [318, 690], R: [440, 600] }],
+];
+const apar = (t: number, who?: RetroParams): PP => toolPose(t, APAR_K, who);
+
+ACTIONS.push(
+  { id: "iket", label: "MENGIKAT BALON", dur: IKET_N, view: "side", loop: true, pose: iket, hit: 12, events: [[12, "iket"]],
+    props: (_t, p) => [{ kind: "balon", at: handL(p), dir: dirOf(p), n: 0, layer: "back" }] },
+  { id: "balonjalan", label: "JALAN MEMBAWA SEIKAT BALON", dur: 30, view: "side", loop: true, pose: balonJalan, hit: 0, events: [[0, "langkah"], [15, "langkah"]],
+    props: (_t, p) => [{ kind: "balon", at: handR(p), dir: dirOf(p), n: 5, layer: "back" }] },
+  { id: "apar", label: "MEMBAWA APAR (alat pemadam api)", dur: APAR_N, view: "side", loop: true, pose: apar, hit: 15, events: [[15, "semprot"]],
+    props: (t, p) => {
+      const out: Prop[] = [{ kind: "apar", at: handL(p), b: handR(p), dir: dirOf(p) }];
+      const age = ageOf(t, 15, APAR_N);
+      if (age < 14) out.push({ kind: "semprot", at: [handR(p)[0] + dirOf(p) * 40, handR(p)[1]], n: age, dir: dirOf(p) });
       return out;
     } },
 );
