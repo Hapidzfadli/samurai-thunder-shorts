@@ -11,17 +11,16 @@ import type { Cam } from "../../camera";
 import { CinePost } from "../../videos/uji-acuan/cinepost";
 import { SUN_DIR, skyMat, useSkyEnv } from "../../videos/uji-acuan/kit";
 import { LangitBiru } from "../../videos/pawang-hujan/dunia";
-import { Halaman } from "../../videos/biopori/dunia";
 import { WARGA } from "../../videos/lele-sumur/cast";
 import { AYAM_JAGO, AYAM_BABON } from "../../videos/dimas-genteng/cast";
-import { RumahMinimalis, KampungModern, Pejalan, MotorLewat, AyamKeliling, SemakBergoyang } from ".";
+import { Pemandangan, RumahMinimalis, KampungModern, Pejalan, MotorLewat, AyamKeliling, SemakBergoyang } from ".";
 
 export const QA_KM_FRAMES = 6;
 const CAMS: Cam[] = [
   { pos: [0, 2.2, 13], look: [0, 1.4, 2], fov: 42, roll: 0 },      // jalan lurus, mata manusia
   { pos: [8.2, 1.8, 7.2], look: [9, 1.4, -0.5], fov: 42, roll: 0 },  // warung
   { pos: [-3, 1.7, 3.5], look: [-6.5, 1.3, -2.5], fov: 42, roll: 0 }, // jemuran + rumah
-  { pos: [2, 9, 18], look: [0, 0, 0], fov: 42, roll: 0 },          // udara
+  { pos: [2, 9, 18], look: [0, 4, -40], fov: 42, roll: 0 },          // udara: rumah → bukit → gunung
   { pos: [1.5, 1.4, 10.5], look: [0, 0.9, 5.2], fov: 42, roll: 0 }, // motor lewat (f=120 → x≈0)
   { pos: [-3.5, 1.9, 5.5], look: [-9.5, 1.2, 10.2], fov: 42, roll: 0 },  // mobil parkir + rumah depan
 ];
@@ -39,7 +38,8 @@ const Adegan: React.FC<{ i: number }> = ({ i }) => {
       <directionalLight position={[cam.look[0] + SUN_DIR[0] * 40, SUN_DIR[1] * 40, cam.look[2] + SUN_DIR[2] * 40]} target-position={[cam.look[0], 0, cam.look[2]]} intensity={4} color="#ffc98c"
         castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-16} shadow-camera-right={16} shadow-camera-top={16} shadow-camera-bottom={-16} shadow-camera-near={1} shadow-camera-far={100} shadow-bias={-0.0004} shadow-normalBias={0.03} />
       <group position={[cam.pos[0], 0, cam.pos[2]]}><mesh material={sky} scale={400}><sphereGeometry args={[1, 32, 16]} /></mesh><LangitBiru strength={1} /></group>
-      <Halaman wet={0} />
+      <Pemandangan f={f} kosong={[[-45, 45, 2.4, 9.6], [-17.6, -10.4, -9, -1.5], [12.4, 19.6, -9, -1.5], [-3.6, 3.6, -9, -1.5], [7.4, 10.6, -3.5, 1.6]]}
+        pohon={[{ jenis: "kelapa", at: [-19, 0, -1] }, { jenis: "kelapa", at: [21, 0, 0.5], rotY: 2.5 }, { jenis: "pisang", at: [5.2, 0, -4.5] }, { jenis: "pisang", at: [-9.5, 0, -0.8] }, { jenis: "stylized", at: [-24, 0, -12] }, { jenis: "tropis", at: [25, 0, -11] }, { jenis: "palem", at: [-4.5, 0, -10] }, { jenis: "stylized", at: [6, 0, -13] }]} />
       <KampungModern f={f} spanduk={[{ teks: "LOMBA 17-AN", sub: "RT 03 / RW 05", at: [3.4, 0, 2.6] }]} />
       <RumahMinimalis position={[0, 0, -6]} lantai={2} nomor="9" f={f} />
       <SemakBergoyang f={f} position={[3.2, 0, -2.4]} />

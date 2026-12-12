@@ -2,3 +2,4 @@
 export * from "./props";
 export * from "./latar";
 export * from "./jalan";
+export * from "./alam";

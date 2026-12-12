@@ -89,3 +89,48 @@ import { KampungModern, LatarJauh, Pejalan, MotorLewat, AyamKeliling, RumahMinim
 - [ ] Skala benar terhadap manusia 1,75 m: pintu 2,1 m, motor 1,85 m, mobil ±4 m, galon 0,5 m.
 - [ ] Teks di dunia (spanduk, stiker, warung) terbaca dan tidak memakai merek nyata.
 - [ ] Lembar QA kit `QaKampungModern` tetap lolos bila kit diubah: render 6 frame lalu periksa.
+- [ ] Pemandangan (§6): rumput + bunga di tanah dekat, pohon tropis ≥ 5, bukit berhutan + gunung terlihat di atas atap pada shot lebar.
+
+## 6. Pemandangan alam: tanah tidak boleh "padang polos" (tambahan 12 Des 2026)
+
+> **Masalah:** tanah hanya satu tekstur hijau datar sampai cakrawala, tanpa rumput, tanaman, atau gunung, sehingga dunia terlihat seperti padang luas kosong.
+
+**Wajib di setiap video berlatar luar ruang** (kode: `src/kits/kampung-modern/alam.tsx`; satu baris `<Pemandangan f={f} kosong={KOSONG} pohon={[…]} />`):
+
+1. **`TanahAlam`**
+   - Tanah 600×600 m bertekstur **sapuan helai rumput** (kanvas, diulang tiap 3 m) × **warna makro** per verteks: rumput tua di cekungan, kuning-hijau di punggungan, dan petak tanah.
+   - Datar dalam radius `datar` (default 24 m, kentut 30 m), lalu **bergelombang dan naik menjadi perbukitan** (14–48 m) ke arah cakrawala.
+   - Pakai `tinggiTanah(x, z)` untuk menaruh benda di atas bukit, misalnya `LatarJauh tanah={…}`.
+2. **`RumputLiar`**
+   - Sekitar 3.500 rumpun **"Stylized Grass Clump" (BlenderKit, 85 segitiga)** di-instance, bergerombol mengikuti noise, tinggi 0,16–0,4 m.
+   - Diberi **gradasi pangkal tua → ujung terang** dan **bergoyang angin** (shader, murni dari `f`).
+   - Ditambah sekitar 500 **bunga liar** (putih, kuning, merah muda, ungu, jingga).
+   - `kosong` = kotak tanpa rumput: halaman tanah, jalan, dan tapak rumah.
+3. **Pohon tropis di pinggir set (`Pohon`)**, minimal 5 per video:
+
+   | Jenis | Sumber | Tinggi |
+   |---|---|---|
+   | `kelapa` | Bent Coconut Palm Tree | 11 m |
+   | `palem` | Low Poly Multicolor Palm Tree | 8 m |
+   | `stylized` | Fantesy tree | 6,5 m |
+   | `tropis` | Mangrove Tree | 6,5 m |
+   | `pisang` | prosedural, daun sobek bergoyang | 3 m |
+
+   Semua aset BlenderKit di `public/models/kit/blendkit/alam/`, kredit di `CREDITS.json`. Lisensinya `royalty_free`, jadi **tidak di-commit** (repo publik, `.gitignore`). Di sesi baru, jalankan `bash scripts/kit/unduh_alam.sh` (tanpa API key) sebelum render.
+4. **`HutanBukit`**: sekitar 900 pohon gumpal flat-shaded di perbukitan 48–210 m, dengan warna memudar ke kabut biru.
+5. **`Pegunungan`**
+   - 9 gunung stylized melingkar pada jarak 290–340 m, tinggi 80–150 m.
+   - Gunung api utama berkawah ada di belakang rumah (−z).
+   - Lereng berpunggungan; warna hutan hijau → biru → puncak abu.
+6. **Perspektif udara manual**
+   - Tanah, hutan, dan gunung memakai `fog={false}` dan dibaurkan sendiri ke warna kabut biru `#b8ccd4` / `#c4d4de` menurut jarak.
+   - Alasannya: `fogExp2` 0,012 menghapus semua yang lebih jauh dari ±120 m dan membuat hijau jadi khaki.
+   - Kabut eksponensial tetap berlaku untuk rumah dan properti.
+7. **QA pemandangan**
+   - Di setiap shot yang memperlihatkan langit atau latar, harus terlihat **lapis bukit/hutan + gunung** di atas atap.
+   - Tanah dekat kamera harus berisi rumpun rumput atau bunga. Tidak boleh ada bidang hijau rata yang lebih dari 25% frame.
+
+**Mencari aset BlenderKit trending**
+- Pencarian dan unduhan aset **gratis** berjalan tanpa API key: `python3 scripts/kit/blendkit_get.py cari "…"` lalu `unduh "Nama" nama-file` (simpan dengan `BK_OUT=public/models/kit/blendkit/alam`).
+- Untuk urutan trending, tambahkan `order:-score` di query.
+- Pilih yang memiliki versi glb, **< 25 ribu segitiga**, dan bergaya stylized/low-poly. Gunung photoscan (500 ribu–1 juta segitiga, realistis) tidak cocok, jadi gunung dibuat prosedural.

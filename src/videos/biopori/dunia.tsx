@@ -16,7 +16,7 @@ export const GOT_Z = 6.0;
 const col = (a: string, b: string, k: number) => new THREE.Color(a).lerp(new THREE.Color(b), clamp01(k));
 
 /* ---------------------------------------------------------------- tanah: rumput luas + halaman tanah padat */
-export const Halaman: React.FC<{ wet: number }> = ({ wet }) => {
+export const Halaman: React.FC<{ wet: number; rumput?: boolean }> = ({ wet, rumput = true }) => {
   const grass = useMemo(() => canvasTex(512, 512, (c) => { c.fillStyle = "#a3b65c"; c.fillRect(0, 0, 512, 512); blotch(c, 220, ["#8fa84c", "#b5c46a", "#97ad52", "#c2cc78"], 8, 40, 3, 0.4); }, [60, 60]), []);
   const dirt = useMemo(() => canvasTex(512, 512, (c) => {
     c.fillStyle = "#c9a573"; c.fillRect(0, 0, 512, 512);
@@ -28,7 +28,7 @@ export const Halaman: React.FC<{ wet: number }> = ({ wet }) => {
   const tint = col("#ffffff", "#8c96a0", wet * 0.8);
   return (
     <group>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -20]} receiveShadow><planeGeometry args={[300, 300]} /><meshStandardMaterial map={grass} color={tint} roughness={0.95} /></mesh>
+      {rumput && <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -20]} receiveShadow><planeGeometry args={[300, 300]} /><meshStandardMaterial map={grass} color={tint} roughness={0.95} /></mesh>}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, 1.0]} receiveShadow><planeGeometry args={[12, 9.6]} /><meshStandardMaterial map={dirt} color={tint} roughness={0.92 - wet * 0.45} /></mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.012, 7.6]} receiveShadow><planeGeometry args={[60, 2.2]} /><meshStandardMaterial map={road} color={tint} roughness={0.9 - wet * 0.4} /></mesh>
     </group>

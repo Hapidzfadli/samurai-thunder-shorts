@@ -29,7 +29,7 @@ import AKSI from "./data/aksi.json";
 import EVENTS from "./data/aksi_events.json";
 import TIMING from "./data/timing.json";
 import { Teras, LadangBalon, BalonDesak, Bau, PapanHidup, PitaSita, SLOTS, TERAS_Y } from "./dunia";
-import { MobilKenney, LatarJauh, Jemuran, MotorMatic, KursiPlastik, Galon, ACOutdoor, PotTanaman, Ember, Sandal, Pejalan, MotorLewat, AyamKeliling, TongSampah } from "../../kits/kampung-modern";
+import { Pemandangan, tinggiTanah, MobilKenney, LatarJauh, Jemuran, MotorMatic, KursiPlastik, Galon, ACOutdoor, PotTanaman, Ember, Sandal, Pejalan, MotorLewat, AyamKeliling, TongSampah } from "../../kits/kampung-modern";
 import { AYAM_JAGO, AYAM_BABON } from "../dimas-genteng/cast";
 
 export const KB_FRAMES: number = TIMING.total;
@@ -76,6 +76,8 @@ const RAKA_TERAS: [number, number] = [0.0, -1.1];
 const JENDELA: Vec3 = [1.18, 2.0, -2.2];
 const BOARD: Vec3 = [-1.95, 0, 5.25];
 const CAR: Vec3 = [-4.6, 0, 7.4];
+/** area tanpa rumput liar: halaman tanah, jalan, rumah-rumah (rules/dunia-rame-modern.md §6) */
+const KOSONG: [number, number, number, number][] = [[-6.2, 6.2, -4, 6], [-32, 32, 6.4, 8.8], [-4, 4, -10, -2.2], [-14.5, -7.5, -8.5, 0.5], [7.5, 14.5, -7.5, 1.5], [-10.5, -1.5, 10.5, 17.5], [4.5, 12.5, 14.5, 21.5]];
 const FIGURAN: RetroParams = { ...WARGA[1], shirt: "#3a7ab8", pants: "#2a3a5a", apron: undefined, hair: "bob" };
 const POP_I = (() => { let b = 0, d = 1e9; SLOTS.forEach((s, i) => { const e = Math.hypot(s.p[0] - 1.8, s.p[2] - 3.98); if (e < d) { d = e; b = i; } }); return b; })();
 
@@ -93,8 +95,8 @@ const CAM: number[][] = [
   [ls(5) - 6, -0.25, 1.55, 2.75, -0.3, 1.0, -1.3, 44, 0],
   [ls(5), 2.6, 2.4, 3.9, 0, 0.9, -1.2, 44, -5],
   [ls(6) - 6, 2.4, 2.5, 4.2, 0, 0.9, -1.0, 44, 0],
-  [ls(6), 0.6, 4.6, 9.6, 0, 1.2, -1.0, 46, 0],
-  [ls(7) - 6, 0.2, 5.0, 10.2, 0, 1.6, -1.6, 46, 0],
+  [ls(6), 0.6, 6.2, 13.5, 0, 3.2, -2.0, 46, 0],
+  [ls(7) - 6, 0.2, 6.8, 14.5, 0, 3.8, -2.6, 46, 0],
   [ls(7), 0.3, 2.6, 6.8, 0, 2.7, -2.3, 50, 4],
   [ls(8) - 6, 0.1, 2.5, 6.4, 0, 2.7, -2.3, 50, 0],
   [ls(8), -2.3, 1.35, 7.6, -2.7, 1.05, 4.75, 42, -3],
@@ -331,7 +333,10 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
       </group>
       <Awan cx={cam.pos[0]} cz={cam.pos[2]} dark={0} f={f} />
 
-      <Halaman wet={0} />
+      <Halaman wet={0} rumput={false} />
+      <Pemandangan f={f} datar={30} kosong={KOSONG}
+        pohon={[{ jenis: "kelapa", at: [13.5, 0, 6.5], rotY: 2.4 }, { jenis: "kelapa", at: [-13, 0, 8.5], rotY: 0.6 }, { jenis: "pisang", at: [-7.6, 0, -2.2] }, { jenis: "pisang", at: [7.4, 0, -2.6] }, { jenis: "pisang", at: [-3.0, 0, 10.6] },
+          { jenis: "stylized", at: [-17, 0, -11] }, { jenis: "stylized", at: [18, 0, -10] }, { jenis: "tropis", at: [15, 0, 12.5] }, { jenis: "palem", at: [-16, 0, 2] }]} />
       <Teras />
       <Glb path={KIT + "kampung/rumah_dimas.glb"} position={[0, 0, -6.5]} />
       <Glb path={KIT + "kampung/rumah_a.glb"} position={[-11, 0, -4]} rotation={[0, Math.PI / 2, 0]} />
@@ -367,8 +372,8 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
       {f >= ls(20) - 10 && <MobilKenney jenis="van" position={CAR} rotY={-Math.PI / 2} scale={1.4} stiker={{ teks: "LAB USUS", sub: "riset gas pencernaan" }} />}
 
       {/* ===== kit kampung modern (rules/dunia-rame-modern.md): 3 lapis + latar hidup ===== */}
-      <LatarJauh z={-21} />
-      <LatarJauh z={30} hadap={Math.PI} seed={7} />
+      <LatarJauh z={-21} tanah={(x, z) => tinggiTanah(x, z, [0, 0], 30)} />
+      <LatarJauh z={30} hadap={Math.PI} seed={7} tanah={(x, z) => tinggiTanah(x, z, [0, 0], 30)} />
       <ACOutdoor position={[2.95, 2.5, -2.28]} f={f} scale={0.85} />
       <Jemuran f={f} position={[-6.3, 0, 0.6]} rotY={0.35} />
       <MotorMatic position={[4.7, 0, 0.9]} rotY={-0.5} warna="#1c1b22" />

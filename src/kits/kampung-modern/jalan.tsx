@@ -39,7 +39,7 @@ export const JalanModern: React.FC<{ z?: number; panjang?: number; lebar?: numbe
 
 /** Lapisan BELAKANG: deretan rumah Kenney suburban (CC0, ×7 = skala nyata) + pohon,
  *  di z = `z` (dan baris kedua lebih jauh). Mengisi cakrawala agar tidak ada tanah kosong. */
-export const LatarJauh: React.FC<{ z?: number; x0?: number; x1?: number; hadap?: number; seed?: number }> = ({ z = -20, x0 = -40, x1 = 40, hadap = 0, seed = 0 }) => {
+export const LatarJauh: React.FC<{ z?: number; x0?: number; x1?: number; hadap?: number; seed?: number; tanah?: (x: number, z: number) => number }> = ({ z = -20, x0 = -40, x1 = 40, hadap = 0, seed = 0, tanah = () => 0 }) => {
   const tipe = "abcdefghijklmnopqrstu";
   const n = Math.floor((x1 - x0) / 9.5);
   return (
@@ -47,8 +47,8 @@ export const LatarJauh: React.FC<{ z?: number; x0?: number; x1?: number; hadap?:
       {Array.from({ length: n }, (_, i) => {
         const x = x0 + i * 9.5 + (rnd(i + seed) - 0.5) * 2, t = tipe[Math.floor(rnd(i * 3 + seed) * 21)];
         return <React.Fragment key={i}>
-          <Glb path={`models/kit/kenney/city-kit-suburban/building-type-${t}.glb`} position={[x, 0, z]} rotation={[0, hadap, 0]} scale={7} />
-          {rnd(i * 5 + seed) > 0.35 && <Glb path={`models/kit/kenney/city-kit-suburban/tree-${rnd(i + 2 + seed) > 0.5 ? "large" : "small"}.glb`} position={[x + 4.6, 0, z + (hadap ? -2.5 : 2.5)]} scale={7} />}
+          <Glb path={`models/kit/kenney/city-kit-suburban/building-type-${t}.glb`} position={[x, tanah(x, z), z]} rotation={[0, hadap, 0]} scale={7} />
+          {rnd(i * 5 + seed) > 0.35 && <Glb path={`models/kit/kenney/city-kit-suburban/tree-${rnd(i + 2 + seed) > 0.5 ? "large" : "small"}.glb`} position={[x + 4.6, tanah(x + 4.6, z + (hadap ? -2.5 : 2.5)), z + (hadap ? -2.5 : 2.5)]} scale={7} />}
         </React.Fragment>;
       })}
     </group>
