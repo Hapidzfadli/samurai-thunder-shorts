@@ -28,7 +28,9 @@ import { RAKA, WARGA, PAKRT, ILMUWAN } from "./cast";
 import AKSI from "./data/aksi.json";
 import EVENTS from "./data/aksi_events.json";
 import TIMING from "./data/timing.json";
-import { Teras, LadangBalon, BalonDesak, Bau, PapanHidup, PitaSita, MobilLab, SLOTS, TERAS_Y } from "./dunia";
+import { Teras, LadangBalon, BalonDesak, Bau, PapanHidup, PitaSita, SLOTS, TERAS_Y } from "./dunia";
+import { MobilKenney, LatarJauh, Jemuran, MotorMatic, KursiPlastik, Galon, ACOutdoor, PotTanaman, Ember, Sandal, Pejalan, MotorLewat, AyamKeliling, TongSampah } from "../../kits/kampung-modern";
+import { AYAM_JAGO, AYAM_BABON } from "../dimas-genteng/cast";
 
 export const KB_FRAMES: number = TIMING.total;
 const FPS = 30;
@@ -73,7 +75,8 @@ const RAKA_TERAS: [number, number] = [0.0, -1.1];
 /* rumah_dimas diukur (QA dbg): pintu bawah x −1,55 y 1,5 (1,0×2,1 m); jendela kamar x 1,18 y 2,0 (1,4×1,4); jendela atas x ±2,1 y 4,9; balkon x 0 y 4,6; muka dinding z ≈ −2,3 */
 const JENDELA: Vec3 = [1.18, 2.0, -2.2];
 const BOARD: Vec3 = [-1.95, 0, 5.25];
-const CAR: Vec3 = [-4.6, 0, 8.0];
+const CAR: Vec3 = [-4.6, 0, 7.4];
+const FIGURAN: RetroParams = { ...WARGA[1], shirt: "#3a7ab8", pants: "#2a3a5a", apron: undefined, hair: "bob" };
 const POP_I = (() => { let b = 0, d = 1e9; SLOTS.forEach((s, i) => { const e = Math.hypot(s.p[0] - 1.8, s.p[2] - 3.98); if (e < d) { d = e; b = i; } }); return b; })();
 
 /* ---------------------------------------------------------------- kamera: [frame, pos xyz, look xyz, fov, roll] */
@@ -361,7 +364,28 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
         show={(f >= ls(12) - 8 && f < ls(15)) ? ramp(f, ls(12) - 8, ls(12) + 6) : f >= ls(18) && f < ls(20) ? ramp(f, ls(18), ls(18) + 10) : 0} />
       <PapanHidup position={[0.2, 0, 5.05]} w={1.3} h={0.95} legs={0.9} draw={drawPiagam} show={f >= ls(22) - 6 ? ramp(f, ls(22) - 6, wf(22, 0) + 6) : 0} />
       <PitaSita pts={[[-3.55, 0, -0.35], [-3.55, 0, 4.4], [0, 0, 4.45], [3.55, 0, 4.4], [3.55, 0, -0.35]]} k={tapeK} f={f} />
-      {f >= ls(20) - 10 && <MobilLab position={CAR} rotY={Math.PI} />}
+      {f >= ls(20) - 10 && <MobilKenney jenis="van" position={CAR} rotY={-Math.PI / 2} scale={1.4} stiker={{ teks: "LAB USUS", sub: "riset gas pencernaan" }} />}
+
+      {/* ===== kit kampung modern (rules/dunia-rame-modern.md): 3 lapis + latar hidup ===== */}
+      <LatarJauh z={-21} />
+      <LatarJauh z={30} hadap={Math.PI} seed={7} />
+      <ACOutdoor position={[2.95, 2.5, -2.28]} f={f} scale={0.85} />
+      <Jemuran f={f} position={[-6.3, 0, 0.6]} rotY={0.35} />
+      <MotorMatic position={[4.7, 0, 0.9]} rotY={-0.5} warna="#1c1b22" />
+      <KursiPlastik position={[2.95, TERAS_Y, -1.85]} rotY={-0.2} warna="#2f8a6a" tumpuk={3} />
+      <Galon position={[-2.95, TERAS_Y, -1.9]} />
+      <Galon position={[1.25, TERAS_Y, -2.0]} isi={0.4} />
+      <PotTanaman position={[0.62, TERAS_Y, -2.0]} jenis="bunga" pot="#e8e4dc" />
+      <Sandal position={[-1.6, TERAS_Y, -0.75]} />
+      <PotTanaman position={[-3.3, TERAS_Y, -0.6]} jenis="lidah" />
+      <PotTanaman position={[3.3, TERAS_Y, -0.6]} jenis="bunga" pot="#2a2e36" />
+      <Ember position={[4.0, 0, -1.4]} warna="#2f8ad8" />
+      <TongSampah position={[-7.6, 0, 6.2]} warna="#3aa860" />
+      <AyamKeliling f={f} h={AYAM_JAGO} pusat={[5.6, 0, 3.4]} />
+      <AyamKeliling f={f} h={AYAM_BABON} pusat={[-5.2, 0, 4.4]} seed={4} r={0.5} />
+      <Pejalan f={f} j={{ who: FIGURAN, dari: [5.6, 0, -0.6], ke: [10.5, 0, -0.6], mulai: 0, durasi: 210, seed: 61 }} />
+      <Pejalan f={f} j={{ who: WARGA[2], dari: [-8.2, 0, -1.5], ke: [-8.2, 0, 6.5], mulai: 0, durasi: 260, seed: 71 }} />
+      <MotorLewat f={f} z={10.9} x0={-16} x1={16} mulai={20} durasi={110} jeda={170} pengendara={WARGA[0]} sisi={-1} />
       <Konfeti f={f} t0={wf(22, 0)} at={[0.2, 0, 6.0]} />
 
       {/* tokoh */}

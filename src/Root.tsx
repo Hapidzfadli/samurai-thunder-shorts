@@ -115,6 +115,7 @@ import {
   SheetPemeranBateraiBantal,
 } from "./videos/baterai-bantal";
 import { KitCatalog, KIT_CATALOG_FRAMES } from "./kits/KitCatalog";
+import { QaKampungModern, QA_KM_FRAMES } from "./kits/kampung-modern/QaKampungModern";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -245,6 +246,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="SheetAksiKerja" component={SheetAksiKerja} defaultProps={{ part: 0 }} durationInFrames={1} fps={30} width={2120} height={5700} />
       <Composition id="SheetAksiSinkron" component={SheetAksiKerja} defaultProps={{ part: 1 }} durationInFrames={1} fps={30} width={2660} height={1460} />
       <Composition id="WatermarkSaja" component={Watermark} durationInFrames={1} fps={30} width={1080} height={1920} />
+      <Composition id="QaKampungModern" component={QaKampungModern} durationInFrames={QA_KM_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="KitCatalog" component={KitCatalog} durationInFrames={KIT_CATALOG_FRAMES} fps={60} width={1920} height={1080} />
     </>
   );
