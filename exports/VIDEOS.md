@@ -6,6 +6,7 @@ Video baru: render → `exports/<nama>.mp4` (lokal, di-ignore) → salin ke clon
 
 | Video | Tanggal | Durasi | FPS | Ukuran | Unduh |
 |---|---|---|---|---|---|
+| biopori-30fps | 2026-12-12 | 86,3 dtk | 30 | 30 MB | [biopori-30fps.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/biopori-30fps.mp4) |
 | dimas-genteng-30fps | 2026-12-09 | 50,0 dtk | 30 | 43 MB | [dimas-genteng-30fps.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/dimas-genteng-30fps.mp4) |
 | dimas-genteng-preview-18dtk | 2026-12-09 | 18,0 dtk | 30 | 17 MB | [dimas-genteng-preview-18dtk.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/dimas-genteng-preview-18dtk.mp4) |
 | dokter-bakteri-60fps-v1 | 2026-12-07 | 58,4 dtk | 60 | 49 MB | [dokter-bakteri-60fps-v1.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/dokter-bakteri-60fps-v1.mp4) |
