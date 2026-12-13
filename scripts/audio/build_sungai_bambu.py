@@ -1,7 +1,8 @@
 """Audio video panjang "Bambu di Tepi Sungai" (landscape, ±4,4 menit).
 
   python3 scripts/audio/build_sungai_bambu.py
-Masukan : src/videos/sungai-bambu/data/voice.json + public/audio/sungai_bambu_voice.wav (voice_vox.py di Colab, suara `dodi`)
+Masukan : src/videos/sungai-bambu/data/voice.json + public/audio/sungai_bambu_voice.wav (narasi ElevenLabs "Revan" lewat
+          scripts/audio/eleven_ke_voice.py --tempo 1.07; sebelumnya VoxCPM2 `dodi`)
 Keluaran: src/videos/sungai-bambu/data/timing.json (kata naskah per frame, jeda antarbab disisipkan)
           public/audio/sungai_bambu_master.mp3 (-14 LUFS): narasi + musik per bab (ducking) + suasana sungai + SFX padat
 """
@@ -261,5 +262,9 @@ pk = np.abs(out).max()
 from scipy.io import wavfile  # noqa: E402
 wavfile.write(tmp, SR, (out / max(pk, 1e-6) * 0.95 * 32767).astype(np.int16))
 dst = os.path.join(ROOT, "public/audio/sungai_bambu_master.mp3")
-subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", tmp, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "44100", "-b:a", "192k", dst], check=True)
+# loudnorm dua-pass (satu-pass pada narasi panjang meleset ±1 LU)
+ukur = subprocess.run(["ffmpeg", "-hide_banner", "-i", tmp, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], capture_output=True, text=True).stderr
+m = json.loads(ukur[ukur.rindex("{"):])
+lf = f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}"
+subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", tmp, "-af", lf, "-ar", "44100", "-b:a", "192k", dst], check=True)
 print("master:", dst, f"{TOTAL:.1f} dtk")
