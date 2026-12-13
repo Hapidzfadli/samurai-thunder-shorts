@@ -24,6 +24,7 @@ Video baru: render → `exports/<nama>.mp4` (lokal, di-ignore) → salin ke clon
 | roket-rel-60fps-v1 | 2026-12-07 | 57,8 dtk | 60 | 92 MB | [roket-rel-60fps-v1.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/roket-rel-60fps-v1.mp4) |
 | roy-sullivan-60fps-v1 | 2026-12-08 | 56,0 dtk | 60 | 71 MB | [roy-sullivan-60fps-v1.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/roy-sullivan-60fps-v1.mp4) |
 | sawah-tikus-60fps-v1 | 2026-12-08 | 57,5 dtk | 60 | 73 MB | [sawah-tikus-60fps-v1.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/sawah-tikus-60fps-v1.mp4) |
+| sungai-bambu-1080p (landscape 1920×1080) | 2026-12-13 | 283,5 dtk | 30 | 89 MB | [sungai-bambu-1080p.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/sungai-bambu-1080p.mp4) |
 | tacoma-60fps-v1 | 2026-12-08 | 54,7 dtk | 60 | 49 MB | [tacoma-60fps-v1.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/tacoma-60fps-v1.mp4) |
 | tacoma-60fps-v2 | 2026-12-08 | 54,7 dtk | 60 | 49 MB | [tacoma-60fps-v2.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/tacoma-60fps-v2.mp4) |
 | trem-lodz-30fps | 2026-12-08 | 42,0 dtk | 30 | 32 MB | [trem-lodz-30fps.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/trem-lodz-30fps.mp4) |
