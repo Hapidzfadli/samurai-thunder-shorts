@@ -1,0 +1,104 @@
+[
+ {
+  "frame": 576,
+  "jenis": "pukul",
+  "id": "galah",
+  "tokoh": "darto"
+ },
+ {
+  "frame": 600,
+  "jenis": "pukul",
+  "id": "galah",
+  "tokoh": "darto"
+ },
+ {
+  "frame": 644,
+  "jenis": "pukul",
+  "id": "galah",
+  "tokoh": "darto"
+ },
+ {
+  "frame": 679,
+  "jenis": "pukul",
+  "id": "galah",
+  "tokoh": "darto"
+ },
+ {
+  "frame": 702,
+  "jenis": "pukul",
+  "id": "galah",
+  "tokoh": "darto"
+ },
+ {
+  "frame": 792,
+  "jenis": "sentak",
+  "id": "tarik",
+  "tokoh": "darto"
+ },
+ {
+  "frame": 1011,
+  "jenis": "tepuk",
+  "id": "tepuk",
+  "tokoh": "bagas"
+ },
+ {
+  "frame": 1244,
+  "jenis": "tepuk",
+  "id": "tepuk",
+  "tokoh": "bagas"
+ },
+ {
+  "frame": 1270,
+  "jenis": "tepuk",
+  "id": "tepuk",
+  "tokoh": "bagas"
+ },
+ {
+  "frame": 1296,
+  "jenis": "tepuk",
+  "id": "tepuk",
+  "tokoh": "bagas"
+ },
+ {
+  "frame": 1429,
+  "jenis": "sentak",
+  "id": "tarik",
+  "tokoh": "darto"
+ },
+ {
+  "frame": 2491,
+  "jenis": "pukul",
+  "id": "galah",
+  "tokoh": "bagas"
+ },
+ {
+  "frame": 2524,
+  "jenis": "pukul",
+  "id": "galah",
+  "tokoh": "bagas"
+ },
+ {
+  "frame": 2546,
+  "jenis": "pukul",
+  "id": "galah",
+  "tokoh": "bagas"
+ },
+ {
+  "frame": 2574,
+  "jenis": "pukul",
+  "id": "galah",
+  "tokoh": "bagas"
+ },
+ {
+  "frame": 2824,
+  "jenis": "pukul",
+  "id": "galah",
+  "tokoh": "darto"
+ },
+ {
+  "frame": 2848,
+  "jenis": "pukul",
+  "id": "galah",
+  "tokoh": "darto"
+ }
+]
