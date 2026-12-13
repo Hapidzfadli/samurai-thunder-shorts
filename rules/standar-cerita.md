@@ -17,7 +17,7 @@
   - **Misteri → sains (C)**: 95–100 dtk, 220–235 kata.
 - **Kerapatan gagasan**: satu gagasan/aksi baru tiap **±2,5–3 dtk** (A: 2,6 dtk; C: 2,9 dtk). B lebih jarang (±4,9 dtk) karena visual proses; bila membuat tutorial, selipkan gag kecil agar tidak melebihi 5 dtk tanpa kejutan.
 - Bila naskah melebihi batas: **pangkas adegan/naskah**. **Narasi tidak dipadatkan** (13 Des 2026, keputusan pengguna): suara ElevenLabs dipakai apa adanya, tanpa `atempo` dan tanpa merapatkan jeda. Durasi diatur hanya lewat panjang naskah sebelum generate.
-- **Anggaran kata untuk ElevenLabs "Hary"** (terukur di video "Lompat Bareng": 162 kata = 84,4 dtk, ±115 kata/menit termasuk jeda alami): kira-kira **1,9 kata/dtk**. Jadi komedi 60–65 dtk ≈ **115–125 kata**, panduan 85–95 dtk ≈ 165–180 kata, misteri 95–100 dtk ≈ 180–190 kata. Angka kata/menit di §2 adalah acuan gaya penulisan (narator acuan), bukan alasan mempercepat suara.
+- **Anggaran kata untuk ElevenLabs "Hary" `eleven_v4` + tag** (`audio-voice.md` §0; terukur di "Lompat Bareng" v2: 162 kata = 73,9 dtk tanpa pemadatan): kira-kira **2,2 kata/dtk** + ekor ±1,3 dtk. Jadi komedi 60–65 dtk ≈ **130–140 kata**, panduan 85–95 dtk ≈ 185–205 kata, misteri 95–100 dtk ≈ 205–215 kata. Hitung otomatis dengan `python3 scripts/audio/eleven_prompt.py <naskah> --format <format>`. Angka kata/menit di §2 adalah acuan gaya penulisan, bukan alasan mempercepat suara.
 
 ## 2. Tempo bicara (terukur)
 | Ukuran | A | B | C | Aturan standar |
@@ -60,7 +60,7 @@ Terukur dari pelacak nada (F0) per kalimat; semiton = st, relatif terhadap media
 
 **Energi (loudness)**: dinamika rapat (kompresi lembut), tetapi kalimat klimaks dan penutup sengaja **−3…−4 dB** dari rata-rata; jangan mengeraskan klimaks.
 
-**Pemetaan ke VoxCPM2 (usulan, uji dengar dulu)**: A → emosi `halus`/`santai` + `vo_halus.py`; B → `narasi`; C → `tegang` pada hitung mundur lalu `bisik` pada baris pengungkapan. Per baris naskah boleh beda emosi; pilih take Whisper ≥ 0,95 yang pola akhirnya cocok dengan tabel (setup naik, punchline turun). Bila TTS tidak mampu, atur di naskah: pisah kalimat, tambah koma, ubah urutan kata supaya kata penting ada di akhir.
+**Pemetaan ke ElevenLabs (standar)**: tiap fungsi kalimat di atas diberi tag `eleven_v4` sesuai tabel `audio-voice.md` §0a (setup → `[playful]`/`[curious]`, punchline → `[deadpan]`/`[laughs]`, angka besar → `[excited]`, fakta → `[serious]`, sebelum twist → `[mysterious]`/`[nervous]`, pengungkapan → `[softly]`). **Pemetaan ke VoxCPM2 (cadangan)**: A → emosi `halus`/`santai` + `vo_halus.py`; B → `narasi`; C → `tegang` pada hitung mundur lalu `bisik` pada baris pengungkapan. Per baris naskah boleh beda emosi; pilih take Whisper ≥ 0,95 yang pola akhirnya cocok dengan tabel (setup naik, punchline turun). Bila TTS tidak mampu, atur di naskah: pisah kalimat, tambah koma, ubah urutan kata supaya kata penting ada di akhir.
 
 ## 5. Struktur cerita per format
 Semua format sama dalam satu hal: **tiap kalimat menjawab sesuatu dan membuka pertanyaan berikutnya**, tanpa kalimat penyangga.
@@ -155,6 +155,6 @@ Gerakan tokoh direncanakan **bersama naskah**, bukan dipikirkan belakangan saat 
 ## 11. Dampak ke produksi & yang tidak ditiru
 - **Render**: hingga 3.000 frame @30 fps (±8–14 menit di T4, kira-kira dua kali video 50 dtk); jalankan `colab stop` setelahnya.
 - **Visual**: adegan per kalimat/klausa (±25–35 beat), kamera tetap fly-through shot 3–10 dtk; tokoh default Hacker Gagal.
-- **Narator**: suara pribadi pengguna (klon lewat `tambah_suara.py`, `audio-voice.md` §1); `dodi`/`ara` cadangan. Suara kreator lain tidak diklon.
+- **Narator**: ElevenLabs "Hary" `eleven_v4` + tag ekspresi (`audio-voice.md` §0); suara pribadi pengguna / `dodi` / `ara` (VoxCPM2) cadangan. Suara kreator lain tidak diklon.
 - **Tidak ditiru**: isi cerita & lelucon, merek, visual 3D dan subtitle satu kata mereka. Tiap video wajib topik dan lelucon orisinal.
 - Rincian pengisi suara & pasca-proses: [`audio-voice.md`](./audio-voice.md), [`narasi-gimana-kalo.md`](./narasi-gimana-kalo.md) (khusus format A).

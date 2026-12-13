@@ -34,7 +34,10 @@ Video "HowCome" (kucing + roti mentega, 63 dtk) ditetapkan sebagai **acuan gaya 
 - **Aturan lucu**: logika tetap konsisten di dunia absurd (setiap solusi punya efek samping nyata); satu *running gag* kecil (benda/zat yang "doyan" sesuatu) yang kembali dua kali.
 - Tanpa teknik berbahaya/peretasan nyata; bila fiksi komedi, cantumkan "cerita rekaan" di endcard.
 
-## 3. Voiceover "halus"
+## 3. Voiceover
+**Standar (13 Des 2026): ElevenLabs "Hary" `eleven_v4` + tag ekspresi, tanpa pemadatan** (`audio-voice.md` §0). Untuk format ini: hook `[playful]`, pertanyaan "gimana kalo" `[curious]`, tiap "masalahnya…" `[sighs]`/`[surprised]`, tiap "jadi kamu…" `[confident]`, punchline running gag `[deadpan]`/`[laughs]`, payoff `[excited]`, ajakan penutup `[curious]`. Contoh lengkap: `scripts/naskah/lompat_bareng.json`.
+
+### 3b. Cadangan: voiceover "halus" VoxCPM2 (hanya bila ElevenLabs tidak bisa dipakai)
 - Emosi baru **`halus`** di `scripts/audio/voice_vox.py` (gaya: *soft-spoken, calm, gentle, smooth, warm intimate storyteller*), suara `dodi`.
 - Pasca-proses **`scripts/audio/vo_halus.py`**: nada +4 semiton (formant terjaga, ±150 Hz), tempo +9%, bass sedikit dikurangi, **de-esser kuat** (desis "s" lembut), kompresi lembut, ±−14 dBFS RMS bicara. Parameter disetel otomatis ke profil terukur: kecepatan 150 kata/mnt, F0 ±155 Hz, desis ≈0,3%, energi >4 kHz ≈0,6–0,9%, bass ≈27%.
 - Alur: naskah JSON (kolom emosi `halus`) → `voice_vox.py` di Colab T4 (`VOX_FPS=30`, steps 20, skor Whisper ≥ 0,95) → `vo_halus.py` per klip → susun (jeda 0,3 dtk) → loudnorm −14 LUFS.

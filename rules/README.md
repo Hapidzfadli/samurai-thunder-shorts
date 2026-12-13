@@ -23,7 +23,7 @@ Format: `1080×1920`, **`30 fps`**, Bahasa Indonesia, durasi **60–100 dtk** (t
 9. **Dunia padat berlapis & modern** ([`dunia-rame-modern.md`](./dunia-rame-modern.md)): depan (pot/ember/pagar kabur oleh DoF), tengah (≥ 8–10 benda di sekitar tokoh, properti tematik ±40–80 benda), belakang (deretan rumah/pohon/tiang + kabel sampai cakrawala, `LatarJauh`). Minimal satu gerakan latar di tiap shot (warga lewat, motor, ayam, jemuran, daun). Properti modern ber-bevel dari kit `src/kits/kampung-modern/` (rumah minimalis, motor matic, mobil, AC, galon, warung); tanpa balok polos < 6 m dari kamera.
 10. **Skala nyata dan posisi tokoh**: semua benda berskala nyata terhadap manusia 1,75 m. Subjek cerita (tokoh atau benda besar) selalu terbaca; tokoh utama ≥ 40% tinggi layar di close-up ekspresi dan 3 dtk pertama bila subjeknya manusia; shot lebar yang memamerkan skala boleh tokoh 10–20% asal wajahnya terbaca, maksimal 3 dtk. Wajah tidak di zona subtitle (y 1300–1400 px).
 11. **Gag teks diegetik**: minimal satu lelucon visual berupa tulisan/benda di dunia 3D yang menjawab kata narasi (acuan: "WELCOME" dicat di atap tank saat kata "doormat"), dibuat sebagai decal yang ikut cahaya.
-12. **Audio acuan**: narasi 130–150 kata/menit dengan jeda & intonasi sesuai `standar-cerita.md` §3–§4, narator = suara pribadi pengguna (bukan `dodi`), musik tonal terus berjalan dengan ducking ringan (−3 sampai −6 dB), SFX padat ±1 per detik tepat di frame aksinya, whoosh di tiap gerak kamera cepat, `-14 LUFS`.
+12. **Audio acuan**: narasi 130–150 kata/menit dengan jeda & intonasi sesuai `standar-cerita.md` §3–§4, narator = ElevenLabs "Hary" `eleven_v4` + tag ekspresi tanpa pemadatan (`audio-voice.md` §0), musik tonal terus berjalan dengan ducking ringan (−3 sampai −6 dB), SFX padat ±1 per detik tepat di frame aksinya, whoosh di tiap gerak kamera cepat, `-14 LUFS`.
 
 ## Daftar Aturan per Topik
 
@@ -33,7 +33,7 @@ Format: `1080×1920`, **`30 fps`**, Bahasa Indonesia, durasi **60–100 dtk** (t
 | **Gaya visual & Blender** | [`visual-style.md`](./visual-style.md) | Cahaya golden hour + GI bake, bevel, tekstur lukis, pasca-proses, pipeline Blender → GLB |
 | **Kamera & komposisi** | [`camera.md`](./camera.md) | Fly-through, banking ±8–15°, guncangan hanya saat benturan, motion blur, posisi tokoh |
 | **Karakter & aksi** | [`character-action.md`](./character-action.md) | Tokoh default `drawRetro`/`RetroCard` (Hacker Gagal), gerakan hidup, animasi toon, aksi fisik nyata |
-| **Suara & audio** | [`audio-voice.md`](./audio-voice.md) | VoxCPM2, tempo cepat, musik terus + SFX padat, `-14 LUFS` |
+| **Suara & audio** | [`audio-voice.md`](./audio-voice.md) | **ElevenLabs Hary `eleven_v4` + tag ekspresi** (VoxCPM2 cadangan), musik terus + SFX padat, `-14 LUFS` |
 | **Cerita, durasi & intonasi (utama)** | [`standar-cerita.md`](./standar-cerita.md) | 3 format (komedi, panduan, misteri), durasi 60–100 dtk, tempo, jeda, intonasi, hook, checklist |
 | **Narasi format A** | [`narasi-gimana-kalo.md`](./narasi-gimana-kalo.md) | Rincian komedi eskalasi "Gimana kalo…" |
 | **Dunia ramai & modern** | [`dunia-rame-modern.md`](./dunia-rame-modern.md) | 3 lapis, latar hidup, properti modern Indonesia ber-bevel, kit `kampung-modern`, checklist QA |
@@ -55,7 +55,7 @@ Format: `1080×1920`, **`30 fps`**, Bahasa Indonesia, durasi **60–100 dtk** (t
 2. **Kenapa & bagaimana (3–15 dtk)**: kamera terbang memperlihatkan alasannya langsung di dunia (cara kerja, mekanisme, taruhan), tiap klausa = gerak kamera atau aksi baru. Tanpa insert 2D/diagram bila bisa diperlihatkan di dunia.
 3. **Gag & eskalasi (15–30 dtk)**: lelucon (julukan, ironi) diperlihatkan sebagai gag diegetik; skala naik (satu → banyak, kecil → besar) dengan crane/aerial; mood cahaya bergeser ke tegang.
 4. **Payoff + callback (akhir)**: hasil nyata yang mengejutkan, ditutup kalimat pendek lucu yang memanggil kembali gag/hook. Tanpa "kesimpulannya" dan tanpa ajakan subscribe.
-- **Pembawaan narator**: narator suara pribadi pengguna (bukan `dodi`; `audio-voice.md` §1), 130–150 kata/menit, kalimat 4–10 kata, jeda antar kalimat 0,2–0,55 dtk, intonasi per fungsi kalimat (`standar-cerita.md` §4). Emosi per baris naskah (`halus`/`narasi`/`tegang`/`bisik`) dipakai agar intonasi hidup.
+- **Pembawaan narator**: narator ElevenLabs "Hary" `eleven_v4` dengan tag ekspresi per kalimat (`audio-voice.md` §0), 130–150 kata/menit, kalimat 4–10 kata, jeda antar kalimat 0,2–0,55 dtk, intonasi per fungsi kalimat (`standar-cerita.md` §4). Tag per baris naskah (kunci `tag`, atau dipetakan dari emosi `santai`/`tegas`/`tegang`/`bisik`) dipakai agar intonasi hidup.
 
 ## Alur Produksi Wajib
 1. **Riset & konsep**: verifikasi fakta, peta dunia satu kesatuan (lokasi bersambung), daftar shot fly-through per klausa, daftar gag diegetik, daftar benturan/efek fisik.

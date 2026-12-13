@@ -2,10 +2,49 @@
 
 **Profil narasi standar (9 Des 2026, menggantikan profil tank)**: ikuti [`standar-cerita.md`](./standar-cerita.md) — **130–150 kata/menit** keseluruhan (160–190 saat bicara), jeda antar kalimat 0,2–0,55 dtk, intonasi hidup (setup menggantung, punchline turun, klimaks pelan). **Profil audio lain** (detail di [`gaya-sinematik.md`](./gaya-sinematik.md) §6): musik tonal terus berjalan hampir setara level suara (ducking ringan −3 sampai −6 dB); SFX padat ±1 per detik tepat di frame aksi (hantaman, mesin, lontaran, langkah); whoosh di tiap gerak kamera cepat; `-14 LUFS`.
 
-## 1. Pengisi Suara Standar (`voices/pengisi_suara.json`)
-**Narasi ElevenLabs (ditetapkan 13 Des 2026): suara "Hary – Young, Expressive & Natural"** (`voice_id` `IrYd4UHXbHwNdmPDOwLF`, suara di workspace ElevenLabs pengguna). Pilihan pengguna, berlaku sejak video setelah "Bambu di Tepi Sungai" (video itu memakai "Revan"). Model **`eleven_v4`** dengan **tag ekspresi** di awal kalimat/paragraf sesuai fungsi kalimat (`standar-cerita.md` intonasi): `[playful]`, `[curious]`, `[surprised]`, `[excited]`, `[serious]`, `[mysterious]`, `[confident]`, `[warm]`, `[softly]`, `[whispers]`, `[laughs]` — ±1 tag per 2–3 kalimat, tag berganti di tiap belokan cerita (hook, masalah, twist sains, payoff). Satu take untuk seluruh naskah. **Jangan pakai `eleven_multilingual_v2`** (tidak membaca tag → datar; kesalahan video Lompat Bareng 13 Des 2026). Hasilnya diubah ke `voice.json` + wav lewat `scripts/audio/eleven_ke_voice.py` **tanpa pemadatan** (keputusan pengguna 13 Des 2026): tidak ada `atempo`, jeda alami tidak dirapatkan; pewaktuan kata naskah diambil dengan Whisper + difflib. Durasi diatur lewat panjang naskah (anggaran ±1,9 kata/dtk, `standar-cerita.md` §1). Klip mp3 tidak di-commit.
+## 0. STANDAR NARASI: ELEVENLABS LENGKAP (berlaku 13 Des 2026, untuk semua video baru)
+Narasi semua video baru dibuat dengan ElevenLabs lewat alur di bawah ini, dari awal sampai akhir. VoxCPM2 / klon suara pribadi (§1–§2) menjadi **cadangan** (dipakai hanya bila kredit ElevenLabs habis atau pengguna meminta).
 
-**Narator utama (ditetapkan 9 Des 2026): suara pribadi pengguna** — menggantikan `dodi`. Pengguna menyatakan suara pada tiga audio acuan adalah suaranya sendiri, sehingga boleh diklon, **dengan tata cara repo**: rekam **baru** 30–60 dtk (ruang sepi, mic ±15 cm, nada narator natural, tanpa musik) yang diawali kalimat persetujuan, lalu `python3 scripts/audio/tambah_suara.py <rekaman> <nama>`. Berkas hasil (`voices/id_prompts/pribadi_*`) disimpan lokal dan **tidak di-commit**. Setelah terdaftar, ganti `"default"` di `voices/pengisi_suara.json` ke nama itu. **Sampai terdaftar, `dodi` tetap default.** Rekaman kreator lain tetap tidak boleh diklon.
+| Butir | Standar |
+|---|---|
+| Suara | **Hary – Young, Expressive & Natural**, `voice_id` `IrYd4UHXbHwNdmPDOwLF` (pilihan pengguna; "Bambu di Tepi Sungai" masih memakai "Revan") |
+| Model | **`eleven_v4`**. **Jangan `eleven_multilingual_v2`**: tidak membaca tag, hasilnya datar (kesalahan versi pertama Lompat Bareng) |
+| Ekspresi | **tag ekspresi per kalimat** sesuai fungsi kalimat (§0a), berganti di tiap belokan cerita |
+| Take | **satu** generation (`generations_count: 1`) untuk seluruh naskah; jangan memanggil ulang untuk "mencoba lagi" (kredit terpotong dua kali) |
+| Tempo | **tanpa pemadatan** (keputusan pengguna): tanpa `atempo`, jeda alami tidak dirapatkan. Durasi diatur dari panjang naskah: Hary `eleven_v4` ±**2,2 kata/dtk** (`standar-cerita.md` §1) |
+| Ejaan ucap | singkatan dieja di prompt (`TNT` → "te en te", `BMKG` → "be em ka ge"); subtitle tetap memakai ejaan asli |
+| Loudness | master `−14 LUFS` ±0,5, puncak ≤ −1,4 dBFS. Pada mux akhir, `alimiter` **wajib `level=false`** (bawaannya `level=1` menaikkan volume ±1,5 dB) |
+| Privasi | mp3/wav ElevenLabs **tidak di-commit** (`*_elevenlabs.mp3`, `*_voice.wav`, `*_master.mp3` di-ignore) |
+
+**Alur kerja:**
+1. Tulis naskah `scripts/naskah/<slug>.json`. Tiap baris: `[emosi, teks, {"tag": "...", "ucap": "...", "tokoh"/"aksi"/"kata": ...}]`. `tag` opsional; bila tidak ada, dipetakan dari kolom emosi.
+2. `python3 scripts/audio/eleven_prompt.py scripts/naskah/<slug>.json --format komedi|panduan|misteri` → prompt bertag, jumlah kata, perkiraan durasi, dan status `OK` / `PANGKAS` / `TAMBAH`. Rapikan naskah sampai `OK` **sebelum** generate.
+3. Cek kredit (`account_get_usage`), lalu `creative_generate_speech` (model `eleven_v4`, voice Hary, `generations_count: 1`). Poll `creative_get_flow_run_status`, lalu unduh `content_url` ke `public/audio/<slug>_elevenlabs.mp3`.
+4. `python3 scripts/audio/eleven_ke_voice.py scripts/naskah/<slug>.json public/audio/<slug>_elevenlabs.mp3 src/videos/<slug>/data public/audio/<slug>_voice.wav` (tanpa `--tempo`/`--jeda`). Whisper harus mencocokkan ≥ 85% kata naskah, dan jumlah kata Whisper ≈ jumlah kata naskah (bila jauh lebih banyak, cek apakah ada tag yang ikut terbaca).
+5. `python3 scripts/audio/build_<slug>.py` (musik, SFX, `loudnorm` dua lintasan ke −14 LUFS), lalu `bash scripts/naskah/aksi_events.sh src/videos/<slug>/data`.
+6. Cek keyframe kamera/aksi yang memakai offset frame tetap (`ls(i) + N`) masih urut setelah pewaktuan baru. Lalu render (`render-colab.md`) dan ukur loudness pada MP4 final.
+
+### 0a. Tag ekspresi per fungsi kalimat
+| Fungsi kalimat (`standar-cerita.md` §4) | Tag |
+|---|---|
+| Hook / setup santai, eskalasi lucu | `[playful]` |
+| Pertanyaan "gimana kalo…", tanya sains, ajakan penutup | `[curious]` |
+| Pernyataan tegas, solusi, "jadi kamu…" | `[confident]` |
+| Angka besar, hitung mundur, payoff | `[excited]` |
+| Kejadian tak terduga, pembalikan | `[surprised]` |
+| Keluhan "masalahnya…" | `[sighs]` |
+| Punchline kering | `[deadpan]` |
+| Tawa di gag | `[laughs]` |
+| Fakta sains / angka nyata | `[serious]` |
+| Pembuka misteri / sebelum twist | `[mysterious]` |
+| Tegang sebelum pembalikan | `[nervous]` |
+| Kesimpulan hangat | `[warm]`, `[cheerful]` |
+| Pengungkapan pelan | `[softly]`, `[whispers]` |
+
+Aturan: maksimal satu tag per kalimat; tag yang sama tidak diulang berturut-turut (skrip membuangnya otomatis); tiap titik belok cerita (hook, masalah, twist sains, payoff) harus berganti nada. Acuan: `scripts/naskah/lompat_bareng.json` (27 kalimat, 15 jenis tag).
+
+## 1. Pengisi Suara Cadangan (`voices/pengisi_suara.json`)
+**Cadangan 1 — suara pribadi pengguna (ditetapkan 9 Des 2026, kini cadangan setelah §0)** — menggantikan `dodi`. Pengguna menyatakan suara pada tiga audio acuan adalah suaranya sendiri, sehingga boleh diklon, **dengan tata cara repo**: rekam **baru** 30–60 dtk (ruang sepi, mic ±15 cm, nada narator natural, tanpa musik) yang diawali kalimat persetujuan, lalu `python3 scripts/audio/tambah_suara.py <rekaman> <nama>`. Berkas hasil (`voices/id_prompts/pribadi_*`) disimpan lokal dan **tidak di-commit**. Setelah terdaftar, ganti `"default"` di `voices/pengisi_suara.json` ke nama itu. **Sampai terdaftar, `dodi` tetap default.** Rekaman kreator lain tetap tidak boleh diklon.
 
 Setelan suara (`standar-cerita.md` §2–§4): nada median ±145–155 Hz, rentang hidup (simpangan baku ≥ 4,5 st), desis "s" lembut, bass tidak berat, dinamika rapat, `−14 LUFS`. Cara: emosi `halus`/`santai` (komedi), `narasi` (panduan), `tegang`+`bisik` (misteri) + pasca-proses `scripts/audio/vo_halus.py` (sesuaikan nada bila F0 asli berbeda). `dodi` menjadi cadangan.
 
@@ -18,7 +57,7 @@ Cadangan bila butuh suara tambahan yang kontras:
 - **`nadia_ceria`** — narator wanita komedi,
 - **`butini`** — ibu-ibu / tokoh wanita dewasa.
 
-## 2. Mesin TTS: VoxCPM2 (`scripts/audio/voice_vox.py`)
+## 2. Mesin TTS cadangan: VoxCPM2 (`scripts/audio/voice_vox.py`) — hanya bila §0 tidak bisa dipakai
 - Jalankan dengan `.venv/bin/python`:
   ```bash
   python3 scripts/audio/voice_vox.py scripts/naskah/<slug>.json <slug>

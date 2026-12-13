@@ -1,41 +1,236 @@
 [
- {"scene": "s01_hook", "lines": [
-  ["santai", "Kalo kamu lompat sendirian, gak ada yang peduli.", {"tokoh": "bayu", "aksi": "jump", "kata": "lompat"}],
-  ["tegas", "Kalo satu negara lompat, Bumi pasti geser."],
-  ["tegang", "Gimana kalo semua orang Indonesia lompat bareng?"]
- ]},
- {"scene": "s02_hitung", "lines": [
-  ["tegas", "Dua ratus delapan puluh empat juta orang."],
-  ["santai", "Kamu kasih aba-aba lewat televisi.", {"tokoh": "bayu", "aksi": "reaksi:tunjuk", "kata": "aba-aba"}],
-  ["tegang", "Tiga, dua, satu, lompat!"],
-  ["santai", "Masalahnya, Indonesia punya tiga zona waktu."],
-  ["santai", "Papua udah lompat. Jakarta masih sarapan."]
- ]},
- {"scene": "s03_eskalasi", "lines": [
-  ["santai", "Jadi kamu ganti pakai siaran langsung."],
-  ["santai", "Tapi sinyal di desa telat dua detik."],
-  ["tegang", "Separuh negara mendarat, separuh baru jongkok."],
-  ["santai", "Jadi kamu pasang toa di tiap pos ronda.", {"tokoh": "pakrt", "aksi": "hammer", "kata": "pasang"}],
-  ["tegang", "Masalahnya, penumpang pesawat ikut lompat."],
-  ["santai", "Kepalanya kejedot bagasi kabin."],
-  ["santai", "Dan ayam tetangga tetap gak ikut."]
- ]},
- {"scene": "s04_sains", "lines": [
-  ["tegas", "Terus, Bumi gesernya berapa?"],
-  ["tegas", "Lebih kecil dari satu proton."],
-  ["santai", "Begitu kalian mendarat, Bumi balik lagi."],
-  ["santai", "Tenaganya kira-kira sebelas ton TNT."],
-  ["santai", "Tapi kesebar ke seluruh negeri. Jadi cuma bergetar."]
- ]},
- {"scene": "s05_balik", "lines": [
-  ["tegang", "Lima menit kemudian, BMKG nelpon kamu.", {"tokoh": "bayu", "aksi": "startle", "kata": "nelpon"}],
-  ["tegang", "Kamu udah siap dimarahin."],
-  ["santai", "Ternyata mereka minta diulang tiap tahun."],
-  ["santai", "Buat ngetes sensor getaran se-Indonesia."]
- ]},
- {"scene": "s06_payoff", "lines": [
-  ["tegas", "Selamat, kamu resmi jadi gempa paling sopan sedunia.", {"tokoh": "bayu", "aksi": "cheer", "kata": "resmi"}],
-  ["santai", "Ayam tetangga? Masih belum lompat."],
-  ["santai", "Habis ini, satu negara kita suruh ngapain bareng?"]
- ]}
+  {
+    "scene": "s01_hook",
+    "lines": [
+      [
+        "santai",
+        "Kalo kamu lompat sendirian, gak ada yang peduli.",
+        {
+          "tokoh": "bayu",
+          "aksi": "jump",
+          "kata": "lompat",
+          "tag": "playful"
+        }
+      ],
+      [
+        "tegas",
+        "Kalo satu negara lompat, Bumi pasti geser.",
+        {
+          "tag": "confident"
+        }
+      ],
+      [
+        "tegang",
+        "Gimana kalo semua orang Indonesia lompat bareng?",
+        {
+          "tag": "curious"
+        }
+      ]
+    ]
+  },
+  {
+    "scene": "s02_hitung",
+    "lines": [
+      [
+        "tegas",
+        "Dua ratus delapan puluh empat juta orang.",
+        {
+          "tag": "excited"
+        }
+      ],
+      [
+        "santai",
+        "Kamu kasih aba-aba lewat televisi.",
+        {
+          "tokoh": "bayu",
+          "aksi": "reaksi:tunjuk",
+          "kata": "aba-aba",
+          "tag": "playful"
+        }
+      ],
+      [
+        "tegang",
+        "Tiga, dua, satu, lompat!",
+        {
+          "tag": "excited"
+        }
+      ],
+      [
+        "santai",
+        "Masalahnya, Indonesia punya tiga zona waktu.",
+        {
+          "tag": "sighs"
+        }
+      ],
+      [
+        "santai",
+        "Papua udah lompat. Jakarta masih sarapan.",
+        {
+          "tag": "playful"
+        }
+      ]
+    ]
+  },
+  {
+    "scene": "s03_eskalasi",
+    "lines": [
+      [
+        "santai",
+        "Jadi kamu ganti pakai siaran langsung.",
+        {
+          "tag": "confident"
+        }
+      ],
+      [
+        "santai",
+        "Tapi sinyal di desa telat dua detik.",
+        {
+          "tag": "playful"
+        }
+      ],
+      [
+        "tegang",
+        "Separuh negara mendarat, separuh baru jongkok.",
+        {
+          "tag": "surprised"
+        }
+      ],
+      [
+        "santai",
+        "Jadi kamu pasang toa di tiap pos ronda.",
+        {
+          "tokoh": "pakrt",
+          "aksi": "hammer",
+          "kata": "pasang",
+          "tag": "confident"
+        }
+      ],
+      [
+        "tegang",
+        "Masalahnya, penumpang pesawat ikut lompat.",
+        {
+          "tag": "surprised"
+        }
+      ],
+      [
+        "santai",
+        "Kepalanya kejedot bagasi kabin.",
+        {
+          "tag": "laughs"
+        }
+      ],
+      [
+        "santai",
+        "Dan ayam tetangga tetap gak ikut.",
+        {
+          "tag": "deadpan"
+        }
+      ]
+    ]
+  },
+  {
+    "scene": "s04_sains",
+    "lines": [
+      [
+        "tegas",
+        "Terus, Bumi gesernya berapa?",
+        {
+          "tag": "curious"
+        }
+      ],
+      [
+        "tegas",
+        "Lebih kecil dari satu proton.",
+        {
+          "tag": "serious"
+        }
+      ],
+      [
+        "santai",
+        "Begitu kalian mendarat, Bumi balik lagi.",
+        {
+          "tag": "playful"
+        }
+      ],
+      [
+        "santai",
+        "Tenaganya kira-kira sebelas ton TNT.",
+        {
+          "tag": "serious"
+        }
+      ],
+      [
+        "santai",
+        "Tapi kesebar ke seluruh negeri. Jadi cuma bergetar.",
+        {
+          "tag": "warm"
+        }
+      ]
+    ]
+  },
+  {
+    "scene": "s05_balik",
+    "lines": [
+      [
+        "tegang",
+        "Lima menit kemudian, BMKG nelpon kamu.",
+        {
+          "tokoh": "bayu",
+          "aksi": "startle",
+          "kata": "nelpon",
+          "tag": "mysterious"
+        }
+      ],
+      [
+        "tegang",
+        "Kamu udah siap dimarahin.",
+        {
+          "tag": "nervous"
+        }
+      ],
+      [
+        "santai",
+        "Ternyata mereka minta diulang tiap tahun.",
+        {
+          "tag": "surprised"
+        }
+      ],
+      [
+        "santai",
+        "Buat ngetes sensor getaran se-Indonesia.",
+        {
+          "tag": "cheerful"
+        }
+      ]
+    ]
+  },
+  {
+    "scene": "s06_payoff",
+    "lines": [
+      [
+        "tegas",
+        "Selamat, kamu resmi jadi gempa paling sopan sedunia.",
+        {
+          "tokoh": "bayu",
+          "aksi": "cheer",
+          "kata": "resmi",
+          "tag": "excited"
+        }
+      ],
+      [
+        "santai",
+        "Ayam tetangga? Masih belum lompat.",
+        {
+          "tag": "deadpan"
+        }
+      ],
+      [
+        "santai",
+        "Habis ini, satu negara kita suruh ngapain bareng?",
+        {
+          "tag": "curious"
+        }
+      ]
+    ]
+  }
 ]
