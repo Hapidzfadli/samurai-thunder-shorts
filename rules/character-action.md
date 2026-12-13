@@ -11,7 +11,7 @@ gaya "Hacker Gagal". Ini **default tanpa pengecualian** kecuali pengguna meminta
 - **Aksi sinkron narasi**: tindakan yang disebut narasi dikerjakan tokoh dengan alat, kontak tepat di kata kerja (`aksiAt`, aksi kerja `gali cangkul timba tabur sapu aduk`); urutan kerja & API di §5.
 - **Ciri khas per tokoh**: lewat data `p` (rambut, `build`, pakaian `lapel/collar/tie/apron/…`, `hat`, `glasses`), bukan kode baru per tokoh.
 - Pasang: `<RetroCard p={{ ...TOKOH, ...body, ...face }} position height card={CARD_PBR} res={2} faceCam />`.
-- **Warga figuran beragam**: `wargaAcak(seed)` (kulit sawo matang–kuning langsat, anak, lansia, hijab, peci; §6c). Tokoh **utama** tetap berkepala putih khas.
+- **Warga figuran beragam**: `wargaAcak(seed)` (anak, lansia, hijab, peci; §6c). **Semua tokoh & warga berkepala putih khas "Hacker Gagal"** (permintaan pengguna 13 Des 2026); kulit beragam hanya bila diminta (`kulit: true`).
 - **Bentuk tangan**: `handL`/`handR` = `bulat`·`genggam`·`tunjuk`·`jempol`·`telapak` (§6d).
 - **Wajib lembar pemeran** (4 tampak × 13 ekspresi) untuk disetujui pengguna sebelum adegan dibangun.
 - Tetap **tidak memakai** kapsul 3D, tokoh 3D/2.5D berangka, maupun sprite gambar luar (Gemini).
@@ -238,11 +238,11 @@ Lembar QA semua fitur: komposisi `SheetUpgradeTokoh` (`src/characters/sheets/Upg
 
 ### 6c. Warga figuran beragam (`warga.ts` + param `drawRetro`)
 - `wargaAcak(seed, opsi?)` / `kerumunanWarga(n, seed0)` → `RetroParams` deterministik + `tinggi` (tinggi kartu) + `tinggiBadan`:
-  - **kulit** `skin`: palet `KULIT` sawo gelap → langsat terang (opsi `kulit: false` = kepala putih);
+  - **kulit** `skin`: palet `KULIT` sawo gelap → langsat terang, **hanya bila `kulit: true`** (bawaan = kepala putih);
   - **umur** `umur: "anak" | "dewasa" | "lansia"`: anak = kepala besar, badan & kaki pendek **di dalam kanvas** (jangan kecilkan `height` kartu lagi);
     lansia = rambut uban, kepala turun/bungkuk (samping `pitch` 14°), sering `tongkat` & kacamata;
   - **penutup kepala** `hat: "hijab" | "peci"` (+ caping/topi); hijab menutup rambut, membingkai wajah, juntai ke bahu (anak lebih pendek).
-- Tokoh **utama** tetap tanpa `skin` (kepala putih khas "Hacker Gagal"); keragaman untuk warga/latar hidup (`rules/dunia-rame-modern.md`).
+- **Bawaan: tanpa `skin`** untuk tokoh utama dan warga (kepala putih khas "Hacker Gagal", permintaan pengguna 13 Des 2026). Keragaman warga lewat umur, hijab/peci, kostum, aksesori (`rules/dunia-rame-modern.md`).
 - `RetroCard height={w.tinggi}` (1,6–1,7 m untuk semua umur) dan `halanganTokoh(nama, pos, w.tinggiBadan)` di `kamera.ts`.
 
 ### 6d. Bentuk tangan (`drawHand`)

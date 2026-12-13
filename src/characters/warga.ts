@@ -1,6 +1,7 @@
 /* ================================================================== */
 /* GENERATOR WARGA ACAK — figuran beragam untuk dunia ramai.            */
-/*  - warna kulit sawo matang → kuning langsat (opsi `skin`)            */
+/*  - kepala putih khas "Hacker Gagal" (bawaan, 13 Des 2026 permintaan  */
+/*    pengguna); kulit beragam hanya bila `kulit: true`                 */
 /*  - umur: anak (kepala besar, badan pendek) / dewasa / lansia         */
 /*    (rambut uban, bungkuk, kadang tongkat & kacamata)                 */
 /*  - penutup kepala: hijab, peci, caping, topi, atau rambut            */
@@ -21,7 +22,7 @@ const RAMBUT = ["#2a1a12", "#3a2418", "#1c1410", "#4a3020"];
 const UBAN = ["#c8c4be", "#e2ded8", "#a8a49e"];
 
 export type OpsiWarga = {
-  /** pakai warna kulit beragam (bawaan true untuk warga); false = kepala putih khas */
+  /** true = warna kulit beragam (sawo matang → langsat); bawaan false = kepala putih khas */
   kulit?: boolean;
   /** paksa umur tertentu */
   umur?: "anak" | "dewasa" | "lansia";
@@ -53,7 +54,7 @@ export const wargaAcak = (seed: number, o: OpsiWarga = {}): Warga => {
   const jk = o.jk ?? (r(1) < 0.5 ? "l" : "p");
   const umurR = r(2);
   const umur = o.umur ?? (umurR < (o.pAnak ?? 0.2) ? "anak" : umurR > 1 - (o.pLansia ?? 0.15) ? "lansia" : "dewasa");
-  const skin = o.kulit === false ? undefined : pilih(Object.values(KULIT), r(3));
+  const skin = o.kulit === true ? pilih(Object.values(KULIT), r(3)) : undefined;
   const build: RetroBuild = umur === "anak" ? pilih(["kurus", "sedang"] as const, r(4)) : pilih(["kurus", "sedang", "sedang", "gendut", "pir", "kekar"] as const, r(4));
   const hairColor = umur === "lansia" ? pilih(UBAN, r(5)) : pilih(RAMBUT, r(5));
   const p: Warga = {
