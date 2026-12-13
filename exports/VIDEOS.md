@@ -4,6 +4,8 @@ Video MP4 tidak disimpan di repo kode ini (berat). Semua video final ada di repo
 
 Video baru: render → `exports/<nama>.mp4` (lokal, di-ignore) → salin ke clone `pzclip-video`, commit satu video per push (< 100 MB) → tambah baris di sini.
 
+Performa tiap video di YouTube (views, retensi) dicatat di [`PERFORMA.md`](./PERFORMA.md).
+
 | Video | Tanggal | Durasi | FPS | Ukuran | Unduh |
 |---|---|---|---|---|---|
 | biopori-30fps | 2026-12-12 | 86,3 dtk | 30 | 30 MB | [biopori-30fps.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/biopori-30fps.mp4) |

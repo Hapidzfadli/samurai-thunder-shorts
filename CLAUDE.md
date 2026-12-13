@@ -22,6 +22,8 @@ Seluruh aturan produksi disusun modular di folder **`rules/`**:
 - [`rules/video-panjang.md`](./rules/video-panjang.md) — **VIDEO PANJANG LANDSCAPE (uji, 13 Des 2026)**: `1920×1080` 30 fps, 3–5 menit (lalu 8–12), cold open ≤ 30 dtk + bab 30–60 dtk dengan loop terbuka, kamera 16:9 (sepertiga, shot 4–15 dtk, establishing per bab), subtitle bawah + `.srt` + chapters, render per bab lalu `concat`, thumbnail 1280×720.
 - [`rules/render-colab.md`](./rules/render-colab.md) — **Standar render wajib `scripts/render/colab_render.sh`** (aktifkan driver NVIDIA bawaan Colab untuk Chromium + verifikasi GPU, batal bila jatuh ke CPU, konkurensi `min(vCPU,5)`, L4/T4), QA lembar kontak & optimasi render.
 
+**Umpan balik penonton**: [`exports/PERFORMA.md`](./exports/PERFORMA.md) berisi data YouTube Studio per video + hipotesis aktif. **Baca sebelum mengusulkan ide, hook, judul, format, atau durasi video baru**; standar baru diubah bila pola terlihat di ≥ 5 video dengan data retensi.
+
 ## Peta Cepat Kode
 
 | Folder | Tanggung Jawab |

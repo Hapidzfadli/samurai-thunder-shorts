@@ -58,7 +58,7 @@ Format: `1080×1920`, **`30 fps`**, Bahasa Indonesia, durasi **60–100 dtk** (t
 - **Pembawaan narator**: narator ElevenLabs "Hary" `eleven_v4` dengan tag ekspresi per kalimat (`audio-voice.md` §0), 130–150 kata/menit, kalimat 4–10 kata, jeda antar kalimat 0,2–0,55 dtk, intonasi per fungsi kalimat (`standar-cerita.md` §4). Tag per baris naskah (kunci `tag`, atau dipetakan dari emosi `santai`/`tegas`/`tegang`/`bisik`) dipakai agar intonasi hidup.
 
 ## Alur Produksi Wajib
-1. **Riset & konsep**: verifikasi fakta, peta dunia satu kesatuan (lokasi bersambung), daftar shot fly-through per klausa, daftar gag diegetik, daftar benturan/efek fisik.
+1. **Riset & konsep**: baca [`exports/PERFORMA.md`](../exports/PERFORMA.md) dulu (pola judul/hook/format yang terbukti di channel + hipotesis aktif), verifikasi fakta, peta dunia satu kesatuan (lokasi bersambung), daftar shot fly-through per klausa, daftar gag diegetik, daftar benturan/efek fisik.
 1b. **Naskah + kolom aksi** (`standar-cerita.md` §9b): tiap kalimat tindakan diberi `{"tokoh","aksi","kata"}`; aksi yang belum ada di pustaka `ACTIONS` dibuat dulu dan dibuktikan di `SheetAksiKerja` (`character-action.md` §5) **sebelum** suara.
 2. **Papan cerita (wajib setelah naskah)** — [`docs/template-papan-cerita.md`](../docs/template-papan-cerita.md) → `docs/papan-cerita/<slug>.md`:
    - **Tabel Narasi ↔ Adegan**: satu baris per klausa — detik, kata narasi persis, yang tampil di layar, kamera, tokoh & gerakan, efek/properti/teks diegetik, SFX.
@@ -66,10 +66,10 @@ Format: `1080×1920`, **`30 fps`**, Bahasa Indonesia, durasi **60–100 dtk** (t
    - Daftar properti & efek yang perlu dibuat, plus **rencana dunia ramai & pemandangan** (`dunia-rame-modern.md`: properti kit `kampung-modern`, latar hidup, `<Pemandangan>`, minimal beberapa shot menghadap cakrawala).
 3. **Persetujuan awal satu paket**: papan cerita, lembar pemeran + lembar aksi/gerakan, dunia, shot, efek.
 4. **Bangun dunia & pratinjau**: aset Blender ber-bevel + bake cahaya untuk set statis → `.glb`; kit `kampung-modern` + `<Pemandangan>`; susun adegan 30 fps; lembar kontak `Pratinjau<X>` 18 frame + pengukuran gerak kamera; perbaiki sampai lolos 12 syarat.
-5. **Suara & audio** (Colab GPU): `VOX_DEVICE=cuda VOX_FPS=30 python3 scripts/audio/voice_vox.py`, Whisper ≥ 0,95, mix musik terus + SFX padat, `-14 LUFS`.
+5. **Suara & audio**: ElevenLabs Hary `eleven_v4` + tag (`audio-voice.md` §0: `eleven_prompt.py` → generate 1 take → `eleven_ke_voice.py`), mix musik terus + SFX padat, `-14 LUFS`. VoxCPM2 hanya cadangan.
 5b. **Jangkar aksi ke kata**: setelah pewaktuan kata jadi, pasang `aksiAt()` per tokoh (kontak alat = frame kata kerja, berulang sampai akhir kalimat) dan ambil SFX/efek dari `aksiEvents()` (`character-action.md` §5a–§5b).
 6. **Render final Colab L4/T4**: `bash scripts/render/colab_render.sh <Komposisi> <keluar.mp4>` (GPU NVIDIA terverifikasi; dunia berat konkurensi ≤ 5–6), QA dari MP4 final (`ffprobe`, `ebur128`, lembar **1 frame/detik**, optical flow, kurva kecerahan per frame — `render-colab.md`).
-7. **Hentikan runtime & push**: `colab usage` = `0.00/jam`, commit, kirim link + rekomendasi judul.
+7. **Hentikan runtime & push**: `colab usage` = `0.00/jam`, commit, kirim link + rekomendasi judul (ikuti pola judul yang menang di `PERFORMA.md`), tambah baris video di `PERFORMA.md` §1b untuk diisi data YouTube setelah tayang.
 
 ## Aturan Retensi YouTube Shorts
 - **30 fps** untuk semua video baru: Remotion `fps={30}`, `FPS = 30` di skrip audio, `VOX_FPS=30`; oper fps eksplisit (`life(f, seed, 30)`, `faceAt(f, { fps: 30 })`, `bodyAt(f, { fps: 30 })`, `mouthFreq(30)`), karena bawaan pustaka masih 60 demi video lama.
