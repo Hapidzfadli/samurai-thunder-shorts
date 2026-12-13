@@ -20,6 +20,7 @@ Video baru: render → `exports/<nama>.mp4` (lokal, di-ignore) → salin ke clon
 | kursi-balon-4900m-v1 | 2026-12-08 | 56,0 dtk | 30 | 65 MB | [kursi-balon-4900m-v1.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/kursi-balon-4900m-v1.mp4) |
 | lele-sumur-30fps | 2026-12-11 | 99,7 dtk | 30 | 42 MB | [lele-sumur-30fps.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/lele-sumur-30fps.mp4) |
 | lompat-bareng-30fps | 2026-12-13 | 85,7 dtk | 30 | 73 MB | [lompat-bareng-30fps.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/lompat-bareng-30fps.mp4) |
+| lompat-bareng-30fps-v2 (narasi eleven_v4 + tag ekspresi) | 2026-12-13 | 75,2 dtk | 30 | 64 MB | [lompat-bareng-30fps-v2.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/lompat-bareng-30fps-v2.mp4) |
 | lubang-nasi-15cm-34dtk-v5 | 2026-12-08 | 83,8 dtk | 30 | 67 MB | [lubang-nasi-15cm-34dtk-v5.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/lubang-nasi-15cm-34dtk-v5.mp4) |
 | pawang-hujan-30fps | 2026-12-09 | 71,2 dtk | 30 | 45 MB | [pawang-hujan-30fps.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/pawang-hujan-30fps.mp4) |
 | roket-rel-60fps-v1 | 2026-12-07 | 57,8 dtk | 60 | 92 MB | [roket-rel-60fps-v1.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/roket-rel-60fps-v1.mp4) |
