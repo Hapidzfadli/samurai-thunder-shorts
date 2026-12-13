@@ -91,8 +91,10 @@ const NEAR: [number, number][] = [[-5.6, 4.6], [-3.7, 4.4], [-1.9, 4.7], [1.9, 4
 const WIT: [number, number][] = [[21, 5.0], [22.6, 4.5], [24.1, 5.3], [25.6, 4.7]];
 const FAR: [number, number][] = (() => {
   const o: [number, number][] = [];
-  for (let x = -40; x <= 40; x += 1.35) for (const z of [3.2, 4.4, 5.6, 6.8, 8.0]) {
-    if (Math.abs(x) < 9.2 || (x > 19 && x < 27.5)) continue;
+  for (let x = -40; x <= 40; x += 1.35) for (const z of [2.0, 3.2, 4.4, 5.6, 6.8, 8.0]) {
+    if (x > 19 && x < 27.5) continue;
+    if (z < 3 && Math.abs(x) < 14) continue; // halaman tengah: TV, papan, spanduk, pos BMKG, pos ronda
+    if (Math.abs(x) < 9.2 && (z > 4.0 || NEAR.some(([a, b]) => Math.hypot(a - x, b - z) < 1.1))) continue; // tengah: hanya baris belakang, jangan tutupi Bayu
     o.push([x + Math.sin(x * 7.1 + z) * 0.3, z + Math.cos(x * 3.3) * 0.25]);
   }
   return o;
@@ -286,7 +288,7 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
           <PapanTeks position={[0, 0, -13.5]} w={8} h={2.6} legs={7.2} draw={drawJumlah} />
           <PapanTeks position={[23.2, 0, 2.2]} w={2.6} h={0.7} legs={1.9} draw={drawZona("WIT", "#c0392b")} />
           <PapanTeks position={[12.2, 0, -0.2]} rotY={-0.2} w={1.6} h={0.45} legs={2.4} draw={drawZona("WIB", "#2f6db5")} />
-          <PapanTeks position={SAINS} w={2.2} h={1.4} legs={0.8} draw={drawSains} />
+          {f >= ls(15) && <PapanTeks position={SAINS} w={2.2} h={1.4} legs={0.8} draw={drawSains} />}
           <Spanduk f={f} teks={spandukTeks.teks} sub={spandukTeks.sub} position={[0, 0, 1.7]} w={5.4} h={1.15} tiang={2.6} />
           <Glb path="models/kit/kampung/pos_ronda.glb" position={POS_RONDA} scale={0.7} />
           <Toa position={TOA} pasang={f < wf(11, 3) ? 0 : smooth((f - wf(11, 3)) / 40)} getar={f >= ls(11) + 60 && f < ls(12) ? Math.sin(f * 1.3) * 0.05 : 0} />

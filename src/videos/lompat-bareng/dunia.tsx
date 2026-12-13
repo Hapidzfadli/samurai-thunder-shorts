@@ -300,7 +300,7 @@ const Kabin: React.FC<{ f: number }> = ({ f }) => {
 const POSE_JALAN: Partial<RetroParams> = { view: "front" };
 export const useKartuKerumunan = (orang: RetroParams[]) =>
   useMemo(() => orang.map((p, i) => {
-    const t = canvasTex(150, 250, (c) => { c.scale(0.25, 0.25); drawRetro(c, { ...p, ...POSE_JALAN, expr: i % 2 ? "senang" : "nyengir", armL: [150, 10], armR: [160, 10] } as RetroParams); });
+    const t = canvasTex(300, 500, (c) => { c.scale(0.5, 0.5); drawRetro(c, { ...p, ...POSE_JALAN, expr: i % 2 ? "senang" : "nyengir", armL: [150, 10], armR: [160, 10] } as RetroParams); });
     return new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.4, side: THREE.DoubleSide, toneMapped: false, fog: true });
   }), [orang]);
 /** kerumunan di sepanjang jalan/gang: titik-titik [x,z] dengan fase lompat; `lompat(i)` → frame mulai lompat terakhir */
