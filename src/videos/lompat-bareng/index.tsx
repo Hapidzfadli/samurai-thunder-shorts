@@ -151,13 +151,16 @@ const CAM: number[][] = [
   [ls(12) + 16, -5.4, 1.5, 6.6, -20, 26, PL_Z, 52, -6],
   [ls(12) + 50, -2, 12, -6, -6, PL_Y, PL_Z, 50, -10],
   [ls(13) - 4, 0.6, 30.4, -21.5, 0, PL_Y + 0.3, PL_Z, 46, 0],
-  [ls(13) + 8, 0.6, 30.4, -25.4, 2, PL_Y + 0.3, PL_Z - 2, 50, 0],
-  [ls(13) + 20, 5.6, 30.45, PL_Z, -4, PL_Y + 0.2, PL_Z, 56, 0],
-  [ls(14) - 8, 5.2, 30.45, PL_Z, -4, PL_Y + 0.2, PL_Z, 56, 0],
-  [ls(14) + 2, 0.6, 30.4, -25.0, 0.6, PL_Y, -10, 50, 0],
-  [ls(14) + 10, 0.8, 26, -14, 1.2, 1.0, 8.0, 50, 10],
+  [ls(13) + 5, 0.6, 30.4, -24.2, 1, PL_Y + 0.3, PL_Z - 1, 48, 0],
+  // potong cepat ke dalam kabin (jangan menembus dinding badan pesawat)
+  [ls(13) + 6, 6.2, 30.45, PL_Z, -4, PL_Y + 0.2, PL_Z, 58, 0],
+  [ls(14) - 2, 5.2, 30.45, PL_Z, -4, PL_Y + 0.2, PL_Z, 56, 0],
+  // potong keluar: pesawat dari samping, lalu menukik ke kampung
+  [ls(14) - 1, -7, 31.5, -15.5, 0, PL_Y, PL_Z, 50, -8],
+  [ls(14) + 12, -2, 24, -10, 1.2, 1.0, 8.0, 50, 8],
   [ls(14) + 30, 2.4, 0.7, 11.4, 1.3, 0.38, 8.0, 40, 0],
   [ls(15) - 4, 2.2, 0.65, 11.0, 1.3, 0.38, 8.0, 40, 0],
+  [ls(15) + 16, 3, 9.5, 12, 0.6, 0.6, 2, 48, -4],
   [ls(15) + 40, 7, 21, 30, 0, 0.5, 0, 48, -6],
   [ls(16) - 4, 7.5, 23, 31, 0, 0.5, 0, 48, 0],
   [ls(16) + 22, SAINS[0], 1.55, 4.3, SAINS[0], 1.5, SAINS[2], 44, 0],
@@ -200,7 +203,7 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
   const mats = useKartuKerumunan(WARGA);
   const near = (x: number, z: number, r = 45) => Math.hypot(x - cam.pos[0], z - cam.pos[2]) < r;
   const tinggi = cam.pos[1] > 12;
-  const diKabin = f >= ls(13) + 4 && f < ls(14) + 2;
+  const diKabin = f >= ls(13) + 6 && f < ls(14) - 1;
 
   /* ---- tokoh ---- */
   const stand = (base: RetroParams, st: Stance, moods: [number, Mood][], seed: number, gestures: [number, "emph" | "shrug" | "cheer" | "wave" | "think" | "tunjuk" | "pegang", number][] = [], extra: Partial<RetroParams> = {}) =>
