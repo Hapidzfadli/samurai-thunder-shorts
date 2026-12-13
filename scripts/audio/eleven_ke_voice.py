@@ -1,6 +1,8 @@
 """Narasi ElevenLabs (satu file utuh) -> format voice_vox.py (voice.json + wav) agar pipeline build_<slug>.py tetap sama.
 
-  python3 scripts/audio/eleven_ke_voice.py <naskah.json> <elevenlabs.mp3> <dir data video> <keluaran.wav> [--tempo 1.08]
+  python3 scripts/audio/eleven_ke_voice.py <naskah.json> <elevenlabs.mp3> <dir data video> <keluaran.wav> [--tempo 1.08] [--jeda 0.6 0.45]
+
+--jeda MAKS JADI: jeda > MAKS dtk dirapatkan jadi JADI dtk (bawaan 0,6 -> 0,45; komedi format A: 0,42 -> 0,34).
 
 Langkah: atempo (standar 130–150 kata/menit, rules/standar-cerita.md) -> jeda > 0,6 dtk dirapatkan jadi 0,45 dtk
 -> faster-whisper (CPU, `small`, kata ber-cap waktu) -> kata naskah (ejaan benar) diberi waktu lewat E.align_script
@@ -22,6 +24,7 @@ FPS = 30
 SR = E.SR
 naskah, mp3, ddir, wav_out = sys.argv[1:5]
 tempo = float(sys.argv[sys.argv.index("--tempo") + 1]) if "--tempo" in sys.argv else 1.0
+JEDA_MAKS, JEDA_JADI = (float(sys.argv[sys.argv.index("--jeda") + k]) for k in (1, 2)) if "--jeda" in sys.argv else (0.6, 0.45)
 
 # 1) dekode + tempo
 tmp = tempfile.mkdtemp()
@@ -42,9 +45,9 @@ while i < len(sil):
         while j < len(sil) and sil[j]:
             j += 1
         dur = (j - i) * 0.01
-        if dur > 0.6 and i > 0 and j < len(sil):
-            cut0 = int((i * 0.01 + 0.225) * SR)
-            cut1 = int((j * 0.01 - 0.225) * SR)
+        if dur > JEDA_MAKS and i > 0 and j < len(sil):
+            cut0 = int((i * 0.01 + JEDA_JADI / 2) * SR)
+            cut1 = int((j * 0.01 - JEDA_JADI / 2) * SR)
             keep[cut0:cut1] = False
         i = j
     else:
