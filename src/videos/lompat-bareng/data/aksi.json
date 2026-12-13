@@ -1,0 +1,10 @@
+[
+ {"tokoh": "bayu", "id": "jump", "at": [0, 2], "ulang": 1, "view": "sideR"},
+ {"tokoh": "bayu", "id": "point", "at": [4, 2], "ulang": 1, "view": "sideR"},
+ {"tokoh": "bayu", "id": "jump", "at": [5, 3], "ulang": 1, "view": "sideR"},
+ {"tokoh": "bayu", "id": "chew", "at": [7, 4], "sampai": [8, null, -4], "view": "front"},
+ {"tokoh": "pakrt", "id": "hammer", "at": [11, 3], "sampai": [12, null, -6], "view": "sideR"},
+ {"tokoh": "bayu", "id": "startle", "at": [20, 5], "ulang": 1, "view": "front"},
+ {"tokoh": "bmkg", "id": "cheer", "at": [22, 2], "ulang": 1, "view": "front"},
+ {"tokoh": "bayu", "id": "cheer", "at": [24, 3], "ulang": 1, "view": "front"}
+]
