@@ -78,6 +78,8 @@ export const KUNCI: KunciKamera[] = [
   [wf(19, 6) - 4, GELAS[0] + 0.05, 0.95, 2.4, GELAS[0], 0.8, GELAS[2], 30, 0],
     [ls(20) + 10, 10.5, 1.4, 3.9, 10.2, 1.05, 0.95, 42, -3],
   [ls(22) - 6, 10.4, 1.4, 3.6, 10.2, 1.05, 0.95, 42, 0],
+    // sapuan warung → BMKG melengkung naik & menjauh dari spanduk (z 1,7): v3 lewat 1,3 m di depannya, layar kuning penuh 10 frame
+    [ls(22) + 4, 4.2, 3.0, 7.4, 0.5, 1.5, 1.2, 46, 4],
     // di DEPAN barisan warga (z ≥ 3), bukan di sela-selanya: kepala warga tak menutup layar
     [ls(22) + 16, -2.6, 1.6, 2.3, -3.6, 1.2, 0.3, 46, 6],
   [ls(23) - 4, -2.8, 1.55, 2.1, -3.7, 1.2, 0.2, 46, 0],
@@ -107,6 +109,7 @@ export const halangan = (f: number): Halangan[] => [
   halanganRumah("rumah depan -8", [-8, 0, 15], Math.PI, 2),
   halanganRumah("rumah depan 1", [1, 0, 15], Math.PI, 1),
   halanganRumah("rumah depan 10", [10, 0, 15], Math.PI, 2),
+  { nama: "spanduk lompat serentak", bentuk: "kotak", min: [-2.8, 1.3, 1.55], max: [2.8, 2.7, 1.85] },
   { nama: "deret rumah jauh belakang", bentuk: "kotak", min: [-42, 0, -20.5], max: [42, 8, -13.5] },
   { nama: "deret rumah jauh depan", bentuk: "kotak", min: [-42, 0, 24.5], max: [42, 8, 31.5] },
   { nama: "kabin pesawat", bentuk: "silinderX", pusat: [PLX(f), PL_Y, PL_Z], r: PESAWAT_R, panjang: PESAWAT_L, ruang: true },
