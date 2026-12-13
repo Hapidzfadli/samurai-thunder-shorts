@@ -5,7 +5,7 @@
 /* ================================================================== */
 import TIMING from "./data/timing.json";
 import { buatLinimasa } from "../../engine/linimasa";
-import { splinePchip, halanganRumah, type KunciKamera, type Halangan, type V3 } from "../../camera/jalur";
+import { splinePchip, halanganRumah, halanganTokoh, type KunciKamera, type Halangan, type V3 } from "../../camera/jalur";
 import type { Cam } from "../../camera/types";
 
 export const L = buatLinimasa(TIMING);
@@ -50,8 +50,8 @@ export const KUNCI: KunciKamera[] = [
   [ls(10) - 4, 8.85, 1.29, 3.0, 8.85, 1.26, 1.55, 38, 0],
     [ls(10) + 14, -7, 1.4, 10.6, -4, 1.2, 4.6, 44, -8],
   [ls(11) - 10, 5, 1.5, 10.6, 8, 1.2, 4.6, 44, 0],
-    [ls(11) + 16, -5.8, 1.7, 6.8, -8.2, 1.9, 2.5, 44, 6],
-  [wf(11, 5), -6.2, 1.8, 6.4, -8.0, 2.2, 2.5, 44, 0],
+    [ls(11) + 16, -5.3, 1.75, 6.5, -8.2, 1.9, 2.5, 44, 6],
+  [wf(11, 5), -5.6, 1.8, 6.2, -8.0, 2.2, 2.5, 44, 0],
   [ls(12) - 4, -6.0, 1.7, 6.4, -7.7, 3.0, 2.5, 46, 0],
     [ls(12) + 16, -5.4, 1.5, 6.6, -20, 26, PL_Z, 52, -6],
   [di(12, 0.54), -2, 12, -6, -6, PL_Y, PL_Z, 50, -10],
@@ -78,8 +78,9 @@ export const KUNCI: KunciKamera[] = [
   [wf(19, 6) - 4, GELAS[0] + 0.05, 0.95, 2.4, GELAS[0], 0.8, GELAS[2], 30, 0],
     [ls(20) + 10, 10.5, 1.4, 3.9, 10.2, 1.05, 0.95, 42, -3],
   [ls(22) - 6, 10.4, 1.4, 3.6, 10.2, 1.05, 0.95, 42, 0],
-    [ls(22) + 16, -2.4, 1.6, 4.4, -3.6, 1.2, 0.3, 44, 6],
-  [ls(23) - 4, -2.6, 1.55, 4.0, -3.7, 1.2, 0.2, 44, 0],
+    // di DEPAN barisan warga (z ≥ 3), bukan di sela-selanya: kepala warga tak menutup layar
+    [ls(22) + 16, -2.6, 1.6, 2.3, -3.6, 1.2, 0.3, 46, 6],
+  [ls(23) - 4, -2.8, 1.55, 2.1, -3.7, 1.2, 0.2, 46, 0],
     [ls(23) + 14, -4.15, 1.25, 0.85, -4.35, 1.18, -0.47, 40, 0],
   [ls(24) - 6, -4.2, 1.22, 0.6, -4.35, 1.18, -0.47, 38, 0],
     [ls(24) + 16, -2.8, 2.2, 12.6, 0, 1.8, 3.5, 46, -7],
@@ -94,6 +95,10 @@ export const camAt = (f: number): Cam => {
   const [px, py, pz, lx, ly, lz, fov, roll] = splinePchip(KUNCI, f);
   return { pos: [px, py, pz], look: [lx, ly, lz], fov, roll };
 };
+
+/** Posisi kerumunan dekat & zona WIT [x, z] (dipakai index.tsx dan QA kamera). */
+export const NEAR: [number, number][] = [[-5.6, 4.6], [-3.7, 4.4], [-1.9, 4.7], [1.9, 4.5], [3.7, 4.7], [5.6, 4.4], [-4.7, 3.1], [-2.7, 3.0], [2.7, 3.1], [4.7, 3.0], [-7.6, 5.7], [-6.6, 5.9]];
+export const WIT: [number, number][] = [[21, 5.0], [22.6, 4.5], [24.1, 5.3], [25.6, 4.7]];
 
 /** Penghalang dunia untuk QA kamera (benda besar di dekat jalur kamera). */
 export const halangan = (f: number): Halangan[] => [
@@ -110,5 +115,7 @@ export const halangan = (f: number): Halangan[] => [
     { nama: `sayap ${s > 0 ? "kanan" : "kiri"}`, bentuk: "kotak", min: [PLX(f) + 0.5 - 4.1, PL_Y - 1.5, PL_Z + s * 7.5 - 6.4], max: [PLX(f) + 0.5 + 4.1, PL_Y - 0.5, PL_Z + s * 7.5 + 6.4] },
     { nama: `mesin ${s > 0 ? "kanan" : "kiri"}`, bentuk: "kotak", min: [PLX(f) + 1.0, PL_Y - 2.7, PL_Z + s * 5.2 - 0.85], max: [PLX(f) + 4.2, PL_Y - 1.0, PL_Z + s * 5.2 + 0.85] },
   ]),
+  // tokoh kerumunan (muncul mulai ls(1)-4): kamera tak boleh menembus/terlalu dekat
+  ...(f >= L.ls(1) - 4 ? [...NEAR, ...WIT].map(([x, z], i) => halanganTokoh(`warga ${i}`, [x, 0, z], 1.62)) : []),
   { nama: "sirip ekor", bentuk: "kotak", min: [PLX(f) - PESAWAT_L / 2 - 4.6, PL_Y + 1.0, PL_Z - 0.2], max: [PLX(f) - PESAWAT_L / 2 - 0.6, PL_Y + 5.3, PL_Z + 0.2] },
 ];

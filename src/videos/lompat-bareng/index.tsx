@@ -36,7 +36,7 @@ import {
 } from "./dunia";
 
 export const LB_FRAMES: number = TIMING.total;
-import { L, camAt, PLX, GELAS, SAINS, PL_Y, PL_Z } from "./kamera";
+import { L, camAt, NEAR, WIT, PLX, GELAS, SAINS, PL_Y, PL_Z } from "./kamera";
 export const LB_AUDIO = "audio/lompat_bareng_master.mp3";
 const FPS = 30;
 const AKSI_BY = aksiDariData(AKSI as AksiRow[], TIMING as unknown as TimingLike);
@@ -57,8 +57,6 @@ const TOA: Vec3 = [-7.7, 0, 2.5];
 const RT: Vec3 = [-8.35, 0, 2.75];
 const BMKG_POS: Vec3 = [-4.0, 0, 0.0];
 const PETUGAS: Vec3 = [-3.3, 0, 0.75];
-const NEAR: [number, number][] = [[-5.6, 4.6], [-3.7, 4.4], [-1.9, 4.7], [1.9, 4.5], [3.7, 4.7], [5.6, 4.4], [-4.7, 3.1], [-2.7, 3.0], [2.7, 3.1], [4.7, 3.0], [-7.6, 5.7], [-6.6, 5.9]];
-const WIT: [number, number][] = [[21, 5.0], [22.6, 4.5], [24.1, 5.3], [25.6, 4.7]];
 const FAR: [number, number][] = (() => {
   const o: [number, number][] = [];
   for (let x = -40; x <= 40; x += 1.35) for (const z of [2.0, 3.2, 4.4, 5.6, 6.8, 8.0]) {

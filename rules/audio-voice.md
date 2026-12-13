@@ -22,6 +22,7 @@ Narasi semua video baru dibuat dengan ElevenLabs lewat alur di bawah ini, dari a
 3. Cek kredit (`account_get_usage`), lalu `creative_generate_speech` (model `eleven_v4`, voice Hary, `generations_count: 1`). Poll `creative_get_flow_run_status`, lalu unduh `content_url` ke `public/audio/<slug>_elevenlabs.mp3`.
 4. `python3 scripts/audio/eleven_ke_voice.py scripts/naskah/<slug>.json public/audio/<slug>_elevenlabs.mp3 src/videos/<slug>/data public/audio/<slug>_voice.wav` (tanpa `--tempo`/`--jeda`). Whisper harus mencocokkan ≥ 85% kata naskah, dan jumlah kata Whisper ≈ jumlah kata naskah (bila jauh lebih banyak, cek apakah ada tag yang ikut terbaca).
 5. `python3 scripts/audio/build_<slug>.py` (musik, SFX, `loudnorm` dua lintasan ke −14 LUFS), lalu `bash scripts/naskah/aksi_events.sh src/videos/<slug>/data`.
+   Lalu amplop lip-sync: `python3 scripts/audio/amplop_rms.py public/audio/<slug>_voice.wav src/videos/<slug>/data/amplop.json` (viseme, `rules/character-action.md` §6b).
 6. Cek keyframe kamera/aksi yang memakai offset frame tetap (`ls(i) + N`) masih urut setelah pewaktuan baru. Lalu render (`render-colab.md`) dan ukur loudness pada MP4 final.
 
 ### 0a. Tag ekspresi per fungsi kalimat

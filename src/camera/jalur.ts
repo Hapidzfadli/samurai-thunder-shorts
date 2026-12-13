@@ -43,10 +43,23 @@ export function splinePchip(keys: KunciKamera[], f: number): number[] {
  *  - ruang (ruang:true): kamera BOLEH di dalam (kabin, kamar), tapi tidak boleh menembus
  *    dindingnya tanpa potongan, dan tidak boleh terlalu dekat dinding.
  *  - silinderX    : silinder dengan sumbu sejajar x (badan pesawat, pipa, gerbong bulat).
+ *  - tokoh        : silinder tegak (kartu tokoh RetroCard). Kamera tidak boleh menembus tokoh,
+ *    dan tidak boleh lebih dekat dari `minJarak` (bawaan 1,2 m) KECUALI `closeUp: true`
+ *    (close-up disengaja; batas turun ke 0,3 m). Isi `closeUp` per frame dari halangan(f).
  */
 export type Halangan =
   | { nama: string; bentuk: "kotak"; min: V3; max: V3; ruang?: boolean }
-  | { nama: string; bentuk: "silinderX"; pusat: V3; r: number; panjang: number; ruang?: boolean };
+  | { nama: string; bentuk: "silinderX"; pusat: V3; r: number; panjang: number; ruang?: boolean }
+  | { nama: string; bentuk: "tokoh"; kaki: V3; tinggi: number; r: number; minJarak?: number; closeUp?: boolean; ruang?: false };
+
+/** Batas dekat kamera ke tokoh: tanpa close-up / dengan close-up disengaja (meter). */
+export const TOKOH_MIN = 1.2, TOKOH_CLOSEUP = 0.3;
+
+/** Penghalang tokoh RetroCard: `kaki` = titik telapak di dunia, `tinggi` = tinggi kartu (m).
+ *  Anak ±1,1 m, dewasa ±1,7 m. `closeUp` true pada frame yang memang close-up wajah. */
+export function halanganTokoh(nama: string, kaki: V3, tinggi = 1.7, o: { closeUp?: boolean; minJarak?: number; r?: number } = {}): Halangan {
+  return { nama, bentuk: "tokoh", kaki, tinggi, r: o.r ?? tinggi * 0.2, minJarak: o.minJarak, closeUp: o.closeUp };
+}
 
 /** Kotak badan RumahMinimalis (kit kampung-modern): W 7, D 6, tinggi 3,6/6,4 + dak. */
 export function halanganRumah(nama: string, pos: V3, rotY: number, lantai: 1 | 2): Halangan {
@@ -62,6 +75,12 @@ export function jarakHalangan(h: Halangan, p: V3): number {
     const d = [0, 1, 2].map((k) => Math.max(h.min[k] - p[k], p[k] - h.max[k]));
     const luar = Math.hypot(...d.map((v) => Math.max(v, 0)));
     return luar > 0 ? luar : Math.max(...d);
+  }
+  if (h.bentuk === "tokoh") {
+    const dy = Math.max(h.kaki[1] - p[1], p[1] - (h.kaki[1] + h.tinggi));
+    const dr = Math.hypot(p[0] - h.kaki[0], p[2] - h.kaki[2]) - h.r;
+    const luar = Math.hypot(Math.max(dy, 0), Math.max(dr, 0));
+    return luar > 0 ? luar : Math.max(dy, dr);
   }
   const dx = Math.abs(p[0] - h.pusat[0]) - h.panjang / 2;
   const dr = Math.hypot(p[1] - h.pusat[1], p[2] - h.pusat[2]) - h.r;

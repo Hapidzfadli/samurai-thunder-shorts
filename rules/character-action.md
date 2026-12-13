@@ -5,13 +5,15 @@ Semua tokoh video baru **dibuat dengan sistem `src/characters/`**: `drawRetro` (
 gaya "Hacker Gagal". Ini **default tanpa pengecualian** kecuali pengguna meminta lain. Yang sudah tersedia dan wajib dipakai:
 
 - **4 tampak**: depan (`front`), samping kanan (`sideR`), samping kiri (`sideL`), belakang (`back`) (+ 3/4 bila ada).
-- **9 ekspresi**: `senang`, `nyengir`, `licik`, `datar`, `kaget`, `takut`, `meringis`, `marah`, `sedih`.
+- **13 ekspresi**: `senang`, `nyengir`, `licik`, `datar`, `kaget`, `takut`, `meringis`, `marah`, `sedih` + (13 Des 2026) `tertawa`, `bingung`, `bangga`, `lega`; wajah ikut **tag narasi** otomatis (§6a).
 - **Sisi cahaya**: bayangan cel satu sisi mengikuti arah matahari golden hour (selaraskan dengan cahaya dunia).
-- **Gerak hidup**: `faceAt` (mood, kedip, lirikan), `lipSync` (mulut ikut kata Whisper), `bodyAt` (sikap, gestur, jalan), `retroMotion` (`act()`, `idleAlive()`); detail & kode di §1–§2c.
+- **Gerak hidup**: `faceAt` (mood, kedip, lirikan), `visemeAt` (bentuk mulut per vokal + kenyaringan suara, §6b; `lipSync` lama = cadangan), `bodyAt` (sikap, gestur, jalan), `retroMotion` (`act()`, `idleAlive()`); detail & kode di §1–§2c.
 - **Aksi sinkron narasi**: tindakan yang disebut narasi dikerjakan tokoh dengan alat, kontak tepat di kata kerja (`aksiAt`, aksi kerja `gali cangkul timba tabur sapu aduk`); urutan kerja & API di §5.
 - **Ciri khas per tokoh**: lewat data `p` (rambut, `build`, pakaian `lapel/collar/tie/apron/…`, `hat`, `glasses`), bukan kode baru per tokoh.
 - Pasang: `<RetroCard p={{ ...TOKOH, ...body, ...face }} position height card={CARD_PBR} res={2} faceCam />`.
-- **Wajib lembar pemeran** (4 tampak × 9 ekspresi) untuk disetujui pengguna sebelum adegan dibangun.
+- **Warga figuran beragam**: `wargaAcak(seed)` (kulit sawo matang–kuning langsat, anak, lansia, hijab, peci; §6c). Tokoh **utama** tetap berkepala putih khas.
+- **Bentuk tangan**: `handL`/`handR` = `bulat`·`genggam`·`tunjuk`·`jempol`·`telapak` (§6d).
+- **Wajib lembar pemeran** (4 tampak × 13 ekspresi) untuk disetujui pengguna sebelum adegan dibangun.
 - Tetap **tidak memakai** kapsul 3D, tokoh 3D/2.5D berangka, maupun sprite gambar luar (Gemini).
 - Penyesuaian ke Gaya Utama: tokoh latar banyak & ikut bergerak, bayangan kontak, ikut DoF & grading, dunia tanpa outline sementara tokoh tetap berkontur.
 
@@ -205,3 +207,52 @@ Aksi lama di `ACTIONS` (palu, dorong, ambil, lempar, bawa, minum, panjat, …) j
 - **Lembar "kata kerja"**: still di frame `at` setiap aksi naskah → tokoh sedang melakukan aksinya, alat terlihat, utuh di bingkai.
 - Tidak ada kalimat tindakan yang hanya diucapkan; tidak ada tokoh di layar yang diam > 1 dtk (§3).
 - SFX `aksiEvents` terdengar di frame kontak (±1 frame); efek debu/cipratan muncul di titik alat.
+
+
+## 6. Upgrade Tokoh (STANDAR 13 Des 2026)
+Lembar QA semua fitur: komposisi `SheetUpgradeTokoh` (`src/characters/sheets/UpgradeTokohSheet.tsx`) →
+`npx remotion still SheetUpgradeTokoh out.png`.
+
+### 6a. Ekspresi baru + peta tag narasi (`ekspresiTag.ts`)
+- Ekspresi diskret baru: `tertawa` (mata > <, mulut D lebar, air mata tawa), `bingung` (alis tak simetris, satu mata menyipit, mulut berkelok),
+  `bangga` (kelopak setengah, senyum tertutup miring + lesung), `lega` (mata terpejam ∪, senyum lembut + hembusan napas).
+- Mood rig `faceAt` baru: `bingung`, `bangga`, `lega`, `sedih`, `takut`. Mood `tertawa` membuat kepala & badan **berguncang** ±7 Hz.
+- **Wajah ikut nada narator**: tag ElevenLabs di naskah (`rules/audio-voice.md` §0a) dipetakan otomatis:
+  `[laughs]`→tertawa, `[surprised]`→kaget, `[deadpan]`/`[serious]`→datar, `[sighs]`→lega, `[curious]`→bingung,
+  `[confident]`→bangga, `[playful]`/`[excited]`/`[warm]`→senang, `[mysterious]`→curiga, `[nervous]`→takut (tabel lengkap `TAG_KE_MOOD`).
+  ```ts
+  const moods = moodsDariTag(TIMING.lineStarts, NASKAH.map((b) => b[2]?.tag), { 7: "marah" }); // timpa baris bila adegan butuh reaksi lain
+  <RetroCard p={{ ...TOKOH, ...faceAt(f, { moods, fps: 30, vis }) }} … />
+  ```
+  Tokoh tanpa rig wajah / figuran: `expr: ekspresiDariTag(tag)`.
+
+### 6b. Lip-sync viseme + amplop suara (`faceLife.ts`)
+- `visemeAt(t, words, AMPLOP)` → `{ open, round }`: a = terbuka lebar, e = setengah melebar, i = sempit melebar,
+  o = bulat, u/w = monyong, **m/b/p = tertutup rapat**; konsonan lain mengikuti vokal tetangga (koartikulasi).
+  Gambar: `mouth.round` (+ bulat O/U, − melebar I/E).
+- **Amplop RMS** suara asli: `python3 scripts/audio/amplop_rms.py public/audio/<slug>_voice.wav src/videos/<slug>/data/amplop.json`
+  (±1 dtk, tanpa numpy). Bukaan mulut ikut kerasnya suara (teriak = lebar, bisik = kecil), bukan cuma jumlah huruf.
+- Pakai: `faceAt(f, { moods, fps: 30, vis: visemeAt(t, words, AMPLOP, f / 30) })` (`t` = detik relatif awal kalimat, sama seperti `lipSync`;
+  argumen ke-4 = detik di `voice.wav`, yang sejajar frame 0 video).
+  `vis` menggantikan `talk`. `lipSync()` lama tetap ada untuk video arsip.
+
+### 6c. Warga figuran beragam (`warga.ts` + param `drawRetro`)
+- `wargaAcak(seed, opsi?)` / `kerumunanWarga(n, seed0)` → `RetroParams` deterministik + `tinggi` (tinggi kartu) + `tinggiBadan`:
+  - **kulit** `skin`: palet `KULIT` sawo gelap → langsat terang (opsi `kulit: false` = kepala putih);
+  - **umur** `umur: "anak" | "dewasa" | "lansia"`: anak = kepala besar, badan & kaki pendek **di dalam kanvas** (jangan kecilkan `height` kartu lagi);
+    lansia = rambut uban, kepala turun/bungkuk (samping `pitch` 14°), sering `tongkat` & kacamata;
+  - **penutup kepala** `hat: "hijab" | "peci"` (+ caping/topi); hijab menutup rambut, membingkai wajah, juntai ke bahu (anak lebih pendek).
+- Tokoh **utama** tetap tanpa `skin` (kepala putih khas "Hacker Gagal"); keragaman untuk warga/latar hidup (`rules/dunia-rame-modern.md`).
+- `RetroCard height={w.tinggi}` (1,6–1,7 m untuk semua umur) dan `halanganTokoh(nama, pos, w.tinggiBadan)` di `kamera.ts`.
+
+### 6d. Bentuk tangan (`drawHand`)
+- `handL` / `handR`: `bulat` (bawaan), `genggam` (kepalan + buku jari), `tunjuk` (telunjuk searah lengan bawah), `jempol` (ibu jari tegak ke atas dunia),
+  `telapak` (terbuka, jari mengembang). Gaya tinta tebal, berlaku tampak depan & samping (sideL menukar kiri/kanan otomatis).
+- Pakai sesuai narasi: menunjuk papan = `tunjuk`, "mantap" = `jempol`, marah/siap = `genggam`, menjelaskan/menyapa/berhenti = `telapak`.
+
+### 6e. Tokoh sebagai penghalang kamera
+- Tiap tokoh di dekat jalur kamera didaftarkan di `halangan(f)`: `halanganTokoh(nama, kaki, tinggi, { closeUp })` (`src/camera/jalur.ts`).
+- `cek_kamera.sh` → **GALAT** bila kamera menembus tokoh atau < 1,2 m dari tokoh **yang tampak di bingkai** tanpa `closeUp: true`
+  (close-up disengaja: batas 0,3 m). Tokoh di belakang/luar bingkai diabaikan; lintasan cepat (> 0,5 m/frame) = peringatan (wipe sekilas).
+- Bug yang memicu: Lompat Bareng v2 — kepala warga raksasa menutupi layar di frame 425, 860, 1818–1822 dan sepanjang 1828–1884
+  (kamera diletakkan di sela barisan warga). Perbaikan: kamera di depan barisan, bukan di selanya.

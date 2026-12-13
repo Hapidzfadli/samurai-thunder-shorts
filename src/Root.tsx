@@ -41,6 +41,7 @@ import { DIMAS as DIMAS_2D, BU_IJAH as BU_IJAH_2D } from "./videos/dimas-genteng
 import { TremLodz, PratinjauTremLodz, TREM_LODZ_FRAMES, TREM_PICKS } from "./videos/trem-lodz";
 import { UjiBadanHidup, UJI_BADAN_FRAMES, UjiWajahHidup, UJI_FRAMES } from "./videos/marshall/uji";
 import { SheetWajahHidup, StripKedip } from "./characters/sheets/WajahHidupSheet";
+import { SheetUpgradeTokoh } from "./characters/sheets/UpgradeTokohSheet";
 import { RoySullivan, PratinjauRoy, PratinjauCepatRoy, PRATINJAU_STEP, ROY_PICKS, ROY_FRAMES } from "./videos/roy-sullivan";
 import { SheetGerakRetro } from "./characters/sheets/MotionSheetRetro";
 import { SheetAksiKerja } from "./characters/sheets/AksiSheet";
@@ -141,6 +142,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="SheetPemeranDokterBakteri" component={SheetPemeranDokterBakteri} durationInFrames={1} fps={30} width={2400} height={1200} />
 
       {/* ================================================================ VIDEO 4: KENAPA KERETA BAWA PASIR? (60 fps Hybrid PBR) */}
+      <Composition id="SheetUpgradeTokoh" component={SheetUpgradeTokoh} durationInFrames={1} fps={30} width={2400} height={1760} />
       <Composition id="SheetWajahHidup" component={SheetWajahHidup} durationInFrames={1} fps={60} width={1900} height={980} />
       <Composition id="StripKedip" component={StripKedip} durationInFrames={1} fps={60} width={1900} height={520} />
       <Composition id="SheetBadanHidup" component={SheetBadanHidup} durationInFrames={1} fps={60} width={1000} height={1000} />
@@ -234,7 +236,7 @@ export const RemotionRoot: React.FC = () => {
       {[0, 1, 2].map((i) => (
         <Composition key={i} id={`SheetAksiKotak${i + 1}`} component={SheetAksiKotak} defaultProps={{ part: i }} durationInFrames={1} fps={30} width={2400} height={1960} />
       ))}
-      <Composition id="SheetPropsKotak" component={SheetPropsKotak} durationInFrames={1} fps={30} width={2400} height={1560} />
+      <Composition id="SheetPropsKotak" component={SheetPropsKotak} durationInFrames={1} fps={30} width={2400} height={1760} />
       {[
         ["A", LatarKotakA],
         ["B", LatarKotakB],

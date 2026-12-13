@@ -18,7 +18,7 @@ export const CAST_TACOMA: [string, string, string, RetroParams][] = [
   ["Anak Ayunan", "figuran · kurus · taman", "Kaos merah, celana pendek biru, rambut pendek", ANAK_AYUNAN],
 ];
 
-const EXPR_LABELS: Record<RetroExpr, string> = {
+const EXPR_LABELS: Partial<Record<RetroExpr, string>> = {
   senang: "Senang", nyengir: "Nyengir", licik: "Licik", datar: "Datar", kaget: "Kaget",
   takut: "Takut", meringis: "Meringis", marah: "Marah", sedih: "Sedih",
 };

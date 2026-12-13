@@ -6,3 +6,5 @@ export * from "./bodyLife";
 export * from "./aksi";
 export * from "./alat2d";
 export * from "./props2d";
+export * from "./ekspresiTag";
+export * from "./warga";
