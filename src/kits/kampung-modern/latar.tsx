@@ -77,7 +77,7 @@ export const MobilKenney: React.FC<P & { jenis?: JenisMobil; stiker?: { teks: st
     c.textAlign = "center"; c.textBaseline = "middle"; c.font = `800 ${stiker.sub ? 104 : 140}px PoppinsXB, Arial Black, sans-serif`; c.fillText(stiker.teks, 512, stiker.sub ? 84 : 112, 980);
     if (stiker.sub) { c.fillStyle = "#5a5a5a"; c.font = "700 48px PoppinsXB, Arial Black, sans-serif"; c.fillText(stiker.sub, 512, 172, 980); }
     const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
-  }, [stiker]);
+  }, [JSON.stringify(stiker)]); // eslint-disable-line react-hooks/exhaustive-deps
   const L = { sedan: 2.55, van: 2.75, delivery: 3.25 }[jenis as "sedan"] ?? 2.7;
   return (
     <group position={position} rotation={[0, rotY, 0]}>

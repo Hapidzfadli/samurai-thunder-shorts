@@ -129,6 +129,10 @@ import { KampungModern, LatarJauh, Pejalan, MotorLewat, AyamKeliling, RumahMinim
 7. **QA pemandangan**
    - Di setiap shot yang memperlihatkan langit atau latar, harus terlihat **lapis bukit/hutan + gunung** di atas atap.
    - Tanah dekat kamera harus berisi rumpun rumput atau bunga. Tidak boleh ada bidang hijau rata yang lebih dari 25% frame.
+   - **Pohon minimal 4 m dari setiap posisi kamera** (pelajaran kentut v3: daun pisang 3 m dari kamera menjadi pita hitam di bawah frame, dan bayangannya menggelapkan seluruh halaman). Cek terhadap semua key `CAM`.
+8. **Performa dan memori (wajib)**
+   - Jangan memberi `useMemo` dependensi array/objek yang dibuat ulang setiap frame (`pusat = [0, 0]` default, `kosong`, `stiker`, titik `Kabel`). Pakai nilai primitif atau `JSON.stringify(...)`.
+   - Pelajaran: geometri tanah 220² dan ribuan instance rumput yang dibangun ulang setiap frame membuat Chrome kehabisan memori di frame ±788 saat render Colab.
 
 **Mencari aset BlenderKit trending**
 - Pencarian dan unduhan aset **gratis** berjalan tanpa API key: `python3 scripts/kit/blendkit_get.py cari "…"` lalu `unduh "Nama" nama-file` (simpan dengan `BK_OUT=public/models/kit/blendkit/alam`).

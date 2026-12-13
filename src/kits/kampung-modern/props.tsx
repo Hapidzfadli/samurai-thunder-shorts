@@ -195,7 +195,7 @@ export const Kabel: React.FC<{ pts: Vec3[]; sag?: number; tebal?: number; warna?
       out.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P), 24, tebal, 5, false));
     }
     return out;
-  }, [pts, sag, tebal, jalur]);
+  }, [JSON.stringify(pts), sag, tebal, jalur]); // eslint-disable-line react-hooks/exhaustive-deps
   return <group>{geos.map((g, i) => <mesh key={i} geometry={g}><meshStandardMaterial color={warna} roughness={0.8} /></mesh>)}</group>;
 };
 

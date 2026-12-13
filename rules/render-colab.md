@@ -34,6 +34,7 @@ npx remotion render src/index.ts <Komposisi> out/silent.mp4 \
   --gl=angle-egl --concurrency=$(nproc) --muted --crf=19 --x264-preset=fast
 ```
 - **Performa & Concurrency (T4)**: gunakan `--concurrency=$(nproc)` (2 pada T4 Standard 2 vCPU, 4 pada mesin 4+ vCPU; Remotion menolak angka lebih besar dari jumlah vCPU). Video `30 fps` berdurasi 60–100 dtk berisi `≤ 3.000` frame (±8–14 menit di T4, kira-kira separuh waktu render 60 fps).
+- **Batas concurrency untuk dunia berat (12 Des 2026)**: dunia dengan `Pemandangan` (tanah 600 m, ribuan rumput, gunung, pohon BlenderKit) + `CinePost` dirender dengan **`--concurrency=6`** di L4 (bukan `$(nproc)`). Dengan concurrency = jumlah CPU, GPU kehabisan memori di tengah render: ±24 frame kosong (warna latar), lalu semua frame sesudahnya gelap dengan pita hitam, sementara `remotion still` per frame tampak normal. **QA wajib setelah render:** cek kurva kecerahan rata-rata per frame (ffmpeg → numpy). Lonjakan ke ±200 (frame kosong) atau turun permanen di akhir = render GPU rusak, ulangi dengan concurrency lebih kecil.
 - **Ukuran file `< 100 MB` (GitHub)**: pada `30 fps`, gunakan `--crf=19` (atau `--crf=20..22` bila mendekati 100 MB) agar tetap tajam namun nyaman di bawah batas GitHub.
 - Setelah selesai, mux dengan audio master memakai `ffmpeg -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart`.
 

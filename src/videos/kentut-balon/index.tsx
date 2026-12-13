@@ -261,7 +261,7 @@ const Konfeti: React.FC<{ f: number; t0: number; at: Vec3 }> = ({ f, t0, at }) =
 
 /* ---------------------------------------------------------------- adegan 3D */
 type G = [number, "emph" | "shrug" | "cheer" | "wave" | "think" | "tunjuk" | "pegang", number];
-const Adegan: React.FC<{ f: number }> = ({ f }) => {
+const Adegan: React.FC<{ f: number; uji?: string }> = ({ f, uji = "" }) => {
   const env = useSkyEnv();
   const cam = camAt(f);
   const sky = useMemo(() => skyMat(4.0), []);
@@ -334,9 +334,9 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
       <Awan cx={cam.pos[0]} cz={cam.pos[2]} dark={0} f={f} />
 
       <Halaman wet={0} rumput={false} />
-      <Pemandangan f={f} datar={30} kosong={KOSONG}
-        pohon={[{ jenis: "kelapa", at: [13.5, 0, 6.5], rotY: 2.4 }, { jenis: "kelapa", at: [-13, 0, 8.5], rotY: 0.6 }, { jenis: "pisang", at: [-7.6, 0, -2.2] }, { jenis: "pisang", at: [7.4, 0, -2.6] }, { jenis: "pisang", at: [-3.0, 0, 10.6] },
-          { jenis: "stylized", at: [-17, 0, -11] }, { jenis: "stylized", at: [18, 0, -10] }, { jenis: "tropis", at: [15, 0, 12.5] }, { jenis: "palem", at: [-16, 0, 2] }]} />
+      {!uji.includes("noalam") && <Pemandangan f={f} datar={30} kosong={KOSONG} uji={uji}
+        pohon={[{ jenis: "kelapa", at: [13.5, 0, 6.5], rotY: 2.4 }, { jenis: "kelapa", at: [-13, 0, 8.5], rotY: 0.6 }, { jenis: "pisang", at: [-7.6, 0, -2.2] }, { jenis: "pisang", at: [7.4, 0, -2.6] }, { jenis: "pisang", at: [-11.5, 0, 9.8] },
+          { jenis: "stylized", at: [-17, 0, -11] }, { jenis: "stylized", at: [18, 0, -10] }, { jenis: "tropis", at: [15, 0, 12.5] }, { jenis: "palem", at: [-16, 0, 2] }]} />}
       <Teras />
       <Glb path={KIT + "kampung/rumah_dimas.glb"} position={[0, 0, -6.5]} />
       <Glb path={KIT + "kampung/rumah_a.glb"} position={[-11, 0, -4]} rotation={[0, Math.PI / 2, 0]} />
@@ -418,7 +418,7 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
           exposure: 1.1,
           env: 0.5,
           envMap: env,
-          ao: 1.5,
+          ao: uji.includes("noao") ? 0 : 1.5,
           aoRadius: 1.0,
           bloom: 0.2,
           dof: { focus: cam.look, range: 10, blur: 1.4 },
@@ -430,12 +430,12 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
-export const KentutBalon: React.FC<{ withAudio?: boolean }> = ({ withAudio = true }) => {
+export const KentutBalon: React.FC<{ withAudio?: boolean; uji?: string }> = ({ withAudio = true, uji = "" }) => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{ background: "#e9cfa6" }}>
       <ThreeCanvas width={1080} height={1920} shadows camera={{ fov: 40, near: 0.05, far: 900, position: [2, 3.4, 2.6] }} gl={{ antialias: false }}>
-        <Adegan f={f} />
+        <Adegan f={f} uji={uji} />
       </ThreeCanvas>
       <SubtitlePop subs={SUBS} />
       <Watermark corner="tl" opacity={0.6} />

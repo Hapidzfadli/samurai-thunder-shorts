@@ -72,7 +72,7 @@ export const TanahAlam: React.FC<{ pusat?: [number, number]; datar?: number; uku
     }
     g.setAttribute("color", new THREE.BufferAttribute(col, 3)); g.computeVertexNormals();
     return g;
-  }, [pusat, datar, ukuran, kabut]);
+  }, [pusat[0], pusat[1], datar, ukuran, kabut]); // eslint-disable-line react-hooks/exhaustive-deps
   return <mesh geometry={geo} position={[0, -0.005, 0]} receiveShadow><meshStandardMaterial map={detail} vertexColors roughness={0.95} fog={false} /></mesh>;
 };
 
@@ -111,7 +111,7 @@ export const RumputLiar: React.FC<{ f: number; pusat?: [number, number]; radius?
       out.push([x, tinggiTanah(x, z, pusat, datar), z, rnd(i + 999) * 6.28, 0.45 + rnd(i + 555) * 0.7]);
     }
     return out;
-  }, [pusat, radius, n, kosong, datar]);
+  }, [pusat[0], pusat[1], radius, n, JSON.stringify(kosong), datar]); // eslint-disable-line react-hooks/exhaustive-deps
   const rumput = useMemo(() => {
     if (!sc) return null;
     let m: THREE.Mesh | null = null; sc.traverse((o) => { if (!m && (o as THREE.Mesh).isMesh) m = o as THREE.Mesh; });
@@ -150,7 +150,7 @@ export const RumputLiar: React.FC<{ f: number; pusat?: [number, number]; radius?
       im.count = k;
     }
     return im;
-  }, [pusat, radius, bunga, kosong, datar, uni]);
+  }, [pusat[0], pusat[1], radius, bunga, JSON.stringify(kosong), datar, uni]); // eslint-disable-line react-hooks/exhaustive-deps
   return <>{rumput && <primitive object={rumput} />}<primitive object={bung} /></>;
 };
 const mergeSimple = (gs: THREE.BufferGeometry[]) => {
@@ -203,7 +203,7 @@ export const HutanBukit: React.FC<{ pusat?: [number, number]; n?: number; r0?: n
     }
     m.castShadow = false; m.receiveShadow = true;
     return m;
-  }, [pusat, n, r0, r1, datar, kabut]);
+  }, [pusat[0], pusat[1], n, r0, r1, datar, kabut]); // eslint-disable-line react-hooks/exhaustive-deps
   return <primitive object={im} />;
 };
 
@@ -262,12 +262,12 @@ export const Pegunungan: React.FC<{ kabut?: string; skala?: number; tinggi?: num
 /* ---------------------------------------------------------------- PAKET PEMANDANGAN */
 /** Satu baris untuk "dunia tidak polos": tanah alam + rumput + bunga + hutan bukit + pegunungan
  *  + pohon tropis BlenderKit di pinggir set. `pohon` = daftar posisi pohon tambahan. */
-export const Pemandangan: React.FC<{ f: number; pusat?: [number, number]; datar?: number; kosong?: Kotak[]; pohon?: { jenis: JenisPohon; at: Vec3; rotY?: number; scale?: number }[]; rumput?: number }> = ({ f, pusat = [0, 0], datar = 24, kosong = [], pohon = [], rumput = 3500 }) => (
+export const Pemandangan: React.FC<{ f: number; pusat?: [number, number]; datar?: number; kosong?: Kotak[]; pohon?: { jenis: JenisPohon; at: Vec3; rotY?: number; scale?: number }[]; rumput?: number; uji?: string }> = ({ f, pusat = [0, 0], datar = 24, kosong = [], pohon = [], rumput = 3500, uji = "" }) => (
   <group>
-    <TanahAlam pusat={pusat} datar={datar} />
-    <RumputLiar f={f} pusat={pusat} kosong={kosong} n={rumput} datar={datar} />
-    <HutanBukit pusat={pusat} datar={datar} />
-    <Pegunungan />
-    {pohon.map((p, i) => <Pohon key={i} jenis={p.jenis} position={[p.at[0], tinggiTanah(p.at[0], p.at[2], pusat, datar) + p.at[1], p.at[2]]} rotY={p.rotY ?? rnd(i) * 6} scale={p.scale} f={f} seed={i} />)}
+    {!uji.includes("notanah") && <TanahAlam pusat={pusat} datar={datar} />}
+    {!uji.includes("norumput") && <RumputLiar f={f} pusat={pusat} kosong={kosong} n={rumput} datar={datar} />}
+    {!uji.includes("nohutan") && <HutanBukit pusat={pusat} datar={datar} />}
+    {!uji.includes("nogunung") && <Pegunungan />}
+    {!uji.includes("nopohon") && pohon.map((p, i) => <Pohon key={i} jenis={p.jenis} position={[p.at[0], tinggiTanah(p.at[0], p.at[2], pusat, datar) + p.at[1], p.at[2]]} rotY={p.rotY ?? rnd(i) * 6} scale={p.scale} f={f} seed={i} />)}
   </group>
 );
