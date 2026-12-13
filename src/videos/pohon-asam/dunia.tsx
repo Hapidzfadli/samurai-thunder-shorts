@@ -362,7 +362,7 @@ export const Co2: React.FC<{ f: number; t0: number; t1: number; sebar: number }>
   return (
     <group>
       {Array.from({ length: 16 }, (_, i) => {
-        const a = rnd(i * 3) * 6.28, r = 5.5 + rnd(i * 5) * 3, u = ((f - t0) / 90 + rnd(i)) % 1;
+        const a = 0.1 + rnd(i * 3) * 1.4, r = 4.5 + rnd(i * 5) * 3.5, u = ((f - t0) / 90 + rnd(i)) % 1;
         const rr = r + sebar * u * 8, y = 5.5 + rnd(i * 7) * 4.5 + u * (1.5 + sebar * 4);
         return <sprite key={i} position={[Math.cos(a) * rr, y, Math.sin(a) * rr]} scale={0.9 + sebar * 0.4}><spriteMaterial map={tex} transparent opacity={k * (1 - sebar * u) * 0.95} depthWrite={false} /></sprite>;
       })}

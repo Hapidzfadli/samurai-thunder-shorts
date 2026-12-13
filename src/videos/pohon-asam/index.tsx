@@ -174,15 +174,15 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
 
       {/* dunia kampung modern + alam */}
       <Pemandangan f={f} kosong={[[-10, 8, -5, 6.5], [-3, 8, 6.5, 13], [-60, 60, JALAN_Z - 2.6, JALAN_Z + 2.6]]}
-        pohon={[{ jenis: "kelapa", at: [-15, 0, 1.5] }, { jenis: "pisang", at: [8.4, 0, -4.2] }, { jenis: "pisang", at: [-10.6, 0, 5.2] }, { jenis: "kelapa", at: [19, 0, 2], rotY: 2.5 }, { jenis: "stylized", at: [-22, 0, -11] }, { jenis: "tropis", at: [24, 0, -12] }, { jenis: "palem", at: [6.5, 0, -11] }]} />
+        pohon={[{ jenis: "kelapa", at: [-15, 0, 1.5] }, { jenis: "pisang", at: [8.4, 0, -4.2] }, { jenis: "kelapa", at: [19, 0, 2], rotY: 2.5 }, { jenis: "stylized", at: [-22, 0, -11] }, { jenis: "tropis", at: [24, 0, -12] }, { jenis: "palem", at: [6.5, 0, -11] }]} />
       <KampungModern f={f} jalanZ={JALAN_Z} kosong={[[-10, 7.2, -5, 6.6]]} />
       <SemakBergoyang f={f} position={[-3.6, 0, -1.2]} />
       <SemakBergoyang f={f} position={[6.8, 0, 4.4]} warna="#5a9a48" />
-      <KursiPlastik position={[POS[0] + 1.9, 0, POS[2] + 0.6]} rotY={-0.6} warna="#2f6db5" />
+      <KursiPlastik position={[POS[0] - 1.9, 0, POS[2] + 0.4]} rotY={0.6} warna="#2f6db5" />
 
       {/* pohon asam + papan aturan + pos ronda */}
       <PohonAsamRaksasa f={f} angin={angin} jatuh={jatuh} retak={retakAt(f)} />
-      <Papan position={PAPAN} rotY={0.25} w={1.9} h={1.2} legs={1.05} draw={gambarAturan} />
+      {f < ls(30) && <Papan position={PAPAN} rotY={0.25} w={1.9} h={1.2} legs={1.05} draw={gambarAturan} />}
       <PosRonda position={POS} f={f} malam={night} />
       {f >= ls(27) - 10 && f < ls(29) && <TagPenunggu f={f} mode={f < wf(28, 0) ? "penunggu" : "lapuk"} balik={0} />}
 
