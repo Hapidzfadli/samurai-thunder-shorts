@@ -60,12 +60,16 @@ Format: `1080×1920`, **`30 fps`**, Bahasa Indonesia, durasi **60–100 dtk** (t
 ## Alur Produksi Wajib
 1. **Riset & konsep**: verifikasi fakta, peta dunia satu kesatuan (lokasi bersambung), daftar shot fly-through per klausa, daftar gag diegetik, daftar benturan/efek fisik.
 1b. **Naskah + kolom aksi** (`standar-cerita.md` §9b): tiap kalimat tindakan diberi `{"tokoh","aksi","kata"}`; aksi yang belum ada di pustaka `ACTIONS` dibuat dulu dan dibuktikan di `SheetAksiKerja` (`character-action.md` §5) **sebelum** suara.
-2. **Persetujuan awal satu paket**: cerita, tokoh, dunia, shot, efek.
-3. **Bangun dunia & pratinjau**: aset Blender ber-bevel + bake cahaya untuk set statis → `.glb`; susun adegan 30 fps; lembar kontak `Pratinjau<X>` 18 frame + pengukuran gerak kamera; perbaiki sampai lolos 12 syarat.
-4. **Suara & audio** (Colab T4): `VOX_DEVICE=cuda VOX_FPS=30 python3 scripts/audio/voice_vox.py`, Whisper ≥ 0,95, mix musik terus + SFX padat, `-14 LUFS`.
-4b. **Jangkar aksi ke kata**: setelah pewaktuan kata jadi, pasang `aksiAt()` per tokoh (kontak alat = frame kata kerja, berulang sampai akhir kalimat) dan ambil SFX/efek dari `aksiEvents()` (`character-action.md` §5a–§5b).
-5. **Render final Colab T4**: `bash scripts/render/colab_setup_gpu.sh`, `--gl=angle-egl --concurrency=$(nproc) --crf=19`, QA dari MP4 final (`ffprobe`, `ebur128`, lembar kontak, optical flow).
-6. **Hentikan runtime & push**: `colab usage` = `0.00/jam`, commit, kirim link + rekomendasi judul.
+2. **Papan cerita (wajib setelah naskah)** — [`docs/template-papan-cerita.md`](../docs/template-papan-cerita.md) → `docs/papan-cerita/<slug>.md`:
+   - **Tabel Narasi ↔ Adegan**: satu baris per klausa — detik, kata narasi persis, yang tampil di layar, kamera, tokoh & gerakan, efek/properti/teks diegetik, SFX.
+   - **Daftar Gerakan Tokoh**: ringkasan semua gerakan dari tabel per tokoh. Gerakan tokoh default (`drawRetro`/`RetroCard`) dibuat sebagai aksi di `ACTIONS` (`retroMotion.ts`) dan dibuktikan di `SheetAksiKerja`; untuk tokoh arsip `tokoh2d` pakai `src/videos/uji-acuan/gerakan2d.tsx` + `<LembarGerakan>`.
+   - Daftar properti & efek yang perlu dibuat, plus **rencana dunia ramai & pemandangan** (`dunia-rame-modern.md`: properti kit `kampung-modern`, latar hidup, `<Pemandangan>`, minimal beberapa shot menghadap cakrawala).
+3. **Persetujuan awal satu paket**: papan cerita, lembar pemeran + lembar aksi/gerakan, dunia, shot, efek.
+4. **Bangun dunia & pratinjau**: aset Blender ber-bevel + bake cahaya untuk set statis → `.glb`; kit `kampung-modern` + `<Pemandangan>`; susun adegan 30 fps; lembar kontak `Pratinjau<X>` 18 frame + pengukuran gerak kamera; perbaiki sampai lolos 12 syarat.
+5. **Suara & audio** (Colab GPU): `VOX_DEVICE=cuda VOX_FPS=30 python3 scripts/audio/voice_vox.py`, Whisper ≥ 0,95, mix musik terus + SFX padat, `-14 LUFS`.
+5b. **Jangkar aksi ke kata**: setelah pewaktuan kata jadi, pasang `aksiAt()` per tokoh (kontak alat = frame kata kerja, berulang sampai akhir kalimat) dan ambil SFX/efek dari `aksiEvents()` (`character-action.md` §5a–§5b).
+6. **Render final Colab L4/T4**: `bash scripts/render/colab_render.sh <Komposisi> <keluar.mp4>` (GPU NVIDIA terverifikasi; dunia berat konkurensi ≤ 5–6), QA dari MP4 final (`ffprobe`, `ebur128`, lembar **1 frame/detik**, optical flow, kurva kecerahan per frame — `render-colab.md`).
+7. **Hentikan runtime & push**: `colab usage` = `0.00/jam`, commit, kirim link + rekomendasi judul.
 
 ## Aturan Retensi YouTube Shorts
 - **30 fps** untuk semua video baru: Remotion `fps={30}`, `FPS = 30` di skrip audio, `VOX_FPS=30`; oper fps eksplisit (`life(f, seed, 30)`, `faceAt(f, { fps: 30 })`, `bodyAt(f, { fps: 30 })`, `mouthFreq(30)`), karena bawaan pustaka masih 60 demi video lama.

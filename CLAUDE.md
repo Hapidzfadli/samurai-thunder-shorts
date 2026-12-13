@@ -19,7 +19,7 @@ Seluruh aturan produksi disusun modular di folder **`rules/`**:
 - [`rules/narasi-gimana-kalo.md`](./rules/narasi-gimana-kalo.md) — **Format A "Gimana kalo…"** (rincian komedi eskalasi; angka utama di `standar-cerita.md`): "HowCome" (hanya gaya; eksperimen pikiran berantai, orang kedua, kalimat 6–7 kata) + **voiceover halus** (`vo_halus.py`, emosi `halus`), tanpa meniru suara orang tertentu.
 - [`rules/dunia-rame-modern.md`](./rules/dunia-rame-modern.md) — **DUNIA RAMAI & MODERN (12 Des 2026)**: 3 lapis tiap frame, ≥ 8–10 benda di sekitar tokoh, latar hidup (warga lewat, motor matic, ayam, jemuran, spanduk), properti Indonesia masa kini ber-bevel (rumah minimalis, mobil Kenney, tiang + kabel, warung, galon, kursi plastik, AC), cakrawala terisi; **pemandangan alam wajib** (tanah bergelombang bertekstur rumput, rumput & bunga bergoyang, pohon kelapa/pisang/palem BlenderKit, bukit berhutan, pegunungan berkabut biru — `<Pemandangan>`); kit kode [`src/kits/kampung-modern/`](./src/kits/kampung-modern/) + lembar QA `QaKampungModern`.
 - [`rules/asset-blendkit.md`](./rules/asset-blendkit.md) — **Standar aset Blendkit (BlenderKit) trending**: mobil, bangunan, rel, alam, tekstur PBR & langit; pipeline `scripts/kit/blendkit_standar.py` + Blender (`standarkan_aset.py`), skala nyata, anggaran segitiga/tekstur, API key di luar repo.
-- [`rules/render-colab.md`](./rules/render-colab.md) — QA lembar kontak still & MP4 (`30 fps`), aktivasi GPU NVIDIA Colab T4 (`scripts/render/colab_setup_gpu.sh`), & optimasi render.
+- [`rules/render-colab.md`](./rules/render-colab.md) — **Standar render wajib `scripts/render/colab_render.sh`** (aktifkan driver NVIDIA bawaan Colab untuk Chromium + verifikasi GPU, batal bila jatuh ke CPU, konkurensi `min(vCPU,5)`, L4/T4), QA lembar kontak & optimasi render.
 
 ## Peta Cepat Kode
 
@@ -46,4 +46,4 @@ Seluruh aturan produksi disusun modular di folder **`rules/`**:
 6. **Efek fisik**: air/lumpur/debu/puing dengan antisipasi → lontar → pantul → diam, tepat di frame benturan bersama guncangan & SFX.
 7. **Subtitle & teks**: pop 1–3 kata di ±70% tinggi layar, aksen kuning memudar; minimal satu gag teks diegetik; watermark kecil kiri atas.
 8. **Audio**: musik terus + ducking ringan, SFX ±1/dtk, whoosh kamera, VoxCPM2 Whisper ≥ 0,95, `-14 LUFS`.
-9. **Durasi & QA**: 60–100 dtk (≤ 3.000 frame; target 60–95), checklist narasi `standar-cerita.md` §10, lembar kontak + optical flow, render Colab T4 (`colab_setup_gpu.sh`, `--gl=angle-egl`), MP4 `1080×1920` `30 fps` `< 100 MB`, `colab stop`.
+9. **Durasi & QA**: 60–100 dtk (≤ 3.000 frame; target 60–95), checklist narasi `standar-cerita.md` §10, lembar kontak (1 frame/detik) + optical flow + kurva kecerahan per frame, render Colab L4/T4 lewat `scripts/render/colab_render.sh` (GPU NVIDIA terverifikasi, `--gl=angle-egl`, konkurensi ≤ 5–6 untuk dunia berat), MP4 `1080×1920` `30 fps` `< 100 MB`, `colab stop`.
