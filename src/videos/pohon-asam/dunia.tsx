@@ -197,7 +197,7 @@ export const PosRonda: React.FC<{ position: Vec3; f: number; malam: number }> = 
       <Bev s={[2.95, 0.1, 0.12]} at={[0, 3.03, 0]} c="#7a3a20" r={0.02} />
       {/* papan nama + jadwal */}
       <mesh position={[0, 2.35, 0.82]}><planeGeometry args={[1.5, 0.44]} /><meshStandardMaterial map={papan} roughness={0.8} /></mesh>
-      <mesh position={[1.21, 1.45, 0.4]} rotation={[0, Math.PI / 2, 0]}><planeGeometry args={[0.5, 0.68]} /><meshStandardMaterial map={jadwal} roughness={0.8} /></mesh>
+      <mesh position={[1.21, 1.45, -0.4]} rotation={[0, Math.PI / 2, 0]}><planeGeometry args={[0.5, 0.68]} /><meshStandardMaterial map={jadwal} roughness={0.8} /></mesh>
       {/* kentongan */}
       <group position={[-1.15, 1.9, 0.82]} rotation={[0, 0, ayun]}>
         <mesh position={[0, -0.12, 0]}><cylinderGeometry args={[0.005, 0.005, 0.24, 4]} /><meshStandardMaterial color="#3a2a1a" /></mesh>
@@ -362,9 +362,9 @@ export const Co2: React.FC<{ f: number; t0: number; t1: number; sebar: number }>
   return (
     <group>
       {Array.from({ length: 16 }, (_, i) => {
-        const a = rnd(i * 3) * 6.28, r = 2 + rnd(i * 5) * 4, u = ((f - t0) / 90 + rnd(i)) % 1;
-        const rr = r + sebar * u * 8, y = 6.5 + rnd(i * 7) * 2.5 + u * (1.5 + sebar * 4);
-        return <sprite key={i} position={[Math.cos(a) * rr, y, Math.sin(a) * rr]} scale={0.55 + sebar * 0.3}><spriteMaterial map={tex} transparent opacity={k * (1 - sebar * u) * 0.95} depthWrite={false} /></sprite>;
+        const a = rnd(i * 3) * 6.28, r = 5.5 + rnd(i * 5) * 3, u = ((f - t0) / 90 + rnd(i)) % 1;
+        const rr = r + sebar * u * 8, y = 5.5 + rnd(i * 7) * 4.5 + u * (1.5 + sebar * 4);
+        return <sprite key={i} position={[Math.cos(a) * rr, y, Math.sin(a) * rr]} scale={0.9 + sebar * 0.4}><spriteMaterial map={tex} transparent opacity={k * (1 - sebar * u) * 0.95} depthWrite={false} /></sprite>;
       })}
     </group>
   );

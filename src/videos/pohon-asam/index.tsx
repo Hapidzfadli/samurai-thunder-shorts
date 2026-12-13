@@ -82,7 +82,7 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
 
   // Bagas
   const bg = bagasAt(f);
-  const bagasDuduk = (f >= ls(9) && f < ls(10)) || (f >= wf(10, 1) + 26 && f < ls(15) + 4) || f >= ls(30);
+  const bagasDuduk = (f >= ls(9) && f < ls(10)) || (f >= wf(10, 1) + 26 && f < JATUH - 2) || f >= ls(30);
   const bagasMood: [number, Mood][] = [[0, "senang"], [wf(3, 5), "tertawa"], [ls(4), "nyengir"], [ls(5), "curiga"], [ls(7), "bingung"], [ls(9), "marah"], [ls(10), "datar"], [wf(10, 7), "lega"], [ls(11), "senang"], [ls(12), "marah"], [ls(13), "takut"], [ls(15), "kaget"], [JATUH, "takut"], [ls(17) + 20, "lega"], [ls(25), "bangga"], [ls(27), "curiga"], [ls(28), "senang"], [ls(30), "datar"]];
   const bagasBase = f < ls(5) ? BAGAS : f < ls(9) ? { ...BAGAS, aksesori: BAGAS.aksesori?.filter((a) => (typeof a === "string" ? a : a.jenis) !== "ransel") } : BAGAS_MALAM;
   const tidur = f >= ls(30) || (f >= ls(11) + 40 && f < ls(12));
@@ -124,7 +124,7 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
   const tikarRonda = f >= ls(5) && f < ls(9);
 
   // kalong: bergantung di kanopi; terbang (hook, "kalong", angin malam)
-  const KALONG_GANTUNG: Vec3[] = [[1.2, 5.55, 0.8], [-0.8, 5.75, 1.4], [2.0, 5.95, -0.4], [0.4, 5.6, 1.9], [-1.6, 5.6, 0.2]];
+  const KALONG_GANTUNG: Vec3[] = [[2.2, 5.3, 2.4], [1.0, 5.45, 2.9], [-0.4, 5.6, 2.6], [2.8, 5.6, 1.2], [0.2, 5.5, 1.6]];
   const terbangHook = f < 50 ? { p: [lerp(-0.2, -4.6, f / 50), 1.5 + f * 0.025, lerp(4.4, 4.8, f / 50)] as Vec3, h: -Math.PI / 2 } : null;
   const tK = (f - wf(4, 3) + 8) / 45;
   const terbangKalong = tK > 0 && tK < 1 ? { p: [lerp(1.2, 8.5, tK), 5.4 + Math.sin(tK * Math.PI) * 1.2, lerp(0.8, 9, tK)] as Vec3, h: Math.atan2(7.3, 8.2) } : null;
@@ -160,7 +160,9 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
         shadow-normalBias={0.03}
       />
       {/* cahaya bulan menembus tajuk ke tikar (malam) */}
-      {night > 0.05 && <pointLight position={[4.2, 3.2, 4.2]} color="#9ab4ff" intensity={night * 7} distance={10} decay={2} />}
+      {night > 0.05 && <pointLight position={[4.2, 3.2, 4.2]} color="#9ab4ff" intensity={night * 9} distance={10} decay={2} />}
+      {night > 0.05 && <pointLight position={[2.2, 2.6, 2.6]} color="#b8c8ff" intensity={night * 12} distance={9} decay={2} />}
+      {night > 0.05 && <pointLight position={[0.5, 4.2, 6.0]} color="#8aa4f0" intensity={night * 18} distance={14} decay={2} />}
       <group position={[cam.pos[0], 0, cam.pos[2]]}>
         <mesh material={sky} scale={400}><sphereGeometry args={[1, 32, 16]} /></mesh>
         <LangitBiru strength={(1 - night) * (1 - magrib * 0.4)} />
@@ -171,7 +173,7 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
       {cam.pos[1] < 20 && <Awan cx={cam.pos[0]} cz={cam.pos[2]} dark={night * 0.85 + (f >= ls(23) && f < ls(24) ? 0.1 : 0)} f={f} />}
 
       {/* dunia kampung modern + alam */}
-      <Pemandangan f={f} kosong={[[-10, 8, -5, 6.5], [-60, 60, JALAN_Z - 2.6, JALAN_Z + 2.6]]}
+      <Pemandangan f={f} kosong={[[-10, 8, -5, 6.5], [-3, 8, 6.5, 13], [-60, 60, JALAN_Z - 2.6, JALAN_Z + 2.6]]}
         pohon={[{ jenis: "kelapa", at: [-15, 0, 1.5] }, { jenis: "pisang", at: [8.4, 0, -4.2] }, { jenis: "pisang", at: [-10.6, 0, 5.2] }, { jenis: "kelapa", at: [19, 0, 2], rotY: 2.5 }, { jenis: "stylized", at: [-22, 0, -11] }, { jenis: "tropis", at: [24, 0, -12] }, { jenis: "palem", at: [6.5, 0, -11] }]} />
       <KampungModern f={f} jalanZ={JALAN_Z} kosong={[[-10, 7.2, -5, 6.6]]} />
       <SemakBergoyang f={f} position={[-3.6, 0, -1.2]} />
@@ -209,7 +211,7 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
       {f >= wf(29, 8) && f < wf(29, 8) + 16 && <ComicVfx kind="shock" position={[3.0, 5.2, 2.0]} progress={(f - wf(29, 8)) / 16} size={0.6} label="krek" />}
 
       {/* kalong */}
-      {(f < ls(5) || (f >= ls(11) && f < ls(17))) && KALONG_GANTUNG.map((p, i) => <Kalong key={i} position={p} f={f} terbang={false} seed={i} skala={1.4} />)}
+      {(f < ls(5) || (f >= ls(11) && f < ls(17))) && KALONG_GANTUNG.map((p, i) => <Kalong key={i} position={p} f={f} terbang={false} seed={i} skala={2.0} />)}
       {terbangHook && <Kalong position={terbangHook.p} f={f} terbang heading={terbangHook.h} skala={1.6} />}
       {terbangKalong && <Kalong position={terbangKalong.p} f={f} terbang heading={terbangKalong.h} skala={1.8} />}
       {f >= ls(11) && f < ls(13) && [0, 1].map((i) => { const a = f * 0.04 + i * 3; return <Kalong key={`t${i}`} position={[Math.cos(a) * 7, 8 + Math.sin(f * 0.05 + i) * 0.8, Math.sin(a) * 7]} f={f} terbang heading={-a} skala={1.6} seed={i} />; })}
@@ -289,7 +291,7 @@ const Callout2D: React.FC<{ f: number }> = ({ f }) => {
       {f >= wf(20, 2) && f < ls(21) && <ScreenCallout worldPos={[0, 6.2, 0]} cam={c} label="SEDIKIT" sublabel="di udara terbuka cepat tersebar" progress={p(wf(20, 2))} offset={[0, -330]} color="#8ad8f0" />}
       {f >= wf(22, 1) && f < ls(23) && <ScreenCallout worldPos={DAHAN_JATUH_A} cam={c} label="DAHAN LAPUK" sublabel="busuk dari dalam, patah saat angin" progress={p(wf(22, 1))} offset={[0, -420]} />}
       {f >= wf(23, 6) && f < ls(24) && <ScreenCallout worldPos={[0.6, 8, 0.2]} cam={c} label="⚡ IMBAUAN BMKG" sublabel="jangan berteduh di bawah pohon saat petir" progress={p(wf(23, 6))} offset={[0, -260]} color="#ffd21a" />}
-      {f >= wf(24, 3) && f < wf(24, 5) + 6 && <ScreenCallout worldPos={[2.5, 0.35, 2.4]} cam={c} label="NYAMUK MALARIA" sublabel="Anopheles, aktif tengah malam" progress={p(wf(24, 3))} offset={[-80, -520]} color="#f07a6a" />}
+      {f >= wf(24, 3) && f < wf(24, 5) + 6 && <ScreenCallout worldPos={[2.5, 0.35, 2.4]} cam={c} label="NYAMUK MALARIA" sublabel="Anopheles, aktif tengah malam" progress={p(wf(24, 3))} offset={[-80, -320]} color="#f07a6a" />}
       {f >= wf(24, 6) && f < ls(25) && <ScreenCallout worldPos={[2.2, 0.03, 2.2]} cam={c} label="KELABANG" sublabel="berburu di tempat gelap & lembap" progress={p(wf(24, 6))} offset={[60, -420]} color="#f07a6a" />}
       {f >= ls(29) && f < ls(30) && <div style={{ position: "absolute", top: 210, left: 0, right: 0, textAlign: "center", fontFamily: "PoppinsXB, Arial Black, sans-serif", fontSize: 54, color: "#fff4dc", letterSpacing: 6, textShadow: "0 4px 0 #2a1c10, 0 0 24px rgba(0,0,0,0.6)", opacity: clamp01((f - ls(29)) / 10) }}>SORE ITU…</div>}
       {/* kilat putih layar saat petir */}
