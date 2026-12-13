@@ -33,6 +33,33 @@ bash scripts/render/colab_render.sh <Komposisi> /content/<keluar>.mp4 [--frames=
 - GPU: **L4 bila tersedia** (lebih cepat), **T4** sebagai cadangan; Real-ESRGAN & VoxCPM2 juga di GPU yang sama.
 - Hasil acuan: 1.326 frame (44 dtk, dunia kampung penuh + DoF + AO + motion blur) ≈ 8–10 menit di T4/L4.
 
+## 2b. Encode akhir + QA otomatis (STANDAR 13 Des 2026)
+Render, encode dan QA kini satu perintah. Urutan wajib untuk tiap video baru:
+
+```bash
+bash scripts/qa/cek_kamera.sh <slug>                                   # 1. lokal, detik-an: jalur kamera
+PRATINJAU=1 bash scripts/render/colab_render.sh <Komposisi> /content/<slug>_pratinjau.mp4   # 2. Colab ±2–3 mnt
+SLUG=<slug> AUDIO=public/audio/<slug>_master.mp3 FORMAT=komedi \
+  bash scripts/render/colab_render.sh <Komposisi> /content/<slug>-30fps.mp4 --props='{"withAudio":false}'  # 3. penuh
+```
+
+- **`SLUG`** → `cek_kamera.sh` dijalankan dulu; render dibatalkan bila kamera menembus benda (`camera.md` §6).
+- **`PRATINJAU=1`** → skala ¼, crf 28, bisu, konkurensi tetap `min(vCPU,5)`; lalu QA gambar saja. Menangkap kamera di dalam dinding/benda **sebelum** render penuh 10 menit.
+- **Render penuh** → `<keluar>_mentah.mp4` (crf 16) → `scripts/render/akhiri_video.sh`: x264 2-pass 7000k (maks 11000k) + AAC 192k (100 dtk ≈ 90 MB). **`AUDIO`** diisi → audio master digabung dengan `alimiter=limit=0.89:level=false`. **Jangan** `alimiter` tanpa `level=false`: bawaannya menaikkan volume ±1,5 dB (Lompat Bareng v1 jadi −12,9 LUFS, puncak +0,1).
+- **QA otomatis** `scripts/qa/qa_video.py` (juga bisa dijalankan manual pada MP4 apa pun):
+
+| Cek | Batas | Hasil bila gagal |
+|---|---|---|
+| resolusi / fps | 1080×1920 (`FORMAT=panjang`: 1920×1080), 30 fps | GAGAL |
+| ukuran | < 100 MB | GAGAL |
+| loudness / true peak | −14 ±0,5 LUFS, ≤ −1,0 dBTP | GAGAL |
+| layar polos netral (62% atas layar nyaris satu warna abu/krem/putih) | ≥ 12 frame GAGAL, 4–11 frame peringatan | kamera di dalam / terlalu dekat dinding |
+| kedip (lonjakan kecerahan yang berbalik ≤ 5 frame) | — | peringatan + gambar |
+| durasi vs `FORMAT` | komedi 60–65, panduan 85–95, misteri 95–100 dtk | peringatan |
+
+  Keluaran di `<keluar>_qa/`: `lembar.jpg` (1 frame/dtk, **nomor frame kuning** di tiap gambar), `curiga.jpg` (frame yang ditandai, sebelum/sesudah), `laporan.txt`. Baris terakhir log `RENDER_SELESAI` hanya bila `QA_LOLOS`.
+- Setelah QA otomatis lolos, **tetap lihat** `lembar.jpg` dan `curiga.jpg` (komposisi, tokoh terpotong, teks), lalu `colab stop`.
+
 ## 2a. Render GPU Google Colab (Wajib untuk Video MP4)
 - **Semua render video penuh (`.mp4`) dijalankan di Google Colab T4 GPU**, bukan CPU container (kecuali user meminta render lokal lewat `scripts/render/render_lokal.sh`).
 - **JANGAN pakai TPU (`V5E1`/`V6E1`)** — sangat lambat (±10 frame/menit) dan boros unit.
