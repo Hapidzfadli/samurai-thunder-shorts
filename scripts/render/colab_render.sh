@@ -52,6 +52,11 @@ nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader 2>
 
 # 3. Verifikasi Chromium benar-benar memakai GPU NVIDIA
 GPUINFO=$(timeout 180 npx remotion gpu --gl=angle-egl 2>&1 || true)
+if echo "$GPUINFO" | grep -q "chrome://gpu"; then
+  # chrome://gpu kadang ditolak (ERR_FAILED) -> tanya renderer WebGL langsung
+  GPUINFO=$(timeout 180 node scripts/render/cek_webgl.mjs angle-egl 2>&1 | grep WEBGL_RENDERER || true)
+  echo "-- cadangan cek WebGL: $GPUINFO"
+fi
 if echo "$GPUINFO" | grep -qi "nvidia"; then
   echo "-- OK: Chromium memakai GPU NVIDIA ($(echo "$GPUINFO" | grep -io 'nvidia[^,)]*' | head -1))"
 else
