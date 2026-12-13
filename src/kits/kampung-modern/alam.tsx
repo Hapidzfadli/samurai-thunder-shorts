@@ -42,10 +42,7 @@ const kanvas = (w: number, h: number, draw: (c: CanvasRenderingContext2D) => voi
 /* ---------------------------------------------------------------- TANAH ALAM */
 /** Tanah 600×600 m bergelombang. Warna makro (vertex color: rumput tua di cekungan, kuning-hijau di
  *  punggung, petak tanah) × tekstur sapuan helai rumput (ulang tiap 3 m). Ganti bidang rumput polos. */
-/** `tinggi` = fungsi tinggi tanah pengganti (mis. lembah + alur sungai); WAJIB konstanta modul (bukan fungsi inline) agar memo stabil. */
-export type FnTinggi = (x: number, z: number) => number;
-export const TanahAlam: React.FC<{ pusat?: [number, number]; datar?: number; ukuran?: number; kabut?: string; tinggi?: FnTinggi; warnaFn?: (x: number, z: number, h: number, c: THREE.Color) => void }> = ({ pusat = [0, 0], datar = 24, ukuran = 600, kabut = "#b8ccd4", tinggi, warnaFn }) => {
-  const detail = useMemo(() => kanvas(512, 512, (c) => {
+const teksturRumput = (ukuran: number) => kanvas(512, 512, (c) => {
     c.fillStyle = "#c9d79a"; c.fillRect(0, 0, 512, 512);
     // bercak lembut
     for (let i = 0; i < 90; i++) { c.fillStyle = ["rgba(150,180,90,0.35)", "rgba(210,225,150,0.35)", "rgba(120,160,80,0.3)"][i % 3]; c.beginPath(); c.arc(rnd(i) * 512, rnd(i + 5) * 512, 10 + rnd(i + 9) * 40, 0, 7); c.fill(); }
@@ -56,27 +53,57 @@ export const TanahAlam: React.FC<{ pusat?: [number, number]; datar?: number; uku
       c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); c.stroke();
     }
     c.globalAlpha = 1;
-  }, [ukuran / 3, ukuran / 3]), [ukuran]);
+  }, [ukuran / 3, ukuran / 3]);
+const W_TUA = new THREE.Color("#5f8a3c"), W_MUDA = new THREE.Color("#9fbf58"), W_KUNING = new THREE.Color("#c2c46a"), W_TANAH = new THREE.Color("#b39566");
+/** warna verteks tanah alam (bercak rumput tua/muda/kuning + tanah + kabut jarak) — dipakai TanahAlam & TanahPita */
+const warnaAlam = (x: number, z: number, h: number, pusat: [number, number], hz: THREE.Color, c: THREE.Color, warnaFn?: (x: number, z: number, h: number, c: THREE.Color) => void) => {
+  const n1 = fbm(x * 0.05, z * 0.05), n2 = fbm(x * 0.18 + 3, z * 0.18), n3 = fbm(x * 0.09 + 11, z * 0.09 + 4);
+  c.copy(W_TUA).lerp(W_MUDA, sstep(0.3, 0.7, n1)).lerp(W_KUNING, sstep(0.62, 0.8, n2) * 0.6);
+  c.lerp(W_TANAH, sstep(0.68, 0.78, n3) * 0.55 * (1 - sstep(60, 120, Math.hypot(x - pusat[0], z - pusat[1]))));
+  if (warnaFn) warnaFn(x, z, h, c);
+  c.lerp(hz, sstep(45, 260, Math.hypot(x - pusat[0], z - pusat[1])) * 0.6);
+};
+/** `tinggi` = fungsi tinggi tanah pengganti (mis. lembah + alur sungai); WAJIB konstanta modul (bukan fungsi inline) agar memo stabil. */
+export type FnTinggi = (x: number, z: number) => number;
+export const TanahAlam: React.FC<{ pusat?: [number, number]; datar?: number; ukuran?: number; kabut?: string; tinggi?: FnTinggi; warnaFn?: (x: number, z: number, h: number, c: THREE.Color) => void }> = ({ pusat = [0, 0], datar = 24, ukuran = 600, kabut = "#b8ccd4", tinggi, warnaFn }) => {
+  const detail = useMemo(() => teksturRumput(ukuran), [ukuran]);
   const geo = useMemo(() => {
     const seg = 220, g = new THREE.PlaneGeometry(ukuran, ukuran, seg, seg);
     g.rotateX(-Math.PI / 2);
     const pos = g.getAttribute("position") as THREE.BufferAttribute, col = new Float32Array(pos.count * 3);
-    const tua = new THREE.Color("#5f8a3c"), muda = new THREE.Color("#9fbf58"), kuning = new THREE.Color("#c2c46a"), tanah = new THREE.Color("#b39566"), hz = new THREE.Color(kabut), c = new THREE.Color();
+    const hz = new THREE.Color(kabut), c = new THREE.Color();
     for (let i = 0; i < pos.count; i++) {
       const x = pos.getX(i) + pusat[0], z = pos.getZ(i) + pusat[1];
       pos.setX(i, x); pos.setZ(i, z);
       const h = tinggi ? tinggi(x, z) : tinggiTanah(x, z, pusat, datar); pos.setY(i, h);
-      const n1 = fbm(x * 0.05, z * 0.05), n2 = fbm(x * 0.18 + 3, z * 0.18), n3 = fbm(x * 0.09 + 11, z * 0.09 + 4);
-      c.copy(tua).lerp(muda, sstep(0.3, 0.7, n1)).lerp(kuning, sstep(0.62, 0.8, n2) * 0.6);
-      c.lerp(tanah, sstep(0.68, 0.78, n3) * 0.55 * (1 - sstep(60, 120, Math.hypot(x - pusat[0], z - pusat[1]))));
-      if (warnaFn) warnaFn(x, z, h, c);
-      c.lerp(hz, sstep(45, 260, Math.hypot(x - pusat[0], z - pusat[1])) * 0.6);
+      warnaAlam(x, z, h, pusat, hz, c, warnaFn);
       col.set([c.r, c.g, c.b], i * 3);
     }
     g.setAttribute("color", new THREE.BufferAttribute(col, 3)); g.computeVertexNormals();
     return g;
   }, [pusat[0], pusat[1], datar, ukuran, kabut, tinggi, warnaFn]); // eslint-disable-line react-hooks/exhaustive-deps
   return <mesh geometry={geo} position={[0, -0.005, 0]} receiveShadow><meshStandardMaterial map={detail} vertexColors roughness={0.95} fog={false} /></mesh>;
+};
+
+/** Pita tanah RESOLUSI TINGGI di sepanjang alur (sungai/jalan) — grid kasar TanahAlam (±2,7 m) tak sanggup
+ *  menggambar tebing sungai 10 m & lubang kecil. `garis(z)` = x tengah; lebar ke tiap sisi; resolusi dx/dz (m).
+ *  Pasang TanahAlam dengan `tinggiMesh` yang diturunkan di dalam pita agar tak menembus. */
+export const TanahPita: React.FC<{ garis: (z: number) => number; z0: number; z1: number; lebar: number; dx?: number; dz?: number; pusat?: [number, number]; kabut?: string; tinggi: FnTinggi; warnaFn?: (x: number, z: number, h: number, c: THREE.Color) => void }> = ({ garis, z0, z1, lebar, dx = 0.3, dz = 0.5, pusat = [0, 0], kabut = "#b8ccd4", tinggi, warnaFn }) => {
+  const detail = useMemo(() => teksturRumput(600), []);
+  const geo = useMemo(() => {
+    const NX = Math.ceil((2 * lebar) / dx), NZ = Math.ceil((z1 - z0) / dz), g = new THREE.BufferGeometry();
+    const pos = new Float32Array((NX + 1) * (NZ + 1) * 3), col = new Float32Array(pos.length), uv = new Float32Array((NX + 1) * (NZ + 1) * 2), idx: number[] = [];
+    const hz = new THREE.Color(kabut), c = new THREE.Color();
+    for (let j = 0; j <= NZ; j++) for (let i = 0; i <= NX; i++) {
+      const z = z0 + ((z1 - z0) * j) / NZ, x = garis(z) - lebar + (2 * lebar * i) / NX, h = tinggi(x, z), k = j * (NX + 1) + i;
+      pos.set([x, h, z], k * 3); warnaAlam(x, z, h, pusat, hz, c, warnaFn); col.set([c.r, c.g, c.b], k * 3);
+      uv.set([(x - pusat[0] + 300) / 600, (300 - (z - pusat[1])) / 600], k * 2);
+      if (i < NX && j < NZ) { const a = k, b = k + 1, c2 = k + NX + 1, d = c2 + 1; idx.push(a, c2, b, b, c2, d); }
+    }
+    g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("color", new THREE.BufferAttribute(col, 3)); g.setAttribute("uv", new THREE.BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+    return g;
+  }, [garis, z0, z1, lebar, dx, dz, pusat[0], pusat[1], kabut, tinggi, warnaFn]); // eslint-disable-line react-hooks/exhaustive-deps
+  return <mesh geometry={geo} receiveShadow><meshStandardMaterial map={detail} vertexColors roughness={0.95} fog={false} /></mesh>;
 };
 
 /* ---------------------------------------------------------------- RUMPUT & BUNGA (instanced, bergoyang angin) */
@@ -269,11 +296,11 @@ export const Pegunungan: React.FC<{ kabut?: string; skala?: number; tinggi?: num
 /* ---------------------------------------------------------------- PAKET PEMANDANGAN */
 /** Satu baris untuk "dunia tidak polos": tanah alam + rumput + bunga + hutan bukit + pegunungan
  *  + pohon tropis BlenderKit di pinggir set. `pohon` = daftar posisi pohon tambahan. */
-export const Pemandangan: React.FC<{ f: number; pusat?: [number, number]; datar?: number; kosong?: Kotak[]; pohon?: { jenis: JenisPohon; at: Vec3; rotY?: number; scale?: number }[]; rumput?: number; uji?: string; tinggi?: FnTinggi; warnaFn?: (x: number, z: number, h: number, c: THREE.Color) => void; radiusRumput?: number }> = ({ f, pusat = [0, 0], datar = 24, kosong = [], pohon = [], rumput = 3500, uji = "", tinggi, warnaFn, radiusRumput = 38 }) => (
+export const Pemandangan: React.FC<{ f: number; pusat?: [number, number]; datar?: number; kosong?: Kotak[]; pohon?: { jenis: JenisPohon; at: Vec3; rotY?: number; scale?: number }[]; rumput?: number; uji?: string; tinggi?: FnTinggi; warnaFn?: (x: number, z: number, h: number, c: THREE.Color) => void; radiusRumput?: number; tinggiMesh?: FnTinggi; tinggiHutan?: FnTinggi }> = ({ f, pusat = [0, 0], datar = 24, kosong = [], pohon = [], rumput = 3500, uji = "", tinggi, warnaFn, radiusRumput = 38, tinggiMesh, tinggiHutan }) => (
   <group>
-    {!uji.includes("notanah") && <TanahAlam pusat={pusat} datar={datar} tinggi={tinggi} warnaFn={warnaFn} />}
+    {!uji.includes("notanah") && <TanahAlam pusat={pusat} datar={datar} tinggi={tinggiMesh ?? tinggi} warnaFn={warnaFn} />}
     {!uji.includes("norumput") && <RumputLiar f={f} pusat={pusat} kosong={kosong} n={rumput} datar={datar} tinggi={tinggi} radius={radiusRumput} />}
-    {!uji.includes("nohutan") && <HutanBukit pusat={pusat} datar={datar} tinggi={tinggi} />}
+    {!uji.includes("nohutan") && <HutanBukit pusat={pusat} datar={datar} tinggi={tinggiHutan ?? tinggi} />}
     {!uji.includes("nogunung") && <Pegunungan />}
     {!uji.includes("nopohon") && pohon.map((p, i) => <Pohon key={i} jenis={p.jenis} position={[p.at[0], (tinggi ? tinggi(p.at[0], p.at[2]) : tinggiTanah(p.at[0], p.at[2], pusat, datar)) + p.at[1], p.at[2]]} rotY={p.rotY ?? rnd(i) * 6} scale={p.scale} f={f} seed={i} />)}
   </group>

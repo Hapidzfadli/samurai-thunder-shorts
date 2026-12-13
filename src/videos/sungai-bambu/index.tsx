@@ -22,7 +22,7 @@ import { faceAt, type Mood } from "../../characters/faceLife";
 import { bodyAt, type Stance } from "../../characters/bodyLife";
 import { Glb, SUN_DIR, skyMat, useSkyEnv, smooth, clamp01, lerp, rnd, fontFamily } from "../uji-acuan/kit";
 import { LangitBiru, Awan, Papan } from "../pawang-hujan/dunia";
-import { Pemandangan, Pohon, RumahMinimalis, MotorMatic, Jemuran, Ember, KursiPlastik, Galon, PotTanaman, AyamKeliling, TiangBeton, Kabel, Warung, Spanduk } from "../../kits/kampung-modern";
+import { TanahPita, Pemandangan, Pohon, RumahMinimalis, MotorMatic, Jemuran, Ember, KursiPlastik, Galon, PotTanaman, AyamKeliling, TiangBeton, Kabel, Warung, Spanduk } from "../../kits/kampung-modern";
 import { AYAM_JAGO, AYAM_BABON } from "../dimas-genteng/cast";
 import { ADIK } from "../lele-sumur/cast";
 import type { Vec3 } from "../../engine/types";
@@ -31,7 +31,7 @@ import AKSI from "./data/aksi.json";
 import EVENTS from "./data/aksi_events.json";
 import TIMING from "./data/timing.json";
 import {
-  KIT, sungaiX, tinggiLembah, warnaLembah, AIR_NORMAL, JENGKAL, BAMBU, BUKIT, KENTONGAN, JEPIT, AirSungai, BatuSungai, BambuGaris, Kentongan,
+  KIT, sungaiX, tinggiLembah, tinggiKasar, tinggiHutan, PITA_LEBAR, warnaLembah, AIR_NORMAL, JENGKAL, BAMBU, BUKIT, KENTONGAN, JEPIT, AirSungai, BatuSungai, BambuGaris, Kentongan,
   IkanGelepar, Hanyutan, buatHanyutan, AwanGunung, Ponsel, Semburan, JejakLumpur, BendunganAlami, DAM_Z, type Bah,
 } from "./dunia";
 
@@ -73,7 +73,7 @@ const HANYUT = buatHanyutan(0, 0, 0, 1); // diganti di bawah (butuh frame kata)
 type Air = { level: number; keruh: number; arus: number; bah?: Bah; hulu?: { level: number }; dam?: { k: number; jebol: number } };
 const airAt = (f: number, L: number): Air => {
   const N = AIR_NORMAL, J = JENGKAL, LOW = -1.3;
-  const banjir = { level: LOW, keruh: 1, arus: 4.5, bah: { depan: 400, naik: 1.05 } };
+  const banjir = { level: LOW, keruh: 1, arus: 4.5, bah: { depan: 400, naik: 0.78 } };  // muka −0,52 ≈ sepinggang Dika di bambu
   if (L < 5) return banjir;
   if (L < 31) return { level: N, keruh: 0.05, arus: 0.35 };
   if (L === 31) return { level: N - J * ramp(f, wf(31, 3), wf(31, 5) + 30), keruh: 0.05, arus: 0.35 };
@@ -87,7 +87,7 @@ const airAt = (f: number, L: number): Air => {
   if (L < 55) {
     const hit = wf(54, 7);
     const depan = f < hit ? lerp(-150, BAMBU[2] - 0.2, Math.pow(ramp(f, ls(49), hit), 1.4)) : lerp(BAMBU[2] - 0.2, 90, clamp01((f - hit) / 75));
-    return { level: LOW + 0.12, keruh: 0.95, arus: 1.2 + 3.3 * clamp01((f - hit + 10) / 20), bah: { depan, naik: 0.95 } };
+    return { level: LOW + 0.12, keruh: 0.95, arus: 1.2 + 3.3 * clamp01((f - hit + 10) / 20), bah: { depan, naik: 0.68 } };
   }
   if (L === 55) return banjir;
   /* bab sains: bendungan alami di hulu */
@@ -99,7 +99,7 @@ const airAt = (f: number, L: number): Air => {
   if (L < 65) {
     const t0 = wf(63, 1), k = clamp01((f - t0) / 40);
     const depan = f < t0 ? DAM_Z : lerp(DAM_Z, 80, clamp01((f - t0) / (ls(65) - t0)));
-    return { level: LOW, keruh: f < t0 ? 0.1 : 0.95, arus: f < t0 ? 0.3 : 4.5, dam: { k: 1, jebol: f < t0 ? 0.15 : 0.15 + 0.85 * k }, hulu: { level: lerp(0.55, LOW + 0.9, k) }, bah: f < t0 ? undefined : { depan, naik: 1.0 } };
+    return { level: LOW, keruh: f < t0 ? 0.1 : 0.95, arus: f < t0 ? 0.3 : 4.5, dam: { k: 1, jebol: f < t0 ? 0.15 : 0.15 + 0.85 * k }, hulu: { level: lerp(0.55, LOW + 0.9, k) }, bah: f < t0 ? undefined : { depan, naik: 0.8 } };
   }
   if (L < 69) return banjir;
   if (L < 72) return { level: N, keruh: 0.05, arus: 0.35 };
@@ -115,6 +115,7 @@ type Orb = [Tgt, number, number, number, number, number];
 type Shot = { a: Orb; b?: Orb; cut?: boolean; goyang?: number };
 const tg = (o: Orb, f: number): Vec3 => (typeof o[0] === "function" ? o[0](f) : o[0]);
 const up = (p: Vec3, dy: number): Vec3 => [p[0], y0(p[0], p[2]) + dy, p[2]];
+const PUSAT_ALAM: [number, number] = [6, 0];
 const GUNUNG: Vec3 = [30, 60, -300];
 
 /* posisi tokoh yang bergerak (dipakai juga oleh kamera) */
@@ -124,95 +125,100 @@ const mbahPulang = (f: number): Vec3 => { const k = ramp(f, wf(32, 3), ls(33) + 
 const dikaLari = (f: number): Vec3 => { const k = ramp(f, wf(50, 1) - 4, wf(51, 1)); return [lerp(DASAR[0], JEPIT[0], k), 0, lerp(DASAR[2], JEPIT[2], k)]; };
 const dikaKePeluk = (f: number): Vec3 => { const k = ramp(f, wf(53, 3), wf(53, 5) + 6); return [lerp(JEPIT[0], PELUK[0], k), 0, lerp(JEPIT[2], PELUK[2], k)]; };
 
+const BT = (dy: number): Vec3 => [BAMBU[0], AIR_NORMAL + dy, BAMBU[2]];            // titik pada bambu bergaris
+const MBAH_KT: Vec3 = [KENTONGAN[0] + 0.62, KENTONGAN[1], KENTONGAN[2] + 0.05];     // Mbah di depan kentongan
+const MID_BANK: Vec3 = [BANK[0] - 0.65, 0, BANK[2] - 0.05];                          // antara penancap & bambu
+const depanBah = (f: number): Vec3 => { const z = lerp(DAM_Z + 10, 60, clamp01((f - ls(63)) / Math.max(1, ls(65) - ls(63)))); return [sungaiX(z), 0, z]; };
+/* Konvensi azimut: 0° = kamera di hilir (+z) menghadap hulu/gunung; 90° = di timur (kampung); 270° = di barat (di atas sungai). */
 const SHOTS: Shot[] = [
   /* 0–4 pembuka: banjir, Dika memeluk bambu */
-  { a: [up(PELUK, 0.2), 200, 6, 9.5, 34, -8], b: [up(PELUK, 0.3), 215, 4, 5.2, 32, -4], cut: true, goyang: 0.5 },
-  { a: [up(PELUK, 0.6), 250, 2, 2.4, 30, 3], b: [up(PELUK, 0.6), 262, 4, 2.0, 30, 0], goyang: 0.35 },
-  { a: [up(BAMBU, 0.5), 300, -6, 2.6, 30, 0], b: [up(BAMBU, 1.0), 310, -10, 2.2, 30, 0], goyang: 0.2 },
-  { a: [up(PELUK, 0.3), 160, 22, 22, 36, 0], b: [up(PELUK, 0.3), 150, 45, 60, 38, 0], goyang: 0.1 },
-  { a: [[BAMBU[0], 6, -40], 175, 8, 70, 38, 0], b: [[BAMBU[0], 10, -60], 180, 6, 95, 36, 0] },
+  { a: [up(PELUK, 1.35), 15, 12, 7, 34, -6], b: [up(PELUK, 1.35), 25, 8, 4.6, 32, -2], cut: true, goyang: 0.5 },
+  { a: [up(PELUK, 1.45), 300, 6, 2.6, 30, 3], b: [up(PELUK, 1.45), 290, 5, 2.2, 30, 0], goyang: 0.35 },
+  { a: [[BAMBU[0], -0.2, BAMBU[2]], 35, 8, 2.8, 30, 0], b: [[BAMBU[0], 0.3, BAMBU[2]], 28, 5, 2.5, 30, 0], goyang: 0.2 },
+  { a: [up(PELUK, 1.1), 20, 25, 25, 36, 0], b: [up(PELUK, 1.1), 10, 40, 60, 38, 0], goyang: 0.1 },
+  { a: [[sungaiX(-60), 5, -60], 5, 10, 90, 38, 0], b: [[sungaiX(-120), 20, -120], 5, 6, 150, 34, 0] },
   /* 5–14 bab 1: kampung, sungai, aturan, Mbah */
-  { a: [[sungaiX(0), 3, -10], 170, 18, 70, 38, 0], b: [[sungaiX(0), 3, -12], 160, 12, 46, 38, 3], cut: true },
-  { a: [up([sungaiX(6), 0, 6], -0.3), 140, 14, 9, 34, -4], b: [up([sungaiX(2), 0, 2], -0.3), 120, 10, 7, 34, 0] },
-  { a: [up([sungaiX(11) + 3, 0, 11], 0.7), 200, 8, 6.5, 34, 0], b: [up([sungaiX(11) + 3, 0, 11], 0.7), 230, 10, 5.5, 34, 4] },
-  { a: [up([sungaiX(2), 0, 2], 0), 180, 4, 12, 36, 0], b: [up([sungaiX(-4), 0, -4], 0), 175, 3, 16, 34, 0] },
-  { a: [GUNUNG, 180, -2, 330, 22, 0], b: [GUNUNG, 178, -1, 300, 20, 0] },
-  { a: [[14, 4, 6], 120, 10, 28, 40, 0], b: [[14, 6, 6], 100, 25, 36, 40, -3] },
-  { a: [up(PAPAN_LARANG, 1.0), 120, 6, 6, 34, 0], b: [up(PAPAN_LARANG, 1.0), 140, 8, 7.5, 34, 0] },
-  { a: [HILL(-1, 1), 250, 12, 22, 36, 0], b: [HILL(-2, 1), 245, 8, 9, 34, 0] },
-  { a: [HILL(-2.5, 1.6), 230, 6, 6, 34, 0], b: [HILL(-2.5, 1.6), 215, 4, 4.6, 32, 3] },
-  { a: [[KENTONGAN[0], KENTONGAN[1] + 1.5, KENTONGAN[2]], 200, 2, 2.6, 30, 0], b: [[KENTONGAN[0], KENTONGAN[1] + 1.5, KENTONGAN[2]], 230, 4, 2.2, 28, 0] },
+  { a: [[8, 2, -10], 20, 16, 60, 38, 0], b: [[8, 2, -10], 15, 12, 45, 38, 2], cut: true },
+  { a: [[sungaiX(-2), -0.3, -2], 350, 8, 8, 34, -3], b: [[sungaiX(-2), -0.3, -2], 10, 6, 5.5, 34, 0] },
+  { a: [[sungaiX(11), -0.6, 11], 330, 10, 9, 34, 0], b: [[sungaiX(11) + 1, -0.6, 11], 0, 10, 7, 34, 3] },
+  { a: [[sungaiX(-30), 2, -30], 0, 6, 30, 34, 0], b: [[sungaiX(-30), 2, -30], 0, 5, 20, 32, 0] },
+  { a: [[sungaiX(-40), 6, -40], 0, 3, 40, 42, 0], b: [[sungaiX(-40), 9, -40], 0, 3, 34, 40, 0] },
+  { a: [[14, 2, 10], 250, 20, 30, 40, 0], b: [[14, 2, 10], 255, 28, 34, 40, -3] },
+  { a: [[8.5, 0.9, 10], 0, 8, 7, 34, 0], b: [[8.8, 0.9, 10.3], 10, 8, 6, 34, 0] },
+  { a: [[HILL(-3.4, 2.6)[0], BUKIT[1] + 1.0, HILL(-3.4, 2.6)[2]], 260, 10, 18, 36, 0], b: [[HILL(-3.4, 2.6)[0], BUKIT[1] + 1.0, HILL(-3.4, 2.6)[2]], 255, 6, 6, 34, 0] },
+  { a: [[HILL(-3.4, 2.6)[0], BUKIT[1] + 1.2, HILL(-3.4, 2.6)[2]], 240, 4, 3.2, 30, 0], b: [[BUKIT[0], BUKIT[1] + 2, BUKIT[2]], 250, 14, 18, 36, 0] },
+  { a: [[KENTONGAN[0] + 0.6, KENTONGAN[1] + 1.3, KENTONGAN[2] + 0.2], 168, 5, 4.0, 32, 0], b: [[KENTONGAN[0] + 0.6, KENTONGAN[1] + 1.3, KENTONGAN[2] + 0.2], 160, 5, 3.6, 32, 0] },
   /* 15–21 bab 2: Dika datang */
-  { a: [(f) => up(dikaJalan(f), 1.2), 170, 6, 5.5, 34, 0], b: [(f) => up(dikaJalan(f), 1.2), 160, 6, 4.5, 34, 0], cut: true },
-  { a: [(f) => up(dikaJalan(f), 1.35), 150, 3, 3.0, 30, 0], b: [(f) => up(dikaJalan(f), 1.35), 140, 3, 2.7, 30, 0] },
-  { a: [up([RUMAH_LARAS[0] - 2, 0, RUMAH_LARAS[2] + 1.5], 1.2), 240, 8, 7, 36, 0], b: [up([RUMAH_LARAS[0] - 2, 0, RUMAH_LARAS[2] + 1.5], 1.2), 255, 8, 6, 36, 0] },
+  { a: [(f) => up(dikaJalan(f), 1.2), 180, 5, 6, 34, 0], b: [(f) => up(dikaJalan(f), 1.2), 175, 5, 4.5, 34, 0], cut: true },
+  { a: [(f) => up(dikaJalan(f), 1.35), 190, 4, 4.4, 32, 0], b: [(f) => up(dikaJalan(f), 1.35), 185, 4, 4.0, 32, 0] },
+  { a: [up([RUMAH_LARAS[0] - 1.9, 0, RUMAH_LARAS[2] + 1.6], 1.1), 280, 6, 6, 36, 0], b: [up([RUMAH_LARAS[0] - 1.9, 0, RUMAH_LARAS[2] + 1.6], 1.1), 290, 6, 5, 36, 0] },
   { a: [up(PAPAN_LARANG, 1.1), 110, 6, 6.5, 34, 0], b: [up(PAPAN_LARANG, 1.1), 95, 6, 5.8, 34, 0] },
-  { a: [up([PAPAN_LARANG[0] + 1.1, 0, PAPAN_LARANG[2] + 0.4], 1.3), 120, 4, 3.0, 30, 0], b: [up([PAPAN_LARANG[0] + 1.1, 0, PAPAN_LARANG[2] + 0.4], 1.3), 112, 4, 2.6, 30, 0] },
+  { a: [up([PAPAN_LARANG[0] + 1.1, 0, PAPAN_LARANG[2] + 0.4], 1.3), 125, 5, 4.2, 32, 0], b: [up([PAPAN_LARANG[0] + 1.6, 0, PAPAN_LARANG[2] + 0.7], 1.3), 118, 5, 3.8, 32, 0] },
   { a: [up([PAPAN_LARANG[0] + 1.1, 0, PAPAN_LARANG[2] + 0.4], 1.3), 105, 4, 2.4, 30, 4], b: [up([PAPAN_LARANG[0] + 1.1, 0, PAPAN_LARANG[2] + 0.4], 1.3), 100, 4, 2.3, 30, 0] },
   { a: [up([PAPAN_LARANG[0] + 2.0, 0, PAPAN_LARANG[2] + 0.9], 1.25), 150, 4, 3.2, 30, 0], b: [up([PAPAN_LARANG[0] + 2.0, 0, PAPAN_LARANG[2] + 0.9], 1.25), 160, 4, 2.8, 30, 0] },
   /* 22–35 bab 3: ritual pertama */
-  { a: [[sungaiX(0), 4, 0], 175, 6, 40, 34, 0], b: [GUNUNG, 178, 0, 320, 22, 0], cut: true },
-  { a: [[14, 6, 4], 160, 8, 26, 40, 0], b: [[14, 9, 4], 150, 24, 30, 40, 4] },
-  { a: [(f) => up(mbahTurun(f), 1.0), 140, 6, 5.5, 34, 0], b: [(f) => up(mbahTurun(f), 1.0), 120, 6, 4.8, 34, 0] },
-  { a: [up([BANK[0] - 0.6, 0, BANK[2]], 0.6), 190, 6, 4.2, 32, 0], b: [up([BANK[0] - 0.6, 0, BANK[2]], 0.6), 170, 6, 3.6, 32, 0] },
-  { a: [[BAMBU[0], AIR_NORMAL + 0.1, BAMBU[2]], 200, 4, 1.6, 28, 0], b: [[BAMBU[0], AIR_NORMAL - 0.05, BAMBU[2]], 210, 2, 1.3, 26, 0] },
-  { a: [[BAMBU[0], AIR_NORMAL, BAMBU[2]], 215, 1, 1.1, 26, 0], b: [[BAMBU[0], AIR_NORMAL, BAMBU[2]], 225, 1, 1.0, 26, 0] },
-  { a: [up(BATU_DUDUK, 0.8), 160, 8, 6, 34, 0], b: [up(BATU_DUDUK, 0.8), 170, 6, 5, 34, 0] },
-  { a: [up(TRIPOD_TEPI, 0.6), 250, 4, 1.4, 30, 0], b: [up(TRIPOD_TEPI, 0.62), 255, 4, 1.0, 28, 0] },
-  { a: [[BAMBU[0], AIR_NORMAL, BAMBU[2]], 220, 2, 1.5, 26, 0], b: [[BAMBU[0], AIR_NORMAL, BAMBU[2]], 222, 2, 1.45, 26, 0] },
-  { a: [[BAMBU[0], AIR_NORMAL - 0.1, BAMBU[2]], 222, 2, 1.45, 26, 0], b: [[BAMBU[0], AIR_NORMAL - 0.15, BAMBU[2]], 222, 1, 1.3, 26, 0] },
-  { a: [(f) => up(mbahPulang(f), 1.0), 180, 8, 7, 34, 0], b: [(f) => up(mbahPulang(f), 1.0), 200, 10, 9, 34, 0] },
-  { a: [up(DIKA_TEPI, 1.3), 120, 4, 3.0, 30, 0], b: [up(DIKA_TEPI, 1.3), 110, 4, 2.6, 30, 0] },
-  { a: [[BAMBU[0], AIR_NORMAL, BAMBU[2]], 190, 10, 6, 34, 0], b: [[BAMBU[0], AIR_NORMAL, BAMBU[2]], 200, 8, 4, 32, 0], cut: true },
-  { a: [up(DIKA_TEPI, 1.3), 130, 4, 3.2, 30, -3], b: [up(DIKA_TEPI, 1.3), 140, 4, 2.6, 30, 0] },
+  { a: [[sungaiX(-40), 6, -40], 0, 3, 40, 42, 0], b: [[sungaiX(-40), 9, -40], 0, 3, 34, 40, 0], cut: true },
+  { a: [[14, 3, 8], 250, 12, 26, 40, 0], b: [[14, 3, 8], 255, 30, 30, 40, 3] },
+  { a: [(f) => up(mbahTurun(f), 1.0), 10, 6, 6, 34, 0], b: [(f) => up(mbahTurun(f), 1.0), 25, 6, 5, 34, 0] },
+  { a: [up(MID_BANK, 0.8), 70, 14, 6, 34, 0], b: [up(MID_BANK, 0.8), 62, 12, 5.2, 34, 0] },
+  { a: [BT(0.15), 275, 3, 1.6, 28, 0], b: [BT(0.0), 278, 2, 1.3, 26, 0] },
+  { a: [BT(0.0), 280, 1, 1.0, 26, 0], b: [BT(0.0), 290, 1, 0.9, 26, 0] },
+  { a: [up(BATU_DUDUK, 0.8), 300, 8, 6, 34, 0], b: [up(BATU_DUDUK, 0.8), 310, 6, 5, 34, 0] },
+  { a: [up(TRIPOD_TEPI, 0.88), 238, 5, 1.0, 26, 0], b: [up(TRIPOD_TEPI, 0.88), 234, 4, 0.85, 24, 0] },
+  { a: [BT(0.0), 280, 2, 1.45, 26, 0], b: [BT(0.0), 282, 2, 1.4, 26, 0] },
+  { a: [BT(-0.05), 282, 2, 1.4, 26, 0], b: [BT(-0.15), 284, 2, 1.3, 26, 0] },
+  { a: [(f) => up(mbahPulang(f), 1.0), 15, 8, 7, 34, 0], b: [(f) => up(mbahPulang(f), 1.0), 30, 12, 10, 34, 0] },
+  { a: [up(DIKA_TEPI, 1.3), 300, 4, 3.0, 30, 0], b: [up(DIKA_TEPI, 1.3), 305, 4, 2.6, 30, 0] },
+  { a: [BT(-0.1), 280, 10, 3.0, 32, 0], b: [BT(-0.1), 285, 8, 2.5, 30, 0], cut: true },
+  { a: [up(DIKA_TEPI, 1.3), 300, 4, 3.0, 30, -3], b: [up(DIKA_TEPI, 1.3), 310, 4, 2.6, 30, 0] },
   /* 36–45 bab 4: dua hari kemudian */
-  { a: [GUNUNG, 180, -1, 310, 20, 0], b: [[sungaiX(0), 4, 0], 175, 6, 46, 34, 0], cut: true },
-  { a: [up(BAMBU, 0.4), 140, 10, 8, 34, 0], b: [HILL(-6, 3), 235, 14, 30, 38, 0] },
-  { a: [[BAMBU[0], AIR_NORMAL - 0.2, BAMBU[2]], 215, 2, 1.7, 26, 0], b: [[BAMBU[0], AIR_NORMAL - 0.55, BAMBU[2]], 220, 6, 1.9, 26, 0] },
+  { a: [[sungaiX(-40), 9, -40], 0, 3, 34, 40, 0], b: [[sungaiX(-20), 0, -20], 5, 10, 40, 34, 0], cut: true },
+  { a: [up(MID_BANK, 0.8), 70, 14, 6, 34, 0], b: [[HILL(-6, 3)[0], BUKIT[1] + 1, HILL(-6, 3)[2]], 250, 14, 30, 38, 0] },
+  { a: [(f) => BT(airAt(f, 38).level - AIR_NORMAL + 0.15), 280, 3, 1.7, 26, 0], b: [(f) => BT(airAt(f, 38).level - AIR_NORMAL + 0.15), 284, 3, 1.6, 26, 0] },
   { a: [[sungaiX(3), -1.2, 3], 170, 20, 12, 36, 0], b: [[sungaiX(3), -1.2, 3], 150, 26, 16, 38, 0] },
-  { a: [[KENTONGAN[0], KENTONGAN[1] + 1.4, KENTONGAN[2]], 220, 4, 3.4, 30, 0], b: [[KENTONGAN[0], KENTONGAN[1] + 1.4, KENTONGAN[2]], 240, 4, 3.0, 30, 0], goyang: 0.08 },
-  { a: [up(DIKA_TEPI, 1.4), 230, 6, 3.4, 30, 0], b: [up(DIKA_TEPI, 1.4), 245, 6, 3.0, 30, 0] },
-  { a: [[DASAR[0], -1.3, DASAR[2]], 160, 30, 3.4, 30, 0], b: [[DASAR[0], -1.3, DASAR[2]], 140, 24, 2.6, 30, 0] },
-  { a: [up(DASAR, 0.9), 130, 8, 3.6, 32, 0], b: [up(DASAR, 0.9), 115, 8, 3.2, 32, 0] },
-  { a: [HILL(-3, 2), 250, 6, 7, 34, 0], b: [up(DASAR, 1.0), 120, 10, 4.5, 32, 0] },
-  { a: [[KENTONGAN[0], KENTONGAN[1] + 1.4, KENTONGAN[2]], 230, 6, 5.5, 32, 0], b: [up(DASAR, 0.9), 150, 6, 4.0, 32, 0], goyang: 0.05 },
+  { a: [[MBAH_KT[0] - 0.3, BUKIT[1] + 1.3, MBAH_KT[2]], 168, 4, 3.8, 30, 0], b: [[MBAH_KT[0] - 0.3, BUKIT[1] + 1.3, MBAH_KT[2]], 158, 4, 3.3, 30, 0], goyang: 0.06 },
+  { a: [up(DIKA_TEPI, 1.3), 70, 8, 2.8, 30, 0], b: [[sungaiX(3) + 1, -1.2, 3], 80, 14, 8, 34, 0] },
+  { a: [up(DASAR, 0.5), 20, 30, 3.4, 32, 0], b: [up(DASAR, 0.5), 30, 32, 3.0, 32, 0] },
+  { a: [up(DASAR, 0.8), 10, 10, 3.5, 32, 0], b: [up(DASAR, 0.8), 20, 10, 3.0, 32, 0] },
+  { a: [[HILL(-2.4, 4.2)[0], BUKIT[1] + 1.2, HILL(-2.4, 4.2)[2]], 120, 6, 4.5, 32, 0], b: [[HILL(-2.4, 4.2)[0], BUKIT[1] + 1.2, HILL(-2.4, 4.2)[2]], 128, 6, 3.8, 32, 0] },
+  { a: [[MBAH_KT[0] - 0.3, BUKIT[1] + 1.3, MBAH_KT[2]], 165, 4, 5, 32, 0], b: [up(DASAR, 0.9), 10, 6, 4.0, 32, 0], goyang: 0.05 },
   /* 46–55 bab 5: air bah */
-  { a: [[DASAR[0] - 0.5, -1.2, DASAR[2] - 1.5], 160, 26, 4.2, 32, 0], b: [[DASAR[0] - 0.6, -1.2, DASAR[2] - 2.0], 175, 22, 3.6, 32, 0], cut: true },
-  { a: [up(DASAR, 1.45), 140, 2, 2.2, 28, 0], b: [up(DASAR, 1.45), 132, 2, 2.0, 28, 0] },
-  { a: [[sungaiX(-8), -1.0, -8], 200, 12, 9, 34, 0], b: [[sungaiX(-14), -1.0, -14], 185, 10, 12, 34, 0] },
-  { a: [up(DASAR, 1.0), 170, 4, 7, 34, 0], b: [[sungaiX(-40), 0, -40], 175, 3, 46, 30, 0], goyang: 0.15 },
-  { a: [(f) => up(dikaLari(f), 1.0), 120, 6, 5, 34, 0], b: [(f) => up(dikaLari(f), 1.0), 105, 6, 4.4, 34, 0], goyang: 0.2 },
-  { a: [up(JEPIT, 0.3), 150, 22, 2.4, 30, 0], b: [up(JEPIT, 0.3), 160, 26, 2.0, 30, 0], goyang: 0.25 },
-  { a: [up(TRIPOD_DASAR, 0.2), 140, 10, 1.6, 28, 0], b: [up(TRIPOD_DASAR, 0.1), 150, 16, 1.3, 28, 0], goyang: 0.25 },
-  { a: [(f) => up(dikaKePeluk(f), 0.9), 160, 6, 3.4, 30, 0], b: [(f) => up(dikaKePeluk(f), 0.9), 170, 6, 3.0, 30, 0], goyang: 0.3 },
-  { a: [up(PELUK, 0.7), 175, 8, 7.5, 34, -6], b: [up(PELUK, 0.7), 195, 6, 5.0, 32, 4], goyang: 0.6 },
-  { a: [up(PELUK, 0.7), 230, 6, 3.4, 30, 0], b: [up(PELUK, 0.7), 245, 6, 3.0, 30, 0], goyang: 0.35 },
+  { a: [[DASAR[0] - 0.5, -1.25, DASAR[2] - 1.5], 200, 30, 4, 32, 0], b: [[DASAR[0] - 0.5, -1.25, DASAR[2] - 1.5], 180, 30, 3.5, 32, 0], cut: true },
+  { a: [up(DASAR, 1.45), 10, 2, 2.0, 28, 0], b: [up(DASAR, 1.45), 15, 2, 1.8, 28, 0] },
+  { a: [[sungaiX(-8), -1.0, -8], 0, 10, 9, 34, 0], b: [[sungaiX(-14), -1.0, -14], 5, 10, 11, 34, 0] },
+  { a: [up(DASAR, 1.1), 10, 4, 4, 32, 0], b: [[sungaiX(-40), 0, -40], 5, 4, 50, 30, 0], goyang: 0.15 },
+  { a: [(f) => up(dikaLari(f), 1.0), 5, 8, 5, 34, 0], b: [(f) => up(dikaLari(f), 1.0), 15, 8, 4.5, 34, 0], goyang: 0.2 },
+  { a: [up(JEPIT, 0.7), 300, 18, 3.6, 30, 0], b: [up(JEPIT, 0.7), 292, 18, 3.2, 30, 0], goyang: 0.25 },
+  { a: [up(TRIPOD_DASAR, 0.1), 30, 35, 1.3, 28, 0], b: [up(TRIPOD_DASAR, 0.05), 35, 40, 1.1, 28, 0], goyang: 0.25 },
+  { a: [(f) => up(dikaKePeluk(f), 0.9), 10, 6, 3.2, 30, 0], b: [(f) => up(dikaKePeluk(f), 0.9), 15, 6, 2.8, 30, 0], goyang: 0.3 },
+  { a: [up(PELUK, 1.35), 15, 10, 6, 34, -6], b: [up(PELUK, 1.35), 5, 8, 4.2, 32, 4], goyang: 0.6 },
+  { a: [up(PELUK, 1.4), 300, 8, 3.5, 30, 0], b: [up(PELUK, 1.4), 290, 8, 3.0, 30, 0], goyang: 0.35 },
   /* 56–71 bab 6: sains */
-  { a: [[sungaiX(0), 6, 0], 170, 30, 60, 38, 0], b: [[sungaiX(0), 10, -20], 175, 40, 120, 40, 0], cut: true },
-  { a: [[20, 20, -150], 165, 22, 260, 38, 0], b: [[25, 30, -170], 168, 18, 240, 34, 0] },
-  { a: [GUNUNG, 175, -2, 260, 24, 0], b: [[sungaiX(-60), 4, -60], 175, 8, 90, 34, 0] },
-  { a: [[sungaiX(DAM_Z), 0, DAM_Z], 150, 20, 34, 36, 0], b: [[sungaiX(DAM_Z), 0, DAM_Z], 135, 22, 28, 36, 0], cut: true },
-  { a: [[sungaiX(DAM_Z), 0, DAM_Z], 120, 30, 40, 38, 0], b: [[sungaiX(DAM_Z + 30), 0, DAM_Z + 30], 160, 30, 60, 38, 0] },
-  { a: [[DASAR[0], -1.3, DASAR[2]], 150, 22, 5, 32, 0], b: [[DASAR[0], -1.3, DASAR[2]], 140, 20, 4.2, 32, 0], cut: true },
-  { a: [[sungaiX(DAM_Z), 0.3, DAM_Z], 90, 10, 14, 32, 0], b: [[sungaiX(DAM_Z), 0.3, DAM_Z], 100, 8, 11, 32, 0], cut: true, goyang: 0.05 },
-  { a: [[sungaiX(DAM_Z + 4), 0, DAM_Z + 4], 140, 14, 20, 36, 0], b: [(f) => { const z = clamp01((f - ls(63)) / Math.max(1, ls(65) - ls(63))); const zz = lerp(DAM_Z + 10, 60, z); return [sungaiX(zz), 0, zz]; }, 150, 16, 24, 38, 0], goyang: 0.25 },
-  { a: [(f) => { const z = clamp01((f - ls(63)) / Math.max(1, ls(65) - ls(63))); const zz = lerp(DAM_Z + 10, 60, z); return [sungaiX(zz), 0, zz]; }, 150, 16, 24, 38, 0], b: [[sungaiX(20), 0, 20], 160, 12, 30, 38, 0], goyang: 0.2 },
-  { a: [up(PELUK, 0.4), 200, 4, 14, 36, 0], b: [up(PELUK, 0.4), 205, 4, 13, 36, 0], cut: true },
-  { a: [up(PELUK, 0.4), 205, 4, 13, 36, 0], b: [up(PELUK, 0.4), 210, 4, 12, 36, 0] },
-  { a: [[sungaiX(-6), -0.5, -6], 175, 14, 18, 36, 0], b: [[sungaiX(-10), -0.5, -10], 180, 12, 20, 36, 0] },
-  { a: [[sungaiX(-6), -0.5, -6], 180, 12, 20, 36, 0], b: [[sungaiX(-2), -1.2, -2], 170, 20, 12, 36, 0] },
-  { a: [HILL(-2, 1), 245, 14, 26, 38, 0], b: [HILL(-2, 1), 240, 10, 16, 36, 0], cut: true },
-  { a: [[BAMBU[0], AIR_NORMAL - 0.3, BAMBU[2]], 210, 2, 2.2, 26, 0], b: [[BAMBU[0], AIR_NORMAL - 0.3, BAMBU[2]], 220, 2, 1.9, 26, 0], cut: true },
-  { a: [[BAMBU[0], AIR_NORMAL - 0.3, BAMBU[2]], 222, 2, 1.9, 26, 0], b: [[BAMBU[0], AIR_NORMAL - 0.1, BAMBU[2]], 230, 2, 1.6, 26, 0] },
+  { a: [[sungaiX(0), 0, 0], 10, 30, 50, 38, 0], b: [[sungaiX(-40), 10, -40], 5, 35, 120, 40, 0], cut: true },
+  { a: [[10, 20, -150], 5, 22, 200, 38, 0], b: [[20, 40, -220], 5, 15, 230, 34, 0] },
+  { a: [[sungaiX(-60), 10, -60], 0, 4, 60, 42, 0], b: [[sungaiX(-60), 2, -60], 5, 10, 70, 34, 0] },
+  { a: [[sungaiX(DAM_Z), 1, DAM_Z], 0, 28, 48, 36, 0], b: [[sungaiX(DAM_Z), 1, DAM_Z], 4, 26, 40, 36, 0], cut: true },
+  { a: [[sungaiX(DAM_Z), 0, DAM_Z], 4, 30, 50, 38, 0], b: [[sungaiX(DAM_Z), 0, DAM_Z], 0, 36, 62, 38, 0] },
+  { a: [[DASAR[0], -1.3, DASAR[2]], 200, 22, 4.5, 32, 0], b: [[DASAR[0], -1.3, DASAR[2]], 220, 22, 4.0, 32, 0], cut: true },
+  { a: [[sungaiX(DAM_Z), 0.5, DAM_Z], 0, 26, 32, 32, 0], b: [[sungaiX(DAM_Z), 0.5, DAM_Z], 3, 24, 28, 32, 0], cut: true, goyang: 0.05 },
+  { a: [[sungaiX(DAM_Z), 0, DAM_Z], 3, 26, 34, 36, 0], b: [depanBah, 0, 30, 34, 38, 0], goyang: 0.25 },
+  { a: [depanBah, 0, 30, 34, 38, 0], b: [[sungaiX(10), 0, 10], 10, 28, 35, 38, 0], goyang: 0.2 },
+  { a: [up(PELUK, 1.1), 300, 12, 14, 36, 0], b: [up(PELUK, 1.1), 295, 12, 13, 36, 0], cut: true },
+  { a: [up(PELUK, 1.1), 295, 12, 13, 36, 0], b: [up(PELUK, 1.1), 290, 12, 12, 36, 0] },
+  { a: [[sungaiX(-6), -0.5, -6], 10, 12, 16, 36, 0], b: [[sungaiX(-10), -0.5, -10], 5, 12, 18, 36, 0] },
+  { a: [[sungaiX(-10), -0.5, -10], 5, 12, 18, 36, 0], b: [[sungaiX(-4), -1.2, -4], 0, 20, 12, 36, 0] },
+  { a: [[HILL(-2, 2)[0], BUKIT[1] + 1, HILL(-2, 2)[2]], 255, 12, 14, 38, 0], b: [[HILL(-2, 2)[0], BUKIT[1] + 1, HILL(-2, 2)[2]], 255, 10, 9, 36, 0], cut: true },
+  { a: [BT(-0.2), 280, 3, 2.0, 26, 0], b: [BT(-0.2), 284, 3, 1.7, 26, 0], cut: true },
+  { a: [BT(-0.2), 284, 3, 1.7, 26, 0], b: [BT(-0.35), 288, 3, 1.5, 26, 0] },
   /* 72–80 bab 7: bukan rezeki */
-  { a: [up(DIKA_TEPI, 0.8), 160, 10, 5, 34, 0], b: [up(DIKA_TEPI, 0.8), 150, 10, 4.2, 34, 0], cut: true },
-  { a: [up(TRIPOD_DASAR, 0.05), 170, 20, 1.1, 28, 0], b: [up(TRIPOD_DASAR, 0.05), 180, 30, 0.9, 28, 0] },
-  { a: [up(DIKA_TEPI, 1.3), 140, 4, 2.6, 30, 0], b: [up(DIKA_TEPI, 1.3), 130, 4, 2.3, 30, 0] },
-  { a: [up([BANK[0] - 0.6, 0, BANK[2]], 0.9), 160, 8, 5, 34, 0], b: [up([BANK[0] - 0.6, 0, BANK[2]], 0.9), 180, 10, 6.5, 34, 0], cut: true },
-  { a: [[sungaiX(-10), -0.4, -10], 175, 10, 16, 34, 0], b: [[sungaiX(-20), -0.4, -20], 178, 8, 22, 34, 0] },
-  { a: [[sungaiX(-20), -0.4, -20], 178, 8, 22, 34, 0], b: [[sungaiX(-30), 2, -30], 180, 5, 50, 32, 0] },
-  { a: [[KENTONGAN[0], KENTONGAN[1] + 1.4, KENTONGAN[2]], 230, 4, 3.0, 30, 0], b: [[KENTONGAN[0], KENTONGAN[1] + 1.4, KENTONGAN[2]], 245, 4, 2.6, 30, 0], cut: true },
-  { a: [HILL(-3.6, 2.4), 235, 6, 4.5, 32, 0], b: [HILL(-8, 4), 240, 12, 26, 38, 0] },
+  { a: [up([DIKA_TEPI[0] - 0.4, 0, DIKA_TEPI[2] - 0.3], 0.8), 300, 8, 5, 34, 0], b: [up([DIKA_TEPI[0] - 0.4, 0, DIKA_TEPI[2] - 0.3], 0.8), 305, 8, 4.2, 34, 0], cut: true },
+  { a: [up(TRIPOD_DASAR, 0.05), 30, 40, 1.0, 28, 0], b: [up(TRIPOD_DASAR, 0.05), 35, 50, 0.85, 28, 0] },
+  { a: [up(DIKA_TEPI, 1.2), 300, 2, 2.4, 30, 0], b: [up(DIKA_TEPI, 1.2), 300, 2, 2.0, 30, 0] },
+  { a: [up(MID_BANK, 0.8), 70, 14, 6, 34, 0], b: [up(MID_BANK, 0.8), 55, 10, 7.5, 34, 0], cut: true },
+  { a: [[sungaiX(-10), -0.4, -10], 0, 10, 14, 34, 0], b: [[sungaiX(-10), -0.4, -10], 0, 10, 18, 34, 0] },
+  { a: [[sungaiX(-25), 1, -25], 2, 8, 25, 34, 0], b: [[sungaiX(-25), 1, -25], 2, 5, 40, 32, 0] },
+  { a: [[KENTONGAN[0] + 0.3, KENTONGAN[1] + 1.4, KENTONGAN[2]], 150, 4, 3.6, 32, 0], b: [[KENTONGAN[0] + 0.3, KENTONGAN[1] + 1.4, KENTONGAN[2]], 140, 4, 3.2, 30, 0], cut: true },
+  { a: [[MBAH_KT[0] - 0.3, BUKIT[1] + 1.2, MBAH_KT[2]], 5, 6, 4, 32, 0], b: [[HILL(-8, 3)[0], BUKIT[1] - 2, HILL(-8, 3)[2]], 300, 20, 30, 38, 0] },
   { a: [[14, 3, -2], 200, 10, 40, 38, 0], b: [[12, 6, -20], 190, 14, 80, 40, 0] },
 ];
 
@@ -289,7 +295,7 @@ const mbahAt = (f: number, L: number): Aktor => {
 };
 const dikaAt = (f: number, L: number): Aktor => {
   const basah = { sweat: true };
-  if (L < 5 || L === 55 || (L >= 65 && L < 69)) return { p: PELUK, st: "tegang", md: [[0, "kaget"]], extra: basah };
+  if (L < 5 || L === 55 || (L >= 65 && L < 69)) return { p: PELUK, y: -1.0, st: "tegang", md: [[0, "kaget"]], extra: basah };
   if (L === 15 || L === 16) return { p: dikaJalan(f), st: "santai", md: [[0, "senang"]], extra: { view: "front" } };
   if (L === 17) return { p: [RUMAH_LARAS[0] - 2.6, 0, RUMAH_LARAS[2] + 1.8], st: "santai", md: [[0, "nyengir"]], g: [[wf(17, 3), "emph", 0.8]] };
   if (L >= 18 && L < 22) return { p: [PAPAN_LARANG[0] + 1.25, 0, PAPAN_LARANG[2] + 0.6], st: "santai", md: [[0, "curiga"], [ls(19), "tertawa"], [ls(21), "nyengir"]], g: [[wf(19, 2), "shrug", 1], [wf(20, 2), "tunjuk", 0.8]] };
@@ -298,7 +304,7 @@ const dikaAt = (f: number, L: number): Aktor => {
   if ((L >= 42 && L < 50) || L === 61) return { p: DASAR, st: "santai", md: L < 46 || L === 61 ? [[0, "senang"]] : [[0, "curiga"], [ls(49), "kaget"]], extra: L >= 47 && L !== 61 ? { sweat: true } : {} };
   if (L === 50) return { p: dikaLari(f), st: "tegang", md: [[0, "kaget"]], extra: { ...basah, view: "sideR" } };
   if (L === 51 || L === 52) return { p: JEPIT, st: "tegang", md: [[0, "kaget"]], extra: basah };
-  if (L === 53 || L === 54) return { p: dikaKePeluk(f), st: "tegang", md: [[0, "kaget"]], extra: basah };
+  if (L === 53 || L === 54) return { p: dikaKePeluk(f), y: -1.0, st: "tegang", md: [[0, "kaget"]], extra: basah };
   if (L === 72) return { p: [DIKA_TEPI[0] - 0.4, 0, DIKA_TEPI[2] - 0.3], st: "duduk", md: [[0, "datar"]], extra: basah };
   if (L === 74) return { p: DIKA_TEPI, st: "tegak", md: [[0, "kaget"], [wf(74, 4), "datar"]] };
   if (L >= 75 && L < 78) return { p: BANK, st: "tegak", md: [[0, "datar"]], extra: { view: "sideL" } };
@@ -308,7 +314,7 @@ const larasAt = (f: number, L: number): Aktor => {
   if (L === 17) return { p: [RUMAH_LARAS[0] - 1.2, 0, RUMAH_LARAS[2] + 1.4], st: "tegak", md: [[0, "datar"]], g: [[wf(17, 4), "emph", 0.5]] };
   if (L >= 18 && L < 22) return { p: [PAPAN_LARANG[0] + 2.2, 0, PAPAN_LARANG[2] + 1.0], st: "tegak", md: [[0, "datar"], [ls(21), "curiga"]] };
   if (L >= 29 && L < 34) return { p: [DIKA_TEPI[0] + 1.3, 0, DIKA_TEPI[2] + 0.7], st: "tegak", md: [[0, "curiga"]] };
-  if (L >= 37 && L < 56) return { p: HILL(-4.0, 2.9), y: BUKIT[1], st: "tegang", md: [[0, "curiga"], [ls(44), "kaget"]], g: [[wf(44, 1), "wave", 1], [wf(44, 2), "tunjuk", 1]] };
+  if (L >= 37 && L < 56) return { p: HILL(-2.4, 4.2), y: BUKIT[1], st: "tegang", md: [[0, "curiga"], [ls(44), "kaget"]], g: [[wf(44, 1), "wave", 1], [wf(44, 2), "tunjuk", 1]] };
   if (L === 69 || L === 80) return { p: HILL(-2.8, 3.6), y: BUKIT[1], st: "tegak", md: [[0, "senang"]] };
   if (L >= 78 && L < 80) return { p: [KENTONGAN[0] + 1.6, 0, KENTONGAN[2] + 0.8], y: BUKIT[1], st: "tegang", md: [[0, "curiga"]] };
   return null;
@@ -384,10 +390,11 @@ const Adegan: React.FC<{ f: number; uji?: string }> = ({ f, uji = "" }) => {
         <mesh material={sky} scale={420}><sphereGeometry args={[1, 32, 16]} /></mesh>
         <LangitBiru strength={1 - malam * 0.7} />
       </group>
-      <Awan cx={cam.pos[0]} cz={cam.pos[2]} dark={suram * 0.6} f={f} />
+      {cam.pos[1] < 30 && <Awan cx={cam.pos[0]} cz={cam.pos[2]} dark={suram * 0.6} f={f} />}{/* awan kit dibuat untuk kamera di darat; kamera udara menembusnya */}
       <AwanGunung gelap={gunungGelap} f={f} />
 
-      {!uji.includes("noalam") && <Pemandangan f={f} pusat={[6, 0]} datar={30} kosong={KOSONG} uji={uji} tinggi={tinggiLembah} warnaFn={warnaLembah} radiusRumput={44} rumput={3800} pohon={POHON} />}
+      {!uji.includes("noalam") && <TanahPita garis={sungaiX} z0={-232} z1={132} lebar={PITA_LEBAR} pusat={PUSAT_ALAM} tinggi={tinggiLembah} warnaFn={warnaLembah} />}
+      {!uji.includes("noalam") && <Pemandangan f={f} pusat={PUSAT_ALAM} datar={30} kosong={KOSONG} uji={uji} tinggi={tinggiLembah} tinggiMesh={tinggiKasar} tinggiHutan={tinggiHutan} warnaFn={warnaLembah} radiusRumput={44} rumput={3800} pohon={POHON} />}
       <BatuSungai />
       <AirSungai f={f} level={air.level} keruh={air.keruh} arus={air.arus} bah={air.bah} hulu={air.hulu} />
       {air.dam && <BendunganAlami f={f} k={air.dam.k} jebol={air.dam.jebol} />}
@@ -472,7 +479,7 @@ const SUBS: Sub[] = (() => {
     const W = T.words.filter((w) => w.from >= ls(i) && w.from < ls(i + 1));
     let cur: typeof W = [];
     const flush = () => { if (cur.length) { out.push({ t: cur.map((x) => x.w), keys: cur.map((x) => KUNCI.includes(x.w.toLowerCase().replace(/[^a-z]/g, ""))), a: cur[0].from, b: cur[cur.length - 1].to + 6 }); cur = []; } };
-    W.forEach((x) => { cur.push(x); if (cur.length >= 7 || (/[.,!?:]$/.test(x.w) && cur.length >= 3)) flush(); });
+    W.forEach((x) => { const len = cur.reduce((s, c) => s + c.w.length + 1, 0); if (cur.length && (cur.length >= 6 || len + x.w.length > 40)) flush(); cur.push(x); if (/[.,!?:]$/.test(x.w) && cur.length >= 3) flush(); });
     flush();
   }
   out.forEach((s, k) => { if (k + 1 < out.length) s.b = Math.min(s.b + 12, out[k + 1].a); });
@@ -483,7 +490,7 @@ const SubtitleBawah: React.FC<{ f: number }> = ({ f }) => {
   if (!s) return null;
   const o = interpolate(f - s.a, [0, 4], [0, 1], { extrapolateRight: "clamp" });
   return (
-    <div style={{ position: "absolute", left: 160, right: 160, top: SB_H * 0.855, textAlign: "center", opacity: o }}>
+    <div style={{ position: "absolute", left: 80, right: 80, top: SB_H * 0.83, textAlign: "center", whiteSpace: "nowrap", opacity: o }}>
       <span style={{ fontFamily, fontWeight: 800, fontSize: 54, lineHeight: 1.2, color: "#fff", WebkitTextStroke: "6px #16110c", paintOrder: "stroke fill", textShadow: "0 4px 0 rgba(0,0,0,0.5)" }}>
         {s.t.map((w, i) => {
           const on = s.keys[i] && f >= T.words.find((x) => x.w === w && x.from >= s.a)!.from;

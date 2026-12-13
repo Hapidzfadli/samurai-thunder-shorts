@@ -32,7 +32,7 @@ export const KENTONGAN: Vec3 = [BUKIT[0] - 4.6, BUKIT[1], BUKIT[2] + 2.2];
 /** batu tempat kaki Dika kejepit (dua batu, dekat bambu) */
 export const JEPIT: Vec3 = [sungaiX(BZ + 0.9) + 3.0, 0, BZ + 0.9];
 
-/** tinggi tanah lembah: bukit sekeliling (kit alam) dipotong alur sungai + bukit Mbah + lubang gerusan di kaki bambu */
+/** tinggi tanah lembah: bukit sekeliling (kit alam) dipotong alur sungai + bukit Mbah + gosong dangkal di kaki bambu */
 export const tinggiLembah = (x: number, z: number): number => {
   const d = Math.abs(x - sungaiX(z));
   const base = tinggiTanah(x, z, [6, 0], 30) * sstep(5, 18, d);
@@ -40,9 +40,19 @@ export const tinggiLembah = (x: number, z: number): number => {
   const y = Math.max(base, bk);
   const dalam = 1.5 * (1 - sstep(3, TEPI, d));
   const kasar = (fbm(x * 0.35, z * 0.35) - 0.5) * 0.55 * (1 - sstep(2.6, 4.4, d)); // gosong kerikil & cekungan di dasar
-  const lubang = 0.85 * Math.exp(-((x - BAMBU[0]) ** 2 + (z - BAMBU[2]) ** 2) / 0.35);
-  return y - dalam + kasar - lubang;
+  // dasar rata di kaki bambu −1,35 m: kelima garis (−0,45…−1,25) di atas dasar, terlihat saat surut
+  const gosong = Math.exp(-((x - BAMBU[0]) ** 2 + (z - BAMBU[2]) ** 2) / 1.6);
+  const h = y - dalam + kasar;
+  return h + (-1.35 - h) * gosong;
 };
+/** tanah KASAR (grid 2,7 m TanahAlam): diturunkan 3 m di dalam pita detail agar tak menembus `TanahPita` */
+export const PITA_LEBAR = 13;
+export const tinggiKasar = (x: number, z: number): number => {
+  const d = Math.abs(x - sungaiX(z));
+  return tinggiLembah(x, z) - 3 * (1 - sstep(11.2, 12.4, d));
+};
+/** tinggi untuk penempatan HUTAN: koridor lembah dekat bendungan alami dikosongkan (nilai < 0 = tanpa pohon) agar shot bendungan tak tertutup pohon */
+export const tinggiHutan = (x: number, z: number): number => (z > DAM_Z - 25 && z < DAM_Z + 70 && Math.abs(x - sungaiX(z)) < 34 ? -1 : tinggiLembah(x, z));
 /** dasar sungai di (x,z) — dipakai untuk menaruh batu, ikan, tokoh di dasar */
 export const dasar = tinggiLembah;
 
@@ -117,8 +127,10 @@ export const AirSungai: React.FC<{ f: number; level: number; keruh: number; arus
   pos.needsUpdate = true; col.needsUpdate = true; geo.computeVertexNormals();
   tex.offset.y = -((f / 30) * arus) / 12;
   return (
-    <mesh geometry={geo} receiveShadow renderOrder={1}>
-      <meshStandardMaterial vertexColors map={tex} roughness={0.12 + keruh * 0.5} metalness={0.05} transparent opacity={0.8 + keruh * 0.18} depthWrite={false} />
+    // air digambar PERTAMA di antara benda transparan & menulis depth: bagian kartu tokoh di bawah air tersembunyi,
+    // dan area transparan kartu tak lagi 'melubangi' air (kotak gelap).
+    <mesh geometry={geo} renderOrder={-1}>
+      <meshStandardMaterial vertexColors map={tex} roughness={0.28 + keruh * 0.45} metalness={0.02} transparent opacity={0.5 + keruh * 0.45} depthWrite />
     </mesh>
   );
 };
@@ -159,17 +171,17 @@ export const BatuSungai: React.FC = () => {
 /** Bambu ±2,6 m ditancap tegak; ruas tiap 0,42 m; garis arang tiap jengkal (garis teratas = muka air normal).
  *  `masuk` 0→1 = animasi ditancap (turun dari atas); `goyang` = bambu bergetar saat dipeluk/dihantam. */
 export const BambuGaris: React.FC<{ position: Vec3; f: number; masuk?: number; goyang?: number; garis?: number }> = ({ position, f, masuk = 1, goyang = 0, garis = 5 }) => {
-  const kaki = tinggiLembah(position[0], position[2]) - 0.25, panjang = 3.6;
+  const kaki = tinggiLembah(position[0], position[2]) - 0.25, panjang = 3.0;
   const y0 = kaki + (1 - masuk) * 0.9;
   const sway = goyang * (Math.sin(f * 0.9) * 0.05 + Math.sin(f * 2.3) * 0.02);
   const ruas = Array.from({ length: Math.floor(panjang / 0.42) }, (_, i) => 0.35 + i * 0.42);
   return (
     <group position={[position[0], y0, position[2]]} rotation={[sway, 0, sway * 0.6]}>
-      <mesh position={[0, panjang / 2, 0]} castShadow><cylinderGeometry args={[0.045, 0.052, panjang, 12]} /><meshStandardMaterial color="#b8a24e" roughness={0.45} /></mesh>
-      {ruas.map((y, i) => <mesh key={i} position={[0, y, 0]}><torusGeometry args={[0.05, 0.009, 6, 16]} /><meshStandardMaterial color="#8a7a34" roughness={0.6} /></mesh>)}
+      <mesh position={[0, panjang / 2, 0]} castShadow><cylinderGeometry args={[0.06, 0.068, panjang, 12]} /><meshStandardMaterial color="#b8a24e" roughness={0.45} /></mesh>
+      {ruas.map((y, i) => <mesh key={i} position={[0, y, 0]}><torusGeometry args={[0.065, 0.011, 6, 16]} /><meshStandardMaterial color="#8a7a34" roughness={0.6} /></mesh>)}
       {Array.from({ length: garis }, (_, i) => {
         const y = AIR_NORMAL - i * JENGKAL - y0;
-        return <mesh key={`g${i}`} position={[0, y, 0]}><cylinderGeometry args={[0.054, 0.054, 0.028, 14]} /><meshStandardMaterial color="#1c1814" roughness={0.9} /></mesh>;
+        return <mesh key={`g${i}`} position={[0, y, 0]}><cylinderGeometry args={[0.072, 0.072, 0.045, 14]} /><meshStandardMaterial color="#1c1814" roughness={0.9} /></mesh>;
       })}
       <mesh position={[0, panjang + 0.02, 0]}><cylinderGeometry args={[0.04, 0.045, 0.04, 10]} /><meshStandardMaterial color="#d8c88a" /></mesh>
     </group>
@@ -261,13 +273,20 @@ export const AwanGunung: React.FC<{ gelap: number; f: number }> = ({ gelap, f })
     c.fillStyle = g; c.fillRect(0, 0, 64, 256);
     c.globalCompositeOperation = "destination-out"; for (let i = 0; i < 40; i++) { c.fillStyle = `rgba(0,0,0,${0.15 + rnd(i) * 0.35})`; c.fillRect(rnd(i + 4) * 64, 0, 1 + rnd(i + 9) * 3, 256); }
   }), []);
+  const puff = useMemo(() => kanvas(128, 128, (c) => {
+    for (let i = 0; i < 7; i++) { // gumpalan: beberapa lingkaran lembut bertumpuk
+      const x = 34 + rnd(i + 40) * 60, y = 46 + rnd(i + 50) * 40, r = 22 + rnd(i + 60) * 22;
+      const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, "rgba(255,255,255,0.9)"); g.addColorStop(0.6, "rgba(255,255,255,0.55)"); g.addColorStop(1, "rgba(255,255,255,0)");
+      c.fillStyle = g; c.fillRect(0, 0, 128, 128);
+    }
+  }), []);
   if (gelap < 0.01) return null;
-  const col = new THREE.Color("#c9ccd2").lerp(new THREE.Color("#3e4450"), gelap);
+  const col = new THREE.Color("#d9dce2").lerp(new THREE.Color("#4a505c"), gelap);
   return (
     <group position={[30, 0, -300]}>
-      {Array.from({ length: 22 }, (_, i) => {
-        const x = (rnd(i) - 0.5) * 230, y = 118 + rnd(i + 3) * 26, z = (rnd(i + 6) - 0.5) * 90, r = 22 + rnd(i + 9) * 24;
-        return <mesh key={i} position={[x + Math.sin(f * 0.003 + i) * 3, y, z]} scale={[r * 1.6, r * 0.55, r]}><sphereGeometry args={[1, 14, 10]} /><meshBasicMaterial color={col} transparent opacity={0.92 * gelap} fog={false} depthWrite={false} /></mesh>;
+      {Array.from({ length: 46 }, (_, i) => {
+        const x = (rnd(i) - 0.5) * 260, y = 112 + rnd(i + 3) * 34, z = (rnd(i + 6) - 0.5) * 110, r = 30 + rnd(i + 9) * 34;
+        return <sprite key={i} position={[x + Math.sin(f * 0.003 + i) * 3, y, z]} scale={[r * 2.2, r * 1.1, 1]}><spriteMaterial map={puff} color={col} transparent opacity={0.85 * gelap} fog={false} depthWrite={false} /></sprite>;
       })}
       {Array.from({ length: 7 }, (_, i) => (
         <mesh key={`t${i}`} position={[(i - 3) * 30 + rnd(i) * 10, 60, 10 + rnd(i + 2) * 20]} rotation={[0, 0, 0.06]}>
