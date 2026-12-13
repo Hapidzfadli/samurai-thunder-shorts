@@ -29,7 +29,9 @@ import { LangitBiru, Awan } from "../pawang-hujan/dunia";
 import { KampungModern, Pemandangan, Pejalan, MotorLewat, Warung, KursiPlastik, MejaPlastik, MotorMatic, Spanduk, SemakBergoyang } from "../../kits/kampung-modern";
 import TIMING from "./data/timing.json";
 import AKSI from "./data/aksi.json";
-import { BAYU, PAKRT, BMKG, WARGA, AYAM } from "./cast";
+import { BAYU, PAKRT, BMKG, WARGA, PENUMPANG, OJOL, AYAM } from "./cast";
+import { kondisiAt } from "../../characters/kostum";
+import type { Tangan } from "../../characters/drawRetro";
 import {
   lompatY, TvWarung, PapanJam, PapanTeks, Toa, GelasTeh, Hp, PosBmkg, Pesawat, KerumunanJauh, useKartuKerumunan, Konfeti,
   drawSains, drawJumlah, drawZona, drawRekaan, type LayarMode,
@@ -90,6 +92,13 @@ const shakeAt = (f: number): Vec3 => {
   return [Math.sin(f * 2.1) * a, Math.cos(f * 2.7) * a, 0];
 };
 
+/** bentuk tangan per jendela frame (aturan §6d): [mulai, akhir, tangan, sisi] */
+const tanganAt = (f: number, jadwal: [number, number, Tangan, "L" | "R" | "LR"][]): Partial<RetroParams> => {
+  const o: Partial<RetroParams> = {};
+  for (const [a, b, t, s] of jadwal) if (f >= a && f < b) { if (s !== "R") o.handL = t; if (s !== "L") o.handR = t; }
+  return o;
+};
+
 /* ---------------------------------------------------------------- adegan 3D */
 const Adegan: React.FC<{ f: number }> = ({ f }) => {
   const env = useSkyEnv();
@@ -115,8 +124,12 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
   // Bayu: jalan (hook, baris 14, payoff) ↔ kursi warung (baris 6–9, 15–19)
   const diKursi = (f >= ls(6) && f < ls(14)) || (f >= ls(15) && f < ls(24));
   const bayuPos: Vec3 = diKursi ? BAYU_KURSI : BAYU_JALAN;
-  const bayuMood: [number, Mood][] = [[0, "senang"], [ls(1), "nyengir"], [ls(6), "datar"], [ls(7), "senang"], [ls(9), "curiga"], [ls(20), "kaget"], [ls(22) - 10, "kaget"], [ls(24), "tertawa"], [ls(26), "nyengir"]];
-  let bayuP = stand(BAYU, diKursi ? "duduk" : f >= ls(24) ? "senang" : "santai", bayuMood, 3, f >= ls(26) ? [[ls(26) + 20, "shrug", 1]] : [], { sweat: f >= ls(20) && f < ls(22) });
+  // ekspresi ikut fungsi kalimat/tag (aturan §6a): bingung saat setengah negara telat, bangga pasang toa, takut → lega saat BMKG
+  const bayuMood: [number, Mood][] = [[0, "senang"], [ls(1), "nyengir"], [ls(6), "datar"], [ls(7), "senang"], [ls(9), "curiga"], [ls(10), "bingung"], [ls(11), "bangga"], [ls(15), "bingung"], [ls(17), "lega"], [ls(20), "kaget"], [ls(21), "takut"], [ls(22), "lega"], [ls(23), "bangga"], [ls(24), "tertawa"], [ls(26), "nyengir"]];
+  // kondisi baju (aturan §7c): debu menumpuk tiap pendaratan massal
+  const bayuKondisi = kondisiAt(f, [[0, {}], [wf(1, 3) + 16, {}], [wf(1, 3) + 30, { debu: 0.25 }], [wf(5, 3) + 16, { debu: 0.25 }], [wf(5, 3) + 30, { debu: 0.5 }], [wf(17, 2), { debu: 0.5 }], [wf(17, 2) + 14, { debu: 0.7 }]]);
+  const bayuTangan = tanganAt(f, [[ls(4), ls(5), "tunjuk", "R"], [ls(5), ls(6), "genggam", "LR"], [ls(11), ls(12), "jempol", "R"], [ls(20), ls(22) + 10, "genggam", "R"], [ls(24), ls(25), "genggam", "LR"], [ls(26) + 14, ls(26) + 70, "telapak", "LR"]]);
+  let bayuP = stand(BAYU, diKursi ? "duduk" : f >= ls(24) ? "senang" : "santai", bayuMood, 3, f >= ls(26) ? [[ls(26) + 20, "shrug", 1]] : [], { sweat: f >= ls(20) && f < ls(22), kondisi: bayuKondisi, ...bayuTangan });
   let bayuY = 0;
   if (!diKursi && f >= ls(1) && !(f >= ls(5) && f < ls(6))) { const t = f - mulaiLompat(f, 0, 0); const r = poseLompat(bayuP, t); bayuP = r.p; bayuY = r.y; }
   const bayuA = kerja(bayuP, "bayu");
@@ -196,7 +209,7 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
           {/* latar hidup: warga lewat tak peduli (hook), motor */}
           {f < ls(2) && <Pejalan f={f} j={{ who: WARGA[4], dari: [-6, 0, 3.2], ke: [6, 0, 3.2], mulai: -60, durasi: 260 }} />}
           {f < ls(2) && <Pejalan f={f} j={{ who: WARGA[2], dari: [5, 0, 9.0], ke: [-7, 0, 9.0], mulai: -20, durasi: 300, seed: 9 }} />}
-          {f < ls(1) && <MotorLewat f={f} z={4.4} x0={-16} x1={18} mulai={-10} durasi={80} jeda={400} pengendara={WARGA[1]} />}
+          {f < ls(1) && <MotorLewat f={f} z={4.4} x0={-16} x1={18} mulai={-10} durasi={80} jeda={400} pengendara={OJOL} />}
           {/* debu pendaratan massal */}
           {[wf(1, 3) + 16, wf(5, 3) + 16, wf(17, 2)].map((t, k) => (f >= t && f < t + 40 ? [-6, -2, 2, 6].map((x, i) => <DustBurst key={`${k}${i}`} origin={[x, 0.05, 4.2 + (i % 2) * 1.2]} progress={(f - t) / 40} radius={1.6} size={0.9} seed={k * 7 + i} color="#e8dcc4" />) : null))}
         </>
@@ -210,13 +223,13 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
             if (!near(x, z, 30)) return null;
             const base = stand(WARGA[i % WARGA.length], "senang", [[0, "senang"]], 20 + i);
             const r = poseLompat(base, f - mulaiLompat(f, i + 1, x));
-            return <RetroCard key={i} p={f >= ls(24) && r.y === 0 ? stand(WARGA[i % WARGA.length], "senang", [[0, "tertawa"]], 20 + i, [[ls(24) + 4 + i * 3, "cheer", 1]]) : r.p} position={[x, 0.05 + r.y, z]} height={1.62} card={CARD_PBR} />;
+            return <RetroCard key={i} p={f >= ls(24) && r.y === 0 ? stand(WARGA[i % WARGA.length], "senang", [[0, "tertawa"]], 20 + i, [[ls(24) + 4 + i * 3, "cheer", 1]], { handL: "genggam", handR: "genggam" }) : r.p} position={[x, 0.05 + r.y, z]} height={WARGA[i % WARGA.length].tinggi} card={CARD_PBR} />;
           })}
           {WIT.map(([x, z], i) => {
             if (!near(x, z, 30)) return null;
             const t = f >= ls(7) ? (f - ls(7) + i * 2) % 34 : -1;
             const r = poseLompat(stand(WARGA[(i + 3) % WARGA.length], "senang", [[0, "senang"]], 40 + i), t);
-            return <RetroCard key={`w${i}`} p={r.p} position={[x, 0.05 + r.y, z]} height={1.62} card={CARD_PBR} />;
+            return <RetroCard key={`w${i}`} p={r.p} position={[x, 0.05 + r.y, z]} height={WARGA[(i + 3) % WARGA.length].tinggi} card={CARD_PBR} />;
           })}
         </>
       )}
@@ -232,9 +245,9 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
       {!diKabin && <KartuHewan h={ayamH} position={[AY[0], ayamHop.y, AY[2]]} rotY={Math.PI} />}
 
       {/* Pak RT memasang toa */}
-      {f >= ls(10) && f < ls(13) && !diKabin && <RetroCard {...kerja(stand(PAKRT, "tegak", [[0, "datar"], [ls(11) + 50, "senang"]], 31), "pakrt")} position={[RT[0], 0.05, RT[2]]} height={1.66} card={CARD_PBR} />}
+      {f >= ls(10) && f < ls(13) && !diKabin && <RetroCard {...kerja(stand(PAKRT, "tegak", [[0, "datar"], [ls(11) + 50, "bangga"]], 31, [], { ...tanganAt(f, [[ls(11) + 50, ls(13), "jempol", "L"]]), kondisi: { debu: 0.15 } }), "pakrt")} position={[RT[0], 0.05, RT[2]]} height={1.66} card={CARD_PBR} />}
       {/* petugas BMKG */}
-      {f >= ls(18) && f < ls(25) && !diKabin && <RetroCard {...kerja(stand(BMKG, "tegak", [[0, "datar"], [wf(22, 1), "senang"]], 41, [[ls(23) + 20, "tunjuk", 1]]), "bmkg")} position={[PETUGAS[0], 0.05, PETUGAS[2]]} height={1.64} card={CARD_PBR} />}
+      {f >= ls(18) && f < ls(25) && !diKabin && <RetroCard {...kerja(stand(BMKG, "tegak", [[0, "datar"], [wf(22, 1), "senang"], [ls(24), "bangga"]], 41, [[ls(23) + 20, "tunjuk", 1]], tanganAt(f, [[ls(23) + 20, ls(23) + 60, "tunjuk", "R"], [ls(24), ls(25), "jempol", "L"]])), "bmkg")} position={[PETUGAS[0], 0.05, PETUGAS[2]]} height={1.64} card={CARD_PBR} />}
 
       {/* pesawat + penumpang */}
       {f >= ls(12) - 10 && f < ls(18) && (
@@ -243,7 +256,7 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
           {f >= ls(13) - 4 && f < ls(14) + 12 && [[2.5, 0.55], [2.5, -0.55], [1.45, 0.55], [1.45, -0.55], [0.4, 1.05]].map(([x, z], i) => {
             const t = penumpangT(i);
             const j = lompatY(t, 0.42);
-            const base = stand(WARGA[(i + 2) % WARGA.length], "duduk", [[0, "senang"], [wf(13, 1), "kaget"]], 60 + i);
+            const base = stand(PENUMPANG[i % PENUMPANG.length], "duduk", [[0, "senang"], [wf(13, 1), "kaget"]], 60 + i);
             const kena = f >= wf(13, 1) && f < wf(13, 1) + 30;
             return <RetroCard key={i} p={{ ...base, squash: j.sq, armL: j.y > 0.05 ? [150, 10] : base.armL, armR: j.y > 0.05 ? [160, 10] : base.armR, expr: kena ? "kaget" : base.expr, dizzy: kena && f > wf(13, 1) + 8 } as RetroParams} position={[plx + x, PL_Y - 0.9 + 0.32 + j.y, PL_Z + z]} height={1.5} card={{ ...CARD_PBR, contactShadow: false }} />;
           })}
