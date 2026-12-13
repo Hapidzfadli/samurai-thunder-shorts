@@ -256,3 +256,32 @@ Lembar QA semua fitur: komposisi `SheetUpgradeTokoh` (`src/characters/sheets/Upg
   (close-up disengaja: batas 0,3 m). Tokoh di belakang/luar bingkai diabaikan; lintasan cepat (> 0,5 m/frame) = peringatan (wipe sekilas).
 - Bug yang memicu: Lompat Bareng v2 — kepala warga raksasa menutupi layar di frame 425, 860, 1818–1822 dan sepanjang 1828–1884
   (kamera diletakkan di sela barisan warga). Perbaikan: kamera di depan barisan, bukan di selanya.
+
+## 7. Pakaian & Aksesori Menyesuaikan Cerita (STANDAR 13 Des 2026)
+
+Lembar QA: `SheetAksesori` → [`exports/qa/aksesori-qa.jpg`](../exports/qa/aksesori-qa.jpg). Kode: `src/characters/pakaian.ts` (gambar) + `kostum.ts` (preset & cerita).
+Semua digambar di 3 tampak (depan, samping, belakang) dan ikut sisi cahaya; tidak perlu sprite baru.
+
+### 7a. Aksesori bersepasang slot (`aksesori: [...]`)
+- 29 jenis, `SLOT_AKS`: **kepala** `helmProyek helmMotor` · **wajah** `masker kacamataHitam kacamataBaca plester` · **leher** `handuk idKantor kamera stetoskop syal kalung` ·
+  **badan** `rompiProyek rompiSatpam jaketOjol jaket jasLab sarungSelempang` · **pinggang** `tasPinggang sarung kunciGantung` · **tangan** `jamTangan gelang` ·
+  **kaki** `sandal sepatuBot sepatuSekolah` · **punggung** `ransel tasSelempang kotakOjol`.
+- Item boleh berwarna sendiri: `{ jenis: "ransel", warna: "#3a7ac0" }` (bawaan `WARNA_AKS`). Jenis sama ditulis dua kali → yang terakhir menang.
+- Urutan gambar sudah benar per lapis (punggung di belakang badan, jaket/rompi di atas kaos, lengan jaket mengikuti siku, helm di atas rambut/hijab).
+
+### 7b. Motif kain & tulisan kaos
+- `motif`: `polos garis kotak batik kawung bunga loreng` (+ `motifWarna`); motif ikut bayangan badan.
+- `teksKaos: "SAYA BUKAN BMKG"` (maks 2 baris, `\n`; `teksKaosWarna`) = **gag teks diegetik** murah (aturan emas 7). Hanya tampak depan.
+
+### 7c. Kondisi berubah sesuai alur
+- `kondisi: { basah, lumpur, debu, sobek, gosong }` (0..1). `basah ≥ 0,4` memunculkan tetes air; `gosong` juga menghitamkan wajah.
+- Ikat ke linimasa: `kondisi: kondisiAt(f, [[0, {}], [L.ls(4), { lumpur: 0.4 }], [L.ls(7), { lumpur: 1, sobek: 0.5 }]])`
+  (interpolasi linear; pasang di frame benturan yang sama dengan efek lumpur/air, §4).
+
+### 7d. Kostum profesi & figuran per lokasi
+- `KOSTUM` (20): `petani ojol guru dokter satpam tukang pedagang santri ibuRumah anakSD anakSMP anakSMA pns nelayan petugasBMKG polisi mahasiswa kantoran wartawan pemancing`.
+- `pakaiKostum(warga, "ojol", [tambahan])`: gabung aman (hijab dipertahankan, helm melepas topi bawaan, aksesori digabung).
+- `kostumDariCerita("tukang ojek mengantar…")` → nama kostum dari kata kunci naskah (cadangan `undefined`).
+- `wargaAcak(seed, { lokasi: "pasar" })`: ±55% figuran memakai kostum `KOSTUM_LOKASI[lokasi]` (anak hanya kostum anak), sisanya warga biasa dengan hiasan acak
+  (motif, jam, tas, kacamata, masker, sandal, gelang). Lokasi: `kampung pasar sawah sekolah proyek masjid kantor pantai rumahSakit jalan kampus`; `pKostum` mengatur peluang.
+- **Wajib**: tokoh utama berkostum sesuai perannya di naskah, figuran pakai `lokasi` adegan; kondisi baju berubah bila cerita menyebut basah/lumpur/ledakan.

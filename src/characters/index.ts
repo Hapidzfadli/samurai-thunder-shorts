@@ -8,3 +8,5 @@ export * from "./alat2d";
 export * from "./props2d";
 export * from "./ekspresiTag";
 export * from "./warga";
+export * from "./pakaian";
+export * from "./kostum";

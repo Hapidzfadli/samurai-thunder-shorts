@@ -8,6 +8,8 @@
 /* warga figuran memakai generator ini. Deterministik per `seed`.       */
 /* ================================================================== */
 import { KULIT, type RetroBuild, type RetroParams } from "./drawRetro";
+import { KOSTUM, KOSTUM_LOKASI, pakaiKostum, type Lokasi, type NamaKostum } from "./kostum";
+import type { AksItem, Motif } from "./pakaian";
 
 const rng = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const pilih = <T,>(a: readonly T[], r: number): T => a[Math.min(a.length - 1, Math.floor(r * a.length))];
@@ -28,6 +30,14 @@ export type OpsiWarga = {
   /** peluang anak & lansia (bawaan 0,2 & 0,15) */
   pAnak?: number;
   pLansia?: number;
+  /** lokasi adegan: sebagian warga memakai kostum profesi yang cocok (KOSTUM_LOKASI) */
+  lokasi?: Lokasi;
+  /** paksa kostum tertentu */
+  kostum?: NamaKostum;
+  /** peluang memakai kostum lokasi (bawaan 0,55) */
+  pKostum?: number;
+  /** false = tanpa aksesori/motif acak tambahan */
+  hiasan?: boolean;
 };
 
 export type Warga = RetroParams & { jk: "l" | "p"; tinggi: number; tinggiBadan: number };
@@ -70,6 +80,27 @@ export const wargaAcak = (seed: number, o: OpsiWarga = {}): Warga => {
     if (jk === "l" && r(17) < 0.4) p.collar = true;
   }
   if (umur === "dewasa" && jk === "l" && r(18) < 0.25) { p.collar = true; p.buttons = true; }
+  // hiasan acak: motif kain & aksesori kecil sehari-hari
+  if (o.hiasan !== false) {
+    if (r(19) < 0.3) p.motif = pilih(["garis", "kotak", "bunga", "batik", "garis"] as Motif[], r(20));
+    const aks: AksItem[] = [];
+    if (umur !== "anak" && r(21) < 0.25) aks.push("jamTangan");
+    if (r(22) < 0.12) aks.push(umur === "anak" ? "ransel" : "tasSelempang");
+    if (umur === "dewasa" && r(23) < 0.06) aks.push("kacamataHitam");
+    if (r(24) < 0.05) aks.push("masker");
+    if (r(25) < 0.3) aks.push({ jenis: "sandal", warna: pilih(["#2f6db5", "#c0392b", "#3a3a40", "#3c9a5a"], r(26)) });
+    if (jk === "p" && umur !== "anak" && r(27) < 0.25) aks.push("gelang");
+    if (aks.length) p.aksesori = aks;
+  }
+  // kostum profesi sesuai lokasi/cerita
+  let kos = o.kostum;
+  if (!kos && o.lokasi && r(28) < (o.pKostum ?? 0.55)) {
+    const cocok = KOSTUM_LOKASI[o.lokasi].filter((k) => Boolean(KOSTUM[k].anak) === (umur === "anak"));
+    if (cocok.length) kos = pilih(cocok, r(29));
+  }
+  if (kos) {
+    return pakaiKostum(p, kos);
+  }
   return p;
 };
 

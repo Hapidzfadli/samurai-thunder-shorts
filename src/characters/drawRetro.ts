@@ -7,6 +7,7 @@
 /*   - garis tinta TEBAL, lengan/kaki garis tinta, tangan bulatan pekat */
 /* Kanvas 600x1000 (sama dengan BeanCard), telapak di y = 960.          */
 /* ================================================================== */
+import { aksBelakangBadan, aksDepanBadan, aksKaki, aksKepala, aksLengan, aksWajah, daftarAks, kainMotif, kondisiKain, teksKaos, tetesAir, type AksItem, type GeoBadan, type Kondisi, type Motif } from "./pakaian";
 export type RetroBuild = "kurus" | "sedang" | "gendut" | "pir" | "kekar";
 export type RetroExpr = "senang" | "licik" | "datar" | "kaget" | "marah" | "takut" | "meringis" | "sedih" | "nyengir" | "tertawa" | "bingung" | "bangga" | "lega";
 export type RetroView = "front" | "back" | "side" | "sideR" | "sideL";
@@ -93,6 +94,13 @@ export type RetroParams = {
   tongkat?: string | boolean; // tongkat jalan di tangan kanan (warna kayu atau true)
   handL?: Tangan; // bentuk tangan: bulat (bawaan) | genggam | tunjuk | jempol | telapak
   handR?: Tangan;
+  /* ---- pakaian & aksesori (pakaian.ts, kostum.ts) ---- */
+  aksesori?: AksItem[]; // slot kepala/wajah/leher/badan/pinggang/tangan/kaki/punggung
+  motif?: Motif; // motif kain baju
+  motifWarna?: string;
+  kondisi?: Kondisi; // basah/lumpur/debu/sobek/gosong 0..1
+  teksKaos?: string; // tulisan di dada kaos ("\n" = baris baru)
+  teksKaosWarna?: string;
 };
 export type Tangan = "bulat" | "genggam" | "tunjuk" | "jempol" | "telapak";
 export const TANGAN: readonly Tangan[] = ["bulat", "genggam", "tunjuk", "jempol", "telapak"] as const;
@@ -383,8 +391,10 @@ const drawBody = (c: CanvasRenderingContext2D, p: RetroParams, r: Rig) => {
   const path = bodyPath(r);
   const box: [number, number, number, number] = [cx - s.bw / 2, bodyTop - 20, cx + s.bw / 2, hipY + 26];
   paint(c, path, p.shirt, box, light, { cel: 0.32 });
+  const geo = geoDepan(p, r);
   c.save();
   c.clip(path);
+  kainMotif(c, p, geo);
   const pyPants = hipY - s.bh * (p.pantsFrac ?? 0.2);
   // celana / pita bawah
   if (p.pants) {
@@ -489,12 +499,15 @@ const drawBody = (c: CanvasRenderingContext2D, p: RetroParams, r: Rig) => {
       c.beginPath(); c.ellipse(cx - 14, wy + 7, 13, 8, -0.3, 0, 7); c.ellipse(cx + 14, wy + 7, 13, 8, 0.3, 0, 7); c.fill(); c.stroke();
     }
   }
+  teksKaos(c, p, geo);
   // lipatan kain: lengkung putih tipis (seperti sorotan kain di referensi)
   c.strokeStyle = "rgba(255,255,255,0.55)"; c.lineWidth = 5; c.lineCap = "round";
   const fy = bodyTop + s.bh * 0.5;
   [[-0.26, 0], [-0.22, 0.1], [0.24, 0.05]].forEach(([dx, dy], i) => { const x = cx + dx * s.bw, y = fy + dy * s.bh; c.beginPath(); c.moveTo(x - 14, y); c.quadraticCurveTo(x, y + 9 + i * 2, x + 16, y - 2); c.stroke(); });
+  kondisiKain(c, p, geo);
   c.restore();
   ink(c, path);
+  tetesAir(c, p, geo);
 };
 
 /* ---------------------------------------------------------- kepala */
@@ -1010,7 +1023,8 @@ const drawHairBack = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, c
   ink(c, h, 12);
 };
 
-export const retroHead = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, cy: number, R: number) => {
+export const retroHead = (c: CanvasRenderingContext2D, p0: RetroParams, cx: number, cy: number, R: number) => {
+  const p = normalisasi(p0);
   if (isSideRight(p)) {
     drawHeadSide(c, p, cx, cy, R);
     return;
@@ -1039,19 +1053,27 @@ export const retroHead = (c: CanvasRenderingContext2D, p: RetroParams, cx: numbe
   // kilap tepi sisi terang
   c.strokeStyle = "rgba(255,255,255,0.9)"; c.lineWidth = 8; c.beginPath(); c.arc(cx, cy, R * 0.9, light > 0 ? -0.9 : Math.PI + 0.3, light > 0 ? -0.3 : Math.PI + 0.9); c.stroke();
   c.restore();
-  if (!back) drawFace(c, p, cx, cy, R);
+  if (!back) { drawFace(c, p, cx, cy, R); aksWajah(c, p, cx, cy, R, "front"); }
   ink(c, head);
   if (p.hat === "hijab") { /* rambut tertutup hijab */ }
   else if (back) drawHairBack(c, p, cx, cy, R, light);
   else drawHair(c, p, cx, cy, R, head, light);
   if (!back && (p.browL || p.browR)) drawBrows(c, p, cx, cy, R);
   drawHat(c, p, cx, cy, R, light, back ? "back" : "front");
+  aksKepala(c, p, cx, cy, R, back ? "back" : "front", light);
 };
 
 const drawRetroFront = (c: CanvasRenderingContext2D, p: RetroParams) => {
   const r = rig(p);
   const light = p.light ?? 1;
+  const geo = geoDepan(p, r);
+  aksBelakangBadan(c, p, geo);
   drawLegs(c, p, r);
+  {
+    const L = r.s.leg / 2, kn: Pt[] = [], ft: Pt[] = [];
+    ([[r.hipL, p.legL ?? [4, -2]], [r.hipR, p.legR ?? [-4, 2]]] as [Pt, [number, number]][]).forEach(([h, a]) => { const k = tip(h[0], h[1], L, a[0]); kn.push(k); ft.push(tip(k[0], k[1], L - 8, a[0] + a[1])); });
+    aksKaki(c, p, { mode: geo.mode, lutut: kn as [Pt, Pt], kaki: ft as [Pt, Pt] });
+  }
   drawBody(c, p, r);
   if (p.belly && p.belly > 0.01) {
     const b = Math.min(1.1, p.belly), { s, cx, bodyTop, hipY } = r;
@@ -1076,8 +1098,10 @@ const drawRetroFront = (c: CanvasRenderingContext2D, p: RetroParams) => {
     const a = p.armR ?? [16, -8], L = r.s.arm / 2, el = tip(r.shR[0], r.shR[1], L, a[0]);
     drawTongkat(c, tip(el[0], el[1], L, a[0] + a[1]), typeof p.tongkat === "string" ? p.tongkat : "#8a5a32", -1);
   }
+  aksDepanBadan(c, p, geo);
   drawArm(c, p, r, "L");
   drawArm(c, p, r, "R");
+  aksLengan(c, p, geo);
   c.save();
   if (p.headTilt) { c.translate(r.headCx, r.headCy + r.R); c.rotate(R_(p.headTilt)); c.translate(-r.headCx, -r.headCy - r.R); }
   // bayangan kepala ke badan
@@ -1177,7 +1201,36 @@ export const retroJoints = (p: RetroParams) => {
   return { hip: [r.cx, r.hipY - 14] as Pt, hand: [retroHandCanvas(p, "L"), retroHandCanvas(p, "R")] as [Pt, Pt], foot: [[r.hipL[0], GROUND - 17], [r.hipR[0], GROUND - 17]] as [Pt, Pt], head: [r.headCx, r.headCy] as Pt };
 };
 
-export const drawRetro = (c: CanvasRenderingContext2D, p: RetroParams) => {
+/** Aksesori yang memakai parameter lama: kacamata baca = glasses round; gosong = jelaga di wajah. */
+const normalisasi = (p: RetroParams): RetroParams => {
+  if (!p.aksesori?.length && !p.kondisi?.gosong) return p;
+  const q = { ...p };
+  if (daftarAks(p).has("kacamataBaca")) q.glasses = "round";
+  if (p.kondisi?.gosong) q.soot = Math.max(p.soot ?? 0, p.kondisi.gosong * 0.8);
+  return q;
+};
+
+/** Geometri badan tampak depan/belakang untuk pakaian.ts. */
+const geoDepan = (p: RetroParams, r: Rig): GeoBadan => {
+  const { s, cx, bodyTop, hipY } = r;
+  const lengan = (side: "L" | "R") => {
+    const sh = side === "L" ? r.shL : r.shR;
+    const a = (side === "L" ? p.armL : p.armR) ?? [side === "L" ? -16 : 16, side === "L" ? 8 : -8];
+    const L = s.arm / 2, el = tip(sh[0], sh[1], L, a[0]);
+    return { sh, el, hd: tip(el[0], el[1], L, a[0] + a[1]) };
+  };
+  const A = lengan("L"), B = lengan("R");
+  return {
+    mode: isBackView(p) ? "back" : "front", light: p.light ?? 1, cx,
+    y: (t) => bodyTop + t * s.bh,
+    x: (t, d) => cx + d * (s.bw / 2) * s.prof(Math.max(0, Math.min(1, t))),
+    path: bodyPath(r), pyPants: hipY - s.bh * (p.pantsFrac ?? 0.2), leher: [r.headCx, bodyTop],
+    bahu: [A.sh, B.sh], siku: [A.el, B.el], tangan: [A.hd, B.hd], lenganKurva: true, tanah: GROUND, seed: p.seed ?? 1,
+  };
+};
+
+export const drawRetro = (c: CanvasRenderingContext2D, p0: RetroParams) => {
+  const p = normalisasi(p0);
   const sq = p.squash ?? 0;
   const ln = p.lean ?? 0;
   if (ln) { c.save(); c.translate(300, GROUND); c.rotate(R_(ln)); c.translate(-300, -GROUND); }
@@ -1362,8 +1415,10 @@ const drawHeadSide = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, c
   // hidung kecil (tonjolan profil)
   c.save(); c.fillStyle = K.hidung; c.beginPath(); c.ellipse(cx + R * 1.0, cy + R * 0.16, R * 0.1, R * 0.09, 0, 0, Math.PI * 2); c.fill();
   c.strokeStyle = INK; c.lineWidth = 12; c.lineCap = "round"; c.beginPath(); c.arc(cx + R * 1.0, cy + R * 0.16, R * 0.1, -1.45, 1.45); c.stroke(); c.restore();
+  aksWajah(c, p, cx, cy, R, "side");
   if (p.hat !== "hijab") drawHairSide(c, p, cx, cy, R, light);
   drawHat(c, p, cx, cy, R, light, "side");
+  aksKepala(c, p, cx, cy, R, "side", light);
 };
 
 const drawRetroSide = (c: CanvasRenderingContext2D, p: RetroParams, mirrorLeft = false) => {
@@ -1397,6 +1452,7 @@ const drawRetroSide = (c: CanvasRenderingContext2D, p: RetroParams, mirrorLeft =
     c.save(); c.fillStyle = INK; c.beginPath(); c.ellipse(f[0] + 16, f[1] + 4, 31, 13, 0, 0, Math.PI * 2); c.fill();
     c.fillStyle = "rgba(255,255,255,0.28)"; c.beginPath(); c.ellipse(f[0] + 24, f[1] - 1, 10, 3.5, 0, 0, Math.PI * 2); c.fill(); c.restore();
   });
+  aksKaki(c, p, { mode: "side", lutut: sr.knee, kaki: sr.foot });
   if (p.tongkat) drawTongkat(c, sr.hand[1], typeof p.tongkat === "string" ? p.tongkat : "#8a5a32", -1);
   c.save();
   c.translate(hip[0], hip[1]); c.rotate(th);
@@ -1405,8 +1461,16 @@ const drawRetroSide = (c: CanvasRenderingContext2D, p: RetroParams, mirrorLeft =
   const path = sideBodyPath(s, top, bot, fr, bk);
   const H = bot - top, bd = s.bw * 0.56;
   const xr = (t: number) => (bd / 2) * s.prof(t) * fr;
+  const geo: GeoBadan = {
+    mode: "side", light, cx: 0, y: (t) => top + t * H,
+    x: (t, d) => (d > 0 ? fr : -bk) * (bd / 2) * s.prof(Math.max(0, Math.min(1, t))),
+    path, pyPants: bot - s.bh * (p.pantsFrac ?? 0.2), leher: [4, top], bahu: [sr.sh, sr.sh], siku: sr.elbowL, tangan: sr.handL,
+    lenganKurva: false, tanah: GROUND - hip[1], seed: p.seed ?? 1,
+  };
+  aksBelakangBadan(c, p, geo);
   paint(c, path, p.shirt, [-bd / 2, top - 16, bd / 2, bot + 8], light, { cel: 0.34 });
   c.save(); c.clip(path);
+  kainMotif(c, p, geo);
   if (p.pants) {
     const py = bot - s.bh * (p.pantsFrac ?? 0.2);
     c.save(); const pp = new Path2D(); pp.rect(-bd, py, bd * 2, s.bh); c.clip(pp); paint(c, path, p.pants, [-bd / 2, top - 16, bd / 2, bot + 8], light, { cel: 0.34, rim: false }); c.restore();
@@ -1444,9 +1508,12 @@ const drawRetroSide = (c: CanvasRenderingContext2D, p: RetroParams, mirrorLeft =
   if (p.badge) { c.fillStyle = p.badge; c.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? 6 : 14; c.lineTo(xr(0.3) - 30 + Math.cos(a) * rr, top + H * 0.3 + Math.sin(a) * rr); } c.closePath(); c.fill(); c.strokeStyle = INK; c.lineWidth = 3; c.stroke(); }
   c.strokeStyle = "rgba(255,255,255,0.55)"; c.lineWidth = 5; c.lineCap = "round";
   [[-0.1, 0.55], [0.0, 0.7]].forEach(([dx, ty], i) => { const x = dx * bd, y = top + H * ty; c.beginPath(); c.moveTo(x - 14, y); c.quadraticCurveTo(x, y + 9 + i * 2, x + 16, y - 2); c.stroke(); });
+  kondisiKain(c, p, geo);
   c.restore();
   ink(c, path);
+  tetesAir(c, p, geo);
   if (p.collar) { c.fillStyle = "#f6f0ea"; c.strokeStyle = INK; c.lineWidth = 5; c.lineJoin = "round"; const k = new Path2D(); k.moveTo(8, top + 4); k.lineTo(xr(0.02) - 2, top - 8); k.lineTo(xr(0.02) - 14, top + 30); k.closePath(); c.fill(k); c.stroke(k); }
+  aksDepanBadan(c, p, geo);
   // kepala (condong sedikit melawan badan agar tetap menatap ke depan)
   const nk: Pt = [4, top + 8];
   c.save();
@@ -1455,6 +1522,7 @@ const drawRetroSide = (c: CanvasRenderingContext2D, p: RetroParams, mirrorLeft =
   drawHeadSide(c, { ...p, light }, sr.headL[0], sr.headL[1], s.R);
   c.restore();
   drawArmSide(c, sr, 1, p.gloves, sp.handR); // lengan dekat digambar paling depan (boleh menutupi kepala saat diangkat)
+  aksLengan(c, p, geo, [1]);
   c.restore();
   c.restore();
 };
