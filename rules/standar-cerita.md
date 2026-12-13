@@ -16,7 +16,8 @@
   - **Panduan masalah → solusi (B)**: 85–95 dtk, 190–210 kata.
   - **Misteri → sains (C)**: 95–100 dtk, 220–235 kata.
 - **Kerapatan gagasan**: satu gagasan/aksi baru tiap **±2,5–3 dtk** (A: 2,6 dtk; C: 2,9 dtk). B lebih jarang (±4,9 dtk) karena visual proses; bila membuat tutorial, selipkan gag kecil agar tidak melebihi 5 dtk tanpa kejutan.
-- Bila naskah melebihi batas: **pangkas adegan**, jangan mempercepat audio lebih dari 1,1×.
+- Bila naskah melebihi batas: **pangkas adegan/naskah**. **Narasi tidak dipadatkan** (13 Des 2026, keputusan pengguna): suara ElevenLabs dipakai apa adanya, tanpa `atempo` dan tanpa merapatkan jeda. Durasi diatur hanya lewat panjang naskah sebelum generate.
+- **Anggaran kata untuk ElevenLabs "Hary"** (terukur di video "Lompat Bareng": 162 kata = 84,4 dtk, ±115 kata/menit termasuk jeda alami): kira-kira **1,9 kata/dtk**. Jadi komedi 60–65 dtk ≈ **115–125 kata**, panduan 85–95 dtk ≈ 165–180 kata, misteri 95–100 dtk ≈ 180–190 kata. Angka kata/menit di §2 adalah acuan gaya penulisan (narator acuan), bukan alasan mempercepat suara.
 
 ## 2. Tempo bicara (terukur)
 | Ukuran | A | B | C | Aturan standar |

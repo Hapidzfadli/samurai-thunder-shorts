@@ -1,9 +1,8 @@
-"""Audio Short "Gimana kalo semua orang Indonesia lompat bareng?" (komedi eskalasi, ±65 dtk, 30 fps).
+"""Audio Short "Gimana kalo semua orang Indonesia lompat bareng?" (komedi eskalasi, ±86 dtk, 30 fps).
 
   python3 scripts/audio/build_lompat_bareng.py [--timing]
 Masukan : src/videos/lompat-bareng/data/voice.json + public/audio/lompat_bareng_voice.wav
-          (narasi ElevenLabs "Hary" lewat scripts/audio/eleven_ke_voice.py --tempo 1.15 --jeda 0.42 0.34;
-           dua kalimat dibuang dari rekaman + jeda dramatis 0,5 dtk sebelum pembalikan)
+          (narasi ElevenLabs "Hary" APA ADANYA lewat scripts/audio/eleven_ke_voice.py: tanpa percepatan & tanpa merapatkan jeda)
 Keluaran: src/videos/lompat-bareng/data/timing.json, public/audio/lompat_bareng_master.mp3 (-14 LUFS)
           narasi + musik komedi terus (ducking ringan) + suasana kampung + SFX padat ±1/dtk
 """
@@ -108,14 +107,14 @@ def musik(total: float, ip_t, ip_v) -> np.ndarray:
 
 
 # intensitas: hook ceria → naik di eskalasi → turun saat sains → naik lagi di payoff
-IP_T = [0, LS[2], LS[3], LS[8], LS[12], LS[15], LS[18], LS[19], LS[22], TOTAL]
+IP_T = [0, LS[2], LS[3], LS[8], LS[12], LS[15], LS[19], LS[20], LS[24], TOTAL]
 IP_V = [0.55, 0.7, 0.75, 0.85, 1.0, 0.35, 0.5, 0.6, 1.0, 0.8]
 mus = musik(TOTAL, IP_T, IP_V)[: len(out)]
 env = np.convolve((np.abs(vo) > 0.02).astype(np.float32), np.ones(int(0.25 * SR)) / int(0.25 * SR), "same")
 duck = 1.0 - 0.35 * np.clip(env * 3, 0, 1)
 # jeda musik singkat (rem tangan) tepat sebelum "Ternyata" = jeda dramatis pembalikan
 stop = np.ones(len(out), np.float32)
-a, b = int((LS[20] - 0.5) * SR), int(LS[20] * SR)
+a, b = int((LS[22] - 0.5) * SR), int(LS[22] * SR)
 stop[a:b] = np.linspace(1, 0.15, b - a)
 out[: len(mus)] += mus * (0.30 * duck[: len(mus), None] * stop[: len(mus), None])
 
@@ -123,7 +122,7 @@ out[: len(mus)] += mus * (0.30 * duck[: len(mus), None] * stop[: len(mus), None]
 E.bed(out, kit("angin", dur=TOTAL), 0, TOTAL, 0.06, fade=0.6)
 E.bed(out, kit("keramaian", dur=LS[12] - LS[2]), LS[2] - 0.2, LS[12], 0.12, fade=0.8)
 E.bed(out, kit("mesin", dur=LS[14] - LS[12]), LS[12] - 0.2, LS[14], 0.10, fade=0.5)  # dengung kabin pesawat
-E.bed(out, kit("ruang", dur=LS[22] - LS[19]), LS[19], LS[22], 0.08, fade=0.5)
+E.bed(out, kit("ruang", dur=LS[24] - LS[20]), LS[20], LS[24], 0.08, fade=0.5)
 
 # ---------------------------------------------------------------- SFX per kalimat (swoosh kamera) + gag
 for i, t in enumerate(LS):
@@ -177,25 +176,26 @@ E.put(out, kit("tik"), wsec(14, 5), 0.25)
 E.put(out, kit("melesat"), LS[15], 0.35)       # kamera naik tinggi
 E.put(out, kit("hud"), wsec(16, 3), 0.3)       # lup proton
 E.put(out, kit("denting"), wsec(16, 4), 0.25)
-lompat(LS[17], 0.5, banyak=True)               # semua mendarat → debu
-E.put(out, kit("sub_drop"), LS[17] + 0.55, 0.35)
-E.put(out, kit("pop"), wsec(17, 4), 0.2)       # angka TNT
-E.put(out, kit("denting"), LS[18] + 0.4, 0.2)  # gelas bergetar
-E.put(out, kit("denting"), LS[18] + 0.7, 0.15)
-E.put(out, kit("denting"), wsec(18, 6), 0.18)
+lompat(wsec(17, 2) - 0.75, 0.5, banyak=True)    # semua mendarat di kata "mendarat" → debu
+E.put(out, kit("sub_drop"), wsec(17, 2) - 0.2, 0.35)
+E.put(out, kit("pop"), wsec(18, 4), 0.2)       # angka TNT
+E.put(out, kit("denting"), LS[19] + 0.4, 0.2)  # gelas bergetar
+E.put(out, kit("denting"), LS[19] + 0.7, 0.15)
+E.put(out, kit("denting"), wsec(19, 6), 0.18)
 for j in range(4):                              # HP berdering
-    E.put(out, kit("bip"), LS[19] + 0.2 + j * 0.28, 0.32)
-E.put(out, kit("decit"), wsec(19, 5), 0.2)     # kaget
-E.put(out, kit("pop"), wsec(20, 0) + 0.1, 0.3)  # "Ternyata"
-E.put(out, kit("hud"), wsec(21, 2), 0.3)        # sensor
+    E.put(out, kit("bip"), LS[20] + 0.2 + j * 0.28, 0.32)
+E.put(out, kit("decit"), wsec(20, 5), 0.2)     # kaget
+E.put(out, kit("telan"), LS[21] + 0.9, 0.3)  # "siap dimarahin" (gulp)
+E.put(out, kit("pop"), wsec(22, 0) + 0.1, 0.3)  # "Ternyata"
+E.put(out, kit("hud"), wsec(23, 2), 0.3)        # sensor
 for j in range(6):
-    E.put(out, kit("tik"), wsec(21, 3) + j * 0.12, 0.14)  # pena seismograf
-E.put(out, kit("gong"), wsec(22, 2), 0.3)       # resmi
-E.put(out, kit("pop"), wsec(22, 3), 0.3)
-E.put(out, kit("pop"), wsec(22, 3) + 0.15, 0.25)
-E.put(out, kit("keramaian", dur=2.5), wsec(22, 2), 0.25)  # sorak warga
-E.put(out, kit("tik"), wsec(23, 2), 0.25)       # ayam masih diam
-E.put(out, kit("swoosh"), LS[24] + 1.2, 0.2)
+    E.put(out, kit("tik"), wsec(23, 3) + j * 0.12, 0.14)  # pena seismograf
+E.put(out, kit("gong"), wsec(24, 2), 0.3)       # resmi
+E.put(out, kit("pop"), wsec(24, 3), 0.3)
+E.put(out, kit("pop"), wsec(24, 3) + 0.15, 0.25)
+E.put(out, kit("keramaian", dur=2.5), wsec(24, 2), 0.25)  # sorak warga
+E.put(out, kit("tik"), wsec(25, 2), 0.25)       # ayam masih diam
+E.put(out, kit("swoosh"), LS[26] + 1.2, 0.2)
 E.put(out, kit("boing"), TOTAL - 0.55, 0.35)    # ayam akhirnya lompat kecil (gag penutup)
 
 # ---------------------------------------------------------------- SFX aksi tokoh: frame kontak dari data/aksi_events.json

@@ -23,11 +23,13 @@
  {"scene": "s04_sains", "lines": [
   ["tegas", "Terus, Bumi gesernya berapa?"],
   ["tegas", "Lebih kecil dari satu proton."],
+  ["santai", "Begitu kalian mendarat, Bumi balik lagi."],
   ["santai", "Tenaganya kira-kira sebelas ton TNT."],
   ["santai", "Tapi kesebar ke seluruh negeri. Jadi cuma bergetar."]
  ]},
  {"scene": "s05_balik", "lines": [
   ["tegang", "Lima menit kemudian, BMKG nelpon kamu.", {"tokoh": "bayu", "aksi": "startle", "kata": "nelpon"}],
+  ["tegang", "Kamu udah siap dimarahin."],
   ["santai", "Ternyata mereka minta diulang tiap tahun."],
   ["santai", "Buat ngetes sensor getaran se-Indonesia."]
  ]},

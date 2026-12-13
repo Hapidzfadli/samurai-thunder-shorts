@@ -101,7 +101,7 @@ const FAR: [number, number][] = (() => {
 })();
 
 /* ---------------------------------------------------------------- jadwal lompat kerumunan (frame mulai, termasuk jongkok 6 frame) */
-const BARENG: number[] = [wf(1, 3) - 6, wf(2, 5) - 6, wf(5, 3) - 6, ls(14) + 2, ls(14) + 34, ls(17) - 16, wf(22, 3) - 4];
+const BARENG: number[] = [wf(1, 3) - 6, wf(2, 5) - 6, wf(5, 3) - 6, ls(14) + 2, ls(14) + 34, wf(17, 2) - 22, wf(24, 3) - 4];
 /** gelombang "284 juta" berjalan dari tengah ke tepi */
 const gelombang = (x: number) => ls(3) + 14 + Math.abs(x) * 0.9;
 const mulaiLompat = (f: number, i: number, x: number): number => {
@@ -163,21 +163,21 @@ const CAM: number[][] = [
   [ls(16) + 22, SAINS[0], 1.55, 4.3, SAINS[0], 1.5, SAINS[2], 44, 0],
   [ls(17) - 6, 4.1, 1.17, 2.75, 4.1, 1.14, SAINS[2], 30, 0],
   [ls(17) + 10, -2.2, 2.3, 14.0, 0, 1.2, 4.5, 46, -5],
-  [ls(18) - 6, 0, 1.8, 12.4, 0, 1.2, 4.5, 46, 0],
-  [ls(18) + 14, GELAS[0] + 0.05, 0.98, 2.55, GELAS[0], 0.8, GELAS[2], 32, 0],
-  [wf(18, 6) - 4, GELAS[0] + 0.05, 0.95, 2.4, GELAS[0], 0.8, GELAS[2], 30, 0],
-  [ls(19) + 10, 10.5, 1.4, 3.9, 10.2, 1.05, 0.95, 42, -3],
-  [ls(20) - 6, 10.4, 1.4, 3.6, 10.2, 1.05, 0.95, 42, 0],
-  [ls(20) + 16, -2.4, 1.6, 4.4, -3.6, 1.2, 0.3, 44, 6],
-  [ls(21) - 4, -2.6, 1.55, 4.0, -3.7, 1.2, 0.2, 44, 0],
-  [ls(21) + 14, -4.15, 1.25, 0.85, -4.35, 1.18, -0.47, 40, 0],
-  [ls(22) - 6, -4.2, 1.22, 0.6, -4.35, 1.18, -0.47, 38, 0],
-  [ls(22) + 16, -2.8, 2.2, 12.6, 0, 1.8, 3.5, 46, -7],
-  [ls(23) - 8, 2.8, 2.3, 12.4, 0, 1.8, 3.5, 46, 4],
-  [ls(23) + 10, 2.3, 0.62, 10.7, 1.3, 0.38, 8.0, 40, 0],
-  [ls(24) - 4, 2.1, 0.6, 10.4, 1.3, 0.38, 8.0, 38, 0],
-  [ls(24) + 14, 0.5, 1.45, 9.7, 0, 1.25, 6.6, 42, 0],
-  [ls(24) + 60, 0.4, 1.5, 9.9, 0, 1.25, 6.6, 42, 0],
+  [ls(19) - 6, 0, 1.8, 12.4, 0, 1.2, 4.5, 46, 0],
+  [ls(19) + 14, GELAS[0] + 0.05, 0.98, 2.55, GELAS[0], 0.8, GELAS[2], 32, 0],
+  [wf(19, 6) - 4, GELAS[0] + 0.05, 0.95, 2.4, GELAS[0], 0.8, GELAS[2], 30, 0],
+  [ls(20) + 10, 10.5, 1.4, 3.9, 10.2, 1.05, 0.95, 42, -3],
+  [ls(22) - 6, 10.4, 1.4, 3.6, 10.2, 1.05, 0.95, 42, 0],
+  [ls(22) + 16, -2.4, 1.6, 4.4, -3.6, 1.2, 0.3, 44, 6],
+  [ls(23) - 4, -2.6, 1.55, 4.0, -3.7, 1.2, 0.2, 44, 0],
+  [ls(23) + 14, -4.15, 1.25, 0.85, -4.35, 1.18, -0.47, 40, 0],
+  [ls(24) - 6, -4.2, 1.22, 0.6, -4.35, 1.18, -0.47, 38, 0],
+  [ls(24) + 16, -2.8, 2.2, 12.6, 0, 1.8, 3.5, 46, -7],
+  [ls(25) - 8, 2.8, 2.3, 12.4, 0, 1.8, 3.5, 46, 4],
+  [ls(25) + 10, 2.3, 0.62, 10.7, 1.3, 0.38, 8.0, 40, 0],
+  [ls(26) - 4, 2.1, 0.6, 10.4, 1.3, 0.38, 8.0, 38, 0],
+  [ls(26) + 14, 0.5, 1.45, 9.7, 0, 1.25, 6.6, 42, 0],
+  [ls(26) + 60, 0.4, 1.5, 9.9, 0, 1.25, 6.6, 42, 0],
   [LB_FRAMES, 0.9, 2.6, 13.6, 0.3, 1.0, 6.4, 44, 0],
 ];
 const camAt = (f: number): Cam => {
@@ -185,7 +185,7 @@ const camAt = (f: number): Cam => {
   return { pos: [px, py, pz], look: [lx, ly, lz], fov, roll };
 };
 /** guncangan hanya saat benturan (pendaratan massal) */
-const SHAKE_AT = [wf(1, 3) + 16, wf(5, 3) + 16, ls(17) + 6];
+const SHAKE_AT = [wf(1, 3) + 16, wf(5, 3) + 16, wf(17, 2)];
 const shakeAt = (f: number): Vec3 => {
   let a = 0;
   for (const t of SHAKE_AT) { const u = f - t; if (u >= 0 && u < 14) a = Math.max(a, (1 - u / 14) * 0.07); }
@@ -215,14 +215,14 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
   };
 
   // Bayu: jalan (hook, baris 14, payoff) ↔ kursi warung (baris 6–9, 15–19)
-  const diKursi = (f >= ls(6) && f < ls(14)) || (f >= ls(15) && f < ls(22));
+  const diKursi = (f >= ls(6) && f < ls(14)) || (f >= ls(15) && f < ls(24));
   const bayuPos: Vec3 = diKursi ? BAYU_KURSI : BAYU_JALAN;
-  const bayuMood: [number, Mood][] = [[0, "senang"], [ls(1), "nyengir"], [ls(6), "datar"], [ls(7), "senang"], [ls(9), "curiga"], [ls(19), "kaget"], [ls(20) - 10, "kaget"], [ls(22), "tertawa"], [ls(24), "nyengir"]];
-  let bayuP = stand(BAYU, diKursi ? "duduk" : f >= ls(22) ? "senang" : "santai", bayuMood, 3, f >= ls(24) ? [[ls(24) + 20, "shrug", 1]] : [], { sweat: f >= ls(19) && f < ls(20) });
+  const bayuMood: [number, Mood][] = [[0, "senang"], [ls(1), "nyengir"], [ls(6), "datar"], [ls(7), "senang"], [ls(9), "curiga"], [ls(20), "kaget"], [ls(22) - 10, "kaget"], [ls(24), "tertawa"], [ls(26), "nyengir"]];
+  let bayuP = stand(BAYU, diKursi ? "duduk" : f >= ls(24) ? "senang" : "santai", bayuMood, 3, f >= ls(26) ? [[ls(26) + 20, "shrug", 1]] : [], { sweat: f >= ls(20) && f < ls(22) });
   let bayuY = 0;
   if (!diKursi && f >= ls(1) && !(f >= ls(5) && f < ls(6))) { const t = f - mulaiLompat(f, 0, 0); const r = poseLompat(bayuP, t); bayuP = r.p; bayuY = r.y; }
   const bayuA = kerja(bayuP, "bayu");
-  const hpNyala = f >= ls(19) && f < ls(20) + 10 ? 1 : 0;
+  const hpNyala = f >= ls(20) && f < ls(22) + 10 ? 1 : 0;
 
   // ayam: diam di tempat (tidak pernah ikut lompat) — mematuk sesekali; lompat kecil di akhir
   const ayamHop = lompatY(f - (LB_FRAMES - 22), 0.18);
@@ -239,9 +239,9 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
   };
 
   // spanduk berubah di payoff
-  const spandukTeks = f < ls(22) ? { teks: "LOMPAT SERENTAK 17.00", sub: "SE-INDONESIA · RT 03 / RW 05" } : { teks: "GEMPA PALING SOPAN SEDUNIA", sub: "JUARA 1: INDONESIA" };
+  const spandukTeks = f < ls(24) ? { teks: "LOMPAT SERENTAK 17.00", sub: "SE-INDONESIA · RT 03 / RW 05" } : { teks: "GEMPA PALING SOPAN SEDUNIA", sub: "JUARA 1: INDONESIA" };
 
-  const grade = tinggi ? { shadows: "#3a4c78", highlights: "#ffe0b0", amount: 0.24 } : f >= ls(15) && f < ls(19) ? { shadows: "#34466a", highlights: "#fff0d0", amount: 0.22 } : f >= ls(22) ? { shadows: "#4a3c70", highlights: "#ffcf88", amount: 0.32 } : { shadows: "#3c4c70", highlights: "#ffd49a", amount: 0.3 };
+  const grade = tinggi ? { shadows: "#3a4c78", highlights: "#ffe0b0", amount: 0.24 } : f >= ls(15) && f < ls(20) ? { shadows: "#34466a", highlights: "#fff0d0", amount: 0.22 } : f >= ls(24) ? { shadows: "#4a3c70", highlights: "#ffcf88", amount: 0.32 } : { shadows: "#3c4c70", highlights: "#ffd49a", amount: 0.3 };
   const sh = shakeAt(f);
 
   return (
@@ -284,7 +284,7 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
           <MejaPlastik position={MEJA} />
           <TvWarung position={TV} rotY={0.2} layar={layar} />
           <PapanJam position={JAM} rotY={-0.35} />
-          <GelasTeh position={GELAS} f={f} getar={f >= ls(17) && f < ls(19) ? (f < wf(18, 6) ? 0.5 : 1) : f >= ls(19) && f < ls(19) + 40 ? 0.6 : 0} />
+          <GelasTeh position={GELAS} f={f} getar={f >= ls(18) && f < ls(20) ? (f < wf(19, 6) ? 0.5 : 1) : f >= ls(20) && f < ls(20) + 40 ? 0.6 : 0} />
           <PapanTeks position={[0, 0, -13.5]} w={8} h={2.6} legs={7.2} draw={drawJumlah} />
           <PapanTeks position={[23.2, 0, 2.2]} w={2.6} h={0.7} legs={1.9} draw={drawZona("WIT", "#c0392b")} />
           <PapanTeks position={[12.2, 0, -0.2]} rotY={-0.2} w={1.6} h={0.45} legs={2.4} draw={drawZona("WIB", "#2f6db5")} />
@@ -292,7 +292,7 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
           <Spanduk f={f} teks={spandukTeks.teks} sub={spandukTeks.sub} position={[0, 0, 1.7]} w={5.4} h={1.15} tiang={2.6} />
           <Glb path="models/kit/kampung/pos_ronda.glb" position={POS_RONDA} scale={0.7} />
           <Toa position={TOA} pasang={f < wf(11, 3) ? 0 : smooth((f - wf(11, 3)) / 40)} getar={f >= ls(11) + 60 && f < ls(12) ? Math.sin(f * 1.3) * 0.05 : 0} />
-          <PosBmkg position={BMKG_POS} f={f} amp={f >= ls(17) && f < ls(19) ? 1 : f >= ls(20) && f < ls(22) ? 0.8 : 0.1} />
+          <PosBmkg position={BMKG_POS} f={f} amp={f >= ls(18) && f < ls(20) ? 1 : f >= ls(22) && f < ls(24) ? 0.8 : 0.1} />
           <SemakBergoyang f={f} position={[-1.2, 0, 1.4]} />
           <SemakBergoyang f={f} position={[6.4, 0, 2.2]} warna="#5a9a48" />
           {/* latar hidup: warga lewat tak peduli (hook), motor */}
@@ -300,7 +300,7 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
           {f < ls(2) && <Pejalan f={f} j={{ who: WARGA[2], dari: [5, 0, 9.0], ke: [-7, 0, 9.0], mulai: -20, durasi: 300, seed: 9 }} />}
           {f < ls(1) && <MotorLewat f={f} z={4.4} x0={-16} x1={18} mulai={-10} durasi={80} jeda={400} pengendara={WARGA[1]} />}
           {/* debu pendaratan massal */}
-          {[wf(1, 3) + 16, wf(5, 3) + 16, ls(17) + 6].map((t, k) => (f >= t && f < t + 40 ? [-6, -2, 2, 6].map((x, i) => <DustBurst key={`${k}${i}`} origin={[x, 0.05, 4.2 + (i % 2) * 1.2]} progress={(f - t) / 40} radius={1.6} size={0.9} seed={k * 7 + i} color="#e8dcc4" />) : null))}
+          {[wf(1, 3) + 16, wf(5, 3) + 16, wf(17, 2)].map((t, k) => (f >= t && f < t + 40 ? [-6, -2, 2, 6].map((x, i) => <DustBurst key={`${k}${i}`} origin={[x, 0.05, 4.2 + (i % 2) * 1.2]} progress={(f - t) / 40} radius={1.6} size={0.9} seed={k * 7 + i} color="#e8dcc4" />) : null))}
         </>
       )}
 
@@ -312,7 +312,7 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
             if (!near(x, z, 30)) return null;
             const base = stand(WARGA[i % WARGA.length], "senang", [[0, "senang"]], 20 + i);
             const r = poseLompat(base, f - mulaiLompat(f, i + 1, x));
-            return <RetroCard key={i} p={f >= ls(22) && r.y === 0 ? stand(WARGA[i % WARGA.length], "senang", [[0, "tertawa"]], 20 + i, [[ls(22) + 4 + i * 3, "cheer", 1]]) : r.p} position={[x, 0.05 + r.y, z]} height={1.62} card={CARD_PBR} />;
+            return <RetroCard key={i} p={f >= ls(24) && r.y === 0 ? stand(WARGA[i % WARGA.length], "senang", [[0, "tertawa"]], 20 + i, [[ls(24) + 4 + i * 3, "cheer", 1]]) : r.p} position={[x, 0.05 + r.y, z]} height={1.62} card={CARD_PBR} />;
           })}
           {WIT.map(([x, z], i) => {
             if (!near(x, z, 30)) return null;
@@ -336,10 +336,10 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
       {/* Pak RT memasang toa */}
       {f >= ls(10) && f < ls(13) && !diKabin && <RetroCard {...kerja(stand(PAKRT, "tegak", [[0, "datar"], [ls(11) + 50, "senang"]], 31), "pakrt")} position={[RT[0], 0.05, RT[2]]} height={1.66} card={CARD_PBR} />}
       {/* petugas BMKG */}
-      {f >= ls(17) && f < ls(23) && !diKabin && <RetroCard {...kerja(stand(BMKG, "tegak", [[0, "datar"], [wf(20, 1), "senang"]], 41, [[ls(21) + 20, "tunjuk", 1]]), "bmkg")} position={[PETUGAS[0], 0.05, PETUGAS[2]]} height={1.64} card={CARD_PBR} />}
+      {f >= ls(18) && f < ls(25) && !diKabin && <RetroCard {...kerja(stand(BMKG, "tegak", [[0, "datar"], [wf(22, 1), "senang"]], 41, [[ls(23) + 20, "tunjuk", 1]]), "bmkg")} position={[PETUGAS[0], 0.05, PETUGAS[2]]} height={1.64} card={CARD_PBR} />}
 
       {/* pesawat + penumpang */}
-      {f >= ls(12) - 10 && f < ls(17) && (
+      {f >= ls(12) - 10 && f < ls(18) && (
         <>
           <Pesawat position={[plx, PL_Y, PL_Z]} f={f} dalam={f >= ls(13) - 10 && f < ls(14) + 20} />
           {f >= ls(13) - 4 && f < ls(14) + 12 && [[2.5, 0.55], [2.5, -0.55], [1.45, 0.55], [1.45, -0.55], [0.4, 1.05]].map(([x, z], i) => {
@@ -354,7 +354,7 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
       )}
 
       {/* konfeti payoff */}
-      <Konfeti f={f} t0={wf(22, 3)} pusat={[0, 0, 5]} lebar={12} />
+      <Konfeti f={f} t0={wf(24, 3)} pusat={[0, 0, 5]} lebar={12} />
       {f >= LB_FRAMES - 75 && <PapanTeks position={[2.4, 0, 8.6]} rotY={-0.15} w={0.9} h={0.24} legs={0.3} draw={drawRekaan} />}
 
       <CinePost
@@ -381,7 +381,7 @@ const Callout2D: React.FC<{ f: number }> = ({ f }) => {
   return (
     <>
       {f >= ls(15) + 18 && f < ls(16) && <ScreenCallout worldPos={[0, 1, 5]} cam={c} label="BUMI GESER?" sublabel="284 juta × lompat 30 cm" progress={clamp01((f - ls(15) - 18) / 10)} offset={[0, -260]} />}
-      {f >= wf(17, 3) - 4 && f < ls(18) && <ScreenCallout worldPos={[0, 0.6, 4.5]} cam={c} label="≈ 11 TON TNT" sublabel="tersebar se-Indonesia" progress={clamp01((f - wf(17, 3) + 4) / 10)} offset={[0, -380]} />}
+      {f >= wf(18, 3) - 4 && f < ls(19) && <ScreenCallout worldPos={[0, 0.6, 4.5]} cam={c} label="≈ 11 TON TNT" sublabel="tersebar se-Indonesia" progress={clamp01((f - wf(18, 3) + 4) / 10)} offset={[0, -380]} />}
     </>
   );
 };

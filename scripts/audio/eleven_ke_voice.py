@@ -1,11 +1,11 @@
 """Narasi ElevenLabs (satu file utuh) -> format voice_vox.py (voice.json + wav) agar pipeline build_<slug>.py tetap sama.
 
-  python3 scripts/audio/eleven_ke_voice.py <naskah.json> <elevenlabs.mp3> <dir data video> <keluaran.wav> [--tempo 1.08] [--jeda 0.6 0.45]
+  python3 scripts/audio/eleven_ke_voice.py <naskah.json> <elevenlabs.mp3> <dir data video> <keluaran.wav>
 
---jeda MAKS JADI: jeda > MAKS dtk dirapatkan jadi JADI dtk (bawaan 0,6 -> 0,45; komedi format A: 0,42 -> 0,34).
-
-Langkah: atempo (standar 130–150 kata/menit, rules/standar-cerita.md) -> jeda > 0,6 dtk dirapatkan jadi 0,45 dtk
--> faster-whisper (CPU, `small`, kata ber-cap waktu) -> kata naskah (ejaan benar) diberi waktu lewat E.align_script
+STANDAR (13 Des 2026, pilihan pengguna): narasi ElevenLabs dipakai APA ADANYA — tanpa percepatan (atempo)
+dan tanpa merapatkan jeda. Durasi video diatur lewat panjang naskah sebelum generate, bukan dengan memadatkan suara.
+Opsi lama `--tempo X` / `--jeda MAKS JADI` hanya untuk video arsip; jangan dipakai untuk video baru.
+Langkah: dekode -> faster-whisper (CPU, `small`, kata ber-cap waktu) -> kata naskah (ejaan benar) diberi waktu lewat E.align_script
 untuk SELURUH teks sekaligus -> batas kalimat & adegan -> voice.json {fps, totalFrames, scenes[lines[...]]}.
 """
 import json
@@ -24,7 +24,7 @@ FPS = 30
 SR = E.SR
 naskah, mp3, ddir, wav_out = sys.argv[1:5]
 tempo = float(sys.argv[sys.argv.index("--tempo") + 1]) if "--tempo" in sys.argv else 1.0
-JEDA_MAKS, JEDA_JADI = (float(sys.argv[sys.argv.index("--jeda") + k]) for k in (1, 2)) if "--jeda" in sys.argv else (0.6, 0.45)
+JEDA_MAKS, JEDA_JADI = (float(sys.argv[sys.argv.index("--jeda") + k]) for k in (1, 2)) if "--jeda" in sys.argv else (1e9, 0.45)  # bawaan: jeda tidak diubah
 
 # 1) dekode + tempo
 tmp = tempfile.mkdtemp()

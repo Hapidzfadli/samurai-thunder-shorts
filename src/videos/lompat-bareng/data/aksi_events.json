@@ -1,24 +1,24 @@
 [
  {
-  "frame": 18,
+  "frame": 21,
   "jenis": "mendarat",
   "id": "jump",
   "tokoh": "bayu"
  },
  {
-  "frame": 403,
+  "frame": 488,
   "jenis": "mendarat",
   "id": "jump",
   "tokoh": "bayu"
  },
  {
-  "frame": 858,
+  "frame": 1069,
   "jenis": "palu",
   "id": "hammer",
   "tokoh": "pakrt"
  },
  {
-  "frame": 882,
+  "frame": 1093,
   "jenis": "palu",
   "id": "hammer",
   "tokoh": "pakrt"

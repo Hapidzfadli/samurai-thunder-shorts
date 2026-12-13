@@ -1,811 +1,863 @@
 {
 "fps": 30,
-"total": 1961,
+"total": 2572,
 "anchors": [
 [
 0,
 0
 ],
 [
-1961,
-1961
+2572,
+2572
 ]
 ],
 "lineStarts": [
-7,
-59,
-145,
-224,
-304,
-365,
-422,
-517,
-607,
-671,
-733,
-827,
-907,
-985,
-1049,
-1114,
-1180,
-1234,
-1303,
-1399,
-1494,
-1570,
-1660,
-1768,
-1839
+8,
+67,
+171,
+272,
+374,
+445,
+524,
+643,
+754,
+836,
+923,
+1032,
+1133,
+1226,
+1301,
+1383,
+1472,
+1544,
+1633,
+1710,
+1850,
+1959,
+2022,
+2110,
+2218,
+2351,
+2421
 ],
 "sceneStarts": [
-7,
-224,
-607,
-1114,
-1399,
-1660
+8,
+272,
+754,
+1383,
+1850,
+2218
 ],
 "words": [
 {
 "w": "Kalo",
-"from": 7,
-"to": 13
+"from": 8,
+"to": 16
 },
 {
 "w": "kamu",
-"from": 13,
-"to": 18
+"from": 16,
+"to": 21
 },
 {
 "w": "lompat",
-"from": 18,
-"to": 25
+"from": 21,
+"to": 30
 },
 {
 "w": "sendirian,",
-"from": 25,
-"to": 37
+"from": 30,
+"to": 43
 },
 {
 "w": "gak",
-"from": 37,
-"to": 42
-},
-{
-"w": "ada",
-"from": 42,
-"to": 46
-},
-{
-"w": "yang",
-"from": 46,
+"from": 43,
 "to": 49
 },
 {
-"w": "peduli.",
+"w": "ada",
 "from": 49,
-"to": 59
+"to": 53
+},
+{
+"w": "yang",
+"from": 53,
+"to": 57
+},
+{
+"w": "peduli.",
+"from": 57,
+"to": 67
 },
 {
 "w": "Kalo",
-"from": 68,
-"to": 76
+"from": 77,
+"to": 87
 },
 {
 "w": "satu",
-"from": 76,
-"to": 84
+"from": 87,
+"to": 96
 },
 {
 "w": "negara",
-"from": 84,
-"to": 94
+"from": 96,
+"to": 107
 },
 {
 "w": "lompat,",
-"from": 94,
-"to": 106
+"from": 107,
+"to": 121
 },
 {
 "w": "Bumi",
-"from": 106,
-"to": 119
+"from": 121,
+"to": 137
 },
 {
 "w": "pasti",
-"from": 119,
-"to": 127
+"from": 137,
+"to": 145
 },
 {
 "w": "geser.",
-"from": 127,
-"to": 138
+"from": 145,
+"to": 158
 },
 {
 "w": "Gimana",
-"from": 145,
-"to": 160
+"from": 171,
+"to": 189
 },
 {
 "w": "kalo",
-"from": 160,
-"to": 169
+"from": 189,
+"to": 200
 },
 {
 "w": "semua",
-"from": 169,
-"to": 175
+"from": 200,
+"to": 207
 },
 {
 "w": "orang",
-"from": 175,
-"to": 184
+"from": 207,
+"to": 216
 },
 {
 "w": "Indonesia",
-"from": 184,
-"to": 196
+"from": 216,
+"to": 230
 },
 {
 "w": "lompat",
-"from": 196,
-"to": 205
+"from": 230,
+"to": 242
 },
 {
 "w": "bareng?",
-"from": 205,
-"to": 215
+"from": 242,
+"to": 254
 },
 {
 "w": "Dua",
-"from": 224,
-"to": 241
-},
-{
-"w": "ratus",
-"from": 241,
-"to": 269
-},
-{
-"w": "delapan",
-"from": 269,
-"to": 280
-},
-{
-"w": "puluh",
-"from": 280,
-"to": 286
-},
-{
-"w": "empat",
-"from": 286,
-"to": 289
-},
-{
-"w": "juta",
-"from": 289,
-"to": 291
-},
-{
-"w": "orang.",
-"from": 291,
+"from": 272,
 "to": 294
 },
 {
-"w": "Kamu",
-"from": 304,
-"to": 312
-},
-{
-"w": "kasih",
-"from": 312,
-"to": 319
-},
-{
-"w": "aba-aba",
-"from": 319,
+"w": "ratus",
+"from": 294,
 "to": 330
 },
 {
-"w": "lewat",
+"w": "delapan",
 "from": 330,
 "to": 339
 },
 {
-"w": "televisi.",
+"w": "puluh",
 "from": 339,
-"to": 356
+"to": 344
+},
+{
+"w": "empat",
+"from": 344,
+"to": 347
+},
+{
+"w": "juta",
+"from": 347,
+"to": 349
+},
+{
+"w": "orang.",
+"from": 349,
+"to": 352
+},
+{
+"w": "Kamu",
+"from": 374,
+"to": 385
+},
+{
+"w": "kasih",
+"from": 385,
+"to": 391
+},
+{
+"w": "aba-aba",
+"from": 391,
+"to": 405
+},
+{
+"w": "lewat",
+"from": 405,
+"to": 413
+},
+{
+"w": "televisi.",
+"from": 413,
+"to": 435
 },
 {
 "w": "Tiga,",
-"from": 365,
-"to": 376
+"from": 445,
+"to": 458
 },
 {
 "w": "dua,",
-"from": 376,
-"to": 387
+"from": 458,
+"to": 470
 },
 {
 "w": "satu,",
-"from": 387,
-"to": 403
+"from": 470,
+"to": 488
 },
 {
 "w": "lompat!",
-"from": 403,
-"to": 414
+"from": 488,
+"to": 501
 },
 {
 "w": "Masalahnya,",
-"from": 422,
-"to": 449
+"from": 524,
+"to": 558
 },
 {
 "w": "Indonesia",
-"from": 449,
-"to": 462
+"from": 558,
+"to": 573
 },
 {
 "w": "punya",
-"from": 462,
-"to": 479
+"from": 573,
+"to": 593
 },
 {
 "w": "tiga",
-"from": 479,
-"to": 489
+"from": 593,
+"to": 604
 },
 {
 "w": "zona",
-"from": 489,
-"to": 495
+"from": 604,
+"to": 611
 },
 {
 "w": "waktu.",
-"from": 495,
-"to": 504
+"from": 611,
+"to": 622
 },
 {
 "w": "Papua",
-"from": 517,
-"to": 527
+"from": 643,
+"to": 659
 },
 {
 "w": "udah",
-"from": 527,
-"to": 533
+"from": 659,
+"to": 666
 },
 {
 "w": "lompat.",
-"from": 533,
-"to": 559
+"from": 666,
+"to": 695
 },
 {
 "w": "Jakarta",
-"from": 559,
-"to": 571
+"from": 695,
+"to": 711
 },
 {
 "w": "masih",
-"from": 571,
-"to": 581
+"from": 711,
+"to": 720
 },
 {
 "w": "sarapan.",
-"from": 581,
-"to": 592
+"from": 720,
+"to": 734
 },
 {
 "w": "Jadi",
-"from": 607,
-"to": 616
+"from": 754,
+"to": 766
 },
 {
 "w": "kamu",
-"from": 616,
-"to": 628
+"from": 766,
+"to": 781
 },
 {
 "w": "ganti",
-"from": 628,
-"to": 636
+"from": 781,
+"to": 790
 },
 {
 "w": "pakai",
-"from": 636,
-"to": 644
-},
-{
-"w": "siaran",
-"from": 644,
-"to": 651
-},
-{
-"w": "langsung.",
-"from": 651,
-"to": 662
-},
-{
-"w": "Tapi",
-"from": 671,
-"to": 679
-},
-{
-"w": "sinyal",
-"from": 679,
-"to": 688
-},
-{
-"w": "di",
-"from": 688,
-"to": 691
-},
-{
-"w": "desa",
-"from": 691,
-"to": 701
-},
-{
-"w": "telat",
-"from": 701,
-"to": 716
-},
-{
-"w": "dua",
-"from": 716,
-"to": 723
-},
-{
-"w": "detik.",
-"from": 723,
-"to": 733
-},
-{
-"w": "Separuh",
-"from": 733,
-"to": 753
-},
-{
-"w": "negara",
-"from": 753,
-"to": 762
-},
-{
-"w": "mendarat,",
-"from": 762,
-"to": 786
-},
-{
-"w": "separuh",
-"from": 786,
+"from": 790,
 "to": 798
 },
 {
-"w": "baru",
+"w": "siaran",
 "from": 798,
-"to": 803
+"to": 808
 },
 {
-"w": "jongkok.",
-"from": 803,
-"to": 816
-},
-{
-"w": "Jadi",
-"from": 827,
-"to": 836
-},
-{
-"w": "kamu",
-"from": 836,
-"to": 846
-},
-{
-"w": "pasang",
-"from": 846,
-"to": 858
-},
-{
-"w": "toa",
-"from": 858,
-"to": 867
-},
-{
-"w": "di",
-"from": 867,
-"to": 872
-},
-{
-"w": "tiap",
-"from": 872,
-"to": 880
-},
-{
-"w": "pos",
-"from": 880,
-"to": 885
-},
-{
-"w": "ronda.",
-"from": 885,
-"to": 894
-},
-{
-"w": "Masalahnya,",
-"from": 907,
-"to": 929
-},
-{
-"w": "penumpang",
-"from": 929,
-"to": 939
-},
-{
-"w": "pesawat",
-"from": 939,
-"to": 951
-},
-{
-"w": "ikut",
-"from": 951,
-"to": 962
-},
-{
-"w": "lompat.",
-"from": 962,
-"to": 973
-},
-{
-"w": "Kepalanya",
-"from": 985,
-"to": 1001
-},
-{
-"w": "kejedot",
-"from": 1001,
-"to": 1014
-},
-{
-"w": "bagasi",
-"from": 1014,
-"to": 1025
-},
-{
-"w": "kabin.",
-"from": 1025,
-"to": 1036
-},
-{
-"w": "Dan",
-"from": 1049,
-"to": 1056
-},
-{
-"w": "ayam",
-"from": 1056,
-"to": 1066
-},
-{
-"w": "tetangga",
-"from": 1066,
-"to": 1080
-},
-{
-"w": "tetap",
-"from": 1080,
-"to": 1092
-},
-{
-"w": "gak",
-"from": 1092,
-"to": 1096
-},
-{
-"w": "ikut.",
-"from": 1096,
-"to": 1105
-},
-{
-"w": "Terus,",
-"from": 1114,
-"to": 1137
-},
-{
-"w": "Bumi",
-"from": 1137,
-"to": 1143
-},
-{
-"w": "gesernya",
-"from": 1143,
-"to": 1156
-},
-{
-"w": "berapa?",
-"from": 1156,
-"to": 1166
-},
-{
-"w": "Lebih",
-"from": 1180,
-"to": 1186
-},
-{
-"w": "kecil",
-"from": 1186,
-"to": 1196
-},
-{
-"w": "dari",
-"from": 1196,
-"to": 1203
-},
-{
-"w": "satu",
-"from": 1203,
-"to": 1212
-},
-{
-"w": "proton.",
-"from": 1212,
-"to": 1222
-},
-{
-"w": "Tenaganya",
-"from": 1234,
-"to": 1246
-},
-{
-"w": "kira-kira",
-"from": 1246,
-"to": 1259
-},
-{
-"w": "sebelas",
-"from": 1259,
-"to": 1277
-},
-{
-"w": "ton",
-"from": 1277,
-"to": 1284
-},
-{
-"w": "TNT.",
-"from": 1284,
-"to": 1293
+"w": "langsung.",
+"from": 808,
+"to": 819
 },
 {
 "w": "Tapi",
-"from": 1303,
-"to": 1313
+"from": 836,
+"to": 848
 },
 {
-"w": "kesebar",
-"from": 1313,
-"to": 1325
+"w": "sinyal",
+"from": 848,
+"to": 859
 },
 {
-"w": "ke",
-"from": 1325,
-"to": 1328
+"w": "di",
+"from": 859,
+"to": 864
 },
 {
-"w": "seluruh",
-"from": 1328,
-"to": 1338
+"w": "desa",
+"from": 864,
+"to": 885
 },
 {
-"w": "negeri.",
-"from": 1338,
-"to": 1358
+"w": "telat",
+"from": 885,
+"to": 892
+},
+{
+"w": "dua",
+"from": 892,
+"to": 898
+},
+{
+"w": "detik.",
+"from": 898,
+"to": 910
+},
+{
+"w": "Separuh",
+"from": 923,
+"to": 939
+},
+{
+"w": "negara",
+"from": 939,
+"to": 949
+},
+{
+"w": "mendarat,",
+"from": 949,
+"to": 979
+},
+{
+"w": "separuh",
+"from": 979,
+"to": 995
+},
+{
+"w": "baru",
+"from": 995,
+"to": 1000
+},
+{
+"w": "jongkok.",
+"from": 1000,
+"to": 1016
 },
 {
 "w": "Jadi",
-"from": 1358,
-"to": 1365
-},
-{
-"w": "cuma",
-"from": 1365,
-"to": 1373
-},
-{
-"w": "bergetar.",
-"from": 1373,
-"to": 1388
-},
-{
-"w": "Lima",
-"from": 1399,
-"to": 1410
-},
-{
-"w": "menit",
-"from": 1410,
-"to": 1418
-},
-{
-"w": "kemudian,",
-"from": 1418,
-"to": 1444
-},
-{
-"w": "BMKG",
-"from": 1444,
-"to": 1458
-},
-{
-"w": "nelpon",
-"from": 1458,
-"to": 1469
-},
-{
-"w": "kamu.",
-"from": 1469,
-"to": 1478
-},
-{
-"w": "Ternyata",
-"from": 1494,
-"to": 1508
-},
-{
-"w": "mereka",
-"from": 1508,
-"to": 1517
-},
-{
-"w": "minta",
-"from": 1517,
-"to": 1528
-},
-{
-"w": "diulang",
-"from": 1528,
-"to": 1541
-},
-{
-"w": "tiap",
-"from": 1541,
-"to": 1549
-},
-{
-"w": "tahun.",
-"from": 1549,
-"to": 1555
-},
-{
-"w": "Buat",
-"from": 1570,
-"to": 1580
-},
-{
-"w": "ngetes",
-"from": 1580,
-"to": 1595
-},
-{
-"w": "sensor",
-"from": 1595,
-"to": 1609
-},
-{
-"w": "getaran",
-"from": 1609,
-"to": 1626
-},
-{
-"w": "se-Indonesia.",
-"from": 1626,
-"to": 1642
-},
-{
-"w": "Selamat,",
-"from": 1660,
-"to": 1671
+"from": 1032,
+"to": 1044
 },
 {
 "w": "kamu",
-"from": 1671,
-"to": 1684
+"from": 1044,
+"to": 1055
 },
 {
-"w": "resmi",
-"from": 1684,
-"to": 1697
+"w": "pasang",
+"from": 1055,
+"to": 1069
 },
 {
-"w": "jadi",
-"from": 1697,
-"to": 1710
+"w": "toa",
+"from": 1069,
+"to": 1080
 },
 {
-"w": "gempa",
-"from": 1710,
-"to": 1724
+"w": "di",
+"from": 1080,
+"to": 1085
 },
 {
-"w": "paling",
-"from": 1724,
-"to": 1733
+"w": "tiap",
+"from": 1085,
+"to": 1094
 },
 {
-"w": "sopan",
-"from": 1733,
-"to": 1743
+"w": "pos",
+"from": 1094,
+"to": 1100
 },
 {
-"w": "sedunia.",
-"from": 1743,
-"to": 1760
+"w": "ronda.",
+"from": 1100,
+"to": 1111
 },
 {
-"w": "Ayam",
-"from": 1768,
-"to": 1776
+"w": "Masalahnya,",
+"from": 1133,
+"to": 1161
 },
 {
-"w": "tetangga?",
-"from": 1776,
-"to": 1791
+"w": "penumpang",
+"from": 1161,
+"to": 1173
 },
 {
-"w": "Masih",
-"from": 1791,
-"to": 1807
+"w": "pesawat",
+"from": 1173,
+"to": 1186
 },
 {
-"w": "belum",
-"from": 1807,
-"to": 1814
+"w": "ikut",
+"from": 1186,
+"to": 1198
 },
 {
 "w": "lompat.",
-"from": 1814,
-"to": 1827
+"from": 1198,
+"to": 1211
 },
 {
-"w": "Habis",
-"from": 1839,
-"to": 1847
+"w": "Kepalanya",
+"from": 1226,
+"to": 1243
 },
 {
-"w": "ini,",
-"from": 1847,
-"to": 1862
+"w": "kejedot",
+"from": 1243,
+"to": 1258
+},
+{
+"w": "bagasi",
+"from": 1258,
+"to": 1272
+},
+{
+"w": "kabin.",
+"from": 1272,
+"to": 1285
+},
+{
+"w": "Dan",
+"from": 1301,
+"to": 1308
+},
+{
+"w": "ayam",
+"from": 1308,
+"to": 1320
+},
+{
+"w": "tetangga",
+"from": 1320,
+"to": 1336
+},
+{
+"w": "tetap",
+"from": 1336,
+"to": 1350
+},
+{
+"w": "gak",
+"from": 1350,
+"to": 1354
+},
+{
+"w": "ikut.",
+"from": 1354,
+"to": 1366
+},
+{
+"w": "Terus,",
+"from": 1383,
+"to": 1417
+},
+{
+"w": "Bumi",
+"from": 1417,
+"to": 1427
+},
+{
+"w": "gesernya",
+"from": 1427,
+"to": 1442
+},
+{
+"w": "berapa?",
+"from": 1442,
+"to": 1453
+},
+{
+"w": "Lebih",
+"from": 1472,
+"to": 1483
+},
+{
+"w": "kecil",
+"from": 1483,
+"to": 1494
+},
+{
+"w": "dari",
+"from": 1494,
+"to": 1501
 },
 {
 "w": "satu",
+"from": 1501,
+"to": 1512
+},
+{
+"w": "proton.",
+"from": 1512,
+"to": 1524
+},
+{
+"w": "Begitu",
+"from": 1544,
+"to": 1552
+},
+{
+"w": "kalian",
+"from": 1552,
+"to": 1562
+},
+{
+"w": "mendarat,",
+"from": 1562,
+"to": 1585
+},
+{
+"w": "Bumi",
+"from": 1585,
+"to": 1593
+},
+{
+"w": "balik",
+"from": 1593,
+"to": 1600
+},
+{
+"w": "lagi.",
+"from": 1600,
+"to": 1611
+},
+{
+"w": "Tenaganya",
+"from": 1633,
+"to": 1647
+},
+{
+"w": "kira-kira",
+"from": 1647,
+"to": 1661
+},
+{
+"w": "sebelas",
+"from": 1661,
+"to": 1682
+},
+{
+"w": "ton",
+"from": 1682,
+"to": 1689
+},
+{
+"w": "TNT.",
+"from": 1689,
+"to": 1701
+},
+{
+"w": "Tapi",
+"from": 1710,
+"to": 1732
+},
+{
+"w": "kesebar",
+"from": 1732,
+"to": 1747
+},
+{
+"w": "ke",
+"from": 1747,
+"to": 1751
+},
+{
+"w": "seluruh",
+"from": 1751,
+"to": 1762
+},
+{
+"w": "negeri.",
+"from": 1762,
+"to": 1793
+},
+{
+"w": "Jadi",
+"from": 1793,
+"to": 1806
+},
+{
+"w": "cuma",
+"from": 1806,
+"to": 1815
+},
+{
+"w": "bergetar.",
+"from": 1815,
+"to": 1833
+},
+{
+"w": "Lima",
+"from": 1850,
+"to": 1862
+},
+{
+"w": "menit",
 "from": 1862,
 "to": 1871
 },
 {
-"w": "negara",
+"w": "kemudian,",
 "from": 1871,
-"to": 1881
+"to": 1904
+},
+{
+"w": "BMKG",
+"from": 1904,
+"to": 1916
+},
+{
+"w": "nelpon",
+"from": 1916,
+"to": 1930
+},
+{
+"w": "kamu.",
+"from": 1930,
+"to": 1940
+},
+{
+"w": "Kamu",
+"from": 1959,
+"to": 1971
+},
+{
+"w": "udah",
+"from": 1971,
+"to": 1978
+},
+{
+"w": "siap",
+"from": 1978,
+"to": 1988
+},
+{
+"w": "dimarahin.",
+"from": 1988,
+"to": 2005
+},
+{
+"w": "Ternyata",
+"from": 2022,
+"to": 2038
+},
+{
+"w": "mereka",
+"from": 2038,
+"to": 2048
+},
+{
+"w": "minta",
+"from": 2048,
+"to": 2060
+},
+{
+"w": "diulang",
+"from": 2060,
+"to": 2075
+},
+{
+"w": "tiap",
+"from": 2075,
+"to": 2084
+},
+{
+"w": "tahun.",
+"from": 2084,
+"to": 2093
+},
+{
+"w": "Buat",
+"from": 2110,
+"to": 2121
+},
+{
+"w": "ngetes",
+"from": 2121,
+"to": 2139
+},
+{
+"w": "sensor",
+"from": 2139,
+"to": 2157
+},
+{
+"w": "getaran",
+"from": 2157,
+"to": 2175
+},
+{
+"w": "se-Indonesia.",
+"from": 2175,
+"to": 2203
+},
+{
+"w": "Selamat,",
+"from": 2218,
+"to": 2231
+},
+{
+"w": "kamu",
+"from": 2231,
+"to": 2248
+},
+{
+"w": "resmi",
+"from": 2248,
+"to": 2261
+},
+{
+"w": "jadi",
+"from": 2261,
+"to": 2277
+},
+{
+"w": "gempa",
+"from": 2277,
+"to": 2292
+},
+{
+"w": "paling",
+"from": 2292,
+"to": 2303
+},
+{
+"w": "sopan",
+"from": 2303,
+"to": 2315
+},
+{
+"w": "sedunia.",
+"from": 2315,
+"to": 2332
+},
+{
+"w": "Ayam",
+"from": 2351,
+"to": 2360
+},
+{
+"w": "tetangga?",
+"from": 2360,
+"to": 2389
+},
+{
+"w": "Masih",
+"from": 2389,
+"to": 2401
+},
+{
+"w": "belum",
+"from": 2401,
+"to": 2408
+},
+{
+"w": "lompat.",
+"from": 2408,
+"to": 2421
+},
+{
+"w": "Habis",
+"from": 2421,
+"to": 2446
+},
+{
+"w": "ini,",
+"from": 2446,
+"to": 2462
+},
+{
+"w": "satu",
+"from": 2462,
+"to": 2474
+},
+{
+"w": "negara",
+"from": 2474,
+"to": 2486
 },
 {
 "w": "kita",
-"from": 1881,
-"to": 1886
+"from": 2486,
+"to": 2492
 },
 {
 "w": "suruh",
-"from": 1886,
-"to": 1895
+"from": 2492,
+"to": 2501
 },
 {
 "w": "ngapain",
-"from": 1895,
-"to": 1903
+"from": 2501,
+"to": 2511
 },
 {
 "w": "bareng?",
-"from": 1903,
-"to": 1913
+"from": 2511,
+"to": 2523
 }
 ]
 }
