@@ -14,7 +14,7 @@ const talkAt = (f: number) => (f >= 34 && f < 60 ? 0.5 + 0.5 * Math.sin(f * 0.9)
 /** MESIN LAMA: ekspresi diskret, kedip biner berirama tetap, mulut buka/tutup, kepala ayun sinus kecil. */
 const oldFace = (f: number): Partial<RetroParams> => {
   const m = moodAt(f);
-  const expr = ({ datar: "datar", sombong: "licik", nyengir: "nyengir", tertawa: "senang", kaget: "kaget", curiga: "licik", marah: "marah", senang: "senang" } as const)[m];
+  const expr = ({ datar: "datar", sombong: "licik", nyengir: "nyengir", tertawa: "senang", kaget: "kaget", curiga: "licik", marah: "marah", senang: "senang", bingung: "datar", bangga: "licik", lega: "senang", sedih: "sedih", takut: "takut" } as const)[m];
   return { expr, blink: !!life(f, 0, 60).blink, mouthOpen: talkAt(f) > 0.5 ? 1 : 0, headTilt: 1.5 * Math.sin(f * 0.05) };
 };
 

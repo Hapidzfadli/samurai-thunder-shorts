@@ -28,7 +28,7 @@ const Cv: React.FC<{ w: number; h: number; draw: (c: CanvasRenderingContext2D) =
   return <canvas ref={ref} width={w} height={h} style={style} />;
 };
 
-const EXPR_LABELS: Record<RetroExpr, string> = {
+const EXPR_LABELS: Partial<Record<RetroExpr, string>> = {
   senang: "Senang",
   nyengir: "Nyengir",
   licik: "Licik",
