@@ -9,22 +9,21 @@
     ["santai", "Penunggu? Paling juga kalong.", {"tag": "laughs"}]
   ]},
   {"scene": "s03_ritual", "lines": [
-    ["narasi", "Tiap sore, Pak Darto pukul tiap dahan pakai bambu.", {"tokoh": "darto", "aksi": "swing", "kata": "pukul", "tag": "serious"}],
+    ["narasi", "Tiap sore, Pak Darto pukul tiap dahan pakai bambu.", {"tokoh": "darto", "aksi": "galah", "kata": "pukul", "tag": "serious"}],
     ["tegang", "Satu dahan. Dua. Tiga.", {"tag": "whispers"}],
-    ["narasi", "Kalau ada yang bunyi krek, tikar ronda digeser ke pos.", {"tokoh": "darto", "aksi": "push", "kata": "digeser", "tag": "serious"}],
+    ["narasi", "Kalau ada yang bunyi krek, tikar ronda digeser ke pos.", {"tokoh": "darto", "aksi": "tarik", "kata": "digeser", "tag": "serious"}],
     ["narasi", "Pak Darto nggak pernah jelasin kenapa.", {"tag": "mysterious"}]
   ]},
   {"scene": "s04_pelanggaran", "lines": [
-    ["narasi", "Malam Jumat, pos ronda panas dan penuh nyamuk.", {"tokoh": "bagas", "aksi": "pat", "kata": "nyamuk", "tag": "sighs"}],
-    ["santai", "Bagas gelar tikar di bawah pohon asam. Adem.", {"tokoh": "bagas", "aksi": "crouch", "kata": "gelar", "tag": "playful"}],
-    ["santai", "Penunggunya mana? Nggak ada, kan?", {"tag": "laughs"}]
+    ["narasi", "Malam Jumat, pos ronda panas dan penuh nyamuk.", {"tokoh": "bagas", "aksi": "tepuk", "kata": "nyamuk", "tag": "sighs"}],
+    ["santai", "Bagas gelar tikar di bawah pohon asam. Adem.", {"tokoh": "bagas", "aksi": "crouch", "kata": "gelar", "tag": "playful"}]
   ]},
   {"scene": "s05_bahaya", "lines": [
     ["tegang", "Jam satu, angin kencang dari utara.", {"tag": "nervous"}],
-    ["tegang", "Kaki Bagas mulai bentol. Merah. Gatal.", {"tokoh": "bagas", "aksi": "pat", "kata": "bentol", "tag": "nervous"}],
+    ["tegang", "Kaki Bagas mulai bentol. Merah. Gatal.", {"tokoh": "bagas", "aksi": "tepuk", "kata": "bentol", "tag": "nervous"}],
     ["tegang", "Lalu di atas kepalanya: krek.", {"tag": "whispers"}],
     ["tegang", "Krek.", {"tag": "whispers"}],
-    ["tegang", "Pak Darto tarik tikarnya sekuat tenaga.", {"tokoh": "darto", "aksi": "grab", "kata": "tarik", "tag": "excited"}],
+    ["tegang", "Pak Darto tarik tikarnya sekuat tenaga.", {"tokoh": "darto", "aksi": "tarik", "kata": "tarik", "tag": "excited"}],
     ["tegang", "Dahan sebesar paha jatuh, tepat di bantalnya.", {"tokoh": "bagas", "aksi": "startle", "kata": "jatuh", "tag": "surprised"}],
     ["bisik", "Penunggunya baru aja lewat, Gas.", {"tag": "whispers"}]
   ]},
@@ -34,11 +33,11 @@
     ["narasi", "Tapi jumlahnya kecil. Di udara terbuka, nggak bikin sesak.", {"tag": "warm"}],
     ["narasi", "Bahayanya ada di atas kepala.", {"tag": "serious"}],
     ["narasi", "Dahan lapuk gampang patah saat angin kencang.", {"tag": "serious"}],
-    ["narasi", "Pohon tinggi juga jadi sasaran petir. BMKG pun melarang berteduh di bawah pohon saat badai.", {"tag": "serious"}],
+    ["narasi", "Pohon tinggi juga jadi sasaran petir. BMKG pun mengingatkan: jangan berteduh di bawah pohon saat petir.", {"tag": "serious"}],
     ["narasi", "Dan gelap begini, nyamuk malaria dan kelabang lagi cari makan.", {"tag": "serious"}]
   ]},
   {"scene": "s07_twist", "lines": [
-    ["narasi", "Sekarang, tiap sore Bagas yang pukul dahan.", {"tokoh": "bagas", "aksi": "swing", "kata": "pukul", "tag": "warm"}],
+    ["narasi", "Sekarang, tiap sore Bagas yang pukul dahan.", {"tokoh": "bagas", "aksi": "galah", "kata": "pukul", "tag": "warm"}],
     ["tegang", "Satu. Dua. Tiga.", {"tag": "whispers"}],
     ["bisik", "Penunggu pohon itu memang ada.", {"tag": "mysterious"}],
     ["bisik", "Namanya dahan lapuk. Dia cuma nunggu angin.", {"tag": "whispers"}],

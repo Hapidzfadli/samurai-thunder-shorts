@@ -915,3 +915,40 @@ ACTIONS.push(
       return out;
     } },
 );
+
+/* ---------------------------------------------------------------- AKSI POHON ASAM (13 Des 2026): galah, tepuk nyamuk, tarik tikar */
+const GALAH_N = 24;
+/** memukul dahan dengan galah bambu: kedua tangan di atas-depan kepala, sodok ke atas (kontak f9), tarik turun.
+ * Galahnya 3D (panjang 3–4 m, lewat `RetroInHand`), jadi aksi ini tanpa props 2D. */
+const GALAH_K: ToolKey[] = [
+  [0, { pitch: -8, legL: [16, -8], legR: [-12, -6], headTilt: -14, L: [356, 470], R: [392, 392] }],
+  [9, { pitch: -14, legL: [18, -6], legR: [-14, -4], bob: 8, squash: -0.03, headTilt: -18, L: [374, 410], R: [414, 322] }],
+  [16, { pitch: -6, legL: [16, -8], legR: [-12, -6], bob: -2, headTilt: -12, L: [350, 486], R: [386, 410] }],
+  [GALAH_N, { pitch: -8, legL: [16, -8], legR: [-12, -6], headTilt: -14, L: [356, 470], R: [392, 392] }],
+];
+const galah = (t: number, who?: RetroParams): PP => toolPose(t, GALAH_K, who);
+const TEPUK_N = 26;
+/** menepuk nyamuk di betis: membungkuk, tangan kanan ayun dari pinggang → tepuk betis (kontak f8) → garuk */
+const TEPUK_K: ToolKey[] = [
+  [0, { pitch: 14, legL: [18, -8], legR: [-10, -6], headTilt: 6, L: [330, 640], R: [372, 600] }],
+  [8, { pitch: 34, legL: [20, -12], legR: [-10, -8], bob: -10, squash: 0.03, headTilt: 10, L: [318, 690], R: [338, 842] }],
+  [14, { pitch: 30, legL: [20, -12], legR: [-10, -8], bob: -8, headTilt: 10, L: [318, 690], R: [348, 820] }],
+  [20, { pitch: 30, legL: [20, -12], legR: [-10, -8], bob: -8, headTilt: 8, L: [318, 690], R: [340, 846] }],
+  [TEPUK_N, { pitch: 14, legL: [18, -8], legR: [-10, -6], headTilt: 6, L: [330, 640], R: [372, 600] }],
+];
+const tepuk = (t: number, who?: RetroParams): PP => toolPose(t, TEPUK_K, who);
+const TARIK_N = 22;
+/** menarik tikar/kain sekuat tenaga: badan condong jauh ke belakang, kedua tangan rendah di depan, sentak (kontak f6) */
+const TARIK_K: ToolKey[] = [
+  [0, { pitch: 10, legL: [30, -14], legR: [-8, -6], headTilt: 4, L: [420, 760], R: [440, 770] }],
+  [6, { pitch: -18, legL: [34, -20], legR: [-24, -10], bob: -12, squash: 0.04, headTilt: -10, L: [392, 742], R: [410, 750] }],
+  [14, { pitch: -14, legL: [30, -18], legR: [-22, -10], bob: -10, headTilt: -8, L: [380, 736], R: [398, 744] }],
+  [TARIK_N, { pitch: 10, legL: [30, -14], legR: [-8, -6], headTilt: 4, L: [420, 760], R: [440, 770] }],
+];
+const tarik = (t: number, who?: RetroParams): PP => toolPose(t, TARIK_K, who);
+
+ACTIONS.push(
+  { id: "galah", label: "MEMUKUL DAHAN DENGAN GALAH (galah 3D)", dur: GALAH_N, view: "side", loop: true, pose: galah, hit: 9, events: [[9, "pukul"]] },
+  { id: "tepuk", label: "MENEPUK NYAMUK DI BETIS", dur: TEPUK_N, view: "side", loop: true, pose: tepuk, hit: 8, events: [[8, "tepuk"]] },
+  { id: "tarik", label: "MENARIK TIKAR SEKUAT TENAGA", dur: TARIK_N, view: "side", pose: tarik, hit: 6, events: [[6, "sentak"]] },
+);
