@@ -1,0 +1,48 @@
+[
+ {"scene": "s01_hook", "lines": [
+  ["tegang", "Di kampung ini, kalau gunung mendung, nggak ada yang boleh turun ke sungai."],
+  ["tegang", "Walau langit di kampung cerah."],
+  ["tegang", "Yang nekat, diseret pulang. Tanpa tawar."]
+ ]},
+ {"scene": "s02_peremeh", "lines": [
+  ["santai", "Dika, anak kota yang lagi bikin konten, ketawa.", {"tokoh": "dika", "aksi": "reaksi:shrug", "kata": "ketawa"}],
+  ["santai", "Cerah gini kok takut air?"]
+ ]},
+ {"scene": "s03_ritual", "lines": [
+  ["narasi", "Tiap gunung mendung, Mbah Darmi tancap bambu di tepi sungai.", {"tokoh": "mbah", "aksi": "hammer", "kata": "tancap"}],
+  ["narasi", "Bambunya bergaris. Tiap garis, satu jengkal."],
+  ["tegang", "Air turun satu jengkal. Dua jengkal. Tiga."],
+  ["tegang", "Batu dasar sungai kelihatan."],
+  ["narasi", "Kentongan langsung dipukul. Semua naik ke bukit."],
+  ["narasi", "Mbah Darmi nggak pernah jelasin kenapa."]
+ ]},
+ {"scene": "s04_pelanggaran", "lines": [
+  ["narasi", "Siang itu, sungainya surut. Ikan-ikan menggelepar di batu."],
+  ["santai", "Buat Dika, ini konten. Ikan gratis, tinggal pungut.", {"tokoh": "dika", "aksi": "pick", "kata": "pungut"}],
+  ["narasi", "Kentongan bunyi. Dia pura-pura nggak dengar."]
+ ]},
+ {"scene": "s05_bahaya", "lines": [
+  ["tegang", "Lalu airnya berubah cokelat. Bau tanah."],
+  ["tegang", "Ranting-ranting hanyut dari hulu."],
+  ["tegang", "Terus, ada suara gemuruh. Makin dekat.", {"tokoh": "dika", "aksi": "startle", "kata": "gemuruh"}],
+  ["narasi", "Dika lari, tapi batunya licin.", {"tokoh": "dika", "aksi": "run", "kata": "lari"}],
+  ["tegang", "Kakinya kejepit di antara dua batu.", {"tokoh": "dika", "aksi": "kneel", "kata": "kejepit"}],
+  ["narasi", "Tangannya cuma nemu satu benda: bambu bergaris Mbah Darmi.", {"tokoh": "dika", "aksi": "grab", "kata": "bambu"}],
+  ["tegang", "Dia peluk bambu itu, dan air bah menghantam."]
+ ]},
+ {"scene": "s06_sains", "lines": [
+  ["narasi", "Ternyata bukan pamali.", {"tokoh": "dika", "aksi": "reaksi:think", "kata": "pamali"}],
+  ["narasi", "Hujan deras di gunung bisa bikin tebing longsor dan menyumbat sungai."],
+  ["narasi", "Air di hulu tertahan, jadi sungai di kampung surut."],
+  ["narasi", "Begitu bendungan alami itu jebol, air, lumpur, dan kayu turun sekaligus."],
+  ["narasi", "Itu banjir bandang. Datangnya bisa dalam hitungan menit."]
+ ]},
+ {"scene": "s07_twist", "lines": [
+  ["narasi", "Bambu itu yang nahan Dika sampai airnya turun lagi."],
+  ["narasi", "Sekarang, tiap gunung mendung, Dika yang tancap bambu.", {"tokoh": "dika", "aksi": "hammer", "kata": "tancap"}],
+  ["bisik", "Sungai yang tiba-tiba surut itu bukan rezeki."],
+  ["bisik", "Itu sungai yang lagi tarik napas."],
+  ["narasi", "Dan kentongan siang itu?"],
+  ["bisik", "Mbah Darmi mukulnya dari atas bukit. Sejak air turun satu jengkal."]
+ ]}
+]
