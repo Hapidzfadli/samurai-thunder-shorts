@@ -87,12 +87,12 @@ const BMKG_POS: Vec3 = [-4.0, 0, 0.0];
 const PETUGAS: Vec3 = [-3.3, 0, 0.75];
 const SAINS: Vec3 = [3.7, 0, 1.6];
 const PL_Y = 30, PL_Z = -28;
-const NEAR: [number, number][] = [[-5.6, 4.6], [-3.7, 4.4], [-1.9, 4.7], [1.9, 4.5], [3.7, 4.7], [5.6, 4.4], [-4.7, 3.1], [-2.7, 3.0], [2.7, 3.1], [4.7, 3.0], [-7.6, 5.7], [7.0, 5.9]];
+const NEAR: [number, number][] = [[-5.6, 4.6], [-3.7, 4.4], [-1.9, 4.7], [1.9, 4.5], [3.7, 4.7], [5.6, 4.4], [-4.7, 3.1], [-2.7, 3.0], [2.7, 3.1], [4.7, 3.0], [-7.6, 5.7], [-6.6, 5.9]];
 const WIT: [number, number][] = [[21, 5.0], [22.6, 4.5], [24.1, 5.3], [25.6, 4.7]];
 const FAR: [number, number][] = (() => {
   const o: [number, number][] = [];
   for (let x = -40; x <= 40; x += 1.35) for (const z of [2.0, 3.2, 4.4, 5.6, 6.8, 8.0]) {
-    if (x > 19 && x < 27.5) continue;
+    if (x > 5 && x < 28) continue; // warung, TV, papan jam & zona WIT: kamera dekat, jangan terhalang
     if (z < 3 && Math.abs(x) < 14) continue; // halaman tengah: TV, papan, spanduk, pos BMKG, pos ronda
     if (Math.abs(x) < 9.2 && (z > 4.0 || NEAR.some(([a, b]) => Math.hypot(a - x, b - z) < 1.1))) continue; // tengah: hanya baris belakang, jangan tutupi Bayu
     o.push([x + Math.sin(x * 7.1 + z) * 0.3, z + Math.cos(x * 3.3) * 0.25]);
@@ -133,8 +133,8 @@ const CAM: number[][] = [
   [wf(5, 3) - 6, 8.5, 1.38, 3.3, 8.85, 1.26, 1.55, 38, 0],
   [wf(5, 3) + 4, -1.0, 1.2, 11.2, 0, 1.3, 5.2, 46, -8],
   [ls(6) - 4, -0.6, 1.3, 11.4, 0, 1.4, 5.0, 46, 0],
-  [ls(6) + 18, 11.6, 1.95, 5.6, 12.9, 1.95, 1.5, 42, 7],
-  [ls(7) - 6, 12.3, 1.95, 4.4, 12.9, 1.95, 1.5, 40, 0],
+  [ls(6) + 18, 10.6, 2.0, 7.6, 12.9, 1.95, 1.5, 42, 7],
+  [ls(7) - 6, 11.0, 1.98, 6.9, 12.9, 1.95, 1.5, 40, 0],
   [ls(7) + 10, 19.5, 2.0, 11.2, 23.2, 1.4, 4.6, 44, -6],
   [wf(7, 3) - 8, 20.5, 1.8, 11.0, 23.2, 1.3, 4.6, 44, 0],
   [wf(7, 3) + 10, 10.9, 1.45, 4.2, 10.2, 1.0, 0.95, 42, 5],
