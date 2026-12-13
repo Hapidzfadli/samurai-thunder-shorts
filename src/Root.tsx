@@ -3,6 +3,7 @@ import { PawangHujan, PratinjauPawangHujan, PH_FRAMES, PH_PICKS } from "./videos
 import { LeleSumur, PratinjauLeleSumur, LS_FRAMES, LS_PICKS } from "./videos/lele-sumur";
 import { Biopori, PratinjauBiopori, BP_FRAMES, BP_PICKS } from "./videos/biopori";
 import { KentutBalon, PratinjauKentutBalon, KB_FRAMES, KB_PICKS } from "./videos/kentut-balon";
+import { SungaiBambu, ThumbSungaiBambu, PratinjauSungaiBambu, SB_FRAMES, SB_PICKS } from "./videos/sungai-bambu";
 import { UjiAcuan, PratinjauUjiAcuan, UJI_ACUAN_FRAMES, UJI_ACUAN_PICKS } from "./videos/uji-acuan";
 import "@fontsource/inter/600.css";
 import "@fontsource/inter/800.css";
@@ -195,6 +196,9 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Biopori" component={Biopori} durationInFrames={BP_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
       <Composition id="PratinjauBiopori" component={PratinjauBiopori} durationInFrames={BP_PICKS.length} fps={30} width={1080} height={1920} />
       <Composition id="KentutBalon" component={KentutBalon} durationInFrames={KB_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
+      <Composition id="SungaiBambu" component={SungaiBambu} durationInFrames={SB_FRAMES} fps={30} width={1920} height={1080} defaultProps={{ withAudio: true, uji: "" }} />
+      <Composition id="PratinjauSungaiBambu" component={PratinjauSungaiBambu} durationInFrames={SB_PICKS.length} fps={30} width={1920} height={1080} />
+      <Composition id="ThumbSungaiBambu" component={ThumbSungaiBambu} durationInFrames={1} fps={30} width={1280} height={720} />
       <Composition id="PratinjauKentutBalon" component={PratinjauKentutBalon} durationInFrames={KB_PICKS.length} fps={30} width={1080} height={1920} />
       <Composition id="UjiAcuan" component={UjiAcuan} durationInFrames={UJI_ACUAN_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
       <Composition id="PratinjauUjiAcuan" component={PratinjauUjiAcuan} durationInFrames={UJI_ACUAN_PICKS.length} fps={30} width={1080} height={1920} />

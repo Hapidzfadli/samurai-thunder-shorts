@@ -1,0 +1,7165 @@
+{
+ "fps": 30,
+ "totalFrames": 7819,
+ "scenes": [
+  {
+   "scene": "b0_coldopen",
+   "from": 8,
+   "to": 455,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Air cokelat setinggi pinggang datang dari hulu.",
+     "score": 0.987,
+     "file": "out/voice/sungai_bambu/b0_coldopen_0.wav",
+     "wordsSec": [
+      [
+       "Air",
+       0.0,
+       0.14
+      ],
+      [
+       "Coklat",
+       0.14,
+       0.54
+      ],
+      [
+       "Setinggi",
+       0.54,
+       0.96
+      ],
+      [
+       "Pinggang",
+       0.96,
+       1.26
+      ],
+      [
+       "datang",
+       1.26,
+       1.62
+      ],
+      [
+       "dari",
+       1.62,
+       1.74
+      ],
+      [
+       "Hulu.",
+       1.74,
+       1.94
+      ]
+     ],
+     "from": 8,
+     "to": 70,
+     "words": [
+      {
+       "w": "Air",
+       "from": 8,
+       "to": 12
+      },
+      {
+       "w": "Coklat",
+       "from": 12,
+       "to": 24
+      },
+      {
+       "w": "Setinggi",
+       "from": 24,
+       "to": 36
+      },
+      {
+       "w": "Pinggang",
+       "from": 36,
+       "to": 45
+      },
+      {
+       "w": "datang",
+       "from": 45,
+       "to": 56
+      },
+      {
+       "w": "dari",
+       "from": 56,
+       "to": 60
+      },
+      {
+       "w": "Hulu.",
+       "from": 60,
+       "to": 66
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Dan satu-satunya yang Dika pegang cuma sebatang bambu.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b0_coldopen_1.wav",
+     "wordsSec": [
+      [
+       "dan",
+       0.0,
+       0.14
+      ],
+      [
+       "satu",
+       0.14,
+       0.34
+      ],
+      [
+       "-satunya",
+       0.34,
+       0.8
+      ],
+      [
+       "yang",
+       0.8,
+       1.04
+      ],
+      [
+       "dikapegang",
+       1.04,
+       1.72
+      ],
+      [
+       "cuma",
+       1.72,
+       1.98
+      ],
+      [
+       "sebatang",
+       1.98,
+       2.56
+      ],
+      [
+       "bambu",
+       2.56,
+       2.96
+      ]
+     ],
+     "from": 78,
+     "to": 169,
+     "words": [
+      {
+       "w": "dan",
+       "from": 78,
+       "to": 82
+      },
+      {
+       "w": "satu",
+       "from": 82,
+       "to": 88
+      },
+      {
+       "w": "-satunya",
+       "from": 88,
+       "to": 102
+      },
+      {
+       "w": "yang",
+       "from": 102,
+       "to": 109
+      },
+      {
+       "w": "dikapegang",
+       "from": 109,
+       "to": 129
+      },
+      {
+       "w": "cuma",
+       "from": 129,
+       "to": 137
+      },
+      {
+       "w": "sebatang",
+       "from": 137,
+       "to": 154
+      },
+      {
+       "w": "bambu",
+       "from": 154,
+       "to": 166
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Bambu yang tiga hari lalu dia ketawain.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b0_coldopen_2.wav",
+     "wordsSec": [
+      [
+       "Bambu",
+       0.0,
+       0.32
+      ],
+      [
+       "yang",
+       0.32,
+       0.42
+      ],
+      [
+       "3",
+       0.42,
+       0.62
+      ],
+      [
+       "hari",
+       0.62,
+       0.84
+      ],
+      [
+       "lalu",
+       0.84,
+       1.1
+      ],
+      [
+       "dia",
+       1.1,
+       1.22
+      ],
+      [
+       "ketawain.",
+       1.22,
+       1.72
+      ]
+     ],
+     "from": 177,
+     "to": 234,
+     "words": [
+      {
+       "w": "Bambu",
+       "from": 177,
+       "to": 186
+      },
+      {
+       "w": "yang",
+       "from": 186,
+       "to": 189
+      },
+      {
+       "w": "3",
+       "from": 189,
+       "to": 195
+      },
+      {
+       "w": "hari",
+       "from": 195,
+       "to": 202
+      },
+      {
+       "w": "lalu",
+       "from": 202,
+       "to": 210
+      },
+      {
+       "w": "dia",
+       "from": 210,
+       "to": 213
+      },
+      {
+       "w": "ketawain.",
+       "from": 213,
+       "to": 228
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Ini cerita tentang aturan kampung yang kedengarannya kayak pamali.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b0_coldopen_3.wav",
+     "wordsSec": [
+      [
+       "Ini",
+       0.0,
+       0.18
+      ],
+      [
+       "cerita",
+       0.18,
+       0.62
+      ],
+      [
+       "tentang",
+       0.62,
+       0.86
+      ],
+      [
+       "aturan",
+       0.86,
+       1.26
+      ],
+      [
+       "kampung",
+       1.26,
+       1.88
+      ],
+      [
+       "yang",
+       1.88,
+       2.3
+      ],
+      [
+       "kedengarannya",
+       2.3,
+       3.08
+      ],
+      [
+       "kayak",
+       3.08,
+       3.28
+      ],
+      [
+       "Pamali.",
+       3.28,
+       3.7
+      ]
+     ],
+     "from": 242,
+     "to": 357,
+     "words": [
+      {
+       "w": "Ini",
+       "from": 242,
+       "to": 248
+      },
+      {
+       "w": "cerita",
+       "from": 248,
+       "to": 261
+      },
+      {
+       "w": "tentang",
+       "from": 261,
+       "to": 268
+      },
+      {
+       "w": "aturan",
+       "from": 268,
+       "to": 280
+      },
+      {
+       "w": "kampung",
+       "from": 280,
+       "to": 298
+      },
+      {
+       "w": "yang",
+       "from": 298,
+       "to": 311
+      },
+      {
+       "w": "kedengarannya",
+       "from": 311,
+       "to": 334
+      },
+      {
+       "w": "kayak",
+       "from": 334,
+       "to": 340
+      },
+      {
+       "w": "Pamali.",
+       "from": 340,
+       "to": 353
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Dan kenapa aturan itu menyelamatkan nyawa.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b0_coldopen_4.wav",
+     "wordsSec": [
+      [
+       "dan",
+       0.0,
+       0.22
+      ],
+      [
+       "kenapa",
+       0.22,
+       0.6
+      ],
+      [
+       "aturan",
+       0.6,
+       0.98
+      ],
+      [
+       "itu",
+       0.98,
+       1.2
+      ],
+      [
+       "menyelamatkan",
+       1.2,
+       1.94
+      ],
+      [
+       "nyawa.",
+       1.94,
+       2.28
+      ]
+     ],
+     "from": 365,
+     "to": 442,
+     "words": [
+      {
+       "w": "dan",
+       "from": 365,
+       "to": 372
+      },
+      {
+       "w": "kenapa",
+       "from": 372,
+       "to": 383
+      },
+      {
+       "w": "aturan",
+       "from": 383,
+       "to": 394
+      },
+      {
+       "w": "itu",
+       "from": 394,
+       "to": 401
+      },
+      {
+       "w": "menyelamatkan",
+       "from": 401,
+       "to": 423
+      },
+      {
+       "w": "nyawa.",
+       "from": 423,
+       "to": 434
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "b1_aturan",
+   "from": 455,
+   "to": 1498,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Kampung Lebak ada di lembah, persis di bawah gunung.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b1_aturan_0.wav",
+     "wordsSec": [
+      [
+       "Kampung",
+       0.0,
+       0.36
+      ],
+      [
+       "Lebak",
+       0.36,
+       0.82
+      ],
+      [
+       "ada",
+       0.82,
+       1.08
+      ],
+      [
+       "dilembah,",
+       1.08,
+       1.72
+      ],
+      [
+       "persis",
+       1.88,
+       2.38
+      ],
+      [
+       "di",
+       2.38,
+       2.52
+      ],
+      [
+       "bawah",
+       2.52,
+       2.78
+      ],
+      [
+       "gunung.",
+       2.78,
+       3.12
+      ]
+     ],
+     "from": 455,
+     "to": 555,
+     "words": [
+      {
+       "w": "Kampung",
+       "from": 455,
+       "to": 466
+      },
+      {
+       "w": "Lebak",
+       "from": 466,
+       "to": 480
+      },
+      {
+       "w": "ada",
+       "from": 480,
+       "to": 488
+      },
+      {
+       "w": "dilembah,",
+       "from": 488,
+       "to": 507
+      },
+      {
+       "w": "persis",
+       "from": 512,
+       "to": 527
+      },
+      {
+       "w": "di",
+       "from": 527,
+       "to": 531
+      },
+      {
+       "w": "bawah",
+       "from": 531,
+       "to": 539
+      },
+      {
+       "w": "gunung.",
+       "from": 539,
+       "to": 549
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Sungainya jernih, dangkal, penuh batu besar.",
+     "score": 0.986,
+     "file": "out/voice/sungai_bambu/b1_aturan_1.wav",
+     "wordsSec": [
+      [
+       "Sunggainya",
+       0.0,
+       0.6
+      ],
+      [
+       "jernih,",
+       0.6,
+       1.16
+      ],
+      [
+       "dangkal,",
+       1.2,
+       1.76
+      ],
+      [
+       "penuh",
+       2.02,
+       2.22
+      ],
+      [
+       "batu",
+       2.22,
+       2.5
+      ],
+      [
+       "besar.",
+       2.5,
+       2.7
+      ]
+     ],
+     "from": 563,
+     "to": 653,
+     "words": [
+      {
+       "w": "Sunggainya",
+       "from": 563,
+       "to": 581
+      },
+      {
+       "w": "jernih,",
+       "from": 581,
+       "to": 598
+      },
+      {
+       "w": "dangkal,",
+       "from": 599,
+       "to": 616
+      },
+      {
+       "w": "penuh",
+       "from": 623,
+       "to": 629
+      },
+      {
+       "w": "batu",
+       "from": 629,
+       "to": 638
+      },
+      {
+       "w": "besar.",
+       "from": 638,
+       "to": 644
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Tiap pagi, warga mandi, nyuci, dan cari ikan di sana.",
+     "score": 0.976,
+     "file": "out/voice/sungai_bambu/b1_aturan_2.wav",
+     "wordsSec": [
+      [
+       "Setiap",
+       0.0,
+       0.28
+      ],
+      [
+       "pagi,",
+       0.28,
+       0.94
+      ],
+      [
+       "warga",
+       1.06,
+       1.36
+      ],
+      [
+       "mandi,",
+       1.36,
+       1.92
+      ],
+      [
+       "nyuci,",
+       2.18,
+       2.56
+      ],
+      [
+       "dan",
+       2.96,
+       3.0
+      ],
+      [
+       "cari",
+       3.0,
+       3.38
+      ],
+      [
+       "ikan",
+       3.38,
+       3.7
+      ],
+      [
+       "di",
+       3.7,
+       3.78
+      ],
+      [
+       "sana.",
+       3.78,
+       4.0
+      ]
+     ],
+     "from": 661,
+     "to": 785,
+     "words": [
+      {
+       "w": "Setiap",
+       "from": 661,
+       "to": 669
+      },
+      {
+       "w": "pagi,",
+       "from": 669,
+       "to": 689
+      },
+      {
+       "w": "warga",
+       "from": 692,
+       "to": 701
+      },
+      {
+       "w": "mandi,",
+       "from": 701,
+       "to": 718
+      },
+      {
+       "w": "nyuci,",
+       "from": 726,
+       "to": 737
+      },
+      {
+       "w": "dan",
+       "from": 749,
+       "to": 751
+      },
+      {
+       "w": "cari",
+       "from": 751,
+       "to": 762
+      },
+      {
+       "w": "ikan",
+       "from": 762,
+       "to": 772
+      },
+      {
+       "w": "di",
+       "from": 772,
+       "to": 774
+      },
+      {
+       "w": "sana.",
+       "from": 774,
+       "to": 781
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Tapi ada satu aturan yang nggak pernah dilanggar.",
+     "score": 0.972,
+     "file": "out/voice/sungai_bambu/b1_aturan_3.wav",
+     "wordsSec": [
+      [
+       "tapi",
+       0.0,
+       0.18
+      ],
+      [
+       "ada",
+       0.18,
+       0.36
+      ],
+      [
+       "satu",
+       0.36,
+       0.58
+      ],
+      [
+       "aturan",
+       0.58,
+       0.94
+      ],
+      [
+       "yang",
+       0.94,
+       1.14
+      ],
+      [
+       "gak",
+       1.14,
+       1.3
+      ],
+      [
+       "pernah",
+       1.3,
+       1.52
+      ],
+      [
+       "dilanggar",
+       1.52,
+       2.04
+      ]
+     ],
+     "from": 793,
+     "to": 860,
+     "words": [
+      {
+       "w": "tapi",
+       "from": 793,
+       "to": 799
+      },
+      {
+       "w": "ada",
+       "from": 799,
+       "to": 804
+      },
+      {
+       "w": "satu",
+       "from": 804,
+       "to": 811
+      },
+      {
+       "w": "aturan",
+       "from": 811,
+       "to": 821
+      },
+      {
+       "w": "yang",
+       "from": 821,
+       "to": 827
+      },
+      {
+       "w": "gak",
+       "from": 827,
+       "to": 832
+      },
+      {
+       "w": "pernah",
+       "from": 832,
+       "to": 839
+      },
+      {
+       "w": "dilanggar",
+       "from": 839,
+       "to": 854
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Kalau gunung mendung, nggak ada yang boleh turun ke sungai.",
+     "score": 0.979,
+     "file": "out/voice/sungai_bambu/b1_aturan_4.wav",
+     "wordsSec": [
+      [
+       "Kalau",
+       0.0,
+       0.12
+      ],
+      [
+       "gunung",
+       0.12,
+       0.38
+      ],
+      [
+       "mendung,",
+       0.38,
+       0.72
+      ],
+      [
+       "gak",
+       0.86,
+       0.94
+      ],
+      [
+       "ada",
+       0.94,
+       1.08
+      ],
+      [
+       "yang",
+       1.08,
+       1.22
+      ],
+      [
+       "boleh",
+       1.22,
+       1.38
+      ],
+      [
+       "turun",
+       1.38,
+       1.7
+      ],
+      [
+       "ke",
+       1.7,
+       1.78
+      ],
+      [
+       "sungai.",
+       1.78,
+       2.06
+      ]
+     ],
+     "from": 868,
+     "to": 935,
+     "words": [
+      {
+       "w": "Kalau",
+       "from": 868,
+       "to": 871
+      },
+      {
+       "w": "gunung",
+       "from": 871,
+       "to": 879
+      },
+      {
+       "w": "mendung,",
+       "from": 879,
+       "to": 889
+      },
+      {
+       "w": "gak",
+       "from": 893,
+       "to": 896
+      },
+      {
+       "w": "ada",
+       "from": 896,
+       "to": 900
+      },
+      {
+       "w": "yang",
+       "from": 900,
+       "to": 904
+      },
+      {
+       "w": "boleh",
+       "from": 904,
+       "to": 909
+      },
+      {
+       "w": "turun",
+       "from": 909,
+       "to": 919
+      },
+      {
+       "w": "ke",
+       "from": 919,
+       "to": 921
+      },
+      {
+       "w": "sungai.",
+       "from": 921,
+       "to": 929
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Walau langit di kampung cerah. Walau matahari terik.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b1_aturan_5.wav",
+     "wordsSec": [
+      [
+       "Walau",
+       0.0,
+       0.34
+      ],
+      [
+       "langit",
+       0.34,
+       0.7
+      ],
+      [
+       "di",
+       0.7,
+       0.84
+      ],
+      [
+       "kampung",
+       0.84,
+       1.18
+      ],
+      [
+       "cerah,",
+       1.18,
+       1.6
+      ],
+      [
+       "walau",
+       1.8,
+       2.12
+      ],
+      [
+       "mata",
+       2.12,
+       2.34
+      ],
+      [
+       "hari",
+       2.34,
+       2.64
+      ],
+      [
+       "terik.",
+       2.64,
+       2.96
+      ]
+     ],
+     "from": 942,
+     "to": 1034,
+     "words": [
+      {
+       "w": "Walau",
+       "from": 942,
+       "to": 953
+      },
+      {
+       "w": "langit",
+       "from": 953,
+       "to": 963
+      },
+      {
+       "w": "di",
+       "from": 963,
+       "to": 968
+      },
+      {
+       "w": "kampung",
+       "from": 968,
+       "to": 978
+      },
+      {
+       "w": "cerah,",
+       "from": 978,
+       "to": 990
+      },
+      {
+       "w": "walau",
+       "from": 996,
+       "to": 1006
+      },
+      {
+       "w": "mata",
+       "from": 1006,
+       "to": 1013
+      },
+      {
+       "w": "hari",
+       "from": 1013,
+       "to": 1022
+      },
+      {
+       "w": "terik.",
+       "from": 1022,
+       "to": 1031
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Yang nekat, diseret pulang. Tanpa tawar.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b1_aturan_6.wav",
+     "wordsSec": [
+      [
+       "yang",
+       0.0,
+       0.18
+      ],
+      [
+       "nekat",
+       0.18,
+       0.56
+      ],
+      [
+       "diseret",
+       0.56,
+       1.28
+      ],
+      [
+       "pulang",
+       1.28,
+       1.68
+      ],
+      [
+       "tanpa",
+       1.68,
+       2.44
+      ],
+      [
+       "tawar.",
+       2.44,
+       2.84
+      ]
+     ],
+     "from": 1041,
+     "to": 1131,
+     "words": [
+      {
+       "w": "yang",
+       "from": 1041,
+       "to": 1047
+      },
+      {
+       "w": "nekat",
+       "from": 1047,
+       "to": 1058
+      },
+      {
+       "w": "diseret",
+       "from": 1058,
+       "to": 1080
+      },
+      {
+       "w": "pulang",
+       "from": 1080,
+       "to": 1092
+      },
+      {
+       "w": "tanpa",
+       "from": 1092,
+       "to": 1115
+      },
+      {
+       "w": "tawar.",
+       "from": 1115,
+       "to": 1127
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Yang jaga aturan itu Mbah Darmi.",
+     "score": 0.963,
+     "file": "out/voice/sungai_bambu/b1_aturan_7.wav",
+     "wordsSec": [
+      [
+       "yang",
+       0.0,
+       0.2
+      ],
+      [
+       "jaga",
+       0.2,
+       0.6
+      ],
+      [
+       "aturan",
+       0.6,
+       0.88
+      ],
+      [
+       "itu",
+       0.88,
+       1.14
+      ],
+      [
+       "membahdarmi.",
+       1.14,
+       2.04
+      ]
+     ],
+     "from": 1139,
+     "to": 1206,
+     "words": [
+      {
+       "w": "yang",
+       "from": 1139,
+       "to": 1145
+      },
+      {
+       "w": "jaga",
+       "from": 1145,
+       "to": 1157
+      },
+      {
+       "w": "aturan",
+       "from": 1157,
+       "to": 1166
+      },
+      {
+       "w": "itu",
+       "from": 1166,
+       "to": 1173
+      },
+      {
+       "w": "membahdarmi.",
+       "from": 1173,
+       "to": 1200
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Umurnya tujuh puluh dua. Rumahnya paling tinggi, di atas bukit.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b1_aturan_8.wav",
+     "wordsSec": [
+      [
+       "Umurnya",
+       0.0,
+       0.48
+      ],
+      [
+       "72,",
+       0.48,
+       1.12
+      ],
+      [
+       "rumahnya",
+       1.62,
+       2.02
+      ],
+      [
+       "paling",
+       2.02,
+       2.22
+      ],
+      [
+       "tinggi",
+       2.22,
+       2.8
+      ],
+      [
+       "di",
+       2.8,
+       3.1
+      ],
+      [
+       "atas",
+       3.1,
+       3.42
+      ],
+      [
+       "bukit.",
+       3.42,
+       3.72
+      ]
+     ],
+     "from": 1213,
+     "to": 1329,
+     "words": [
+      {
+       "w": "Umurnya",
+       "from": 1213,
+       "to": 1228
+      },
+      {
+       "w": "72,",
+       "from": 1228,
+       "to": 1247
+      },
+      {
+       "w": "rumahnya",
+       "from": 1262,
+       "to": 1274
+      },
+      {
+       "w": "paling",
+       "from": 1274,
+       "to": 1280
+      },
+      {
+       "w": "tinggi",
+       "from": 1280,
+       "to": 1297
+      },
+      {
+       "w": "di",
+       "from": 1297,
+       "to": 1306
+      },
+      {
+       "w": "atas",
+       "from": 1306,
+       "to": 1316
+      },
+      {
+       "w": "bukit.",
+       "from": 1316,
+       "to": 1325
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Di terasnya ada kentongan bambu yang sudah hitam dimakan umur.",
+     "score": 0.962,
+     "file": "out/voice/sungai_bambu/b1_aturan_9.wav",
+     "wordsSec": [
+      [
+       "Jadi",
+       0.0,
+       0.18
+      ],
+      [
+       "terasnya",
+       0.18,
+       0.92
+      ],
+      [
+       "ada",
+       0.92,
+       1.18
+      ],
+      [
+       "kentangan",
+       1.18,
+       1.92
+      ],
+      [
+       "bambu",
+       1.92,
+       2.54
+      ],
+      [
+       "yang",
+       2.54,
+       2.8
+      ],
+      [
+       "sudah",
+       2.8,
+       3.02
+      ],
+      [
+       "hitam",
+       3.02,
+       3.56
+      ],
+      [
+       "dimakan",
+       3.56,
+       4.32
+      ],
+      [
+       "umur.",
+       4.32,
+       4.78
+      ]
+     ],
+     "from": 1336,
+     "to": 1484,
+     "words": [
+      {
+       "w": "Jadi",
+       "from": 1336,
+       "to": 1342
+      },
+      {
+       "w": "terasnya",
+       "from": 1342,
+       "to": 1364
+      },
+      {
+       "w": "ada",
+       "from": 1364,
+       "to": 1372
+      },
+      {
+       "w": "kentangan",
+       "from": 1372,
+       "to": 1394
+      },
+      {
+       "w": "bambu",
+       "from": 1394,
+       "to": 1413
+      },
+      {
+       "w": "yang",
+       "from": 1413,
+       "to": 1420
+      },
+      {
+       "w": "sudah",
+       "from": 1420,
+       "to": 1427
+      },
+      {
+       "w": "hitam",
+       "from": 1427,
+       "to": 1443
+      },
+      {
+       "w": "dimakan",
+       "from": 1443,
+       "to": 1466
+      },
+      {
+       "w": "umur.",
+       "from": 1466,
+       "to": 1480
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "b2_dika",
+   "from": 1498,
+   "to": 2052,
+   "lines": [
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Lalu datang Dika.",
+     "score": 0.963,
+     "file": "out/voice/sungai_bambu/b2_dika_0.wav",
+     "wordsSec": [
+      [
+       "Lalu",
+       0.0,
+       0.2
+      ],
+      [
+       "datang",
+       0.2,
+       0.52
+      ],
+      [
+       "di",
+       0.52,
+       0.64
+      ],
+      [
+       "K.",
+       0.64,
+       0.8
+      ]
+     ],
+     "from": 1498,
+     "to": 1531,
+     "words": [
+      {
+       "w": "Lalu",
+       "from": 1498,
+       "to": 1504
+      },
+      {
+       "w": "datang",
+       "from": 1504,
+       "to": 1513
+      },
+      {
+       "w": "di",
+       "from": 1513,
+       "to": 1517
+      },
+      {
+       "w": "K.",
+       "from": 1517,
+       "to": 1522
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Anak kota, dua puluh tiga tahun, pengikutnya delapan puluh ribu.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b2_dika_1.wav",
+     "wordsSec": [
+      [
+       "Anak",
+       0.0,
+       0.26
+      ],
+      [
+       "Kota",
+       0.26,
+       0.5
+      ],
+      [
+       "23",
+       0.5,
+       0.98
+      ],
+      [
+       "tahun,",
+       0.98,
+       1.52
+      ],
+      [
+       "pengikutnya",
+       1.84,
+       2.42
+      ],
+      [
+       "80",
+       2.42,
+       2.88
+      ],
+      [
+       "ribu.",
+       2.88,
+       3.44
+      ]
+     ],
+     "from": 1539,
+     "to": 1645,
+     "words": [
+      {
+       "w": "Anak",
+       "from": 1539,
+       "to": 1547
+      },
+      {
+       "w": "Kota",
+       "from": 1547,
+       "to": 1554
+      },
+      {
+       "w": "23",
+       "from": 1554,
+       "to": 1568
+      },
+      {
+       "w": "tahun,",
+       "from": 1568,
+       "to": 1585
+      },
+      {
+       "w": "pengikutnya",
+       "from": 1594,
+       "to": 1612
+      },
+      {
+       "w": "80",
+       "from": 1612,
+       "to": 1625
+      },
+      {
+       "w": "ribu.",
+       "from": 1625,
+       "to": 1642
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Dia nginep di rumah Laras, cucu Mbah Darmi, buat bikin konten desa.",
+     "score": 0.981,
+     "file": "out/voice/sungai_bambu/b2_dika_2.wav",
+     "wordsSec": [
+      [
+       "Dia",
+       0.0,
+       0.16
+      ],
+      [
+       "nginep",
+       0.16,
+       0.46
+      ],
+      [
+       "di",
+       0.46,
+       0.56
+      ],
+      [
+       "rumah",
+       0.56,
+       0.72
+      ],
+      [
+       "laras",
+       0.72,
+       1.18
+      ],
+      [
+       "Cucu",
+       1.18,
+       1.62
+      ],
+      [
+       "Mbah",
+       1.62,
+       1.8
+      ],
+      [
+       "Dharmie",
+       1.8,
+       2.3
+      ],
+      [
+       "buat",
+       2.3,
+       2.62
+      ],
+      [
+       "bikin",
+       2.62,
+       2.98
+      ],
+      [
+       "konten",
+       2.98,
+       3.28
+      ],
+      [
+       "desa.",
+       3.28,
+       3.66
+      ]
+     ],
+     "from": 1652,
+     "to": 1765,
+     "words": [
+      {
+       "w": "Dia",
+       "from": 1652,
+       "to": 1657
+      },
+      {
+       "w": "nginep",
+       "from": 1657,
+       "to": 1666
+      },
+      {
+       "w": "di",
+       "from": 1666,
+       "to": 1669
+      },
+      {
+       "w": "rumah",
+       "from": 1669,
+       "to": 1674
+      },
+      {
+       "w": "laras",
+       "from": 1674,
+       "to": 1688
+      },
+      {
+       "w": "Cucu",
+       "from": 1688,
+       "to": 1701
+      },
+      {
+       "w": "Mbah",
+       "from": 1701,
+       "to": 1706
+      },
+      {
+       "w": "Dharmie",
+       "from": 1706,
+       "to": 1721
+      },
+      {
+       "w": "buat",
+       "from": 1721,
+       "to": 1731
+      },
+      {
+       "w": "bikin",
+       "from": 1731,
+       "to": 1742
+      },
+      {
+       "w": "konten",
+       "from": 1742,
+       "to": 1751
+      },
+      {
+       "w": "desa.",
+       "from": 1751,
+       "to": 1762
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Hari pertama, dia dengar soal aturan itu.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b2_dika_3.wav",
+     "wordsSec": [
+      [
+       "Hari",
+       0.0,
+       0.2
+      ],
+      [
+       "pertama,",
+       0.2,
+       0.62
+      ],
+      [
+       "dia",
+       0.92,
+       1.12
+      ],
+      [
+       "dengar",
+       1.12,
+       1.48
+      ],
+      [
+       "soal",
+       1.48,
+       1.74
+      ],
+      [
+       "aturan",
+       1.74,
+       2.06
+      ],
+      [
+       "itu.",
+       2.06,
+       2.24
+      ]
+     ],
+     "from": 1773,
+     "to": 1848,
+     "words": [
+      {
+       "w": "Hari",
+       "from": 1773,
+       "to": 1779
+      },
+      {
+       "w": "pertama,",
+       "from": 1779,
+       "to": 1791
+      },
+      {
+       "w": "dia",
+       "from": 1800,
+       "to": 1806
+      },
+      {
+       "w": "dengar",
+       "from": 1806,
+       "to": 1817
+      },
+      {
+       "w": "soal",
+       "from": 1817,
+       "to": 1825
+      },
+      {
+       "w": "aturan",
+       "from": 1825,
+       "to": 1834
+      },
+      {
+       "w": "itu.",
+       "from": 1834,
+       "to": 1840
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Dan dia ketawa.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b2_dika_4.wav",
+     "wordsSec": [
+      [
+       "dan",
+       0.0,
+       0.18
+      ],
+      [
+       "dia",
+       0.18,
+       0.34
+      ],
+      [
+       "ketawa.",
+       0.34,
+       0.72
+      ]
+     ],
+     "from": 1856,
+     "to": 1889,
+     "words": [
+      {
+       "w": "dan",
+       "from": 1856,
+       "to": 1861
+      },
+      {
+       "w": "dia",
+       "from": 1861,
+       "to": 1866
+      },
+      {
+       "w": "ketawa.",
+       "from": 1866,
+       "to": 1878
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Cerah gini kok takut air?",
+     "score": 0.923,
+     "file": "out/voice/sungai_bambu/b2_dika_5.wav",
+     "wordsSec": [
+      [
+       "Cira",
+       0.0,
+       0.22
+      ],
+      [
+       "gini",
+       0.22,
+       0.48
+      ],
+      [
+       "kok",
+       0.48,
+       0.56
+      ],
+      [
+       "takut",
+       0.56,
+       0.8
+      ],
+      [
+       "air?",
+       0.8,
+       0.96
+      ]
+     ],
+     "from": 1897,
+     "to": 1935,
+     "words": [
+      {
+       "w": "Cira",
+       "from": 1897,
+       "to": 1903
+      },
+      {
+       "w": "gini",
+       "from": 1903,
+       "to": 1911
+      },
+      {
+       "w": "kok",
+       "from": 1911,
+       "to": 1914
+      },
+      {
+       "w": "takut",
+       "from": 1914,
+       "to": 1921
+      },
+      {
+       "w": "air?",
+       "from": 1921,
+       "to": 1926
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Laras cuma diam. Dulu dia juga mikir begitu.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b2_dika_6.wav",
+     "wordsSec": [
+      [
+       "Laras",
+       0.0,
+       0.46
+      ],
+      [
+       "cuma",
+       0.46,
+       0.78
+      ],
+      [
+       "diam.",
+       0.78,
+       1.1
+      ],
+      [
+       "Dulu",
+       1.42,
+       1.84
+      ],
+      [
+       "dia",
+       1.84,
+       2.02
+      ],
+      [
+       "juga",
+       2.02,
+       2.26
+      ],
+      [
+       "mikir",
+       2.26,
+       2.6
+      ],
+      [
+       "begitu.",
+       2.6,
+       2.9
+      ]
+     ],
+     "from": 1943,
+     "to": 2039,
+     "words": [
+      {
+       "w": "Laras",
+       "from": 1943,
+       "to": 1957
+      },
+      {
+       "w": "cuma",
+       "from": 1957,
+       "to": 1966
+      },
+      {
+       "w": "diam.",
+       "from": 1966,
+       "to": 1976
+      },
+      {
+       "w": "Dulu",
+       "from": 1986,
+       "to": 1998
+      },
+      {
+       "w": "dia",
+       "from": 1998,
+       "to": 2004
+      },
+      {
+       "w": "juga",
+       "from": 2004,
+       "to": 2011
+      },
+      {
+       "w": "mikir",
+       "from": 2011,
+       "to": 2021
+      },
+      {
+       "w": "begitu.",
+       "from": 2021,
+       "to": 2030
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "b3_ritual",
+   "from": 2052,
+   "to": 3366,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Sore itu, puncak gunung ketutup awan gelap.",
+     "score": 0.941,
+     "file": "out/voice/sungai_bambu/b3_ritual_0.wav",
+     "wordsSec": [
+      [
+       "Sur",
+       0.0,
+       0.26
+      ],
+      [
+       "itu,",
+       0.26,
+       0.5
+      ],
+      [
+       "punca",
+       0.78,
+       1.04
+      ],
+      [
+       "gunung",
+       1.04,
+       1.34
+      ],
+      [
+       "ketutup",
+       1.34,
+       1.76
+      ],
+      [
+       "awan",
+       1.76,
+       2.0
+      ],
+      [
+       "gelap.",
+       2.0,
+       2.28
+      ]
+     ],
+     "from": 2052,
+     "to": 2124,
+     "words": [
+      {
+       "w": "Sur",
+       "from": 2052,
+       "to": 2060
+      },
+      {
+       "w": "itu,",
+       "from": 2060,
+       "to": 2067
+      },
+      {
+       "w": "punca",
+       "from": 2076,
+       "to": 2084
+      },
+      {
+       "w": "gunung",
+       "from": 2084,
+       "to": 2093
+      },
+      {
+       "w": "ketutup",
+       "from": 2093,
+       "to": 2105
+      },
+      {
+       "w": "awan",
+       "from": 2105,
+       "to": 2112
+      },
+      {
+       "w": "gelap.",
+       "from": 2112,
+       "to": 2121
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Di kampung? Langit biru. Nggak ada setetes hujan.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b3_ritual_1.wav",
+     "wordsSec": [
+      [
+       "Di",
+       0.0,
+       0.16
+      ],
+      [
+       "kampung,",
+       0.16,
+       0.56
+      ],
+      [
+       "langit",
+       0.76,
+       1.38
+      ],
+      [
+       "biru",
+       1.38,
+       1.74
+      ],
+      [
+       "nggak",
+       1.74,
+       2.1
+      ],
+      [
+       "ada",
+       2.1,
+       2.32
+      ],
+      [
+       "setetes",
+       2.32,
+       2.74
+      ],
+      [
+       "hujan.",
+       2.74,
+       3.04
+      ]
+     ],
+     "from": 2132,
+     "to": 2228,
+     "words": [
+      {
+       "w": "Di",
+       "from": 2132,
+       "to": 2137
+      },
+      {
+       "w": "kampung,",
+       "from": 2137,
+       "to": 2149
+      },
+      {
+       "w": "langit",
+       "from": 2155,
+       "to": 2174
+      },
+      {
+       "w": "biru",
+       "from": 2174,
+       "to": 2184
+      },
+      {
+       "w": "nggak",
+       "from": 2184,
+       "to": 2195
+      },
+      {
+       "w": "ada",
+       "from": 2195,
+       "to": 2202
+      },
+      {
+       "w": "setetes",
+       "from": 2202,
+       "to": 2214
+      },
+      {
+       "w": "hujan.",
+       "from": 2214,
+       "to": 2223
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Mbah Darmi turun bawa sebatang bambu.",
+     "score": 0.951,
+     "file": "out/voice/sungai_bambu/b3_ritual_2.wav",
+     "wordsSec": [
+      [
+       "Badar",
+       0.0,
+       0.42
+      ],
+      [
+       "Mi",
+       0.42,
+       0.56
+      ],
+      [
+       "turun",
+       0.56,
+       1.02
+      ],
+      [
+       "bawah",
+       1.02,
+       1.4
+      ],
+      [
+       "sebatang",
+       1.4,
+       1.9
+      ],
+      [
+       "bambu.",
+       1.9,
+       2.28
+      ]
+     ],
+     "from": 2236,
+     "to": 2307,
+     "words": [
+      {
+       "w": "Badar",
+       "from": 2236,
+       "to": 2249
+      },
+      {
+       "w": "Mi",
+       "from": 2249,
+       "to": 2253
+      },
+      {
+       "w": "turun",
+       "from": 2253,
+       "to": 2267
+      },
+      {
+       "w": "bawah",
+       "from": 2267,
+       "to": 2278
+      },
+      {
+       "w": "sebatang",
+       "from": 2278,
+       "to": 2293
+      },
+      {
+       "w": "bambu.",
+       "from": 2293,
+       "to": 2304
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Dia tancap di tepi sungai, dalam-dalam.",
+     "score": 0.968,
+     "file": "out/voice/sungai_bambu/b3_ritual_3.wav",
+     "wordsSec": [
+      [
+       "dia",
+       0.0,
+       0.18
+      ],
+      [
+       "tancar",
+       0.18,
+       0.6
+      ],
+      [
+       "di",
+       0.6,
+       0.72
+      ],
+      [
+       "tepi",
+       0.72,
+       0.92
+      ],
+      [
+       "sungai",
+       0.92,
+       1.34
+      ],
+      [
+       "dalam",
+       1.34,
+       1.9
+      ],
+      [
+       "-dalam.",
+       1.9,
+       2.32
+      ]
+     ],
+     "from": 2315,
+     "to": 2392,
+     "words": [
+      {
+       "w": "dia",
+       "from": 2315,
+       "to": 2320
+      },
+      {
+       "w": "tancar",
+       "from": 2320,
+       "to": 2333
+      },
+      {
+       "w": "di",
+       "from": 2333,
+       "to": 2336
+      },
+      {
+       "w": "tepi",
+       "from": 2336,
+       "to": 2342
+      },
+      {
+       "w": "sungai",
+       "from": 2342,
+       "to": 2355
+      },
+      {
+       "w": "dalam",
+       "from": 2355,
+       "to": 2372
+      },
+      {
+       "w": "-dalam.",
+       "from": 2372,
+       "to": 2384
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Bambunya bergaris arang. Tiap garis, satu jengkal.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b3_ritual_4.wav",
+     "wordsSec": [
+      [
+       "Bambunya",
+       0.0,
+       0.38
+      ],
+      [
+       "bergaris",
+       0.38,
+       0.76
+      ],
+      [
+       "arang,",
+       0.76,
+       1.16
+      ],
+      [
+       "tiap",
+       1.3,
+       1.54
+      ],
+      [
+       "garis",
+       1.54,
+       1.94
+      ],
+      [
+       "satu",
+       1.94,
+       2.32
+      ],
+      [
+       "jengkal.",
+       2.32,
+       2.72
+      ]
+     ],
+     "from": 2399,
+     "to": 2486,
+     "words": [
+      {
+       "w": "Bambunya",
+       "from": 2399,
+       "to": 2411
+      },
+      {
+       "w": "bergaris",
+       "from": 2411,
+       "to": 2422
+      },
+      {
+       "w": "arang,",
+       "from": 2422,
+       "to": 2434
+      },
+      {
+       "w": "tiap",
+       "from": 2438,
+       "to": 2446
+      },
+      {
+       "w": "garis",
+       "from": 2446,
+       "to": 2458
+      },
+      {
+       "w": "satu",
+       "from": 2458,
+       "to": 2469
+      },
+      {
+       "w": "jengkal.",
+       "from": 2469,
+       "to": 2481
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Garis paling atas, pas di permukaan air.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b3_ritual_5.wav",
+     "wordsSec": [
+      [
+       "Garis",
+       0.0,
+       0.26
+      ],
+      [
+       "paling",
+       0.26,
+       0.44
+      ],
+      [
+       "atas",
+       0.44,
+       0.98
+      ],
+      [
+       "pas",
+       0.98,
+       1.26
+      ],
+      [
+       "di",
+       1.26,
+       1.46
+      ],
+      [
+       "permukaan",
+       1.46,
+       2.06
+      ],
+      [
+       "air",
+       2.06,
+       2.28
+      ]
+     ],
+     "from": 2494,
+     "to": 2570,
+     "words": [
+      {
+       "w": "Garis",
+       "from": 2494,
+       "to": 2501
+      },
+      {
+       "w": "paling",
+       "from": 2501,
+       "to": 2507
+      },
+      {
+       "w": "atas",
+       "from": 2507,
+       "to": 2523
+      },
+      {
+       "w": "pas",
+       "from": 2523,
+       "to": 2531
+      },
+      {
+       "w": "di",
+       "from": 2531,
+       "to": 2537
+      },
+      {
+       "w": "permukaan",
+       "from": 2537,
+       "to": 2555
+      },
+      {
+       "w": "air",
+       "from": 2555,
+       "to": 2562
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Lalu dia duduk. Nunggu. Nggak ngomong apa-apa.",
+     "score": 0.971,
+     "file": "out/voice/sungai_bambu/b3_ritual_6.wav",
+     "wordsSec": [
+      [
+       "Lalu",
+       0.0,
+       0.28
+      ],
+      [
+       "dia",
+       0.28,
+       0.42
+      ],
+      [
+       "duduk,",
+       0.42,
+       0.78
+      ],
+      [
+       "nunggu,",
+       1.08,
+       1.54
+      ],
+      [
+       "gak",
+       1.82,
+       2.04
+      ],
+      [
+       "ngomong",
+       2.04,
+       2.4
+      ],
+      [
+       "apa",
+       2.4,
+       2.56
+      ],
+      [
+       "-apa.",
+       2.56,
+       2.8
+      ]
+     ],
+     "from": 2578,
+     "to": 2669,
+     "words": [
+      {
+       "w": "Lalu",
+       "from": 2578,
+       "to": 2587
+      },
+      {
+       "w": "dia",
+       "from": 2587,
+       "to": 2591
+      },
+      {
+       "w": "duduk,",
+       "from": 2591,
+       "to": 2602
+      },
+      {
+       "w": "nunggu,",
+       "from": 2611,
+       "to": 2624
+      },
+      {
+       "w": "gak",
+       "from": 2633,
+       "to": 2639
+      },
+      {
+       "w": "ngomong",
+       "from": 2639,
+       "to": 2650
+      },
+      {
+       "w": "apa",
+       "from": 2650,
+       "to": 2655
+      },
+      {
+       "w": "-apa.",
+       "from": 2655,
+       "to": 2662
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Dika bikin siaran langsung. Judulnya: Nenek Penunggu Bambu.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b3_ritual_7.wav",
+     "wordsSec": [
+      [
+       "Dika",
+       0.0,
+       0.48
+      ],
+      [
+       "bikin",
+       0.48,
+       0.88
+      ],
+      [
+       "siaran",
+       0.88,
+       1.16
+      ],
+      [
+       "langsung,",
+       1.16,
+       1.66
+      ],
+      [
+       "judulnya,",
+       1.9,
+       2.34
+      ],
+      [
+       "Nenek",
+       2.64,
+       3.28
+      ],
+      [
+       "penunggu",
+       3.28,
+       3.7
+      ],
+      [
+       "bambu.",
+       3.7,
+       4.06
+      ]
+     ],
+     "from": 2677,
+     "to": 2802,
+     "words": [
+      {
+       "w": "Dika",
+       "from": 2677,
+       "to": 2692
+      },
+      {
+       "w": "bikin",
+       "from": 2692,
+       "to": 2704
+      },
+      {
+       "w": "siaran",
+       "from": 2704,
+       "to": 2712
+      },
+      {
+       "w": "langsung,",
+       "from": 2712,
+       "to": 2727
+      },
+      {
+       "w": "judulnya,",
+       "from": 2734,
+       "to": 2747
+      },
+      {
+       "w": "Nenek",
+       "from": 2756,
+       "to": 2776
+      },
+      {
+       "w": "penunggu",
+       "from": 2776,
+       "to": 2788
+      },
+      {
+       "w": "bambu.",
+       "from": 2788,
+       "to": 2799
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Setengah jam, airnya diam.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b3_ritual_8.wav",
+     "wordsSec": [
+      [
+       "Setengah",
+       0.0,
+       0.42
+      ],
+      [
+       "jam,",
+       0.42,
+       0.62
+      ],
+      [
+       "airnya",
+       1.06,
+       1.4
+      ],
+      [
+       "diam.",
+       1.4,
+       1.64
+      ]
+     ],
+     "from": 2810,
+     "to": 2867,
+     "words": [
+      {
+       "w": "Setengah",
+       "from": 2810,
+       "to": 2822
+      },
+      {
+       "w": "jam,",
+       "from": 2822,
+       "to": 2828
+      },
+      {
+       "w": "airnya",
+       "from": 2842,
+       "to": 2852
+      },
+      {
+       "w": "diam.",
+       "from": 2852,
+       "to": 2859
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Satu jam, air turun satu jengkal.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b3_ritual_9.wav",
+     "wordsSec": [
+      [
+       "Satu",
+       0.0,
+       0.42
+      ],
+      [
+       "jam,",
+       0.42,
+       0.56
+      ],
+      [
+       "air",
+       0.78,
+       0.92
+      ],
+      [
+       "turun",
+       0.92,
+       1.3
+      ],
+      [
+       "satu",
+       1.3,
+       1.52
+      ],
+      [
+       "jengkal.",
+       1.52,
+       2.0
+      ]
+     ],
+     "from": 2875,
+     "to": 2940,
+     "words": [
+      {
+       "w": "Satu",
+       "from": 2875,
+       "to": 2887
+      },
+      {
+       "w": "jam,",
+       "from": 2887,
+       "to": 2892
+      },
+      {
+       "w": "air",
+       "from": 2898,
+       "to": 2902
+      },
+      {
+       "w": "turun",
+       "from": 2902,
+       "to": 2914
+      },
+      {
+       "w": "satu",
+       "from": 2914,
+       "to": 2920
+      },
+      {
+       "w": "jengkal.",
+       "from": 2920,
+       "to": 2935
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Mbah Darmi berdiri, lalu jalan pulang ke bukit.",
+     "score": 0.987,
+     "file": "out/voice/sungai_bambu/b3_ritual_10.wav",
+     "wordsSec": [
+      [
+       "Bahdarmi",
+       0.0,
+       0.78
+      ],
+      [
+       "berdiri,",
+       0.78,
+       1.24
+      ],
+      [
+       "lalu",
+       1.56,
+       1.84
+      ],
+      [
+       "jalan",
+       1.84,
+       2.26
+      ],
+      [
+       "pulang",
+       2.26,
+       2.64
+      ],
+      [
+       "ke",
+       2.64,
+       2.76
+      ],
+      [
+       "bukit.",
+       2.76,
+       3.02
+      ]
+     ],
+     "from": 2948,
+     "to": 3043,
+     "words": [
+      {
+       "w": "Bahdarmi",
+       "from": 2948,
+       "to": 2971
+      },
+      {
+       "w": "berdiri,",
+       "from": 2971,
+       "to": 2985
+      },
+      {
+       "w": "lalu",
+       "from": 2995,
+       "to": 3003
+      },
+      {
+       "w": "jalan",
+       "from": 3003,
+       "to": 3016
+      },
+      {
+       "w": "pulang",
+       "from": 3016,
+       "to": 3027
+      },
+      {
+       "w": "ke",
+       "from": 3027,
+       "to": 3031
+      },
+      {
+       "w": "bukit.",
+       "from": 3031,
+       "to": 3039
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Tuh kan, airnya malah turun. Aman.",
+     "score": 0.98,
+     "file": "out/voice/sungai_bambu/b3_ritual_11.wav",
+     "wordsSec": [
+      [
+       "Tukan",
+       0.0,
+       0.4
+      ],
+      [
+       "airnya",
+       0.4,
+       1.1
+      ],
+      [
+       "malah",
+       1.1,
+       1.4
+      ],
+      [
+       "turun.",
+       1.4,
+       1.88
+      ],
+      [
+       "Aman.",
+       2.18,
+       2.72
+      ]
+     ],
+     "from": 3051,
+     "to": 3145,
+     "words": [
+      {
+       "w": "Tukan",
+       "from": 3051,
+       "to": 3063
+      },
+      {
+       "w": "airnya",
+       "from": 3063,
+       "to": 3084
+      },
+      {
+       "w": "malah",
+       "from": 3084,
+       "to": 3093
+      },
+      {
+       "w": "turun.",
+       "from": 3093,
+       "to": 3108
+      },
+      {
+       "w": "Aman.",
+       "from": 3117,
+       "to": 3133
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Malamnya, sungai naik sedikit. Keruh. Lalu tenang lagi.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b3_ritual_12.wav",
+     "wordsSec": [
+      [
+       "Malamnya",
+       0.0,
+       0.5
+      ],
+      [
+       "sungai",
+       0.5,
+       1.04
+      ],
+      [
+       "naik",
+       1.04,
+       1.26
+      ],
+      [
+       "sedikit,",
+       1.26,
+       1.56
+      ],
+      [
+       "keruh,",
+       2.0,
+       2.48
+      ],
+      [
+       "lalu",
+       2.8,
+       3.1
+      ],
+      [
+       "tenang",
+       3.1,
+       3.34
+      ],
+      [
+       "lagi.",
+       3.34,
+       3.52
+      ]
+     ],
+     "from": 3152,
+     "to": 3263,
+     "words": [
+      {
+       "w": "Malamnya",
+       "from": 3152,
+       "to": 3167
+      },
+      {
+       "w": "sungai",
+       "from": 3167,
+       "to": 3184
+      },
+      {
+       "w": "naik",
+       "from": 3184,
+       "to": 3190
+      },
+      {
+       "w": "sedikit,",
+       "from": 3190,
+       "to": 3199
+      },
+      {
+       "w": "keruh,",
+       "from": 3212,
+       "to": 3227
+      },
+      {
+       "w": "lalu",
+       "from": 3236,
+       "to": 3245
+      },
+      {
+       "w": "tenang",
+       "from": 3245,
+       "to": 3253
+      },
+      {
+       "w": "lagi.",
+       "from": 3253,
+       "to": 3258
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Buat Dika, itu bukti: Mbah Darmi lebay.",
+     "score": 0.984,
+     "file": "out/voice/sungai_bambu/b3_ritual_13.wav",
+     "wordsSec": [
+      [
+       "Buat",
+       0.0,
+       0.28
+      ],
+      [
+       "dika,",
+       0.28,
+       0.6
+      ],
+      [
+       "itu",
+       0.84,
+       0.98
+      ],
+      [
+       "bukti,",
+       0.98,
+       1.44
+      ],
+      [
+       "Mbah",
+       1.64,
+       1.88
+      ],
+      [
+       "Dharmi",
+       1.88,
+       2.16
+      ],
+      [
+       "Lebay.",
+       2.16,
+       2.52
+      ]
+     ],
+     "from": 3271,
+     "to": 3352,
+     "words": [
+      {
+       "w": "Buat",
+       "from": 3271,
+       "to": 3279
+      },
+      {
+       "w": "dika,",
+       "from": 3279,
+       "to": 3289
+      },
+      {
+       "w": "itu",
+       "from": 3296,
+       "to": 3300
+      },
+      {
+       "w": "bukti,",
+       "from": 3300,
+       "to": 3314
+      },
+      {
+       "w": "Mbah",
+       "from": 3320,
+       "to": 3327
+      },
+      {
+       "w": "Dharmi",
+       "from": 3327,
+       "to": 3335
+      },
+      {
+       "w": "Lebay.",
+       "from": 3335,
+       "to": 3346
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "b4_pelanggaran",
+   "from": 3366,
+   "to": 4404,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Dua hari kemudian, gunung mendung lagi. Lebih gelap.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b4_pelanggaran_0.wav",
+     "wordsSec": [
+      [
+       "Dua",
+       0.0,
+       0.2
+      ],
+      [
+       "hari",
+       0.2,
+       0.36
+      ],
+      [
+       "kemudian",
+       0.36,
+       0.84
+      ],
+      [
+       "gunung",
+       0.84,
+       1.28
+      ],
+      [
+       "mendung",
+       1.28,
+       1.58
+      ],
+      [
+       "lagi,",
+       1.58,
+       1.86
+      ],
+      [
+       "lebih",
+       2.2,
+       2.4
+      ],
+      [
+       "gelap.",
+       2.4,
+       2.76
+      ]
+     ],
+     "from": 3366,
+     "to": 3450,
+     "words": [
+      {
+       "w": "Dua",
+       "from": 3366,
+       "to": 3372
+      },
+      {
+       "w": "hari",
+       "from": 3372,
+       "to": 3376
+      },
+      {
+       "w": "kemudian",
+       "from": 3376,
+       "to": 3391
+      },
+      {
+       "w": "gunung",
+       "from": 3391,
+       "to": 3404
+      },
+      {
+       "w": "mendung",
+       "from": 3404,
+       "to": 3413
+      },
+      {
+       "w": "lagi,",
+       "from": 3413,
+       "to": 3421
+      },
+      {
+       "w": "lebih",
+       "from": 3432,
+       "to": 3438
+      },
+      {
+       "w": "gelap.",
+       "from": 3438,
+       "to": 3448
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Bambu ditancap lagi. Warga naik ke bukit lebih awal.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b4_pelanggaran_1.wav",
+     "wordsSec": [
+      [
+       "Bambu",
+       0.0,
+       0.36
+      ],
+      [
+       "ditancaplagi,",
+       0.36,
+       1.1
+      ],
+      [
+       "warga",
+       1.28,
+       1.98
+      ],
+      [
+       "naik",
+       1.98,
+       2.2
+      ],
+      [
+       "kebukit",
+       2.2,
+       2.52
+      ],
+      [
+       "lebih",
+       2.52,
+       2.68
+      ],
+      [
+       "awal.",
+       2.68,
+       3.04
+      ]
+     ],
+     "from": 3457,
+     "to": 3553,
+     "words": [
+      {
+       "w": "Bambu",
+       "from": 3457,
+       "to": 3468
+      },
+      {
+       "w": "ditancaplagi,",
+       "from": 3468,
+       "to": 3490
+      },
+      {
+       "w": "warga",
+       "from": 3496,
+       "to": 3517
+      },
+      {
+       "w": "naik",
+       "from": 3517,
+       "to": 3523
+      },
+      {
+       "w": "kebukit",
+       "from": 3523,
+       "to": 3533
+      },
+      {
+       "w": "lebih",
+       "from": 3533,
+       "to": 3538
+      },
+      {
+       "w": "awal.",
+       "from": 3538,
+       "to": 3549
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Air turun satu jengkal. Dua jengkal. Tiga.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b4_pelanggaran_2.wav",
+     "wordsSec": [
+      [
+       "Air",
+       0.0,
+       0.22
+      ],
+      [
+       "turun",
+       0.22,
+       0.58
+      ],
+      [
+       "1",
+       0.58,
+       0.78
+      ],
+      [
+       "jengkal,",
+       0.78,
+       1.18
+      ],
+      [
+       "2",
+       1.36,
+       1.58
+      ],
+      [
+       "jengkal,",
+       1.58,
+       2.12
+      ],
+      [
+       "3",
+       2.36,
+       2.64
+      ]
+     ],
+     "from": 3561,
+     "to": 3652,
+     "words": [
+      {
+       "w": "Air",
+       "from": 3561,
+       "to": 3567
+      },
+      {
+       "w": "turun",
+       "from": 3567,
+       "to": 3578
+      },
+      {
+       "w": "1",
+       "from": 3578,
+       "to": 3584
+      },
+      {
+       "w": "jengkal,",
+       "from": 3584,
+       "to": 3596
+      },
+      {
+       "w": "2",
+       "from": 3602,
+       "to": 3608
+      },
+      {
+       "w": "jengkal,",
+       "from": 3608,
+       "to": 3624
+      },
+      {
+       "w": "3",
+       "from": 3632,
+       "to": 3640
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Batu-batu dasar sungai kelihatan, kering.",
+     "score": 0.971,
+     "file": "out/voice/sungai_bambu/b4_pelanggaran_3.wav",
+     "wordsSec": [
+      [
+       "Patu",
+       0.0,
+       0.28
+      ],
+      [
+       "-batu",
+       0.28,
+       0.52
+      ],
+      [
+       "dasar",
+       0.52,
+       0.86
+      ],
+      [
+       "sungai,",
+       0.86,
+       1.28
+      ],
+      [
+       "kelihatan,",
+       1.38,
+       2.04
+      ],
+      [
+       "kering.",
+       2.24,
+       2.62
+      ]
+     ],
+     "from": 3660,
+     "to": 3746,
+     "words": [
+      {
+       "w": "Patu",
+       "from": 3660,
+       "to": 3668
+      },
+      {
+       "w": "-batu",
+       "from": 3668,
+       "to": 3675
+      },
+      {
+       "w": "dasar",
+       "from": 3675,
+       "to": 3686
+      },
+      {
+       "w": "sungai,",
+       "from": 3686,
+       "to": 3698
+      },
+      {
+       "w": "kelihatan,",
+       "from": 3701,
+       "to": 3721
+      },
+      {
+       "w": "kering.",
+       "from": 3727,
+       "to": 3738
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Kentongan langsung dipukul. Cepat. Berkali-kali.",
+     "score": 0.975,
+     "file": "out/voice/sungai_bambu/b4_pelanggaran_4.wav",
+     "wordsSec": [
+      [
+       "Kintongan",
+       0.0,
+       0.46
+      ],
+      [
+       "langsung",
+       0.46,
+       0.72
+      ],
+      [
+       "dipukul.",
+       0.72,
+       1.22
+      ],
+      [
+       "Cepat,",
+       1.44,
+       2.02
+      ],
+      [
+       "berkali",
+       2.38,
+       2.74
+      ],
+      [
+       "-kali.",
+       2.74,
+       3.04
+      ]
+     ],
+     "from": 3754,
+     "to": 3850,
+     "words": [
+      {
+       "w": "Kintongan",
+       "from": 3754,
+       "to": 3768
+      },
+      {
+       "w": "langsung",
+       "from": 3768,
+       "to": 3776
+      },
+      {
+       "w": "dipukul.",
+       "from": 3776,
+       "to": 3791
+      },
+      {
+       "w": "Cepat,",
+       "from": 3797,
+       "to": 3815
+      },
+      {
+       "w": "berkali",
+       "from": 3825,
+       "to": 3836
+      },
+      {
+       "w": "-kali.",
+       "from": 3836,
+       "to": 3845
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Tapi buat Dika, ini pemandangan langka.",
+     "score": 0.985,
+     "file": "out/voice/sungai_bambu/b4_pelanggaran_5.wav",
+     "wordsSec": [
+      [
+       "Tapi",
+       0.0,
+       0.22
+      ],
+      [
+       "buat",
+       0.22,
+       0.44
+      ],
+      [
+       "dika,",
+       0.44,
+       0.8
+      ],
+      [
+       "ini",
+       1.26,
+       1.42
+      ],
+      [
+       "pemandangan",
+       1.42,
+       1.96
+      ],
+      [
+       "langkah.",
+       1.96,
+       2.28
+      ]
+     ],
+     "from": 3858,
+     "to": 3930,
+     "words": [
+      {
+       "w": "Tapi",
+       "from": 3858,
+       "to": 3864
+      },
+      {
+       "w": "buat",
+       "from": 3864,
+       "to": 3871
+      },
+      {
+       "w": "dika,",
+       "from": 3871,
+       "to": 3882
+      },
+      {
+       "w": "ini",
+       "from": 3895,
+       "to": 3900
+      },
+      {
+       "w": "pemandangan",
+       "from": 3900,
+       "to": 3916
+      },
+      {
+       "w": "langkah.",
+       "from": 3916,
+       "to": 3926
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Ikan-ikan menggelepar di batu. Udang, lele, wader.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b4_pelanggaran_6.wav",
+     "wordsSec": [
+      [
+       "ikan",
+       0.0,
+       0.34
+      ],
+      [
+       "-ikan",
+       0.34,
+       0.52
+      ],
+      [
+       "menggelepar",
+       0.52,
+       1.12
+      ],
+      [
+       "di",
+       1.12,
+       1.28
+      ],
+      [
+       "batu,",
+       1.28,
+       1.7
+      ],
+      [
+       "udang",
+       1.82,
+       2.44
+      ],
+      [
+       "Lele",
+       2.44,
+       3.08
+      ],
+      [
+       "Wader.",
+       3.08,
+       3.76
+      ]
+     ],
+     "from": 3937,
+     "to": 4057,
+     "words": [
+      {
+       "w": "ikan",
+       "from": 3937,
+       "to": 3948
+      },
+      {
+       "w": "-ikan",
+       "from": 3948,
+       "to": 3953
+      },
+      {
+       "w": "menggelepar",
+       "from": 3953,
+       "to": 3971
+      },
+      {
+       "w": "di",
+       "from": 3971,
+       "to": 3976
+      },
+      {
+       "w": "batu,",
+       "from": 3976,
+       "to": 3988
+      },
+      {
+       "w": "udang",
+       "from": 3992,
+       "to": 4011
+      },
+      {
+       "w": "Lele",
+       "from": 4011,
+       "to": 4030
+      },
+      {
+       "w": "Wader.",
+       "from": 4030,
+       "to": 4050
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "dodi",
+     "text": "Ikan gratis, tinggal pungut. Penonton siarannya naik tiga kali lipat.",
+     "score": 0.951,
+     "file": "out/voice/sungai_bambu/b4_pelanggaran_7.wav",
+     "wordsSec": [
+      [
+       "Ikan",
+       0.0,
+       0.26
+      ],
+      [
+       "gratis",
+       0.26,
+       0.74
+      ],
+      [
+       "tinggal",
+       0.74,
+       1.16
+      ],
+      [
+       "pungut,",
+       1.16,
+       1.5
+      ],
+      [
+       "penonton",
+       1.62,
+       1.94
+      ],
+      [
+       "siarannya",
+       1.94,
+       2.46
+      ],
+      [
+       "naik",
+       2.46,
+       2.86
+      ],
+      [
+       "3x",
+       2.86,
+       3.34
+      ],
+      [
+       "lipat.",
+       3.34,
+       3.72
+      ]
+     ],
+     "from": 4065,
+     "to": 4180,
+     "words": [
+      {
+       "w": "Ikan",
+       "from": 4065,
+       "to": 4073
+      },
+      {
+       "w": "gratis",
+       "from": 4073,
+       "to": 4087
+      },
+      {
+       "w": "tinggal",
+       "from": 4087,
+       "to": 4100
+      },
+      {
+       "w": "pungut,",
+       "from": 4100,
+       "to": 4110
+      },
+      {
+       "w": "penonton",
+       "from": 4114,
+       "to": 4123
+      },
+      {
+       "w": "siarannya",
+       "from": 4123,
+       "to": 4139
+      },
+      {
+       "w": "naik",
+       "from": 4139,
+       "to": 4151
+      },
+      {
+       "w": "3x",
+       "from": 4151,
+       "to": 4165
+      },
+      {
+       "w": "lipat.",
+       "from": 4165,
+       "to": 4177
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Laras teriak dari atas bukit. Dika cuma melambai.",
+     "score": 0.988,
+     "file": "out/voice/sungai_bambu/b4_pelanggaran_8.wav",
+     "wordsSec": [
+      [
+       "Laras",
+       0.0,
+       0.42
+      ],
+      [
+       "teriak",
+       0.42,
+       0.8
+      ],
+      [
+       "dari",
+       0.8,
+       1.02
+      ],
+      [
+       "atas",
+       1.02,
+       1.34
+      ],
+      [
+       "bukit,",
+       1.34,
+       1.68
+      ],
+      [
+       "dika",
+       1.9,
+       2.28
+      ],
+      [
+       "cuman",
+       2.28,
+       2.6
+      ],
+      [
+       "melambai.",
+       2.6,
+       3.06
+      ]
+     ],
+     "from": 4188,
+     "to": 4284,
+     "words": [
+      {
+       "w": "Laras",
+       "from": 4188,
+       "to": 4201
+      },
+      {
+       "w": "teriak",
+       "from": 4201,
+       "to": 4212
+      },
+      {
+       "w": "dari",
+       "from": 4212,
+       "to": 4219
+      },
+      {
+       "w": "atas",
+       "from": 4219,
+       "to": 4228
+      },
+      {
+       "w": "bukit,",
+       "from": 4228,
+       "to": 4239
+      },
+      {
+       "w": "dika",
+       "from": 4245,
+       "to": 4257
+      },
+      {
+       "w": "cuman",
+       "from": 4257,
+       "to": 4266
+      },
+      {
+       "w": "melambai.",
+       "from": 4266,
+       "to": 4280
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Kentongan masih bunyi. Dia pura-pura nggak dengar.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b4_pelanggaran_9.wav",
+     "wordsSec": [
+      [
+       "Kentongan",
+       0.0,
+       0.56
+      ],
+      [
+       "masih",
+       0.56,
+       0.8
+      ],
+      [
+       "bunyi,",
+       0.8,
+       1.28
+      ],
+      [
+       "dia",
+       1.72,
+       1.94
+      ],
+      [
+       "pura",
+       1.94,
+       2.28
+      ],
+      [
+       "-pura",
+       2.28,
+       2.5
+      ],
+      [
+       "nggak",
+       2.5,
+       2.62
+      ],
+      [
+       "dengar.",
+       2.62,
+       3.1
+      ]
+     ],
+     "from": 4292,
+     "to": 4391,
+     "words": [
+      {
+       "w": "Kentongan",
+       "from": 4292,
+       "to": 4309
+      },
+      {
+       "w": "masih",
+       "from": 4309,
+       "to": 4316
+      },
+      {
+       "w": "bunyi,",
+       "from": 4316,
+       "to": 4330
+      },
+      {
+       "w": "dia",
+       "from": 4344,
+       "to": 4350
+      },
+      {
+       "w": "pura",
+       "from": 4350,
+       "to": 4360
+      },
+      {
+       "w": "-pura",
+       "from": 4360,
+       "to": 4367
+      },
+      {
+       "w": "nggak",
+       "from": 4367,
+       "to": 4371
+      },
+      {
+       "w": "dengar.",
+       "from": 4371,
+       "to": 4385
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "b5_bahaya",
+   "from": 4404,
+   "to": 5312,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Lalu airnya berubah cokelat.",
+     "score": 0.979,
+     "file": "out/voice/sungai_bambu/b5_bahaya_0.wav",
+     "wordsSec": [
+      [
+       "lalu",
+       0.0,
+       0.26
+      ],
+      [
+       "airnya",
+       0.26,
+       0.64
+      ],
+      [
+       "berubah",
+       0.64,
+       1.02
+      ],
+      [
+       "coklat",
+       1.02,
+       1.4
+      ]
+     ],
+     "from": 4404,
+     "to": 4451,
+     "words": [
+      {
+       "w": "lalu",
+       "from": 4404,
+       "to": 4412
+      },
+      {
+       "w": "airnya",
+       "from": 4412,
+       "to": 4424
+      },
+      {
+       "w": "berubah",
+       "from": 4424,
+       "to": 4435
+      },
+      {
+       "w": "coklat",
+       "from": 4435,
+       "to": 4446
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Ada bau tanah basah, padahal nggak hujan.",
+     "score": 0.985,
+     "file": "out/voice/sungai_bambu/b5_bahaya_1.wav",
+     "wordsSec": [
+      [
+       "Ada",
+       0.0,
+       0.26
+      ],
+      [
+       "bautana",
+       0.26,
+       0.66
+      ],
+      [
+       "basah,",
+       0.66,
+       1.1
+      ],
+      [
+       "padahal",
+       1.24,
+       1.6
+      ],
+      [
+       "nggak",
+       1.6,
+       1.7
+      ],
+      [
+       "hujan.",
+       1.7,
+       2.04
+      ]
+     ],
+     "from": 4459,
+     "to": 4526,
+     "words": [
+      {
+       "w": "Ada",
+       "from": 4459,
+       "to": 4467
+      },
+      {
+       "w": "bautana",
+       "from": 4467,
+       "to": 4479
+      },
+      {
+       "w": "basah,",
+       "from": 4479,
+       "to": 4492
+      },
+      {
+       "w": "padahal",
+       "from": 4496,
+       "to": 4507
+      },
+      {
+       "w": "nggak",
+       "from": 4507,
+       "to": 4510
+      },
+      {
+       "w": "hujan.",
+       "from": 4510,
+       "to": 4520
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Ranting-ranting hanyut dari hulu. Lalu dahan. Lalu batang pohon.",
+     "score": 0.962,
+     "file": "out/voice/sungai_bambu/b5_bahaya_2.wav",
+     "wordsSec": [
+      [
+       "Renting",
+       0.0,
+       0.52
+      ],
+      [
+       "-renting",
+       0.52,
+       0.98
+      ],
+      [
+       "hanyut",
+       0.98,
+       1.38
+      ],
+      [
+       "dari",
+       1.38,
+       1.58
+      ],
+      [
+       "hulu,",
+       1.58,
+       1.96
+      ],
+      [
+       "lalu",
+       2.22,
+       2.46
+      ],
+      [
+       "dahan,",
+       2.46,
+       2.92
+      ],
+      [
+       "lalu",
+       3.16,
+       3.36
+      ],
+      [
+       "batang",
+       3.36,
+       3.62
+      ],
+      [
+       "pohon.",
+       3.62,
+       3.94
+      ]
+     ],
+     "from": 4534,
+     "to": 4657,
+     "words": [
+      {
+       "w": "Renting",
+       "from": 4534,
+       "to": 4549
+      },
+      {
+       "w": "-renting",
+       "from": 4549,
+       "to": 4563
+      },
+      {
+       "w": "hanyut",
+       "from": 4563,
+       "to": 4575
+      },
+      {
+       "w": "dari",
+       "from": 4575,
+       "to": 4581
+      },
+      {
+       "w": "hulu,",
+       "from": 4581,
+       "to": 4593
+      },
+      {
+       "w": "lalu",
+       "from": 4600,
+       "to": 4608
+      },
+      {
+       "w": "dahan,",
+       "from": 4608,
+       "to": 4621
+      },
+      {
+       "w": "lalu",
+       "from": 4629,
+       "to": 4635
+      },
+      {
+       "w": "batang",
+       "from": 4635,
+       "to": 4642
+      },
+      {
+       "w": "pohon.",
+       "from": 4642,
+       "to": 4652
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Terus, ada suara gemuruh. Kayak truk lewat. Makin dekat.",
+     "score": 0.989,
+     "file": "out/voice/sungai_bambu/b5_bahaya_3.wav",
+     "wordsSec": [
+      [
+       "Terus",
+       0.0,
+       0.3
+      ],
+      [
+       "ada",
+       0.3,
+       0.6
+      ],
+      [
+       "suara",
+       0.6,
+       0.9
+      ],
+      [
+       "gemuru,",
+       0.9,
+       1.26
+      ],
+      [
+       "kayak",
+       1.5,
+       1.66
+      ],
+      [
+       "truk",
+       1.66,
+       1.98
+      ],
+      [
+       "lewat,",
+       1.98,
+       2.3
+      ],
+      [
+       "makin",
+       2.54,
+       2.8
+      ],
+      [
+       "dekat.",
+       2.8,
+       3.02
+      ]
+     ],
+     "from": 4665,
+     "to": 4761,
+     "words": [
+      {
+       "w": "Terus",
+       "from": 4665,
+       "to": 4674
+      },
+      {
+       "w": "ada",
+       "from": 4674,
+       "to": 4683
+      },
+      {
+       "w": "suara",
+       "from": 4683,
+       "to": 4692
+      },
+      {
+       "w": "gemuru,",
+       "from": 4692,
+       "to": 4702
+      },
+      {
+       "w": "kayak",
+       "from": 4710,
+       "to": 4714
+      },
+      {
+       "w": "truk",
+       "from": 4714,
+       "to": 4724
+      },
+      {
+       "w": "lewat,",
+       "from": 4724,
+       "to": 4734
+      },
+      {
+       "w": "makin",
+       "from": 4741,
+       "to": 4749
+      },
+      {
+       "w": "dekat.",
+       "from": 4749,
+       "to": 4755
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Dika lari, tapi batunya licin.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b5_bahaya_4.wav",
+     "wordsSec": [
+      [
+       "Dika",
+       0.0,
+       0.3
+      ],
+      [
+       "lari,",
+       0.3,
+       0.64
+      ],
+      [
+       "tapi",
+       0.7,
+       1.06
+      ],
+      [
+       "batunya",
+       1.06,
+       1.4
+      ],
+      [
+       "licin",
+       1.4,
+       1.78
+      ]
+     ],
+     "from": 4768,
+     "to": 4826,
+     "words": [
+      {
+       "w": "Dika",
+       "from": 4768,
+       "to": 4777
+      },
+      {
+       "w": "lari,",
+       "from": 4777,
+       "to": 4788
+      },
+      {
+       "w": "tapi",
+       "from": 4789,
+       "to": 4800
+      },
+      {
+       "w": "batunya",
+       "from": 4800,
+       "to": 4810
+      },
+      {
+       "w": "licin",
+       "from": 4810,
+       "to": 4822
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Kakinya kejepit di antara dua batu.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b5_bahaya_5.wav",
+     "wordsSec": [
+      [
+       "Kakinya",
+       0.0,
+       0.52
+      ],
+      [
+       "kejepit",
+       0.52,
+       1.0
+      ],
+      [
+       "diantara",
+       1.0,
+       1.46
+      ],
+      [
+       "dua",
+       1.46,
+       1.64
+      ],
+      [
+       "batu.",
+       1.64,
+       2.08
+      ]
+     ],
+     "from": 4834,
+     "to": 4901,
+     "words": [
+      {
+       "w": "Kakinya",
+       "from": 4834,
+       "to": 4849
+      },
+      {
+       "w": "kejepit",
+       "from": 4849,
+       "to": 4864
+      },
+      {
+       "w": "diantara",
+       "from": 4864,
+       "to": 4878
+      },
+      {
+       "w": "dua",
+       "from": 4878,
+       "to": 4883
+      },
+      {
+       "w": "batu.",
+       "from": 4883,
+       "to": 4896
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Ponselnya jatuh. Siarannya masih jalan.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b5_bahaya_6.wav",
+     "wordsSec": [
+      [
+       "Ponselnya",
+       0.0,
+       0.5
+      ],
+      [
+       "jatuh,",
+       0.5,
+       1.02
+      ],
+      [
+       "siarannya",
+       1.3,
+       1.68
+      ],
+      [
+       "masih",
+       1.68,
+       1.94
+      ],
+      [
+       "jalan.",
+       1.94,
+       2.28
+      ]
+     ],
+     "from": 4909,
+     "to": 4984,
+     "words": [
+      {
+       "w": "Ponselnya",
+       "from": 4909,
+       "to": 4924
+      },
+      {
+       "w": "jatuh,",
+       "from": 4924,
+       "to": 4939
+      },
+      {
+       "w": "siarannya",
+       "from": 4948,
+       "to": 4959
+      },
+      {
+       "w": "masih",
+       "from": 4959,
+       "to": 4967
+      },
+      {
+       "w": "jalan.",
+       "from": 4967,
+       "to": 4977
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Tangannya cuma nemu satu benda: bambu bergaris Mbah Darmi.",
+     "score": 0.977,
+     "file": "out/voice/sungai_bambu/b5_bahaya_7.wav",
+     "wordsSec": [
+      [
+       "tangannya",
+       0.0,
+       0.34
+      ],
+      [
+       "cuma",
+       0.34,
+       0.54
+      ],
+      [
+       "nemu",
+       0.54,
+       0.9
+      ],
+      [
+       "satu",
+       0.9,
+       1.1
+      ],
+      [
+       "benda.",
+       1.1,
+       1.46
+      ],
+      [
+       "Bambu",
+       1.7,
+       2.18
+      ],
+      [
+       "bergaris",
+       2.18,
+       2.74
+      ],
+      [
+       "Bahadarmi.",
+       2.74,
+       3.42
+      ]
+     ],
+     "from": 4992,
+     "to": 5097,
+     "words": [
+      {
+       "w": "tangannya",
+       "from": 4992,
+       "to": 5002
+      },
+      {
+       "w": "cuma",
+       "from": 5002,
+       "to": 5008
+      },
+      {
+       "w": "nemu",
+       "from": 5008,
+       "to": 5019
+      },
+      {
+       "w": "satu",
+       "from": 5019,
+       "to": 5025
+      },
+      {
+       "w": "benda.",
+       "from": 5025,
+       "to": 5035
+      },
+      {
+       "w": "Bambu",
+       "from": 5043,
+       "to": 5057
+      },
+      {
+       "w": "bergaris",
+       "from": 5057,
+       "to": 5074
+      },
+      {
+       "w": "Bahadarmi.",
+       "from": 5074,
+       "to": 5094
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Dia peluk bambu itu, dan air bah menghantam.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b5_bahaya_8.wav",
+     "wordsSec": [
+      [
+       "dia",
+       0.0,
+       0.18
+      ],
+      [
+       "peluk",
+       0.18,
+       0.46
+      ],
+      [
+       "bambu",
+       0.46,
+       0.78
+      ],
+      [
+       "itu",
+       0.78,
+       1.02
+      ],
+      [
+       "dan",
+       1.02,
+       1.32
+      ],
+      [
+       "air",
+       1.32,
+       1.58
+      ],
+      [
+       "bah",
+       1.58,
+       1.76
+      ],
+      [
+       "menghantam",
+       1.76,
+       2.4
+      ]
+     ],
+     "from": 5105,
+     "to": 5182,
+     "words": [
+      {
+       "w": "dia",
+       "from": 5105,
+       "to": 5110
+      },
+      {
+       "w": "peluk",
+       "from": 5110,
+       "to": 5119
+      },
+      {
+       "w": "bambu",
+       "from": 5119,
+       "to": 5128
+      },
+      {
+       "w": "itu",
+       "from": 5128,
+       "to": 5136
+      },
+      {
+       "w": "dan",
+       "from": 5136,
+       "to": 5145
+      },
+      {
+       "w": "air",
+       "from": 5145,
+       "to": 5152
+      },
+      {
+       "w": "bah",
+       "from": 5152,
+       "to": 5158
+      },
+      {
+       "w": "menghantam",
+       "from": 5158,
+       "to": 5177
+      }
+     ]
+    },
+    {
+     "style": "bisik",
+     "voice": "dodi",
+     "text": "Lima belas menit, Dika cuma bisa napas dan pegangan.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b5_bahaya_9.wav",
+     "wordsSec": [
+      [
+       "15",
+       0.0,
+       0.36
+      ],
+      [
+       "menit,",
+       0.36,
+       1.28
+      ],
+      [
+       "dika",
+       1.32,
+       1.74
+      ],
+      [
+       "cuma",
+       1.74,
+       2.04
+      ],
+      [
+       "bisa",
+       2.04,
+       2.28
+      ],
+      [
+       "napas",
+       2.28,
+       2.78
+      ],
+      [
+       "dan",
+       2.78,
+       2.94
+      ],
+      [
+       "pegangan.",
+       2.94,
+       3.38
+      ]
+     ],
+     "from": 5190,
+     "to": 5298,
+     "words": [
+      {
+       "w": "15",
+       "from": 5190,
+       "to": 5200
+      },
+      {
+       "w": "menit,",
+       "from": 5200,
+       "to": 5228
+      },
+      {
+       "w": "dika",
+       "from": 5229,
+       "to": 5242
+      },
+      {
+       "w": "cuma",
+       "from": 5242,
+       "to": 5251
+      },
+      {
+       "w": "bisa",
+       "from": 5251,
+       "to": 5258
+      },
+      {
+       "w": "napas",
+       "from": 5258,
+       "to": 5273
+      },
+      {
+       "w": "dan",
+       "from": 5273,
+       "to": 5278
+      },
+      {
+       "w": "pegangan.",
+       "from": 5278,
+       "to": 5291
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "b6_sains",
+   "from": 5312,
+   "to": 6958,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Ternyata ini bukan pamali. Ini fisika sungai.",
+     "score": 0.973,
+     "file": "out/voice/sungai_bambu/b6_sains_0.wav",
+     "wordsSec": [
+      [
+       "Ternyata",
+       0.0,
+       0.38
+      ],
+      [
+       "ini",
+       0.38,
+       0.54
+      ],
+      [
+       "bukan",
+       0.54,
+       0.72
+      ],
+      [
+       "Pamali,",
+       0.72,
+       1.28
+      ],
+      [
+       "ini",
+       1.48,
+       1.56
+      ],
+      [
+       "visi",
+       1.56,
+       1.92
+      ],
+      [
+       "Kasungai.",
+       1.92,
+       2.42
+      ]
+     ],
+     "from": 5312,
+     "to": 5388,
+     "words": [
+      {
+       "w": "Ternyata",
+       "from": 5312,
+       "to": 5323
+      },
+      {
+       "w": "ini",
+       "from": 5323,
+       "to": 5328
+      },
+      {
+       "w": "bukan",
+       "from": 5328,
+       "to": 5333
+      },
+      {
+       "w": "Pamali,",
+       "from": 5333,
+       "to": 5350
+      },
+      {
+       "w": "ini",
+       "from": 5356,
+       "to": 5358
+      },
+      {
+       "w": "visi",
+       "from": 5358,
+       "to": 5369
+      },
+      {
+       "w": "Kasungai.",
+       "from": 5369,
+       "to": 5384
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Puncak gunung itu jaraknya belasan kilometer dari kampung.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b6_sains_1.wav",
+     "wordsSec": [
+      [
+       "Puncak",
+       0.0,
+       0.3
+      ],
+      [
+       "gunung",
+       0.3,
+       0.58
+      ],
+      [
+       "itu",
+       0.58,
+       0.82
+      ],
+      [
+       "jaraknya",
+       0.82,
+       1.34
+      ],
+      [
+       "belasan",
+       1.34,
+       1.72
+      ],
+      [
+       "kilometer",
+       1.72,
+       2.3
+      ],
+      [
+       "dari",
+       2.3,
+       2.62
+      ],
+      [
+       "kampung.",
+       2.62,
+       3.02
+      ]
+     ],
+     "from": 5396,
+     "to": 5491,
+     "words": [
+      {
+       "w": "Puncak",
+       "from": 5396,
+       "to": 5405
+      },
+      {
+       "w": "gunung",
+       "from": 5405,
+       "to": 5414
+      },
+      {
+       "w": "itu",
+       "from": 5414,
+       "to": 5421
+      },
+      {
+       "w": "jaraknya",
+       "from": 5421,
+       "to": 5436
+      },
+      {
+       "w": "belasan",
+       "from": 5436,
+       "to": 5448
+      },
+      {
+       "w": "kilometer",
+       "from": 5448,
+       "to": 5465
+      },
+      {
+       "w": "dari",
+       "from": 5465,
+       "to": 5475
+      },
+      {
+       "w": "kampung.",
+       "from": 5475,
+       "to": 5487
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Hujan deras di sana nggak kelihatan, tapi airnya pasti turun ke lembah.",
+     "score": 0.983,
+     "file": "out/voice/sungai_bambu/b6_sains_2.wav",
+     "wordsSec": [
+      [
+       "Pujan",
+       0.0,
+       0.3
+      ],
+      [
+       "deras",
+       0.3,
+       0.52
+      ],
+      [
+       "di",
+       0.52,
+       0.64
+      ],
+      [
+       "sana",
+       0.64,
+       0.92
+      ],
+      [
+       "nggak",
+       0.92,
+       1.26
+      ],
+      [
+       "kelihatan,",
+       1.26,
+       1.84
+      ],
+      [
+       "tapi",
+       2.04,
+       2.32
+      ],
+      [
+       "airnya",
+       2.32,
+       2.82
+      ],
+      [
+       "pasti",
+       2.82,
+       3.14
+      ],
+      [
+       "turun",
+       3.14,
+       3.5
+      ],
+      [
+       "ke",
+       3.5,
+       3.58
+      ],
+      [
+       "lembah.",
+       3.58,
+       3.86
+      ]
+     ],
+     "from": 5499,
+     "to": 5619,
+     "words": [
+      {
+       "w": "Pujan",
+       "from": 5499,
+       "to": 5508
+      },
+      {
+       "w": "deras",
+       "from": 5508,
+       "to": 5514
+      },
+      {
+       "w": "di",
+       "from": 5514,
+       "to": 5518
+      },
+      {
+       "w": "sana",
+       "from": 5518,
+       "to": 5526
+      },
+      {
+       "w": "nggak",
+       "from": 5526,
+       "to": 5537
+      },
+      {
+       "w": "kelihatan,",
+       "from": 5537,
+       "to": 5554
+      },
+      {
+       "w": "tapi",
+       "from": 5560,
+       "to": 5568
+      },
+      {
+       "w": "airnya",
+       "from": 5568,
+       "to": 5583
+      },
+      {
+       "w": "pasti",
+       "from": 5583,
+       "to": 5593
+      },
+      {
+       "w": "turun",
+       "from": 5593,
+       "to": 5604
+      },
+      {
+       "w": "ke",
+       "from": 5604,
+       "to": 5606
+      },
+      {
+       "w": "lembah.",
+       "from": 5606,
+       "to": 5615
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Kadang, hujan bikin tebing longsor dan menyumbat sungai.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b6_sains_3.wav",
+     "wordsSec": [
+      [
+       "Kadang",
+       0.0,
+       0.46
+      ],
+      [
+       "hujan",
+       0.46,
+       0.9
+      ],
+      [
+       "bikin",
+       0.9,
+       1.2
+      ],
+      [
+       "tebing",
+       1.2,
+       1.42
+      ],
+      [
+       "longsor",
+       1.42,
+       1.92
+      ],
+      [
+       "dan",
+       1.92,
+       2.1
+      ],
+      [
+       "menyumbat",
+       2.1,
+       2.54
+      ],
+      [
+       "sungai.",
+       2.54,
+       2.92
+      ]
+     ],
+     "from": 5627,
+     "to": 5718,
+     "words": [
+      {
+       "w": "Kadang",
+       "from": 5627,
+       "to": 5640
+      },
+      {
+       "w": "hujan",
+       "from": 5640,
+       "to": 5654
+      },
+      {
+       "w": "bikin",
+       "from": 5654,
+       "to": 5663
+      },
+      {
+       "w": "tebing",
+       "from": 5663,
+       "to": 5669
+      },
+      {
+       "w": "longsor",
+       "from": 5669,
+       "to": 5684
+      },
+      {
+       "w": "dan",
+       "from": 5684,
+       "to": 5690
+      },
+      {
+       "w": "menyumbat",
+       "from": 5690,
+       "to": 5703
+      },
+      {
+       "w": "sungai.",
+       "from": 5703,
+       "to": 5714
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Air di hulu tertahan, jadi sungai di kampung surut.",
+     "score": 0.962,
+     "file": "out/voice/sungai_bambu/b6_sains_4.wav",
+     "wordsSec": [
+      [
+       "di",
+       0.0,
+       0.36
+      ],
+      [
+       "hulu",
+       0.36,
+       0.6
+      ],
+      [
+       "tertahan,",
+       0.6,
+       1.16
+      ],
+      [
+       "jadi",
+       1.42,
+       1.58
+      ],
+      [
+       "sungai",
+       1.58,
+       1.94
+      ],
+      [
+       "di",
+       1.94,
+       2.06
+      ],
+      [
+       "kampung",
+       2.06,
+       2.34
+      ],
+      [
+       "surut.",
+       2.34,
+       2.68
+      ]
+     ],
+     "from": 5726,
+     "to": 5810,
+     "words": [
+      {
+       "w": "di",
+       "from": 5726,
+       "to": 5736
+      },
+      {
+       "w": "hulu",
+       "from": 5736,
+       "to": 5744
+      },
+      {
+       "w": "tertahan,",
+       "from": 5744,
+       "to": 5760
+      },
+      {
+       "w": "jadi",
+       "from": 5768,
+       "to": 5773
+      },
+      {
+       "w": "sungai",
+       "from": 5773,
+       "to": 5784
+      },
+      {
+       "w": "di",
+       "from": 5784,
+       "to": 5787
+      },
+      {
+       "w": "kampung",
+       "from": 5787,
+       "to": 5796
+      },
+      {
+       "w": "surut.",
+       "from": 5796,
+       "to": 5806
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Itu yang dilihat Dika: batu kering, ikan menggelepar.",
+     "score": 0.989,
+     "file": "out/voice/sungai_bambu/b6_sains_5.wav",
+     "wordsSec": [
+      [
+       "Itu",
+       0.0,
+       0.2
+      ],
+      [
+       "yang",
+       0.2,
+       0.4
+      ],
+      [
+       "dilihat",
+       0.4,
+       0.8
+      ],
+      [
+       "dikah,",
+       0.8,
+       1.24
+      ],
+      [
+       "batu",
+       1.24,
+       1.58
+      ],
+      [
+       "kering,",
+       1.58,
+       1.86
+      ],
+      [
+       "ikan",
+       2.1,
+       2.44
+      ],
+      [
+       "menggelepar.",
+       2.44,
+       2.96
+      ]
+     ],
+     "from": 5818,
+     "to": 5914,
+     "words": [
+      {
+       "w": "Itu",
+       "from": 5818,
+       "to": 5824
+      },
+      {
+       "w": "yang",
+       "from": 5824,
+       "to": 5830
+      },
+      {
+       "w": "dilihat",
+       "from": 5830,
+       "to": 5842
+      },
+      {
+       "w": "dikah,",
+       "from": 5842,
+       "to": 5855
+      },
+      {
+       "w": "batu",
+       "from": 5855,
+       "to": 5865
+      },
+      {
+       "w": "kering,",
+       "from": 5865,
+       "to": 5874
+      },
+      {
+       "w": "ikan",
+       "from": 5881,
+       "to": 5891
+      },
+      {
+       "w": "menggelepar.",
+       "from": 5891,
+       "to": 5907
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Tapi bendungan alami dari tanah itu rapuh.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b6_sains_6.wav",
+     "wordsSec": [
+      [
+       "tapi",
+       0.0,
+       0.22
+      ],
+      [
+       "bendungan",
+       0.22,
+       0.66
+      ],
+      [
+       "alami",
+       0.66,
+       1.0
+      ],
+      [
+       "dari",
+       1.0,
+       1.18
+      ],
+      [
+       "tanah",
+       1.18,
+       1.5
+      ],
+      [
+       "itu",
+       1.5,
+       1.6
+      ],
+      [
+       "rapuh",
+       1.6,
+       2.0
+      ]
+     ],
+     "from": 5922,
+     "to": 5984,
+     "words": [
+      {
+       "w": "tapi",
+       "from": 5922,
+       "to": 5928
+      },
+      {
+       "w": "bendungan",
+       "from": 5928,
+       "to": 5941
+      },
+      {
+       "w": "alami",
+       "from": 5941,
+       "to": 5952
+      },
+      {
+       "w": "dari",
+       "from": 5952,
+       "to": 5957
+      },
+      {
+       "w": "tanah",
+       "from": 5957,
+       "to": 5967
+      },
+      {
+       "w": "itu",
+       "from": 5967,
+       "to": 5970
+      },
+      {
+       "w": "rapuh",
+       "from": 5970,
+       "to": 5982
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "dodi",
+     "text": "Begitu jebol, air, lumpur, batu, dan kayu turun sekaligus.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b6_sains_7.wav",
+     "wordsSec": [
+      [
+       "Begitu",
+       0.0,
+       0.42
+      ],
+      [
+       "jebol,",
+       0.42,
+       0.9
+      ],
+      [
+       "air,",
+       1.16,
+       1.66
+      ],
+      [
+       "lumpur,",
+       2.08,
+       2.54
+      ],
+      [
+       "batu,",
+       2.78,
+       3.32
+      ],
+      [
+       "dan",
+       3.54,
+       3.6
+      ],
+      [
+       "kayu",
+       3.6,
+       3.98
+      ],
+      [
+       "turun",
+       3.98,
+       4.28
+      ],
+      [
+       "sekaligus.",
+       4.28,
+       4.88
+      ]
+     ],
+     "from": 5992,
+     "to": 6145,
+     "words": [
+      {
+       "w": "Begitu",
+       "from": 5992,
+       "to": 6004
+      },
+      {
+       "w": "jebol,",
+       "from": 6004,
+       "to": 6019
+      },
+      {
+       "w": "air,",
+       "from": 6027,
+       "to": 6042
+      },
+      {
+       "w": "lumpur,",
+       "from": 6054,
+       "to": 6068
+      },
+      {
+       "w": "batu,",
+       "from": 6075,
+       "to": 6091
+      },
+      {
+       "w": "dan",
+       "from": 6098,
+       "to": 6100
+      },
+      {
+       "w": "kayu",
+       "from": 6100,
+       "to": 6111
+      },
+      {
+       "w": "turun",
+       "from": 6111,
+       "to": 6120
+      },
+      {
+       "w": "sekaligus.",
+       "from": 6120,
+       "to": 6138
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Itu banjir bandang. Datangnya bisa dalam hitungan menit.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b6_sains_8.wav",
+     "wordsSec": [
+      [
+       "itu",
+       0.0,
+       0.2
+      ],
+      [
+       "banjir",
+       0.2,
+       0.56
+      ],
+      [
+       "bandang,",
+       0.56,
+       0.98
+      ],
+      [
+       "datangnya",
+       1.2,
+       1.66
+      ],
+      [
+       "bisa",
+       1.66,
+       1.9
+      ],
+      [
+       "dalam",
+       1.9,
+       2.2
+      ],
+      [
+       "hitungan",
+       2.2,
+       2.56
+      ],
+      [
+       "menit.",
+       2.56,
+       2.86
+      ]
+     ],
+     "from": 6152,
+     "to": 6239,
+     "words": [
+      {
+       "w": "itu",
+       "from": 6152,
+       "to": 6158
+      },
+      {
+       "w": "banjir",
+       "from": 6158,
+       "to": 6169
+      },
+      {
+       "w": "bandang,",
+       "from": 6169,
+       "to": 6182
+      },
+      {
+       "w": "datangnya",
+       "from": 6188,
+       "to": 6202
+      },
+      {
+       "w": "bisa",
+       "from": 6202,
+       "to": 6209
+      },
+      {
+       "w": "dalam",
+       "from": 6209,
+       "to": 6218
+      },
+      {
+       "w": "hitungan",
+       "from": 6218,
+       "to": 6229
+      },
+      {
+       "w": "menit.",
+       "from": 6229,
+       "to": 6238
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Arus setinggi lima belas senti saja bisa menjatuhkan orang dewasa.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b6_sains_9.wav",
+     "wordsSec": [
+      [
+       "Arus,",
+       0.0,
+       0.42
+      ],
+      [
+       "setinggi",
+       0.68,
+       1.06
+      ],
+      [
+       "15",
+       1.06,
+       1.34
+      ],
+      [
+       "sentis",
+       1.34,
+       1.76
+      ],
+      [
+       "aja",
+       1.76,
+       1.92
+      ],
+      [
+       "bisa",
+       1.92,
+       2.12
+      ],
+      [
+       "menjatuhkan",
+       2.12,
+       2.64
+      ],
+      [
+       "orang",
+       2.64,
+       2.82
+      ],
+      [
+       "dewasa.",
+       2.82,
+       3.3
+      ]
+     ],
+     "from": 6247,
+     "to": 6351,
+     "words": [
+      {
+       "w": "Arus,",
+       "from": 6247,
+       "to": 6259
+      },
+      {
+       "w": "setinggi",
+       "from": 6267,
+       "to": 6278
+      },
+      {
+       "w": "15",
+       "from": 6278,
+       "to": 6287
+      },
+      {
+       "w": "sentis",
+       "from": 6287,
+       "to": 6299
+      },
+      {
+       "w": "aja",
+       "from": 6299,
+       "to": 6304
+      },
+      {
+       "w": "bisa",
+       "from": 6304,
+       "to": 6310
+      },
+      {
+       "w": "menjatuhkan",
+       "from": 6310,
+       "to": 6326
+      },
+      {
+       "w": "orang",
+       "from": 6326,
+       "to": 6331
+      },
+      {
+       "w": "dewasa.",
+       "from": 6331,
+       "to": 6346
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Tiga puluh senti bisa menghanyutkan mobil kecil.",
+     "score": 0.852,
+     "file": "out/voice/sungai_bambu/b6_sains_10.wav",
+     "wordsSec": [
+      [
+       "30",
+       0.0,
+       0.34
+      ],
+      [
+       "cm",
+       0.34,
+       0.72
+      ],
+      [
+       "bisa",
+       0.72,
+       1.08
+      ],
+      [
+       "menghanjutkan",
+       1.08,
+       1.68
+      ],
+      [
+       "mobil",
+       1.68,
+       1.92
+      ],
+      [
+       "kecil.",
+       1.92,
+       2.38
+      ]
+     ],
+     "from": 6359,
+     "to": 6436,
+     "words": [
+      {
+       "w": "30",
+       "from": 6359,
+       "to": 6369
+      },
+      {
+       "w": "cm",
+       "from": 6369,
+       "to": 6380
+      },
+      {
+       "w": "bisa",
+       "from": 6380,
+       "to": 6391
+      },
+      {
+       "w": "menghanjutkan",
+       "from": 6391,
+       "to": 6409
+      },
+      {
+       "w": "mobil",
+       "from": 6409,
+       "to": 6416
+      },
+      {
+       "w": "kecil.",
+       "from": 6416,
+       "to": 6430
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Tandanya ada empat: air mendadak keruh, ranting hanyut, gemuruh dari hulu,",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b6_sains_11.wav",
+     "wordsSec": [
+      [
+       "Tandanya",
+       0.0,
+       0.44
+      ],
+      [
+       "ada",
+       0.44,
+       0.58
+      ],
+      [
+       "empat,",
+       0.58,
+       1.14
+      ],
+      [
+       "air",
+       1.24,
+       1.48
+      ],
+      [
+       "mendadak",
+       1.48,
+       1.94
+      ],
+      [
+       "keruh,",
+       1.94,
+       2.18
+      ],
+      [
+       "ranting",
+       2.38,
+       2.68
+      ],
+      [
+       "hanyut,",
+       2.68,
+       3.04
+      ],
+      [
+       "gemuruh",
+       3.3,
+       3.7
+      ],
+      [
+       "dari",
+       3.7,
+       3.84
+      ],
+      [
+       "hulu.",
+       3.84,
+       4.12
+      ]
+     ],
+     "from": 6443,
+     "to": 6573,
+     "words": [
+      {
+       "w": "Tandanya",
+       "from": 6443,
+       "to": 6457
+      },
+      {
+       "w": "ada",
+       "from": 6457,
+       "to": 6461
+      },
+      {
+       "w": "empat,",
+       "from": 6461,
+       "to": 6478
+      },
+      {
+       "w": "air",
+       "from": 6481,
+       "to": 6488
+      },
+      {
+       "w": "mendadak",
+       "from": 6488,
+       "to": 6502
+      },
+      {
+       "w": "keruh,",
+       "from": 6502,
+       "to": 6509
+      },
+      {
+       "w": "ranting",
+       "from": 6515,
+       "to": 6524
+      },
+      {
+       "w": "hanyut,",
+       "from": 6524,
+       "to": 6535
+      },
+      {
+       "w": "gemuruh",
+       "from": 6542,
+       "to": 6554
+      },
+      {
+       "w": "dari",
+       "from": 6554,
+       "to": 6559
+      },
+      {
+       "w": "hulu.",
+       "from": 6559,
+       "to": 6567
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "dan yang paling menipu, sungai yang tiba-tiba surut.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b6_sains_12.wav",
+     "wordsSec": [
+      [
+       "dan",
+       0.0,
+       0.18
+      ],
+      [
+       "yang",
+       0.18,
+       0.5
+      ],
+      [
+       "paling",
+       0.5,
+       0.8
+      ],
+      [
+       "menipu,",
+       0.8,
+       1.4
+      ],
+      [
+       "sungai",
+       1.62,
+       2.08
+      ],
+      [
+       "yang",
+       2.08,
+       2.22
+      ],
+      [
+       "tiba",
+       2.22,
+       2.44
+      ],
+      [
+       "-tiba",
+       2.44,
+       2.64
+      ],
+      [
+       "surut.",
+       2.64,
+       2.96
+      ]
+     ],
+     "from": 6577,
+     "to": 6668,
+     "words": [
+      {
+       "w": "dan",
+       "from": 6577,
+       "to": 6583
+      },
+      {
+       "w": "yang",
+       "from": 6583,
+       "to": 6592
+      },
+      {
+       "w": "paling",
+       "from": 6592,
+       "to": 6601
+      },
+      {
+       "w": "menipu,",
+       "from": 6601,
+       "to": 6619
+      },
+      {
+       "w": "sungai",
+       "from": 6626,
+       "to": 6640
+      },
+      {
+       "w": "yang",
+       "from": 6640,
+       "to": 6644
+      },
+      {
+       "w": "tiba",
+       "from": 6644,
+       "to": 6650
+      },
+      {
+       "w": "-tiba",
+       "from": 6650,
+       "to": 6656
+      },
+      {
+       "w": "surut.",
+       "from": 6656,
+       "to": 6666
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Kalau lihat salah satunya, jangan ke sungai. Naik ke tempat tinggi.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b6_sains_13.wav",
+     "wordsSec": [
+      [
+       "Kalau",
+       0.0,
+       0.22
+      ],
+      [
+       "lihat",
+       0.22,
+       0.48
+      ],
+      [
+       "salah",
+       0.48,
+       0.66
+      ],
+      [
+       "satunya,",
+       0.66,
+       1.12
+      ],
+      [
+       "jangan",
+       1.46,
+       1.74
+      ],
+      [
+       "kesungai,",
+       1.74,
+       2.28
+      ],
+      [
+       "naik",
+       2.54,
+       2.82
+      ],
+      [
+       "ke",
+       2.82,
+       2.9
+      ],
+      [
+       "tempat",
+       2.9,
+       3.14
+      ],
+      [
+       "tinggi.",
+       3.14,
+       3.42
+      ]
+     ],
+     "from": 6676,
+     "to": 6785,
+     "words": [
+      {
+       "w": "Kalau",
+       "from": 6676,
+       "to": 6683
+      },
+      {
+       "w": "lihat",
+       "from": 6683,
+       "to": 6691
+      },
+      {
+       "w": "salah",
+       "from": 6691,
+       "to": 6696
+      },
+      {
+       "w": "satunya,",
+       "from": 6696,
+       "to": 6710
+      },
+      {
+       "w": "jangan",
+       "from": 6720,
+       "to": 6728
+      },
+      {
+       "w": "kesungai,",
+       "from": 6728,
+       "to": 6745
+      },
+      {
+       "w": "naik",
+       "from": 6752,
+       "to": 6761
+      },
+      {
+       "w": "ke",
+       "from": 6761,
+       "to": 6763
+      },
+      {
+       "w": "tempat",
+       "from": 6763,
+       "to": 6770
+      },
+      {
+       "w": "tinggi.",
+       "from": 6770,
+       "to": 6779
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Dan bambu bergaris Mbah Darmi? Itu alat ukur.",
+     "score": 0.96,
+     "file": "out/voice/sungai_bambu/b6_sains_14.wav",
+     "wordsSec": [
+      [
+       "dan",
+       0.0,
+       0.18
+      ],
+      [
+       "bambu",
+       0.18,
+       0.56
+      ],
+      [
+       "bergaris",
+       0.56,
+       0.92
+      ],
+      [
+       "membahadarmi",
+       0.92,
+       1.5
+      ],
+      [
+       "itu",
+       1.5,
+       1.92
+      ],
+      [
+       "alat",
+       1.92,
+       2.2
+      ],
+      [
+       "ukur.",
+       2.2,
+       2.6
+      ]
+     ],
+     "from": 6793,
+     "to": 6874,
+     "words": [
+      {
+       "w": "dan",
+       "from": 6793,
+       "to": 6798
+      },
+      {
+       "w": "bambu",
+       "from": 6798,
+       "to": 6809
+      },
+      {
+       "w": "bergaris",
+       "from": 6809,
+       "to": 6820
+      },
+      {
+       "w": "membahadarmi",
+       "from": 6820,
+       "to": 6838
+      },
+      {
+       "w": "itu",
+       "from": 6838,
+       "to": 6850
+      },
+      {
+       "w": "alat",
+       "from": 6850,
+       "to": 6859
+      },
+      {
+       "w": "ukur.",
+       "from": 6859,
+       "to": 6871
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Dia bukan nunggu hujan. Dia nunggu airnya turun.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b6_sains_15.wav",
+     "wordsSec": [
+      [
+       "dia",
+       0.0,
+       0.12
+      ],
+      [
+       "bukan",
+       0.12,
+       0.3
+      ],
+      [
+       "nunggu",
+       0.3,
+       0.58
+      ],
+      [
+       "hujan,",
+       0.58,
+       0.92
+      ],
+      [
+       "dia",
+       1.04,
+       1.12
+      ],
+      [
+       "nunggu",
+       1.12,
+       1.38
+      ],
+      [
+       "airnya",
+       1.38,
+       1.68
+      ],
+      [
+       "turun",
+       1.68,
+       2.0
+      ]
+     ],
+     "from": 6882,
+     "to": 6944,
+     "words": [
+      {
+       "w": "dia",
+       "from": 6882,
+       "to": 6886
+      },
+      {
+       "w": "bukan",
+       "from": 6886,
+       "to": 6891
+      },
+      {
+       "w": "nunggu",
+       "from": 6891,
+       "to": 6899
+      },
+      {
+       "w": "hujan,",
+       "from": 6899,
+       "to": 6910
+      },
+      {
+       "w": "dia",
+       "from": 6913,
+       "to": 6916
+      },
+      {
+       "w": "nunggu",
+       "from": 6916,
+       "to": 6923
+      },
+      {
+       "w": "airnya",
+       "from": 6923,
+       "to": 6932
+      },
+      {
+       "w": "turun",
+       "from": 6932,
+       "to": 6942
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "b7_twist",
+   "from": 6958,
+   "to": 7811,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Bambu itu yang nahan Dika sampai airnya turun lagi.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b7_twist_0.wav",
+     "wordsSec": [
+      [
+       "Bambu",
+       0.0,
+       0.42
+      ],
+      [
+       "itu",
+       0.42,
+       0.62
+      ],
+      [
+       "yang",
+       0.62,
+       0.82
+      ],
+      [
+       "nahan",
+       0.82,
+       1.14
+      ],
+      [
+       "dika",
+       1.14,
+       1.38
+      ],
+      [
+       "sampai",
+       1.38,
+       1.64
+      ],
+      [
+       "airnya",
+       1.64,
+       2.02
+      ],
+      [
+       "turun",
+       2.02,
+       2.44
+      ],
+      [
+       "lagi.",
+       2.44,
+       2.64
+      ]
+     ],
+     "from": 6958,
+     "to": 7044,
+     "words": [
+      {
+       "w": "Bambu",
+       "from": 6958,
+       "to": 6970
+      },
+      {
+       "w": "itu",
+       "from": 6970,
+       "to": 6976
+      },
+      {
+       "w": "yang",
+       "from": 6976,
+       "to": 6982
+      },
+      {
+       "w": "nahan",
+       "from": 6982,
+       "to": 6992
+      },
+      {
+       "w": "dika",
+       "from": 6992,
+       "to": 6999
+      },
+      {
+       "w": "sampai",
+       "from": 6999,
+       "to": 7007
+      },
+      {
+       "w": "airnya",
+       "from": 7007,
+       "to": 7018
+      },
+      {
+       "w": "turun",
+       "from": 7018,
+       "to": 7031
+      },
+      {
+       "w": "lagi.",
+       "from": 7031,
+       "to": 7037
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Siaran yang dia tinggal terekam semuanya.",
+     "score": 0.971,
+     "file": "out/voice/sungai_bambu/b7_twist_1.wav",
+     "wordsSec": [
+      [
+       "Ksiaran",
+       0.0,
+       0.34
+      ],
+      [
+       "yang",
+       0.34,
+       0.56
+      ],
+      [
+       "dia",
+       0.56,
+       0.72
+      ],
+      [
+       "tinggal",
+       0.72,
+       1.16
+      ],
+      [
+       "terkam",
+       1.16,
+       1.54
+      ],
+      [
+       "semuanya.",
+       1.54,
+       2.04
+      ]
+     ],
+     "from": 7052,
+     "to": 7119,
+     "words": [
+      {
+       "w": "Ksiaran",
+       "from": 7052,
+       "to": 7062
+      },
+      {
+       "w": "yang",
+       "from": 7062,
+       "to": 7069
+      },
+      {
+       "w": "dia",
+       "from": 7069,
+       "to": 7074
+      },
+      {
+       "w": "tinggal",
+       "from": 7074,
+       "to": 7087
+      },
+      {
+       "w": "terkam",
+       "from": 7087,
+       "to": 7098
+      },
+      {
+       "w": "semuanya.",
+       "from": 7098,
+       "to": 7113
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Videonya ditonton dua juta orang. Bukan karena ikannya.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b7_twist_2.wav",
+     "wordsSec": [
+      [
+       "Videonya",
+       0.0,
+       0.42
+      ],
+      [
+       "ditonton",
+       0.42,
+       0.82
+      ],
+      [
+       "2",
+       0.82,
+       1.06
+      ],
+      [
+       "juta",
+       1.06,
+       1.36
+      ],
+      [
+       "orang,",
+       1.36,
+       1.58
+      ],
+      [
+       "bukan",
+       1.88,
+       2.12
+      ],
+      [
+       "karena",
+       2.12,
+       2.38
+      ],
+      [
+       "ikannya.",
+       2.38,
+       2.72
+      ]
+     ],
+     "from": 7127,
+     "to": 7216,
+     "words": [
+      {
+       "w": "Videonya",
+       "from": 7127,
+       "to": 7140
+      },
+      {
+       "w": "ditonton",
+       "from": 7140,
+       "to": 7152
+      },
+      {
+       "w": "2",
+       "from": 7152,
+       "to": 7159
+      },
+      {
+       "w": "juta",
+       "from": 7159,
+       "to": 7168
+      },
+      {
+       "w": "orang,",
+       "from": 7168,
+       "to": 7174
+      },
+      {
+       "w": "bukan",
+       "from": 7183,
+       "to": 7191
+      },
+      {
+       "w": "karena",
+       "from": 7191,
+       "to": 7198
+      },
+      {
+       "w": "ikannya.",
+       "from": 7198,
+       "to": 7209
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Sekarang, tiap gunung mendung, Dika yang tancap bambu.",
+     "score": 0.977,
+     "file": "out/voice/sungai_bambu/b7_twist_3.wav",
+     "wordsSec": [
+      [
+       "Sekarang",
+       0.0,
+       0.52
+      ],
+      [
+       "tiap",
+       0.52,
+       0.82
+      ],
+      [
+       "gunung",
+       0.82,
+       1.1
+      ],
+      [
+       "mendung,",
+       1.1,
+       1.54
+      ],
+      [
+       "dika",
+       1.66,
+       2.28
+      ],
+      [
+       "yang",
+       2.28,
+       2.46
+      ],
+      [
+       "tancar",
+       2.46,
+       2.92
+      ],
+      [
+       "bambu.",
+       2.92,
+       3.3
+      ]
+     ],
+     "from": 7224,
+     "to": 7324,
+     "words": [
+      {
+       "w": "Sekarang",
+       "from": 7224,
+       "to": 7239
+      },
+      {
+       "w": "tiap",
+       "from": 7239,
+       "to": 7248
+      },
+      {
+       "w": "gunung",
+       "from": 7248,
+       "to": 7257
+      },
+      {
+       "w": "mendung,",
+       "from": 7257,
+       "to": 7270
+      },
+      {
+       "w": "dika",
+       "from": 7273,
+       "to": 7292
+      },
+      {
+       "w": "yang",
+       "from": 7292,
+       "to": 7297
+      },
+      {
+       "w": "tancar",
+       "from": 7297,
+       "to": 7311
+      },
+      {
+       "w": "bambu.",
+       "from": 7311,
+       "to": 7323
+      }
+     ]
+    },
+    {
+     "style": "bisik",
+     "voice": "dodi",
+     "text": "Sungai yang tiba-tiba surut itu bukan rezeki.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b7_twist_4.wav",
+     "wordsSec": [
+      [
+       "Sungai",
+       0.0,
+       0.5
+      ],
+      [
+       "yang",
+       0.5,
+       0.66
+      ],
+      [
+       "tiba",
+       0.66,
+       0.88
+      ],
+      [
+       "-tiba",
+       0.88,
+       1.12
+      ],
+      [
+       "surut",
+       1.12,
+       1.5
+      ],
+      [
+       "itu",
+       1.5,
+       1.72
+      ],
+      [
+       "bukan",
+       1.72,
+       2.02
+      ],
+      [
+       "rezeki.",
+       2.02,
+       2.48
+      ]
+     ],
+     "from": 7332,
+     "to": 7414,
+     "words": [
+      {
+       "w": "Sungai",
+       "from": 7332,
+       "to": 7347
+      },
+      {
+       "w": "yang",
+       "from": 7347,
+       "to": 7352
+      },
+      {
+       "w": "tiba",
+       "from": 7352,
+       "to": 7359
+      },
+      {
+       "w": "-tiba",
+       "from": 7359,
+       "to": 7366
+      },
+      {
+       "w": "surut",
+       "from": 7366,
+       "to": 7377
+      },
+      {
+       "w": "itu",
+       "from": 7377,
+       "to": 7384
+      },
+      {
+       "w": "bukan",
+       "from": 7384,
+       "to": 7393
+      },
+      {
+       "w": "rezeki.",
+       "from": 7393,
+       "to": 7407
+      }
+     ]
+    },
+    {
+     "style": "bisik",
+     "voice": "dodi",
+     "text": "Itu sungai yang lagi tarik napas.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b7_twist_5.wav",
+     "wordsSec": [
+      [
+       "Itu",
+       0.0,
+       0.38
+      ],
+      [
+       "sungai",
+       0.38,
+       1.32
+      ],
+      [
+       "yang",
+       1.32,
+       1.44
+      ],
+      [
+       "lagi",
+       1.44,
+       1.68
+      ],
+      [
+       "tarik",
+       1.68,
+       2.04
+      ],
+      [
+       "napas.",
+       2.04,
+       2.48
+      ]
+     ],
+     "from": 7422,
+     "to": 7503,
+     "words": [
+      {
+       "w": "Itu",
+       "from": 7422,
+       "to": 7433
+      },
+      {
+       "w": "sungai",
+       "from": 7433,
+       "to": 7461
+      },
+      {
+       "w": "yang",
+       "from": 7461,
+       "to": 7465
+      },
+      {
+       "w": "lagi",
+       "from": 7465,
+       "to": 7472
+      },
+      {
+       "w": "tarik",
+       "from": 7472,
+       "to": 7483
+      },
+      {
+       "w": "napas.",
+       "from": 7483,
+       "to": 7496
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Dan kentongan siang itu?",
+     "score": 0.974,
+     "file": "out/voice/sungai_bambu/b7_twist_6.wav",
+     "wordsSec": [
+      [
+       "dan",
+       0.0,
+       0.18
+      ],
+      [
+       "ketongan",
+       0.18,
+       0.56
+      ],
+      [
+       "siang",
+       0.56,
+       0.78
+      ],
+      [
+       "itu.",
+       0.78,
+       0.96
+      ]
+     ],
+     "from": 7511,
+     "to": 7548,
+     "words": [
+      {
+       "w": "dan",
+       "from": 7511,
+       "to": 7516
+      },
+      {
+       "w": "ketongan",
+       "from": 7516,
+       "to": 7528
+      },
+      {
+       "w": "siang",
+       "from": 7528,
+       "to": 7534
+      },
+      {
+       "w": "itu.",
+       "from": 7534,
+       "to": 7540
+      }
+     ]
+    },
+    {
+     "style": "bisik",
+     "voice": "dodi",
+     "text": "Mbah Darmi mukulnya dari atas bukit. Sejak air turun satu jengkal.",
+     "score": 0.99,
+     "file": "out/voice/sungai_bambu/b7_twist_7.wav",
+     "wordsSec": [
+      [
+       "Bah,",
+       0.0,
+       0.24
+      ],
+      [
+       "darmi",
+       0.54,
+       0.88
+      ],
+      [
+       "mukulnya",
+       0.88,
+       1.32
+      ],
+      [
+       "dari",
+       1.32,
+       1.5
+      ],
+      [
+       "atas",
+       1.5,
+       1.8
+      ],
+      [
+       "bukit,",
+       1.8,
+       2.12
+      ],
+      [
+       "sejak",
+       2.34,
+       2.66
+      ],
+      [
+       "air",
+       2.66,
+       2.8
+      ],
+      [
+       "turun",
+       2.8,
+       3.14
+      ],
+      [
+       "satu",
+       3.14,
+       3.36
+      ],
+      [
+       "jengkal.",
+       3.36,
+       3.8
+      ]
+     ],
+     "from": 7555,
+     "to": 7675,
+     "words": [
+      {
+       "w": "Bah,",
+       "from": 7555,
+       "to": 7563
+      },
+      {
+       "w": "darmi",
+       "from": 7572,
+       "to": 7582
+      },
+      {
+       "w": "mukulnya",
+       "from": 7582,
+       "to": 7595
+      },
+      {
+       "w": "dari",
+       "from": 7595,
+       "to": 7600
+      },
+      {
+       "w": "atas",
+       "from": 7600,
+       "to": 7609
+      },
+      {
+       "w": "bukit,",
+       "from": 7609,
+       "to": 7619
+      },
+      {
+       "w": "sejak",
+       "from": 7626,
+       "to": 7635
+      },
+      {
+       "w": "air",
+       "from": 7635,
+       "to": 7639
+      },
+      {
+       "w": "turun",
+       "from": 7639,
+       "to": 7650
+      },
+      {
+       "w": "satu",
+       "from": 7650,
+       "to": 7656
+      },
+      {
+       "w": "jengkal.",
+       "from": 7656,
+       "to": 7669
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "dodi",
+     "text": "Di kampungmu ada pamali yang ternyata masuk akal? Ceritain di komentar.",
+     "score": 1.0,
+     "file": "out/voice/sungai_bambu/b7_twist_8.wav",
+     "wordsSec": [
+      [
+       "Di",
+       0.0,
+       0.16
+      ],
+      [
+       "kampungmu",
+       0.16,
+       0.68
+      ],
+      [
+       "ada",
+       0.68,
+       0.86
+      ],
+      [
+       "Pamali",
+       0.86,
+       1.28
+      ],
+      [
+       "yang",
+       1.28,
+       1.42
+      ],
+      [
+       "ternyata",
+       1.42,
+       1.82
+      ],
+      [
+       "masuk",
+       1.82,
+       2.06
+      ],
+      [
+       "akal,",
+       2.06,
+       2.48
+      ],
+      [
+       "ceritain",
+       2.66,
+       3.08
+      ],
+      [
+       "di",
+       3.08,
+       3.2
+      ],
+      [
+       "komentar.",
+       3.2,
+       3.58
+      ]
+     ],
+     "from": 7683,
+     "to": 7798,
+     "words": [
+      {
+       "w": "Di",
+       "from": 7683,
+       "to": 7687
+      },
+      {
+       "w": "kampungmu",
+       "from": 7687,
+       "to": 7703
+      },
+      {
+       "w": "ada",
+       "from": 7703,
+       "to": 7708
+      },
+      {
+       "w": "Pamali",
+       "from": 7708,
+       "to": 7721
+      },
+      {
+       "w": "yang",
+       "from": 7721,
+       "to": 7725
+      },
+      {
+       "w": "ternyata",
+       "from": 7725,
+       "to": 7737
+      },
+      {
+       "w": "masuk",
+       "from": 7737,
+       "to": 7744
+      },
+      {
+       "w": "akal,",
+       "from": 7744,
+       "to": 7757
+      },
+      {
+       "w": "ceritain",
+       "from": 7762,
+       "to": 7775
+      },
+      {
+       "w": "di",
+       "from": 7775,
+       "to": 7779
+      },
+      {
+       "w": "komentar.",
+       "from": 7779,
+       "to": 7790
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
