@@ -19,6 +19,8 @@ export type Soldier = {
   expr: Expr; mouth?: number; blink?: boolean; walk?: number; wave?: number; mug?: boolean; half?: boolean;
   /** aksesori 2D (tokoh2d): kacamata hitam, wajan-antena di kepala, pegang mikrofon, basah kuyup, gaya rambut */
   kacamata?: boolean; wajan?: number; mic?: boolean; basah?: boolean; gayaRambut?: "jambul" | "spike"; armL?: number; remot?: boolean; siku?: number; kumis?: boolean; peluit?: boolean; rol?: boolean; ember?: boolean; headphone?: string;
+  /** tambahan pose dari pustaka gerakan (gerakan2d.ts), dijumlahkan ke pose dasar: lengan/siku/kaki (radian), bob (piksel kanvas, negatif = naik) */
+  pose?: { armL?: number; armR?: number; elbowL?: number; elbowR?: number; legL?: number; legR?: number; bob?: number };
 };
 
 const INK_C = "#16110c";
