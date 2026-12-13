@@ -130,7 +130,7 @@ export const AirSungai: React.FC<{ f: number; level: number; keruh: number; arus
     // air digambar PERTAMA di antara benda transparan & menulis depth: bagian kartu tokoh di bawah air tersembunyi,
     // dan area transparan kartu tak lagi 'melubangi' air (kotak gelap).
     <mesh geometry={geo} renderOrder={-1}>
-      <meshStandardMaterial vertexColors map={tex} roughness={0.28 + keruh * 0.45} metalness={0.02} transparent opacity={0.5 + keruh * 0.45} depthWrite />
+      <meshStandardMaterial vertexColors map={tex} roughness={0.45 + keruh * 0.35} metalness={0} transparent opacity={0.5 + keruh * 0.45} depthWrite />
     </mesh>
   );
 };

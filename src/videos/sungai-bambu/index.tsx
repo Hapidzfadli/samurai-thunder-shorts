@@ -181,7 +181,7 @@ const SHOTS: Shot[] = [
   { a: [up(DASAR, 0.5), 20, 30, 3.4, 32, 0], b: [up(DASAR, 0.5), 30, 32, 3.0, 32, 0] },
   { a: [up(DASAR, 0.8), 10, 10, 3.5, 32, 0], b: [up(DASAR, 0.8), 20, 10, 3.0, 32, 0] },
   { a: [[HILL(-2.4, 4.2)[0], BUKIT[1] + 1.2, HILL(-2.4, 4.2)[2]], 120, 6, 4.5, 32, 0], b: [[HILL(-2.4, 4.2)[0], BUKIT[1] + 1.2, HILL(-2.4, 4.2)[2]], 128, 6, 3.8, 32, 0] },
-  { a: [[MBAH_KT[0] - 0.3, BUKIT[1] + 1.3, MBAH_KT[2]], 165, 4, 5, 32, 0], b: [up(DASAR, 0.9), 10, 6, 4.0, 32, 0], goyang: 0.05 },
+  { a: [[MBAH_KT[0] - 0.3, BUKIT[1] + 1.3, MBAH_KT[2]], 165, 4, 5, 32, 0], b: [[MBAH_KT[0] - 0.3, BUKIT[1] + 1.3, MBAH_KT[2]], 170, 10, 7, 34, 0], cut: true, goyang: 0.05 },
   /* 46–55 bab 5: air bah */
   { a: [[DASAR[0] - 0.5, -1.25, DASAR[2] - 1.5], 200, 30, 4, 32, 0], b: [[DASAR[0] - 0.5, -1.25, DASAR[2] - 1.5], 180, 30, 3.5, 32, 0], cut: true },
   { a: [up(DASAR, 1.45), 10, 2, 2.0, 28, 0], b: [up(DASAR, 1.45), 15, 2, 1.8, 28, 0] },
@@ -211,14 +211,14 @@ const SHOTS: Shot[] = [
   { a: [BT(-0.2), 280, 3, 2.0, 26, 0], b: [BT(-0.2), 284, 3, 1.7, 26, 0], cut: true },
   { a: [BT(-0.2), 284, 3, 1.7, 26, 0], b: [BT(-0.35), 288, 3, 1.5, 26, 0] },
   /* 72–80 bab 7: bukan rezeki */
-  { a: [up([DIKA_TEPI[0] - 0.4, 0, DIKA_TEPI[2] - 0.3], 0.8), 300, 8, 5, 34, 0], b: [up([DIKA_TEPI[0] - 0.4, 0, DIKA_TEPI[2] - 0.3], 0.8), 305, 8, 4.2, 34, 0], cut: true },
+  { a: [up([DIKA_TEPI[0] - 0.4, 0, DIKA_TEPI[2] - 0.3], 0.8), 20, 10, 5, 34, 0], b: [up([DIKA_TEPI[0] - 0.4, 0, DIKA_TEPI[2] - 0.3], 0.8), 28, 10, 4.2, 34, 0], cut: true },
   { a: [up(TRIPOD_DASAR, 0.05), 30, 40, 1.0, 28, 0], b: [up(TRIPOD_DASAR, 0.05), 35, 50, 0.85, 28, 0] },
   { a: [up(DIKA_TEPI, 1.2), 300, 2, 2.4, 30, 0], b: [up(DIKA_TEPI, 1.2), 300, 2, 2.0, 30, 0] },
   { a: [up(MID_BANK, 0.8), 70, 14, 6, 34, 0], b: [up(MID_BANK, 0.8), 55, 10, 7.5, 34, 0], cut: true },
   { a: [[sungaiX(-10), -0.4, -10], 0, 10, 14, 34, 0], b: [[sungaiX(-10), -0.4, -10], 0, 10, 18, 34, 0] },
   { a: [[sungaiX(-25), 1, -25], 2, 8, 25, 34, 0], b: [[sungaiX(-25), 1, -25], 2, 5, 40, 32, 0] },
   { a: [[KENTONGAN[0] + 0.3, KENTONGAN[1] + 1.4, KENTONGAN[2]], 150, 4, 3.6, 32, 0], b: [[KENTONGAN[0] + 0.3, KENTONGAN[1] + 1.4, KENTONGAN[2]], 140, 4, 3.2, 30, 0], cut: true },
-  { a: [[MBAH_KT[0] - 0.3, BUKIT[1] + 1.2, MBAH_KT[2]], 5, 6, 4, 32, 0], b: [[HILL(-8, 3)[0], BUKIT[1] - 2, HILL(-8, 3)[2]], 300, 20, 30, 38, 0] },
+  { a: [[MBAH_KT[0] - 0.3, BUKIT[1] + 1.2, MBAH_KT[2]], 165, 6, 4, 32, 0], b: [[MBAH_KT[0] - 0.3, BUKIT[1] + 1.2, MBAH_KT[2]], 168, 22, 14, 36, 0] },
   { a: [[14, 3, -2], 200, 10, 40, 38, 0], b: [[12, 6, -20], 190, 14, 80, 40, 0] },
 ];
 
@@ -566,7 +566,7 @@ export const SungaiBambu: React.FC<{ withAudio?: boolean; uji?: string }> = ({ w
 
 /** thumbnail 1280×720: momen Dika memeluk bambu saat air bah datang */
 export const ThumbSungaiBambu: React.FC = () => {
-  const f = wf(54, 7) + 8;
+  const f = ls(1) + 20;  // pembuka: banjir sepinggang, Dika memeluk bambu (tanpa semburan puing di depan wajah)
   return (
     <AbsoluteFill style={{ background: "#2a2a2a" }}>
       <ThreeCanvas width={1280} height={720} shadows camera={{ fov: 34, near: 0.05, far: 1200, position: [2, 3.4, 12] }} gl={{ antialias: false }}>
