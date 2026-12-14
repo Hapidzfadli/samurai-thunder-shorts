@@ -1,0 +1,17 @@
+[
+ {"tokoh": "darto", "id": "galah", "at": [5, 4], "ulang": 2, "view": "sideR"},
+ {"tokoh": "darto", "id": "galah", "at": [6, 0], "ulang": 1, "view": "sideR"},
+ {"tokoh": "darto", "id": "galah", "at": [6, 2], "ulang": 1, "view": "sideR"},
+ {"tokoh": "darto", "id": "galah", "at": [6, 3], "ulang": 1, "view": "sideR"},
+ {"tokoh": "darto", "id": "tarik", "at": [7, 7], "ulang": 1, "view": "sideR"},
+ {"tokoh": "bagas", "id": "tepuk", "at": [9, 7], "ulang": 1, "view": "sideR"},
+ {"tokoh": "bagas", "id": "crouch", "at": [10, 1], "ulang": 1, "view": "sideR"},
+ {"tokoh": "bagas", "id": "tepuk", "at": [12, 3], "ulang": 3, "view": "sideR"},
+ {"tokoh": "darto", "id": "tarik", "at": [15, 2], "ulang": 1, "view": "sideR"},
+ {"tokoh": "bagas", "id": "startle", "at": [16, 3], "ulang": 1, "view": "front"},
+ {"tokoh": "bagas", "id": "galah", "at": [25, 5], "ulang": 1, "view": "sideR"},
+ {"tokoh": "bagas", "id": "galah", "at": [26, 0], "ulang": 1, "view": "sideR"},
+ {"tokoh": "bagas", "id": "galah", "at": [26, 1], "ulang": 1, "view": "sideR"},
+ {"tokoh": "bagas", "id": "galah", "at": [26, 2], "ulang": 1, "view": "sideR"},
+ {"tokoh": "darto", "id": "galah", "at": [29, 5], "ulang": 2, "view": "sideR"}
+]

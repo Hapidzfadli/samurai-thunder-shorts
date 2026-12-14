@@ -1,0 +1,204 @@
+[
+ {
+  "scene": "s01_hook",
+  "lines": [
+   [
+    "tegas",
+    "Kalo halaman kamu banjir tiap hujan, jangan dicor. Bolongin.",
+    {
+     "tokoh": "raka",
+     "aksi": "bor",
+     "kata": "Bolongin."
+    }
+   ]
+  ],
+  "sumber": [
+   "IPB: LRB diameter ±10 cm, dalam ±100 cm (ipb.ac.id/?p=54518)",
+   "jarak antar lubang 50–100 cm, tidak melewati muka air tanah",
+   "kompos dipanen ±3 bulan (Kompas Lestari 8 Mei 2023)",
+   "Kamir R. Brata, IPB, pengembang biopori (Kalpataru 2015)"
+  ]
+ },
+ {
+  "scene": "s02_masalah",
+  "lines": [
+   [
+    "narasi",
+    "Hujan setengah jam, halaman kamu jadi kolam."
+   ],
+   [
+    "narasi",
+    "Jadi kamu sapu airnya ke got.",
+    {
+     "tokoh": "raka",
+     "aksi": "sapu",
+     "kata": "sapu"
+    }
+   ],
+   [
+    "lucu",
+    "Tapi gotnya ikut penuh. Airnya balik lagi."
+   ],
+   [
+    "narasi",
+    "Masalahnya, tanah halaman kamu udah padat kayak lantai.",
+    {
+     "tokoh": "raka",
+     "aksi": "reaksi:think",
+     "kata": "padat"
+    }
+   ],
+   [
+    "narasi",
+    "Air nggak punya jalan buat masuk."
+   ]
+  ]
+ },
+ {
+  "scene": "s03_bor",
+  "lines": [
+   [
+    "narasi",
+    "Kamu butuh bor tanah, lebarnya sepuluh senti."
+   ],
+   [
+    "tegas",
+    "Kamu bor lurus ke bawah, satu meter.",
+    {
+     "tokoh": "raka",
+     "aksi": "bor",
+     "kata": "bor"
+    }
+   ],
+   [
+    "tegas",
+    "Tapi kalau ketemu air tanah, berhenti. Jangan lebih dalam."
+   ],
+   [
+    "narasi",
+    "Jarak tiap lubang, setengah sampai satu meter."
+   ],
+   [
+    "narasi",
+    "Jadi kamu bor lagi. Satu baris, lima lubang.",
+    {
+     "tokoh": "raka",
+     "aksi": "bor",
+     "kata": "bor"
+    }
+   ]
+  ]
+ },
+ {
+  "scene": "s04_sampah",
+  "lines": [
+   [
+    "misteri",
+    "Sekarang bagian anehnya."
+   ],
+   [
+    "narasi",
+    "Lubangnya kamu isi sampah dapur.",
+    {
+     "tokoh": "raka",
+     "aksi": "isi",
+     "kata": "isi"
+    }
+   ],
+   [
+    "narasi",
+    "Kulit pisang, sisa sayur, daun kering."
+   ],
+   [
+    "narasi",
+    "Tetangga lewat, terus ketawa.",
+    {
+     "tokoh": "mbah",
+     "aksi": "reaksi:emph",
+     "kata": "ketawa."
+    }
+   ],
+   [
+    "lucu",
+    "Halaman kok dijadiin tempat sampah?"
+   ]
+  ]
+ },
+ {
+  "scene": "s05_sains",
+  "lines": [
+   [
+    "serius",
+    "Tapi justru ini kuncinya."
+   ],
+   [
+    "serius",
+    "Sampah itu makanan cacing dan rayap tanah."
+   ],
+   [
+    "serius",
+    "Mereka gali terowongan kecil ke segala arah."
+   ],
+   [
+    "serius",
+    "Terowongan itulah yang namanya biopori."
+   ],
+   [
+    "serius",
+    "Lewat situ, air hujan nyerap ke dalam tanah."
+   ]
+  ]
+ },
+ {
+  "scene": "s06_hasil",
+  "lines": [
+   [
+    "senang",
+    "Hujan berikutnya, halaman kamu nggak ngegenang lagi."
+   ],
+   [
+    "narasi",
+    "Tiga bulan kemudian, sampahnya jadi kompos."
+   ],
+   [
+    "narasi",
+    "Jadi kamu cabut, buat pupuk tanaman.",
+    {
+     "tokoh": "raka",
+     "aksi": "cabut",
+     "kata": "cabut,"
+    }
+   ],
+   [
+    "narasi",
+    "Lalu lubangnya kamu isi sampah baru.",
+    {
+     "tokoh": "raka",
+     "aksi": "isi",
+     "kata": "isi"
+    }
+   ],
+   [
+    "narasi",
+    "Cara ini dikembangkan Kamir Brata, peneliti IPB."
+   ]
+  ]
+ },
+ {
+  "scene": "s07_payoff",
+  "lines": [
+   [
+    "lucu",
+    "Tetangga yang tadi ketawa, sekarang antre bawa sampah."
+   ],
+   [
+    "hangat",
+    "Selamat, halaman kamu sekarang minum air hujan dan makan sampah sendiri."
+   ],
+   [
+    "pelan",
+    "Habis ini, mau bolongin halaman siapa?"
+   ]
+  ]
+ }
+]

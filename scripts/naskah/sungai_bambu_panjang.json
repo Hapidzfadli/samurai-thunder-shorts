@@ -1,0 +1,441 @@
+[
+ {
+  "scene": "b0_coldopen",
+  "lines": [
+   [
+    "tegang",
+    "Air cokelat setinggi pinggang datang dari hulu."
+   ],
+   [
+    "tegang",
+    "Dan satu-satunya yang Dika pegang cuma sebatang bambu.",
+    {
+     "tokoh": "dika",
+     "aksi": "grab",
+     "kata": "pegang"
+    }
+   ],
+   [
+    "tegang",
+    "Bambu yang tiga hari lalu dia ketawain."
+   ],
+   [
+    "narasi",
+    "Ini cerita tentang aturan kampung yang kedengarannya kayak pamali."
+   ],
+   [
+    "narasi",
+    "Dan kenapa aturan itu menyelamatkan nyawa."
+   ]
+  ]
+ },
+ {
+  "scene": "b1_aturan",
+  "lines": [
+   [
+    "narasi",
+    "Kampung Lebak ada di lembah, persis di bawah gunung."
+   ],
+   [
+    "narasi",
+    "Sungainya jernih, dangkal, penuh batu besar."
+   ],
+   [
+    "narasi",
+    "Tiap pagi, warga mandi, nyuci, dan cari ikan di sana."
+   ],
+   [
+    "tegang",
+    "Tapi ada satu aturan yang nggak pernah dilanggar."
+   ],
+   [
+    "tegang",
+    "Kalau gunung mendung, nggak ada yang boleh turun ke sungai."
+   ],
+   [
+    "tegang",
+    "Walau langit di kampung cerah. Walau matahari terik."
+   ],
+   [
+    "tegang",
+    "Yang nekat, diseret pulang. Tanpa tawar."
+   ],
+   [
+    "narasi",
+    "Yang jaga aturan itu Mbah Darmi."
+   ],
+   [
+    "narasi",
+    "Umurnya tujuh puluh dua. Rumahnya paling tinggi, di atas bukit."
+   ],
+   [
+    "narasi",
+    "Di terasnya ada kentongan bambu yang sudah hitam dimakan umur."
+   ]
+  ]
+ },
+ {
+  "scene": "b2_dika",
+  "lines": [
+   [
+    "santai",
+    "Lalu datang Dika."
+   ],
+   [
+    "santai",
+    "Anak kota, dua puluh tiga tahun, pengikutnya delapan puluh ribu."
+   ],
+   [
+    "santai",
+    "Dia nginep di rumah Laras, cucu Mbah Darmi, buat bikin konten desa."
+   ],
+   [
+    "santai",
+    "Hari pertama, dia dengar soal aturan itu."
+   ],
+   [
+    "santai",
+    "Dan dia ketawa.",
+    {
+     "tokoh": "dika",
+     "aksi": "reaksi:shrug",
+     "kata": "ketawa"
+    }
+   ],
+   [
+    "santai",
+    "Cerah gini kok takut air?"
+   ],
+   [
+    "narasi",
+    "Laras cuma diam. Dulu dia juga mikir begitu."
+   ]
+  ]
+ },
+ {
+  "scene": "b3_ritual",
+  "lines": [
+   [
+    "narasi",
+    "Sore itu, puncak gunung ketutup awan gelap."
+   ],
+   [
+    "narasi",
+    "Di kampung? Langit biru. Nggak ada setetes hujan."
+   ],
+   [
+    "narasi",
+    "Mbah Darmi turun bawa sebatang bambu.",
+    {
+     "tokoh": "mbah",
+     "aksi": "carrywalk",
+     "kata": "bawa"
+    }
+   ],
+   [
+    "narasi",
+    "Dia tancap di tepi sungai, dalam-dalam.",
+    {
+     "tokoh": "mbah",
+     "aksi": "hammer",
+     "kata": "tancap"
+    }
+   ],
+   [
+    "narasi",
+    "Bambunya bergaris arang. Tiap garis, satu jengkal."
+   ],
+   [
+    "narasi",
+    "Garis paling atas, pas di permukaan air."
+   ],
+   [
+    "narasi",
+    "Lalu dia duduk. Nunggu. Nggak ngomong apa-apa.",
+    {
+     "tokoh": "mbah",
+     "aksi": "sit",
+     "kata": "duduk"
+    }
+   ],
+   [
+    "santai",
+    "Dika bikin siaran langsung. Judulnya: Nenek Penunggu Bambu.",
+    {
+     "tokoh": "dika",
+     "aksi": "reaksi:emph",
+     "kata": "siaran"
+    }
+   ],
+   [
+    "tegang",
+    "Setengah jam, airnya diam."
+   ],
+   [
+    "tegang",
+    "Satu jam, air turun satu jengkal."
+   ],
+   [
+    "narasi",
+    "Mbah Darmi berdiri, lalu jalan pulang ke bukit.",
+    {
+     "tokoh": "mbah",
+     "aksi": "standup",
+     "kata": "berdiri"
+    }
+   ],
+   [
+    "santai",
+    "Tuh kan, airnya malah turun. Aman."
+   ],
+   [
+    "narasi",
+    "Malamnya, sungai naik sedikit. Keruh. Lalu tenang lagi."
+   ],
+   [
+    "santai",
+    "Buat Dika, itu bukti: Mbah Darmi lebay."
+   ]
+  ]
+ },
+ {
+  "scene": "b4_pelanggaran",
+  "lines": [
+   [
+    "narasi",
+    "Dua hari kemudian, gunung mendung lagi. Lebih gelap."
+   ],
+   [
+    "narasi",
+    "Bambu ditancap lagi. Warga naik ke bukit lebih awal."
+   ],
+   [
+    "tegang",
+    "Air turun satu jengkal. Dua jengkal. Tiga."
+   ],
+   [
+    "tegang",
+    "Batu-batu dasar sungai kelihatan, kering."
+   ],
+   [
+    "tegang",
+    "Kentongan langsung dipukul. Cepat. Berkali-kali.",
+    {
+     "tokoh": "mbah",
+     "aksi": "hammer",
+     "kata": "dipukul"
+    }
+   ],
+   [
+    "narasi",
+    "Tapi buat Dika, ini pemandangan langka."
+   ],
+   [
+    "narasi",
+    "Ikan-ikan menggelepar di batu. Udang, lele, wader."
+   ],
+   [
+    "santai",
+    "Ikan gratis, tinggal pungut. Penonton siarannya naik tiga kali lipat.",
+    {
+     "tokoh": "dika",
+     "aksi": "pick",
+     "kata": "pungut"
+    }
+   ],
+   [
+    "tegang",
+    "Laras teriak dari atas bukit. Dika cuma melambai.",
+    {
+     "tokoh": "dika",
+     "aksi": "wave",
+     "kata": "melambai"
+    }
+   ],
+   [
+    "narasi",
+    "Kentongan masih bunyi. Dia pura-pura nggak dengar."
+   ]
+  ]
+ },
+ {
+  "scene": "b5_bahaya",
+  "lines": [
+   [
+    "tegang",
+    "Lalu airnya berubah cokelat."
+   ],
+   [
+    "tegang",
+    "Ada bau tanah basah, padahal nggak hujan."
+   ],
+   [
+    "tegang",
+    "Ranting-ranting hanyut dari hulu. Lalu dahan. Lalu batang pohon."
+   ],
+   [
+    "tegang",
+    "Terus, ada suara gemuruh. Kayak truk lewat. Makin dekat.",
+    {
+     "tokoh": "dika",
+     "aksi": "startle",
+     "kata": "gemuruh"
+    }
+   ],
+   [
+    "narasi",
+    "Dika lari, tapi batunya licin.",
+    {
+     "tokoh": "dika",
+     "aksi": "run",
+     "kata": "lari"
+    }
+   ],
+   [
+    "tegang",
+    "Kakinya kejepit di antara dua batu.",
+    {
+     "tokoh": "dika",
+     "aksi": "kneel",
+     "kata": "kejepit"
+    }
+   ],
+   [
+    "tegang",
+    "Ponselnya jatuh. Siarannya masih jalan."
+   ],
+   [
+    "narasi",
+    "Tangannya cuma nemu satu benda: bambu bergaris Mbah Darmi.",
+    {
+     "tokoh": "dika",
+     "aksi": "grab",
+     "kata": "bambu"
+    }
+   ],
+   [
+    "tegang",
+    "Dia peluk bambu itu, dan air bah menghantam."
+   ],
+   [
+    "bisik",
+    "Lima belas menit, Dika cuma bisa napas dan pegangan."
+   ]
+  ]
+ },
+ {
+  "scene": "b6_sains",
+  "lines": [
+   [
+    "narasi",
+    "Ternyata ini bukan pamali. Ini fisika sungai."
+   ],
+   [
+    "narasi",
+    "Puncak gunung itu jaraknya belasan kilometer dari kampung."
+   ],
+   [
+    "narasi",
+    "Hujan deras di sana nggak kelihatan, tapi airnya pasti turun ke lembah."
+   ],
+   [
+    "narasi",
+    "Kadang, hujan bikin tebing longsor dan menyumbat sungai."
+   ],
+   [
+    "narasi",
+    "Air di hulu tertahan, jadi sungai di kampung surut."
+   ],
+   [
+    "narasi",
+    "Itu yang dilihat Dika: batu kering, ikan menggelepar."
+   ],
+   [
+    "tegang",
+    "Tapi bendungan alami dari tanah itu rapuh."
+   ],
+   [
+    "tegang",
+    "Begitu jebol, air, lumpur, batu, dan kayu turun sekaligus."
+   ],
+   [
+    "narasi",
+    "Itu banjir bandang. Datangnya bisa dalam hitungan menit."
+   ],
+   [
+    "narasi",
+    "Arus setinggi lima belas senti saja bisa menjatuhkan orang dewasa."
+   ],
+   [
+    "narasi",
+    "Tiga puluh senti bisa menghanyutkan mobil kecil."
+   ],
+   [
+    "narasi",
+    "Tandanya ada empat: air mendadak keruh, ranting hanyut, gemuruh dari hulu,"
+   ],
+   [
+    "narasi",
+    "dan yang paling menipu, sungai yang tiba-tiba surut."
+   ],
+   [
+    "narasi",
+    "Kalau lihat salah satunya, jangan ke sungai. Naik ke tempat tinggi."
+   ],
+   [
+    "narasi",
+    "Dan bambu bergaris Mbah Darmi? Itu alat ukur."
+   ],
+   [
+    "narasi",
+    "Dia bukan nunggu hujan. Dia nunggu airnya turun."
+   ]
+  ]
+ },
+ {
+  "scene": "b7_twist",
+  "lines": [
+   [
+    "narasi",
+    "Bambu itu yang nahan Dika sampai airnya turun lagi."
+   ],
+   [
+    "narasi",
+    "Siaran yang dia tinggal terekam semuanya."
+   ],
+   [
+    "narasi",
+    "Videonya ditonton dua juta orang. Bukan karena ikannya."
+   ],
+   [
+    "narasi",
+    "Sekarang, tiap gunung mendung, Dika yang tancap bambu.",
+    {
+     "tokoh": "dika",
+     "aksi": "hammer",
+     "kata": "tancap"
+    }
+   ],
+   [
+    "bisik",
+    "Sungai yang tiba-tiba surut itu bukan rezeki."
+   ],
+   [
+    "bisik",
+    "Itu sungai yang lagi tarik napas."
+   ],
+   [
+    "narasi",
+    "Dan kentongan siang itu?"
+   ],
+   [
+    "bisik",
+    "Mbah Darmi mukulnya dari atas bukit. Sejak air turun satu jengkal."
+   ],
+   [
+    "narasi",
+    "Di kampungmu ada pamali yang ternyata masuk akal? Ceritain di komentar."
+   ]
+  ]
+ }
+]

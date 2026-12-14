@@ -1,13 +1,13 @@
 # Gaya Dunia Toon + Kit CC0 — acuan "Sawah Tikus"
 
-Acuan: [`src/videos/sawah-tikus/`](../src/videos/sawah-tikus/) → [`exports/sawah-tikus-60fps-v1.mp4`](../exports/sawah-tikus-60fps-v1.mp4) (57,5 dtk, 60 fps, -14,3 LUFS, QA: `exports/qa/sawah-tikus-qa.jpg`).
+Acuan: [`src/videos/sawah-tikus/`](../src/videos/sawah-tikus/) → [`exports/sawah-tikus-60fps-v1.mp4`](https://github.com/Hapidzfadli/pzclip-video/blob/main/sawah-tikus-60fps-v1.mp4) (57,5 dtk, 60 fps, -14,3 LUFS, QA: `exports/qa/sawah-tikus-qa.jpg`).
 Acuan **teknik produksi** dunia toon + kit CC0 (bukan acuan hook: tayangan hanya ±1 rb dibanding Kotak Komputer ±30 rb; hook wajib mengikuti `README.md` bagian "Hook"). Alur cerita, kamera, karakter, audio & render mengikuti standar acuan tank di `README.md`, `camera.md`, `character-action.md`, `audio-voice.md`, `render-colab.md`.
 
 ## 1. Alur kerja yang terbukti (urut, tiap tahap commit + push + kirim gambar)
 1. Pemeran + properti → `Sheet…` (still) → persetujuan.
 2. Latar lebih dulu (`latar.tsx`), pratinjau 6 shot → persetujuan.
 3. Naskah JSON → `build_<slug>.py` (timing sementara 0,34 dtk/kata) → adegan lengkap + pratinjau 18 still (`Pratinjau<Slug>`, `prev*.sh`) → perbaiki sendiri berulang sampai sesuai.
-4. Suara VoxCPM2 di Colab T4 → `build_<slug>.py` lagi (mix penuh + `timing.json` asli, ≤ 50 dtk) → pratinjau ulang.
+4. Suara VoxCPM2 di Colab T4 → `build_<slug>.py` lagi (mix penuh + `timing.json` asli, 60–100 dtk) → pratinjau ulang.
 5. Render Colab T4 → mux → QA 18 frame dari MP4 → `colab stop`.
 
 ## 2. Dunia toon (tanpa garis tepi)

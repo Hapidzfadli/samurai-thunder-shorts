@@ -1,0 +1,32 @@
+[
+ {"scene": "s01_hook", "takes": 4, "lines": [
+  ["santai", "Kalo kamu jemur baju, pasti hujan turun.", "dodi"],
+  ["santai", "Kalo kamu cuci motor, pasti hujan juga.", "dodi"],
+  ["narasi", "Gimana kalo dua-duanya kamu lakuin bareng?", "dodi"],
+  ["santai", "Awannya dateng, bahkan sebelum sabunnya kebilas.", "dodi"]]},
+ {"scene": "s02_konflik", "takes": 4, "lines": [
+  ["narasi", "Satu motor, satu gerimis.", "dodi"],
+  ["narasi", "Lima motor, hujan sepuluh menit.", "dodi"],
+  ["santai", "Tetangga lihat, terus minta tolong.", "dodi"],
+  ["santai", "Sawah mereka lagi kering.", "dodi"]]},
+ {"scene": "s03_eskalasi", "takes": 4, "lines": [
+  ["narasi", "Jadi kamu cuci motor satu RT.", "dodi"],
+  ["narasi", "Dua puluh motor, dua puluh jemuran.", "dodi"],
+  ["santai", "Sawahnya basah, semua orang senang.", "dodi"],
+  ["tegang", "Masalahnya, besok ada hajatan.", "dodi"],
+  ["santai", "Tenda nikahan kebanjiran, penganten nangis.", "dodi"],
+  ["narasi", "Jadi sabunnya kamu ganti pasir.", "dodi"],
+  ["santai", "Motor kinclong, langit tetep cerah.", "dodi"],
+  ["tegang", "Tapi sawah kering lagi, dan tetangga marah.", "dodi"],
+  ["narasi", "Jadi kamu bikin jadwal: Senin hujan, Sabtu cerah.", "dodi"]]},
+ {"scene": "s04_pembalikan", "takes": 4, "lines": [
+  ["santai", "Eh, petugas BMKG dateng.", "dodi"],
+  ["santai", "Prakiraan cuaca kamu kok lebih akurat dari kami?", "dodi"],
+  ["santai", "Ternyata sekarang kamu yang kasih data ke BMKG.", "dodi"],
+  ["narasi", "Terus pawang hujan dateng.", "dodi"],
+  ["santai", "Dia nggak terima kerjaannya diambil jemuran.", "dodi"],
+  ["santai", "Dupanya kalah sama detergen.", "dodi"]]},
+ {"scene": "s05_payoff", "takes": 4, "lines": [
+  ["santai", "Selamat, kamu udah bikin pawang hujan versi cuci motor.", "dodi"],
+  ["halus", "Habis ini, mau kita uji apa lagi?", "dodi"]]}
+]

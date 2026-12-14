@@ -1,0 +1,7048 @@
+{
+ "fps": 30,
+ "totalFrames": 8257,
+ "scenes": [
+  {
+   "scene": "b0_coldopen",
+   "from": 0,
+   "to": 508,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Air cokelat setinggi pinggang datang dari hulu.",
+     "wordsSec": [
+      [
+       "Air",
+       0.0,
+       0.2
+      ],
+      [
+       "coklat",
+       0.2,
+       0.66
+      ],
+      [
+       "setinggi",
+       0.66,
+       1.24
+      ],
+      [
+       "pinggang",
+       1.24,
+       1.62
+      ],
+      [
+       "datang",
+       1.62,
+       1.94
+      ],
+      [
+       "dari",
+       1.94,
+       2.1
+      ],
+      [
+       "hulu,",
+       2.1,
+       2.34
+      ]
+     ],
+     "from": 0,
+     "to": 70,
+     "words": [
+      {
+       "w": "Air",
+       "from": 0,
+       "to": 6
+      },
+      {
+       "w": "cokelat",
+       "from": 6,
+       "to": 22
+      },
+      {
+       "w": "setinggi",
+       "from": 20,
+       "to": 37
+      },
+      {
+       "w": "pinggang",
+       "from": 37,
+       "to": 49
+      },
+      {
+       "w": "datang",
+       "from": 49,
+       "to": 58
+      },
+      {
+       "w": "dari",
+       "from": 58,
+       "to": 63
+      },
+      {
+       "w": "hulu.",
+       "from": 63,
+       "to": 70
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Dan satu-satunya yang Dika pegang cuma sebatang bambu.",
+     "wordsSec": [
+      [
+       "dan",
+       0.0,
+       0.3
+      ],
+      [
+       "satu",
+       0.3,
+       0.54
+      ],
+      [
+       "-satunya",
+       0.54,
+       1.02
+      ],
+      [
+       "yang",
+       1.02,
+       1.6
+      ],
+      [
+       "dikapegang",
+       1.6,
+       2.2
+      ],
+      [
+       "cuma",
+       2.2,
+       2.44
+      ],
+      [
+       "sebatang",
+       2.44,
+       2.9
+      ],
+      [
+       "bambu,",
+       2.9,
+       3.32
+      ]
+     ],
+     "from": 85,
+     "to": 184,
+     "words": [
+      {
+       "w": "Dan",
+       "from": 85,
+       "to": 94
+      },
+      {
+       "w": "satu-satunya",
+       "from": 94,
+       "to": 115
+      },
+      {
+       "w": "yang",
+       "from": 115,
+       "to": 133
+      },
+      {
+       "w": "Dika",
+       "from": 133,
+       "to": 141
+      },
+      {
+       "w": "pegang",
+       "from": 141,
+       "to": 149
+      },
+      {
+       "w": "cuma",
+       "from": 151,
+       "to": 158
+      },
+      {
+       "w": "sebatang",
+       "from": 158,
+       "to": 172
+      },
+      {
+       "w": "bambu.",
+       "from": 172,
+       "to": 184
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Bambu yang tiga hari lalu dia ketawain.",
+     "wordsSec": [
+      [
+       "bambu",
+       0.0,
+       0.7
+      ],
+      [
+       "yang",
+       0.7,
+       0.86
+      ],
+      [
+       "tiga",
+       0.86,
+       1.1
+      ],
+      [
+       "hari",
+       1.1,
+       1.32
+      ],
+      [
+       "lalu",
+       1.32,
+       1.62
+      ],
+      [
+       "dia",
+       1.62,
+       1.98
+      ],
+      [
+       "ketawain.",
+       1.98,
+       2.56
+      ]
+     ],
+     "from": 195,
+     "to": 272,
+     "words": [
+      {
+       "w": "Bambu",
+       "from": 195,
+       "to": 216
+      },
+      {
+       "w": "yang",
+       "from": 216,
+       "to": 221
+      },
+      {
+       "w": "tiga",
+       "from": 221,
+       "to": 228
+      },
+      {
+       "w": "hari",
+       "from": 228,
+       "to": 235
+      },
+      {
+       "w": "lalu",
+       "from": 235,
+       "to": 244
+      },
+      {
+       "w": "dia",
+       "from": 244,
+       "to": 254
+      },
+      {
+       "w": "ketawain.",
+       "from": 254,
+       "to": 272
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Ini cerita tentang aturan kampung yang kedengarannya kayak pamali.",
+     "wordsSec": [
+      [
+       "Ini",
+       0.0,
+       0.3
+      ],
+      [
+       "cerita",
+       0.3,
+       0.8
+      ],
+      [
+       "tentang",
+       0.8,
+       1.26
+      ],
+      [
+       "aturan",
+       1.26,
+       1.74
+      ],
+      [
+       "kampung",
+       1.74,
+       2.3
+      ],
+      [
+       "yang",
+       2.3,
+       2.96
+      ],
+      [
+       "kedengarannya",
+       2.96,
+       3.62
+      ],
+      [
+       "kayak",
+       3.62,
+       3.86
+      ],
+      [
+       "Pamali,",
+       3.86,
+       4.48
+      ]
+     ],
+     "from": 290,
+     "to": 425,
+     "words": [
+      {
+       "w": "Ini",
+       "from": 290,
+       "to": 299
+      },
+      {
+       "w": "cerita",
+       "from": 299,
+       "to": 314
+      },
+      {
+       "w": "tentang",
+       "from": 314,
+       "to": 328
+      },
+      {
+       "w": "aturan",
+       "from": 328,
+       "to": 343
+      },
+      {
+       "w": "kampung",
+       "from": 343,
+       "to": 359
+      },
+      {
+       "w": "yang",
+       "from": 359,
+       "to": 379
+      },
+      {
+       "w": "kedengarannya",
+       "from": 379,
+       "to": 399
+      },
+      {
+       "w": "kayak",
+       "from": 399,
+       "to": 406
+      },
+      {
+       "w": "pamali.",
+       "from": 406,
+       "to": 425
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Dan kenapa aturan itu menyelamatkan nyawa.",
+     "wordsSec": [
+      [
+       "dan",
+       0.0,
+       0.26
+      ],
+      [
+       "kenapa",
+       0.26,
+       0.74
+      ],
+      [
+       "aturan",
+       0.74,
+       1.12
+      ],
+      [
+       "itu",
+       1.12,
+       1.4
+      ],
+      [
+       "menyelamatkan",
+       1.4,
+       2.02
+      ],
+      [
+       "nyawa.",
+       2.02,
+       2.26
+      ]
+     ],
+     "from": 440,
+     "to": 508,
+     "words": [
+      {
+       "w": "Dan",
+       "from": 440,
+       "to": 448
+      },
+      {
+       "w": "kenapa",
+       "from": 448,
+       "to": 462
+      },
+      {
+       "w": "aturan",
+       "from": 462,
+       "to": 473
+      },
+      {
+       "w": "itu",
+       "from": 473,
+       "to": 482
+      },
+      {
+       "w": "menyelamatkan",
+       "from": 482,
+       "to": 500
+      },
+      {
+       "w": "nyawa.",
+       "from": 500,
+       "to": 508
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "b1_aturan",
+   "from": 532,
+   "to": 1559,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Kampung Lebak ada di lembah, persis di bawah gunung.",
+     "wordsSec": [
+      [
+       "Kampung",
+       0.0,
+       0.42
+      ],
+      [
+       "Lebak",
+       0.42,
+       0.82
+      ],
+      [
+       "ada",
+       0.82,
+       1.4
+      ],
+      [
+       "dilembah,",
+       1.4,
+       2.06
+      ],
+      [
+       "persis",
+       2.3,
+       2.78
+      ],
+      [
+       "di",
+       2.78,
+       2.94
+      ],
+      [
+       "bawah",
+       2.94,
+       3.12
+      ],
+      [
+       "gunung.",
+       3.12,
+       3.44
+      ]
+     ],
+     "from": 532,
+     "to": 635,
+     "words": [
+      {
+       "w": "Kampung",
+       "from": 532,
+       "to": 544
+      },
+      {
+       "w": "Lebak",
+       "from": 544,
+       "to": 556
+      },
+      {
+       "w": "ada",
+       "from": 556,
+       "to": 574
+      },
+      {
+       "w": "di",
+       "from": 574,
+       "to": 587
+      },
+      {
+       "w": "lembah,",
+       "from": 587,
+       "to": 601
+      },
+      {
+       "w": "persis",
+       "from": 601,
+       "to": 615
+      },
+      {
+       "w": "di",
+       "from": 615,
+       "to": 620
+      },
+      {
+       "w": "bawah",
+       "from": 620,
+       "to": 625
+      },
+      {
+       "w": "gunung.",
+       "from": 625,
+       "to": 635
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Sungainya jernih, dangkal, penuh batu besar.",
+     "wordsSec": [
+      [
+       "Sungai",
+       0.56,
+       1.02
+      ],
+      [
+       "jernih,",
+       1.02,
+       1.66
+      ],
+      [
+       "dangkal,",
+       2.08,
+       2.7
+      ],
+      [
+       "penuh",
+       3.14,
+       3.34
+      ],
+      [
+       "batu",
+       3.34,
+       3.6
+      ],
+      [
+       "besar.",
+       3.6,
+       3.84
+      ]
+     ],
+     "from": 635,
+     "to": 750,
+     "words": [
+      {
+       "w": "Sungainya",
+       "from": 635,
+       "to": 660
+      },
+      {
+       "w": "jernih,",
+       "from": 665,
+       "to": 685
+      },
+      {
+       "w": "dangkal,",
+       "from": 697,
+       "to": 716
+      },
+      {
+       "w": "penuh",
+       "from": 729,
+       "to": 735
+      },
+      {
+       "w": "batu",
+       "from": 735,
+       "to": 743
+      },
+      {
+       "w": "besar.",
+       "from": 743,
+       "to": 750
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Tiap pagi, warga mandi, nyuci, dan cari ikan di sana.",
+     "wordsSec": [
+      [
+       "Tiap",
+       0.0,
+       0.24
+      ],
+      [
+       "pagi,",
+       0.24,
+       0.66
+      ],
+      [
+       "warga",
+       0.94,
+       1.2
+      ],
+      [
+       "mandi,",
+       1.2,
+       1.6
+      ],
+      [
+       "nyuci,",
+       1.86,
+       2.1
+      ],
+      [
+       "dan",
+       2.86,
+       2.88
+      ],
+      [
+       "cari",
+       2.88,
+       3.24
+      ],
+      [
+       "ikan",
+       3.24,
+       3.5
+      ],
+      [
+       "di",
+       3.5,
+       3.6
+      ],
+      [
+       "sana.",
+       3.6,
+       3.78
+      ]
+     ],
+     "from": 768,
+     "to": 881,
+     "words": [
+      {
+       "w": "Tiap",
+       "from": 768,
+       "to": 775
+      },
+      {
+       "w": "pagi,",
+       "from": 775,
+       "to": 788
+      },
+      {
+       "w": "warga",
+       "from": 796,
+       "to": 804
+      },
+      {
+       "w": "mandi,",
+       "from": 804,
+       "to": 816
+      },
+      {
+       "w": "nyuci,",
+       "from": 824,
+       "to": 831
+      },
+      {
+       "w": "dan",
+       "from": 854,
+       "to": 855
+      },
+      {
+       "w": "cari",
+       "from": 854,
+       "to": 865
+      },
+      {
+       "w": "ikan",
+       "from": 865,
+       "to": 873
+      },
+      {
+       "w": "di",
+       "from": 873,
+       "to": 876
+      },
+      {
+       "w": "sana.",
+       "from": 876,
+       "to": 881
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Tapi ada satu aturan yang nggak pernah dilanggar.",
+     "wordsSec": [
+      [
+       "Tapi",
+       0.0,
+       0.24
+      ],
+      [
+       "ada",
+       0.24,
+       0.42
+      ],
+      [
+       "satu",
+       0.42,
+       0.66
+      ],
+      [
+       "aturan",
+       0.66,
+       0.98
+      ],
+      [
+       "yang",
+       0.98,
+       1.24
+      ],
+      [
+       "nggak",
+       1.24,
+       1.5
+      ],
+      [
+       "pernah",
+       1.5,
+       1.74
+      ],
+      [
+       "dilanggar.",
+       1.74,
+       2.18
+      ]
+     ],
+     "from": 896,
+     "to": 962,
+     "words": [
+      {
+       "w": "Tapi",
+       "from": 896,
+       "to": 904
+      },
+      {
+       "w": "ada",
+       "from": 904,
+       "to": 909
+      },
+      {
+       "w": "satu",
+       "from": 909,
+       "to": 916
+      },
+      {
+       "w": "aturan",
+       "from": 916,
+       "to": 926
+      },
+      {
+       "w": "yang",
+       "from": 926,
+       "to": 934
+      },
+      {
+       "w": "nggak",
+       "from": 934,
+       "to": 941
+      },
+      {
+       "w": "pernah",
+       "from": 941,
+       "to": 949
+      },
+      {
+       "w": "dilanggar.",
+       "from": 949,
+       "to": 962
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Kalau gunung mendung, nggak ada yang boleh turun ke sungai.",
+     "wordsSec": [
+      [
+       "Kalau",
+       0.0,
+       0.2
+      ],
+      [
+       "gunung",
+       0.2,
+       0.5
+      ],
+      [
+       "mendung,",
+       0.5,
+       0.88
+      ],
+      [
+       "nggak",
+       1.32,
+       1.52
+      ],
+      [
+       "ada",
+       1.52,
+       1.76
+      ],
+      [
+       "yang",
+       1.76,
+       1.9
+      ],
+      [
+       "boleh",
+       1.9,
+       2.08
+      ],
+      [
+       "turun",
+       2.08,
+       2.36
+      ],
+      [
+       "ke",
+       2.36,
+       2.44
+      ],
+      [
+       "sungai.",
+       2.44,
+       2.78
+      ]
+     ],
+     "from": 981,
+     "to": 1064,
+     "words": [
+      {
+       "w": "Kalau",
+       "from": 981,
+       "to": 987
+      },
+      {
+       "w": "gunung",
+       "from": 987,
+       "to": 996
+      },
+      {
+       "w": "mendung,",
+       "from": 996,
+       "to": 1007
+      },
+      {
+       "w": "nggak",
+       "from": 1021,
+       "to": 1027
+      },
+      {
+       "w": "ada",
+       "from": 1027,
+       "to": 1034
+      },
+      {
+       "w": "yang",
+       "from": 1034,
+       "to": 1038
+      },
+      {
+       "w": "boleh",
+       "from": 1038,
+       "to": 1043
+      },
+      {
+       "w": "turun",
+       "from": 1043,
+       "to": 1052
+      },
+      {
+       "w": "ke",
+       "from": 1052,
+       "to": 1054
+      },
+      {
+       "w": "sungai.",
+       "from": 1054,
+       "to": 1064
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Walau langit di kampung cerah. Walau matahari terik.",
+     "wordsSec": [
+      [
+       "Walaulangit",
+       0.46,
+       1.1
+      ],
+      [
+       "di",
+       1.1,
+       1.24
+      ],
+      [
+       "kampung",
+       1.24,
+       1.54
+      ],
+      [
+       "cerah,",
+       1.54,
+       1.86
+      ],
+      [
+       "walau",
+       2.28,
+       2.6
+      ],
+      [
+       "matahari",
+       2.6,
+       2.98
+      ],
+      [
+       "terik,",
+       2.98,
+       3.36
+      ]
+     ],
+     "from": 1064,
+     "to": 1165,
+     "words": [
+      {
+       "w": "Walau",
+       "from": 1064,
+       "to": 1077
+      },
+      {
+       "w": "langit",
+       "from": 1077,
+       "to": 1089
+      },
+      {
+       "w": "di",
+       "from": 1097,
+       "to": 1102
+      },
+      {
+       "w": "kampung",
+       "from": 1102,
+       "to": 1111
+      },
+      {
+       "w": "cerah.",
+       "from": 1111,
+       "to": 1120
+      },
+      {
+       "w": "Walau",
+       "from": 1133,
+       "to": 1142
+      },
+      {
+       "w": "matahari",
+       "from": 1142,
+       "to": 1154
+      },
+      {
+       "w": "terik.",
+       "from": 1154,
+       "to": 1165
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Yang nekat, diseret pulang. Tanpa tawar.",
+     "wordsSec": [
+      [
+       "yang",
+       0.0,
+       0.08
+      ],
+      [
+       "nekat,",
+       0.08,
+       0.42
+      ],
+      [
+       "diseret",
+       0.72,
+       0.98
+      ],
+      [
+       "pulang,",
+       0.98,
+       1.32
+      ],
+      [
+       "tanpa",
+       1.86,
+       2.18
+      ],
+      [
+       "tawar",
+       2.18,
+       2.56
+      ]
+     ],
+     "from": 1173,
+     "to": 1250,
+     "words": [
+      {
+       "w": "Yang",
+       "from": 1173,
+       "to": 1175
+      },
+      {
+       "w": "nekat,",
+       "from": 1175,
+       "to": 1186
+      },
+      {
+       "w": "diseret",
+       "from": 1195,
+       "to": 1202
+      },
+      {
+       "w": "pulang.",
+       "from": 1202,
+       "to": 1213
+      },
+      {
+       "w": "Tanpa",
+       "from": 1229,
+       "to": 1238
+      },
+      {
+       "w": "tawar.",
+       "from": 1238,
+       "to": 1250
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Yang jaga aturan itu Mbah Darmi.",
+     "wordsSec": [
+      [
+       "yang",
+       0.0,
+       0.46
+      ],
+      [
+       "jaga",
+       0.46,
+       0.72
+      ],
+      [
+       "aturan",
+       0.72,
+       1.04
+      ],
+      [
+       "itu",
+       1.04,
+       1.26
+      ],
+      [
+       "badarmi.",
+       1.26,
+       1.8
+      ]
+     ],
+     "from": 1250,
+     "to": 1319,
+     "words": [
+      {
+       "w": "Yang",
+       "from": 1250,
+       "to": 1264
+      },
+      {
+       "w": "jaga",
+       "from": 1264,
+       "to": 1271
+      },
+      {
+       "w": "aturan",
+       "from": 1271,
+       "to": 1281
+      },
+      {
+       "w": "itu",
+       "from": 1281,
+       "to": 1288
+      },
+      {
+       "w": "Mbah",
+       "from": 1288,
+       "to": 1303
+      },
+      {
+       "w": "Darmi.",
+       "from": 1303,
+       "to": 1319
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Umurnya tujuh puluh dua. Rumahnya paling tinggi, di atas bukit.",
+     "wordsSec": [
+      [
+       "Umurnya",
+       0.0,
+       0.46
+      ],
+      [
+       "72,",
+       0.46,
+       0.9
+      ],
+      [
+       "rumahnya",
+       1.66,
+       2.14
+      ],
+      [
+       "paling",
+       2.14,
+       2.34
+      ],
+      [
+       "tinggi,",
+       2.34,
+       2.72
+      ],
+      [
+       "di",
+       3.34,
+       3.44
+      ],
+      [
+       "atas",
+       3.44,
+       3.68
+      ],
+      [
+       "bukit.",
+       3.68,
+       3.96
+      ]
+     ],
+     "from": 1321,
+     "to": 1439,
+     "words": [
+      {
+       "w": "Umurnya",
+       "from": 1321,
+       "to": 1334
+      },
+      {
+       "w": "tujuh",
+       "from": 1334,
+       "to": 1339
+      },
+      {
+       "w": "puluh",
+       "from": 1339,
+       "to": 1343
+      },
+      {
+       "w": "dua.",
+       "from": 1343,
+       "to": 1348
+      },
+      {
+       "w": "Rumahnya",
+       "from": 1370,
+       "to": 1385
+      },
+      {
+       "w": "paling",
+       "from": 1385,
+       "to": 1391
+      },
+      {
+       "w": "tinggi,",
+       "from": 1391,
+       "to": 1402
+      },
+      {
+       "w": "di",
+       "from": 1421,
+       "to": 1424
+      },
+      {
+       "w": "atas",
+       "from": 1424,
+       "to": 1431
+      },
+      {
+       "w": "bukit.",
+       "from": 1431,
+       "to": 1439
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Di terasnya ada kentongan bambu yang sudah hitam dimakan umur.",
+     "wordsSec": [
+      [
+       "Di",
+       0.0,
+       0.36
+      ],
+      [
+       "terasnya",
+       0.36,
+       0.86
+      ],
+      [
+       "ada",
+       0.86,
+       1.06
+      ],
+      [
+       "kentangan",
+       1.06,
+       1.5
+      ],
+      [
+       "bambu",
+       1.5,
+       2.04
+      ],
+      [
+       "yang",
+       2.04,
+       2.24
+      ],
+      [
+       "sudah",
+       2.24,
+       2.42
+      ],
+      [
+       "hitam",
+       2.42,
+       2.84
+      ],
+      [
+       "dimakan",
+       2.84,
+       3.18
+      ],
+      [
+       "umur.",
+       3.18,
+       3.58
+      ]
+     ],
+     "from": 1452,
+     "to": 1559,
+     "words": [
+      {
+       "w": "Di",
+       "from": 1452,
+       "to": 1463
+      },
+      {
+       "w": "terasnya",
+       "from": 1463,
+       "to": 1478
+      },
+      {
+       "w": "ada",
+       "from": 1478,
+       "to": 1484
+      },
+      {
+       "w": "kentongan",
+       "from": 1484,
+       "to": 1498
+      },
+      {
+       "w": "bambu",
+       "from": 1497,
+       "to": 1513
+      },
+      {
+       "w": "yang",
+       "from": 1513,
+       "to": 1519
+      },
+      {
+       "w": "sudah",
+       "from": 1519,
+       "to": 1525
+      },
+      {
+       "w": "hitam",
+       "from": 1525,
+       "to": 1537
+      },
+      {
+       "w": "dimakan",
+       "from": 1537,
+       "to": 1547
+      },
+      {
+       "w": "umur.",
+       "from": 1547,
+       "to": 1559
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "b2_dika",
+   "from": 1574,
+   "to": 2191,
+   "lines": [
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Lalu datang Dika.",
+     "wordsSec": [
+      [
+       "Lalu",
+       0.0,
+       0.34
+      ],
+      [
+       "datang",
+       0.34,
+       0.66
+      ],
+      [
+       "dikak,",
+       0.66,
+       1.06
+      ]
+     ],
+     "from": 1574,
+     "to": 1614,
+     "words": [
+      {
+       "w": "Lalu",
+       "from": 1574,
+       "to": 1585
+      },
+      {
+       "w": "datang",
+       "from": 1585,
+       "to": 1594
+      },
+      {
+       "w": "Dika.",
+       "from": 1594,
+       "to": 1614
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Anak kota, dua puluh tiga tahun, pengikutnya delapan puluh ribu.",
+     "wordsSec": [
+      [
+       "anak",
+       0.0,
+       0.28
+      ],
+      [
+       "kota",
+       0.28,
+       0.76
+      ],
+      [
+       "23",
+       0.76,
+       1.6
+      ],
+      [
+       "tahun,",
+       1.6,
+       2.2
+      ],
+      [
+       "pengikutnya",
+       2.64,
+       3.26
+      ],
+      [
+       "80",
+       3.26,
+       3.7
+      ],
+      [
+       "ribu.",
+       3.7,
+       4.32
+      ]
+     ],
+     "from": 1625,
+     "to": 1754,
+     "words": [
+      {
+       "w": "Anak",
+       "from": 1625,
+       "to": 1633
+      },
+      {
+       "w": "kota,",
+       "from": 1633,
+       "to": 1648
+      },
+      {
+       "w": "dua",
+       "from": 1648,
+       "to": 1656
+      },
+      {
+       "w": "puluh",
+       "from": 1656,
+       "to": 1664
+      },
+      {
+       "w": "tiga",
+       "from": 1664,
+       "to": 1673
+      },
+      {
+       "w": "tahun,",
+       "from": 1673,
+       "to": 1691
+      },
+      {
+       "w": "pengikutnya",
+       "from": 1704,
+       "to": 1723
+      },
+      {
+       "w": "delapan",
+       "from": 1723,
+       "to": 1729
+      },
+      {
+       "w": "puluh",
+       "from": 1729,
+       "to": 1736
+      },
+      {
+       "w": "ribu.",
+       "from": 1736,
+       "to": 1754
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Dia nginep di rumah Laras, cucu Mbah Darmi, buat bikin konten desa.",
+     "wordsSec": [
+      [
+       "Dia",
+       0.0,
+       0.22
+      ],
+      [
+       "nginep",
+       0.22,
+       0.58
+      ],
+      [
+       "di",
+       0.58,
+       0.7
+      ],
+      [
+       "rumah",
+       0.7,
+       0.88
+      ],
+      [
+       "laras",
+       0.88,
+       1.4
+      ],
+      [
+       "cucumbah",
+       1.4,
+       1.98
+      ],
+      [
+       "darmi,",
+       1.98,
+       2.4
+      ],
+      [
+       "buat",
+       2.88,
+       3.22
+      ],
+      [
+       "bikin",
+       3.22,
+       3.52
+      ],
+      [
+       "konten",
+       3.52,
+       3.84
+      ],
+      [
+       "desa.",
+       3.84,
+       4.22
+      ]
+     ],
+     "from": 1768,
+     "to": 1895,
+     "words": [
+      {
+       "w": "Dia",
+       "from": 1768,
+       "to": 1775
+      },
+      {
+       "w": "nginep",
+       "from": 1775,
+       "to": 1786
+      },
+      {
+       "w": "di",
+       "from": 1786,
+       "to": 1789
+      },
+      {
+       "w": "rumah",
+       "from": 1789,
+       "to": 1795
+      },
+      {
+       "w": "Laras,",
+       "from": 1795,
+       "to": 1810
+      },
+      {
+       "w": "cucu",
+       "from": 1810,
+       "to": 1820
+      },
+      {
+       "w": "Mbah",
+       "from": 1820,
+       "to": 1830
+      },
+      {
+       "w": "Darmi,",
+       "from": 1828,
+       "to": 1840
+      },
+      {
+       "w": "buat",
+       "from": 1855,
+       "to": 1865
+      },
+      {
+       "w": "bikin",
+       "from": 1865,
+       "to": 1874
+      },
+      {
+       "w": "konten",
+       "from": 1874,
+       "to": 1883
+      },
+      {
+       "w": "desa.",
+       "from": 1883,
+       "to": 1895
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Hari pertama, dia dengar soal aturan itu.",
+     "wordsSec": [
+      [
+       "Hari",
+       0.0,
+       0.22
+      ],
+      [
+       "pertama,",
+       0.22,
+       0.6
+      ],
+      [
+       "dia",
+       1.18,
+       1.42
+      ],
+      [
+       "dengar",
+       1.42,
+       1.76
+      ],
+      [
+       "soal",
+       1.76,
+       2.04
+      ],
+      [
+       "aturan",
+       2.04,
+       2.28
+      ],
+      [
+       "itu,",
+       2.28,
+       2.58
+      ]
+     ],
+     "from": 1910,
+     "to": 1987,
+     "words": [
+      {
+       "w": "Hari",
+       "from": 1910,
+       "to": 1916
+      },
+      {
+       "w": "pertama,",
+       "from": 1916,
+       "to": 1928
+      },
+      {
+       "w": "dia",
+       "from": 1945,
+       "to": 1952
+      },
+      {
+       "w": "dengar",
+       "from": 1952,
+       "to": 1963
+      },
+      {
+       "w": "soal",
+       "from": 1963,
+       "to": 1971
+      },
+      {
+       "w": "aturan",
+       "from": 1971,
+       "to": 1978
+      },
+      {
+       "w": "itu.",
+       "from": 1978,
+       "to": 1987
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Dan dia ketawa.",
+     "wordsSec": [
+      [
+       "dan",
+       0.0,
+       0.24
+      ],
+      [
+       "dia",
+       0.24,
+       0.36
+      ],
+      [
+       "ketawa.",
+       0.36,
+       0.72
+      ]
+     ],
+     "from": 2002,
+     "to": 2023,
+     "words": [
+      {
+       "w": "Dan",
+       "from": 2002,
+       "to": 2009
+      },
+      {
+       "w": "dia",
+       "from": 2009,
+       "to": 2012
+      },
+      {
+       "w": "ketawa.",
+       "from": 2012,
+       "to": 2023
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Cerah gini kok takut air?",
+     "wordsSec": [
+      [
+       "Cerah",
+       0.0,
+       0.36
+      ],
+      [
+       "gini",
+       0.36,
+       0.6
+      ],
+      [
+       "kok",
+       0.6,
+       0.7
+      ],
+      [
+       "takut",
+       0.7,
+       1.06
+      ],
+      [
+       "air,",
+       1.06,
+       1.24
+      ]
+     ],
+     "from": 2050,
+     "to": 2087,
+     "words": [
+      {
+       "w": "Cerah",
+       "from": 2050,
+       "to": 2061
+      },
+      {
+       "w": "gini",
+       "from": 2061,
+       "to": 2068
+      },
+      {
+       "w": "kok",
+       "from": 2068,
+       "to": 2071
+      },
+      {
+       "w": "takut",
+       "from": 2071,
+       "to": 2082
+      },
+      {
+       "w": "air?",
+       "from": 2082,
+       "to": 2087
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Laras cuma diam. Dulu dia juga mikir begitu.",
+     "wordsSec": [
+      [
+       "laras",
+       0.0,
+       0.44
+      ],
+      [
+       "cuma",
+       0.44,
+       0.66
+      ],
+      [
+       "diam.",
+       0.66,
+       0.96
+      ],
+      [
+       "Dulu",
+       1.58,
+       1.84
+      ],
+      [
+       "dia",
+       1.84,
+       2.06
+      ],
+      [
+       "juga",
+       2.06,
+       2.26
+      ],
+      [
+       "mikir",
+       2.26,
+       2.58
+      ],
+      [
+       "begitu.",
+       2.58,
+       2.9
+      ]
+     ],
+     "from": 2104,
+     "to": 2191,
+     "words": [
+      {
+       "w": "Laras",
+       "from": 2104,
+       "to": 2117
+      },
+      {
+       "w": "cuma",
+       "from": 2117,
+       "to": 2124
+      },
+      {
+       "w": "diam.",
+       "from": 2124,
+       "to": 2133
+      },
+      {
+       "w": "Dulu",
+       "from": 2152,
+       "to": 2159
+      },
+      {
+       "w": "dia",
+       "from": 2159,
+       "to": 2166
+      },
+      {
+       "w": "juga",
+       "from": 2166,
+       "to": 2172
+      },
+      {
+       "w": "mikir",
+       "from": 2172,
+       "to": 2182
+      },
+      {
+       "w": "begitu.",
+       "from": 2182,
+       "to": 2191
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "b3_ritual",
+   "from": 2208,
+   "to": 3575,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Sore itu, puncak gunung ketutup awan gelap.",
+     "wordsSec": [
+      [
+       "Sore",
+       0.0,
+       0.44
+      ],
+      [
+       "itu",
+       0.44,
+       0.74
+      ],
+      [
+       "puncak",
+       0.74,
+       1.22
+      ],
+      [
+       "gunung",
+       1.22,
+       1.56
+      ],
+      [
+       "ketutuk",
+       1.56,
+       2.1
+      ],
+      [
+       "awan",
+       2.1,
+       2.48
+      ],
+      [
+       "gelap,",
+       2.48,
+       2.8
+      ]
+     ],
+     "from": 2208,
+     "to": 2292,
+     "words": [
+      {
+       "w": "Sore",
+       "from": 2208,
+       "to": 2221
+      },
+      {
+       "w": "itu,",
+       "from": 2221,
+       "to": 2230
+      },
+      {
+       "w": "puncak",
+       "from": 2230,
+       "to": 2245
+      },
+      {
+       "w": "gunung",
+       "from": 2245,
+       "to": 2255
+      },
+      {
+       "w": "ketutup",
+       "from": 2255,
+       "to": 2269
+      },
+      {
+       "w": "awan",
+       "from": 2271,
+       "to": 2282
+      },
+      {
+       "w": "gelap.",
+       "from": 2282,
+       "to": 2292
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Di kampung? Langit biru. Nggak ada setetes hujan.",
+     "wordsSec": [
+      [
+       "di",
+       0.0,
+       0.18
+      ],
+      [
+       "kampung",
+       0.18,
+       0.5
+      ],
+      [
+       "langit",
+       0.5,
+       1.5
+      ],
+      [
+       "biru.",
+       1.5,
+       1.9
+      ],
+      [
+       "Nggak",
+       2.14,
+       2.46
+      ],
+      [
+       "ada",
+       2.46,
+       2.76
+      ],
+      [
+       "setetes",
+       2.76,
+       3.24
+      ],
+      [
+       "ujan,",
+       3.24,
+       3.52
+      ]
+     ],
+     "from": 2297,
+     "to": 2407,
+     "words": [
+      {
+       "w": "Di",
+       "from": 2297,
+       "to": 2302
+      },
+      {
+       "w": "kampung?",
+       "from": 2302,
+       "to": 2312
+      },
+      {
+       "w": "Langit",
+       "from": 2312,
+       "to": 2342
+      },
+      {
+       "w": "biru.",
+       "from": 2342,
+       "to": 2354
+      },
+      {
+       "w": "Nggak",
+       "from": 2361,
+       "to": 2371
+      },
+      {
+       "w": "ada",
+       "from": 2371,
+       "to": 2380
+      },
+      {
+       "w": "setetes",
+       "from": 2380,
+       "to": 2394
+      },
+      {
+       "w": "hujan.",
+       "from": 2394,
+       "to": 2407
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Mbah Darmi turun bawa sebatang bambu.",
+     "wordsSec": [
+      [
+       "badarmi",
+       0.37,
+       0.93
+      ],
+      [
+       "turun",
+       0.93,
+       1.29
+      ],
+      [
+       "bawah",
+       1.29,
+       1.67
+      ],
+      [
+       "sebatang",
+       1.67,
+       2.13
+      ],
+      [
+       "bambu.",
+       2.13,
+       2.51
+      ]
+     ],
+     "from": 2407,
+     "to": 2482,
+     "words": [
+      {
+       "w": "Mbah",
+       "from": 2407,
+       "to": 2420
+      },
+      {
+       "w": "Darmi",
+       "from": 2420,
+       "to": 2433
+      },
+      {
+       "w": "turun",
+       "from": 2435,
+       "to": 2446
+      },
+      {
+       "w": "bawa",
+       "from": 2446,
+       "to": 2458
+      },
+      {
+       "w": "sebatang",
+       "from": 2457,
+       "to": 2471
+      },
+      {
+       "w": "bambu.",
+       "from": 2471,
+       "to": 2482
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Dia tancap di tepi sungai, dalam-dalam.",
+     "wordsSec": [
+      [
+       "Dia",
+       0.0,
+       0.28
+      ],
+      [
+       "tancar",
+       0.28,
+       0.72
+      ],
+      [
+       "di",
+       0.72,
+       0.98
+      ],
+      [
+       "tepi",
+       0.98,
+       1.16
+      ],
+      [
+       "sungai,",
+       1.16,
+       1.56
+      ],
+      [
+       "dalam",
+       2.02,
+       2.32
+      ],
+      [
+       "-dalam.",
+       2.32,
+       2.74
+      ]
+     ],
+     "from": 2494,
+     "to": 2576,
+     "words": [
+      {
+       "w": "Dia",
+       "from": 2494,
+       "to": 2502
+      },
+      {
+       "w": "tancap",
+       "from": 2502,
+       "to": 2512
+      },
+      {
+       "w": "di",
+       "from": 2515,
+       "to": 2523
+      },
+      {
+       "w": "tepi",
+       "from": 2523,
+       "to": 2528
+      },
+      {
+       "w": "sungai,",
+       "from": 2528,
+       "to": 2540
+      },
+      {
+       "w": "dalam-dalam.",
+       "from": 2554,
+       "to": 2576
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Bambunya bergaris arang. Tiap garis, satu jengkal.",
+     "wordsSec": [
+      [
+       "Bambunya",
+       0.0,
+       0.52
+      ],
+      [
+       "bergaris",
+       0.52,
+       0.94
+      ],
+      [
+       "arang.",
+       0.94,
+       1.26
+      ],
+      [
+       "Tiap",
+       1.86,
+       2.1
+      ],
+      [
+       "garis,",
+       2.1,
+       2.54
+      ],
+      [
+       "satu",
+       2.88,
+       3.22
+      ],
+      [
+       "jengkal.",
+       3.22,
+       3.66
+      ]
+     ],
+     "from": 2590,
+     "to": 2699,
+     "words": [
+      {
+       "w": "Bambunya",
+       "from": 2590,
+       "to": 2605
+      },
+      {
+       "w": "bergaris",
+       "from": 2605,
+       "to": 2618
+      },
+      {
+       "w": "arang.",
+       "from": 2618,
+       "to": 2627
+      },
+      {
+       "w": "Tiap",
+       "from": 2645,
+       "to": 2653
+      },
+      {
+       "w": "garis,",
+       "from": 2653,
+       "to": 2666
+      },
+      {
+       "w": "satu",
+       "from": 2676,
+       "to": 2686
+      },
+      {
+       "w": "jengkal.",
+       "from": 2686,
+       "to": 2699
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Garis paling atas, pas di permukaan air.",
+     "wordsSec": [
+      [
+       "Garis",
+       0.0,
+       0.34
+      ],
+      [
+       "paling",
+       0.34,
+       0.52
+      ],
+      [
+       "atas,",
+       0.52,
+       0.98
+      ],
+      [
+       "pas",
+       1.42,
+       1.74
+      ],
+      [
+       "di",
+       1.74,
+       1.92
+      ],
+      [
+       "permukaan",
+       1.92,
+       2.42
+      ],
+      [
+       "air.",
+       2.42,
+       2.6
+      ]
+     ],
+     "from": 2714,
+     "to": 2792,
+     "words": [
+      {
+       "w": "Garis",
+       "from": 2714,
+       "to": 2724
+      },
+      {
+       "w": "paling",
+       "from": 2724,
+       "to": 2729
+      },
+      {
+       "w": "atas,",
+       "from": 2729,
+       "to": 2743
+      },
+      {
+       "w": "pas",
+       "from": 2756,
+       "to": 2766
+      },
+      {
+       "w": "di",
+       "from": 2766,
+       "to": 2771
+      },
+      {
+       "w": "permukaan",
+       "from": 2771,
+       "to": 2786
+      },
+      {
+       "w": "air.",
+       "from": 2786,
+       "to": 2792
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Lalu dia duduk. Nunggu. Nggak ngomong apa-apa.",
+     "wordsSec": [
+      [
+       "Lalu",
+       0.0,
+       0.3
+      ],
+      [
+       "dia",
+       0.3,
+       0.48
+      ],
+      [
+       "duduk,",
+       0.48,
+       0.86
+      ],
+      [
+       "nunggu.",
+       1.38,
+       1.8
+      ],
+      [
+       "Nggak",
+       2.34,
+       2.54
+      ],
+      [
+       "ngomong",
+       2.54,
+       2.86
+      ],
+      [
+       "apa",
+       2.86,
+       3.02
+      ],
+      [
+       "-apa,",
+       3.02,
+       3.24
+      ]
+     ],
+     "from": 2807,
+     "to": 2904,
+     "words": [
+      {
+       "w": "Lalu",
+       "from": 2807,
+       "to": 2816
+      },
+      {
+       "w": "dia",
+       "from": 2816,
+       "to": 2821
+      },
+      {
+       "w": "duduk.",
+       "from": 2821,
+       "to": 2833
+      },
+      {
+       "w": "Nunggu.",
+       "from": 2848,
+       "to": 2861
+      },
+      {
+       "w": "Nggak",
+       "from": 2877,
+       "to": 2883
+      },
+      {
+       "w": "ngomong",
+       "from": 2883,
+       "to": 2893
+      },
+      {
+       "w": "apa-apa.",
+       "from": 2893,
+       "to": 2904
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Dika bikin siaran langsung. Judulnya: Nenek Penunggu Bambu.",
+     "wordsSec": [
+      [
+       "dika",
+       0.0,
+       0.24
+      ],
+      [
+       "bikin",
+       0.24,
+       0.54
+      ],
+      [
+       "siaran",
+       0.54,
+       0.82
+      ],
+      [
+       "langsung.",
+       0.82,
+       1.26
+      ],
+      [
+       "Judulnya,",
+       1.26,
+       2.28
+      ],
+      [
+       "nenek",
+       2.68,
+       3.16
+      ],
+      [
+       "penunggu",
+       3.16,
+       3.52
+      ],
+      [
+       "bambu.",
+       3.52,
+       3.92
+      ]
+     ],
+     "from": 2915,
+     "to": 3033,
+     "words": [
+      {
+       "w": "Dika",
+       "from": 2915,
+       "to": 2923
+      },
+      {
+       "w": "bikin",
+       "from": 2923,
+       "to": 2932
+      },
+      {
+       "w": "siaran",
+       "from": 2932,
+       "to": 2940
+      },
+      {
+       "w": "langsung.",
+       "from": 2940,
+       "to": 2953
+      },
+      {
+       "w": "Judulnya:",
+       "from": 2953,
+       "to": 2984
+      },
+      {
+       "w": "Nenek",
+       "from": 2996,
+       "to": 3010
+      },
+      {
+       "w": "Penunggu",
+       "from": 3010,
+       "to": 3021
+      },
+      {
+       "w": "Bambu.",
+       "from": 3021,
+       "to": 3033
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Setengah jam, airnya diam.",
+     "wordsSec": [
+      [
+       "Setengah",
+       0.0,
+       0.5
+      ],
+      [
+       "jam,",
+       0.5,
+       0.74
+      ],
+      [
+       "airnya",
+       1.1,
+       1.4
+      ],
+      [
+       "diam.",
+       1.4,
+       1.68
+      ]
+     ],
+     "from": 3049,
+     "to": 3100,
+     "words": [
+      {
+       "w": "Setengah",
+       "from": 3049,
+       "to": 3064
+      },
+      {
+       "w": "jam,",
+       "from": 3064,
+       "to": 3071
+      },
+      {
+       "w": "airnya",
+       "from": 3082,
+       "to": 3091
+      },
+      {
+       "w": "diam.",
+       "from": 3091,
+       "to": 3100
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Satu jam, air turun satu jengkal.",
+     "wordsSec": [
+      [
+       "Satu",
+       0.0,
+       0.32
+      ],
+      [
+       "jam,",
+       0.32,
+       0.58
+      ],
+      [
+       "air",
+       0.9,
+       1.14
+      ],
+      [
+       "turun",
+       1.14,
+       1.5
+      ],
+      [
+       "satu",
+       1.5,
+       1.72
+      ],
+      [
+       "jengkal.",
+       1.72,
+       2.12
+      ]
+     ],
+     "from": 3119,
+     "to": 3183,
+     "words": [
+      {
+       "w": "Satu",
+       "from": 3119,
+       "to": 3129
+      },
+      {
+       "w": "jam,",
+       "from": 3129,
+       "to": 3137
+      },
+      {
+       "w": "air",
+       "from": 3146,
+       "to": 3154
+      },
+      {
+       "w": "turun",
+       "from": 3154,
+       "to": 3164
+      },
+      {
+       "w": "satu",
+       "from": 3164,
+       "to": 3171
+      },
+      {
+       "w": "jengkal.",
+       "from": 3171,
+       "to": 3183
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Mbah Darmi berdiri, lalu jalan pulang ke bukit.",
+     "wordsSec": [
+      [
+       "Badarmi",
+       0.46,
+       1.12
+      ],
+      [
+       "berdiri,",
+       1.12,
+       1.54
+      ],
+      [
+       "lalu",
+       1.92,
+       2.08
+      ],
+      [
+       "jalan",
+       2.08,
+       2.32
+      ],
+      [
+       "pulang",
+       2.32,
+       2.66
+      ],
+      [
+       "ke",
+       2.66,
+       2.8
+      ],
+      [
+       "bukit.",
+       2.8,
+       3.1
+      ]
+     ],
+     "from": 3183,
+     "to": 3276,
+     "words": [
+      {
+       "w": "Mbah",
+       "from": 3183,
+       "to": 3198
+      },
+      {
+       "w": "Darmi",
+       "from": 3198,
+       "to": 3214
+      },
+      {
+       "w": "berdiri,",
+       "from": 3217,
+       "to": 3229
+      },
+      {
+       "w": "lalu",
+       "from": 3241,
+       "to": 3245
+      },
+      {
+       "w": "jalan",
+       "from": 3245,
+       "to": 3253
+      },
+      {
+       "w": "pulang",
+       "from": 3253,
+       "to": 3263
+      },
+      {
+       "w": "ke",
+       "from": 3263,
+       "to": 3267
+      },
+      {
+       "w": "bukit.",
+       "from": 3267,
+       "to": 3276
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Tuh kan, airnya malah turun. Aman.",
+     "wordsSec": [
+      [
+       "Tuhkan,",
+       0.44,
+       0.82
+      ],
+      [
+       "airnya",
+       1.1,
+       1.46
+      ],
+      [
+       "malah",
+       1.46,
+       1.74
+      ],
+      [
+       "turun.",
+       1.74,
+       2.12
+      ],
+      [
+       "Aman,",
+       2.46,
+       2.66
+      ]
+     ],
+     "from": 3276,
+     "to": 3356,
+     "words": [
+      {
+       "w": "Tuh",
+       "from": 3276,
+       "to": 3291
+      },
+      {
+       "w": "kan,",
+       "from": 3291,
+       "to": 3305
+      },
+      {
+       "w": "airnya",
+       "from": 3309,
+       "to": 3320
+      },
+      {
+       "w": "malah",
+       "from": 3320,
+       "to": 3328
+      },
+      {
+       "w": "turun.",
+       "from": 3328,
+       "to": 3340
+      },
+      {
+       "w": "Aman.",
+       "from": 3350,
+       "to": 3356
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Malamnya, sungai naik sedikit. Keruh. Lalu tenang lagi.",
+     "wordsSec": [
+      [
+       "malamnya",
+       0.0,
+       0.52
+      ],
+      [
+       "sungai",
+       0.52,
+       0.94
+      ],
+      [
+       "naik",
+       0.94,
+       1.2
+      ],
+      [
+       "sedikit.",
+       1.2,
+       1.62
+      ],
+      [
+       "Keruh,",
+       2.04,
+       2.38
+      ],
+      [
+       "lalu",
+       2.86,
+       3.22
+      ],
+      [
+       "tenang",
+       3.22,
+       3.48
+      ],
+      [
+       "lagi.",
+       3.48,
+       3.76
+      ]
+     ],
+     "from": 3368,
+     "to": 3481,
+     "words": [
+      {
+       "w": "Malamnya,",
+       "from": 3368,
+       "to": 3383
+      },
+      {
+       "w": "sungai",
+       "from": 3383,
+       "to": 3396
+      },
+      {
+       "w": "naik",
+       "from": 3396,
+       "to": 3404
+      },
+      {
+       "w": "sedikit.",
+       "from": 3404,
+       "to": 3416
+      },
+      {
+       "w": "Keruh.",
+       "from": 3429,
+       "to": 3439
+      },
+      {
+       "w": "Lalu",
+       "from": 3454,
+       "to": 3464
+      },
+      {
+       "w": "tenang",
+       "from": 3464,
+       "to": 3472
+      },
+      {
+       "w": "lagi.",
+       "from": 3472,
+       "to": 3481
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Buat Dika, itu bukti: Mbah Darmi lebay.",
+     "wordsSec": [
+      [
+       "Buat",
+       0.0,
+       0.22
+      ],
+      [
+       "dika,",
+       0.22,
+       0.52
+      ],
+      [
+       "itu",
+       0.74,
+       0.92
+      ],
+      [
+       "bukti.",
+       0.92,
+       1.36
+      ],
+      [
+       "Badarmi",
+       1.76,
+       2.22
+      ],
+      [
+       "lebay.",
+       2.22,
+       2.62
+      ]
+     ],
+     "from": 3497,
+     "to": 3575,
+     "words": [
+      {
+       "w": "Buat",
+       "from": 3497,
+       "to": 3503
+      },
+      {
+       "w": "Dika,",
+       "from": 3503,
+       "to": 3512
+      },
+      {
+       "w": "itu",
+       "from": 3519,
+       "to": 3524
+      },
+      {
+       "w": "bukti:",
+       "from": 3524,
+       "to": 3538
+      },
+      {
+       "w": "Mbah",
+       "from": 3538,
+       "to": 3550
+      },
+      {
+       "w": "Darmi",
+       "from": 3550,
+       "to": 3563
+      },
+      {
+       "w": "lebay.",
+       "from": 3563,
+       "to": 3575
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "b4_pelanggaran",
+   "from": 3592,
+   "to": 4665,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Dua hari kemudian, gunung mendung lagi. Lebih gelap.",
+     "wordsSec": [
+      [
+       "Dua",
+       0.0,
+       0.18
+      ],
+      [
+       "hari",
+       0.18,
+       0.4
+      ],
+      [
+       "kemudian,",
+       0.4,
+       0.88
+      ],
+      [
+       "gunung",
+       1.26,
+       1.48
+      ],
+      [
+       "mendung",
+       1.48,
+       1.78
+      ],
+      [
+       "lagi.",
+       1.78,
+       2.08
+      ],
+      [
+       "Lebih",
+       2.62,
+       2.86
+      ],
+      [
+       "gelap,",
+       2.86,
+       3.12
+      ]
+     ],
+     "from": 3592,
+     "to": 3685,
+     "words": [
+      {
+       "w": "Dua",
+       "from": 3592,
+       "to": 3597
+      },
+      {
+       "w": "hari",
+       "from": 3597,
+       "to": 3604
+      },
+      {
+       "w": "kemudian,",
+       "from": 3604,
+       "to": 3618
+      },
+      {
+       "w": "gunung",
+       "from": 3629,
+       "to": 3636
+      },
+      {
+       "w": "mendung",
+       "from": 3636,
+       "to": 3645
+      },
+      {
+       "w": "lagi.",
+       "from": 3645,
+       "to": 3654
+      },
+      {
+       "w": "Lebih",
+       "from": 3670,
+       "to": 3677
+      },
+      {
+       "w": "gelap.",
+       "from": 3677,
+       "to": 3685
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Bambu ditancap lagi. Warga naik ke bukit lebih awal.",
+     "wordsSec": [
+      [
+       "bambu",
+       0.0,
+       0.42
+      ],
+      [
+       "ditancaplagi.",
+       0.42,
+       1.06
+      ],
+      [
+       "Warga",
+       1.62,
+       2.04
+      ],
+      [
+       "naik",
+       2.04,
+       2.26
+      ],
+      [
+       "ke",
+       2.26,
+       2.4
+      ],
+      [
+       "bukit",
+       2.4,
+       2.64
+      ],
+      [
+       "lebih",
+       2.64,
+       2.86
+      ],
+      [
+       "awal.",
+       2.86,
+       3.2
+      ]
+     ],
+     "from": 3699,
+     "to": 3795,
+     "words": [
+      {
+       "w": "Bambu",
+       "from": 3699,
+       "to": 3712
+      },
+      {
+       "w": "ditancap",
+       "from": 3712,
+       "to": 3728
+      },
+      {
+       "w": "lagi.",
+       "from": 3728,
+       "to": 3744
+      },
+      {
+       "w": "Warga",
+       "from": 3748,
+       "to": 3760
+      },
+      {
+       "w": "naik",
+       "from": 3760,
+       "to": 3767
+      },
+      {
+       "w": "ke",
+       "from": 3767,
+       "to": 3771
+      },
+      {
+       "w": "bukit",
+       "from": 3771,
+       "to": 3778
+      },
+      {
+       "w": "lebih",
+       "from": 3778,
+       "to": 3785
+      },
+      {
+       "w": "awal.",
+       "from": 3785,
+       "to": 3795
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Air turun satu jengkal. Dua jengkal. Tiga.",
+     "wordsSec": [
+      [
+       "Air",
+       0.0,
+       0.26
+      ],
+      [
+       "turun",
+       0.26,
+       0.62
+      ],
+      [
+       "satu",
+       0.62,
+       0.86
+      ],
+      [
+       "jengkal.",
+       0.86,
+       1.28
+      ],
+      [
+       "Dua",
+       1.78,
+       2.06
+      ],
+      [
+       "jengkal.",
+       2.06,
+       2.52
+      ],
+      [
+       "Tiga,",
+       2.9,
+       3.2
+      ]
+     ],
+     "from": 3806,
+     "to": 3902,
+     "words": [
+      {
+       "w": "Air",
+       "from": 3806,
+       "to": 3814
+      },
+      {
+       "w": "turun",
+       "from": 3814,
+       "to": 3825
+      },
+      {
+       "w": "satu",
+       "from": 3825,
+       "to": 3832
+      },
+      {
+       "w": "jengkal.",
+       "from": 3832,
+       "to": 3845
+      },
+      {
+       "w": "Dua",
+       "from": 3860,
+       "to": 3868
+      },
+      {
+       "w": "jengkal.",
+       "from": 3868,
+       "to": 3882
+      },
+      {
+       "w": "Tiga.",
+       "from": 3893,
+       "to": 3902
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Batu-batu dasar sungai kelihatan, kering.",
+     "wordsSec": [
+      [
+       "batu",
+       0.0,
+       0.28
+      ],
+      [
+       "-batu",
+       0.28,
+       0.48
+      ],
+      [
+       "dasar",
+       0.48,
+       0.78
+      ],
+      [
+       "sungai",
+       0.78,
+       1.08
+      ],
+      [
+       "keliatan.",
+       1.08,
+       1.5
+      ],
+      [
+       "Kering,",
+       1.92,
+       2.24
+      ]
+     ],
+     "from": 3912,
+     "to": 3979,
+     "words": [
+      {
+       "w": "Batu-batu",
+       "from": 3912,
+       "to": 3926
+      },
+      {
+       "w": "dasar",
+       "from": 3926,
+       "to": 3935
+      },
+      {
+       "w": "sungai",
+       "from": 3935,
+       "to": 3944
+      },
+      {
+       "w": "kelihatan,",
+       "from": 3944,
+       "to": 3962
+      },
+      {
+       "w": "kering.",
+       "from": 3970,
+       "to": 3979
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Kentongan langsung dipukul. Cepat. Berkali-kali.",
+     "wordsSec": [
+      [
+       "kentongan",
+       0.0,
+       0.42
+      ],
+      [
+       "langsung",
+       0.42,
+       0.7
+      ],
+      [
+       "dipukul.",
+       0.7,
+       1.16
+      ],
+      [
+       "Cepat,",
+       1.6,
+       1.98
+      ],
+      [
+       "berkali",
+       2.5,
+       2.84
+      ],
+      [
+       "-kali.",
+       2.84,
+       3.14
+      ]
+     ],
+     "from": 3998,
+     "to": 4093,
+     "words": [
+      {
+       "w": "Kentongan",
+       "from": 3998,
+       "to": 4011
+      },
+      {
+       "w": "langsung",
+       "from": 4011,
+       "to": 4019
+      },
+      {
+       "w": "dipukul.",
+       "from": 4019,
+       "to": 4033
+      },
+      {
+       "w": "Cepat.",
+       "from": 4046,
+       "to": 4058
+      },
+      {
+       "w": "Berkali-kali.",
+       "from": 4073,
+       "to": 4093
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Tapi buat Dika, ini pemandangan langka.",
+     "wordsSec": [
+      [
+       "Tapi",
+       0.0,
+       0.2
+      ],
+      [
+       "buat",
+       0.2,
+       0.42
+      ],
+      [
+       "dika,",
+       0.42,
+       0.66
+      ],
+      [
+       "ini",
+       1.2,
+       1.38
+      ],
+      [
+       "pemandangan",
+       1.38,
+       1.84
+      ],
+      [
+       "langka.",
+       1.84,
+       2.26
+      ]
+     ],
+     "from": 4107,
+     "to": 4175,
+     "words": [
+      {
+       "w": "Tapi",
+       "from": 4107,
+       "to": 4113
+      },
+      {
+       "w": "buat",
+       "from": 4113,
+       "to": 4120
+      },
+      {
+       "w": "Dika,",
+       "from": 4120,
+       "to": 4127
+      },
+      {
+       "w": "ini",
+       "from": 4143,
+       "to": 4148
+      },
+      {
+       "w": "pemandangan",
+       "from": 4148,
+       "to": 4162
+      },
+      {
+       "w": "langka.",
+       "from": 4162,
+       "to": 4175
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Ikan-ikan menggelepar di batu. Udang, lele, wader.",
+     "wordsSec": [
+      [
+       "Ikan",
+       0.0,
+       0.34
+      ],
+      [
+       "-ikan",
+       0.34,
+       0.5
+      ],
+      [
+       "menggelepar",
+       0.5,
+       1.08
+      ],
+      [
+       "di",
+       1.08,
+       1.24
+      ],
+      [
+       "batu.",
+       1.24,
+       1.6
+      ],
+      [
+       "Udang,",
+       2.18,
+       2.68
+      ],
+      [
+       "lele,",
+       3.24,
+       3.62
+      ],
+      [
+       "wader,",
+       4.06,
+       4.42
+      ]
+     ],
+     "from": 4189,
+     "to": 4322,
+     "words": [
+      {
+       "w": "Ikan-ikan",
+       "from": 4189,
+       "to": 4204
+      },
+      {
+       "w": "menggelepar",
+       "from": 4204,
+       "to": 4222
+      },
+      {
+       "w": "di",
+       "from": 4222,
+       "to": 4226
+      },
+      {
+       "w": "batu.",
+       "from": 4226,
+       "to": 4237
+      },
+      {
+       "w": "Udang,",
+       "from": 4255,
+       "to": 4270
+      },
+      {
+       "w": "lele,",
+       "from": 4286,
+       "to": 4298
+      },
+      {
+       "w": "wader.",
+       "from": 4311,
+       "to": 4322
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Ikan gratis, tinggal pungut. Penonton siarannya naik tiga kali lipat.",
+     "wordsSec": [
+      [
+       "ikan",
+       0.0,
+       0.24
+      ],
+      [
+       "gratis,",
+       0.24,
+       0.76
+      ],
+      [
+       "tinggal",
+       1.38,
+       1.64
+      ],
+      [
+       "pungut.",
+       1.64,
+       1.96
+      ],
+      [
+       "Penonton",
+       2.34,
+       2.64
+      ],
+      [
+       "siarannya",
+       2.64,
+       3.16
+      ],
+      [
+       "naik",
+       3.16,
+       3.48
+      ],
+      [
+       "3x",
+       3.48,
+       3.88
+      ],
+      [
+       "lipat.",
+       3.88,
+       4.22
+      ]
+     ],
+     "from": 4337,
+     "to": 4464,
+     "words": [
+      {
+       "w": "Ikan",
+       "from": 4337,
+       "to": 4345
+      },
+      {
+       "w": "gratis,",
+       "from": 4345,
+       "to": 4360
+      },
+      {
+       "w": "tinggal",
+       "from": 4379,
+       "to": 4387
+      },
+      {
+       "w": "pungut.",
+       "from": 4387,
+       "to": 4396
+      },
+      {
+       "w": "Penonton",
+       "from": 4408,
+       "to": 4417
+      },
+      {
+       "w": "siarannya",
+       "from": 4417,
+       "to": 4432
+      },
+      {
+       "w": "naik",
+       "from": 4432,
+       "to": 4442
+      },
+      {
+       "w": "tiga",
+       "from": 4442,
+       "to": 4449
+      },
+      {
+       "w": "kali",
+       "from": 4449,
+       "to": 4457
+      },
+      {
+       "w": "lipat.",
+       "from": 4454,
+       "to": 4464
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Laras teriak dari atas bukit. Dika cuma melambai.",
+     "wordsSec": [
+      [
+       "Laras",
+       0.0,
+       0.36
+      ],
+      [
+       "teriak",
+       0.36,
+       0.72
+      ],
+      [
+       "dari",
+       0.72,
+       0.94
+      ],
+      [
+       "atas",
+       0.94,
+       1.22
+      ],
+      [
+       "bukit.",
+       1.22,
+       1.52
+      ],
+      [
+       "Dika",
+       2.08,
+       2.34
+      ],
+      [
+       "cuma",
+       2.34,
+       2.56
+      ],
+      [
+       "melambai.",
+       2.56,
+       3.06
+      ]
+     ],
+     "from": 4477,
+     "to": 4569,
+     "words": [
+      {
+       "w": "Laras",
+       "from": 4477,
+       "to": 4488
+      },
+      {
+       "w": "teriak",
+       "from": 4488,
+       "to": 4499
+      },
+      {
+       "w": "dari",
+       "from": 4499,
+       "to": 4505
+      },
+      {
+       "w": "atas",
+       "from": 4505,
+       "to": 4514
+      },
+      {
+       "w": "bukit.",
+       "from": 4514,
+       "to": 4523
+      },
+      {
+       "w": "Dika",
+       "from": 4540,
+       "to": 4547
+      },
+      {
+       "w": "cuma",
+       "from": 4547,
+       "to": 4554
+      },
+      {
+       "w": "melambai.",
+       "from": 4554,
+       "to": 4569
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Kentongan masih bunyi. Dia pura-pura nggak dengar.",
+     "wordsSec": [
+      [
+       "Kentongan",
+       0.0,
+       0.42
+      ],
+      [
+       "masih",
+       0.42,
+       0.6
+      ],
+      [
+       "bunyi.",
+       0.6,
+       0.92
+      ],
+      [
+       "Dia",
+       0.92,
+       1.58
+      ],
+      [
+       "pura",
+       1.58,
+       1.9
+      ],
+      [
+       "-pura",
+       1.9,
+       2.04
+      ],
+      [
+       "nggak",
+       2.04,
+       2.2
+      ],
+      [
+       "denger.",
+       2.2,
+       2.52
+      ]
+     ],
+     "from": 4583,
+     "to": 4665,
+     "words": [
+      {
+       "w": "Kentongan",
+       "from": 4583,
+       "to": 4596
+      },
+      {
+       "w": "masih",
+       "from": 4596,
+       "to": 4601
+      },
+      {
+       "w": "bunyi.",
+       "from": 4601,
+       "to": 4611
+      },
+      {
+       "w": "Dia",
+       "from": 4611,
+       "to": 4631
+      },
+      {
+       "w": "pura-pura",
+       "from": 4631,
+       "to": 4645
+      },
+      {
+       "w": "nggak",
+       "from": 4645,
+       "to": 4649
+      },
+      {
+       "w": "dengar.",
+       "from": 4649,
+       "to": 4665
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "b5_bahaya",
+   "from": 4673,
+   "to": 5647,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Lalu airnya berubah cokelat.",
+     "wordsSec": [
+      [
+       "Lalu",
+       0.0,
+       0.24
+      ],
+      [
+       "airnya",
+       0.24,
+       0.68
+      ],
+      [
+       "berubah",
+       0.68,
+       1.0
+      ],
+      [
+       "coklat.",
+       1.0,
+       1.42
+      ]
+     ],
+     "from": 4673,
+     "to": 4722,
+     "words": [
+      {
+       "w": "Lalu",
+       "from": 4673,
+       "to": 4681
+      },
+      {
+       "w": "airnya",
+       "from": 4681,
+       "to": 4694
+      },
+      {
+       "w": "berubah",
+       "from": 4694,
+       "to": 4703
+      },
+      {
+       "w": "cokelat.",
+       "from": 4703,
+       "to": 4722
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Ada bau tanah basah, padahal nggak hujan.",
+     "wordsSec": [
+      [
+       "Ada",
+       0.0,
+       0.28
+      ],
+      [
+       "bau",
+       0.28,
+       0.48
+      ],
+      [
+       "tanah",
+       0.48,
+       0.74
+      ],
+      [
+       "basah",
+       0.74,
+       1.12
+      ],
+      [
+       "padahal",
+       1.12,
+       1.52
+      ],
+      [
+       "nggak",
+       1.52,
+       1.66
+      ],
+      [
+       "ujan.",
+       1.66,
+       2.0
+      ]
+     ],
+     "from": 4732,
+     "to": 4808,
+     "words": [
+      {
+       "w": "Ada",
+       "from": 4732,
+       "to": 4741
+      },
+      {
+       "w": "bau",
+       "from": 4741,
+       "to": 4747
+      },
+      {
+       "w": "tanah",
+       "from": 4747,
+       "to": 4754
+      },
+      {
+       "w": "basah,",
+       "from": 4754,
+       "to": 4766
+      },
+      {
+       "w": "padahal",
+       "from": 4766,
+       "to": 4778
+      },
+      {
+       "w": "nggak",
+       "from": 4778,
+       "to": 4782
+      },
+      {
+       "w": "hujan.",
+       "from": 4782,
+       "to": 4808
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Ranting-ranting hanyut dari hulu. Lalu dahan. Lalu batang pohon.",
+     "wordsSec": [
+      [
+       "Ranting",
+       0.0,
+       0.36
+      ],
+      [
+       "-ranting",
+       0.36,
+       0.74
+      ],
+      [
+       "hanyut",
+       0.74,
+       1.0
+      ],
+      [
+       "dari",
+       1.0,
+       1.2
+      ],
+      [
+       "hulu.",
+       1.2,
+       1.46
+      ],
+      [
+       "Lalu",
+       2.06,
+       2.4
+      ],
+      [
+       "dahan.",
+       2.4,
+       2.88
+      ],
+      [
+       "Lalu",
+       3.4,
+       3.68
+      ],
+      [
+       "batang",
+       3.68,
+       3.94
+      ],
+      [
+       "pohon.",
+       3.94,
+       4.38
+      ]
+     ],
+     "from": 4811,
+     "to": 4942,
+     "words": [
+      {
+       "w": "Ranting-ranting",
+       "from": 4811,
+       "to": 4833
+      },
+      {
+       "w": "hanyut",
+       "from": 4833,
+       "to": 4841
+      },
+      {
+       "w": "dari",
+       "from": 4841,
+       "to": 4847
+      },
+      {
+       "w": "hulu.",
+       "from": 4847,
+       "to": 4855
+      },
+      {
+       "w": "Lalu",
+       "from": 4873,
+       "to": 4883
+      },
+      {
+       "w": "dahan.",
+       "from": 4883,
+       "to": 4897
+      },
+      {
+       "w": "Lalu",
+       "from": 4913,
+       "to": 4921
+      },
+      {
+       "w": "batang",
+       "from": 4921,
+       "to": 4929
+      },
+      {
+       "w": "pohon.",
+       "from": 4929,
+       "to": 4942
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Terus, ada suara gemuruh. Kayak truk lewat. Makin dekat.",
+     "wordsSec": [
+      [
+       "Terus",
+       0.0,
+       0.34
+      ],
+      [
+       "ada",
+       0.34,
+       0.56
+      ],
+      [
+       "suara",
+       0.56,
+       0.82
+      ],
+      [
+       "gemuruh.",
+       0.82,
+       1.4
+      ],
+      [
+       "Kayak",
+       1.98,
+       2.34
+      ],
+      [
+       "truk",
+       2.34,
+       2.6
+      ],
+      [
+       "lewat,",
+       2.6,
+       3.06
+      ],
+      [
+       "makin",
+       3.48,
+       3.84
+      ],
+      [
+       "dekat.",
+       3.84,
+       4.1
+      ]
+     ],
+     "from": 4959,
+     "to": 5082,
+     "words": [
+      {
+       "w": "Terus,",
+       "from": 4959,
+       "to": 4969
+      },
+      {
+       "w": "ada",
+       "from": 4969,
+       "to": 4976
+      },
+      {
+       "w": "suara",
+       "from": 4976,
+       "to": 4984
+      },
+      {
+       "w": "gemuruh.",
+       "from": 4984,
+       "to": 5001
+      },
+      {
+       "w": "Kayak",
+       "from": 5018,
+       "to": 5029
+      },
+      {
+       "w": "truk",
+       "from": 5029,
+       "to": 5037
+      },
+      {
+       "w": "lewat.",
+       "from": 5037,
+       "to": 5051
+      },
+      {
+       "w": "Makin",
+       "from": 5063,
+       "to": 5074
+      },
+      {
+       "w": "dekat.",
+       "from": 5074,
+       "to": 5082
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Dika lari, tapi batunya licin.",
+     "wordsSec": [
+      [
+       "Dika",
+       0.0,
+       0.22
+      ],
+      [
+       "lari,",
+       0.22,
+       0.6
+      ],
+      [
+       "tapi",
+       0.74,
+       0.92
+      ],
+      [
+       "batunya",
+       0.92,
+       1.28
+      ],
+      [
+       "licin.",
+       1.28,
+       1.68
+      ]
+     ],
+     "from": 5100,
+     "to": 5150,
+     "words": [
+      {
+       "w": "Dika",
+       "from": 5100,
+       "to": 5107
+      },
+      {
+       "w": "lari,",
+       "from": 5107,
+       "to": 5118
+      },
+      {
+       "w": "tapi",
+       "from": 5122,
+       "to": 5128
+      },
+      {
+       "w": "batunya",
+       "from": 5128,
+       "to": 5138
+      },
+      {
+       "w": "licin.",
+       "from": 5138,
+       "to": 5150
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Kakinya kejepit di antara dua batu.",
+     "wordsSec": [
+      [
+       "Kakinya",
+       0.0,
+       0.42
+      ],
+      [
+       "kejepit",
+       0.42,
+       0.78
+      ],
+      [
+       "diantara",
+       0.78,
+       1.2
+      ],
+      [
+       "dua",
+       1.2,
+       1.38
+      ],
+      [
+       "batu.",
+       1.38,
+       1.8
+      ]
+     ],
+     "from": 5168,
+     "to": 5222,
+     "words": [
+      {
+       "w": "Kakinya",
+       "from": 5168,
+       "to": 5180
+      },
+      {
+       "w": "kejepit",
+       "from": 5180,
+       "to": 5191
+      },
+      {
+       "w": "di",
+       "from": 5191,
+       "to": 5197
+      },
+      {
+       "w": "antara",
+       "from": 5197,
+       "to": 5203
+      },
+      {
+       "w": "dua",
+       "from": 5204,
+       "to": 5209
+      },
+      {
+       "w": "batu.",
+       "from": 5209,
+       "to": 5222
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Ponselnya jatuh. Siarannya masih jalan.",
+     "wordsSec": [
+      [
+       "Ponselnya",
+       0.0,
+       0.56
+      ],
+      [
+       "jatuh.",
+       0.56,
+       0.98
+      ],
+      [
+       "Siarannya",
+       1.58,
+       1.98
+      ],
+      [
+       "masih",
+       1.98,
+       2.2
+      ],
+      [
+       "jalan.",
+       2.2,
+       2.5
+      ]
+     ],
+     "from": 5234,
+     "to": 5309,
+     "words": [
+      {
+       "w": "Ponselnya",
+       "from": 5234,
+       "to": 5251
+      },
+      {
+       "w": "jatuh.",
+       "from": 5251,
+       "to": 5264
+      },
+      {
+       "w": "Siarannya",
+       "from": 5282,
+       "to": 5294
+      },
+      {
+       "w": "masih",
+       "from": 5294,
+       "to": 5300
+      },
+      {
+       "w": "jalan.",
+       "from": 5300,
+       "to": 5309
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Tangannya cuma nemu satu benda: bambu bergaris Mbah Darmi.",
+     "wordsSec": [
+      [
+       "Tangannya",
+       0.0,
+       0.34
+      ],
+      [
+       "cuma",
+       0.34,
+       0.56
+      ],
+      [
+       "nemu",
+       0.56,
+       0.84
+      ],
+      [
+       "satu",
+       0.84,
+       1.02
+      ],
+      [
+       "benda.",
+       1.02,
+       1.3
+      ],
+      [
+       "Bambu",
+       1.94,
+       2.4
+      ],
+      [
+       "bergaris",
+       2.4,
+       2.84
+      ],
+      [
+       "membah",
+       2.84,
+       3.1
+      ],
+      [
+       "darmi.",
+       3.1,
+       3.44
+      ]
+     ],
+     "from": 5330,
+     "to": 5433,
+     "words": [
+      {
+       "w": "Tangannya",
+       "from": 5330,
+       "to": 5340
+      },
+      {
+       "w": "cuma",
+       "from": 5340,
+       "to": 5347
+      },
+      {
+       "w": "nemu",
+       "from": 5347,
+       "to": 5355
+      },
+      {
+       "w": "satu",
+       "from": 5355,
+       "to": 5360
+      },
+      {
+       "w": "benda:",
+       "from": 5360,
+       "to": 5369
+      },
+      {
+       "w": "bambu",
+       "from": 5388,
+       "to": 5402
+      },
+      {
+       "w": "bergaris",
+       "from": 5402,
+       "to": 5415
+      },
+      {
+       "w": "Mbah",
+       "from": 5415,
+       "to": 5424
+      },
+      {
+       "w": "Darmi.",
+       "from": 5423,
+       "to": 5433
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Dia peluk bambu itu, dan air bah menghantam.",
+     "wordsSec": [
+      [
+       "Dia",
+       0.0,
+       0.32
+      ],
+      [
+       "peluk",
+       0.32,
+       0.58
+      ],
+      [
+       "bambu",
+       0.58,
+       0.92
+      ],
+      [
+       "itu",
+       0.92,
+       1.14
+      ],
+      [
+       "dan",
+       1.14,
+       1.74
+      ],
+      [
+       "air",
+       1.74,
+       2.08
+      ],
+      [
+       "bah",
+       2.08,
+       2.32
+      ],
+      [
+       "menghantam.",
+       2.32,
+       2.92
+      ]
+     ],
+     "from": 5455,
+     "to": 5542,
+     "words": [
+      {
+       "w": "Dia",
+       "from": 5455,
+       "to": 5464
+      },
+      {
+       "w": "peluk",
+       "from": 5464,
+       "to": 5472
+      },
+      {
+       "w": "bambu",
+       "from": 5472,
+       "to": 5482
+      },
+      {
+       "w": "itu,",
+       "from": 5482,
+       "to": 5489
+      },
+      {
+       "w": "dan",
+       "from": 5489,
+       "to": 5507
+      },
+      {
+       "w": "air",
+       "from": 5507,
+       "to": 5517
+      },
+      {
+       "w": "bah",
+       "from": 5517,
+       "to": 5524
+      },
+      {
+       "w": "menghantam.",
+       "from": 5524,
+       "to": 5542
+      }
+     ]
+    },
+    {
+     "style": "bisik",
+     "voice": "elevenlabs",
+     "text": "Lima belas menit, Dika cuma bisa napas dan pegangan.",
+     "wordsSec": [
+      [
+       "15",
+       0.0,
+       0.3
+      ],
+      [
+       "menit,",
+       0.3,
+       0.94
+      ],
+      [
+       "Dika",
+       1.16,
+       1.32
+      ],
+      [
+       "cuma",
+       1.32,
+       1.56
+      ],
+      [
+       "bisa",
+       1.56,
+       1.76
+      ],
+      [
+       "napas",
+       1.76,
+       2.16
+      ],
+      [
+       "dan",
+       2.16,
+       2.32
+      ],
+      [
+       "pegangan.",
+       2.32,
+       2.72
+      ]
+     ],
+     "from": 5565,
+     "to": 5647,
+     "words": [
+      {
+       "w": "Lima",
+       "from": 5565,
+       "to": 5570
+      },
+      {
+       "w": "belas",
+       "from": 5570,
+       "to": 5574
+      },
+      {
+       "w": "menit,",
+       "from": 5574,
+       "to": 5593
+      },
+      {
+       "w": "Dika",
+       "from": 5600,
+       "to": 5605
+      },
+      {
+       "w": "cuma",
+       "from": 5605,
+       "to": 5612
+      },
+      {
+       "w": "bisa",
+       "from": 5612,
+       "to": 5618
+      },
+      {
+       "w": "napas",
+       "from": 5618,
+       "to": 5630
+      },
+      {
+       "w": "dan",
+       "from": 5630,
+       "to": 5635
+      },
+      {
+       "w": "pegangan.",
+       "from": 5635,
+       "to": 5647
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "b6_sains",
+   "from": 5663,
+   "to": 7385,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Ternyata ini bukan pamali. Ini fisika sungai.",
+     "wordsSec": [
+      [
+       "Ternyata",
+       0.0,
+       0.4
+      ],
+      [
+       "ini",
+       0.4,
+       0.6
+      ],
+      [
+       "bukan",
+       0.6,
+       0.78
+      ],
+      [
+       "pamali.",
+       0.78,
+       1.22
+      ],
+      [
+       "Ini",
+       1.86,
+       2.06
+      ],
+      [
+       "fisika",
+       2.06,
+       2.4
+      ],
+      [
+       "sungai.",
+       2.4,
+       2.74
+      ]
+     ],
+     "from": 5663,
+     "to": 5746,
+     "words": [
+      {
+       "w": "Ternyata",
+       "from": 5663,
+       "to": 5675
+      },
+      {
+       "w": "ini",
+       "from": 5675,
+       "to": 5681
+      },
+      {
+       "w": "bukan",
+       "from": 5681,
+       "to": 5687
+      },
+      {
+       "w": "pamali.",
+       "from": 5687,
+       "to": 5700
+      },
+      {
+       "w": "Ini",
+       "from": 5719,
+       "to": 5725
+      },
+      {
+       "w": "fisika",
+       "from": 5725,
+       "to": 5735
+      },
+      {
+       "w": "sungai.",
+       "from": 5735,
+       "to": 5746
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Puncak gunung itu jaraknya belasan kilometer dari kampung.",
+     "wordsSec": [
+      [
+       "Puncak",
+       0.0,
+       0.34
+      ],
+      [
+       "gunung",
+       0.34,
+       0.6
+      ],
+      [
+       "itu",
+       0.6,
+       0.82
+      ],
+      [
+       "jaraknya",
+       0.82,
+       1.28
+      ],
+      [
+       "belasan",
+       1.28,
+       1.54
+      ],
+      [
+       "kilometer",
+       1.54,
+       2.04
+      ],
+      [
+       "dari",
+       2.04,
+       2.38
+      ],
+      [
+       "kampung.",
+       2.38,
+       2.74
+      ]
+     ],
+     "from": 5762,
+     "to": 5844,
+     "words": [
+      {
+       "w": "Puncak",
+       "from": 5762,
+       "to": 5772
+      },
+      {
+       "w": "gunung",
+       "from": 5772,
+       "to": 5780
+      },
+      {
+       "w": "itu",
+       "from": 5780,
+       "to": 5786
+      },
+      {
+       "w": "jaraknya",
+       "from": 5786,
+       "to": 5800
+      },
+      {
+       "w": "belasan",
+       "from": 5800,
+       "to": 5808
+      },
+      {
+       "w": "kilometer",
+       "from": 5808,
+       "to": 5823
+      },
+      {
+       "w": "dari",
+       "from": 5823,
+       "to": 5833
+      },
+      {
+       "w": "kampung.",
+       "from": 5833,
+       "to": 5844
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Hujan deras di sana nggak kelihatan, tapi airnya pasti turun ke lembah.",
+     "wordsSec": [
+      [
+       "Hujan",
+       0.0,
+       0.34
+      ],
+      [
+       "deras",
+       0.34,
+       0.56
+      ],
+      [
+       "di",
+       0.56,
+       0.72
+      ],
+      [
+       "sana",
+       0.72,
+       0.92
+      ],
+      [
+       "nggak",
+       0.92,
+       1.1
+      ],
+      [
+       "kelihatan.",
+       1.1,
+       1.68
+      ],
+      [
+       "Tapi",
+       2.22,
+       2.5
+      ],
+      [
+       "airnya",
+       2.5,
+       2.88
+      ],
+      [
+       "pasti",
+       2.88,
+       3.14
+      ],
+      [
+       "turun",
+       3.14,
+       3.5
+      ],
+      [
+       "kelembah.",
+       3.5,
+       3.96
+      ]
+     ],
+     "from": 5867,
+     "to": 6002,
+     "words": [
+      {
+       "w": "Hujan",
+       "from": 5867,
+       "to": 5878
+      },
+      {
+       "w": "deras",
+       "from": 5878,
+       "to": 5884
+      },
+      {
+       "w": "di",
+       "from": 5884,
+       "to": 5889
+      },
+      {
+       "w": "sana",
+       "from": 5889,
+       "to": 5895
+      },
+      {
+       "w": "nggak",
+       "from": 5895,
+       "to": 5900
+      },
+      {
+       "w": "kelihatan,",
+       "from": 5900,
+       "to": 5918
+      },
+      {
+       "w": "tapi",
+       "from": 5934,
+       "to": 5942
+      },
+      {
+       "w": "airnya",
+       "from": 5942,
+       "to": 5954
+      },
+      {
+       "w": "pasti",
+       "from": 5954,
+       "to": 5962
+      },
+      {
+       "w": "turun",
+       "from": 5962,
+       "to": 5972
+      },
+      {
+       "w": "ke",
+       "from": 5972,
+       "to": 5987
+      },
+      {
+       "w": "lembah.",
+       "from": 5987,
+       "to": 6002
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Kadang, hujan bikin tebing longsor dan menyumbat sungai.",
+     "wordsSec": [
+      [
+       "Kadang,",
+       0.0,
+       0.48
+      ],
+      [
+       "hujan",
+       0.8,
+       1.0
+      ],
+      [
+       "bikin",
+       1.0,
+       1.28
+      ],
+      [
+       "tebing",
+       1.28,
+       1.48
+      ],
+      [
+       "longsor",
+       1.48,
+       2.04
+      ],
+      [
+       "dan",
+       2.04,
+       2.34
+      ],
+      [
+       "menyumbat",
+       2.34,
+       2.74
+      ],
+      [
+       "sungai.",
+       2.74,
+       3.06
+      ]
+     ],
+     "from": 6002,
+     "to": 6094,
+     "words": [
+      {
+       "w": "Kadang,",
+       "from": 6002,
+       "to": 6016
+      },
+      {
+       "w": "hujan",
+       "from": 6026,
+       "to": 6032
+      },
+      {
+       "w": "bikin",
+       "from": 6032,
+       "to": 6040
+      },
+      {
+       "w": "tebing",
+       "from": 6040,
+       "to": 6046
+      },
+      {
+       "w": "longsor",
+       "from": 6046,
+       "to": 6063
+      },
+      {
+       "w": "dan",
+       "from": 6063,
+       "to": 6072
+      },
+      {
+       "w": "menyumbat",
+       "from": 6072,
+       "to": 6084
+      },
+      {
+       "w": "sungai.",
+       "from": 6084,
+       "to": 6094
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Air di hulu tertahan, jadi sungai di kampung surut.",
+     "wordsSec": [
+      [
+       "Air",
+       0.0,
+       0.28
+      ],
+      [
+       "di",
+       0.28,
+       0.5
+      ],
+      [
+       "hulu",
+       0.5,
+       0.68
+      ],
+      [
+       "tertahan,",
+       0.68,
+       1.18
+      ],
+      [
+       "jadi",
+       1.64,
+       1.82
+      ],
+      [
+       "sungai",
+       1.82,
+       2.14
+      ],
+      [
+       "di",
+       2.14,
+       2.26
+      ],
+      [
+       "kampung",
+       2.26,
+       2.52
+      ],
+      [
+       "surut.",
+       2.52,
+       2.88
+      ]
+     ],
+     "from": 6107,
+     "to": 6193,
+     "words": [
+      {
+       "w": "Air",
+       "from": 6107,
+       "to": 6115
+      },
+      {
+       "w": "di",
+       "from": 6115,
+       "to": 6122
+      },
+      {
+       "w": "hulu",
+       "from": 6122,
+       "to": 6127
+      },
+      {
+       "w": "tertahan,",
+       "from": 6127,
+       "to": 6142
+      },
+      {
+       "w": "jadi",
+       "from": 6156,
+       "to": 6161
+      },
+      {
+       "w": "sungai",
+       "from": 6161,
+       "to": 6171
+      },
+      {
+       "w": "di",
+       "from": 6171,
+       "to": 6175
+      },
+      {
+       "w": "kampung",
+       "from": 6175,
+       "to": 6182
+      },
+      {
+       "w": "surut.",
+       "from": 6182,
+       "to": 6193
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Itu yang dilihat Dika: batu kering, ikan menggelepar.",
+     "wordsSec": [
+      [
+       "Itu",
+       0.0,
+       0.24
+      ],
+      [
+       "yang",
+       0.24,
+       0.38
+      ],
+      [
+       "dilihat",
+       0.38,
+       0.72
+      ],
+      [
+       "Dika.",
+       0.72,
+       0.98
+      ],
+      [
+       "Batu",
+       1.44,
+       1.76
+      ],
+      [
+       "kering,",
+       1.76,
+       1.98
+      ],
+      [
+       "ikan",
+       2.48,
+       2.72
+      ],
+      [
+       "menggelepar.",
+       2.72,
+       3.2
+      ]
+     ],
+     "from": 6206,
+     "to": 6302,
+     "words": [
+      {
+       "w": "Itu",
+       "from": 6206,
+       "to": 6214
+      },
+      {
+       "w": "yang",
+       "from": 6214,
+       "to": 6218
+      },
+      {
+       "w": "dilihat",
+       "from": 6218,
+       "to": 6228
+      },
+      {
+       "w": "Dika:",
+       "from": 6228,
+       "to": 6236
+      },
+      {
+       "w": "batu",
+       "from": 6250,
+       "to": 6259
+      },
+      {
+       "w": "kering,",
+       "from": 6259,
+       "to": 6266
+      },
+      {
+       "w": "ikan",
+       "from": 6281,
+       "to": 6288
+      },
+      {
+       "w": "menggelepar.",
+       "from": 6288,
+       "to": 6302
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Tapi bendungan alami dari tanah itu rapuh.",
+     "wordsSec": [
+      [
+       "Tapi",
+       0.0,
+       0.34
+      ],
+      [
+       "bendungan",
+       0.34,
+       0.82
+      ],
+      [
+       "alami",
+       0.82,
+       1.16
+      ],
+      [
+       "dari",
+       1.16,
+       1.42
+      ],
+      [
+       "tanah",
+       1.42,
+       1.82
+      ],
+      [
+       "itu",
+       1.82,
+       2.02
+      ],
+      [
+       "rapuh.",
+       2.02,
+       2.5
+      ]
+     ],
+     "from": 6317,
+     "to": 6392,
+     "words": [
+      {
+       "w": "Tapi",
+       "from": 6317,
+       "to": 6327
+      },
+      {
+       "w": "bendungan",
+       "from": 6327,
+       "to": 6341
+      },
+      {
+       "w": "alami",
+       "from": 6341,
+       "to": 6352
+      },
+      {
+       "w": "dari",
+       "from": 6352,
+       "to": 6359
+      },
+      {
+       "w": "tanah",
+       "from": 6359,
+       "to": 6371
+      },
+      {
+       "w": "itu",
+       "from": 6371,
+       "to": 6377
+      },
+      {
+       "w": "rapuh.",
+       "from": 6377,
+       "to": 6392
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Begitu jebol, air, lumpur, batu, dan kayu turun sekaligus.",
+     "wordsSec": [
+      [
+       "Begitu",
+       0.0,
+       0.34
+      ],
+      [
+       "jebol,",
+       0.34,
+       0.68
+      ],
+      [
+       "air,",
+       1.0,
+       1.22
+      ],
+      [
+       "lumpur,",
+       1.4,
+       1.8
+      ],
+      [
+       "batu,",
+       1.9,
+       2.28
+      ],
+      [
+       "dan",
+       2.38,
+       2.48
+      ],
+      [
+       "kayu",
+       2.48,
+       2.78
+      ],
+      [
+       "turun",
+       2.78,
+       3.06
+      ],
+      [
+       "sekaligus.",
+       3.06,
+       3.6
+      ]
+     ],
+     "from": 6404,
+     "to": 6512,
+     "words": [
+      {
+       "w": "Begitu",
+       "from": 6404,
+       "to": 6415
+      },
+      {
+       "w": "jebol,",
+       "from": 6415,
+       "to": 6425
+      },
+      {
+       "w": "air,",
+       "from": 6434,
+       "to": 6441
+      },
+      {
+       "w": "lumpur,",
+       "from": 6446,
+       "to": 6458
+      },
+      {
+       "w": "batu,",
+       "from": 6461,
+       "to": 6473
+      },
+      {
+       "w": "dan",
+       "from": 6476,
+       "to": 6479
+      },
+      {
+       "w": "kayu",
+       "from": 6479,
+       "to": 6488
+      },
+      {
+       "w": "turun",
+       "from": 6488,
+       "to": 6496
+      },
+      {
+       "w": "sekaligus.",
+       "from": 6496,
+       "to": 6512
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Itu banjir bandang. Datangnya bisa dalam hitungan menit.",
+     "wordsSec": [
+      [
+       "Itu",
+       0.0,
+       0.26
+      ],
+      [
+       "banjir",
+       0.26,
+       0.58
+      ],
+      [
+       "bandang.",
+       0.58,
+       0.98
+      ],
+      [
+       "Datangnya",
+       1.44,
+       1.88
+      ],
+      [
+       "bisa",
+       1.88,
+       2.12
+      ],
+      [
+       "dalam",
+       2.12,
+       2.46
+      ],
+      [
+       "hitungan",
+       2.46,
+       2.86
+      ],
+      [
+       "menit.",
+       2.86,
+       3.2
+      ]
+     ],
+     "from": 6529,
+     "to": 6625,
+     "words": [
+      {
+       "w": "Itu",
+       "from": 6529,
+       "to": 6537
+      },
+      {
+       "w": "banjir",
+       "from": 6537,
+       "to": 6547
+      },
+      {
+       "w": "bandang.",
+       "from": 6547,
+       "to": 6559
+      },
+      {
+       "w": "Datangnya",
+       "from": 6572,
+       "to": 6586
+      },
+      {
+       "w": "bisa",
+       "from": 6586,
+       "to": 6593
+      },
+      {
+       "w": "dalam",
+       "from": 6593,
+       "to": 6603
+      },
+      {
+       "w": "hitungan",
+       "from": 6603,
+       "to": 6615
+      },
+      {
+       "w": "menit.",
+       "from": 6615,
+       "to": 6625
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Arus setinggi lima belas senti saja bisa menjatuhkan orang dewasa.",
+     "wordsSec": [
+      [
+       "Arus",
+       0.0,
+       0.44
+      ],
+      [
+       "setinggi",
+       0.44,
+       0.92
+      ],
+      [
+       "15",
+       0.92,
+       1.32
+      ],
+      [
+       "senti",
+       1.32,
+       1.64
+      ],
+      [
+       "saja",
+       1.64,
+       1.9
+      ],
+      [
+       "bisa",
+       1.9,
+       2.26
+      ],
+      [
+       "menjatuhkan",
+       2.26,
+       2.82
+      ],
+      [
+       "orang",
+       2.82,
+       2.96
+      ],
+      [
+       "dewasa.",
+       2.96,
+       3.42
+      ]
+     ],
+     "from": 6640,
+     "to": 6742,
+     "words": [
+      {
+       "w": "Arus",
+       "from": 6640,
+       "to": 6653
+      },
+      {
+       "w": "setinggi",
+       "from": 6653,
+       "to": 6667
+      },
+      {
+       "w": "lima",
+       "from": 6667,
+       "to": 6673
+      },
+      {
+       "w": "belas",
+       "from": 6673,
+       "to": 6679
+      },
+      {
+       "w": "senti",
+       "from": 6679,
+       "to": 6689
+      },
+      {
+       "w": "saja",
+       "from": 6689,
+       "to": 6697
+      },
+      {
+       "w": "bisa",
+       "from": 6697,
+       "to": 6707
+      },
+      {
+       "w": "menjatuhkan",
+       "from": 6707,
+       "to": 6724
+      },
+      {
+       "w": "orang",
+       "from": 6724,
+       "to": 6728
+      },
+      {
+       "w": "dewasa.",
+       "from": 6728,
+       "to": 6742
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Tiga puluh senti bisa menghanyutkan mobil kecil.",
+     "wordsSec": [
+      [
+       "30",
+       0.0,
+       0.36
+      ],
+      [
+       "senti",
+       0.36,
+       0.82
+      ],
+      [
+       "bisa",
+       0.82,
+       1.06
+      ],
+      [
+       "menghanjutkan",
+       1.06,
+       1.62
+      ],
+      [
+       "mobil",
+       1.62,
+       1.82
+      ],
+      [
+       "kecil.",
+       1.82,
+       2.2
+      ]
+     ],
+     "from": 6758,
+     "to": 6824,
+     "words": [
+      {
+       "w": "Tiga",
+       "from": 6758,
+       "to": 6764
+      },
+      {
+       "w": "puluh",
+       "from": 6764,
+       "to": 6769
+      },
+      {
+       "w": "senti",
+       "from": 6769,
+       "to": 6783
+      },
+      {
+       "w": "bisa",
+       "from": 6783,
+       "to": 6790
+      },
+      {
+       "w": "menghanyutkan",
+       "from": 6790,
+       "to": 6802
+      },
+      {
+       "w": "mobil",
+       "from": 6807,
+       "to": 6813
+      },
+      {
+       "w": "kecil.",
+       "from": 6813,
+       "to": 6824
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Tandanya ada empat: air mendadak keruh, ranting hanyut, gemuruh dari hulu,",
+     "wordsSec": [
+      [
+       "Tandanya",
+       0.0,
+       0.38
+      ],
+      [
+       "ada",
+       0.38,
+       0.56
+      ],
+      [
+       "empat.",
+       0.56,
+       0.88
+      ],
+      [
+       "Air",
+       1.46,
+       1.76
+      ],
+      [
+       "mendadak",
+       1.76,
+       2.26
+      ],
+      [
+       "keruh,",
+       2.26,
+       2.54
+      ],
+      [
+       "ranting",
+       2.94,
+       3.3
+      ],
+      [
+       "hanyut,",
+       3.3,
+       3.72
+      ],
+      [
+       "gemuru",
+       4.1,
+       4.44
+      ],
+      [
+       "dari",
+       4.44,
+       4.66
+      ],
+      [
+       "hulu,",
+       4.66,
+       4.98
+      ]
+     ],
+     "from": 6834,
+     "to": 6983,
+     "words": [
+      {
+       "w": "Tandanya",
+       "from": 6834,
+       "to": 6845
+      },
+      {
+       "w": "ada",
+       "from": 6845,
+       "to": 6851
+      },
+      {
+       "w": "empat:",
+       "from": 6851,
+       "to": 6860
+      },
+      {
+       "w": "air",
+       "from": 6878,
+       "to": 6887
+      },
+      {
+       "w": "mendadak",
+       "from": 6887,
+       "to": 6902
+      },
+      {
+       "w": "keruh,",
+       "from": 6902,
+       "to": 6910
+      },
+      {
+       "w": "ranting",
+       "from": 6922,
+       "to": 6933
+      },
+      {
+       "w": "hanyut,",
+       "from": 6933,
+       "to": 6946
+      },
+      {
+       "w": "gemuruh",
+       "from": 6946,
+       "to": 6960
+      },
+      {
+       "w": "dari",
+       "from": 6967,
+       "to": 6974
+      },
+      {
+       "w": "hulu,",
+       "from": 6974,
+       "to": 6983
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "dan yang paling menipu, sungai yang tiba-tiba surut.",
+     "wordsSec": [
+      [
+       "dan",
+       0.0,
+       0.18
+      ],
+      [
+       "yang",
+       0.18,
+       0.34
+      ],
+      [
+       "paling",
+       0.34,
+       0.56
+      ],
+      [
+       "menipu,",
+       0.56,
+       1.06
+      ],
+      [
+       "sungai",
+       1.2,
+       1.48
+      ],
+      [
+       "yang",
+       1.48,
+       1.66
+      ],
+      [
+       "tiba",
+       1.66,
+       1.88
+      ],
+      [
+       "-tiba",
+       1.88,
+       2.12
+      ],
+      [
+       "surut.",
+       2.12,
+       2.5
+      ]
+     ],
+     "from": 6997,
+     "to": 7072,
+     "words": [
+      {
+       "w": "dan",
+       "from": 6997,
+       "to": 7002
+      },
+      {
+       "w": "yang",
+       "from": 7002,
+       "to": 7007
+      },
+      {
+       "w": "paling",
+       "from": 7007,
+       "to": 7013
+      },
+      {
+       "w": "menipu,",
+       "from": 7013,
+       "to": 7028
+      },
+      {
+       "w": "sungai",
+       "from": 7033,
+       "to": 7041
+      },
+      {
+       "w": "yang",
+       "from": 7041,
+       "to": 7046
+      },
+      {
+       "w": "tiba-tiba",
+       "from": 7046,
+       "to": 7060
+      },
+      {
+       "w": "surut.",
+       "from": 7060,
+       "to": 7072
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Kalau lihat salah satunya, jangan ke sungai. Naik ke tempat tinggi.",
+     "wordsSec": [
+      [
+       "Kalau",
+       0.0,
+       0.26
+      ],
+      [
+       "lihat",
+       0.26,
+       0.5
+      ],
+      [
+       "salah",
+       0.5,
+       0.66
+      ],
+      [
+       "satunya,",
+       0.66,
+       1.04
+      ],
+      [
+       "jangan",
+       1.44,
+       1.7
+      ],
+      [
+       "ke",
+       1.7,
+       1.9
+      ],
+      [
+       "sungai.",
+       1.9,
+       2.2
+      ],
+      [
+       "Naik",
+       2.74,
+       2.98
+      ],
+      [
+       "ke",
+       2.98,
+       3.1
+      ],
+      [
+       "tempat",
+       3.1,
+       3.36
+      ],
+      [
+       "tinggi.",
+       3.36,
+       3.72
+      ]
+     ],
+     "from": 7085,
+     "to": 7196,
+     "words": [
+      {
+       "w": "Kalau",
+       "from": 7085,
+       "to": 7093
+      },
+      {
+       "w": "lihat",
+       "from": 7093,
+       "to": 7100
+      },
+      {
+       "w": "salah",
+       "from": 7100,
+       "to": 7105
+      },
+      {
+       "w": "satunya,",
+       "from": 7105,
+       "to": 7116
+      },
+      {
+       "w": "jangan",
+       "from": 7128,
+       "to": 7136
+      },
+      {
+       "w": "ke",
+       "from": 7136,
+       "to": 7142
+      },
+      {
+       "w": "sungai.",
+       "from": 7142,
+       "to": 7151
+      },
+      {
+       "w": "Naik",
+       "from": 7167,
+       "to": 7174
+      },
+      {
+       "w": "ke",
+       "from": 7174,
+       "to": 7178
+      },
+      {
+       "w": "tempat",
+       "from": 7178,
+       "to": 7186
+      },
+      {
+       "w": "tinggi.",
+       "from": 7186,
+       "to": 7196
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Dan bambu bergaris Mbah Darmi? Itu alat ukur.",
+     "wordsSec": [
+      [
+       "Dan",
+       0.0,
+       0.74
+      ],
+      [
+       "bambu",
+       0.74,
+       1.1
+      ],
+      [
+       "bergaris",
+       1.1,
+       1.48
+      ],
+      [
+       "mbah",
+       1.48,
+       1.66
+      ],
+      [
+       "darmi.",
+       1.66,
+       2.0
+      ],
+      [
+       "Itu",
+       2.4,
+       2.68
+      ],
+      [
+       "alat",
+       2.68,
+       2.9
+      ],
+      [
+       "ukur.",
+       2.9,
+       3.18
+      ]
+     ],
+     "from": 7196,
+     "to": 7292,
+     "words": [
+      {
+       "w": "Dan",
+       "from": 7196,
+       "to": 7219
+      },
+      {
+       "w": "bambu",
+       "from": 7219,
+       "to": 7229
+      },
+      {
+       "w": "bergaris",
+       "from": 7229,
+       "to": 7241
+      },
+      {
+       "w": "Mbah",
+       "from": 7241,
+       "to": 7246
+      },
+      {
+       "w": "Darmi?",
+       "from": 7246,
+       "to": 7256
+      },
+      {
+       "w": "Itu",
+       "from": 7268,
+       "to": 7277
+      },
+      {
+       "w": "alat",
+       "from": 7277,
+       "to": 7283
+      },
+      {
+       "w": "ukur.",
+       "from": 7283,
+       "to": 7292
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Dia bukan nunggu hujan. Dia nunggu airnya turun.",
+     "wordsSec": [
+      [
+       "Dia",
+       0.0,
+       0.16
+      ],
+      [
+       "bukan",
+       0.16,
+       0.36
+      ],
+      [
+       "nunggu",
+       0.36,
+       0.68
+      ],
+      [
+       "hujan.",
+       0.68,
+       1.04
+      ],
+      [
+       "Dia",
+       1.62,
+       1.84
+      ],
+      [
+       "nunggu",
+       1.84,
+       2.12
+      ],
+      [
+       "airnya",
+       2.12,
+       2.42
+      ],
+      [
+       "turun.",
+       2.42,
+       2.76
+      ]
+     ],
+     "from": 7302,
+     "to": 7385,
+     "words": [
+      {
+       "w": "Dia",
+       "from": 7302,
+       "to": 7307
+      },
+      {
+       "w": "bukan",
+       "from": 7307,
+       "to": 7313
+      },
+      {
+       "w": "nunggu",
+       "from": 7313,
+       "to": 7322
+      },
+      {
+       "w": "hujan.",
+       "from": 7322,
+       "to": 7333
+      },
+      {
+       "w": "Dia",
+       "from": 7351,
+       "to": 7357
+      },
+      {
+       "w": "nunggu",
+       "from": 7357,
+       "to": 7366
+      },
+      {
+       "w": "airnya",
+       "from": 7366,
+       "to": 7375
+      },
+      {
+       "w": "turun.",
+       "from": 7375,
+       "to": 7385
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "b7_twist",
+   "from": 7391,
+   "to": 8246,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Bambu itu yang nahan Dika sampai airnya turun lagi.",
+     "wordsSec": [
+      [
+       "Bambu",
+       0.0,
+       0.4
+      ],
+      [
+       "itu",
+       0.4,
+       0.56
+      ],
+      [
+       "yang",
+       0.56,
+       0.74
+      ],
+      [
+       "nahan",
+       0.74,
+       1.06
+      ],
+      [
+       "Dika",
+       1.06,
+       1.36
+      ],
+      [
+       "sampai",
+       1.36,
+       1.68
+      ],
+      [
+       "airnya",
+       1.68,
+       2.06
+      ],
+      [
+       "turun",
+       2.06,
+       2.32
+      ],
+      [
+       "lagi.",
+       2.32,
+       2.56
+      ]
+     ],
+     "from": 7391,
+     "to": 7468,
+     "words": [
+      {
+       "w": "Bambu",
+       "from": 7391,
+       "to": 7403
+      },
+      {
+       "w": "itu",
+       "from": 7403,
+       "to": 7408
+      },
+      {
+       "w": "yang",
+       "from": 7408,
+       "to": 7414
+      },
+      {
+       "w": "nahan",
+       "from": 7414,
+       "to": 7423
+      },
+      {
+       "w": "Dika",
+       "from": 7423,
+       "to": 7432
+      },
+      {
+       "w": "sampai",
+       "from": 7432,
+       "to": 7442
+      },
+      {
+       "w": "airnya",
+       "from": 7442,
+       "to": 7453
+      },
+      {
+       "w": "turun",
+       "from": 7453,
+       "to": 7461
+      },
+      {
+       "w": "lagi.",
+       "from": 7461,
+       "to": 7468
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Siaran yang dia tinggal terekam semuanya.",
+     "wordsSec": [
+      [
+       "Siaran",
+       0.0,
+       0.42
+      ],
+      [
+       "yang",
+       0.42,
+       0.66
+      ],
+      [
+       "dia",
+       0.66,
+       0.82
+      ],
+      [
+       "tinggal",
+       0.82,
+       1.18
+      ],
+      [
+       "terekam",
+       1.18,
+       1.62
+      ],
+      [
+       "semuanya.",
+       1.62,
+       2.0
+      ]
+     ],
+     "from": 7486,
+     "to": 7546,
+     "words": [
+      {
+       "w": "Siaran",
+       "from": 7486,
+       "to": 7499
+      },
+      {
+       "w": "yang",
+       "from": 7499,
+       "to": 7506
+      },
+      {
+       "w": "dia",
+       "from": 7506,
+       "to": 7511
+      },
+      {
+       "w": "tinggal",
+       "from": 7511,
+       "to": 7522
+      },
+      {
+       "w": "terekam",
+       "from": 7522,
+       "to": 7535
+      },
+      {
+       "w": "semuanya.",
+       "from": 7535,
+       "to": 7546
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Videonya ditonton dua juta orang. Bukan karena ikannya.",
+     "wordsSec": [
+      [
+       "Videonya",
+       0.0,
+       0.42
+      ],
+      [
+       "ditonton",
+       0.42,
+       0.82
+      ],
+      [
+       "2",
+       0.82,
+       1.1
+      ],
+      [
+       "juta",
+       1.1,
+       1.34
+      ],
+      [
+       "orang.",
+       1.34,
+       1.58
+      ],
+      [
+       "Bukan",
+       2.02,
+       2.34
+      ],
+      [
+       "karena",
+       2.34,
+       2.6
+      ],
+      [
+       "ikannya.",
+       2.6,
+       2.98
+      ]
+     ],
+     "from": 7563,
+     "to": 7652,
+     "words": [
+      {
+       "w": "Videonya",
+       "from": 7563,
+       "to": 7576
+      },
+      {
+       "w": "ditonton",
+       "from": 7576,
+       "to": 7588
+      },
+      {
+       "w": "dua",
+       "from": 7588,
+       "to": 7596
+      },
+      {
+       "w": "juta",
+       "from": 7596,
+       "to": 7603
+      },
+      {
+       "w": "orang.",
+       "from": 7603,
+       "to": 7610
+      },
+      {
+       "w": "Bukan",
+       "from": 7624,
+       "to": 7633
+      },
+      {
+       "w": "karena",
+       "from": 7633,
+       "to": 7641
+      },
+      {
+       "w": "ikannya.",
+       "from": 7641,
+       "to": 7652
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Sekarang, tiap gunung mendung, Dika yang tancap bambu.",
+     "wordsSec": [
+      [
+       "Sekarang,",
+       0.0,
+       0.52
+      ],
+      [
+       "tiap",
+       0.98,
+       1.32
+      ],
+      [
+       "gunung",
+       1.32,
+       1.56
+      ],
+      [
+       "mendung,",
+       1.56,
+       1.94
+      ],
+      [
+       "Dika",
+       2.34,
+       2.66
+      ],
+      [
+       "yang",
+       2.66,
+       2.84
+      ],
+      [
+       "tancap",
+       2.84,
+       3.24
+      ],
+      [
+       "bambu.",
+       3.24,
+       3.6
+      ]
+     ],
+     "from": 7670,
+     "to": 7778,
+     "words": [
+      {
+       "w": "Sekarang,",
+       "from": 7670,
+       "to": 7686
+      },
+      {
+       "w": "tiap",
+       "from": 7700,
+       "to": 7710
+      },
+      {
+       "w": "gunung",
+       "from": 7710,
+       "to": 7717
+      },
+      {
+       "w": "mendung,",
+       "from": 7717,
+       "to": 7729
+      },
+      {
+       "w": "Dika",
+       "from": 7741,
+       "to": 7750
+      },
+      {
+       "w": "yang",
+       "from": 7750,
+       "to": 7756
+      },
+      {
+       "w": "tancap",
+       "from": 7756,
+       "to": 7768
+      },
+      {
+       "w": "bambu.",
+       "from": 7768,
+       "to": 7778
+      }
+     ]
+    },
+    {
+     "style": "bisik",
+     "voice": "elevenlabs",
+     "text": "Sungai yang tiba-tiba surut itu bukan rezeki.",
+     "wordsSec": [
+      [
+       "Sungai",
+       0.0,
+       0.28
+      ],
+      [
+       "yang",
+       0.28,
+       0.42
+      ],
+      [
+       "tiba",
+       0.42,
+       0.66
+      ],
+      [
+       "-tiba",
+       0.66,
+       0.86
+      ],
+      [
+       "surut",
+       0.86,
+       1.26
+      ],
+      [
+       "itu",
+       1.26,
+       1.44
+      ],
+      [
+       "bukan",
+       1.44,
+       1.68
+      ],
+      [
+       "rezeki.",
+       1.68,
+       2.04
+      ]
+     ],
+     "from": 7796,
+     "to": 7857,
+     "words": [
+      {
+       "w": "Sungai",
+       "from": 7796,
+       "to": 7804
+      },
+      {
+       "w": "yang",
+       "from": 7804,
+       "to": 7808
+      },
+      {
+       "w": "tiba-tiba",
+       "from": 7808,
+       "to": 7822
+      },
+      {
+       "w": "surut",
+       "from": 7822,
+       "to": 7834
+      },
+      {
+       "w": "itu",
+       "from": 7834,
+       "to": 7839
+      },
+      {
+       "w": "bukan",
+       "from": 7839,
+       "to": 7846
+      },
+      {
+       "w": "rezeki.",
+       "from": 7846,
+       "to": 7857
+      }
+     ]
+    },
+    {
+     "style": "bisik",
+     "voice": "elevenlabs",
+     "text": "Itu sungai yang lagi tarik napas.",
+     "wordsSec": [
+      [
+       "Itu",
+       0.0,
+       0.32
+      ],
+      [
+       "sungai",
+       0.32,
+       0.6
+      ],
+      [
+       "yang",
+       0.6,
+       0.72
+      ],
+      [
+       "lagi",
+       0.72,
+       0.9
+      ],
+      [
+       "tarik",
+       0.9,
+       1.16
+      ],
+      [
+       "napas.",
+       1.16,
+       1.6
+      ]
+     ],
+     "from": 7872,
+     "to": 7920,
+     "words": [
+      {
+       "w": "Itu",
+       "from": 7872,
+       "to": 7882
+      },
+      {
+       "w": "sungai",
+       "from": 7882,
+       "to": 7890
+      },
+      {
+       "w": "yang",
+       "from": 7890,
+       "to": 7894
+      },
+      {
+       "w": "lagi",
+       "from": 7894,
+       "to": 7899
+      },
+      {
+       "w": "tarik",
+       "from": 7899,
+       "to": 7907
+      },
+      {
+       "w": "napas.",
+       "from": 7907,
+       "to": 7920
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Dan kentongan siang itu?",
+     "wordsSec": [
+      [
+       "Dan",
+       0.0,
+       0.32
+      ],
+      [
+       "kentongan",
+       0.32,
+       0.8
+      ],
+      [
+       "siang",
+       0.8,
+       1.04
+      ],
+      [
+       "itu.",
+       1.04,
+       1.22
+      ]
+     ],
+     "from": 7931,
+     "to": 7967,
+     "words": [
+      {
+       "w": "Dan",
+       "from": 7931,
+       "to": 7940
+      },
+      {
+       "w": "kentongan",
+       "from": 7940,
+       "to": 7955
+      },
+      {
+       "w": "siang",
+       "from": 7955,
+       "to": 7962
+      },
+      {
+       "w": "itu?",
+       "from": 7962,
+       "to": 7967
+      }
+     ]
+    },
+    {
+     "style": "bisik",
+     "voice": "elevenlabs",
+     "text": "Mbah Darmi mukulnya dari atas bukit. Sejak air turun satu jengkal.",
+     "wordsSec": [
+      [
+       "Mbah",
+       0.0,
+       0.22
+      ],
+      [
+       "darmi,",
+       0.22,
+       0.64
+      ],
+      [
+       "mukulnya",
+       1.26,
+       1.76
+      ],
+      [
+       "dari",
+       1.76,
+       1.96
+      ],
+      [
+       "atas",
+       1.96,
+       2.24
+      ],
+      [
+       "bukit.",
+       2.24,
+       2.5
+      ],
+      [
+       "Sejak",
+       3.06,
+       3.5
+      ],
+      [
+       "air",
+       3.5,
+       3.68
+      ],
+      [
+       "turun",
+       3.68,
+       4.1
+      ],
+      [
+       "satu",
+       4.1,
+       4.34
+      ],
+      [
+       "jengkal.",
+       4.34,
+       4.78
+      ]
+     ],
+     "from": 7981,
+     "to": 8125,
+     "words": [
+      {
+       "w": "Mbah",
+       "from": 7981,
+       "to": 7988
+      },
+      {
+       "w": "Darmi",
+       "from": 7988,
+       "to": 8000
+      },
+      {
+       "w": "mukulnya",
+       "from": 8019,
+       "to": 8034
+      },
+      {
+       "w": "dari",
+       "from": 8034,
+       "to": 8040
+      },
+      {
+       "w": "atas",
+       "from": 8040,
+       "to": 8048
+      },
+      {
+       "w": "bukit.",
+       "from": 8048,
+       "to": 8056
+      },
+      {
+       "w": "Sejak",
+       "from": 8073,
+       "to": 8086
+      },
+      {
+       "w": "air",
+       "from": 8086,
+       "to": 8092
+      },
+      {
+       "w": "turun",
+       "from": 8092,
+       "to": 8104
+      },
+      {
+       "w": "satu",
+       "from": 8104,
+       "to": 8111
+      },
+      {
+       "w": "jengkal.",
+       "from": 8111,
+       "to": 8125
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Di kampungmu ada pamali yang ternyata masuk akal? Ceritain di komentar.",
+     "wordsSec": [
+      [
+       "Di",
+       0.0,
+       0.14
+      ],
+      [
+       "kampungmu",
+       0.14,
+       0.64
+      ],
+      [
+       "ada",
+       0.64,
+       0.96
+      ],
+      [
+       "pamali",
+       0.96,
+       1.38
+      ],
+      [
+       "yang",
+       1.38,
+       1.52
+      ],
+      [
+       "ternyata",
+       1.52,
+       1.86
+      ],
+      [
+       "masuk",
+       1.86,
+       2.06
+      ],
+      [
+       "akal.",
+       2.06,
+       2.42
+      ],
+      [
+       "Ceritain",
+       2.7,
+       3.1
+      ],
+      [
+       "di",
+       3.1,
+       3.2
+      ],
+      [
+       "komentar.",
+       3.2,
+       3.52
+      ]
+     ],
+     "from": 8140,
+     "to": 8246,
+     "words": [
+      {
+       "w": "Di",
+       "from": 8140,
+       "to": 8144
+      },
+      {
+       "w": "kampungmu",
+       "from": 8144,
+       "to": 8159
+      },
+      {
+       "w": "ada",
+       "from": 8159,
+       "to": 8169
+      },
+      {
+       "w": "pamali",
+       "from": 8169,
+       "to": 8182
+      },
+      {
+       "w": "yang",
+       "from": 8182,
+       "to": 8186
+      },
+      {
+       "w": "ternyata",
+       "from": 8186,
+       "to": 8196
+      },
+      {
+       "w": "masuk",
+       "from": 8196,
+       "to": 8202
+      },
+      {
+       "w": "akal?",
+       "from": 8202,
+       "to": 8213
+      },
+      {
+       "w": "Ceritain",
+       "from": 8221,
+       "to": 8233
+      },
+      {
+       "w": "di",
+       "from": 8233,
+       "to": 8236
+      },
+      {
+       "w": "komentar.",
+       "from": 8236,
+       "to": 8246
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

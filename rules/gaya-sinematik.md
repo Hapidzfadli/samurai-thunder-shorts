@@ -25,15 +25,15 @@
 - **Dunia padat dan berlapis**: tanah bertekstur (lapisan tanah di dinding parit, batu, rumput), barisan pohon dan bangunan di latar belakang sampai cakrawala, properti tematik di tengah (karung pasir, kawat, tumpukan selongsong, jaring kamuflase), detail kecil di depan. Ikuti Standar Inti no. 7–9 (`rules/README.md`).
 
 ## 4. Tokoh 2.5D
-- Tokoh = **ilustrasi 2D dari kode** (`tokoh2d.tsx`, gaya "bocah hacker"): kepala bulat dengan **wajah kartun 2D**, garis tinta tebal, berpakaian sesuai peran. Tokoh latar banyak dan ikut bergerak.
+- Tokoh = **gaya "Hacker Gagal" default** (`drawRetro`/`RetroCard`, 4 tampak, 9 ekspresi, gerak hidup; `tokoh2d.tsx` = arsip): kepala bulat dengan **wajah kartun 2D**, garis tinta tebal, berpakaian sesuai peran. Tokoh latar banyak dan ikut bergerak.
 - **Skala tokoh vs. subjek besar**: di acuan, tokoh sering kecil (±10–20% tinggi layar) karena subjeknya kendaraan besar. Aturan kita: tokoh **utama** tetap ≥ 40% tinggi layar di hook & close-up (Standar Inti no. 10); shot lebar/aerial yang memamerkan skala benda besar boleh tokoh kecil, asal wajahnya tetap terbaca (kontras, tidak tertutup) dan shot itu ≤ 3 dtk.
 - Kartu tokoh 2D selalu punya bayangan kontak, ikut DoF & grading set (Standar Inti no. 2). Kapsul 3D tidak dipakai.
 
 ## 5. Narasi & subtitle
-- **Hook** sama dengan pola kita: kalimat pertama "Pria ini [hal absurd] …" dengan aksi absurd terlihat di frame 0.
+- **Hook kalimat**: mengikuti `standar-cerita.md` §7 (bukan lagi "Pria ini …"); aksi absurd/aturan aneh tetap terlihat di frame 0.
 - **Frame 0 langsung di tengah aksi (in medias res)**: kamera sudah bergerak dan benda sudah beraksi (acuan: tank sudah menukik ke parit berlumpur di 0,13 dtk). Tanpa fade-in, tanpa judul layar penuh, tanpa establishing shot diam.
 - **Gag teks diegetik**: tempelkan lelucon visual pada benda di dunia 3D yang menjawab kata narasi (acuan: tulisan "WELCOME" dicat di atap tank saat narasi "doormat"). Teks dicat/ditempel sebagai tekstur (decal) mengikuti cahaya, bukan overlay 2D. Minimal 1 gag per video.
-- **Tempo cepat**: ±170–180 kata/menit (setara ±230 kata/menit narasi Inggris acuan), kalimat pendek, nyaris tanpa jeda; tiap kata kunci muncul sebagai aksi di layar (Standar Inti no. 5).
+- **Tempo narasi**: ikuti `standar-cerita.md` §2–§4 (130–150 kata/menit, kalimat 4–10 kata, jeda 0,2–0,55 dtk; angka tempo tank lama tidak berlaku); tiap kata kunci muncul sebagai aksi di layar (Standar Inti no. 5).
 - **Subtitle potongan 1–3 kata** (terukur: ganti potongan tiap ±0,2–0,7 dtk mengikuti kata): huruf sans tebal membulat putih dengan garis + bayangan gelap, tanpa kotak latar; tinggi huruf ±3% tinggi layar (≈ 56–60 px pada 1920), pusat di ±68–72% tinggi layar.
 - **Animasi pop tiap potongan**: muncul skala 1,18 → 1,0 dalam 3 frame (±0,1 dtk) dengan *ease-out*, tanpa fade. Kata kunci **kuning** memudar masuk ±0,25 dtk, tahan selama kata diucapkan, lalu memudar kembali ke putih ±0,3 dtk (bukan langsung).
 - Watermark kecil di pojok kiri atas.
@@ -72,7 +72,7 @@ Hasil pengamatan close-up frame acuan dan cara membuatnya di pipeline kita (Blen
 - Cara di Three.js: `DirectionalLight` hangat + bayangan lunak (PCSS/`shadow.radius`, map 4096) + HDRI golden hour sebagai IBL + `HemisphereLight` biru/kuning + N8AO kuat + `FogExp2` warna langit + Bloom ringan. Untuk GI sejati: **bake lightmap/AO di Blender Cycles** (CPU/GPU Colab, sudah terbukti jalan) ke tekstur kedua (`uv2`, `lightMap`/`aoMap`) untuk set statis; benda bergerak tetap pakai cahaya real-time.
 
 **Tokoh**
-- **Ilustrasi 2D dari kode** (`src/videos/uji-acuan/tokoh2d.tsx` `gambarTokoh`/`Kapsul`, hewan `hewan2d.tsx`): garis tinta tebal hanya pada tokoh, dunia tanpa outline → tokoh selalu menonjol. Detail di `character-action.md` §0.
+- **Hacker Gagal default** (`src/characters/` `drawRetro`/`RetroCard`; hewan `hewan2d.tsx`): garis tinta tebal hanya pada tokoh, dunia tanpa outline → tokoh selalu menonjol. Detail di `character-action.md` §0.
 
 **Kamera & lensa**
 - Lensa sedang–tele (setara 35–85 mm), DoF dangkal pada close-up, **motion blur berat** saat kamera/benda cepat, vignette tipis, grain halus.
@@ -80,7 +80,7 @@ Hasil pengamatan close-up frame acuan dan cara membuatnya di pipeline kita (Blen
 **Kemungkinan alat acuan**: hasil GI, motion blur, dan bayangannya khas render path-tracing/real-time GI (Blender Cycles/EEVEE atau Unreal Engine 5). Kita mendekatinya dengan bake Blender + Three.js; bila ingin setara penuh, render set di Blender Cycles Colab T4 (lebih lambat, lihat `rules/render-colab.md`).
 
 ## 9. Acuan implementasi: klip uji "Keset" (8 Des 2026, disetujui user)
-Contoh kerja yang lolos standar ini: **[`src/videos/uji-acuan/`](../src/videos/uji-acuan/)** → `exports/uji-gaya-acuan-30fps.mp4` (komposisi `UjiAcuan`). Video baru menyalin pola dan modulnya, bukan mulai dari nol.
+Contoh kerja yang lolos standar ini: **[`src/videos/uji-acuan/`](../src/videos/uji-acuan/)** → [`uji-gaya-acuan-30fps.mp4`](https://github.com/Hapidzfadli/pzclip-video/blob/main/uji-gaya-acuan-30fps.mp4) (komposisi `UjiAcuan`). Video baru menyalin pola dan modulnya, bukan mulai dari nol.
 
 **Detail alam wajib** (modul [`alam.tsx`](../src/videos/uji-acuan/alam.tsx), semua deterministik per frame):
 - **Air**: permukaan `Water` (three/examples) berpantulan nyata + normal map riak bergerak (`time = detik × 0,45`), **keruh**: transparan (`alpha` ±0,4) di atas dasar lumpur cokelat; riak melingkar berulang di sekitar benda yang terendam (`Riak`); genangan kecil mengilap di tanah (`Genangan`).

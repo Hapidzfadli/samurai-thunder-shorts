@@ -1,4 +1,12 @@
 import "@fontsource/anton/400.css";
+import { PawangHujan, PratinjauPawangHujan, PH_FRAMES, PH_PICKS } from "./videos/pawang-hujan";
+import { LeleSumur, PratinjauLeleSumur, LS_FRAMES, LS_PICKS } from "./videos/lele-sumur";
+import { LompatBareng, PratinjauLompatBareng, LB_FRAMES, LB_PICKS } from "./videos/lompat-bareng";
+import { PohonAsam, PratinjauPohonAsam, PA_FRAMES, PA_PICKS } from "./videos/pohon-asam";
+import { PerangRendang, PratinjauPerangRendang, PR_FRAMES, PR_PICKS } from "./videos/perang-rendang";
+import { Biopori, PratinjauBiopori, BP_FRAMES, BP_PICKS } from "./videos/biopori";
+import { KentutBalon, PratinjauKentutBalon, KB_FRAMES, KB_PICKS } from "./videos/kentut-balon";
+import { SungaiBambu, ThumbSungaiBambu, PratinjauSungaiBambu, SB_FRAMES, SB_PICKS } from "./videos/sungai-bambu";
 import { UjiAcuan, PratinjauUjiAcuan, UJI_ACUAN_FRAMES, UJI_ACUAN_PICKS } from "./videos/uji-acuan";
 import "@fontsource/inter/600.css";
 import "@fontsource/inter/800.css";
@@ -35,8 +43,11 @@ import { DIMAS as DIMAS_2D, BU_IJAH as BU_IJAH_2D } from "./videos/dimas-genteng
 import { TremLodz, PratinjauTremLodz, TREM_LODZ_FRAMES, TREM_PICKS } from "./videos/trem-lodz";
 import { UjiBadanHidup, UJI_BADAN_FRAMES, UjiWajahHidup, UJI_FRAMES } from "./videos/marshall/uji";
 import { SheetWajahHidup, StripKedip } from "./characters/sheets/WajahHidupSheet";
+import { SheetUpgradeTokoh } from "./characters/sheets/UpgradeTokohSheet";
+import { SheetAksesori } from "./characters/sheets/AksesoriSheet";
 import { RoySullivan, PratinjauRoy, PratinjauCepatRoy, PRATINJAU_STEP, ROY_PICKS, ROY_FRAMES } from "./videos/roy-sullivan";
 import { SheetGerakRetro } from "./characters/sheets/MotionSheetRetro";
+import { SheetAksiKerja } from "./characters/sheets/AksiSheet";
 import {
   KotakKomputer,
   KOMPLEKS_FRAMES,
@@ -112,6 +123,7 @@ import {
   SheetPemeranBateraiBantal,
 } from "./videos/baterai-bantal";
 import { KitCatalog, KIT_CATALOG_FRAMES } from "./kits/KitCatalog";
+import { QaKampungModern, QA_KM_FRAMES } from "./kits/kampung-modern/QaKampungModern";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -133,6 +145,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="SheetPemeranDokterBakteri" component={SheetPemeranDokterBakteri} durationInFrames={1} fps={30} width={2400} height={1200} />
 
       {/* ================================================================ VIDEO 4: KENAPA KERETA BAWA PASIR? (60 fps Hybrid PBR) */}
+      <Composition id="SheetAksesori" component={SheetAksesori} durationInFrames={1} fps={30} width={2400} height={1960} />
+      <Composition id="SheetUpgradeTokoh" component={SheetUpgradeTokoh} durationInFrames={1} fps={30} width={2400} height={1760} />
       <Composition id="SheetWajahHidup" component={SheetWajahHidup} durationInFrames={1} fps={60} width={1900} height={980} />
       <Composition id="StripKedip" component={StripKedip} durationInFrames={1} fps={60} width={1900} height={520} />
       <Composition id="SheetBadanHidup" component={SheetBadanHidup} durationInFrames={1} fps={60} width={1000} height={1000} />
@@ -182,6 +196,23 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="LembarGerakanContoh" component={() => <LembarGerakan judul="Lembar Gerakan — Bu Ijah (contoh gerakan khusus)" tokoh={BU_IJAH_2D} gerakan={[MENCUCI]} />} durationInFrames={1} fps={30} width={1800} height={480} />
       <Composition id="KambingKabur" component={KambingKabur} durationInFrames={KAMBING_KABUR_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
       <Composition id="PratinjauKambingKabur" component={PratinjauKambingKabur} durationInFrames={KK_PICKS.length} fps={30} width={1080} height={1920} />
+      <Composition id="PawangHujan" component={PawangHujan} durationInFrames={PH_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
+      <Composition id="PratinjauPawangHujan" component={PratinjauPawangHujan} durationInFrames={PH_PICKS.length} fps={30} width={1080} height={1920} />
+      <Composition id="LompatBareng" component={LompatBareng} durationInFrames={LB_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
+      <Composition id="PratinjauLompatBareng" component={PratinjauLompatBareng} durationInFrames={LB_PICKS.length} fps={30} width={1080} height={1920} />
+      <Composition id="PohonAsam" component={PohonAsam} durationInFrames={PA_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
+      <Composition id="PratinjauPohonAsam" component={PratinjauPohonAsam} durationInFrames={PA_PICKS.length} fps={30} width={1080} height={1920} />
+      <Composition id="PerangRendang" component={PerangRendang} durationInFrames={PR_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
+      <Composition id="PratinjauPerangRendang" component={PratinjauPerangRendang} durationInFrames={PR_PICKS.length} fps={30} width={1080} height={1920} />
+      <Composition id="LeleSumur" component={LeleSumur} durationInFrames={LS_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
+      <Composition id="PratinjauLeleSumur" component={PratinjauLeleSumur} durationInFrames={LS_PICKS.length} fps={30} width={1080} height={1920} />
+      <Composition id="Biopori" component={Biopori} durationInFrames={BP_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
+      <Composition id="PratinjauBiopori" component={PratinjauBiopori} durationInFrames={BP_PICKS.length} fps={30} width={1080} height={1920} />
+      <Composition id="KentutBalon" component={KentutBalon} durationInFrames={KB_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
+      <Composition id="SungaiBambu" component={SungaiBambu} durationInFrames={SB_FRAMES} fps={30} width={1920} height={1080} defaultProps={{ withAudio: true, uji: "" }} />
+      <Composition id="PratinjauSungaiBambu" component={PratinjauSungaiBambu} durationInFrames={SB_PICKS.length} fps={30} width={1920} height={1080} />
+      <Composition id="ThumbSungaiBambu" component={ThumbSungaiBambu} durationInFrames={1} fps={30} width={1280} height={720} />
+      <Composition id="PratinjauKentutBalon" component={PratinjauKentutBalon} durationInFrames={KB_PICKS.length} fps={30} width={1080} height={1920} />
       <Composition id="UjiAcuan" component={UjiAcuan} durationInFrames={UJI_ACUAN_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
       <Composition id="PratinjauUjiAcuan" component={PratinjauUjiAcuan} durationInFrames={UJI_ACUAN_PICKS.length} fps={30} width={1080} height={1920} />
       <Composition id="UjiWajahHidup" component={UjiWajahHidup} durationInFrames={UJI_FRAMES} fps={60} width={1080} height={1920} />
@@ -213,7 +244,7 @@ export const RemotionRoot: React.FC = () => {
       {[0, 1, 2].map((i) => (
         <Composition key={i} id={`SheetAksiKotak${i + 1}`} component={SheetAksiKotak} defaultProps={{ part: i }} durationInFrames={1} fps={30} width={2400} height={1960} />
       ))}
-      <Composition id="SheetPropsKotak" component={SheetPropsKotak} durationInFrames={1} fps={30} width={2400} height={1560} />
+      <Composition id="SheetPropsKotak" component={SheetPropsKotak} durationInFrames={1} fps={30} width={2400} height={1760} />
       {[
         ["A", LatarKotakA],
         ["B", LatarKotakB],
@@ -233,7 +264,10 @@ export const RemotionRoot: React.FC = () => {
       {[0, 1, 2, 3].map((i) => (
         <Composition key={i} id={`SheetGerakRetro${i + 1}`} component={SheetGerakRetro} defaultProps={{ part: i }} durationInFrames={1} fps={30} width={2400} height={i < 3 ? 2430 : 980} />
       ))}
+      <Composition id="SheetAksiKerja" component={SheetAksiKerja} defaultProps={{ part: 0 }} durationInFrames={1} fps={30} width={2120} height={5700} />
+      <Composition id="SheetAksiSinkron" component={SheetAksiKerja} defaultProps={{ part: 1 }} durationInFrames={1} fps={30} width={2660} height={1460} />
       <Composition id="WatermarkSaja" component={Watermark} durationInFrames={1} fps={30} width={1080} height={1920} />
+      <Composition id="QaKampungModern" component={QaKampungModern} durationInFrames={QA_KM_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="KitCatalog" component={KitCatalog} durationInFrames={KIT_CATALOG_FRAMES} fps={60} width={1920} height={1080} />
     </>
   );
