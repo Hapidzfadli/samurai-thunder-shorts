@@ -112,8 +112,8 @@ export const tetanggaAt = (f: number, s: -1 | 1): Pos => (f < ls(2) ? { at: [s *
 /* ---------------------------------------------------------------- kamera: [frame, pos xyz, look xyz, fov, roll] */
 export const KUNCI: KunciKamera[] = [
   // 0 hook: dua tetangga sudah tarik-menarik pagar, kamera bergerak sejak frame 0
-  [0, 1.6, 1.45, 19.6, 0, 1.15, 15.6, 44, 5],
-  [di(0, 0.6), -0.9, 1.5, 19.3, 0, 1.15, 15.6, 44, 0],
+  [0, 1.4, 1.5, 20.4, 0, 1.05, 15.6, 46, 5],
+  [di(0, 0.6), -0.8, 1.55, 20.1, 0, 1.05, 15.6, 46, 0],
   [akhir(0) - 2, -3.0, 6.5, 16.0, -3.5, 1.6, 6.0, 48, -6],
   // 1 dua tentara + tank: dari belakang tank Indonesia ke tank Malaysia di seberang
   [ls(1) + 14, -21.0, 3.4, 4.6, -7, 2.0, 0.0, 44, 6],
@@ -126,8 +126,8 @@ export const KUNCI: KunciKamera[] = [
   [ls(3) + 12, -1.7, 1.6, 4.0, -5.4, 1.15, 0.5, 46, 5],
   [akhir(3) - 4, -2.1, 1.5, 3.2, -5.4, 1.15, 0.6, 44, 0],
   // 4 komandan: "Serbu!"
-  [ls(4) + 8, -5.0, 1.45, 3.4, -7.0, 1.3, 0.8, 40, -3],
-  [akhir(4) - 4, -5.2, 1.5, 3.1, -7.0, 1.32, 0.8, 38, 0],
+  [ls(4) + 8, -8.5, 1.45, 3.1, -7.0, 1.3, 0.8, 40, -3],
+  [akhir(4) - 4, -8.3, 1.5, 2.9, -7.0, 1.32, 0.8, 38, 0],
   // 5 seberang juga ngerti: tele melintasi batas ke kubu Malaysia
   [ls(5) + 12, -2.6, 1.7, 2.6, 5.4, 1.2, 0.8, 34, -5],
   [akhir(5) - 4, -1.8, 1.6, 2.4, 5.4, 1.25, 0.6, 30, 0],
@@ -135,7 +135,7 @@ export const KUNCI: KunciKamera[] = [
   [ls(6) + 8, 3.3, 1.45, 2.9, 5.4, 1.3, 0.6, 40, 3],
   [akhir(6) - 4, 3.5, 1.45, 2.7, 5.4, 1.32, 0.6, 38, 0],
   // 7 kode bahasa Jawa halus: komandan membaca kertas
-  [ls(7) + 12, -8.7, 1.5, 3.4, -7.0, 1.3, 0.8, 40, 4],
+  [ls(7) + 12, -8.9, 1.5, 3.4, -7.0, 1.3, 0.8, 40, 4],
   [akhir(7) - 4, -8.9, 1.5, 3.1, -7.0, 1.32, 0.8, 38, 0],
   // 8 pasukan sendiri bingung
   [ls(8) + 12, -1.9, 1.7, 4.6, -5.4, 1.1, 0.6, 48, -4],
@@ -161,8 +161,8 @@ export const KUNCI: KunciKamera[] = [
   [di(14, 0.5), 1.1, 1.4, 8.7, 1.85, 0.9, KUALI_Z, 44, -4],
   [akhir(14) - 4, 1.25, 1.4, 8.5, 1.9, 0.9, KUALI_Z, 44, 0],
   // 15 semua duduk di tengah, bawa piring
-  [ls(15) + 10, 0, 1.5, 12.0, 0, 0.9, MEJA_Z - 0.4, 48, 0],
-  [akhir(15) - 4, 0, 2.0, 13.6, 0, 0.9, MEJA_Z - 0.4, 52, 0],
+  [ls(15) + 10, 0, 2.1, 11.0, 0, 0.95, MEJA_Z - 0.6, 46, 0],
+  [akhir(15) - 4, 0, 2.4, 12.2, 0, 0.95, MEJA_Z - 0.6, 50, 0],
   // 16 pagi: dua jenderal datang dengan jip, mau marah
   [ls(16) + 12, 0, 2.6, 16.0, 0, 1.2, 5.0, 50, -5],
   [akhir(16) - 4, 0, 2.0, 13.4, 0, 1.3, 6.0, 46, 0],

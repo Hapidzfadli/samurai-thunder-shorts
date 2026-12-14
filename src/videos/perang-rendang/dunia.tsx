@@ -59,7 +59,7 @@ export const Bendera: React.FC<{ position: Vec3; jenis: "id" | "my"; f: number; 
 
 /* ---------------------------------------------------------------- karung pasir */
 const karungTex = () => canvasTex(256, 256, (c) => {
-  c.fillStyle = "#c8b07a"; c.fillRect(0, 0, 256, 256);
+  c.fillStyle = "#b89a62"; c.fillRect(0, 0, 256, 256);
   c.globalAlpha = 0.25; c.strokeStyle = "#8a7444";
   for (let i = 0; i < 256; i += 6) { c.beginPath(); c.moveTo(i, 0); c.lineTo(i, 256); c.stroke(); c.beginPath(); c.moveTo(0, i); c.lineTo(256, i); c.stroke(); }
   c.globalAlpha = 1; blotch(c, 40, ["#b89c66", "#d8c08a", "#a88e5a"], 8, 30, 4, 0.3);
@@ -74,7 +74,7 @@ export const DindingKarung: React.FC<{ x: number; z0: number; z1: number; baris?
       const off = b % 2 ? L / 2 : 0;
       for (let z = z0 + off; z < z1 - 0.2; z += L) {
         const k = out.length;
-        out.push({ p: [x + (rnd(k + seed) - 0.5) * 0.05, 0.15 + b * 0.29, z + L / 2], r: (rnd(k * 3 + seed) - 0.5) * 0.12, s: [0.22, 0.17, 0.33], late: z + L / 2 > zBangun ? 1 : 0 });
+        out.push({ p: [x + (rnd(k + seed) - 0.5) * 0.05, 0.15 + b * 0.29, z + L / 2], r: (rnd(k * 3 + seed) - 0.5) * 0.12, s: [0.2, 0.13, 0.31], late: z + L / 2 > zBangun ? 1 : 0 });
       }
     }
     // urutan jatuh untuk bagian yang sedang dibangun
@@ -89,7 +89,7 @@ export const DindingKarung: React.FC<{ x: number; z0: number; z1: number; baris?
         const drop = o.late > 0 ? Math.max(0, 1 - (bangun - o.late) * 8) : 0;
         return (
           <mesh key={i} position={[o.p[0], o.p[1] + drop * 1.2, o.p[2]]} rotation={[0, o.r, 0]} scale={o.s} castShadow receiveShadow>
-            <sphereGeometry args={[1, 14, 10]} />
+            <boxGeometry args={[1.9, 1.8, 1.9]} />
             <meshStandardMaterial map={tex} color={warna} roughness={0.95} />
           </mesh>
         );
@@ -136,7 +136,7 @@ export const KualiRendang: React.FC<{ position: Vec3; f: number; malam: number; 
       ))}
       <pointLight position={[0, 0.5, 0.1]} color="#ff9a40" intensity={(2 + malam * 10) * nyala} distance={6} decay={2} />
       {/* kuali hitam + gagang */}
-      <mesh position={[0, 0.42, 0]} rotation={[Math.PI, 0, 0]} castShadow><sphereGeometry args={[0.34, 24, 10, 0, Math.PI * 2, 0, Math.PI / 2.6]} /><meshStandardMaterial color="#1e1c1c" metalness={0.5} roughness={0.45} side={THREE.DoubleSide} /></mesh>
+      <mesh position={[0, 0.42, 0]} rotation={[Math.PI, 0, 0]} castShadow><sphereGeometry args={[0.34, 24, 10, 0, Math.PI * 2, 0, Math.PI / 2.6]} /><meshStandardMaterial color="#1e1c1c" metalness={0.05} roughness={0.7} side={THREE.DoubleSide} /></mesh>
       {[-1, 1].map((s) => <mesh key={s} position={[s * 0.36, 0.42, 0]} rotation={[0, 0, Math.PI / 2]}><torusGeometry args={[0.05, 0.012, 6, 12, Math.PI]} /><meshStandardMaterial color="#1e1c1c" /></mesh>)}
       {/* kuah rendang + daging */}
       <mesh position={[0, 0.4, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.29, 24]} /><meshStandardMaterial color="#5a2a14" roughness={0.35} /></mesh>
@@ -207,8 +207,8 @@ export const MejaPanjang: React.FC<{ position: Vec3; w: number; f: number; isi?:
   const n = Math.floor(w / 0.6);
   return (
     <group position={position}>
-      <mesh position={[0, 0.74, 0]} castShadow receiveShadow><boxGeometry args={[w, 0.05, 0.9]} /><meshStandardMaterial map={kain} roughness={0.85} /></mesh>
-      {[-1, 1].flatMap((sx) => [-1, 1].map((sz) => <mesh key={`${sx}${sz}`} position={[sx * (w / 2 - 0.12), 0.36, sz * 0.36]} castShadow><boxGeometry args={[0.07, 0.72, 0.07]} /><meshStandardMaterial color="#7a5632" roughness={0.8} /></mesh>))}
+      <mesh position={[0, 0.6, 0]} castShadow receiveShadow><boxGeometry args={[w, 0.05, 0.9]} /><meshStandardMaterial map={kain} roughness={0.85} /></mesh>
+      {[-1, 1].flatMap((sx) => [-1, 1].map((sz) => <mesh key={`${sx}${sz}`} position={[sx * (w / 2 - 0.12), 0.29, sz * 0.36]} castShadow><boxGeometry args={[0.07, 0.58, 0.07]} /><meshStandardMaterial color="#7a5632" roughness={0.8} /></mesh>))}
       {/* bangku di belakang meja */}
       <mesh position={[0, 0.42, -0.72]} castShadow receiveShadow><boxGeometry args={[w, 0.05, 0.32]} /><meshStandardMaterial color="#8a6438" roughness={0.8} /></mesh>
       {[-1, 0, 1].map((k) => <mesh key={k} position={[k * (w / 2 - 0.2), 0.2, -0.72]}><boxGeometry args={[0.06, 0.4, 0.28]} /><meshStandardMaterial color="#6a4a28" /></mesh>)}
@@ -217,14 +217,14 @@ export const MejaPanjang: React.FC<{ position: Vec3; w: number; f: number; isi?:
         const x = -w / 2 + 0.3 + i * 0.6;
         return (
           <group key={i}>
-            <PiringRendang position={[x, 0.765, -0.15]} seed={i} />
-            {isi > 0.5 && <GelasTehTarik position={[x + 0.2, 0.765, 0.1]} />}
+            <PiringRendang position={[x, 0.625, -0.15]} seed={i} />
+            {isi > 0.5 && <GelasTehTarik position={[x + 0.2, 0.625, 0.1]} />}
           </group>
         );
       })}
       {isi > 0.5 && (
-        <group position={[0, 0.77, 0.2]}>
-          <mesh rotation={[Math.PI, 0, 0]}><sphereGeometry args={[0.26, 20, 8, 0, Math.PI * 2, 0, Math.PI / 2.6]} /><meshStandardMaterial color="#1e1c1c" metalness={0.5} roughness={0.45} side={THREE.DoubleSide} /></mesh>
+        <group position={[0, 0.63, 0.2]}>
+          <mesh rotation={[Math.PI, 0, 0]}><sphereGeometry args={[0.26, 20, 8, 0, Math.PI * 2, 0, Math.PI / 2.6]} /><meshStandardMaterial color="#1e1c1c" metalness={0.05} roughness={0.7} side={THREE.DoubleSide} /></mesh>
           <mesh position={[0, -0.02, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.22, 20]} /><meshStandardMaterial color="#5a2a14" roughness={0.35} /></mesh>
           <Uap at={[0, 0, 0]} f={f} n={4} />
         </group>

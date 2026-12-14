@@ -115,7 +115,7 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
   // pasukan figuran: kubu (L3–L9), debat penonton (L13–14), duduk (L15–17), penonton penalti (L18–22)
   const fig: { w: RetroParams; at: Vec3; tinggi: number }[] = [];
   const addKubu = (arr: typeof PASUKAN_ID, s: -1 | 1) => {
-    const zs = [-1.7, -0.6, 1.7, 2.7];
+    const zs = [-1.9, -0.8, 1.9, 2.8];
     arr.slice(0, 4).forEach((w, i) => {
       const bingung = s === -1 && f >= ls(8) && f < ls(9);
       fig.push({ w: stand({ ...w, view: "front" } as RetroParams, "tegak", [[0, "datar"], [ls(4), s === -1 ? "bangga" : "kaget"], [ls(5), bingung ? "bingung" : "senang"], [ls(8), bingung || s === -1 ? "bingung" : "senang"]], 100 + i + (s > 0 ? 20 : 0), s === -1 ? [[ls(8) + 8 + i * 4, "shrug", 1]] : [[ls(6) + 10 + i * 3, "wave", 0.6]]), at: [s * 5.4 + (i % 2 ? 0.3 : -0.2) * s, 0, zs[i]], tinggi: w.tinggi });
@@ -311,17 +311,17 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
 };
 
 /* ---------------------------------------------------------------- lapisan 2D: balon kata + callout */
-const Balon: React.FC<{ f: number; t0: number; t1: number; at: Vec3; teks: string; ekor?: "kiri" | "kanan"; dy?: number; warna?: string }> = ({ f, t0, t1, at, teks, ekor = "kiri", dy = -170, warna = "#ffffff" }) => {
+const Balon: React.FC<{ f: number; t0: number; t1: number; at: Vec3; teks: string; ekor?: "kiri" | "kanan"; dy?: number; warna?: string }> = ({ f, t0, t1, at, teks, ekor = "kiri", dy = -50, warna = "#ffffff" }) => {
   if (f < t0 || f >= t1) return null;
   const cam = camAt(f);
   const pr = projectWorldToScreen(at, { pos: cam.pos, look: cam.look, fov: cam.fov }, 1080, 1920);
   if (!pr.visible) return null;
   const p = clamp01((f - t0) / 7), out = clamp01((t1 - f) / 5);
   const s = (p < 0.6 ? lerp(0.5, 1.12, p / 0.6) : lerp(1.12, 1, (p - 0.6) / 0.4)) * out;
-  const x = Math.max(200, Math.min(880, pr.x)), y = Math.max(220, pr.y + dy);
+  const x = Math.max(260, Math.min(820, pr.x)), y = Math.max(330, Math.min(1150, pr.y + dy));
   return (
     <div style={{ position: "absolute", left: x, top: y, transform: `translate(-50%,-100%) scale(${s})`, transformOrigin: ekor === "kiri" ? "20% 100%" : "80% 100%" }}>
-      <div style={{ background: warna, border: "7px solid #22160f", borderRadius: 40, padding: "18px 34px", fontFamily: "PoppinsXB, Arial Black, sans-serif", fontSize: 50, color: "#22160f", whiteSpace: "nowrap", boxShadow: "0 8px 0 rgba(0,0,0,0.25)" }}>{teks}</div>
+      <div style={{ background: warna, border: "7px solid #22160f", borderRadius: 40, padding: "22px 40px", fontFamily: "PoppinsXB, Arial Black, sans-serif", fontSize: 66, color: "#22160f", whiteSpace: "nowrap", boxShadow: "0 8px 0 rgba(0,0,0,0.25)" }}>{teks}</div>
       <svg width={60} height={46} style={{ position: "absolute", bottom: -38, [ekor === "kiri" ? "left" : "right"]: 46 }}><path d={ekor === "kiri" ? "M4 0 L40 0 L10 42 Z" : "M20 0 L56 0 L50 42 Z"} fill={warna} stroke="#22160f" strokeWidth={7} strokeLinejoin="round" /><rect x={0} y={0} width={60} height={8} fill={warna} /></svg>
     </div>
   );
@@ -336,10 +336,10 @@ const Callout2D: React.FC<{ f: number }> = ({ f }) => {
     <>
       <Balon f={f} t0={wf(4, 2) - 2} t1={ls(5) + 6} at={[-7.0, 1.9, 0.8]} teks="SERBUUU!" warna="#ffe14a" />
       <Balon f={f} t0={wf(6, 2) - 2} t1={ls(7)} at={[5.4, 1.9, 0.6]} teks="Sabar, kejap!" ekor="kanan" />
-      <Balon f={f} t0={wf(7, 4) - 4} t1={ls(8)} at={[-7.0, 1.9, 0.8]} teks="Nyuwun sewu… monggo maju" />
+      <Balon f={f} t0={wf(7, 4) - 4} t1={ls(8)} at={[-7.0, 1.9, 0.8]} teks="Nyuwun sewu… monggo" />
       <Balon f={f} t0={wf(11, 3) - 4} t1={ls(12)} at={[4.1, 1.9, 4.5]} teks="Lebaran pulang gak?" ekor="kanan" />
-      <Balon f={f} t0={wf(13, 5) - 4} t1={ls(14)} at={[-0.72, 1.9, DEBAT_Z]} teks="Rendang kami!" dy={-200} />
-      <Balon f={f} t0={wf(13, 6)} t1={ls(14)} at={[0.72, 1.9, DEBAT_Z]} teks="Rendang kami!" ekor="kanan" dy={-60} />
+      <Balon f={f} t0={wf(13, 5) - 4} t1={ls(14)} at={[-0.72, 1.9, DEBAT_Z]} teks="Rendang kami!" dy={-180} />
+      <Balon f={f} t0={wf(13, 6)} t1={ls(14)} at={[0.72, 1.9, DEBAT_Z]} teks="Rendang kami!" ekor="kanan" dy={-20} />
       {f >= wf(10, 6) && f < ls(11) && <ScreenCallout worldPos={[4.1, 1.7, 4.5]} cam={c} label="SEPUPU KAMU" sublabel="tukang bangunan, mudik tiap Lebaran" progress={p(wf(10, 6))} offset={[-60, -380]} />}
       {f >= wf(17, 6) && f < ls(18) && <ScreenCallout worldPos={[0.2, 0.9, MEJA_Z + 0.1]} cam={c} label="TEH TARIK" progress={p(wf(17, 6))} offset={[160, 300]} color="#f2c230" />}
       {f >= wf(19, 3) && f < ls(21) && <div style={{ position: "absolute", top: 230, right: 60, background: "#d8342a", color: "#fff", fontFamily: "PoppinsXB, Arial Black, sans-serif", fontSize: 44, padding: "8px 22px", borderRadius: 12, letterSpacing: 3, opacity: p(wf(19, 3)) }}>● LIVE</div>}
@@ -354,10 +354,10 @@ const Callout2D: React.FC<{ f: number }> = ({ f }) => {
       {f >= ls(16) && f < ls(16) + 45 && <div style={{ position: "absolute", top: 230, left: 0, right: 0, textAlign: "center", fontFamily: "PoppinsXB, Arial Black, sans-serif", fontSize: 58, color: "#fff4dc", letterSpacing: 6, textShadow: "0 4px 0 #2a1c10", opacity: Math.min(p(ls(16)), clamp01((ls(16) + 45 - f) / 10)) }}>BESOK PAGINYA…</div>}
       {f >= wf(21, 2) && f < ls(22) && (
         <div style={{ position: "absolute", top: 300, left: 60, right: 60, textAlign: "center", fontFamily: "PoppinsXB, Arial Black, sans-serif", transform: `scale(${lerp(0.6, 1, smooth(p(wf(21, 2))))})` }}>
-          <div style={{ display: "inline-block", background: "#ffd21a", border: "8px solid #22160f", borderRadius: 26, padding: "16px 30px", fontSize: 62, lineHeight: 1.1, color: "#22160f" }}>🏆 PERANG<br />TERKENYANG SEDUNIA</div>
+          <div style={{ display: "inline-block", background: "#ffd21a", border: "8px solid #22160f", borderRadius: 26, padding: "16px 30px", fontSize: 62, lineHeight: 1.1, color: "#22160f" }}>PERANG<br />TERKENYANG SEDUNIA</div>
         </div>
       )}
-      {f >= wf(22, 4) && <div style={{ position: "absolute", top: 260, left: 0, right: 0, textAlign: "center", fontFamily: "PoppinsXB, Arial Black, sans-serif", fontSize: 60, color: "#fff", textShadow: "0 5px 0 #22160f", opacity: p(wf(22, 4)) }}>TULIS DI KOMENTAR 👇</div>}
+      {f >= wf(22, 4) && <div style={{ position: "absolute", top: 260, left: 0, right: 0, textAlign: "center", fontFamily: "PoppinsXB, Arial Black, sans-serif", fontSize: 60, color: "#fff", textShadow: "0 5px 0 #22160f", opacity: p(wf(22, 4)) }}>TULIS DI KOMENTAR!</div>}
       {f >= ls(21) && <div style={{ position: "absolute", bottom: 90, left: 0, right: 0, textAlign: "center", fontFamily: "PoppinsXB, Arial, sans-serif", fontSize: 30, color: "#fff", opacity: 0.8 * p(ls(21)), textShadow: "0 2px 4px #000" }}>cerita rekaan • untuk hiburan</div>}
     </>
   );
