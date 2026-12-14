@@ -3,6 +3,7 @@ import { PawangHujan, PratinjauPawangHujan, PH_FRAMES, PH_PICKS } from "./videos
 import { LeleSumur, PratinjauLeleSumur, LS_FRAMES, LS_PICKS } from "./videos/lele-sumur";
 import { LompatBareng, PratinjauLompatBareng, LB_FRAMES, LB_PICKS } from "./videos/lompat-bareng";
 import { PohonAsam, PratinjauPohonAsam, PA_FRAMES, PA_PICKS } from "./videos/pohon-asam";
+import { PerangRendang, PratinjauPerangRendang, PR_FRAMES, PR_PICKS } from "./videos/perang-rendang";
 import { Biopori, PratinjauBiopori, BP_FRAMES, BP_PICKS } from "./videos/biopori";
 import { KentutBalon, PratinjauKentutBalon, KB_FRAMES, KB_PICKS } from "./videos/kentut-balon";
 import { SungaiBambu, ThumbSungaiBambu, PratinjauSungaiBambu, SB_FRAMES, SB_PICKS } from "./videos/sungai-bambu";
@@ -201,6 +202,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="PratinjauLompatBareng" component={PratinjauLompatBareng} durationInFrames={LB_PICKS.length} fps={30} width={1080} height={1920} />
       <Composition id="PohonAsam" component={PohonAsam} durationInFrames={PA_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
       <Composition id="PratinjauPohonAsam" component={PratinjauPohonAsam} durationInFrames={PA_PICKS.length} fps={30} width={1080} height={1920} />
+      <Composition id="PerangRendang" component={PerangRendang} durationInFrames={PR_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
+      <Composition id="PratinjauPerangRendang" component={PratinjauPerangRendang} durationInFrames={PR_PICKS.length} fps={30} width={1080} height={1920} />
       <Composition id="LeleSumur" component={LeleSumur} durationInFrames={LS_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
       <Composition id="PratinjauLeleSumur" component={PratinjauLeleSumur} durationInFrames={LS_PICKS.length} fps={30} width={1080} height={1920} />
       <Composition id="Biopori" component={Biopori} durationInFrames={BP_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />

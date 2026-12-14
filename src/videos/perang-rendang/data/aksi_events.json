@@ -1,9 +1,81 @@
 [
  {
+  "frame": 955,
+  "jenis": "palu",
+  "id": "hammerStand",
+  "tokoh": "sepupu"
+ },
+ {
+  "frame": 1106,
+  "jenis": "sreng",
+  "id": "aduk",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 1114,
+  "jenis": "sreng",
+  "id": "aduk",
+  "tokoh": "amin"
+ },
+ {
+  "frame": 1116,
+  "jenis": "sreng",
+  "id": "aduk",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 1124,
+  "jenis": "sreng",
+  "id": "aduk",
+  "tokoh": "amin"
+ },
+ {
+  "frame": 1126,
+  "jenis": "sreng",
+  "id": "aduk",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 1134,
+  "jenis": "sreng",
+  "id": "aduk",
+  "tokoh": "amin"
+ },
+ {
+  "frame": 1136,
+  "jenis": "sreng",
+  "id": "aduk",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 1144,
+  "jenis": "sreng",
+  "id": "aduk",
+  "tokoh": "amin"
+ },
+ {
+  "frame": 1285,
+  "jenis": "sreng",
+  "id": "aduk",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 1295,
+  "jenis": "sreng",
+  "id": "aduk",
+  "tokoh": "raka"
+ },
+ {
   "frame": 1295,
   "jenis": "sreng",
   "id": "aduk",
   "tokoh": "amin"
+ },
+ {
+  "frame": 1305,
+  "jenis": "sreng",
+  "id": "aduk",
+  "tokoh": "raka"
  },
  {
   "frame": 1305,
@@ -15,25 +87,7 @@
   "frame": 1315,
   "jenis": "sreng",
   "id": "aduk",
-  "tokoh": "amin"
- },
- {
-  "frame": 1325,
-  "jenis": "sreng",
-  "id": "aduk",
-  "tokoh": "amin"
- },
- {
-  "frame": 1335,
-  "jenis": "sreng",
-  "id": "aduk",
-  "tokoh": "amin"
- },
- {
-  "frame": 1345,
-  "jenis": "sreng",
-  "id": "aduk",
-  "tokoh": "amin"
+  "tokoh": "raka"
  },
  {
   "frame": 1675,

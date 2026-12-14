@@ -998,7 +998,8 @@ const drawHat = (
     ink(c, dome, 11);
     // tepi helm
     const rim = new Path2D(); rim.ellipse(cx + offX, cy - R * 0.4, R * 1.02, R * 0.08, 0, 0, Math.PI * 2);
-    paint(c, rim, dark(col, 0.25), [cx - R, cy - R * 0.5, cx + R, cy - R * 0.3], light, { cel: 0.3 }); ink(c, rim, 8);
+    const rimHex = "#" + hex(col).map((v, i) => Math.round(v * 0.75 + [42, 22, 48][i] * 0.25).toString(16).padStart(2, "0")).join("");
+    paint(c, rim, rimHex, [cx - R, cy - R * 0.5, cx + R, cy - R * 0.3], light, { cel: 0.3 }); ink(c, rim, 8);
     if (mode !== "back") { // tali dagu
       c.strokeStyle = "#3a3020"; c.lineWidth = 6;
       const sx = mode === "side" ? cx - R * 0.55 : cx - R * 0.9;

@@ -237,6 +237,7 @@ AKSI_SFX = {
     "tendang": [("pukul", 0.5, {}), ("sub_drop", 0.2, {})],
     "sreng": [("desis", 0.18, {})],
     "mendarat": [("gedebuk", 0.3, {})],
+    "palu": [("ketuk_kayu", 0.35, {})],
 }
 evp = os.path.join(D, "aksi_events.json")
 if os.path.exists(evp):
