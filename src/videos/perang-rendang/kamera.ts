@@ -31,7 +31,8 @@ export const MEJA_Z = 7.9, MEJA_W = 5.6;                        // meja makan pa
 export const DUDUK_Z = 7.25;                                    // baris duduk (menghadap +z / kamera)
 export const GAWANG: V3 = [0, 0, -15], TITIK_PENALTI: V3 = [0, 0, -5.2];
 export const PAPAN_SKOR: V3 = [-5.6, 0, -15.8];
-export const KAMERA_TV: V3 = [3.4, 0, -4.2];
+export const KAMERA_TV: V3 = [5.6, 0, -2.9];
+export const KELAPA_BARAT: V3 = [-17.5, 0, 12];
 
 /* ---------------------------------------------------------------- waktu hari & kejadian */
 /** malam 0..1: "Malam ketiga" (baris 12) sampai pagi (baris 16) */
@@ -177,8 +178,8 @@ export const KUNCI: KunciKamera[] = [
   [TENDANG + 2, 3.6, 1.3, -4.6, 0, 0.85, -7.0, 44, 0],
   [akhir(19) - 4, 2.8, 1.5, -10.0, 0, 1.0, -14.0, 46, -4],
   // 20 skor masih seri: papan skor
-  [ls(20) + 10, -3.6, 2.5, -10.6, PAPAN_SKOR[0], 2.4, PAPAN_SKOR[2], 40, 0],
-  [akhir(20) - 4, -3.9, 2.45, -11.3, PAPAN_SKOR[0], 2.4, PAPAN_SKOR[2], 38, 0],
+  [ls(20) + 10, -5.0, 2.5, -6.6, PAPAN_SKOR[0], 2.4, PAPAN_SKOR[2], 40, 0],
+  [akhir(20) - 4, -5.2, 2.45, -7.2, PAPAN_SKOR[0], 2.4, PAPAN_SKOR[2], 40, 0],
   // 21 payoff: semua bersorak di lapangan
   [ls(21) + 10, 0, 2.0, -1.2, 0, 1.3, -6.8, 52, -5],
   [akhir(21) - 4, 0, 2.3, 0.2, 0, 1.4, -6.8, 54, 0],
@@ -204,6 +205,9 @@ export const halangan = (f: number): Halangan[] => {
     { nama: "tenda Indonesia", bentuk: "kotak", min: [TENDA_ID[0] - 1.4, 0, TENDA_ID[2] - 2.1], max: [TENDA_ID[0] + 1.4, 2.3, TENDA_ID[2] + 2.1] },
     { nama: "tenda Malaysia", bentuk: "kotak", min: [TENDA_MY[0] - 1.4, 0, TENDA_MY[2] - 2.1], max: [TENDA_MY[0] + 1.4, 2.3, TENDA_MY[2] + 2.1] },
     { nama: "gawang", bentuk: "kotak", min: [-2.7, 0, GAWANG[2] - 1.2], max: [2.7, 2.2, GAWANG[2] + 0.1] },
+    { nama: "kamera TV", bentuk: "kotak", min: [KAMERA_TV[0] - 0.6, 0, KAMERA_TV[2] - 0.6], max: [KAMERA_TV[0] + 0.6, 2.0, KAMERA_TV[2] + 0.6] },
+    { nama: "kelapa barat (batang)", bentuk: "kotak", min: [KELAPA_BARAT[0] - 0.4, 0, KELAPA_BARAT[2] - 0.4], max: [KELAPA_BARAT[0] + 0.4, 9, KELAPA_BARAT[2] + 0.4] },
+    { nama: "kelapa barat (daun)", bentuk: "kotak", min: [KELAPA_BARAT[0] - 2.5, 6, KELAPA_BARAT[2] - 2.5], max: [KELAPA_BARAT[0] + 2.5, 10, KELAPA_BARAT[2] + 2.5] },
     { nama: "papan skor", bentuk: "kotak", min: [PAPAN_SKOR[0] - 1.6, 0, PAPAN_SKOR[2] - 0.2], max: [PAPAN_SKOR[0] + 1.6, 3.2, PAPAN_SKOR[2] + 0.2] },
   ];
   if (f >= ls(15) && f < ls(18)) out.push({ nama: "meja makan", bentuk: "kotak", min: [-MEJA_W / 2, 0, MEJA_Z - 0.45], max: [MEJA_W / 2, 0.8, MEJA_Z + 0.45] });

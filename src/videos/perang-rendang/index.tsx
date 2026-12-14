@@ -190,7 +190,7 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
 
       {/* alam perbatasan: tanah berumput, bukit berhutan, gunung berkabut */}
       <Pemandangan f={f} kosong={[[-3.6, 3.6, 3.6, 9.6], [-1.2, 1.2, 12.8, 19], [-5.8, -3.6, -2.6, 5.4], [3.6, 5.8, -2.6, 5.4], [-3, 3, -16.5, -3.8], [-15.5, -6, -2.6, 1.6], [6, 15.5, -2.6, 1.6]]}
-        pohon={[{ jenis: "kelapa", at: [-14, 0, 9] }, { jenis: "tropis", at: [15, 0, 10], rotY: 1.2 }, { jenis: "pisang", at: [-9.5, 0, 7.5] }, { jenis: "pisang", at: [9.8, 0, 7.2] }, { jenis: "stylized", at: [-17, 0, -14] }, { jenis: "tropis", at: [18, 0, -13] }, { jenis: "kelapa", at: [12.5, 0, 22] }, { jenis: "palem", at: [-12, 0, 23] }]} />
+        pohon={[{ jenis: "kelapa", at: [-17.5, 0, 12] }, { jenis: "tropis", at: [15, 0, 10], rotY: 1.2 }, { jenis: "pisang", at: [-9.5, 0, 7.5] }, { jenis: "pisang", at: [9.8, 0, 7.2] }, { jenis: "stylized", at: [-17, 0, -14] }, { jenis: "tropis", at: [18, 0, -13] }, { jenis: "kelapa", at: [12.5, 0, 22] }, { jenis: "palem", at: [-12, 0, 23] }]} />
       <SemakBergoyang f={f} position={[-3.6, 0, 11.2]} />
       <SemakBergoyang f={f} position={[3.8, 0, 11.4]} warna="#5a9a48" />
 

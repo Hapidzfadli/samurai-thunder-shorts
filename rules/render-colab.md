@@ -32,6 +32,15 @@ bash scripts/render/colab_render.sh <Komposisi> /content/<keluar>.mp4 [--frames=
 - Jalankan terlepas dari kernel: `subprocess.Popen(["bash","-c","cd /content/r && tar xzf /content/pkg.tgz && bash scripts/render/colab_render.sh X /content/x.mp4"], start_new_session=True)` lewat `colab exec -f` — **jangan** ekstrak tar di luar Popen (exec time-out 120 dtk).
 - GPU: **L4 bila tersedia** (lebih cepat), **T4** sebagai cadangan; Real-ESRGAN & VoxCPM2 juga di GPU yang sama.
 - Hasil acuan: 1.326 frame (44 dtk, dunia kampung penuh + DoF + AO + motion blur) ≈ 8–10 menit di T4/L4.
+- **Render dipecah per bagian (STANDAR 14 Des 2026, Perang Rendang)**: sesi Colab bisa hilang di tengah render
+  panjang (dua kali putus di frame ±1.920/2.017, semua hasil ikut hilang). Video > ±1.000 frame **wajib** dirender
+  per bagian ±700 frame (`--frames=0-699`, `700-1399`, …) berurutan dalam satu job, tiap bagian menulis penanda
+  `seg_<n>.ok`, dan `seg_<n>_mentah.mp4` **langsung diunduh** begitu selesai. Bila sesi putus, sesi baru hanya
+  merender bagian yang belum ada. Gabung mentah dengan `ffmpeg -f concat -c copy`, lalu
+  `AUDIO=… FORMAT=… bash scripts/render/akhiri_video.sh gabung.mp4 <keluar>.mp4` (encode + audio master + QA).
+- **Sesi "hilang" bisa tetap jalan & menagih**: `colab sessions` lalu menampilkan baris `[?] gpu-…` (runtime
+  yatim). `colab stop --all` TIDAK menghentikannya; hentikan dengan `colab stop -s <endpoint gpu-…>` lalu pastikan
+  `colab usage` = 0.00/jam. Selama render, jaga kernel tetap aktif: `colab exec -f` skrip kecil tiap ±1 menit.
 
 ## 2b. Encode akhir + QA otomatis (STANDAR 13 Des 2026)
 Render, encode dan QA kini satu perintah. Urutan wajib untuk tiap video baru:
