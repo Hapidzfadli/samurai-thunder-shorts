@@ -171,12 +171,12 @@ export const BauRendang: React.FC<{ dari: Vec3; f: number; t0: number; arah: -1 
 };
 
 /** uap putih dari kuali */
-export const Uap: React.FC<{ at: Vec3; f: number; n?: number }> = ({ at, f, n = 5 }) => (
+export const Uap: React.FC<{ at: Vec3; f: number; n?: number; kecil?: boolean }> = ({ at, f, n = 5, kecil = false }) => (
   <group>
     {Array.from({ length: n }, (_, i) => {
       const u = ((f * 0.02 + i / n) % 1);
       return (
-        <mesh key={i} position={[at[0] + Math.sin(f * 0.05 + i) * 0.12, at[1] + u * 1.1, at[2]]} scale={0.1 + u * 0.22}>
+        <mesh key={i} position={[at[0] + Math.sin(f * 0.05 + i) * 0.12, at[1] + u * 1.1, at[2]]} scale={(0.1 + u * 0.22) * (kecil ? 0.45 : 1)}>
           <sphereGeometry args={[1, 10, 8]} />
           <meshStandardMaterial color="#f4f0ea" transparent opacity={(1 - u) * 0.35} depthWrite={false} />
         </mesh>
@@ -223,10 +223,10 @@ export const MejaPanjang: React.FC<{ position: Vec3; w: number; f: number; isi?:
         );
       })}
       {isi > 0.5 && (
-        <group position={[0, 0.63, 0.2]}>
+        <group position={[0, 0.86, 0.2]}>
           <mesh rotation={[Math.PI, 0, 0]}><sphereGeometry args={[0.26, 20, 8, 0, Math.PI * 2, 0, Math.PI / 2.6]} /><meshStandardMaterial color="#1e1c1c" metalness={0.05} roughness={0.7} side={THREE.DoubleSide} /></mesh>
           <mesh position={[0, -0.02, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.22, 20]} /><meshStandardMaterial color="#5a2a14" roughness={0.35} /></mesh>
-          <Uap at={[0, 0, 0]} f={f} n={4} />
+          <Uap at={[0, 0, 0]} f={f} n={3} kecil />
         </group>
       )}
     </group>

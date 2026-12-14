@@ -67,7 +67,7 @@ export const rakaAt = (f: number): Pos => {
     const maju = smooth((f - ls(13)) / 16) * (1 - smooth((f - ls(14) + 4) / 16));
     return { at: lerpV([-KUALI_X - 0.85, 0, KUALI_Z], [-DEBAT_X, 0, DEBAT_Z], maju), ada: true };
   }
-  if (di_antara(f, ls(15), ls(18))) return { at: [-1.05, 0, DUDUK_Z], ada: true };
+  if (di_antara(f, ls(15), ls(18))) return { at: [-0.5, 0, DUDUK_Z], ada: true };
   if (di_antara(f, ls(18), ls(21))) return { at: [0, 0, TITIK_PENALTI[2] + 0.75], ada: true };
   if (f >= ls(21)) return { at: [-0.6, 0, -6.4], ada: true };
   return NO;
@@ -78,20 +78,20 @@ export const aminAt = (f: number): Pos => {
     const maju = smooth((f - ls(13)) / 16) * (1 - smooth((f - ls(14) + 4) / 16));
     return { at: lerpV([KUALI_X + 0.85, 0, KUALI_Z], [DEBAT_X, 0, DEBAT_Z], maju), ada: true };
   }
-  if (di_antara(f, ls(15), ls(18))) return { at: [1.05, 0, DUDUK_Z], ada: true };
+  if (di_antara(f, ls(15), ls(18))) return { at: [0.5, 0, DUDUK_Z], ada: true };
   if (di_antara(f, ls(18), ls(21))) return { at: [0, 0, GAWANG[2] + 0.5], ada: true };
   if (f >= ls(21)) return { at: [0.6, 0, -6.4], ada: true };
   return NO;
 };
 export const komandanAt = (f: number): Pos => {
   if (di_antara(f, ls(3), ls(9))) return { at: [-7.0, 0, 0.8], ada: true };
-  if (di_antara(f, ls(15), ls(18))) return { at: [-1.75, 0, DUDUK_Z], ada: true };
+  if (di_antara(f, ls(15), ls(18))) return { at: [-1.35, 0, DUDUK_Z], ada: true };
   if (f >= ls(21)) return { at: [-1.7, 0, -7.0], ada: true };
   return NO;
 };
 export const sepupuAt = (f: number): Pos => {
   if (di_antara(f, ls(10), ls(12))) return { at: [4.1, 0, 4.5], ada: true };
-  if (di_antara(f, ls(15), ls(18))) return { at: [1.75, 0, DUDUK_Z], ada: true };
+  if (di_antara(f, ls(15), ls(18))) return { at: [1.35, 0, DUDUK_Z], ada: true };
   if (f >= ls(21)) return { at: [1.7, 0, -7.0], ada: true };
   return NO;
 };
@@ -101,7 +101,7 @@ export const jipZ = (f: number) => lerp(-12, 2.4, smooth((f - ls(16) + 6) / 50))
 export const jenderalAt = (f: number, s: -1 | 1): Pos => {
   if (di_antara(f, ls(16), ls(18))) {
     const t = smooth((f - ls(16) - 44) / 40);
-    return { at: lerpV([s * (JIP_X - 1.25), 0, 3.4], [s * 0.5, 0, 6.75], t), ada: f >= ls(16) + 40 };
+    return { at: lerpV([s * (JIP_X - 1.25), 0, 3.4], [s * 0.32, 0, 6.3], t), ada: f >= ls(16) + 40 };
   }
   if (f >= ls(21)) return { at: [s * 2.6, 0, -7.6], ada: true };
   return NO;
@@ -161,8 +161,8 @@ export const KUNCI: KunciKamera[] = [
   [di(14, 0.5), 1.1, 1.4, 8.7, 1.85, 0.9, KUALI_Z, 44, -4],
   [akhir(14) - 4, 1.25, 1.4, 8.5, 1.9, 0.9, KUALI_Z, 44, 0],
   // 15 semua duduk di tengah, bawa piring
-  [ls(15) + 10, 0, 2.1, 11.0, 0, 0.95, MEJA_Z - 0.6, 46, 0],
-  [akhir(15) - 4, 0, 2.4, 12.2, 0, 0.95, MEJA_Z - 0.6, 50, 0],
+  [ls(15) + 10, 0, 1.75, 10.9, 0, 1.0, MEJA_Z - 0.6, 48, 0],
+  [akhir(15) - 4, 0, 1.9, 11.6, 0, 1.0, MEJA_Z - 0.6, 50, 0],
   // 16 pagi: dua jenderal datang dengan jip, mau marah
   [ls(16) + 12, 0, 2.6, 16.0, 0, 1.2, 5.0, 50, -5],
   [akhir(16) - 4, 0, 2.0, 13.4, 0, 1.3, 6.0, 46, 0],

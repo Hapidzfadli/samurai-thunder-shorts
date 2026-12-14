@@ -90,22 +90,22 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
     [[ls(3) + 10, "emph", 0.8], [ls(8) + 14, "shrug", 1], [ls(20) + 20, "shrug", 0.8], [ls(22) + 6, "tunjuk", 1]],
     { ...tanganAt(f, [[ls(22), TOTAL, "tunjuk", "R"], [ls(10), ls(11), "genggam", "LR"], [ls(19) + 50, ls(20), "jempol", "R"]]), ...(f >= ls(22) ? { look: 0 } : {}) },
     [[ls(8) + 30, "tilt", 1]]), "raka");
-  const rakaPos: Vec3 = [rk.at[0], rk.at[1] + (meja ? -0.32 : 0) + 0.04, rk.at[2]];
+  const rakaPos: Vec3 = [rk.at[0], rk.at[1] + (meja ? 0.06 : 0.04), rk.at[2]];
 
   const aminView = meja || f >= ls(18) ? "front" : f >= ls(12) ? "sideL" : "front";
   const aminMood: [number, Mood][] = [[0, "senang"], [ls(5), "nyengir"], [ls(6), "senang"], [ls(12), "senang"], [ls(13), "marah"], [ls(14), "nyengir"], [ls(15), "tertawa"], [ls(18), "curiga"], [TENDANG + 10, "kaget"], [ls(20), "bingung"], [ls(21), "tertawa"]];
   const aminA = kerja(stand({ ...AMIN, view: aminView } as RetroParams, meja ? "duduk" : f >= ls(18) && f < ls(21) ? "tegang" : "tegak", aminMood, 7,
     [[ls(6) + 6, "wave", 1], [ls(20) + 10, "shrug", 0.8]], tanganAt(f, [[ls(6), ls(7), "telapak", "R"]]), [[ls(5) + 20, "nod", 1]]), "amin");
-  const aminPos: Vec3 = [am.at[0], am.at[1] + (meja ? -0.32 : 0) + 0.04, am.at[2]];
+  const aminPos: Vec3 = [am.at[0], am.at[1] + (meja ? 0.06 : 0.04), am.at[2]];
 
   const kmA = kerja(stand({ ...KOMANDAN, view: f >= ls(15) && f < ls(18) ? "front" : f >= ls(21) ? "front" : "sideR" } as RetroParams, meja ? "duduk" : "tegak",
     [[0, "marah"], [ls(5), "kaget"], [ls(7), "bangga"], [ls(8), "bingung"], [ls(15), "tertawa"], [ls(21), "tertawa"]], 11,
     [[ls(7) + 6, "pegang", 1]], tanganAt(f, [[ls(4), ls(5), "tunjuk", "R"], [ls(7), ls(8), "genggam", "L"]])), "komandan");
-  const kmPos: Vec3 = [km.at[0], km.at[1] + (meja ? -0.32 : 0) + 0.04, km.at[2]];
+  const kmPos: Vec3 = [km.at[0], km.at[1] + (meja ? 0.06 : 0.04), km.at[2]];
 
   const spA = kerja(stand({ ...SEPUPU, view: f >= ls(11) ? "front" : "sideR" } as RetroParams, meja ? "duduk" : "santai",
     [[0, "senang"], [ls(11), "tertawa"], [ls(15), "tertawa"]], 15, [[ls(11) + 30, "cheer", 0.6]], tanganAt(f, [[ls(11) + 30, ls(12), "jempol", "R"]])), "sepupu");
-  const spPos: Vec3 = [sp.at[0], sp.at[1] + (meja ? -0.32 : 0) + 0.04, sp.at[2]];
+  const spPos: Vec3 = [sp.at[0], sp.at[1] + (meja ? 0.06 : 0.04), sp.at[2]];
 
   const jA = jenderalAt(f, -1), jB = jenderalAt(f, 1);
   const jMood: [number, Mood][] = [[0, "marah"], [ls(17), "kaget"], [ls(17) + 24, "tertawa"], [ls(21), "tertawa"]];
@@ -127,7 +127,7 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
     PASUKAN_MY.slice(0, 2).forEach((w, i) => fig.push({ w: stand({ ...w, view: "sideL" } as RetroParams, "tegang", [[0, "marah"], [ls(14), "nyengir"]], 150 + i, [[ls(13) + 12 + i * 6, "tunjuk", 1]]), at: [2.4 + i * 0.7, 0, DEBAT_Z + 0.9 + i * 0.4], tinggi: w.tinggi }));
   }
   if (meja) {
-    [PASUKAN_ID[0], PASUKAN_MY[0]].forEach((w, i) => fig.push({ w: stand({ ...w, view: "front" } as RetroParams, "duduk", [[0, "tertawa"], [ls(16), "kaget"], [ls(17), "tertawa"]], 160 + i, [[ls(15) + 20, "cheer", 0.5]]), at: [(i ? 1 : -1) * 2.45, -0.32, DUDUK_Z], tinggi: w.tinggi }));
+    [PASUKAN_ID[0], PASUKAN_MY[0]].forEach((w, i) => fig.push({ w: stand({ ...w, view: "front" } as RetroParams, "duduk", [[0, "tertawa"], [ls(16), "kaget"], [ls(17), "tertawa"]], 160 + i, [[ls(15) + 20, "cheer", 0.5]]), at: [(i ? 1 : -1) * 2.2, 0.02, DUDUK_Z], tinggi: w.tinggi }));
   }
   if (f >= ls(18)) {
     const sorak = f >= TENDANG + 14;
@@ -289,7 +289,7 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
       {jB.ada && <RetroCard p={jenB.p} props={jenB.props} position={[jB.at[0], 0.04, jB.at[2]]} height={1.72} card={CARD_PBR} />}
       {/* efek komik */}
       {f >= ls(8) + 6 && f < ls(9) && [-1.7, -0.6, 0.6, 1.7].map((z, i) => <ComicVfx key={`q${i}`} kind="question" position={[-5.4, 2.05, z]} progress={clamp01((f - ls(8) - 6 - i * 4) / 12)} size={0.45} />)}
-      {f >= ls(16) + 60 && f < ls(17) && [-1, 1].map((s) => jenderalAt(f, s as -1 | 1).ada && <ComicVfx key={`an${s}`} kind="anger" position={[s * 0.75, 2.0, jenderalAt(f, s as -1 | 1).at[2]]} progress={clamp01((f - ls(16) - 60) / 12)} size={0.45} />)}
+      {f >= ls(16) + 60 && f < ls(17) && [-1, 1].map((s) => jenderalAt(f, s as -1 | 1).ada && <ComicVfx key={`an${s}`} kind="anger" position={[s * 0.4, 2.1, jenderalAt(f, s as -1 | 1).at[2]]} progress={clamp01((f - ls(16) - 60) / 12)} size={0.45} />)}
       {f >= ls(13) && f < ls(14) && <ComicVfx kind="anger" position={[0, 2.1, DEBAT_Z]} progress={clamp01((f - ls(13)) / 12)} size={0.5} />}
       {f >= wf(17, 3) && f < ls(18) && <ComicVfx kind="sparkle" position={[0, 1.4, MEJA_Z]} progress={clamp01((f - wf(17, 3)) / 14)} size={0.6} />}
 
