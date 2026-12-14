@@ -1,0 +1,1691 @@
+{
+ "fps": 30,
+ "totalFrames": 1978,
+ "scenes": [
+  {
+   "scene": "s01_hook",
+   "from": 0,
+   "to": 279,
+   "lines": [
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Kalo dua tetangga ribut, biasanya soal pagar.",
+     "wordsSec": [
+      [
+       "Kalo",
+       0.0,
+       0.26
+      ],
+      [
+       "dua",
+       0.26,
+       0.5
+      ],
+      [
+       "tetangga",
+       0.5,
+       0.94
+      ],
+      [
+       "ribut,",
+       0.94,
+       1.42
+      ],
+      [
+       "biasanya",
+       1.66,
+       2.28
+      ],
+      [
+       "soal",
+       2.28,
+       2.62
+      ],
+      [
+       "pagar.",
+       2.62,
+       3.24
+      ]
+     ],
+     "from": 0,
+     "to": 97,
+     "words": [
+      {
+       "w": "Kalo",
+       "from": 0,
+       "to": 8
+      },
+      {
+       "w": "dua",
+       "from": 8,
+       "to": 15
+      },
+      {
+       "w": "tetangga",
+       "from": 15,
+       "to": 28
+      },
+      {
+       "w": "ribut,",
+       "from": 28,
+       "to": 43
+      },
+      {
+       "w": "biasanya",
+       "from": 50,
+       "to": 68
+      },
+      {
+       "w": "soal",
+       "from": 68,
+       "to": 79
+      },
+      {
+       "w": "pagar.",
+       "from": 79,
+       "to": 97
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Kalo dua tentara ribut, biasanya pakai tank.",
+     "wordsSec": [
+      [
+       "Kalo",
+       0.0,
+       0.32
+      ],
+      [
+       "dua",
+       0.32,
+       0.58
+      ],
+      [
+       "tentara",
+       0.58,
+       0.98
+      ],
+      [
+       "ribut,",
+       0.98,
+       1.44
+      ],
+      [
+       "biasanya",
+       1.72,
+       2.2
+      ],
+      [
+       "pake",
+       2.2,
+       2.46
+      ],
+      [
+       "tank.",
+       2.46,
+       2.86
+      ]
+     ],
+     "from": 111,
+     "to": 197,
+     "words": [
+      {
+       "w": "Kalo",
+       "from": 111,
+       "to": 121
+      },
+      {
+       "w": "dua",
+       "from": 121,
+       "to": 128
+      },
+      {
+       "w": "tentara",
+       "from": 128,
+       "to": 140
+      },
+      {
+       "w": "ribut,",
+       "from": 140,
+       "to": 154
+      },
+      {
+       "w": "biasanya",
+       "from": 163,
+       "to": 177
+      },
+      {
+       "w": "pakai",
+       "from": 177,
+       "to": 187
+      },
+      {
+       "w": "tank.",
+       "from": 185,
+       "to": 197
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Gimana kalo Indonesia perang lawan Malaysia?",
+     "wordsSec": [
+      [
+       "Gimana",
+       0.0,
+       0.4
+      ],
+      [
+       "kalo",
+       0.4,
+       0.66
+      ],
+      [
+       "Indonesia",
+       0.66,
+       1.06
+      ],
+      [
+       "perang",
+       1.06,
+       1.56
+      ],
+      [
+       "lawan",
+       1.56,
+       1.82
+      ],
+      [
+       "Malaysia?",
+       1.82,
+       2.14
+      ]
+     ],
+     "from": 215,
+     "to": 279,
+     "words": [
+      {
+       "w": "Gimana",
+       "from": 215,
+       "to": 227
+      },
+      {
+       "w": "kalo",
+       "from": 227,
+       "to": 235
+      },
+      {
+       "w": "Indonesia",
+       "from": 235,
+       "to": 247
+      },
+      {
+       "w": "perang",
+       "from": 247,
+       "to": 262
+      },
+      {
+       "w": "lawan",
+       "from": 262,
+       "to": 269
+      },
+      {
+       "w": "Malaysia?",
+       "from": 269,
+       "to": 279
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s02_serbu",
+   "from": 296,
+   "to": 624,
+   "lines": [
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Hari pertama, pasukan kamu siap tempur.",
+     "wordsSec": [
+      [
+       "Hari",
+       0.0,
+       0.24
+      ],
+      [
+       "pertama,",
+       0.24,
+       0.62
+      ],
+      [
+       "pasukan",
+       0.98,
+       1.26
+      ],
+      [
+       "kamu",
+       1.26,
+       1.66
+      ],
+      [
+       "siap",
+       1.66,
+       2.08
+      ],
+      [
+       "tempur.",
+       2.08,
+       2.52
+      ]
+     ],
+     "from": 296,
+     "to": 371,
+     "words": [
+      {
+       "w": "Hari",
+       "from": 296,
+       "to": 303
+      },
+      {
+       "w": "pertama,",
+       "from": 303,
+       "to": 314
+      },
+      {
+       "w": "pasukan",
+       "from": 325,
+       "to": 334
+      },
+      {
+       "w": "kamu",
+       "from": 334,
+       "to": 346
+      },
+      {
+       "w": "siap",
+       "from": 346,
+       "to": 358
+      },
+      {
+       "w": "tempur.",
+       "from": 358,
+       "to": 371
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Komandan teriak: Serbu!",
+     "wordsSec": [
+      [
+       "Komandan",
+       0.0,
+       0.32
+      ],
+      [
+       "teriak,",
+       0.32,
+       0.78
+      ],
+      [
+       "serbu!",
+       1.12,
+       1.48
+      ]
+     ],
+     "from": 382,
+     "to": 427,
+     "words": [
+      {
+       "w": "Komandan",
+       "from": 382,
+       "to": 392
+      },
+      {
+       "w": "teriak:",
+       "from": 392,
+       "to": 406
+      },
+      {
+       "w": "Serbu!",
+       "from": 416,
+       "to": 427
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Masalahnya, tentara seberang juga ngerti.",
+     "wordsSec": [
+      [
+       "Masalahnya,",
+       0.0,
+       0.72
+      ],
+      [
+       "tentara",
+       1.04,
+       1.36
+      ],
+      [
+       "sebrang",
+       1.36,
+       1.74
+      ],
+      [
+       "juga",
+       1.74,
+       1.94
+      ],
+      [
+       "ngerti.",
+       1.94,
+       2.52
+      ]
+     ],
+     "from": 470,
+     "to": 546,
+     "words": [
+      {
+       "w": "Masalahnya,",
+       "from": 470,
+       "to": 492
+      },
+      {
+       "w": "tentara",
+       "from": 502,
+       "to": 511
+      },
+      {
+       "w": "seberang",
+       "from": 511,
+       "to": 520
+      },
+      {
+       "w": "juga",
+       "from": 523,
+       "to": 529
+      },
+      {
+       "w": "ngerti.",
+       "from": 529,
+       "to": 546
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Mereka bales: Sabar, kejap!",
+     "wordsSec": [
+      [
+       "Mereka",
+       0.0,
+       0.28
+      ],
+      [
+       "bales,",
+       0.28,
+       0.76
+      ],
+      [
+       "sabar,",
+       1.08,
+       1.6
+      ],
+      [
+       "kejap.",
+       1.74,
+       2.2
+      ]
+     ],
+     "from": 558,
+     "to": 624,
+     "words": [
+      {
+       "w": "Mereka",
+       "from": 558,
+       "to": 566
+      },
+      {
+       "w": "bales:",
+       "from": 566,
+       "to": 581
+      },
+      {
+       "w": "Sabar,",
+       "from": 590,
+       "to": 606
+      },
+      {
+       "w": "kejap!",
+       "from": 610,
+       "to": 624
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s03_eskalasi",
+   "from": 637,
+   "to": 1068,
+   "lines": [
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Jadi kamu pakai kode: bahasa Jawa halus.",
+     "wordsSec": [
+      [
+       "Jadi",
+       0.0,
+       0.34
+      ],
+      [
+       "kamu",
+       0.34,
+       0.6
+      ],
+      [
+       "pake",
+       0.6,
+       0.84
+      ],
+      [
+       "kode,",
+       0.84,
+       1.2
+      ],
+      [
+       "bahasa",
+       1.54,
+       1.84
+      ],
+      [
+       "Jawa",
+       1.84,
+       2.24
+      ],
+      [
+       "halus.",
+       2.24,
+       2.88
+      ]
+     ],
+     "from": 637,
+     "to": 724,
+     "words": [
+      {
+       "w": "Jadi",
+       "from": 637,
+       "to": 647
+      },
+      {
+       "w": "kamu",
+       "from": 647,
+       "to": 655
+      },
+      {
+       "w": "pakai",
+       "from": 655,
+       "to": 664
+      },
+      {
+       "w": "kode:",
+       "from": 662,
+       "to": 673
+      },
+      {
+       "w": "bahasa",
+       "from": 683,
+       "to": 692
+      },
+      {
+       "w": "Jawa",
+       "from": 692,
+       "to": 704
+      },
+      {
+       "w": "halus.",
+       "from": 704,
+       "to": 724
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Masalahnya, pasukan kamu sendiri gak ngerti.",
+     "wordsSec": [
+      [
+       "Masalahnya,",
+       0.0,
+       0.72
+      ],
+      [
+       "pasukan",
+       0.96,
+       1.22
+      ],
+      [
+       "kamu",
+       1.22,
+       1.52
+      ],
+      [
+       "sendiri",
+       1.52,
+       1.84
+      ],
+      [
+       "ga",
+       1.84,
+       2.1
+      ],
+      [
+       "ngerti.",
+       2.1,
+       2.62
+      ]
+     ],
+     "from": 735,
+     "to": 814,
+     "words": [
+      {
+       "w": "Masalahnya,",
+       "from": 735,
+       "to": 757
+      },
+      {
+       "w": "pasukan",
+       "from": 764,
+       "to": 772
+      },
+      {
+       "w": "kamu",
+       "from": 772,
+       "to": 781
+      },
+      {
+       "w": "sendiri",
+       "from": 781,
+       "to": 790
+      },
+      {
+       "w": "gak",
+       "from": 790,
+       "to": 802
+      },
+      {
+       "w": "ngerti.",
+       "from": 798,
+       "to": 814
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Jadi kamu bangun benteng karung pasir.",
+     "wordsSec": [
+      [
+       "Jadi",
+       0.0,
+       0.34
+      ],
+      [
+       "kamu",
+       0.34,
+       0.66
+      ],
+      [
+       "bangun",
+       0.66,
+       1.08
+      ],
+      [
+       "benteng",
+       1.08,
+       1.42
+      ],
+      [
+       "karung",
+       1.42,
+       1.64
+      ],
+      [
+       "pasir.",
+       1.64,
+       2.06
+      ]
+     ],
+     "from": 823,
+     "to": 885,
+     "words": [
+      {
+       "w": "Jadi",
+       "from": 823,
+       "to": 833
+      },
+      {
+       "w": "kamu",
+       "from": 833,
+       "to": 843
+      },
+      {
+       "w": "bangun",
+       "from": 843,
+       "to": 856
+      },
+      {
+       "w": "benteng",
+       "from": 856,
+       "to": 866
+      },
+      {
+       "w": "karung",
+       "from": 866,
+       "to": 872
+      },
+      {
+       "w": "pasir.",
+       "from": 872,
+       "to": 885
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Pas ngintip benteng musuh, tukangnya sepupu kamu.",
+     "wordsSec": [
+      [
+       "Pas",
+       0.0,
+       0.52
+      ],
+      [
+       "ngintip",
+       0.52,
+       0.88
+      ],
+      [
+       "benteng",
+       0.88,
+       1.18
+      ],
+      [
+       "musuh,",
+       1.18,
+       1.68
+      ],
+      [
+       "tukangnya",
+       1.86,
+       2.3
+      ],
+      [
+       "sepupuk",
+       2.3,
+       2.68
+      ],
+      [
+       "kamu.",
+       2.68,
+       3.02
+      ]
+     ],
+     "from": 885,
+     "to": 976,
+     "words": [
+      {
+       "w": "Pas",
+       "from": 885,
+       "to": 901
+      },
+      {
+       "w": "ngintip",
+       "from": 901,
+       "to": 911
+      },
+      {
+       "w": "benteng",
+       "from": 911,
+       "to": 920
+      },
+      {
+       "w": "musuh,",
+       "from": 920,
+       "to": 935
+      },
+      {
+       "w": "tukangnya",
+       "from": 941,
+       "to": 954
+      },
+      {
+       "w": "sepupu",
+       "from": 954,
+       "to": 965
+      },
+      {
+       "w": "kamu.",
+       "from": 965,
+       "to": 976
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Dia malah nanya: Lebaran pulang gak?",
+     "wordsSec": [
+      [
+       "Dia",
+       0.0,
+       0.34
+      ],
+      [
+       "malah",
+       0.34,
+       0.64
+      ],
+      [
+       "nanya,",
+       0.64,
+       0.96
+      ],
+      [
+       "lebaran",
+       1.34,
+       1.68
+      ],
+      [
+       "pulang",
+       1.68,
+       1.98
+      ],
+      [
+       "ga?",
+       1.98,
+       2.14
+      ]
+     ],
+     "from": 996,
+     "to": 1068,
+     "words": [
+      {
+       "w": "Dia",
+       "from": 996,
+       "to": 1006
+      },
+      {
+       "w": "malah",
+       "from": 1006,
+       "to": 1015
+      },
+      {
+       "w": "nanya:",
+       "from": 1015,
+       "to": 1025
+      },
+      {
+       "w": "Lebaran",
+       "from": 1036,
+       "to": 1046
+      },
+      {
+       "w": "pulang",
+       "from": 1046,
+       "to": 1055
+      },
+      {
+       "w": "gak?",
+       "from": 1055,
+       "to": 1068
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s04_rendang",
+   "from": 1072,
+   "to": 1402,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Malam ketiga, angin bawa bau rendang.",
+     "wordsSec": [
+      [
+       "Malam",
+       0.0,
+       0.26
+      ],
+      [
+       "ketiga,",
+       0.26,
+       0.68
+      ],
+      [
+       "angin",
+       1.12,
+       1.36
+      ],
+      [
+       "bawa",
+       1.36,
+       1.64
+      ],
+      [
+       "-bawa",
+       1.64,
+       1.82
+      ],
+      [
+       "rendang.",
+       1.82,
+       2.34
+      ]
+     ],
+     "from": 1072,
+     "to": 1142,
+     "words": [
+      {
+       "w": "Malam",
+       "from": 1072,
+       "to": 1080
+      },
+      {
+       "w": "ketiga,",
+       "from": 1080,
+       "to": 1093
+      },
+      {
+       "w": "angin",
+       "from": 1106,
+       "to": 1113
+      },
+      {
+       "w": "bawa",
+       "from": 1113,
+       "to": 1121
+      },
+      {
+       "w": "bau",
+       "from": 1121,
+       "to": 1132
+      },
+      {
+       "w": "rendang.",
+       "from": 1127,
+       "to": 1142
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Dua pasukan langsung debat: ini rendang siapa?",
+     "wordsSec": [
+      [
+       "Dua",
+       0.0,
+       0.22
+      ],
+      [
+       "pasukan",
+       0.22,
+       0.6
+      ],
+      [
+       "langsung",
+       0.6,
+       1.02
+      ],
+      [
+       "debat.",
+       1.02,
+       1.32
+      ],
+      [
+       "Ini",
+       1.62,
+       1.8
+      ],
+      [
+       "rendang",
+       1.8,
+       2.06
+      ],
+      [
+       "siapa?",
+       2.06,
+       2.48
+      ]
+     ],
+     "from": 1153,
+     "to": 1228,
+     "words": [
+      {
+       "w": "Dua",
+       "from": 1153,
+       "to": 1160
+      },
+      {
+       "w": "pasukan",
+       "from": 1160,
+       "to": 1171
+      },
+      {
+       "w": "langsung",
+       "from": 1171,
+       "to": 1184
+      },
+      {
+       "w": "debat:",
+       "from": 1184,
+       "to": 1193
+      },
+      {
+       "w": "ini",
+       "from": 1202,
+       "to": 1207
+      },
+      {
+       "w": "rendang",
+       "from": 1207,
+       "to": 1215
+      },
+      {
+       "w": "siapa?",
+       "from": 1215,
+       "to": 1228
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Debatnya makin panas, apinya dipake masak.",
+     "wordsSec": [
+      [
+       "Debatnya",
+       0.0,
+       0.4
+      ],
+      [
+       "makin",
+       0.4,
+       0.7
+      ],
+      [
+       "panas,",
+       0.7,
+       1.3
+      ],
+      [
+       "apinya",
+       1.5,
+       1.84
+      ],
+      [
+       "dipake",
+       1.84,
+       2.18
+      ],
+      [
+       "masak.",
+       2.18,
+       2.7
+      ]
+     ],
+     "from": 1240,
+     "to": 1321,
+     "words": [
+      {
+       "w": "Debatnya",
+       "from": 1240,
+       "to": 1252
+      },
+      {
+       "w": "makin",
+       "from": 1252,
+       "to": 1261
+      },
+      {
+       "w": "panas,",
+       "from": 1261,
+       "to": 1279
+      },
+      {
+       "w": "apinya",
+       "from": 1285,
+       "to": 1295
+      },
+      {
+       "w": "dipake",
+       "from": 1295,
+       "to": 1306
+      },
+      {
+       "w": "masak.",
+       "from": 1306,
+       "to": 1321
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Akhirnya semua duduk di tengah, bawa piring.",
+     "wordsSec": [
+      [
+       "Akhirnya,",
+       0.0,
+       0.54
+      ],
+      [
+       "semua",
+       0.7,
+       0.9
+      ],
+      [
+       "duduk",
+       0.9,
+       1.2
+      ],
+      [
+       "di",
+       1.2,
+       1.36
+      ],
+      [
+       "tengah,",
+       1.36,
+       1.74
+      ],
+      [
+       "bawa",
+       1.94,
+       2.08
+      ],
+      [
+       "piring.",
+       2.08,
+       2.42
+      ]
+     ],
+     "from": 1329,
+     "to": 1402,
+     "words": [
+      {
+       "w": "Akhirnya",
+       "from": 1329,
+       "to": 1345
+      },
+      {
+       "w": "semua",
+       "from": 1350,
+       "to": 1356
+      },
+      {
+       "w": "duduk",
+       "from": 1356,
+       "to": 1365
+      },
+      {
+       "w": "di",
+       "from": 1365,
+       "to": 1370
+      },
+      {
+       "w": "tengah,",
+       "from": 1370,
+       "to": 1381
+      },
+      {
+       "w": "bawa",
+       "from": 1387,
+       "to": 1391
+      },
+      {
+       "w": "piring.",
+       "from": 1391,
+       "to": 1402
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s05_balik",
+   "from": 1417,
+   "to": 1801,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Besoknya, dua jenderal dateng mau marah.",
+     "wordsSec": [
+      [
+       "Besoknya,",
+       0.0,
+       0.58
+      ],
+      [
+       "dua",
+       0.82,
+       1.0
+      ],
+      [
+       "general",
+       1.0,
+       1.34
+      ],
+      [
+       "dateng",
+       1.34,
+       1.88
+      ],
+      [
+       "mau",
+       1.88,
+       2.04
+      ],
+      [
+       "marah.",
+       2.04,
+       2.5
+      ]
+     ],
+     "from": 1417,
+     "to": 1492,
+     "words": [
+      {
+       "w": "Besoknya,",
+       "from": 1417,
+       "to": 1434
+      },
+      {
+       "w": "dua",
+       "from": 1441,
+       "to": 1447
+      },
+      {
+       "w": "jenderal",
+       "from": 1447,
+       "to": 1460
+      },
+      {
+       "w": "dateng",
+       "from": 1457,
+       "to": 1473
+      },
+      {
+       "w": "mau",
+       "from": 1473,
+       "to": 1478
+      },
+      {
+       "w": "marah.",
+       "from": 1478,
+       "to": 1492
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Tapi mejanya udah penuh rendang dan teh tarik.",
+     "wordsSec": [
+      [
+       "Tapi",
+       0.0,
+       0.68
+      ],
+      [
+       "mejanya",
+       0.68,
+       1.14
+      ],
+      [
+       "udah",
+       1.14,
+       1.32
+      ],
+      [
+       "penuh",
+       1.32,
+       1.76
+      ],
+      [
+       "rendang",
+       1.76,
+       2.12
+      ],
+      [
+       "dan",
+       2.12,
+       2.28
+      ],
+      [
+       "teh",
+       2.28,
+       2.44
+      ],
+      [
+       "tarik.",
+       2.44,
+       2.78
+      ]
+     ],
+     "from": 1501,
+     "to": 1584,
+     "words": [
+      {
+       "w": "Tapi",
+       "from": 1501,
+       "to": 1521
+      },
+      {
+       "w": "mejanya",
+       "from": 1521,
+       "to": 1535
+      },
+      {
+       "w": "udah",
+       "from": 1535,
+       "to": 1540
+      },
+      {
+       "w": "penuh",
+       "from": 1540,
+       "to": 1553
+      },
+      {
+       "w": "rendang",
+       "from": 1553,
+       "to": 1564
+      },
+      {
+       "w": "dan",
+       "from": 1564,
+       "to": 1569
+      },
+      {
+       "w": "teh",
+       "from": 1569,
+       "to": 1574
+      },
+      {
+       "w": "tarik.",
+       "from": 1574,
+       "to": 1584
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Jadi perangnya diganti cara paling adil.",
+     "wordsSec": [
+      [
+       "Jadi",
+       0.0,
+       0.34
+      ],
+      [
+       "perangnya",
+       0.34,
+       0.86
+      ],
+      [
+       "diganti",
+       0.86,
+       1.24
+      ],
+      [
+       "cara",
+       1.24,
+       1.5
+      ],
+      [
+       "paling",
+       1.5,
+       1.78
+      ],
+      [
+       "adil.",
+       1.78,
+       2.18
+      ]
+     ],
+     "from": 1593,
+     "to": 1658,
+     "words": [
+      {
+       "w": "Jadi",
+       "from": 1593,
+       "to": 1603
+      },
+      {
+       "w": "perangnya",
+       "from": 1603,
+       "to": 1619
+      },
+      {
+       "w": "diganti",
+       "from": 1619,
+       "to": 1630
+      },
+      {
+       "w": "cara",
+       "from": 1630,
+       "to": 1638
+      },
+      {
+       "w": "paling",
+       "from": 1638,
+       "to": 1646
+      },
+      {
+       "w": "adil.",
+       "from": 1646,
+       "to": 1658
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Adu penalti, disiarin langsung.",
+     "wordsSec": [
+      [
+       "Adupin",
+       0.36,
+       0.8
+      ],
+      [
+       "alti,",
+       0.8,
+       1.16
+      ],
+      [
+       "disiarin",
+       1.38,
+       1.74
+      ],
+      [
+       "langsung.",
+       1.74,
+       2.22
+      ]
+     ],
+     "from": 1658,
+     "to": 1725,
+     "words": [
+      {
+       "w": "Adu",
+       "from": 1658,
+       "to": 1676
+      },
+      {
+       "w": "penalti,",
+       "from": 1676,
+       "to": 1693
+      },
+      {
+       "w": "disiarin",
+       "from": 1700,
+       "to": 1711
+      },
+      {
+       "w": "langsung.",
+       "from": 1711,
+       "to": 1725
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Sampai sekarang, skornya masih seri.",
+     "wordsSec": [
+      [
+       "Sampai",
+       0.0,
+       0.72
+      ],
+      [
+       "sekarang,",
+       0.72,
+       1.08
+      ],
+      [
+       "skornya",
+       1.36,
+       1.72
+      ],
+      [
+       "masih",
+       1.72,
+       1.92
+      ],
+      [
+       "seri.",
+       1.92,
+       2.54
+      ]
+     ],
+     "from": 1725,
+     "to": 1801,
+     "words": [
+      {
+       "w": "Sampai",
+       "from": 1725,
+       "to": 1747
+      },
+      {
+       "w": "sekarang,",
+       "from": 1747,
+       "to": 1757
+      },
+      {
+       "w": "skornya",
+       "from": 1766,
+       "to": 1777
+      },
+      {
+       "w": "masih",
+       "from": 1777,
+       "to": 1783
+      },
+      {
+       "w": "seri.",
+       "from": 1783,
+       "to": 1801
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s06_payoff",
+   "from": 1804,
+   "to": 1968,
+   "lines": [
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Selamat, kamu resmi bikin perang terkenyang sedunia.",
+     "wordsSec": [
+      [
+       "Selamat!",
+       0.0,
+       0.48
+      ],
+      [
+       "Kamu",
+       0.82,
+       1.16
+      ],
+      [
+       "resmi",
+       1.16,
+       1.5
+      ],
+      [
+       "bikin",
+       1.5,
+       1.8
+      ],
+      [
+       "perang",
+       1.8,
+       2.06
+      ],
+      [
+       "terkenyang",
+       2.06,
+       2.6
+      ],
+      [
+       "sedunia.",
+       2.6,
+       3.14
+      ]
+     ],
+     "from": 1804,
+     "to": 1898,
+     "words": [
+      {
+       "w": "Selamat,",
+       "from": 1804,
+       "to": 1819
+      },
+      {
+       "w": "kamu",
+       "from": 1829,
+       "to": 1839
+      },
+      {
+       "w": "resmi",
+       "from": 1839,
+       "to": 1849
+      },
+      {
+       "w": "bikin",
+       "from": 1849,
+       "to": 1858
+      },
+      {
+       "w": "perang",
+       "from": 1858,
+       "to": 1866
+      },
+      {
+       "w": "terkenyang",
+       "from": 1866,
+       "to": 1882
+      },
+      {
+       "w": "sedunia.",
+       "from": 1882,
+       "to": 1898
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Kamu mau adu apa? Tulis di komentar.",
+     "wordsSec": [
+      [
+       "Kamu",
+       0.0,
+       0.28
+      ],
+      [
+       "mau",
+       0.28,
+       0.38
+      ],
+      [
+       "adu",
+       0.38,
+       0.68
+      ],
+      [
+       "apa?",
+       0.68,
+       0.88
+      ],
+      [
+       "Tulis",
+       1.12,
+       1.48
+      ],
+      [
+       "di",
+       1.48,
+       1.58
+      ],
+      [
+       "komentar.",
+       1.58,
+       1.96
+      ]
+     ],
+     "from": 1909,
+     "to": 1968,
+     "words": [
+      {
+       "w": "Kamu",
+       "from": 1909,
+       "to": 1918
+      },
+      {
+       "w": "mau",
+       "from": 1918,
+       "to": 1921
+      },
+      {
+       "w": "adu",
+       "from": 1921,
+       "to": 1930
+      },
+      {
+       "w": "apa?",
+       "from": 1930,
+       "to": 1936
+      },
+      {
+       "w": "Tulis",
+       "from": 1943,
+       "to": 1954
+      },
+      {
+       "w": "di",
+       "from": 1954,
+       "to": 1957
+      },
+      {
+       "w": "komentar.",
+       "from": 1957,
+       "to": 1968
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
