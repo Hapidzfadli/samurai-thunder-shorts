@@ -105,6 +105,7 @@ Semua format sama dalam satu hal: **tiap kalimat menjawab sesuatu dan membuka pe
 - Pola "Pria ini [hal absurd]…" **tidak lagi wajib**; boleh dipakai bila ceritanya memang tokoh nyata.
 - Visual frame 0 tetap langsung di tengah aksi (Standar Inti no. 8).
 - Uji 3 detik: orang asing harus bertanya "terus gimana?" atau "kenapa?".
+- **Suara pembuka penuh, tidak berbisik** (permintaan pengguna 14 Des 2026): 3 kalimat pertama diucapkan jelas dan bertenaga, juga di format misteri. Suasana seram dibangun lewat musik, SFX, dan visual, bukan bisikan. `[whispers]`/`[softly]` hanya untuk pengungkapan di tengah/akhir (`audio-voice.md` §0a; dicek otomatis `eleven_prompt.py`).
 
 ## 8. Penutup
 - A & B: **gelar/hasil** ("Selamat, kamu udah bikin …") lalu **ajakan komentar atau pertanyaan** ("Habis ini, mau kita bongkar apa?" / "Tulis di komentar"), diucapkan hangat dan pelan.

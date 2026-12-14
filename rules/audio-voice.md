@@ -42,6 +42,8 @@ Narasi semua video baru dibuat dengan ElevenLabs lewat alur di bawah ini, dari a
 | Kesimpulan hangat | `[warm]`, `[cheerful]` |
 | Pengungkapan pelan | `[softly]`, `[whispers]` |
 
+**Pembuka tidak boleh berbisik (permintaan pengguna 14 Des 2026)**: 3 kalimat pertama (hook) wajib bersuara penuh dan bertenaga — `[serious]`, `[curious]`, `[excited]`, `[playful]`, atau `[mysterious]` bersuara penuh. `[whispers]`/`[softly]` dan emosi `bisik` dilarang di pembuka; hanya boleh untuk pengungkapan di tengah/akhir. `scripts/audio/eleven_prompt.py` gagal bila aturan ini dilanggar.
+
 Aturan: maksimal satu tag per kalimat; tag yang sama tidak diulang berturut-turut (skrip membuangnya otomatis); tiap titik belok cerita (hook, masalah, twist sains, payoff) harus berganti nada. Acuan: `scripts/naskah/lompat_bareng.json` (27 kalimat, 15 jenis tag).
 
 ## 1. Pengisi Suara Cadangan (`voices/pengisi_suara.json`)

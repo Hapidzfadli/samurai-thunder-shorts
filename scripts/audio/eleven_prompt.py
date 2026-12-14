@@ -42,6 +42,15 @@ def main() -> None:
         i = args.index("--format"); fmt = args[i + 1]; del args[i:i + 2]
     naskah = json.load(open(args[0]))
     paragraf, n_kata, tag_terakhir = [], 0, None
+    # aturan pengguna 14 Des 2026: pembuka (3 kalimat pertama) TIDAK BOLEH berbisik/pelan — suara penuh dan bertenaga
+    PELAN = {"whispers", "whisper", "softly", "quietly"}
+    awal = [l for sc in naskah for l in sc["lines"]][:3]
+    for k, l in enumerate(awal):
+        o = l[2] if len(l) > 2 and isinstance(l[2], dict) else {}
+        t = o.get("tag", EMOSI_KE_TAG.get(l[0], "playful"))
+        if t in PELAN or l[0] == "bisik":
+            sys.exit(f"GAGAL: kalimat pembuka ke-{k + 1} berbisik/pelan ([{t}]): \"{l[1]}\" — hook wajib suara penuh "
+                     "([serious]/[curious]/[excited]/[mysterious] bersuara penuh); bisikan hanya untuk pengungkapan di tengah/akhir.")
     for sc in naskah:
         kal = []
         for l in sc["lines"]:
