@@ -1,0 +1,11 @@
+[
+  { "tokoh": "kamu", "id": "tepuk", "at": [0, 1], "ulang": 2, "view": "front" },
+  { "tokoh": "kamu", "id": "throw", "at": [1, 2], "ulang": 1, "view": "sideR" },
+  { "tokoh": "kamu", "id": "cheer", "at": [3, 5], "ulang": 1, "view": "front" },
+  { "tokoh": "kamu", "id": "throw", "at": [4, 3], "ulang": 1, "view": "sideR" },
+  { "tokoh": "ilmuwan", "id": "point", "at": [14, 4], "ulang": 1, "view": "sideL" },
+  { "tokoh": "ilmuwan", "id": "point", "at": [15, 9], "ulang": 1, "view": "sideL" },
+  { "tokoh": "kamu", "id": "startle", "at": [17, 5], "ulang": 1, "view": "front" },
+  { "tokoh": "kamu", "id": "pick", "at": [18, 2], "ulang": 1, "view": "sideR" },
+  { "tokoh": "kamu", "id": "run", "at": [19, 5], "sampai": [20, null, -4], "view": "sideR" }
+]

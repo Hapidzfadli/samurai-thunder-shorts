@@ -1,0 +1,32 @@
+[
+ {
+  "frame": 11,
+  "jenis": "tepuk",
+  "id": "tepuk",
+  "tokoh": "kamu"
+ },
+ {
+  "frame": 37,
+  "jenis": "tepuk",
+  "id": "tepuk",
+  "tokoh": "kamu"
+ },
+ {
+  "frame": 96,
+  "jenis": "lempar",
+  "id": "throw",
+  "tokoh": "kamu"
+ },
+ {
+  "frame": 358,
+  "jenis": "lempar",
+  "id": "throw",
+  "tokoh": "kamu"
+ },
+ {
+  "frame": 1525,
+  "jenis": "ambil",
+  "id": "pick",
+  "tokoh": "kamu"
+ }
+]
