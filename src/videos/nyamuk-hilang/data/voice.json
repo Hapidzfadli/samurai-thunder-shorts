@@ -1,0 +1,1627 @@
+{
+ "fps": 30,
+ "totalFrames": 1769,
+ "scenes": [
+  {
+   "scene": "s01_hook",
+   "from": 0,
+   "to": 224,
+   "lines": [
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Satu nyamuk aja bikin tidur rusak.",
+     "wordsSec": [
+      [
+       "Satu",
+       0.0,
+       0.36
+      ],
+      [
+       "nyamuk",
+       0.36,
+       0.68
+      ],
+      [
+       "aja",
+       0.68,
+       1.2
+      ],
+      [
+       "bikin",
+       1.2,
+       1.62
+      ],
+      [
+       "tidur",
+       1.62,
+       1.86
+      ],
+      [
+       "rusak.",
+       1.86,
+       2.38
+      ]
+     ],
+     "from": 0,
+     "to": 71,
+     "words": [
+      {
+       "w": "Satu",
+       "from": 0,
+       "to": 11
+      },
+      {
+       "w": "nyamuk",
+       "from": 11,
+       "to": 20
+      },
+      {
+       "w": "aja",
+       "from": 20,
+       "to": 36
+      },
+      {
+       "w": "bikin",
+       "from": 36,
+       "to": 49
+      },
+      {
+       "w": "tidur",
+       "from": 49,
+       "to": 56
+      },
+      {
+       "w": "rusak.",
+       "from": 56,
+       "to": 71
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Kalo semua musnah, harusnya hidup damai.",
+     "wordsSec": [
+      [
+       "Kalau",
+       0.32,
+       0.6
+      ],
+      [
+       "semua",
+       0.6,
+       0.86
+      ],
+      [
+       "musnah,",
+       0.86,
+       1.36
+      ],
+      [
+       "harusnya",
+       1.64,
+       2.08
+      ],
+      [
+       "hidup",
+       2.08,
+       2.32
+      ],
+      [
+       "damai.",
+       2.32,
+       2.78
+      ]
+     ],
+     "from": 71,
+     "to": 155,
+     "words": [
+      {
+       "w": "Kalo",
+       "from": 71,
+       "to": 84
+      },
+      {
+       "w": "semua",
+       "from": 89,
+       "to": 97
+      },
+      {
+       "w": "musnah,",
+       "from": 97,
+       "to": 112
+      },
+      {
+       "w": "harusnya",
+       "from": 121,
+       "to": 134
+      },
+      {
+       "w": "hidup",
+       "from": 134,
+       "to": 141
+      },
+      {
+       "w": "damai.",
+       "from": 141,
+       "to": 155
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Gimana kalo semua nyamuk hilang sedetik?",
+     "wordsSec": [
+      [
+       "Gimana",
+       0.0,
+       0.34
+      ],
+      [
+       "kalau",
+       0.34,
+       0.58
+      ],
+      [
+       "semua",
+       0.58,
+       0.78
+      ],
+      [
+       "nyamuk",
+       0.78,
+       1.16
+      ],
+      [
+       "hilang",
+       1.16,
+       1.52
+      ],
+      [
+       "sedetik?",
+       1.52,
+       1.92
+      ]
+     ],
+     "from": 167,
+     "to": 224,
+     "words": [
+      {
+       "w": "Gimana",
+       "from": 167,
+       "to": 177
+      },
+      {
+       "w": "kalo",
+       "from": 177,
+       "to": 184
+      },
+      {
+       "w": "semua",
+       "from": 184,
+       "to": 190
+      },
+      {
+       "w": "nyamuk",
+       "from": 190,
+       "to": 202
+      },
+      {
+       "w": "hilang",
+       "from": 202,
+       "to": 212
+      },
+      {
+       "w": "sedetik?",
+       "from": 212,
+       "to": 224
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s02_senang",
+   "from": 233,
+   "to": 619,
+   "lines": [
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Malam pertama, kamu tidur paling nyenyak.",
+     "wordsSec": [
+      [
+       "Malam",
+       0.0,
+       0.28
+      ],
+      [
+       "pertama,",
+       0.28,
+       0.6
+      ],
+      [
+       "kamu",
+       1.02,
+       1.22
+      ],
+      [
+       "tidur",
+       1.22,
+       1.6
+      ],
+      [
+       "paling",
+       1.6,
+       2.12
+      ],
+      [
+       "nyenyak.",
+       2.12,
+       2.52
+      ]
+     ],
+     "from": 233,
+     "to": 309,
+     "words": [
+      {
+       "w": "Malam",
+       "from": 233,
+       "to": 242
+      },
+      {
+       "w": "pertama,",
+       "from": 242,
+       "to": 251
+      },
+      {
+       "w": "kamu",
+       "from": 264,
+       "to": 270
+      },
+      {
+       "w": "tidur",
+       "from": 270,
+       "to": 281
+      },
+      {
+       "w": "paling",
+       "from": 281,
+       "to": 297
+      },
+      {
+       "w": "nyenyak.",
+       "from": 297,
+       "to": 309
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Raket nyamuk langsung masuk tempat sampah.",
+     "wordsSec": [
+      [
+       "Raket",
+       0.0,
+       0.36
+      ],
+      [
+       "nyamuk",
+       0.36,
+       0.78
+      ],
+      [
+       "langsung",
+       0.78,
+       1.34
+      ],
+      [
+       "masuk",
+       1.34,
+       1.56
+      ],
+      [
+       "tempat",
+       1.56,
+       1.84
+      ],
+      [
+       "sampah.",
+       1.84,
+       2.18
+      ]
+     ],
+     "from": 318,
+     "to": 383,
+     "words": [
+      {
+       "w": "Raket",
+       "from": 318,
+       "to": 329
+      },
+      {
+       "w": "nyamuk",
+       "from": 329,
+       "to": 341
+      },
+      {
+       "w": "langsung",
+       "from": 341,
+       "to": 358
+      },
+      {
+       "w": "masuk",
+       "from": 358,
+       "to": 365
+      },
+      {
+       "w": "tempat",
+       "from": 365,
+       "to": 373
+      },
+      {
+       "w": "sampah.",
+       "from": 373,
+       "to": 383
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Warung obat nyamuk langsung tutup total.",
+     "wordsSec": [
+      [
+       "Warung",
+       0.0,
+       0.2
+      ],
+      [
+       "obat",
+       0.2,
+       0.44
+      ],
+      [
+       "nyamuk",
+       0.44,
+       0.86
+      ],
+      [
+       "langsung",
+       0.86,
+       1.38
+      ],
+      [
+       "tutup",
+       1.38,
+       1.66
+      ],
+      [
+       "total.",
+       1.66,
+       2.08
+      ]
+     ],
+     "from": 396,
+     "to": 458,
+     "words": [
+      {
+       "w": "Warung",
+       "from": 396,
+       "to": 402
+      },
+      {
+       "w": "obat",
+       "from": 402,
+       "to": 409
+      },
+      {
+       "w": "nyamuk",
+       "from": 409,
+       "to": 422
+      },
+      {
+       "w": "langsung",
+       "from": 422,
+       "to": 437
+      },
+      {
+       "w": "tutup",
+       "from": 437,
+       "to": 446
+      },
+      {
+       "w": "total.",
+       "from": 446,
+       "to": 458
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "DBD dan malaria ikut tamat.",
+     "wordsSec": [
+      [
+       "DVD",
+       0.5,
+       0.84
+      ],
+      [
+       "dan",
+       0.84,
+       1.6
+      ],
+      [
+       "malaria",
+       1.6,
+       1.92
+      ],
+      [
+       "ikut",
+       1.92,
+       2.56
+      ],
+      [
+       "tamat.",
+       2.56,
+       2.88
+      ]
+     ],
+     "from": 458,
+     "to": 545,
+     "words": [
+      {
+       "w": "DBD",
+       "from": 458,
+       "to": 482
+      },
+      {
+       "w": "dan",
+       "from": 484,
+       "to": 506
+      },
+      {
+       "w": "malaria",
+       "from": 506,
+       "to": 516
+      },
+      {
+       "w": "ikut",
+       "from": 516,
+       "to": 535
+      },
+      {
+       "w": "tamat.",
+       "from": 535,
+       "to": 545
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Tujuh ratus ribu nyawa selamat per tahun.",
+     "wordsSec": [
+      [
+       "700",
+       0.0,
+       0.24
+      ],
+      [
+       "ribu",
+       0.24,
+       0.74
+      ],
+      [
+       "nyawa",
+       0.74,
+       1.02
+      ],
+      [
+       "selamat",
+       1.02,
+       1.62
+      ],
+      [
+       "per",
+       1.62,
+       1.8
+      ],
+      [
+       "tahun.",
+       1.8,
+       2.1
+      ]
+     ],
+     "from": 556,
+     "to": 619,
+     "words": [
+      {
+       "w": "Tujuh",
+       "from": 556,
+       "to": 560
+      },
+      {
+       "w": "ratus",
+       "from": 560,
+       "to": 563
+      },
+      {
+       "w": "ribu",
+       "from": 563,
+       "to": 578
+      },
+      {
+       "w": "nyawa",
+       "from": 578,
+       "to": 587
+      },
+      {
+       "w": "selamat",
+       "from": 587,
+       "to": 605
+      },
+      {
+       "w": "per",
+       "from": 605,
+       "to": 610
+      },
+      {
+       "w": "tahun.",
+       "from": 610,
+       "to": 619
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s03_eskalasi",
+   "from": 631,
+   "to": 1045,
+   "lines": [
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Tapi dua minggu kemudian, kolam sepi.",
+     "wordsSec": [
+      [
+       "Tapi",
+       0.0,
+       0.38
+      ],
+      [
+       "dua",
+       0.38,
+       0.76
+      ],
+      [
+       "minggu",
+       0.76,
+       1.0
+      ],
+      [
+       "kemudian,",
+       1.0,
+       1.5
+      ],
+      [
+       "kolam",
+       1.82,
+       2.08
+      ],
+      [
+       "sepi.",
+       2.08,
+       2.5
+      ]
+     ],
+     "from": 631,
+     "to": 706,
+     "words": [
+      {
+       "w": "Tapi",
+       "from": 631,
+       "to": 643
+      },
+      {
+       "w": "dua",
+       "from": 643,
+       "to": 654
+      },
+      {
+       "w": "minggu",
+       "from": 654,
+       "to": 661
+      },
+      {
+       "w": "kemudian,",
+       "from": 661,
+       "to": 676
+      },
+      {
+       "w": "kolam",
+       "from": 686,
+       "to": 694
+      },
+      {
+       "w": "sepi.",
+       "from": 694,
+       "to": 706
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Jentik nyamuk itu pakan ikan dan katak.",
+     "wordsSec": [
+      [
+       "jentik",
+       0.0,
+       0.26
+      ],
+      [
+       "nyamuk",
+       0.26,
+       0.58
+      ],
+      [
+       "itu",
+       0.58,
+       0.86
+      ],
+      [
+       "pakan",
+       0.86,
+       1.22
+      ],
+      [
+       "ikan",
+       1.22,
+       1.6
+      ],
+      [
+       "dan",
+       1.6,
+       1.72
+      ],
+      [
+       "katak.",
+       1.72,
+       2.28
+      ]
+     ],
+     "from": 740,
+     "to": 809,
+     "words": [
+      {
+       "w": "Jentik",
+       "from": 740,
+       "to": 748
+      },
+      {
+       "w": "nyamuk",
+       "from": 748,
+       "to": 758
+      },
+      {
+       "w": "itu",
+       "from": 758,
+       "to": 766
+      },
+      {
+       "w": "pakan",
+       "from": 766,
+       "to": 777
+      },
+      {
+       "w": "ikan",
+       "from": 777,
+       "to": 788
+      },
+      {
+       "w": "dan",
+       "from": 788,
+       "to": 792
+      },
+      {
+       "w": "katak.",
+       "from": 792,
+       "to": 809
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Burung dan kelelawar ikut kelaparan.",
+     "wordsSec": [
+      [
+       "Burung",
+       0.0,
+       0.34
+      ],
+      [
+       "dan",
+       0.34,
+       0.48
+      ],
+      [
+       "kelelawar",
+       0.48,
+       1.02
+      ],
+      [
+       "ikut",
+       1.02,
+       1.24
+      ],
+      [
+       "kelaparan.",
+       1.24,
+       1.76
+      ]
+     ],
+     "from": 818,
+     "to": 871,
+     "words": [
+      {
+       "w": "Burung",
+       "from": 818,
+       "to": 829
+      },
+      {
+       "w": "dan",
+       "from": 829,
+       "to": 833
+      },
+      {
+       "w": "kelelawar",
+       "from": 833,
+       "to": 849
+      },
+      {
+       "w": "ikut",
+       "from": 849,
+       "to": 856
+      },
+      {
+       "w": "kelaparan.",
+       "from": 856,
+       "to": 871
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Ternyata nyamuk jantan minum nektar, bukan darah.",
+     "wordsSec": [
+      [
+       "Ternyata",
+       0.0,
+       0.98
+      ],
+      [
+       "nyamuk",
+       0.98,
+       1.34
+      ],
+      [
+       "jantan",
+       1.34,
+       1.7
+      ],
+      [
+       "minum",
+       1.7,
+       1.94
+      ],
+      [
+       "nektar,",
+       1.94,
+       2.42
+      ],
+      [
+       "bukan",
+       2.54,
+       2.74
+      ],
+      [
+       "darah.",
+       2.74,
+       3.32
+      ]
+     ],
+     "from": 871,
+     "to": 971,
+     "words": [
+      {
+       "w": "Ternyata",
+       "from": 871,
+       "to": 901
+      },
+      {
+       "w": "nyamuk",
+       "from": 901,
+       "to": 911
+      },
+      {
+       "w": "jantan",
+       "from": 911,
+       "to": 922
+      },
+      {
+       "w": "minum",
+       "from": 922,
+       "to": 929
+      },
+      {
+       "w": "nektar,",
+       "from": 929,
+       "to": 944
+      },
+      {
+       "w": "bukan",
+       "from": 947,
+       "to": 953
+      },
+      {
+       "w": "darah.",
+       "from": 953,
+       "to": 971
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Jadi bunga liar kehilangan tukang kawinnya.",
+     "wordsSec": [
+      [
+       "Jadi",
+       0.0,
+       0.32
+      ],
+      [
+       "bunga",
+       0.32,
+       0.78
+      ],
+      [
+       "liar",
+       0.78,
+       1.02
+      ],
+      [
+       "kehilangan",
+       1.02,
+       1.44
+      ],
+      [
+       "tukang",
+       1.44,
+       1.72
+      ],
+      [
+       "kawinnya.",
+       1.72,
+       2.28
+      ]
+     ],
+     "from": 976,
+     "to": 1045,
+     "words": [
+      {
+       "w": "Jadi",
+       "from": 976,
+       "to": 986
+      },
+      {
+       "w": "bunga",
+       "from": 986,
+       "to": 1000
+      },
+      {
+       "w": "liar",
+       "from": 1000,
+       "to": 1007
+      },
+      {
+       "w": "kehilangan",
+       "from": 1007,
+       "to": 1019
+      },
+      {
+       "w": "tukang",
+       "from": 1019,
+       "to": 1028
+      },
+      {
+       "w": "kawinnya.",
+       "from": 1028,
+       "to": 1045
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s04_balik",
+   "from": 1055,
+   "to": 1574,
+   "lines": [
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Kamu mikir: ah, masih untung besar.",
+     "wordsSec": [
+      [
+       "Kamu",
+       0.0,
+       0.26
+      ],
+      [
+       "mikir,",
+       0.26,
+       0.66
+      ],
+      [
+       "ah",
+       0.88,
+       1.08
+      ],
+      [
+       "masih",
+       1.08,
+       1.48
+      ],
+      [
+       "untung",
+       1.48,
+       1.7
+      ],
+      [
+       "besar.",
+       1.7,
+       2.02
+      ]
+     ],
+     "from": 1055,
+     "to": 1115,
+     "words": [
+      {
+       "w": "Kamu",
+       "from": 1055,
+       "to": 1063
+      },
+      {
+       "w": "mikir:",
+       "from": 1063,
+       "to": 1075
+      },
+      {
+       "w": "ah,",
+       "from": 1081,
+       "to": 1087
+      },
+      {
+       "w": "masih",
+       "from": 1087,
+       "to": 1099
+      },
+      {
+       "w": "untung",
+       "from": 1099,
+       "to": 1106
+      },
+      {
+       "w": "besar.",
+       "from": 1106,
+       "to": 1115
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Eh, ilmuwan dateng bawa kabar ngeselin.",
+     "wordsSec": [
+      [
+       "Eh,",
+       0.0,
+       0.14
+      ],
+      [
+       "ilmuwan",
+       0.36,
+       0.76
+      ],
+      [
+       "datang",
+       0.76,
+       1.16
+      ],
+      [
+       "bawa",
+       1.16,
+       1.34
+      ],
+      [
+       "kabar",
+       1.34,
+       1.6
+      ],
+      [
+       "ngeselin.",
+       1.6,
+       2.04
+      ]
+     ],
+     "from": 1129,
+     "to": 1190,
+     "words": [
+      {
+       "w": "Eh,",
+       "from": 1129,
+       "to": 1133
+      },
+      {
+       "w": "ilmuwan",
+       "from": 1139,
+       "to": 1151
+      },
+      {
+       "w": "dateng",
+       "from": 1151,
+       "to": 1160
+      },
+      {
+       "w": "bawa",
+       "from": 1163,
+       "to": 1169
+      },
+      {
+       "w": "kabar",
+       "from": 1169,
+       "to": 1177
+      },
+      {
+       "w": "ngeselin.",
+       "from": 1177,
+       "to": 1190
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Dari tiga ribu lima ratus jenis, yang berbahaya cuma empat puluh.",
+     "wordsSec": [
+      [
+       "Dari",
+       0.0,
+       0.24
+      ],
+      [
+       "3500",
+       0.24,
+       1.14
+      ],
+      [
+       "jenis,",
+       1.14,
+       1.74
+      ],
+      [
+       "yang",
+       1.82,
+       1.98
+      ],
+      [
+       "berbahaya",
+       1.98,
+       2.52
+      ],
+      [
+       "cuma",
+       2.52,
+       2.76
+      ],
+      [
+       "40.",
+       2.76,
+       3.16
+      ]
+     ],
+     "from": 1201,
+     "to": 1295,
+     "words": [
+      {
+       "w": "Dari",
+       "from": 1201,
+       "to": 1208
+      },
+      {
+       "w": "tiga",
+       "from": 1208,
+       "to": 1215
+      },
+      {
+       "w": "ribu",
+       "from": 1215,
+       "to": 1221
+      },
+      {
+       "w": "lima",
+       "from": 1221,
+       "to": 1228
+      },
+      {
+       "w": "ratus",
+       "from": 1228,
+       "to": 1235
+      },
+      {
+       "w": "jenis,",
+       "from": 1235,
+       "to": 1253
+      },
+      {
+       "w": "yang",
+       "from": 1255,
+       "to": 1260
+      },
+      {
+       "w": "berbahaya",
+       "from": 1260,
+       "to": 1276
+      },
+      {
+       "w": "cuma",
+       "from": 1276,
+       "to": 1283
+      },
+      {
+       "w": "empat",
+       "from": 1283,
+       "to": 1289
+      },
+      {
+       "w": "puluh.",
+       "from": 1289,
+       "to": 1295
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Kalo kursi alam kosong, serangga penggigit lain ngisi.",
+     "wordsSec": [
+      [
+       "Kalau",
+       0.58,
+       0.82
+      ],
+      [
+       "kursi",
+       0.82,
+       1.12
+      ],
+      [
+       "alam",
+       1.12,
+       1.34
+      ],
+      [
+       "kosong,",
+       1.34,
+       1.9
+      ],
+      [
+       "serangga",
+       2.18,
+       2.48
+      ],
+      [
+       "penggigit",
+       2.48,
+       2.84
+      ],
+      [
+       "lain",
+       2.84,
+       3.1
+      ],
+      [
+       "ngisi.",
+       3.1,
+       3.42
+      ]
+     ],
+     "from": 1295,
+     "to": 1398,
+     "words": [
+      {
+       "w": "Kalo",
+       "from": 1295,
+       "to": 1312
+      },
+      {
+       "w": "kursi",
+       "from": 1320,
+       "to": 1329
+      },
+      {
+       "w": "alam",
+       "from": 1329,
+       "to": 1336
+      },
+      {
+       "w": "kosong,",
+       "from": 1336,
+       "to": 1352
+      },
+      {
+       "w": "serangga",
+       "from": 1361,
+       "to": 1370
+      },
+      {
+       "w": "penggigit",
+       "from": 1370,
+       "to": 1381
+      },
+      {
+       "w": "lain",
+       "from": 1381,
+       "to": 1388
+      },
+      {
+       "w": "ngisi.",
+       "from": 1388,
+       "to": 1398
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Bisa lebih gede, gigitannya lebih perih.",
+     "wordsSec": [
+      [
+       "Bisa",
+       0.0,
+       0.32
+      ],
+      [
+       "lebih",
+       0.32,
+       0.52
+      ],
+      [
+       "gede,",
+       0.52,
+       0.86
+      ],
+      [
+       "gigitannya",
+       1.14,
+       1.58
+      ],
+      [
+       "lebih",
+       1.58,
+       1.94
+      ],
+      [
+       "perih.",
+       1.94,
+       2.38
+      ]
+     ],
+     "from": 1411,
+     "to": 1482,
+     "words": [
+      {
+       "w": "Bisa",
+       "from": 1411,
+       "to": 1420
+      },
+      {
+       "w": "lebih",
+       "from": 1420,
+       "to": 1426
+      },
+      {
+       "w": "gede,",
+       "from": 1426,
+       "to": 1436
+      },
+      {
+       "w": "gigitannya",
+       "from": 1445,
+       "to": 1458
+      },
+      {
+       "w": "lebih",
+       "from": 1458,
+       "to": 1469
+      },
+      {
+       "w": "perih.",
+       "from": 1469,
+       "to": 1482
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Ujungnya kamu korek sampah, cari raket lagi.",
+     "wordsSec": [
+      [
+       "ujungnya",
+       0.0,
+       0.46
+      ],
+      [
+       "kamu",
+       0.46,
+       0.64
+      ],
+      [
+       "korek",
+       0.64,
+       0.94
+      ],
+      [
+       "sampah,",
+       0.94,
+       1.34
+      ],
+      [
+       "cari",
+       1.48,
+       1.64
+      ],
+      [
+       "raket",
+       1.64,
+       1.92
+      ],
+      [
+       "lagi.",
+       1.92,
+       2.28
+      ]
+     ],
+     "from": 1506,
+     "to": 1574,
+     "words": [
+      {
+       "w": "Ujungnya",
+       "from": 1506,
+       "to": 1520
+      },
+      {
+       "w": "kamu",
+       "from": 1520,
+       "to": 1525
+      },
+      {
+       "w": "korek",
+       "from": 1525,
+       "to": 1534
+      },
+      {
+       "w": "sampah,",
+       "from": 1534,
+       "to": 1546
+      },
+      {
+       "w": "cari",
+       "from": 1550,
+       "to": 1555
+      },
+      {
+       "w": "raket",
+       "from": 1555,
+       "to": 1564
+      },
+      {
+       "w": "lagi.",
+       "from": 1564,
+       "to": 1574
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s05_payoff",
+   "from": 1585,
+   "to": 1761,
+   "lines": [
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Selamat, kamu tuker nyamuk sama monster baru.",
+     "wordsSec": [
+      [
+       "Selamat,",
+       0.0,
+       0.42
+      ],
+      [
+       "kamu",
+       0.74,
+       0.92
+      ],
+      [
+       "tuker",
+       0.92,
+       1.16
+      ],
+      [
+       "nyamuk",
+       1.16,
+       1.56
+      ],
+      [
+       "sama",
+       1.56,
+       1.72
+      ],
+      [
+       "monster",
+       1.72,
+       2.0
+      ],
+      [
+       "baru.",
+       2.0,
+       2.44
+      ]
+     ],
+     "from": 1585,
+     "to": 1658,
+     "words": [
+      {
+       "w": "Selamat,",
+       "from": 1585,
+       "to": 1598
+      },
+      {
+       "w": "kamu",
+       "from": 1607,
+       "to": 1613
+      },
+      {
+       "w": "tuker",
+       "from": 1613,
+       "to": 1620
+      },
+      {
+       "w": "nyamuk",
+       "from": 1620,
+       "to": 1632
+      },
+      {
+       "w": "sama",
+       "from": 1632,
+       "to": 1637
+      },
+      {
+       "w": "monster",
+       "from": 1637,
+       "to": 1645
+      },
+      {
+       "w": "baru.",
+       "from": 1645,
+       "to": 1658
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Tim musnahin nyamuk, atau biarin hidup? Tulis komentar.",
+     "wordsSec": [
+      [
+       "Tim",
+       0.0,
+       0.22
+      ],
+      [
+       "musnahin",
+       0.22,
+       0.64
+      ],
+      [
+       "nyamuk",
+       0.64,
+       1.04
+      ],
+      [
+       "atau",
+       1.04,
+       1.46
+      ],
+      [
+       "biarin",
+       1.46,
+       1.86
+      ],
+      [
+       "hidup?",
+       1.86,
+       2.2
+      ],
+      [
+       "Tulis",
+       2.2,
+       2.7
+      ],
+      [
+       "komentar.",
+       2.7,
+       3.06
+      ]
+     ],
+     "from": 1669,
+     "to": 1761,
+     "words": [
+      {
+       "w": "Tim",
+       "from": 1669,
+       "to": 1676
+      },
+      {
+       "w": "musnahin",
+       "from": 1676,
+       "to": 1688
+      },
+      {
+       "w": "nyamuk,",
+       "from": 1688,
+       "to": 1700
+      },
+      {
+       "w": "atau",
+       "from": 1700,
+       "to": 1713
+      },
+      {
+       "w": "biarin",
+       "from": 1713,
+       "to": 1725
+      },
+      {
+       "w": "hidup?",
+       "from": 1725,
+       "to": 1735
+      },
+      {
+       "w": "Tulis",
+       "from": 1735,
+       "to": 1750
+      },
+      {
+       "w": "komentar.",
+       "from": 1750,
+       "to": 1761
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
