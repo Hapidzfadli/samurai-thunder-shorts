@@ -946,9 +946,20 @@ const TARIK_K: ToolKey[] = [
   [TARIK_N, { pitch: 10, legL: [30, -14], legR: [-8, -6], headTilt: 4, L: [420, 760], R: [440, 770] }],
 ];
 const tarik = (t: number, who?: RetroParams): PP => toolPose(t, TARIK_K, who);
+const TENDANG_N = 30;
+/** menendang bola penalti: ancang (kaki kanan ditarik jauh ke belakang) → ayun → kontak f12 → lanjutan tinggi → turun */
+const TENDANG_K: ToolKey[] = [
+  [0, { pitch: 4, legL: [10, -4], legR: [-10, 6], headTilt: 6, L: [320, 600], R: [400, 610] }],
+  [7, { pitch: -6, legL: [6, -6], legR: [-48, 70], bob: -6, headTilt: 10, L: [300, 520], R: [430, 560] }],
+  [12, { pitch: -10, legL: [4, -8], legR: [40, 6], bob: -4, squash: 0.02, headTilt: 8, L: [290, 500], R: [440, 540] }],
+  [18, { pitch: -16, legL: [2, -6], legR: [78, -4], bob: 4, headTilt: 2, L: [300, 480], R: [450, 520] }],
+  [TENDANG_N, { pitch: 4, legL: [10, -4], legR: [-10, 6], headTilt: 6, L: [320, 600], R: [400, 610] }],
+];
+const tendang = (t: number, who?: RetroParams): PP => toolPose(t, TENDANG_K, who);
 
 ACTIONS.push(
   { id: "galah", label: "MEMUKUL DAHAN DENGAN GALAH (galah 3D)", dur: GALAH_N, view: "side", loop: true, pose: galah, hit: 9, events: [[9, "pukul"]] },
+  { id: "tendang", label: "MENENDANG BOLA (penalti)", dur: TENDANG_N, view: "side", pose: tendang, hit: 12, events: [[12, "tendang"]] },
   { id: "tepuk", label: "MENEPUK NYAMUK DI BETIS", dur: TEPUK_N, view: "side", loop: true, pose: tepuk, hit: 8, events: [[8, "tepuk"]] },
   { id: "tarik", label: "MENARIK TIKAR SEKUAT TENAGA", dur: TARIK_N, view: "side", pose: tarik, hit: 6, events: [[6, "sentak"]] },
 );

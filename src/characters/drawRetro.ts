@@ -42,7 +42,9 @@ export type RetroParams = {
   pantsFrac?: number;
   hair?: "cap" | "bun" | "bob" | "side" | "bald" | "flat";
   hairColor?: string;
-  hat?: "none" | "bowler" | "fedora" | "police" | "cap" | "caping" | "ranger" | "hood" | "peci" | "hijab";
+  hat?: "none" | "bowler" | "fedora" | "police" | "cap" | "caping" | "ranger" | "hood" | "peci" | "hijab" | "helm" | "baret";
+  /** warna lencana topi baret (bawaan emas) */
+  hatBadge?: string;
   hatColor?: string;
   glasses?: "none" | "round";
   mustache?: boolean;
@@ -976,6 +978,49 @@ const drawHat = (
     c.restore();
     // tepi lubang wajah (hanya bagian di dalam kain)
     if (mode !== "back") { c.save(); c.clip(outer); c.strokeStyle = INK; c.lineWidth = 9; c.stroke(hole); c.strokeStyle = lite(col2, 0.35); c.lineWidth = 4; c.globalAlpha = 0.6; c.translate(0, -5); c.stroke(hole); c.restore(); }
+  } else if (hat === "helm") {
+    // Helm tempur: kubah bulat menutup dahi, tepi sedikit melebar, jaring loreng + tali dagu
+    const offX = mode === "side" ? -R * 0.05 : 0;
+    const dome = new Path2D();
+    dome.moveTo(cx + offX - R * 0.98, cy - R * 0.36);
+    dome.bezierCurveTo(cx + offX - R * 1.08, cy - R * 1.42, cx + offX + R * 1.08, cy - R * 1.42, cx + offX + R * 0.98, cy - R * 0.36);
+    dome.quadraticCurveTo(cx + offX, cy - R * 0.5, cx + offX - R * 0.98, cy - R * 0.36);
+    dome.closePath();
+    paint(c, dome, col, [cx - R, cy - R * 1.36, cx + R, cy - R * 0.36], light, { cel: 0.35 });
+    c.save(); c.clip(dome);
+    // bercak loreng
+    const sp: [number, number, number, string][] = [[-0.55, -1.0, 0.22, dark(col, 0.55)], [0.25, -1.12, 0.2, lite(col, 0.25)], [0.6, -0.7, 0.18, dark(col, 0.5)], [-0.15, -0.66, 0.16, "#5a4a30"], [-0.75, -0.6, 0.14, lite(col, 0.2)]];
+    for (const [dx, dy, r, w] of sp) { c.fillStyle = w; c.beginPath(); c.ellipse(cx + offX + dx * R, cy + dy * R, r * R * 1.3, r * R * 0.8, dx, 0, 7); c.fill(); }
+    // jaring
+    c.strokeStyle = dark(col, 0.65); c.globalAlpha = 0.45; c.lineWidth = 2.5;
+    for (let k = -6; k <= 6; k++) { c.beginPath(); c.moveTo(cx + offX + k * R * 0.18, cy - R * 1.4); c.lineTo(cx + offX + k * R * 0.18 + R * 0.5, cy - R * 0.3); c.stroke(); c.beginPath(); c.moveTo(cx + offX + k * R * 0.18, cy - R * 1.4); c.lineTo(cx + offX + k * R * 0.18 - R * 0.5, cy - R * 0.3); c.stroke(); }
+    c.globalAlpha = 1; c.restore();
+    ink(c, dome, 11);
+    // tepi helm
+    const rim = new Path2D(); rim.ellipse(cx + offX, cy - R * 0.4, R * 1.02, R * 0.08, 0, 0, Math.PI * 2);
+    paint(c, rim, dark(col, 0.25), [cx - R, cy - R * 0.5, cx + R, cy - R * 0.3], light, { cel: 0.3 }); ink(c, rim, 8);
+    if (mode !== "back") { // tali dagu
+      c.strokeStyle = "#3a3020"; c.lineWidth = 6;
+      const sx = mode === "side" ? cx - R * 0.55 : cx - R * 0.9;
+      c.beginPath(); c.moveTo(sx, cy - R * 0.38); c.quadraticCurveTo(sx + R * 0.1, cy + R * 0.4, cx + (mode === "side" ? R * 0.1 : 0), cy + R * 0.78); c.stroke();
+      if (mode === "front") { c.beginPath(); c.moveTo(cx + R * 0.9, cy - R * 0.38); c.quadraticCurveTo(cx + R * 0.8, cy + R * 0.4, cx, cy + R * 0.78); c.stroke(); }
+    }
+  } else if (hat === "baret") {
+    // Baret militer: kain miring ke satu sisi, pita kulit di dahi, lencana emas di depan kiri
+    const offX = mode === "side" ? -R * 0.08 : 0;
+    const band = new Path2D(); band.ellipse(cx + offX, cy - R * 0.62, R * 0.86, R * 0.1, 0, 0, Math.PI * 2);
+    const body = new Path2D();
+    body.moveTo(cx + offX - R * 0.86, cy - R * 0.62);
+    body.bezierCurveTo(cx + offX - R * 0.9, cy - R * 1.2, cx + offX + R * 0.4, cy - R * 1.32, cx + offX + R * 1.28, cy - R * 0.86);
+    body.quadraticCurveTo(cx + offX + R * 1.3, cy - R * 0.6, cx + offX + R * 0.86, cy - R * 0.6);
+    body.closePath();
+    paint(c, body, col, [cx - R, cy - R * 1.3, cx + R * 1.3, cy - R * 0.6], light, { cel: 0.32 }); ink(c, body, 11);
+    paint(c, band, "#2a2018", [cx - R, cy - R * 0.72, cx + R, cy - R * 0.52], light, { cel: 0.3 }); ink(c, band, 7);
+    if (mode !== "back") {
+      const bx = cx + offX + (mode === "side" ? R * 0.35 : -R * 0.42), by = cy - R * 0.84;
+      c.fillStyle = p.hatBadge ?? "#f2c230"; c.beginPath(); c.arc(bx, by, R * 0.13, 0, 7); c.fill(); c.strokeStyle = INK; c.lineWidth = 4; c.stroke();
+      c.fillStyle = lite(p.hatBadge ?? "#f2c230", 0.5); c.beginPath(); c.arc(bx - R * 0.04, by - R * 0.04, R * 0.04, 0, 7); c.fill();
+    }
   } else if (hat === "cap") {
     // Topi pekerja (flat cap/baret): kubah rendah lebar + tombol di puncak + visor pendek
     const crown = new Path2D();

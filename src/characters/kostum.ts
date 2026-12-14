@@ -11,7 +11,7 @@ import type { AksItem, Kondisi } from "./pakaian";
 
 export type NamaKostum =
   | "petani" | "ojol" | "guru" | "dokter" | "satpam" | "tukang" | "pedagang" | "santri" | "ibuRumah"
-  | "anakSD" | "anakSMP" | "anakSMA" | "pns" | "nelayan" | "petugasBMKG" | "polisi" | "mahasiswa" | "kantoran" | "wartawan" | "pemancing";
+  | "anakSD" | "anakSMP" | "anakSMA" | "pns" | "nelayan" | "petugasBMKG" | "polisi" | "mahasiswa" | "kantoran" | "wartawan" | "pemancing" | "tentara" | "komandan";
 
 type Kostum = Partial<RetroParams> & { label: string; anak?: boolean };
 
@@ -35,6 +35,8 @@ export const KOSTUM: Record<NamaKostum, Kostum> = {
   mahasiswa: { label: "Mahasiswa", shirt: "#b0383a", motif: "kotak", pants: "#2a3550", aksesori: ["ransel", "jamTangan", "sandal"] },
   kantoran: { label: "Pegawai kantor", shirt: "#f2f0ea", pants: "#2a2a30", collar: true, tie: "#2a4a8a", aksesori: ["idKantor", "jamTangan", "tasSelempang"] },
   wartawan: { label: "Wartawan", shirt: "#5a6a50", pants: "#3a3a40", aksesori: ["kamera", "idKantor", "tasSelempang"] },
+  tentara: { label: "Tentara", shirt: "#5e6e3e", motif: "loreng", motifWarna: "#3a3020", pants: "#4c5634", pantsFrac: 0.34, hat: "helm", hatColor: "#5a6a3a", belt: "#1c1a18", pocket: true, collar: true, nametag: true, aksesori: [{ jenis: "sepatuBot", warna: "#1e1c1a" }] },
+  komandan: { label: "Komandan", shirt: "#5e6e3e", motif: "loreng", motifWarna: "#3a3020", pants: "#4c5634", pantsFrac: 0.34, hat: "baret", hatColor: "#3a5a2a", belt: "#1c1a18", pocket: true, collar: true, nametag: true, badge: "#e8c050", aksesori: [{ jenis: "sepatuBot", warna: "#1e1c1a" }, "jamTangan"] },
   pemancing: { label: "Pemancing", shirt: "#4a7c3a", motif: "loreng", pants: "#3a3a30", hat: "caping", hatColor: "#c9a86a", aksesori: ["kacamataHitam", "sandal"] },
 };
 export const NAMA_KOSTUM = Object.keys(KOSTUM) as NamaKostum[];
@@ -67,6 +69,8 @@ const KATA: [RegExp, NamaKostum][] = [
   [/sma|smk/i, "anakSMA"],
   [/guru|mengajar|kelas/i, "guru"],
   [/bmkg|gempa|cuaca|seismograf/i, "petugasBMKG"],
+  [/komandan|jenderal|perwira/i, "komandan"],
+  [/tentara|prajurit|tni|serdadu|perang/i, "tentara"],
   [/polisi|polantas|tilang/i, "polisi"],
   [/pns|kelurahan|kecamatan|dinas/i, "pns"],
   [/mahasiswa|kampus|kuliah|skripsi/i, "mahasiswa"],

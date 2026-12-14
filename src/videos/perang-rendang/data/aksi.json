@@ -1,0 +1,12 @@
+[
+ {"tokoh": "komandan", "id": "point", "at": [4, 2], "ulang": 1, "view": "sideR"},
+ {"tokoh": "raka", "id": "carrycrate", "at": [9, 2], "ulang": 1, "view": "sideR"},
+ {"tokoh": "sepupu", "id": "wave", "at": [11, 2], "ulang": 1, "view": "front"},
+ {"tokoh": "raka", "id": "point", "at": [13, 2], "ulang": 1, "view": "sideR"},
+ {"tokoh": "amin", "id": "point", "at": [13, 5], "ulang": 1, "view": "sideL"},
+ {"tokoh": "amin", "id": "aduk", "at": [14, 4], "ulang": 3, "view": "sideR"},
+ {"tokoh": "raka", "id": "chew", "at": [15, 5], "ulang": 1, "view": "front"},
+ {"tokoh": "jenderalA", "id": "drink", "at": [17, 6], "ulang": 1, "view": "front"},
+ {"tokoh": "raka", "id": "tendang", "at": [19, 1], "ulang": 1, "view": "sideR"},
+ {"tokoh": "raka", "id": "cheer", "at": [21, 3], "ulang": 1, "view": "front"}
+]
