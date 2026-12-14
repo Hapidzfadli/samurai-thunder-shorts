@@ -36,3 +36,4 @@ public/audio/*_master.mp3
 *.mp4
 *.mov
 *.webm
+exports/*_qa/
