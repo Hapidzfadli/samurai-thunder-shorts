@@ -1,0 +1,206 @@
+[
+ {
+  "frame": 8,
+  "jenis": "tabur",
+  "id": "tabur",
+  "tokoh": "mbah"
+ },
+ {
+  "frame": 32,
+  "jenis": "tabur",
+  "id": "tabur",
+  "tokoh": "mbah"
+ },
+ {
+  "frame": 56,
+  "jenis": "tabur",
+  "id": "tabur",
+  "tokoh": "mbah"
+ },
+ {
+  "frame": 511,
+  "jenis": "tabur",
+  "id": "tabur",
+  "tokoh": "mbah"
+ },
+ {
+  "frame": 535,
+  "jenis": "tabur",
+  "id": "tabur",
+  "tokoh": "mbah"
+ },
+ {
+  "frame": 691,
+  "jenis": "tarik",
+  "id": "timba",
+  "tokoh": "mbah"
+ },
+ {
+  "frame": 703,
+  "jenis": "tarik",
+  "id": "timba",
+  "tokoh": "mbah"
+ },
+ {
+  "frame": 991,
+  "jenis": "tusuk",
+  "id": "gali",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 1005,
+  "jenis": "buang",
+  "id": "gali",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 1021,
+  "jenis": "tusuk",
+  "id": "gali",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 1035,
+  "jenis": "buang",
+  "id": "gali",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 1093,
+  "jenis": "sreng",
+  "id": "aduk",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 1103,
+  "jenis": "sreng",
+  "id": "aduk",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 1113,
+  "jenis": "sreng",
+  "id": "aduk",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 1123,
+  "jenis": "sreng",
+  "id": "aduk",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 1133,
+  "jenis": "sreng",
+  "id": "aduk",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 1143,
+  "jenis": "sreng",
+  "id": "aduk",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 1175,
+  "jenis": "tarik",
+  "id": "timba",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 1187,
+  "jenis": "tarik",
+  "id": "timba",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 1199,
+  "jenis": "tarik",
+  "id": "timba",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 1211,
+  "jenis": "tarik",
+  "id": "timba",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 1577,
+  "jenis": "lempar",
+  "id": "throw",
+  "tokoh": "mbah"
+ },
+ {
+  "frame": 2392,
+  "jenis": "seret",
+  "id": "push",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 2407,
+  "jenis": "seret",
+  "id": "push",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 2444,
+  "jenis": "tarik",
+  "id": "timba",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 2456,
+  "jenis": "tarik",
+  "id": "timba",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 2468,
+  "jenis": "tarik",
+  "id": "timba",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 2480,
+  "jenis": "tarik",
+  "id": "timba",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 2522,
+  "jenis": "tabur",
+  "id": "tabur",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 2546,
+  "jenis": "tabur",
+  "id": "tabur",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 2717,
+  "jenis": "tarik",
+  "id": "timba",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 2729,
+  "jenis": "tarik",
+  "id": "timba",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 2741,
+  "jenis": "tarik",
+  "id": "timba",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 2753,
+  "jenis": "tarik",
+  "id": "timba",
+  "tokoh": "raka"
+ }
+]

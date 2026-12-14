@@ -1,0 +1,13 @@
+[
+ {"tokoh": "raka", "id": "bor", "at": 8, "sampai": [1, null, -4], "view": "sideR"},
+ {"tokoh": "raka", "id": "sapu", "at": [2, 2], "sampai": [3, null, -2], "view": "sideL"},
+ {"tokoh": "raka", "id": "bor", "at": [7, 1], "sampai": [8, null, 10], "view": "sideR"},
+ {"tokoh": "raka", "id": "bor", "at": [10, 2], "sampai": [11, null, -2], "view": "sideR", "speed": 1.5},
+ {"tokoh": "raka", "id": "isi", "at": [12, 2], "sampai": [14, null, 0], "view": "sideR"},
+ {"tokoh": "raka", "id": "cabut", "at": [23, 2], "ulang": 1, "view": "sideR"},
+ {"tokoh": "raka", "id": "isi", "at": [24, 3], "sampai": [25, null, 0], "view": "sideR"},
+ {"tokoh": "mbah", "id": "isi", "at": [26, 5], "sampai": [27, null, 30], "view": "sideR"},
+ {"tokoh": "warga0", "id": "isi", "at": [26, 5, 6], "sampai": [27, null, 30], "view": "sideR"},
+ {"tokoh": "warga1", "id": "isi", "at": [26, 6], "sampai": [27, null, 30], "view": "sideR"},
+ {"tokoh": "warga2", "id": "isi", "at": [26, 7], "sampai": [27, null, 30], "view": "sideR"}
+]

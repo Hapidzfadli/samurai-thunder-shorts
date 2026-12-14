@@ -53,6 +53,8 @@ Uji animasi Roy di Blender (`blender/roy-sullivan/anim_petir.py`, Cycles GPU, Co
 - **Ketersediaan Blender**: `bpy` tersedia di kontainer (Cycles CPU jalan; Workbench/EEVEE tidak, karena tanpa EGL). Bila tidak tersedia, **jangan mengaku sudah diperhalus di Blender** — kerjakan aturan di atas di kode dan katakan terus terang.
 
 ## 3. Dunia 3D Lengkap & Ramai (Wajib)
+> **Sejak 12 Des 2026:** isi dunia permukiman/jalan wajib mengikuti [`dunia-rame-modern.md`](./dunia-rame-modern.md) — 3 lapis, ≥ 8–10 benda di lapis tengah, latar hidup (warga, motor, ayam, jemuran), properti modern ber-bevel dari kit `src/kits/kampung-modern/` (rumah minimalis, motor matic, mobil Kenney, tiang + kabel, warung, galon, kursi plastik), cakrawala `LatarJauh`.
+
 Kamera harus bisa **menelusuri dunia 3D secara bebas**, jadi dunia dibangun utuh — bukan set panggung satu sisi:
 - **Tanpa ruang hampa**: setiap arah pandang kamera (termasuk sudut 360° saat orbit, *low-angle*, dan *crane*) wajib menampilkan dinding, langit, bangunan, atau lanskap. Tidak boleh terlihat tepi dunia, latar kosong, atau objek setengah jadi.
 - **Ruang bersambung lengkap**: lokasi cerita disambung lorong, pintu, tangga, halaman, dan jalan sungguhan sehingga kamera bisa berpindah tanpa *cut*. Dari dalam ruangan, jendela/pintu menampakkan dunia luar yang benar-benar dimodelkan.

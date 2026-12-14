@@ -1,0 +1,22 @@
+[
+ {"tokoh": "dika", "id": "grab", "at": 0, "sampai": [5, null, 0], "view": "sideR"},
+ {"tokoh": "dika", "id": "walkcome", "at": [15, null, 0], "sampai": [17, null, -6]},
+ {"tokoh": "mbah", "id": "carrywalk", "at": [24, 3], "sampai": [25, null, -4], "view": "sideL", "alat": false},
+ {"tokoh": "mbah", "id": "hammerStand", "at": [25, 1], "sampai": [26, null, -6], "view": "sideL"},
+ {"tokoh": "mbah", "id": "sit", "at": [28, 2], "sampai": [32, 2, -8], "view": "sideL"},
+ {"tokoh": "mbah", "id": "standup", "at": [32, 2], "view": "sideL"},
+ {"tokoh": "mbah", "id": "walk", "at": [32, 4], "sampai": [34, null, 0], "view": "sideR"},
+ {"tokoh": "mbah", "id": "hammerStand", "at": [37, 1], "sampai": [37, 4], "view": "sideL"},
+ {"tokoh": "mbah", "id": "hammerStand", "at": [40, 2], "sampai": [46, null, 0], "view": "sideL", "speed": 2.5},
+ {"tokoh": "dika", "id": "pick", "at": [42, 2], "ulang": 1, "view": "sideR"},
+ {"tokoh": "dika", "id": "pick", "at": [43, 3], "ulang": 1, "view": "sideR"},
+ {"tokoh": "dika", "id": "wave", "at": [44, 7], "sampai": [45, null, 10]},
+ {"tokoh": "laras", "id": "wave", "at": [44, 1], "sampai": [45, null, 0]},
+ {"tokoh": "dika", "id": "startle", "at": [49, 3]},
+ {"tokoh": "dika", "id": "run", "at": [50, 1, -4], "sampai": [51, 1, -2], "view": "sideR"},
+ {"tokoh": "dika", "id": "kneel", "at": [51, 1], "sampai": [53, 4], "view": "sideR"},
+ {"tokoh": "dika", "id": "grab", "at": [53, 5], "sampai": [56, null, 0], "view": "sideR"},
+ {"tokoh": "dika", "id": "grab", "at": [65, null, 0], "sampai": [69, null, 0], "view": "sideR"},
+ {"tokoh": "dika", "id": "hammerStand", "at": [75, 6], "sampai": [76, null, -6], "view": "sideL"},
+ {"tokoh": "mbah", "id": "hammerStand", "at": [79, 2], "sampai": [80, null, 0], "view": "sideL", "speed": 2.2}
+]

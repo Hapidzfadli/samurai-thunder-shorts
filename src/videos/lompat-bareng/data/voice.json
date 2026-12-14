@@ -1,0 +1,1960 @@
+{
+ "fps": 30,
+ "totalFrames": 2218,
+ "scenes": [
+  {
+   "scene": "s01_hook",
+   "from": 7,
+   "to": 271,
+   "lines": [
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Kalo kamu lompat sendirian, gak ada yang peduli.",
+     "wordsSec": [
+      [
+       "kamu",
+       0.0,
+       0.28
+      ],
+      [
+       "lompat",
+       0.28,
+       0.56
+      ],
+      [
+       "sendiri,",
+       0.56,
+       0.86
+      ],
+      [
+       "kan?",
+       1.2,
+       1.28
+      ],
+      [
+       "Gak",
+       1.54,
+       1.66
+      ],
+      [
+       "ada",
+       1.66,
+       1.8
+      ],
+      [
+       "yang",
+       1.8,
+       1.88
+      ],
+      [
+       "peduli.",
+       1.88,
+       2.4
+      ]
+     ],
+     "from": 7,
+     "to": 79,
+     "words": [
+      {
+       "w": "Kalo",
+       "from": 7,
+       "to": 15
+      },
+      {
+       "w": "kamu",
+       "from": 7,
+       "to": 15
+      },
+      {
+       "w": "lompat",
+       "from": 15,
+       "to": 23
+      },
+      {
+       "w": "sendirian,",
+       "from": 23,
+       "to": 40
+      },
+      {
+       "w": "gak",
+       "from": 53,
+       "to": 56
+      },
+      {
+       "w": "ada",
+       "from": 56,
+       "to": 61
+      },
+      {
+       "w": "yang",
+       "from": 61,
+       "to": 63
+      },
+      {
+       "w": "peduli.",
+       "from": 63,
+       "to": 79
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Kalo satu negara lompat, Bumi pasti geser.",
+     "wordsSec": [
+      [
+       "Kalau",
+       0.52,
+       0.84
+      ],
+      [
+       "satu",
+       0.84,
+       1.26
+      ],
+      [
+       "negara",
+       1.26,
+       1.62
+      ],
+      [
+       "lompat,",
+       1.62,
+       2.08
+      ],
+      [
+       "bumi",
+       2.4,
+       2.86
+      ],
+      [
+       "pasti",
+       2.86,
+       3.24
+      ],
+      [
+       "geser.",
+       3.24,
+       3.72
+      ]
+     ],
+     "from": 79,
+     "to": 190,
+     "words": [
+      {
+       "w": "Kalo",
+       "from": 79,
+       "to": 98
+      },
+      {
+       "w": "satu",
+       "from": 104,
+       "to": 116
+      },
+      {
+       "w": "negara",
+       "from": 116,
+       "to": 127
+      },
+      {
+       "w": "lompat,",
+       "from": 127,
+       "to": 141
+      },
+      {
+       "w": "Bumi",
+       "from": 151,
+       "to": 164
+      },
+      {
+       "w": "pasti",
+       "from": 164,
+       "to": 176
+      },
+      {
+       "w": "geser.",
+       "from": 176,
+       "to": 190
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Gimana kalo semua orang Indonesia lompat bareng?",
+     "wordsSec": [
+      [
+       "Gimana",
+       0.0,
+       0.38
+      ],
+      [
+       "kalau",
+       0.38,
+       0.68
+      ],
+      [
+       "semua",
+       0.68,
+       0.94
+      ],
+      [
+       "orang",
+       0.94,
+       1.18
+      ],
+      [
+       "Indonesia",
+       1.18,
+       1.54
+      ],
+      [
+       "lompat",
+       1.54,
+       1.9
+      ],
+      [
+       "bareng?",
+       1.9,
+       2.26
+      ]
+     ],
+     "from": 203,
+     "to": 271,
+     "words": [
+      {
+       "w": "Gimana",
+       "from": 203,
+       "to": 214
+      },
+      {
+       "w": "kalo",
+       "from": 214,
+       "to": 223
+      },
+      {
+       "w": "semua",
+       "from": 223,
+       "to": 231
+      },
+      {
+       "w": "orang",
+       "from": 231,
+       "to": 238
+      },
+      {
+       "w": "Indonesia",
+       "from": 238,
+       "to": 249
+      },
+      {
+       "w": "lompat",
+       "from": 249,
+       "to": 260
+      },
+      {
+       "w": "bareng?",
+       "from": 260,
+       "to": 271
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s02_hitung",
+   "from": 301,
+   "to": 706,
+   "lines": [
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Dua ratus delapan puluh empat juta orang.",
+     "wordsSec": [
+      [
+       "284",
+       0.0,
+       0.7
+      ],
+      [
+       "juta",
+       0.7,
+       1.0
+      ],
+      [
+       "orang!",
+       1.0,
+       1.42
+      ]
+     ],
+     "from": 301,
+     "to": 344,
+     "words": [
+      {
+       "w": "Dua",
+       "from": 301,
+       "to": 305
+      },
+      {
+       "w": "ratus",
+       "from": 305,
+       "to": 310
+      },
+      {
+       "w": "delapan",
+       "from": 310,
+       "to": 314
+      },
+      {
+       "w": "puluh",
+       "from": 314,
+       "to": 318
+      },
+      {
+       "w": "empat",
+       "from": 318,
+       "to": 322
+      },
+      {
+       "w": "juta",
+       "from": 322,
+       "to": 331
+      },
+      {
+       "w": "orang.",
+       "from": 331,
+       "to": 344
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Kamu kasih aba-aba lewat televisi.",
+     "wordsSec": [
+      [
+       "Kamu",
+       0.0,
+       0.26
+      ],
+      [
+       "kasih",
+       0.26,
+       0.44
+      ],
+      [
+       "abah",
+       0.44,
+       0.68
+      ],
+      [
+       "-abah",
+       0.68,
+       0.96
+      ],
+      [
+       "lewat",
+       0.96,
+       1.2
+      ],
+      [
+       "televisi?",
+       1.2,
+       1.78
+      ]
+     ],
+     "from": 358,
+     "to": 411,
+     "words": [
+      {
+       "w": "Kamu",
+       "from": 358,
+       "to": 365
+      },
+      {
+       "w": "kasih",
+       "from": 365,
+       "to": 371
+      },
+      {
+       "w": "aba-aba",
+       "from": 371,
+       "to": 382
+      },
+      {
+       "w": "lewat",
+       "from": 386,
+       "to": 394
+      },
+      {
+       "w": "televisi.",
+       "from": 394,
+       "to": 411
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Tiga, dua, satu, lompat!",
+     "wordsSec": [
+      [
+       "Tiga,",
+       0.0,
+       0.42
+      ],
+      [
+       "dua,",
+       0.64,
+       0.96
+      ],
+      [
+       "satu,",
+       1.34,
+       1.66
+      ],
+      [
+       "lompat!",
+       1.98,
+       2.42
+      ]
+     ],
+     "from": 422,
+     "to": 494,
+     "words": [
+      {
+       "w": "Tiga,",
+       "from": 422,
+       "to": 434
+      },
+      {
+       "w": "dua,",
+       "from": 441,
+       "to": 451
+      },
+      {
+       "w": "satu,",
+       "from": 462,
+       "to": 472
+      },
+      {
+       "w": "lompat!",
+       "from": 481,
+       "to": 494
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Masalahnya, Indonesia punya tiga zona waktu.",
+     "wordsSec": [
+      [
+       "masalahnya",
+       0.0,
+       0.72
+      ],
+      [
+       "Indonesia",
+       0.72,
+       1.3
+      ],
+      [
+       "punya",
+       1.3,
+       1.76
+      ],
+      [
+       "tiga",
+       1.76,
+       2.24
+      ],
+      [
+       "zona",
+       2.24,
+       2.5
+      ],
+      [
+       "waktu.",
+       2.5,
+       2.88
+      ]
+     ],
+     "from": 525,
+     "to": 611,
+     "words": [
+      {
+       "w": "Masalahnya,",
+       "from": 525,
+       "to": 547
+      },
+      {
+       "w": "Indonesia",
+       "from": 547,
+       "to": 564
+      },
+      {
+       "w": "punya",
+       "from": 564,
+       "to": 578
+      },
+      {
+       "w": "tiga",
+       "from": 578,
+       "to": 592
+      },
+      {
+       "w": "zona",
+       "from": 592,
+       "to": 600
+      },
+      {
+       "w": "waktu.",
+       "from": 600,
+       "to": 611
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Papua udah lompat. Jakarta masih sarapan.",
+     "wordsSec": [
+      [
+       "Papua",
+       0.0,
+       0.44
+      ],
+      [
+       "udah",
+       0.44,
+       0.66
+      ],
+      [
+       "lompat,",
+       0.66,
+       1.12
+      ],
+      [
+       "Jakarta",
+       1.46,
+       1.92
+      ],
+      [
+       "masih",
+       1.92,
+       2.22
+      ],
+      [
+       "sarapan.",
+       2.22,
+       2.76
+      ]
+     ],
+     "from": 623,
+     "to": 706,
+     "words": [
+      {
+       "w": "Papua",
+       "from": 623,
+       "to": 637
+      },
+      {
+       "w": "udah",
+       "from": 637,
+       "to": 643
+      },
+      {
+       "w": "lompat.",
+       "from": 643,
+       "to": 657
+      },
+      {
+       "w": "Jakarta",
+       "from": 667,
+       "to": 681
+      },
+      {
+       "w": "masih",
+       "from": 681,
+       "to": 690
+      },
+      {
+       "w": "sarapan.",
+       "from": 690,
+       "to": 706
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s03_eskalasi",
+   "from": 718,
+   "to": 1263,
+   "lines": [
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Jadi kamu ganti pakai siaran langsung.",
+     "wordsSec": [
+      [
+       "Jadi",
+       0.0,
+       0.38
+      ],
+      [
+       "kamu",
+       0.38,
+       0.7
+      ],
+      [
+       "ganti",
+       0.7,
+       1.06
+      ],
+      [
+       "pake",
+       1.06,
+       1.34
+      ],
+      [
+       "syaran",
+       1.34,
+       1.64
+      ],
+      [
+       "langsung.",
+       1.64,
+       2.1
+      ]
+     ],
+     "from": 718,
+     "to": 781,
+     "words": [
+      {
+       "w": "Jadi",
+       "from": 718,
+       "to": 730
+      },
+      {
+       "w": "kamu",
+       "from": 730,
+       "to": 739
+      },
+      {
+       "w": "ganti",
+       "from": 739,
+       "to": 750
+      },
+      {
+       "w": "pakai",
+       "from": 750,
+       "to": 760
+      },
+      {
+       "w": "siaran",
+       "from": 760,
+       "to": 771
+      },
+      {
+       "w": "langsung.",
+       "from": 767,
+       "to": 781
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Tapi sinyal di desa telat dua detik.",
+     "wordsSec": [
+      [
+       "Tapi",
+       0.0,
+       0.54
+      ],
+      [
+       "sinyal",
+       0.54,
+       1.0
+      ],
+      [
+       "di",
+       1.0,
+       1.16
+      ],
+      [
+       "desa",
+       1.16,
+       1.5
+      ],
+      [
+       "telat",
+       1.5,
+       1.76
+      ],
+      [
+       "dua",
+       1.76,
+       1.9
+      ],
+      [
+       "detik.",
+       1.9,
+       2.32
+      ]
+     ],
+     "from": 787,
+     "to": 857,
+     "words": [
+      {
+       "w": "Tapi",
+       "from": 787,
+       "to": 803
+      },
+      {
+       "w": "sinyal",
+       "from": 803,
+       "to": 817
+      },
+      {
+       "w": "di",
+       "from": 817,
+       "to": 822
+      },
+      {
+       "w": "desa",
+       "from": 822,
+       "to": 832
+      },
+      {
+       "w": "telat",
+       "from": 832,
+       "to": 840
+      },
+      {
+       "w": "dua",
+       "from": 840,
+       "to": 844
+      },
+      {
+       "w": "detik.",
+       "from": 844,
+       "to": 857
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Separuh negara mendarat, separuh baru jongkok.",
+     "wordsSec": [
+      [
+       "Separu",
+       0.0,
+       0.66
+      ],
+      [
+       "negara",
+       0.66,
+       0.98
+      ],
+      [
+       "mendarap,",
+       0.98,
+       1.6
+      ],
+      [
+       "separu",
+       1.9,
+       2.36
+      ],
+      [
+       "baru",
+       2.36,
+       2.54
+      ],
+      [
+       "jongkok.",
+       2.54,
+       3.04
+      ]
+     ],
+     "from": 857,
+     "to": 948,
+     "words": [
+      {
+       "w": "Separuh",
+       "from": 857,
+       "to": 871
+      },
+      {
+       "w": "negara",
+       "from": 877,
+       "to": 886
+      },
+      {
+       "w": "mendarat,",
+       "from": 886,
+       "to": 902
+      },
+      {
+       "w": "separuh",
+       "from": 902,
+       "to": 917
+      },
+      {
+       "w": "baru",
+       "from": 928,
+       "to": 933
+      },
+      {
+       "w": "jongkok.",
+       "from": 933,
+       "to": 948
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Jadi kamu pasang toa di tiap pos ronda.",
+     "wordsSec": [
+      [
+       "Jadi",
+       0.0,
+       0.4
+      ],
+      [
+       "kamu",
+       0.4,
+       0.72
+      ],
+      [
+       "pasang",
+       0.72,
+       1.08
+      ],
+      [
+       "toa",
+       1.08,
+       1.42
+      ],
+      [
+       "di",
+       1.42,
+       1.6
+      ],
+      [
+       "tiap",
+       1.6,
+       1.8
+      ],
+      [
+       "os",
+       1.8,
+       1.92
+      ],
+      [
+       "ronda.",
+       1.92,
+       2.24
+      ]
+     ],
+     "from": 955,
+     "to": 1022,
+     "words": [
+      {
+       "w": "Jadi",
+       "from": 955,
+       "to": 967
+      },
+      {
+       "w": "kamu",
+       "from": 967,
+       "to": 977
+      },
+      {
+       "w": "pasang",
+       "from": 977,
+       "to": 988
+      },
+      {
+       "w": "toa",
+       "from": 988,
+       "to": 998
+      },
+      {
+       "w": "di",
+       "from": 998,
+       "to": 1003
+      },
+      {
+       "w": "tiap",
+       "from": 1003,
+       "to": 1009
+      },
+      {
+       "w": "pos",
+       "from": 1009,
+       "to": 1016
+      },
+      {
+       "w": "ronda.",
+       "from": 1013,
+       "to": 1022
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Masalahnya, penumpang pesawat ikut lompat.",
+     "wordsSec": [
+      [
+       "Masalahnya",
+       0.0,
+       0.72
+      ],
+      [
+       "penumpang",
+       0.72,
+       1.32
+      ],
+      [
+       "pesawat",
+       1.32,
+       1.74
+      ],
+      [
+       "ikut",
+       1.74,
+       2.0
+      ],
+      [
+       "lompat.",
+       2.0,
+       2.48
+      ]
+     ],
+     "from": 1036,
+     "to": 1111,
+     "words": [
+      {
+       "w": "Masalahnya,",
+       "from": 1036,
+       "to": 1058
+      },
+      {
+       "w": "penumpang",
+       "from": 1058,
+       "to": 1076
+      },
+      {
+       "w": "pesawat",
+       "from": 1076,
+       "to": 1088
+      },
+      {
+       "w": "ikut",
+       "from": 1088,
+       "to": 1096
+      },
+      {
+       "w": "lompat.",
+       "from": 1096,
+       "to": 1111
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Kepalanya kejedot bagasi kabin.",
+     "wordsSec": [
+      [
+       "Kepalanya",
+       0.0,
+       0.72
+      ],
+      [
+       "kecedot",
+       0.72,
+       1.18
+      ],
+      [
+       "bagasi",
+       1.18,
+       1.56
+      ],
+      [
+       "kabin.",
+       1.56,
+       2.02
+      ]
+     ],
+     "from": 1129,
+     "to": 1190,
+     "words": [
+      {
+       "w": "Kepalanya",
+       "from": 1129,
+       "to": 1151
+      },
+      {
+       "w": "kejedot",
+       "from": 1151,
+       "to": 1163
+      },
+      {
+       "w": "bagasi",
+       "from": 1165,
+       "to": 1176
+      },
+      {
+       "w": "kabin.",
+       "from": 1176,
+       "to": 1190
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Dan ayam tetangga tetap gak ikut.",
+     "wordsSec": [
+      [
+       "Dan",
+       0.0,
+       0.24
+      ],
+      [
+       "ayam",
+       0.24,
+       0.56
+      ],
+      [
+       "tetangga",
+       0.56,
+       1.2
+      ],
+      [
+       "tetap",
+       1.2,
+       1.64
+      ],
+      [
+       "gak",
+       1.64,
+       1.78
+      ],
+      [
+       "ikut.",
+       1.78,
+       2.14
+      ]
+     ],
+     "from": 1199,
+     "to": 1263,
+     "words": [
+      {
+       "w": "Dan",
+       "from": 1199,
+       "to": 1206
+      },
+      {
+       "w": "ayam",
+       "from": 1206,
+       "to": 1216
+      },
+      {
+       "w": "tetangga",
+       "from": 1216,
+       "to": 1235
+      },
+      {
+       "w": "tetap",
+       "from": 1235,
+       "to": 1248
+      },
+      {
+       "w": "gak",
+       "from": 1248,
+       "to": 1252
+      },
+      {
+       "w": "ikut.",
+       "from": 1252,
+       "to": 1263
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s04_sains",
+   "from": 1273,
+   "to": 1657,
+   "lines": [
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Terus, Bumi gesernya berapa?",
+     "wordsSec": [
+      [
+       "Terus",
+       0.0,
+       0.42
+      ],
+      [
+       "bumi",
+       0.42,
+       0.86
+      ],
+      [
+       "gesernya",
+       0.86,
+       1.28
+      ],
+      [
+       "berapa?",
+       1.28,
+       1.62
+      ]
+     ],
+     "from": 1273,
+     "to": 1321,
+     "words": [
+      {
+       "w": "Terus,",
+       "from": 1273,
+       "to": 1285
+      },
+      {
+       "w": "Bumi",
+       "from": 1285,
+       "to": 1298
+      },
+      {
+       "w": "gesernya",
+       "from": 1298,
+       "to": 1311
+      },
+      {
+       "w": "berapa?",
+       "from": 1311,
+       "to": 1321
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Lebih kecil dari satu proton.",
+     "wordsSec": [
+      [
+       "Lebih",
+       0.0,
+       0.24
+      ],
+      [
+       "kecil",
+       0.24,
+       0.64
+      ],
+      [
+       "dari",
+       0.64,
+       0.86
+      ],
+      [
+       "satu",
+       0.86,
+       1.1
+      ],
+      [
+       "proton.",
+       1.1,
+       1.42
+      ]
+     ],
+     "from": 1336,
+     "to": 1378,
+     "words": [
+      {
+       "w": "Lebih",
+       "from": 1336,
+       "to": 1343
+      },
+      {
+       "w": "kecil",
+       "from": 1343,
+       "to": 1355
+      },
+      {
+       "w": "dari",
+       "from": 1355,
+       "to": 1361
+      },
+      {
+       "w": "satu",
+       "from": 1361,
+       "to": 1369
+      },
+      {
+       "w": "proton.",
+       "from": 1369,
+       "to": 1378
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Begitu kalian mendarat, Bumi balik lagi.",
+     "wordsSec": [
+      [
+       "Begitu",
+       0.0,
+       0.28
+      ],
+      [
+       "kalian",
+       0.28,
+       0.48
+      ],
+      [
+       "mendarap,",
+       0.48,
+       1.06
+      ],
+      [
+       "bumi",
+       1.26,
+       1.6
+      ],
+      [
+       "balik",
+       1.6,
+       1.82
+      ],
+      [
+       "lagi.",
+       1.82,
+       2.18
+      ]
+     ],
+     "from": 1392,
+     "to": 1457,
+     "words": [
+      {
+       "w": "Begitu",
+       "from": 1392,
+       "to": 1400
+      },
+      {
+       "w": "kalian",
+       "from": 1400,
+       "to": 1406
+      },
+      {
+       "w": "mendarat,",
+       "from": 1406,
+       "to": 1423
+      },
+      {
+       "w": "Bumi",
+       "from": 1430,
+       "to": 1440
+      },
+      {
+       "w": "balik",
+       "from": 1440,
+       "to": 1447
+      },
+      {
+       "w": "lagi.",
+       "from": 1447,
+       "to": 1457
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Tenaganya kira-kira sebelas ton TNT.",
+     "wordsSec": [
+      [
+       "Tenaganya",
+       0.0,
+       0.6
+      ],
+      [
+       "kira",
+       0.6,
+       0.94
+      ],
+      [
+       "-kira",
+       0.94,
+       1.24
+      ],
+      [
+       "11",
+       1.24,
+       1.62
+      ],
+      [
+       "ton",
+       1.62,
+       1.96
+      ],
+      [
+       "TNT.",
+       1.96,
+       2.48
+      ]
+     ],
+     "from": 1468,
+     "to": 1542,
+     "words": [
+      {
+       "w": "Tenaganya",
+       "from": 1468,
+       "to": 1486
+      },
+      {
+       "w": "kira-kira",
+       "from": 1486,
+       "to": 1505
+      },
+      {
+       "w": "sebelas",
+       "from": 1505,
+       "to": 1516
+      },
+      {
+       "w": "ton",
+       "from": 1516,
+       "to": 1526
+      },
+      {
+       "w": "TNT.",
+       "from": 1526,
+       "to": 1542
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Tapi kesebar ke seluruh negeri. Jadi cuma bergetar.",
+     "wordsSec": [
+      [
+       "Tapi",
+       0.0,
+       0.44
+      ],
+      [
+       "kesebar",
+       0.44,
+       1.04
+      ],
+      [
+       "keseluruh",
+       1.04,
+       1.5
+      ],
+      [
+       "negeri.",
+       1.5,
+       1.92
+      ],
+      [
+       "Jadi",
+       2.2,
+       2.5
+      ],
+      [
+       "cuma",
+       2.5,
+       2.9
+      ],
+      [
+       "bergetar.",
+       2.9,
+       3.5
+      ]
+     ],
+     "from": 1552,
+     "to": 1657,
+     "words": [
+      {
+       "w": "Tapi",
+       "from": 1552,
+       "to": 1565
+      },
+      {
+       "w": "kesebar",
+       "from": 1565,
+       "to": 1583
+      },
+      {
+       "w": "ke",
+       "from": 1583,
+       "to": 1592
+      },
+      {
+       "w": "seluruh",
+       "from": 1592,
+       "to": 1600
+      },
+      {
+       "w": "negeri.",
+       "from": 1597,
+       "to": 1609
+      },
+      {
+       "w": "Jadi",
+       "from": 1618,
+       "to": 1627
+      },
+      {
+       "w": "cuma",
+       "from": 1627,
+       "to": 1639
+      },
+      {
+       "w": "bergetar.",
+       "from": 1639,
+       "to": 1657
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s05_balik",
+   "from": 1668,
+   "to": 1936,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Lima menit kemudian, BMKG nelpon kamu.",
+     "wordsSec": [
+      [
+       "5",
+       0.0,
+       0.18
+      ],
+      [
+       "menit",
+       0.18,
+       0.48
+      ],
+      [
+       "kemudian,",
+       0.48,
+       0.98
+      ],
+      [
+       "beemkaga",
+       1.36,
+       1.96
+      ],
+      [
+       "nelfon",
+       1.96,
+       2.38
+      ],
+      [
+       "kamu.",
+       2.38,
+       2.7
+      ]
+     ],
+     "from": 1668,
+     "to": 1749,
+     "words": [
+      {
+       "w": "Lima",
+       "from": 1668,
+       "to": 1673
+      },
+      {
+       "w": "menit",
+       "from": 1673,
+       "to": 1682
+      },
+      {
+       "w": "kemudian,",
+       "from": 1682,
+       "to": 1697
+      },
+      {
+       "w": "BMKG",
+       "from": 1697,
+       "to": 1715
+      },
+      {
+       "w": "nelpon",
+       "from": 1715,
+       "to": 1732
+      },
+      {
+       "w": "kamu.",
+       "from": 1739,
+       "to": 1749
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Kamu udah siap dimarahin.",
+     "wordsSec": [
+      [
+       "Kamu",
+       0.0,
+       0.52
+      ],
+      [
+       "udah",
+       0.52,
+       0.66
+      ],
+      [
+       "siap",
+       0.66,
+       1.08
+      ],
+      [
+       "dimarahin.",
+       1.08,
+       1.68
+      ]
+     ],
+     "from": 1757,
+     "to": 1807,
+     "words": [
+      {
+       "w": "Kamu",
+       "from": 1757,
+       "to": 1772
+      },
+      {
+       "w": "udah",
+       "from": 1772,
+       "to": 1777
+      },
+      {
+       "w": "siap",
+       "from": 1777,
+       "to": 1789
+      },
+      {
+       "w": "dimarahin.",
+       "from": 1789,
+       "to": 1807
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Ternyata mereka minta diulang tiap tahun.",
+     "wordsSec": [
+      [
+       "Ternyata",
+       0.0,
+       0.46
+      ],
+      [
+       "mereka",
+       0.46,
+       0.68
+      ],
+      [
+       "minta",
+       0.68,
+       1.0
+      ],
+      [
+       "diulang",
+       1.0,
+       1.48
+      ],
+      [
+       "tiap",
+       1.48,
+       1.7
+      ],
+      [
+       "tahun.",
+       1.7,
+       2.0
+      ]
+     ],
+     "from": 1814,
+     "to": 1874,
+     "words": [
+      {
+       "w": "Ternyata",
+       "from": 1814,
+       "to": 1828
+      },
+      {
+       "w": "mereka",
+       "from": 1828,
+       "to": 1835
+      },
+      {
+       "w": "minta",
+       "from": 1835,
+       "to": 1844
+      },
+      {
+       "w": "diulang",
+       "from": 1844,
+       "to": 1859
+      },
+      {
+       "w": "tiap",
+       "from": 1859,
+       "to": 1865
+      },
+      {
+       "w": "tahun.",
+       "from": 1865,
+       "to": 1874
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Buat ngetes sensor getaran se-Indonesia.",
+     "wordsSec": [
+      [
+       "Buat",
+       0.0,
+       0.3
+      ],
+      [
+       "ngetes",
+       0.3,
+       0.6
+      ],
+      [
+       "sensor",
+       0.6,
+       0.84
+      ],
+      [
+       "getaran",
+       0.84,
+       1.3
+      ],
+      [
+       "se",
+       1.3,
+       1.46
+      ],
+      [
+       "Indonesia.",
+       1.46,
+       1.74
+      ]
+     ],
+     "from": 1883,
+     "to": 1936,
+     "words": [
+      {
+       "w": "Buat",
+       "from": 1883,
+       "to": 1892
+      },
+      {
+       "w": "ngetes",
+       "from": 1892,
+       "to": 1901
+      },
+      {
+       "w": "sensor",
+       "from": 1901,
+       "to": 1909
+      },
+      {
+       "w": "getaran",
+       "from": 1909,
+       "to": 1922
+      },
+      {
+       "w": "se-Indonesia.",
+       "from": 1922,
+       "to": 1936
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s06_payoff",
+   "from": 1953,
+   "to": 2212,
+   "lines": [
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Selamat, kamu resmi jadi gempa paling sopan sedunia.",
+     "wordsSec": [
+      [
+       "Selamat,",
+       0.0,
+       0.4
+      ],
+      [
+       "kamu",
+       0.68,
+       0.92
+      ],
+      [
+       "resmi",
+       0.92,
+       1.38
+      ],
+      [
+       "jadi",
+       1.38,
+       1.58
+      ],
+      [
+       "gempa",
+       1.58,
+       2.04
+      ],
+      [
+       "paling",
+       2.04,
+       2.52
+      ],
+      [
+       "sopan",
+       2.52,
+       2.92
+      ],
+      [
+       "se",
+       2.92,
+       3.06
+      ],
+      [
+       "dunia.",
+       3.06,
+       3.5
+      ]
+     ],
+     "from": 1953,
+     "to": 2056,
+     "words": [
+      {
+       "w": "Selamat,",
+       "from": 1953,
+       "to": 1965
+      },
+      {
+       "w": "kamu",
+       "from": 1973,
+       "to": 1981
+      },
+      {
+       "w": "resmi",
+       "from": 1981,
+       "to": 1994
+      },
+      {
+       "w": "jadi",
+       "from": 1994,
+       "to": 2000
+      },
+      {
+       "w": "gempa",
+       "from": 2000,
+       "to": 2014
+      },
+      {
+       "w": "paling",
+       "from": 2014,
+       "to": 2029
+      },
+      {
+       "w": "sopan",
+       "from": 2029,
+       "to": 2041
+      },
+      {
+       "w": "sedunia.",
+       "from": 2041,
+       "to": 2056
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Ayam tetangga? Masih belum lompat.",
+     "wordsSec": [
+      [
+       "Ayam",
+       0.0,
+       0.26
+      ],
+      [
+       "tetangga,",
+       0.26,
+       0.8
+      ],
+      [
+       "masih",
+       1.08,
+       1.3
+      ],
+      [
+       "belum",
+       1.3,
+       1.56
+      ],
+      [
+       "lompat.",
+       1.56,
+       2.06
+      ]
+     ],
+     "from": 2065,
+     "to": 2126,
+     "words": [
+      {
+       "w": "Ayam",
+       "from": 2065,
+       "to": 2072
+      },
+      {
+       "w": "tetangga?",
+       "from": 2072,
+       "to": 2089
+      },
+      {
+       "w": "Masih",
+       "from": 2097,
+       "to": 2104
+      },
+      {
+       "w": "belum",
+       "from": 2104,
+       "to": 2111
+      },
+      {
+       "w": "lompat.",
+       "from": 2111,
+       "to": 2126
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Habis ini, satu negara kita suruh ngapain bareng?",
+     "wordsSec": [
+      [
+       "Habis",
+       0.0,
+       0.26
+      ],
+      [
+       "ini,",
+       0.26,
+       0.5
+      ],
+      [
+       "satu",
+       0.74,
+       1.0
+      ],
+      [
+       "negara",
+       1.0,
+       1.4
+      ],
+      [
+       "kita",
+       1.4,
+       1.6
+      ],
+      [
+       "suruh",
+       1.6,
+       1.9
+      ],
+      [
+       "ngapain",
+       1.9,
+       2.24
+      ],
+      [
+       "bareng.",
+       2.24,
+       2.58
+      ]
+     ],
+     "from": 2135,
+     "to": 2212,
+     "words": [
+      {
+       "w": "Habis",
+       "from": 2135,
+       "to": 2143
+      },
+      {
+       "w": "ini,",
+       "from": 2143,
+       "to": 2150
+      },
+      {
+       "w": "satu",
+       "from": 2157,
+       "to": 2165
+      },
+      {
+       "w": "negara",
+       "from": 2165,
+       "to": 2177
+      },
+      {
+       "w": "kita",
+       "from": 2177,
+       "to": 2183
+      },
+      {
+       "w": "suruh",
+       "from": 2183,
+       "to": 2192
+      },
+      {
+       "w": "ngapain",
+       "from": 2192,
+       "to": 2202
+      },
+      {
+       "w": "bareng?",
+       "from": 2202,
+       "to": 2212
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

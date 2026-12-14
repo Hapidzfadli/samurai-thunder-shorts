@@ -1,0 +1,69 @@
+[
+ {
+  "scene": "s01_hook",
+  "lines": [
+   ["nyengir", "Kalo kamu kentut di kamar, kamarnya bau.", {"tokoh": "raka", "aksi": "reaksi:shrug", "kata": "bau."}],
+   ["lucu", "Kalo kamu tahan, perut kamu yang sakit.", {"tokoh": "raka", "aksi": "nausea", "kata": "tahan,"}],
+   ["penasaran", "Gimana kalo kentutnya kamu simpen di balon?", {"tokoh": "raka", "aksi": "iket", "kata": "simpen"}]
+  ],
+  "sumber": [
+   "Frekuensi: orang sehat buang gas ±12–25 kali/hari (Medical News Today); survei ZOE 140 rb orang rata-rata 8–9 kali/hari (swalapor) — dipakai 'sepuluh sampai dua puluh'",
+   "Volume: median 705 ml/24 jam, rentang 476–1.490 ml; 33–125 ml per kentut (UNSW / The Conversation 2014, Health Check)",
+   "15 kali/hari x 7 = 105 ('seratus balon'); x 365 = 5.475 ('lima ribu lebih')"
+  ]
+ },
+ {
+  "scene": "s02_aturan",
+  "lines": [
+   ["narasi", "Orang sehat kentut sepuluh sampai dua puluh kali sehari."],
+   ["tegas", "Jadi aturannya, satu kentut, satu balon. Iket.", {"tokoh": "raka", "aksi": "iket", "kata": "Iket."}],
+   ["narasi", "Seminggu, seratus balon."],
+   ["kaget", "Setahun, lima ribu lebih.", {"tokoh": "raka", "aksi": "startle", "kata": "lima"}]
+  ]
+ },
+ {
+  "scene": "s03_eskalasi",
+  "lines": [
+   ["narasi", "Masalahnya, kamar kamu nggak muat."],
+   ["narasi", "Jadi balonnya kamu jejerin di teras.", {"tokoh": "raka", "aksi": "carrywalk", "kata": "jejerin"}],
+   ["lucu", "Tetangga mulai nanya, ini ulang tahun siapa?", {"tokoh": "warga1", "aksi": "reaksi:tunjuk", "kata": "nanya,"}],
+   ["lucu", "Terus satu balon bocor."],
+   ["lucu", "Sekarang satu RT tau jawabannya.", {"tokoh": "warga1", "aksi": "nausea", "kata": "satu"}]
+  ]
+ },
+ {
+  "scene": "s04_sains",
+  "lines": [
+   ["narasi", "Anehnya, yang bikin bau itu kurang dari satu persen."],
+   ["narasi", "Sisanya hidrogen, karbon dioksida, nitrogen, kadang metana."],
+   ["tegas", "Dan hidrogen sama metana itu gampang kebakar."],
+   ["kaget", "Pak RT dateng bawa alat pemadam api.", {"tokoh": "pakrt", "aksi": "apar", "kata": "bawa"}],
+   ["narasi", "Balon kamu mau disita semua.", {"tokoh": "pakrt", "aksi": "reaksi:tunjuk", "kata": "disita"}]
+  ],
+  "sumber": [
+   "Bau dari senyawa belerang < 1% gas kentut; sisanya gas tak berbau: nitrogen, hidrogen, karbon dioksida, oksigen, metana (UNSW Health Check 2014; UNSW/RMIT 2019)",
+   "Hidrogen dan metana = gas mudah terbakar (kimia dasar); metana hanya diproduksi sebagian orang"
+  ]
+ },
+ {
+  "scene": "s05_pembalikan",
+  "lines": [
+   ["misteri", "Tapi tiba-tiba, ada ilmuwan ikut dateng."],
+   ["serius", "Katanya, isi kentut itu laporan kesehatan usus kamu.", {"tokoh": "ilmuwan", "aksi": "reaksi:tunjuk", "kata": "laporan"}],
+   ["serius", "Gasnya dibikin sama bakteri di usus besar."],
+   ["senang", "Lima ribu balon kamu langsung diborong buat penelitian.", {"tokoh": "ilmuwan", "aksi": "reaksi:cheer", "kata": "diborong"}],
+   ["lucu", "Pak RT malah minta kamu kentut lagi.", {"tokoh": "pakrt", "aksi": "pat", "kata": "minta"}]
+  ],
+  "sumber": [
+   "Gas usus (hidrogen, CO2, metana) adalah hasil fermentasi bakteri usus; kapsul sensor gas RMIT (Kalantar-zadeh, Nature Electronics 2018; uji manusia 2019, Atmo Biosciences) membaca gas usus sebagai petunjuk kesehatan pencernaan",
+   "Penelitian membeli balon kentut = rekaan komedi (endcard: cerita rekaan)"
+  ]
+ },
+ {
+  "scene": "s06_payoff",
+  "lines": [
+   ["tegas", "Selamat, kamu resmi jadi donor kentut pertama di kampung.", {"tokoh": "raka", "aksi": "cheer", "kata": "Selamat,"}],
+   ["penasaran", "Habis ini, mau kita simpen apa lagi?"]
+  ]
+ }
+]
