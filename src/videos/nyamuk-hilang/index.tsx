@@ -1,5 +1,5 @@
 /* ================================================================== */
-/* "GIMANA KALO SEMUA NYAMUK HILANG DALAM 1 DETIK?" — Nyamuk Hilang   */
+/* "GIMANA KALO SEMUA NYAMUK HILANG DALAM 1 DETIK?" — Nyamuk Hilang v2*/
 /* Format A: Komedi eskalasi + sains, 60,4 dtk @30 fps, 1080×1920.    */
 /* Gaya Utama Tank Doormat + Dunia Ramai Modern + <Pemandangan>.      */
 /* Tokoh default Hacker Gagal (drawRetro/RetroCard), kepala putih.    */
@@ -35,10 +35,10 @@ import TIMING from "./data/timing.json";
 import AKSI from "./data/aksi.json";
 import { KAMU, PEDAGANG, PEMANCING, ILMUWAN, WARGA_KAMPUNG } from "./cast";
 import {
+  KamarTidur,
   RaketNyamuk,
   Nyamuk3D,
   MonsterSerangga,
-  DipanTeras,
   KardusObatNyamuk,
   KolamIkan,
   RumpunBungaLiar,
@@ -48,6 +48,8 @@ import {
 import {
   L,
   camAt,
+  diKamar,
+  sedangTidur,
   nightAt,
   raketAt,
   kamuAt,
@@ -58,9 +60,9 @@ import {
   TOTAL,
   TEPUK_AT,
   SENGAT_AT,
+  KAMAR_ORIGIN,
   JALAN_Z,
   RUMAH_HERO,
-  DIPAN_AT,
   TONG_AT,
   WARUNG_AT,
   PAPAN_DBD,
@@ -76,7 +78,7 @@ export const NH_FRAMES: number = TOTAL;
 export const NH_AUDIO = "audio/nyamuk_hilang_master.mp3";
 const FPS = 30;
 const AKSI_BY = aksiDariData(AKSI as AksiRow[], TIMING as unknown as TimingLike);
-const { ls, wf } = L;
+const { ls } = L;
 
 const SUBS = buildSubs(TIMING as Timing, [
   "nyamuk", "rusak", "musnah", "damai", "sedetik", "nyenyak", "raket", "sampah",
@@ -103,23 +105,27 @@ const tanganAt = (f: number, jadwal: [number, number, Tangan, "L" | "R" | "LR"][
 /** Guncangan kamera HANYA saat benturan: tepukan nyamuk (hook) & sengatan monster (baris 17) */
 const shakeAt = (f: number): Vec3 => {
   let a = 0;
-  for (const [t, k] of [[TEPUK_AT, 0.04], [SENGAT_AT, 0.075]] as [number, number][]) {
+  for (const [t, k] of [[TEPUK_AT, 0.04], [SENGAT_AT, 0.085]] as [number, number][]) {
     const u = f - t;
     if (u >= 0 && u < 14) a = Math.max(a, (1 - u / 14) * k);
   }
   return [Math.sin(f * 2.2) * a, Math.cos(f * 2.8) * a, 0];
 };
 
+/** Area bersih dari pot/tiang/rumah bawaan KampungModern agar kamera wide & tracking bebas halangan,
+ *  sementara <Warung> di [6.8, 0, -2.8] TETAP MUNCUL utuh di belakang spanduk! */
 const KOSONG_KAMPUNG: Kotak[] = [
-  [-9.5, 4.5, -10, 4.0], // Zona A (Rumah hero, dipan, tong, papan) + ruang gerak
-  [11.0, 23.0, -8, 4.0], // Zona C (Kolam ikan, burung, bunga liar)
+  [-10.5, 4.5, -10.5, 6.2], // Zona A (Rumah hero, papan, tong) + koridor depan
+  [4.5, 10.5, 1.5, 6.2],    // Koridor depan warung (bebas tiang/pot depan kamera, Warung di z=-2.8 tetap muncul!)
+  [11.0, 23.0, -8.5, 5.8],  // Zona C (Kolam ikan, burung, bunga liar)
 ];
 const KOSONG_RUMPUT: Kotak[] = [
-  [-12, 24, -10, 11.5], // area halaman, jalan, warung, kolam
+  [-56, -40, -10, 10], // Area interior KamarTidur (bersih total dari rumput!)
+  [-12, 24, -10, 12.0], // Area halaman, jalan, warung, kolam
 ];
 const POHON_ALAM = [
   { jenis: "kelapa" as const, at: [-12.5, 0, -9.5] as Vec3, scale: 1.05 },
-  { jenis: "palem" as const, at: [2.8, 0, -9.8] as Vec3, scale: 1.0 },
+  { jenis: "palem" as const, at: [2.8, 0, -10.2] as Vec3, scale: 1.0 },
   { jenis: "tropis" as const, at: [12.5, 0, -10.5] as Vec3, scale: 1.05 },
   { jenis: "stylized" as const, at: [22.5, 0, -7.5] as Vec3, scale: 1.1 },
   { jenis: "pisang" as const, at: [-9.2, 0, -2.5] as Vec3, scale: 1.0 },
@@ -131,6 +137,8 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
   const env = useSkyEnv();
   const cam = camAt(f);
   const sky = useMemo(() => skyMat(4.0), []);
+  const kamar = diKamar(f);
+  const tidur = sedangTidur(f);
   const night = nightAt(f);
   const sepi = smooth((f - ls(8)) / 24) * (1 - smooth((f - ls(13)) / 20));
   const tegang = smooth((f - ls(14)) / 24) * (1 - smooth((f - ls(19)) / 24));
@@ -160,24 +168,33 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
   const kamuMood: [number, Mood][] = [
     [0, "marah"],
     [ls(1), "senang"],
-    [ls(3), "tertawa"],
+    [ls(3), "lega"],
     [ls(4), "bangga"],
-    [ls(7), "senang"],
+    [ls(6), "senang"],
     [ls(13), "bangga"],
     [ls(14), "bingung"],
-    [ls(16), "curiga"],
+    [ls(16), "takut"],
     [ls(17), "takut"],
     [ls(18), "kaget"],
     [ls(19), "takut"],
     [ls(20), "nyengir"],
   ];
+
+  // Ekspresi tidur nyenyak (baris 3: mata tertutup rapat + senyum damai) vs terganggu nyamuk (awal baris 0: merem kesal)
+  const tidurExtra: Partial<RetroParams> = tidur
+    ? f >= ls(3)
+      ? { lidL: 1, lidR: 1, mouth: { open: 0.04, smile: 0.65, smirk: 0, teeth: 0 }, headTilt: 4 }
+      : { lidL: 0.88, lidR: 0.88, mouth: { open: 0.14, smile: -0.5, smirk: 0, teeth: 0.3 }, headTilt: -3 }
+    : {};
+
   const kamuA = kerja(
     stand(
-      { ...KAMU, view: kamuView } as RetroParams,
-      f >= ls(17) && f < ls(19) ? "tegang" : f >= ls(3) && f < ls(5) ? "senang" : "tegak",
+      { ...KAMU, view: tidur ? "front" : kamuView } as RetroParams,
+      f >= ls(16) && f < ls(19) ? "tegang" : f >= ls(4) && f < ls(8) ? "senang" : "tegak",
       kamuMood,
       3,
       [
+        [ls(6) + 12, "cheer", 0.85],
         [ls(13) + 12, "emph", 0.9],
         [ls(20) + 8, "tunjuk", 1.0],
       ],
@@ -186,7 +203,9 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
           [ls(13), ls(14), "jempol", "R"],
           [ls(20), TOTAL, "tunjuk", "LR"],
         ]),
+        ...(f >= ls(16) && f < ls(18) ? { lookY: 1, sweat: true } : {}),
         ...(f >= ls(20) ? { look: 0 } : {}),
+        ...tidurExtra,
       },
       [[ls(14) + 14, "tilt", 1]]
     ),
@@ -230,19 +249,19 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
   const grade = useMemo(
     () => ({
       shadows: night > 0.4 ? "#1c2c52" : tegang > 0.4 ? "#4a2a44" : sepi > 0.4 ? "#364652" : "#3a3028",
-      highlights: night > 0.4 ? "#9ec0ff" : tegang > 0.4 ? "#f4b8c8" : sepi > 0.4 ? "#d4e2ea" : "#ffe6bc",
-      amount: 0.25 + night * 0.2 + tegang * 0.15 + sepi * 0.12,
+      highlights: night > 0.4 ? "#ffe2b0" : tegang > 0.4 ? "#f4b8c8" : sepi > 0.4 ? "#d4e2ea" : "#ffe6bc",
+      amount: 0.24 + night * 0.14 + tegang * 0.14 + sepi * 0.12,
     }),
     [night, sepi, tegang]
   );
 
   const sunColor = night > 0.5 ? "#8fb0e8" : tegang > 0.4 ? "#f6a56e" : "#ffd28a";
-  const sunInt = (night > 0.5 ? 0.55 : 2.35) * (1 - sepi * 0.28);
+  const sunInt = (night > 0.5 ? 0.5 : 2.35) * (1 - sepi * 0.28);
 
   return (
     <>
       <Rig cam={cam} shake={shakeAt(f)} />
-      <fogExp2 attach="fog" args={[fogHex, 0.0085 + sepi * 0.004]} />
+      <fogExp2 attach="fog" args={[fogHex, kamar ? 0.004 : 0.008 + sepi * 0.004]} />
 
       {/* Langit & awan golden hour / malam berbintang */}
       <mesh material={sky} scale={[-1, 1, 1]}>
@@ -268,24 +287,25 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
         shadow-bias={-0.0004}
         shadow-radius={4}
       />
-      <hemisphereLight args={[night > 0.5 ? "#2e467a" : "#9cc4e8", night > 0.5 ? "#242838" : "#a88a5c", night > 0.5 ? 0.55 : 0.95]} />
-      {night > 0.2 && <pointLight position={[-5.2, 2.8, -1.0]} color="#ffcb78" intensity={6 * night} distance={10} />}
+      <hemisphereLight args={[night > 0.5 ? "#3a5078" : "#9cc4e8", night > 0.5 ? "#3a3028" : "#a88a5c", night > 0.5 ? 0.72 : 0.95]} />
+
+      {/* Interior Kamar Tidur Dalam Rumah (baris 0 & baris 3 — bukan tidur di luar rumah!) */}
+      <KamarTidur position={KAMAR_ORIGIN} f={f} selimutTutup={tidur} />
 
       {/* Dunia Ramai & Modern + Pemandangan Alam Wajib */}
-      <Pemandangan f={f} datar={30} kosong={KOSONG_RUMPUT} pohon={POHON_ALAM} rumput={2800} />
+      <Pemandangan f={f} datar={60} kosong={KOSONG_RUMPUT} pohon={POHON_ALAM} rumput={2800} />
       <KampungModern
         f={f}
         jalanZ={JALAN_Z}
         kosong={KOSONG_KAMPUNG}
         warung={WARUNG_AT}
         spanduk={[
-          { teks: "OBAT NYAMUK 99% OFF", sub: f >= ls(19) ? "BUKA LAGI • STOK PENUH!" : "TUTUP TOTAL", at: [6.7, 0, 0.4], rotY: 0 },
+          { teks: "OBAT NYAMUK 99% OFF", sub: f >= ls(19) ? "BUKA LAGI • STOK PENUH!" : "TUTUP TOTAL", at: [6.7, 0, 0.55], rotY: 0 },
         ]}
       />
 
-      {/* Zona A: Rumah hero + Dipan tidur + Tong Sampah running gag */}
+      {/* Zona A: Rumah hero + Tong Sampah running gag (TIDAK ADA lagi kasur di luar rumah!) */}
       <RumahMinimalis position={RUMAH_HERO} rotY={0} cat="#f2ece0" aksen="#9a6438" lantai={2} nomor="05" f={f} detail />
-      <DipanTeras position={DIPAN_AT} />
       <TongSampah position={TONG_AT} warna="#2f7ad8" />
       {raket.ada && <RaketNyamuk position={raket.at} rotation={raket.rot} daun={raket.daun} />}
 
@@ -299,7 +319,7 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
           aksen="#248a4e"
         />
       )}
-      {f >= ls(14) && (
+      {f >= ls(14) && f < ls(16) && (
         <PapanDiegetik
           position={PAPAN_DATA}
           judul="3.500 JENIS"
@@ -307,7 +327,7 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
           aksen="#245ea8"
         />
       )}
-      {f >= ls(15) && (
+      {f >= ls(16) && (
         <PapanDiegetik
           position={PAPAN_LOWONG}
           judul="LOWONGAN ALAM"
@@ -317,7 +337,7 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
         />
       )}
 
-      {/* Zona C: Kolam ikan + Papan Kantin Ikan + Burung di tiang + Bunga liar */}
+      {/* Zona C: Kolam ikan + Papan Kantin Ikan + Burung & Kelelawar + Bunga liar */}
       <KolamIkan position={KOLAM_AT} f={f} sepi={f >= ls(8)} />
       <PapanDiegetik
         position={PAPAN_KOLAM}
@@ -329,64 +349,82 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
       <BurungBertengger position={BURUNG_AT} f={f} />
       <RumpunBungaLiar position={BUNGA_AT} f={f} layu={layu} />
 
-      {/* Nyamuk 3D (hook baris 0-2 & nyamuk jantan nektar baris 11) */}
-      {f < ls(2) + 8 && (
+      {/* Nyamuk 3D di dalam kamar tidur (hook baris 0) & nyamuk jantan nektar (baris 11) */}
+      {f < ls(1) && (
         <>
-          <Nyamuk3D position={[-4.55, 1.48, -0.35]} f={f} seed={1} scale={1.5} />
-          <Nyamuk3D position={[-5.35, 1.65, -0.45]} f={f} seed={2} scale={1.15} />
-          <Nyamuk3D position={[-4.85, 1.85, -0.9]} f={f} seed={3} scale={1.1} />
+          <Nyamuk3D position={[KAMAR_ORIGIN[0] - 0.75 + Math.sin(f * 0.4) * 0.25, 1.38, -0.85]} f={f} seed={1} scale={1.45} />
+          <Nyamuk3D position={[KAMAR_ORIGIN[0] + 0.15 + Math.cos(f * 0.35) * 0.28, 1.55, -0.65]} f={f} seed={2} scale={1.2} />
+          <Nyamuk3D position={[KAMAR_ORIGIN[0] + 0.95, 1.48, -0.3]} f={f} seed={3} scale={1.35} />
+        </>
+      )}
+      {f >= ls(1) && f < ls(2) + 8 && (
+        <>
+          <Nyamuk3D position={[-4.35, 1.52, -0.35]} f={f} seed={4} scale={1.4} />
+          <Nyamuk3D position={[-5.35, 1.72, -0.45]} f={f} seed={5} scale={1.15} />
         </>
       )}
       {f >= ls(11) && f < ls(12) + 6 && (
         <Nyamuk3D position={[BUNGA_AT[0] - 0.05, 0.92, BUNGA_AT[2] - 0.1]} f={f} seed={9} scale={1.9} jantan />
       )}
 
-      {/* 3 Monster Serangga Penggigit Pengganti (baris 17-20) */}
+      {/* MONSTER SERANGGA RAKSASA (4-5 meter! Muncul turun di baris 16 → menukik baris 17 → mengintai 18 → kejar 19 → ending 20) */}
       {[0, 1, 2].map((i) => {
         const m = monsterAt(f, i);
-        return m.ada ? <MonsterSerangga key={i} position={m.at} rotY={m.rotY} f={f} seed={i * 3} scale={i === 0 ? 1.15 : 0.9} /> : null;
+        return m.ada ? <MonsterSerangga key={i} position={m.at} rotY={m.rotY} f={f} seed={i * 3} scale={m.scale} /> : null;
       })}
 
-      {/* Latar Hidup: Pejalan, Motor lewat, Ayam */}
-      <Pejalan f={f} j={{ who: WARGA_KAMPUNG[0], dari: [-10, 0, JALAN_Z - 2.3], ke: [12, 0, JALAN_Z - 2.3], mulai: 0, durasi: 260, seed: 1 }} />
-      <Pejalan f={f} j={{ who: WARGA_KAMPUNG[1], dari: [14, 0, JALAN_Z + 2.7], ke: [-8, 0, JALAN_Z + 2.7], mulai: 40, durasi: 280, seed: 2 }} />
+      {/* Latar Hidup: Pejalan (di jalur belakang/seberang agar tak pernah menghalangi kamera!), Motor lewat, Ayam */}
+      <Pejalan f={f} j={{ who: WARGA_KAMPUNG[0], dari: [-14, 0, -4.2], ke: [10, 0, -4.2], mulai: 0, durasi: 290, seed: 1 }} />
+      <Pejalan f={f} j={{ who: WARGA_KAMPUNG[1], dari: [16, 0, JALAN_Z + 5.8], ke: [-10, 0, JALAN_Z + 5.8], mulai: 40, durasi: 280, seed: 2 }} />
       <MotorLewat f={f} z={JALAN_Z + 0.6} x0={-22} x1={26} mulai={25} durasi={110} jeda={180} warna="#d8342a" pengendara={WARGA_KAMPUNG[2]} sisi={1} />
       <MotorLewat f={f} z={JALAN_Z - 0.9} x0={26} x1={-22} mulai={110} durasi={120} jeda={210} warna="#2868b8" pengendara={WARGA_KAMPUNG[3]} sisi={-1} />
       <AyamKeliling f={f} h={{ jenis: "ayam", warna: "#c8682a" }} pusat={[-8.4, 0, 1.2]} r={1.8} />
 
-      {/* Tokoh Utama & Figuran */}
-      {km.ada && <RetroCard p={kamuA.p} props={kamuA.props} position={[km.at[0], km.at[1] + 0.04, km.at[2]]} height={1.72} card={CARD_PBR} />}
+      {/* Tokoh Utama: BERBARING TIDUR di atas kasur (kepala di bantal kiri, badan tertutup selimut biru!) */}
+      {km.ada &&
+        (tidur ? (
+          <group position={[KAMAR_ORIGIN[0] + 0.22, 1.12, -1.16]} rotation={[-0.12, 0, 0]}>
+            <RetroCard
+              p={kamuA.p}
+              position={[0, 0, 0]}
+              height={1.68}
+              card={{ ...CARD_PBR, faceCam: false, yaw: 0, roll: Math.PI / 2, contactShadow: false, tint: "#fff5e4" }}
+            />
+          </group>
+        ) : (
+          <RetroCard p={kamuA.p} props={kamuA.props} position={[km.at[0], km.at[1] + 0.04, km.at[2]]} height={1.72} card={CARD_PBR} />
+        ))}
       {pd.ada && <RetroCard p={pdA} position={[pd.at[0], pd.at[1] + 0.04, pd.at[2]]} height={1.7} card={CARD_PBR} />}
       {pm.ada && <RetroCard p={pmA} position={[pm.at[0], pm.at[1] + 0.08, pm.at[2]]} height={1.7} card={CARD_PBR} />}
       {il.ada && <RetroCard p={ilA.p} props={ilA.props} position={[il.at[0], il.at[1] + 0.04, il.at[2]]} height={1.68} card={CARD_PBR} />}
 
       {/* Efek Fisik & Komik */}
       {f >= TEPUK_AT && f < TEPUK_AT + 16 && (
-        <ImpactBurst origin={[-4.55, 1.48, -0.35]} progress={clamp01((f - TEPUK_AT) / 14)} color="#ffe866" scale={0.75} />
+        <ImpactBurst origin={[KAMAR_ORIGIN[0] + 0.95, 1.48, -0.3]} progress={clamp01((f - TEPUK_AT) / 14)} color="#ffe866" scale={0.75} />
       )}
       {f >= ls(1) + 4 && f < ls(2) && (
         <DustBurst origin={[-4.8, 1.45, -0.5]} progress={clamp01((f - ls(1) - 4) / 24)} color="#fff0b8" count={18} />
       )}
       {f >= SENGAT_AT && f < SENGAT_AT + 18 && (
-        <ImpactBurst origin={[1.1, 1.4, 1.2]} progress={clamp01((f - SENGAT_AT) / 16)} color="#ff4a32" scale={0.95} />
+        <ImpactBurst origin={[1.1, 1.65, 1.0]} progress={clamp01((f - SENGAT_AT) / 16)} color="#ff4a32" scale={1.15} />
       )}
       {f >= ls(19) && f < ls(20) && (
-        <DustBurst origin={[km.at[0] - 0.4, 0.12, km.at[2]]} progress={((f - ls(19)) % 14) / 14} color="#d8c8a8" count={10} />
+        <DustBurst origin={[km.at[0] - 0.45, 0.12, km.at[2]]} progress={((f - ls(19)) % 14) / 14} color="#d8c8a8" count={12} />
       )}
-      {f >= ls(3) && f < ls(4) && <ComicVfx kind="sparkle" position={[-5.0, 2.05, -0.7]} progress={clamp01((f - ls(3)) / 18)} size={0.55} />}
-      {f >= ls(14) + 12 && f < ls(15) && <ComicVfx kind="question" position={[0.8, 2.05, 1.1]} progress={clamp01((f - ls(14) - 12) / 14)} size={0.5} />}
-      {f >= SENGAT_AT && f < ls(18) && <ComicVfx kind="anger" position={[0.8, 2.08, 1.1]} progress={clamp01((f - SENGAT_AT) / 12)} size={0.55} />}
+      {f >= ls(3) && f < ls(4) && <ComicVfx kind="sparkle" position={[KAMAR_ORIGIN[0] - 0.95, 1.52, -1.0]} progress={clamp01((f - ls(3)) / 18)} size={0.55} />}
+      {f >= ls(14) + 12 && f < ls(15) && <ComicVfx kind="question" position={[0.7, 2.05, 1.1]} progress={clamp01((f - ls(14) - 12) / 14)} size={0.5} />}
+      {f >= SENGAT_AT && f < ls(18) && <ComicVfx kind="anger" position={[0.7, 2.08, 1.1]} progress={clamp01((f - SENGAT_AT) / 12)} size={0.55} />}
 
       <CinePost
         look={{
-          exposure: 1.08 - night * 0.18,
-          env: 0.52 * (1 - night * 0.65),
+          exposure: 1.08 - night * 0.1,
+          env: 0.52 * (1 - night * 0.55),
           envMap: env,
           ao: 1.45,
           aoRadius: 1.0,
-          bloom: 0.22 + night * 0.28,
-          dof: { focus: cam.look, range: 11, blur: 1.4 },
-          vignette: { offset: 0.32, darkness: 0.36 + night * 0.14 + tegang * 0.08 },
+          bloom: 0.22 + night * 0.25,
+          dof: { focus: cam.look, range: 14, blur: 1.2 },
+          vignette: { offset: 0.32, darkness: 0.34 + night * 0.12 + tegang * 0.08 },
           grade,
         }}
       />
@@ -434,9 +472,9 @@ const Callout2D: React.FC<{ f: number }> = ({ f }) => {
   const p = (t: number) => clamp01((f - t) / 10);
   return (
     <>
-      <Balon f={f} t0={TEPUK_AT - 2} t1={ls(1)} at={[-4.6, 1.85, -0.5]} teks="PLAK!!" warna="#ffe14a" />
-      <Balon f={f} t0={ls(3) + 12} t1={ls(4)} at={[-5.0, 1.95, -0.7]} teks="Zzz… nikmat!" warna="#d8f0ff" />
-      <Balon f={f} t0={SENGAT_AT - 1} t1={ls(18)} at={[0.9, 1.95, 1.1]} teks="ADUH PERIH!!" warna="#ff6b57" />
+      <Balon f={f} t0={TEPUK_AT - 2} t1={ls(1)} at={[KAMAR_ORIGIN[0] + 0.9, 1.85, -0.3]} teks="PLAK!!" warna="#ffe14a" />
+      <Balon f={f} t0={ls(3) + 12} t1={ls(4)} at={[KAMAR_ORIGIN[0] - 0.95, 1.45, -1.1]} teks="Zzz… nikmat!" warna="#d8f0ff" />
+      <Balon f={f} t0={SENGAT_AT - 1} t1={ls(18)} at={[0.7, 2.1, 1.1]} teks="ADUH PERIH!!" warna="#ff6b57" />
       {f >= ls(7) && f < ls(8) && (
         <div
           style={{
@@ -486,8 +524,8 @@ const Callout2D: React.FC<{ f: number }> = ({ f }) => {
 export const NyamukHilang: React.FC<{ withAudio?: boolean }> = ({ withAudio = true }) => {
   const f = useCurrentFrame();
   return (
-    <AbsoluteFill style={{ background: "#d9c9b2" }}>
-      <ThreeCanvas width={1080} height={1920} shadows camera={{ fov: 42, near: 0.03, far: 900, position: [-4.3, 1.48, 2.35] }} gl={{ antialias: false }}>
+    <AbsoluteFill style={{ background: "#162038" }}>
+      <ThreeCanvas width={1080} height={1920} shadows camera={{ fov: 52, near: 0.03, far: 900, position: [-47.35, 2.02, 2.38] }} gl={{ antialias: false }}>
         <Adegan f={f} />
       </ThreeCanvas>
       <Callout2D f={f} />
@@ -499,8 +537,8 @@ export const NyamukHilang: React.FC<{ withAudio?: boolean }> = ({ withAudio = tr
 };
 
 export const NH_PICKS = [
-  10, 85, 165, 255, 355, 445, 530, 620, 720,
-  820, 910, 1020, 1130, 1230, 1320, 1410, 1525, 1690,
+  2, 30, 120, 275, 355, 425, 515, 690, 845,
+  940, 1105, 1190, 1345, 1455, 1490, 1550, 1645, 1740,
 ];
 export const PratinjauNyamukHilang: React.FC = () => (
   <AbsoluteFill>

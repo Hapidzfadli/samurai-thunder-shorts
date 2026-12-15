@@ -27,6 +27,7 @@ Performa tiap video di YouTube (views, retensi) dicatat di [`PERFORMA.md`](./PER
 | pohon-asam-30fps (misteri aturan kampung: dilarang tidur di bawah pohon asam; ElevenLabs Hary, kepala putih khas) | 2026-12-13 | 99,9 dtk | 30 | 86 MB | [pohon-asam-30fps.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/pohon-asam-30fps.mp4) |
 | lubang-nasi-15cm-34dtk-v5 | 2026-12-08 | 83,8 dtk | 30 | 67 MB | [lubang-nasi-15cm-34dtk-v5.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/lubang-nasi-15cm-34dtk-v5.mp4) |
 | nyamuk-hilang-30fps (komedi eskalasi + debat: gimana kalo semua nyamuk hilang 1 detik; ElevenLabs eleven_v4) | 2026-12-14 | 60,4 dtk | 30 | 54 MB | [nyamuk-hilang-30fps.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/nyamuk-hilang-30fps.mp4) |
+| nyamuk-hilang-30fps-v2 (revisi v2: interior kamar tidur + pose berbaring berselimut, kamera wide anti-zoom, monster raksasa 4 m+) | 2026-12-15 | 60,4 dtk | 30 | 54 MB | [nyamuk-hilang-30fps-v2.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/nyamuk-hilang-30fps-v2.mp4) |
 | pawang-hujan-30fps | 2026-12-09 | 71,2 dtk | 30 | 45 MB | [pawang-hujan-30fps.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/pawang-hujan-30fps.mp4) |
 | roket-rel-60fps-v1 | 2026-12-07 | 57,8 dtk | 60 | 92 MB | [roket-rel-60fps-v1.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/roket-rel-60fps-v1.mp4) |
 | roy-sullivan-60fps-v1 | 2026-12-08 | 56,0 dtk | 60 | 71 MB | [roy-sullivan-60fps-v1.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/roy-sullivan-60fps-v1.mp4) |
