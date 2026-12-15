@@ -1,0 +1,2375 @@
+{
+ "fps": 30,
+ "totalFrames": 2638,
+ "scenes": [
+  {
+   "scene": "s01_hook",
+   "from": 0,
+   "to": 278,
+   "lines": [
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Tiap malam, mobil tetangga parkir pas depan pagar gue.",
+     "wordsSec": [
+      [
+       "tiap",
+       0.0,
+       0.3
+      ],
+      [
+       "malam,",
+       0.3,
+       0.8
+      ],
+      [
+       "mobil",
+       1.0,
+       1.24
+      ],
+      [
+       "tetangga",
+       1.24,
+       1.74
+      ],
+      [
+       "parkir",
+       1.74,
+       2.36
+      ],
+      [
+       "pas",
+       2.36,
+       2.54
+      ],
+      [
+       "depan",
+       2.54,
+       2.78
+      ],
+      [
+       "pagar",
+       2.78,
+       3.06
+      ],
+      [
+       "gue",
+       3.06,
+       3.26
+      ]
+     ],
+     "from": 0,
+     "to": 98,
+     "words": [
+      {
+       "w": "Tiap",
+       "from": 0,
+       "to": 9
+      },
+      {
+       "w": "malam,",
+       "from": 9,
+       "to": 24
+      },
+      {
+       "w": "mobil",
+       "from": 30,
+       "to": 37
+      },
+      {
+       "w": "tetangga",
+       "from": 37,
+       "to": 52
+      },
+      {
+       "w": "parkir",
+       "from": 52,
+       "to": 71
+      },
+      {
+       "w": "pas",
+       "from": 71,
+       "to": 76
+      },
+      {
+       "w": "depan",
+       "from": 76,
+       "to": 83
+      },
+      {
+       "w": "pagar",
+       "from": 83,
+       "to": 92
+      },
+      {
+       "w": "gue.",
+       "from": 92,
+       "to": 98
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Mobilnya baru, garasinya gak ada.",
+     "wordsSec": [
+      [
+       "mobilnya",
+       0.0,
+       0.44
+      ],
+      [
+       "baru,",
+       0.44,
+       0.9
+      ],
+      [
+       "garasinya",
+       1.36,
+       1.8
+      ],
+      [
+       "ga",
+       1.8,
+       2.04
+      ],
+      [
+       "ada",
+       2.04,
+       2.42
+      ]
+     ],
+     "from": 114,
+     "to": 187,
+     "words": [
+      {
+       "w": "Mobilnya",
+       "from": 114,
+       "to": 127
+      },
+      {
+       "w": "baru,",
+       "from": 127,
+       "to": 141
+      },
+      {
+       "w": "garasinya",
+       "from": 155,
+       "to": 168
+      },
+      {
+       "w": "gak",
+       "from": 168,
+       "to": 177
+      },
+      {
+       "w": "ada.",
+       "from": 175,
+       "to": 187
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Paginya, motor gue kekunci di dalam pagar.",
+     "wordsSec": [
+      [
+       "paginya,",
+       0.0,
+       0.98
+      ],
+      [
+       "motor",
+       1.3,
+       1.52
+      ],
+      [
+       "gue",
+       1.52,
+       1.74
+      ],
+      [
+       "ke",
+       1.74,
+       1.88
+      ],
+      [
+       "kunci",
+       1.88,
+       2.26
+      ],
+      [
+       "di",
+       2.26,
+       2.42
+      ],
+      [
+       "dalam",
+       2.42,
+       2.58
+      ],
+      [
+       "pagar",
+       2.58,
+       3.04
+      ]
+     ],
+     "from": 187,
+     "to": 278,
+     "words": [
+      {
+       "w": "Paginya,",
+       "from": 187,
+       "to": 216
+      },
+      {
+       "w": "motor",
+       "from": 226,
+       "to": 232
+      },
+      {
+       "w": "gue",
+       "from": 232,
+       "to": 239
+      },
+      {
+       "w": "kekunci",
+       "from": 239,
+       "to": 249
+      },
+      {
+       "w": "di",
+       "from": 254,
+       "to": 259
+      },
+      {
+       "w": "dalam",
+       "from": 259,
+       "to": 264
+      },
+      {
+       "w": "pagar.",
+       "from": 264,
+       "to": 278
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s02_masalah",
+   "from": 278,
+   "to": 820,
+   "lines": [
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Pas gue tegur, dia cuma nyengir.",
+     "wordsSec": [
+      [
+       "pas",
+       0.0,
+       0.52
+      ],
+      [
+       "gue",
+       0.52,
+       0.72
+      ],
+      [
+       "tegur,",
+       0.72,
+       1.22
+      ],
+      [
+       "dia",
+       1.46,
+       1.6
+      ],
+      [
+       "cuma",
+       1.6,
+       1.84
+      ],
+      [
+       "nyengir",
+       1.84,
+       2.4
+      ]
+     ],
+     "from": 278,
+     "to": 350,
+     "words": [
+      {
+       "w": "Pas",
+       "from": 278,
+       "to": 293
+      },
+      {
+       "w": "gue",
+       "from": 293,
+       "to": 299
+      },
+      {
+       "w": "tegur,",
+       "from": 299,
+       "to": 314
+      },
+      {
+       "w": "dia",
+       "from": 322,
+       "to": 326
+      },
+      {
+       "w": "cuma",
+       "from": 326,
+       "to": 333
+      },
+      {
+       "w": "nyengir.",
+       "from": 333,
+       "to": 350
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Santai, Mas. Jalan kan milik negara.",
+     "wordsSec": [
+      [
+       "santai",
+       0.0,
+       0.82
+      ],
+      [
+       "mas,",
+       0.82,
+       1.36
+      ],
+      [
+       "jalan",
+       1.48,
+       1.84
+      ],
+      [
+       "kan",
+       1.84,
+       2.02
+      ],
+      [
+       "milik",
+       2.02,
+       2.24
+      ],
+      [
+       "negara",
+       2.24,
+       2.74
+      ]
+     ],
+     "from": 350,
+     "to": 432,
+     "words": [
+      {
+       "w": "Santai,",
+       "from": 350,
+       "to": 374
+      },
+      {
+       "w": "Mas.",
+       "from": 374,
+       "to": 391
+      },
+      {
+       "w": "Jalan",
+       "from": 394,
+       "to": 405
+      },
+      {
+       "w": "kan",
+       "from": 405,
+       "to": 410
+      },
+      {
+       "w": "milik",
+       "from": 410,
+       "to": 417
+      },
+      {
+       "w": "negara.",
+       "from": 417,
+       "to": 432
+      }
+     ]
+    },
+    {
+     "style": "serius",
+     "voice": "elevenlabs",
+     "text": "Padahal di Jakarta, Perda bilang punya mobil wajib punya garasi.",
+     "wordsSec": [
+      [
+       "padahal",
+       0.0,
+       0.9
+      ],
+      [
+       "di",
+       0.9,
+       1.04
+      ],
+      [
+       "Jakarta,",
+       1.04,
+       1.52
+      ],
+      [
+       "Perda",
+       1.9,
+       2.12
+      ],
+      [
+       "bilang",
+       2.12,
+       2.46
+      ],
+      [
+       "punya",
+       2.46,
+       2.8
+      ],
+      [
+       "mobil",
+       2.8,
+       3.2
+      ],
+      [
+       "wajib",
+       3.2,
+       3.6
+      ],
+      [
+       "punya",
+       3.6,
+       3.8
+      ],
+      [
+       "garasi",
+       3.8,
+       4.34
+      ]
+     ],
+     "from": 432,
+     "to": 562,
+     "words": [
+      {
+       "w": "Padahal",
+       "from": 432,
+       "to": 459
+      },
+      {
+       "w": "di",
+       "from": 459,
+       "to": 463
+      },
+      {
+       "w": "Jakarta,",
+       "from": 463,
+       "to": 478
+      },
+      {
+       "w": "Perda",
+       "from": 489,
+       "to": 496
+      },
+      {
+       "w": "bilang",
+       "from": 496,
+       "to": 506
+      },
+      {
+       "w": "punya",
+       "from": 506,
+       "to": 516
+      },
+      {
+       "w": "mobil",
+       "from": 516,
+       "to": 528
+      },
+      {
+       "w": "wajib",
+       "from": 528,
+       "to": 540
+      },
+      {
+       "w": "punya",
+       "from": 540,
+       "to": 546
+      },
+      {
+       "w": "garasi.",
+       "from": 546,
+       "to": 562
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Dia ketawa: Perda apaan? Ini jalan umum!",
+     "wordsSec": [
+      [
+       "dia",
+       0.0,
+       0.34
+      ],
+      [
+       "ketawa,",
+       0.34,
+       0.84
+      ],
+      [
+       "perda",
+       1.12,
+       1.58
+      ],
+      [
+       "apaan?",
+       1.58,
+       2.36
+      ],
+      [
+       "ini",
+       2.52,
+       2.68
+      ],
+      [
+       "jalan",
+       2.68,
+       2.92
+      ],
+      [
+       "umum",
+       2.92,
+       3.48
+      ]
+     ],
+     "from": 585,
+     "to": 689,
+     "words": [
+      {
+       "w": "Dia",
+       "from": 585,
+       "to": 595
+      },
+      {
+       "w": "ketawa:",
+       "from": 595,
+       "to": 610
+      },
+      {
+       "w": "Perda",
+       "from": 619,
+       "to": 632
+      },
+      {
+       "w": "apaan?",
+       "from": 632,
+       "to": 656
+      },
+      {
+       "w": "Ini",
+       "from": 661,
+       "to": 665
+      },
+      {
+       "w": "jalan",
+       "from": 665,
+       "to": 673
+      },
+      {
+       "w": "umum!",
+       "from": 673,
+       "to": 689
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Puncaknya, mobil itu nongkrong di situ tiga hari.",
+     "wordsSec": [
+      [
+       "puncaknya,",
+       0.0,
+       0.68
+      ],
+      [
+       "mobil",
+       1.0,
+       1.26
+      ],
+      [
+       "itu",
+       1.26,
+       1.52
+      ],
+      [
+       "nongkrong",
+       1.52,
+       2.02
+      ],
+      [
+       "di",
+       2.02,
+       2.18
+      ],
+      [
+       "situ",
+       2.18,
+       2.38
+      ],
+      [
+       "3",
+       2.38,
+       2.78
+      ],
+      [
+       "hari",
+       2.78,
+       3.3
+      ]
+     ],
+     "from": 721,
+     "to": 820,
+     "words": [
+      {
+       "w": "Puncaknya,",
+       "from": 721,
+       "to": 742
+      },
+      {
+       "w": "mobil",
+       "from": 751,
+       "to": 759
+      },
+      {
+       "w": "itu",
+       "from": 759,
+       "to": 767
+      },
+      {
+       "w": "nongkrong",
+       "from": 767,
+       "to": 782
+      },
+      {
+       "w": "di",
+       "from": 782,
+       "to": 787
+      },
+      {
+       "w": "situ",
+       "from": 787,
+       "to": 793
+      },
+      {
+       "w": "tiga",
+       "from": 793,
+       "to": 805
+      },
+      {
+       "w": "hari.",
+       "from": 805,
+       "to": 820
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s03_belokan",
+   "from": 820,
+   "to": 1212,
+   "lines": [
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Oke. Kalau jalannya milik umum,",
+     "wordsSec": [
+      [
+       "oke,",
+       0.0,
+       0.88
+      ],
+      [
+       "kalau",
+       1.3,
+       1.64
+      ],
+      [
+       "jalannya",
+       1.64,
+       2.12
+      ],
+      [
+       "milik",
+       2.12,
+       2.42
+      ],
+      [
+       "umum,",
+       2.42,
+       2.9
+      ]
+     ],
+     "from": 820,
+     "to": 907,
+     "words": [
+      {
+       "w": "Oke.",
+       "from": 820,
+       "to": 847
+      },
+      {
+       "w": "Kalau",
+       "from": 859,
+       "to": 869
+      },
+      {
+       "w": "jalannya",
+       "from": 869,
+       "to": 884
+      },
+      {
+       "w": "milik",
+       "from": 884,
+       "to": 893
+      },
+      {
+       "w": "umum,",
+       "from": 893,
+       "to": 907
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "berarti yang nangkring di atasnya juga fasilitas umum.",
+     "wordsSec": [
+      [
+       "berarti",
+       0.0,
+       0.5
+      ],
+      [
+       "yang",
+       0.5,
+       0.68
+      ],
+      [
+       "nangkring",
+       0.68,
+       1.02
+      ],
+      [
+       "di",
+       1.02,
+       1.18
+      ],
+      [
+       "atasnya",
+       1.18,
+       1.62
+      ],
+      [
+       "juga",
+       1.62,
+       1.86
+      ],
+      [
+       "fasilitas",
+       1.86,
+       2.36
+      ],
+      [
+       "umum",
+       2.36,
+       2.88
+      ]
+     ],
+     "from": 916,
+     "to": 1002,
+     "words": [
+      {
+       "w": "berarti",
+       "from": 916,
+       "to": 931
+      },
+      {
+       "w": "yang",
+       "from": 931,
+       "to": 936
+      },
+      {
+       "w": "nangkring",
+       "from": 936,
+       "to": 946
+      },
+      {
+       "w": "di",
+       "from": 946,
+       "to": 951
+      },
+      {
+       "w": "atasnya",
+       "from": 951,
+       "to": 964
+      },
+      {
+       "w": "juga",
+       "from": 964,
+       "to": 971
+      },
+      {
+       "w": "fasilitas",
+       "from": 971,
+       "to": 986
+      },
+      {
+       "w": "umum.",
+       "from": 986,
+       "to": 1002
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Minggu pagi, gue umumin di grup WhatsApp RT:",
+     "wordsSec": [
+      [
+       "minggu",
+       0.0,
+       0.52
+      ],
+      [
+       "pagi,",
+       0.52,
+       1.0
+      ],
+      [
+       "gue",
+       1.2,
+       1.34
+      ],
+      [
+       "umumin",
+       1.34,
+       1.8
+      ],
+      [
+       "di",
+       1.8,
+       1.96
+      ],
+      [
+       "grup",
+       1.96,
+       2.12
+      ],
+      [
+       "WhatsApp",
+       2.12,
+       2.44
+      ],
+      [
+       "RT",
+       2.44,
+       2.78
+      ]
+     ],
+     "from": 1002,
+     "to": 1085,
+     "words": [
+      {
+       "w": "Minggu",
+       "from": 1002,
+       "to": 1018
+      },
+      {
+       "w": "pagi,",
+       "from": 1018,
+       "to": 1032
+      },
+      {
+       "w": "gue",
+       "from": 1038,
+       "to": 1042
+      },
+      {
+       "w": "umumin",
+       "from": 1042,
+       "to": 1056
+      },
+      {
+       "w": "di",
+       "from": 1056,
+       "to": 1061
+      },
+      {
+       "w": "grup",
+       "from": 1061,
+       "to": 1066
+      },
+      {
+       "w": "WhatsApp",
+       "from": 1066,
+       "to": 1075
+      },
+      {
+       "w": "RT:",
+       "from": 1075,
+       "to": 1085
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Ada fasilitas baru di depan rumah gue. Gratis, silakan dipakai.",
+     "wordsSec": [
+      [
+       "ada",
+       0.0,
+       0.64
+      ],
+      [
+       "fasilitas",
+       0.64,
+       1.16
+      ],
+      [
+       "baru",
+       1.16,
+       1.52
+      ],
+      [
+       "di",
+       1.52,
+       1.72
+      ],
+      [
+       "depan",
+       1.72,
+       1.92
+      ],
+      [
+       "rumah",
+       1.92,
+       2.08
+      ],
+      [
+       "gue",
+       2.08,
+       2.36
+      ],
+      [
+       "gratis,",
+       2.36,
+       3.24
+      ],
+      [
+       "silahkan",
+       3.38,
+       3.7
+      ],
+      [
+       "dipakai",
+       3.7,
+       4.22
+      ]
+     ],
+     "from": 1085,
+     "to": 1212,
+     "words": [
+      {
+       "w": "Ada",
+       "from": 1085,
+       "to": 1105
+      },
+      {
+       "w": "fasilitas",
+       "from": 1105,
+       "to": 1120
+      },
+      {
+       "w": "baru",
+       "from": 1120,
+       "to": 1131
+      },
+      {
+       "w": "di",
+       "from": 1131,
+       "to": 1137
+      },
+      {
+       "w": "depan",
+       "from": 1137,
+       "to": 1143
+      },
+      {
+       "w": "rumah",
+       "from": 1143,
+       "to": 1148
+      },
+      {
+       "w": "gue.",
+       "from": 1148,
+       "to": 1156
+      },
+      {
+       "w": "Gratis,",
+       "from": 1156,
+       "to": 1183
+      },
+      {
+       "w": "silakan",
+       "from": 1183,
+       "to": 1197
+      },
+      {
+       "w": "dipakai.",
+       "from": 1196,
+       "to": 1212
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s04_eksekusi",
+   "from": 1212,
+   "to": 1506,
+   "lines": [
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Jam enam, Pak Darto dateng gantung sangkar burungnya di atap mobil.",
+     "wordsSec": [
+      [
+       "jam",
+       0.0,
+       0.52
+      ],
+      [
+       "6,",
+       0.52,
+       0.84
+      ],
+      [
+       "pak",
+       1.08,
+       1.18
+      ],
+      [
+       "Darto",
+       1.18,
+       1.5
+      ],
+      [
+       "dateng",
+       1.5,
+       2.04
+      ],
+      [
+       "gantung",
+       2.04,
+       2.44
+      ],
+      [
+       "sangkar",
+       2.44,
+       2.78
+      ],
+      [
+       "burungnya",
+       2.78,
+       3.2
+      ],
+      [
+       "di",
+       3.2,
+       3.32
+      ],
+      [
+       "atap",
+       3.32,
+       3.54
+      ],
+      [
+       "mobil",
+       3.54,
+       3.96
+      ]
+     ],
+     "from": 1212,
+     "to": 1331,
+     "words": [
+      {
+       "w": "Jam",
+       "from": 1212,
+       "to": 1228
+      },
+      {
+       "w": "enam,",
+       "from": 1228,
+       "to": 1237
+      },
+      {
+       "w": "Pak",
+       "from": 1244,
+       "to": 1247
+      },
+      {
+       "w": "Darto",
+       "from": 1247,
+       "to": 1257
+      },
+      {
+       "w": "dateng",
+       "from": 1257,
+       "to": 1273
+      },
+      {
+       "w": "gantung",
+       "from": 1273,
+       "to": 1285
+      },
+      {
+       "w": "sangkar",
+       "from": 1285,
+       "to": 1295
+      },
+      {
+       "w": "burungnya",
+       "from": 1295,
+       "to": 1308
+      },
+      {
+       "w": "di",
+       "from": 1308,
+       "to": 1312
+      },
+      {
+       "w": "atap",
+       "from": 1312,
+       "to": 1318
+      },
+      {
+       "w": "mobil.",
+       "from": 1318,
+       "to": 1331
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Bu Ratmi jemur kerupuk satu tampah di kap mesin.",
+     "wordsSec": [
+      [
+       "burat",
+       0.0,
+       0.64
+      ],
+      [
+       "mi",
+       0.64,
+       0.82
+      ],
+      [
+       "jemur",
+       0.82,
+       1.14
+      ],
+      [
+       "kerupuk",
+       1.14,
+       1.5
+      ],
+      [
+       "1,",
+       1.5,
+       1.72
+      ],
+      [
+       "tanpa",
+       2.0,
+       2.22
+      ],
+      [
+       "di",
+       2.22,
+       2.36
+      ],
+      [
+       "kap",
+       2.36,
+       2.54
+      ],
+      [
+       "mesin",
+       2.54,
+       2.9
+      ]
+     ],
+     "from": 1331,
+     "to": 1418,
+     "words": [
+      {
+       "w": "Bu",
+       "from": 1331,
+       "to": 1342
+      },
+      {
+       "w": "Ratmi",
+       "from": 1342,
+       "to": 1354
+      },
+      {
+       "w": "jemur",
+       "from": 1355,
+       "to": 1365
+      },
+      {
+       "w": "kerupuk",
+       "from": 1365,
+       "to": 1376
+      },
+      {
+       "w": "satu",
+       "from": 1376,
+       "to": 1382
+      },
+      {
+       "w": "tampah",
+       "from": 1382,
+       "to": 1392
+      },
+      {
+       "w": "di",
+       "from": 1397,
+       "to": 1402
+      },
+      {
+       "w": "kap",
+       "from": 1402,
+       "to": 1407
+      },
+      {
+       "w": "mesin.",
+       "from": 1407,
+       "to": 1418
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Anak-anak pakai bayangannya buat main kelereng.",
+     "wordsSec": [
+      [
+       "anak",
+       0.0,
+       0.34
+      ],
+      [
+       "-anak",
+       0.34,
+       0.68
+      ],
+      [
+       "pake",
+       0.68,
+       0.94
+      ],
+      [
+       "bayangannya",
+       0.94,
+       1.46
+      ],
+      [
+       "buat",
+       1.46,
+       1.62
+      ],
+      [
+       "main",
+       1.62,
+       1.82
+      ]
+     ],
+     "from": 1435,
+     "to": 1506,
+     "words": [
+      {
+       "w": "Anak-anak",
+       "from": 1435,
+       "to": 1456
+      },
+      {
+       "w": "pakai",
+       "from": 1456,
+       "to": 1467
+      },
+      {
+       "w": "bayangannya",
+       "from": 1463,
+       "to": 1479
+      },
+      {
+       "w": "buat",
+       "from": 1479,
+       "to": 1484
+      },
+      {
+       "w": "main",
+       "from": 1484,
+       "to": 1490
+      },
+      {
+       "w": "kelereng.",
+       "from": 1490,
+       "to": 1506
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s05_kena",
+   "from": 1510,
+   "to": 2163,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Jam tujuh, si tetangga keluar pakai batik, buru-buru mau kondangan.",
+     "wordsSec": [
+      [
+       "jam",
+       0.0,
+       0.42
+      ],
+      [
+       "7,",
+       0.42,
+       0.72
+      ],
+      [
+       "si",
+       1.1,
+       1.2
+      ],
+      [
+       "tetangga",
+       1.2,
+       1.66
+      ],
+      [
+       "keluar",
+       1.66,
+       1.98
+      ],
+      [
+       "pake",
+       1.98,
+       2.28
+      ],
+      [
+       "batik",
+       2.28,
+       2.7
+      ],
+      [
+       "buru",
+       2.7,
+       3.1
+      ],
+      [
+       "-buru",
+       3.1,
+       3.32
+      ],
+      [
+       "mau",
+       3.32,
+       3.5
+      ],
+      [
+       "kondangan",
+       3.5,
+       3.96
+      ]
+     ],
+     "from": 1510,
+     "to": 1628,
+     "words": [
+      {
+       "w": "Jam",
+       "from": 1510,
+       "to": 1522
+      },
+      {
+       "w": "tujuh,",
+       "from": 1522,
+       "to": 1531
+      },
+      {
+       "w": "si",
+       "from": 1543,
+       "to": 1546
+      },
+      {
+       "w": "tetangga",
+       "from": 1546,
+       "to": 1559
+      },
+      {
+       "w": "keluar",
+       "from": 1559,
+       "to": 1569
+      },
+      {
+       "w": "pakai",
+       "from": 1569,
+       "to": 1580
+      },
+      {
+       "w": "batik,",
+       "from": 1578,
+       "to": 1591
+      },
+      {
+       "w": "buru-buru",
+       "from": 1591,
+       "to": 1609
+      },
+      {
+       "w": "mau",
+       "from": 1609,
+       "to": 1615
+      },
+      {
+       "w": "kondangan.",
+       "from": 1615,
+       "to": 1628
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Mukanya pucat, mobilnya udah jadi pasar.",
+     "wordsSec": [
+      [
+       "mukanya",
+       0.0,
+       0.66
+      ],
+      [
+       "pucet,",
+       0.66,
+       1.2
+      ],
+      [
+       "mobilnya",
+       1.42,
+       1.86
+      ],
+      [
+       "udah",
+       1.86,
+       1.98
+      ],
+      [
+       "jadi",
+       1.98,
+       2.2
+      ],
+      [
+       "pasar",
+       2.2,
+       2.56
+      ]
+     ],
+     "from": 1628,
+     "to": 1705,
+     "words": [
+      {
+       "w": "Mukanya",
+       "from": 1628,
+       "to": 1648
+      },
+      {
+       "w": "pucat,",
+       "from": 1648,
+       "to": 1666
+      },
+      {
+       "w": "mobilnya",
+       "from": 1671,
+       "to": 1684
+      },
+      {
+       "w": "udah",
+       "from": 1684,
+       "to": 1688
+      },
+      {
+       "w": "jadi",
+       "from": 1688,
+       "to": 1694
+      },
+      {
+       "w": "pasar.",
+       "from": 1694,
+       "to": 1705
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Dia teriak: Ini mobil saya!",
+     "wordsSec": [
+      [
+       "dia",
+       0.0,
+       0.56
+      ],
+      [
+       "teriak,",
+       0.56,
+       1.0
+      ],
+      [
+       "ini",
+       1.26,
+       1.44
+      ],
+      [
+       "mobil",
+       1.44,
+       1.68
+      ],
+      [
+       "saya",
+       1.68,
+       2.04
+      ]
+     ],
+     "from": 1705,
+     "to": 1766,
+     "words": [
+      {
+       "w": "Dia",
+       "from": 1705,
+       "to": 1722
+      },
+      {
+       "w": "teriak:",
+       "from": 1722,
+       "to": 1735
+      },
+      {
+       "w": "Ini",
+       "from": 1743,
+       "to": 1748
+      },
+      {
+       "w": "mobil",
+       "from": 1748,
+       "to": 1756
+      },
+      {
+       "w": "saya!",
+       "from": 1756,
+       "to": 1766
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Bu Ratmi jawab santai: Sabar, Pak, kerupuknya belum kering.",
+     "wordsSec": [
+      [
+       "burat",
+       0.0,
+       0.8
+      ],
+      [
+       "mi",
+       0.8,
+       0.94
+      ],
+      [
+       "jawab",
+       0.94,
+       1.22
+      ],
+      [
+       "santai",
+       1.22,
+       1.72
+      ],
+      [
+       "sabar",
+       1.72,
+       2.46
+      ],
+      [
+       "pak,",
+       2.46,
+       2.8
+      ],
+      [
+       "krupuknya",
+       3.12,
+       3.52
+      ],
+      [
+       "belum",
+       3.52,
+       3.7
+      ],
+      [
+       "kering",
+       3.7,
+       4.14
+      ]
+     ],
+     "from": 1766,
+     "to": 1891,
+     "words": [
+      {
+       "w": "Bu",
+       "from": 1766,
+       "to": 1779
+      },
+      {
+       "w": "Ratmi",
+       "from": 1779,
+       "to": 1791
+      },
+      {
+       "w": "jawab",
+       "from": 1795,
+       "to": 1803
+      },
+      {
+       "w": "santai:",
+       "from": 1803,
+       "to": 1818
+      },
+      {
+       "w": "Sabar,",
+       "from": 1818,
+       "to": 1840
+      },
+      {
+       "w": "Pak,",
+       "from": 1840,
+       "to": 1850
+      },
+      {
+       "w": "kerupuknya",
+       "from": 1850,
+       "to": 1864
+      },
+      {
+       "w": "belum",
+       "from": 1872,
+       "to": 1877
+      },
+      {
+       "w": "kering.",
+       "from": 1877,
+       "to": 1891
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Pak Darto nambahin: Kan jalan milik negara.",
+     "wordsSec": [
+      [
+       "pak",
+       0.0,
+       0.54
+      ],
+      [
+       "Darto",
+       0.54,
+       0.82
+      ],
+      [
+       "nambahin,",
+       0.82,
+       1.44
+      ],
+      [
+       "kan",
+       1.52,
+       1.86
+      ],
+      [
+       "jalan",
+       1.86,
+       2.12
+      ],
+      [
+       "milik",
+       2.12,
+       2.42
+      ],
+      [
+       "negara",
+       2.42,
+       2.92
+      ]
+     ],
+     "from": 1891,
+     "to": 1978,
+     "words": [
+      {
+       "w": "Pak",
+       "from": 1891,
+       "to": 1907
+      },
+      {
+       "w": "Darto",
+       "from": 1907,
+       "to": 1915
+      },
+      {
+       "w": "nambahin:",
+       "from": 1915,
+       "to": 1934
+      },
+      {
+       "w": "Kan",
+       "from": 1936,
+       "to": 1946
+      },
+      {
+       "w": "jalan",
+       "from": 1946,
+       "to": 1954
+      },
+      {
+       "w": "milik",
+       "from": 1954,
+       "to": 1963
+      },
+      {
+       "w": "negara.",
+       "from": 1963,
+       "to": 1978
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Satu gang langsung ketawa.",
+     "wordsSec": [
+      [
+       "satu",
+       0.0,
+       0.34
+      ],
+      [
+       "gang",
+       0.34,
+       0.68
+      ],
+      [
+       "langsung",
+       0.68,
+       1.24
+      ],
+      [
+       "ketawa",
+       1.24,
+       1.64
+      ]
+     ],
+     "from": 2001,
+     "to": 2050,
+     "words": [
+      {
+       "w": "Satu",
+       "from": 2001,
+       "to": 2011
+      },
+      {
+       "w": "gang",
+       "from": 2011,
+       "to": 2021
+      },
+      {
+       "w": "langsung",
+       "from": 2021,
+       "to": 2038
+      },
+      {
+       "w": "ketawa.",
+       "from": 2038,
+       "to": 2050
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Dia nunggu sampai kerupuknya kering. Kondangannya keburu bubar.",
+     "wordsSec": [
+      [
+       "dia",
+       0.0,
+       0.54
+      ],
+      [
+       "nunggu",
+       0.54,
+       1.0
+      ],
+      [
+       "sampai",
+       1.0,
+       1.24
+      ],
+      [
+       "krupuknya",
+       1.24,
+       1.74
+      ],
+      [
+       "kering",
+       1.74,
+       2.04
+      ],
+      [
+       "kondangannya",
+       2.04,
+       2.96
+      ],
+      [
+       "keburu",
+       2.96,
+       3.26
+      ],
+      [
+       "-bubar",
+       3.26,
+       3.76
+      ]
+     ],
+     "from": 2050,
+     "to": 2163,
+     "words": [
+      {
+       "w": "Dia",
+       "from": 2050,
+       "to": 2066
+      },
+      {
+       "w": "nunggu",
+       "from": 2066,
+       "to": 2080
+      },
+      {
+       "w": "sampai",
+       "from": 2080,
+       "to": 2087
+      },
+      {
+       "w": "kerupuknya",
+       "from": 2087,
+       "to": 2099
+      },
+      {
+       "w": "kering.",
+       "from": 2102,
+       "to": 2111
+      },
+      {
+       "w": "Kondangannya",
+       "from": 2111,
+       "to": 2139
+      },
+      {
+       "w": "keburu",
+       "from": 2139,
+       "to": 2148
+      },
+      {
+       "w": "bubar.",
+       "from": 2148,
+       "to": 2163
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s06_payoff",
+   "from": 2163,
+   "to": 2629,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Besoknya, mobil itu pindah ke garasi sewaan ujung gang.",
+     "wordsSec": [
+      [
+       "besoknya,",
+       0.0,
+       0.88
+      ],
+      [
+       "mobil",
+       1.06,
+       1.3
+      ],
+      [
+       "itu",
+       1.3,
+       1.58
+      ],
+      [
+       "pindah",
+       1.58,
+       2.06
+      ],
+      [
+       "ke",
+       2.06,
+       2.2
+      ],
+      [
+       "garasi",
+       2.2,
+       2.52
+      ],
+      [
+       "sewaan",
+       2.52,
+       2.98
+      ],
+      [
+       "ujung",
+       2.98,
+       3.18
+      ],
+      [
+       "gang",
+       3.18,
+       3.44
+      ]
+     ],
+     "from": 2163,
+     "to": 2266,
+     "words": [
+      {
+       "w": "Besoknya,",
+       "from": 2163,
+       "to": 2189
+      },
+      {
+       "w": "mobil",
+       "from": 2195,
+       "to": 2202
+      },
+      {
+       "w": "itu",
+       "from": 2202,
+       "to": 2210
+      },
+      {
+       "w": "pindah",
+       "from": 2210,
+       "to": 2225
+      },
+      {
+       "w": "ke",
+       "from": 2225,
+       "to": 2229
+      },
+      {
+       "w": "garasi",
+       "from": 2229,
+       "to": 2239
+      },
+      {
+       "w": "sewaan",
+       "from": 2239,
+       "to": 2252
+      },
+      {
+       "w": "ujung",
+       "from": 2252,
+       "to": 2258
+      },
+      {
+       "w": "gang.",
+       "from": 2258,
+       "to": 2266
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Gue balik ke teras sambil ngopi santai.",
+     "wordsSec": [
+      [
+       "gue",
+       0.0,
+       0.82
+      ],
+      [
+       "balik",
+       0.82,
+       1.56
+      ],
+      [
+       "ke",
+       1.56,
+       1.72
+      ],
+      [
+       "teras",
+       1.72,
+       2.02
+      ],
+      [
+       "sambil",
+       2.02,
+       2.36
+      ],
+      [
+       "ngopi",
+       2.36,
+       2.64
+      ],
+      [
+       "santai",
+       2.64,
+       3.12
+      ]
+     ],
+     "from": 2266,
+     "to": 2360,
+     "words": [
+      {
+       "w": "Gue",
+       "from": 2266,
+       "to": 2291
+      },
+      {
+       "w": "balik",
+       "from": 2291,
+       "to": 2313
+      },
+      {
+       "w": "ke",
+       "from": 2313,
+       "to": 2318
+      },
+      {
+       "w": "teras",
+       "from": 2318,
+       "to": 2327
+      },
+      {
+       "w": "sambil",
+       "from": 2327,
+       "to": 2337
+      },
+      {
+       "w": "ngopi",
+       "from": 2337,
+       "to": 2345
+      },
+      {
+       "w": "santai.",
+       "from": 2345,
+       "to": 2360
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Kadang orang yang ngerasa jalan milik bersama,",
+     "wordsSec": [
+      [
+       "kadang,",
+       0.0,
+       0.86
+      ],
+      [
+       "orang",
+       1.08,
+       1.28
+      ],
+      [
+       "yang",
+       1.28,
+       1.5
+      ],
+      [
+       "ngerasa",
+       1.5,
+       1.78
+      ],
+      [
+       "jalan",
+       1.78,
+       2.12
+      ],
+      [
+       "milik",
+       2.12,
+       2.44
+      ],
+      [
+       "bersama",
+       2.44,
+       2.92
+      ]
+     ],
+     "from": 2360,
+     "to": 2447,
+     "words": [
+      {
+       "w": "Kadang",
+       "from": 2360,
+       "to": 2386
+      },
+      {
+       "w": "orang",
+       "from": 2392,
+       "to": 2398
+      },
+      {
+       "w": "yang",
+       "from": 2398,
+       "to": 2405
+      },
+      {
+       "w": "ngerasa",
+       "from": 2405,
+       "to": 2413
+      },
+      {
+       "w": "jalan",
+       "from": 2413,
+       "to": 2423
+      },
+      {
+       "w": "milik",
+       "from": 2423,
+       "to": 2433
+      },
+      {
+       "w": "bersama,",
+       "from": 2433,
+       "to": 2447
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "cuma perlu tahu rasanya mobilnya jadi milik bersama.",
+     "wordsSec": [
+      [
+       "cuma",
+       0.0,
+       0.52
+      ],
+      [
+       "perlu",
+       0.52,
+       0.82
+      ],
+      [
+       "tau",
+       0.82,
+       1.12
+      ],
+      [
+       "rasanya",
+       1.12,
+       1.56
+      ],
+      [
+       "mobilnya",
+       1.56,
+       2.08
+      ],
+      [
+       "jadi",
+       2.08,
+       2.52
+      ],
+      [
+       "milik",
+       2.52,
+       2.86
+      ],
+      [
+       "bersama",
+       2.86,
+       3.34
+      ]
+     ],
+     "from": 2447,
+     "to": 2548,
+     "words": [
+      {
+       "w": "cuma",
+       "from": 2447,
+       "to": 2463
+      },
+      {
+       "w": "perlu",
+       "from": 2463,
+       "to": 2472
+      },
+      {
+       "w": "tahu",
+       "from": 2472,
+       "to": 2483
+      },
+      {
+       "w": "rasanya",
+       "from": 2481,
+       "to": 2494
+      },
+      {
+       "w": "mobilnya",
+       "from": 2494,
+       "to": 2510
+      },
+      {
+       "w": "jadi",
+       "from": 2510,
+       "to": 2523
+      },
+      {
+       "w": "milik",
+       "from": 2523,
+       "to": 2533
+      },
+      {
+       "w": "bersama.",
+       "from": 2533,
+       "to": 2548
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Tetangga kamu pernah begini? Ceritain di komentar.",
+     "wordsSec": [
+      [
+       "tetangga",
+       0.0,
+       0.68
+      ],
+      [
+       "kamu",
+       0.68,
+       0.9
+      ],
+      [
+       "pernah",
+       0.9,
+       1.12
+      ],
+      [
+       "begini?",
+       1.12,
+       1.62
+      ],
+      [
+       "ceritain",
+       1.62,
+       2.24
+      ],
+      [
+       "di",
+       2.24,
+       2.34
+      ],
+      [
+       "komentar",
+       2.34,
+       2.72
+      ]
+     ],
+     "from": 2548,
+     "to": 2629,
+     "words": [
+      {
+       "w": "Tetangga",
+       "from": 2548,
+       "to": 2568
+      },
+      {
+       "w": "kamu",
+       "from": 2568,
+       "to": 2575
+      },
+      {
+       "w": "pernah",
+       "from": 2575,
+       "to": 2581
+      },
+      {
+       "w": "begini?",
+       "from": 2581,
+       "to": 2596
+      },
+      {
+       "w": "Ceritain",
+       "from": 2596,
+       "to": 2615
+      },
+      {
+       "w": "di",
+       "from": 2615,
+       "to": 2618
+      },
+      {
+       "w": "komentar.",
+       "from": 2618,
+       "to": 2629
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
