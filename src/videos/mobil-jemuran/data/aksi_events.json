@@ -1,0 +1,20 @@
+[
+ {
+  "frame": 226,
+  "jenis": "seret",
+  "id": "push",
+  "tokoh": "gue"
+ },
+ {
+  "frame": 241,
+  "jenis": "seret",
+  "id": "push",
+  "tokoh": "gue"
+ },
+ {
+  "frame": 1363,
+  "jenis": "ambil",
+  "id": "pick",
+  "tokoh": "ratmi"
+ }
+]
