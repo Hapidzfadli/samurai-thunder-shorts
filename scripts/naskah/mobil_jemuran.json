@@ -1,0 +1,59 @@
+[
+  {
+    "scene": "s01_hook",
+    "lines": [
+      ["tegas", "Tiap malam, mobil tetangga parkir pas depan pagar gue.", {"tag": "confident"}],
+      ["santai", "Mobilnya baru, garasinya gak ada.", {"tag": "deadpan"}],
+      ["tegas", "Paginya, motor gue kekunci di dalam pagar.", {"tag": "surprised"}]
+    ]
+  },
+  {
+    "scene": "s02_masalah",
+    "lines": [
+      ["santai", "Pas gue tegur, dia cuma nyengir.", {"tag": "deadpan"}],
+      ["santai", "Santai, Mas. Jalan kan milik negara.", {"tag": "playful"}],
+      ["serius", "Padahal di Jakarta, Perda bilang punya mobil wajib punya garasi.", {"tag": "serious"}],
+      ["tegas", "Dia ketawa: Perda apaan? Ini jalan umum!", {"tag": "laughs"}],
+      ["tegang", "Puncaknya, mobil itu nongkrong di situ tiga hari.", {"tag": "sighs"}]
+    ]
+  },
+  {
+    "scene": "s03_belokan",
+    "lines": [
+      ["santai", "Oke. Kalau jalannya milik umum,", {"tag": "curious"}],
+      ["santai", "berarti yang nangkring di atasnya juga fasilitas umum.", {"tag": "playful"}],
+      ["tegas", "Minggu pagi, gue umumin di grup WhatsApp RT:", {"tag": "confident"}],
+      ["santai", "Ada fasilitas baru di depan rumah gue. Gratis, silakan dipakai.", {"tag": "playful"}]
+    ]
+  },
+  {
+    "scene": "s04_eksekusi",
+    "lines": [
+      ["santai", "Jam enam, Pak Darto dateng gantung sangkar burungnya di atap mobil.", {"tag": "playful"}],
+      ["santai", "Bu Ratmi jemur kerupuk satu tampah di kap mesin.", {"tag": "-"}],
+      ["santai", "Anak-anak pakai bayangannya buat main kelereng.", {"tag": "laughs"}]
+    ]
+  },
+  {
+    "scene": "s05_kena",
+    "lines": [
+      ["tegang", "Jam tujuh, si tetangga keluar pakai batik, buru-buru mau kondangan.", {"tag": "excited"}],
+      ["tegang", "Mukanya pucat, mobilnya udah jadi pasar.", {"tag": "surprised"}],
+      ["tegas", "Dia teriak: Ini mobil saya!", {"tag": "shouts"}],
+      ["santai", "Bu Ratmi jawab santai: Sabar, Pak, kerupuknya belum kering.", {"tag": "deadpan"}],
+      ["santai", "Pak Darto nambahin: Kan jalan milik negara.", {"tag": "playful"}],
+      ["santai", "Satu gang langsung ketawa.", {"tag": "laughs"}],
+      ["santai", "Dia nunggu sampai kerupuknya kering. Kondangannya keburu bubar.", {"tag": "deadpan"}]
+    ]
+  },
+  {
+    "scene": "s06_payoff",
+    "lines": [
+      ["narasi", "Besoknya, mobil itu pindah ke garasi sewaan ujung gang.", {"tag": "confident"}],
+      ["santai", "Gue balik ke teras sambil ngopi santai.", {"tag": "sighs"}],
+      ["narasi", "Kadang orang yang ngerasa jalan milik bersama,", {"tag": "warm"}],
+      ["narasi", "cuma perlu tahu rasanya mobilnya jadi milik bersama.", {"tag": "-"}],
+      ["santai", "Tetangga kamu pernah begini? Ceritain di komentar.", {"tag": "playful"}]
+    ]
+  }
+]
