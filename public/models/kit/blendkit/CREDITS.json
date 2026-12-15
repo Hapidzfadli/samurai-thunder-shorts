@@ -221,12 +221,6 @@
   "lisensi": "cc_zero",
   "assetBaseId": "c12863fd-af2f-42e9-b436-00b5af5b2d5d"
  },
- "mobil/vulcar-hachura": {
-  "judul": "Vulcar Hachura",
-  "pembuat": "3d cars studio",
-  "lisensi": "royalty_free",
-  "assetBaseId": "9eb05c10-ad02-4314-90e9-928a97c79fc6"
- },
  "mobil/old-bread-car-rigged": {
   "judul": "Old Bread Car (RIGGED)",
   "pembuat": "Raul Camilov",
@@ -250,5 +244,35 @@
   "pembuat": "Joachim Bornemann",
   "lisensi": "royalty_free",
   "assetBaseId": "e91a249c-8584-4c98-bf08-277e6d06144c"
+ },
+ "kendaraan/skuter-matic": {
+  "judul": "Scooter",
+  "pembuat": "Russo 3D",
+  "lisensi": "royalty_free",
+  "assetBaseId": "79f39744-16e0-4957-9f7f-247f15089c67"
+ },
+ "properti/tong-sampah-hijau": {
+  "judul": "Green Plastic Trash Bin",
+  "pembuat": "Raul Camilov",
+  "lisensi": "royalty_free",
+  "assetBaseId": "c4af61a8-63f7-4bad-abd6-a9589d3f6db8"
+ },
+ "alam/pot-lidah-mertua": {
+  "judul": "Snake plant in a pot",
+  "pembuat": "Dovydas Alytas",
+  "lisensi": "royalty_free",
+  "assetBaseId": "665341c6-e050-4a62-91ab-bfaba981a386"
+ },
+ "properti/cangkir-kopi": {
+  "judul": "Coffee Cup",
+  "pembuat": "Nico ",
+  "lisensi": "royalty_free",
+  "assetBaseId": "f7d3acce-be90-434c-8563-7dfa7824b701"
+ },
+ "mobil/volvo-s90": {
+  "judul": "Volvo S90",
+  "pembuat": "Adam Wiese",
+  "lisensi": "royalty_free",
+  "assetBaseId": "b501e06a-f9fa-47b3-a164-de6300c64ac9"
  }
 }
