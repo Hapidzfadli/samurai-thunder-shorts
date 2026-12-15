@@ -1,0 +1,23 @@
+[
+ {"tokoh": "tet", "id": "walk", "at": [0, null, 0], "sampai": [1, null, 6], "view": "sideR"},
+ {"tokoh": "gue", "id": "push", "at": [2, 0, 6], "sampai": [2, 6, 10], "view": "sideL"},
+ {"tokoh": "gue", "id": "point", "at": [3, 2], "ulang": 1, "view": "sideR"},
+ {"tokoh": "tet", "id": "point", "at": [6, 4], "ulang": 1, "view": "sideL"},
+ {"tokoh": "darto", "id": "walk", "at": [12, null, -90], "sampai": [12, 5, -4], "view": "sideR"},
+ {"tokoh": "darto", "id": "catchhat", "at": [12, 5], "ulang": 1, "view": "front"},
+ {"tokoh": "ratmi", "id": "walk", "at": [12, null, 20], "sampai": [13, 3, -4], "view": "sideL"},
+ {"tokoh": "ratmi", "id": "pick", "at": [13, 3], "ulang": 1, "view": "sideL"},
+ {"tokoh": "anak0", "id": "crouchFront", "at": [14, 0], "sampai": [20, 1], "view": "front"},
+ {"tokoh": "anak1", "id": "crouchFront", "at": [14, 1], "sampai": [20, 1], "view": "front"},
+ {"tokoh": "anak2", "id": "crouchFront", "at": [14, 2], "sampai": [20, 1], "view": "front"},
+ {"tokoh": "anak0", "id": "cheer", "at": [20, 2], "ulang": 1, "view": "front"},
+ {"tokoh": "anak2", "id": "cheer", "at": [20, 3], "ulang": 1, "view": "front"},
+ {"tokoh": "tet", "id": "run", "at": [15, null, 0], "sampai": [15, 8], "view": "sideL"},
+ {"tokoh": "tet", "id": "startle", "at": [16, 1], "ulang": 1, "view": "front"},
+ {"tokoh": "tet", "id": "point", "at": [17, 2], "ulang": 1, "view": "sideL"},
+ {"tokoh": "darto", "id": "point", "at": [19, 3], "ulang": 1, "view": "sideR"},
+ {"tokoh": "tet", "id": "sitFront", "at": [21, 0], "sampai": [22, null, -4], "view": "front"},
+ {"tokoh": "gue", "id": "sitFront", "at": [23, 1], "sampai": [26, null, -4], "view": "front"},
+ {"tokoh": "gue", "id": "standup", "at": [26, null, -2], "ulang": 1, "view": "front"},
+ {"tokoh": "gue", "id": "point", "at": [26, 4], "ulang": 1, "view": "front"}
+]
