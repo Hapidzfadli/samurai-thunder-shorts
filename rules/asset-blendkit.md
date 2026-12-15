@@ -13,6 +13,9 @@ python3 scripts/kit/blendkit_standar.py katalog                 # tulis ulang KA
 - Pipeline: `scripts/kit/blendkit_standar.py` (cari/unduh/katalog) + `blender/common/standarkan_aset.py` (satu proses `bpy` per aset).
 - Hasil: `public/models/kit/blendkit/<kategori>/<slug>.glb`, `tekstur/<slug>/{albedo,rough,normal}.jpg`, `langit/<slug>.jpg`, plus `KATALOG.json`, `KATALOG.md`, `CREDITS.json`. File mentah ada di `out/bk/raw/` (tidak di-commit).
 - Setelah `bangun`, **wajib cek visual** (lembar kalibrasi) sebelum dipakai di video; arah depan kendaraan & warna bisa meleset.
+- **Satu aset tertentu** (dipilih manual dari hasil cari): `BLENDKIT_API_KEY=… python3 scripts/kit/blendkit_ambil.py <kategori/slug> <assetBaseId> '<opsi json>'` (opsi `standarkan_aset.py`: `ukuran`, `rentang`, `long_z`, `tris`, `tex`, `mat`).
+- **Mobil "hero" (dekat kamera) jangan di-decimate**: Decimate merobek panel bodi mobil high-poly (serpihan, celah). Pakai `tris` sangat besar + `mat` 200 (contoh Volvo S90 di Mobil Jemuran: 818 rb segitiga, 34 MB, aman di L4). Aset ber-Draco gagal dibaca `bpy` → pilih kandidat lain.
+- Arah depan kendaraan: hitung pusat material `Headlight`/`Bumper Front` di `bpy` (sumbu -Y Blender = +Z glTF).
 
 ## 2. API key (rahasia)
 - Dibaca dari env `BLENDKIT_API_KEY` atau berkas `/root/.blendkit_key` (di luar repo). `.gitignore` memblokir `.blendkit_key`, `*.key`, `.env*`.
