@@ -1,0 +1,2326 @@
+{
+ "fps": 30,
+ "totalFrames": 2690,
+ "scenes": [
+  {
+   "scene": "s01_hook",
+   "from": 0,
+   "to": 217,
+   "lines": [
+    {
+     "style": "misteri",
+     "voice": "elevenlabs",
+     "text": "Di kampung ini, nasi panas dilarang langsung ditutup rapat.",
+     "wordsSec": [
+      [
+       "Di",
+       0.0,
+       0.18
+      ],
+      [
+       "kampung",
+       0.18,
+       0.46
+      ],
+      [
+       "ini,",
+       0.46,
+       0.78
+      ],
+      [
+       "nasi",
+       1.32,
+       1.62
+      ],
+      [
+       "panas",
+       1.62,
+       1.96
+      ],
+      [
+       "di",
+       1.96,
+       2.14
+      ],
+      [
+       "larang",
+       2.14,
+       2.42
+      ],
+      [
+       "langsung",
+       2.42,
+       2.94
+      ],
+      [
+       "ditutup",
+       2.94,
+       3.34
+      ],
+      [
+       "rapat.",
+       3.34,
+       3.68
+      ]
+     ],
+     "from": 0,
+     "to": 110,
+     "words": [
+      {
+       "w": "Di",
+       "from": 0,
+       "to": 5
+      },
+      {
+       "w": "kampung",
+       "from": 5,
+       "to": 14
+      },
+      {
+       "w": "ini,",
+       "from": 14,
+       "to": 23
+      },
+      {
+       "w": "nasi",
+       "from": 40,
+       "to": 49
+      },
+      {
+       "w": "panas",
+       "from": 49,
+       "to": 59
+      },
+      {
+       "w": "dilarang",
+       "from": 59,
+       "to": 74
+      },
+      {
+       "w": "langsung",
+       "from": 73,
+       "to": 88
+      },
+      {
+       "w": "ditutup",
+       "from": 88,
+       "to": 100
+      },
+      {
+       "w": "rapat.",
+       "from": 100,
+       "to": 110
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Katanya, nanti nasinya didatangi penunggu dapur.",
+     "wordsSec": [
+      [
+       "Katanya,",
+       0.0,
+       0.54
+      ],
+      [
+       "nanti",
+       1.02,
+       1.36
+      ],
+      [
+       "nasinya",
+       1.36,
+       1.72
+      ],
+      [
+       "didatangi",
+       1.72,
+       2.2
+      ],
+      [
+       "penunggu",
+       2.2,
+       2.56
+      ],
+      [
+       "dapur.",
+       2.56,
+       3.08
+      ]
+     ],
+     "from": 124,
+     "to": 217,
+     "words": [
+      {
+       "w": "Katanya,",
+       "from": 124,
+       "to": 140
+      },
+      {
+       "w": "nanti",
+       "from": 155,
+       "to": 165
+      },
+      {
+       "w": "nasinya",
+       "from": 165,
+       "to": 176
+      },
+      {
+       "w": "didatangi",
+       "from": 176,
+       "to": 190
+      },
+      {
+       "w": "penunggu",
+       "from": 190,
+       "to": 201
+      },
+      {
+       "w": "dapur.",
+       "from": 201,
+       "to": 217
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s02_peremeh",
+   "from": 226,
+   "to": 413,
+   "lines": [
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Raka, anak kos baru mudik, ketawa.",
+     "wordsSec": [
+      [
+       "Raka,",
+       0.0,
+       0.54
+      ],
+      [
+       "anak",
+       1.04,
+       1.16
+      ],
+      [
+       "kos",
+       1.16,
+       1.34
+      ],
+      [
+       "baru",
+       1.34,
+       1.54
+      ],
+      [
+       "mudik,",
+       1.54,
+       2.08
+      ],
+      [
+       "ketawa.",
+       2.36,
+       2.82
+      ]
+     ],
+     "from": 226,
+     "to": 310,
+     "words": [
+      {
+       "w": "Raka,",
+       "from": 226,
+       "to": 242
+      },
+      {
+       "w": "anak",
+       "from": 257,
+       "to": 260
+      },
+      {
+       "w": "kos",
+       "from": 260,
+       "to": 266
+      },
+      {
+       "w": "baru",
+       "from": 266,
+       "to": 272
+      },
+      {
+       "w": "mudik,",
+       "from": 272,
+       "to": 288
+      },
+      {
+       "w": "ketawa.",
+       "from": 296,
+       "to": 310
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Penunggu dapur? Paling mitos orang dulu.",
+     "wordsSec": [
+      [
+       "Penunggu",
+       0.0,
+       0.52
+      ],
+      [
+       "dapur,",
+       0.52,
+       1.16
+      ],
+      [
+       "paling",
+       1.4,
+       1.66
+      ],
+      [
+       "nitos",
+       1.66,
+       2.16
+      ],
+      [
+       "orang",
+       2.16,
+       2.36
+      ],
+      [
+       "dulu.",
+       2.36,
+       2.7
+      ]
+     ],
+     "from": 332,
+     "to": 413,
+     "words": [
+      {
+       "w": "Penunggu",
+       "from": 332,
+       "to": 348
+      },
+      {
+       "w": "dapur?",
+       "from": 348,
+       "to": 367
+      },
+      {
+       "w": "Paling",
+       "from": 374,
+       "to": 382
+      },
+      {
+       "w": "mitos",
+       "from": 382,
+       "to": 393
+      },
+      {
+       "w": "orang",
+       "from": 397,
+       "to": 403
+      },
+      {
+       "w": "dulu.",
+       "from": 403,
+       "to": 413
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s03_ritual",
+   "from": 428,
+   "to": 773,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Tiap pagi, Mbah Surti buka bakul nasi panas.",
+     "wordsSec": [
+      [
+       "Tiap",
+       0.0,
+       0.28
+      ],
+      [
+       "pagi,",
+       0.28,
+       0.72
+      ],
+      [
+       "Bah",
+       1.02,
+       1.12
+      ],
+      [
+       "Surti",
+       1.12,
+       1.48
+      ],
+      [
+       "buka",
+       1.48,
+       1.8
+      ],
+      [
+       "bakul",
+       1.8,
+       2.06
+      ],
+      [
+       "nasi",
+       2.06,
+       2.34
+      ],
+      [
+       "panas.",
+       2.34,
+       2.78
+      ]
+     ],
+     "from": 428,
+     "to": 511,
+     "words": [
+      {
+       "w": "Tiap",
+       "from": 428,
+       "to": 436
+      },
+      {
+       "w": "pagi,",
+       "from": 436,
+       "to": 449
+      },
+      {
+       "w": "Mbah",
+       "from": 449,
+       "to": 461
+      },
+      {
+       "w": "Surti",
+       "from": 461,
+       "to": 472
+      },
+      {
+       "w": "buka",
+       "from": 472,
+       "to": 482
+      },
+      {
+       "w": "bakul",
+       "from": 482,
+       "to": 490
+      },
+      {
+       "w": "nasi",
+       "from": 490,
+       "to": 498
+      },
+      {
+       "w": "panas.",
+       "from": 498,
+       "to": 511
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Uap putihnya dikipas pelan-pelan.",
+     "wordsSec": [
+      [
+       "Uwap",
+       0.5,
+       0.7
+      ],
+      [
+       "putihnya",
+       0.7,
+       1.16
+      ],
+      [
+       "di",
+       1.16,
+       1.3
+      ],
+      [
+       "kipas",
+       1.3,
+       1.74
+      ],
+      [
+       "pelan",
+       1.74,
+       2.0
+      ],
+      [
+       "-pelan.",
+       2.0,
+       2.32
+      ]
+     ],
+     "from": 511,
+     "to": 581,
+     "words": [
+      {
+       "w": "Uap",
+       "from": 511,
+       "to": 529
+      },
+      {
+       "w": "putihnya",
+       "from": 532,
+       "to": 546
+      },
+      {
+       "w": "dikipas",
+       "from": 546,
+       "to": 563
+      },
+      {
+       "w": "pelan-pelan.",
+       "from": 563,
+       "to": 581
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Satu. Dua. Tiga. Sampai uap hilang.",
+     "wordsSec": [
+      [
+       "Satu,",
+       0.0,
+       0.56
+      ],
+      [
+       "dua,",
+       0.82,
+       1.32
+      ],
+      [
+       "tiga,",
+       1.78,
+       2.24
+      ],
+      [
+       "sampai",
+       2.72,
+       3.18
+      ],
+      [
+       "uwap",
+       3.18,
+       3.56
+      ],
+      [
+       "hilang.",
+       3.56,
+       3.86
+      ]
+     ],
+     "from": 596,
+     "to": 712,
+     "words": [
+      {
+       "w": "Satu.",
+       "from": 596,
+       "to": 613
+      },
+      {
+       "w": "Dua.",
+       "from": 621,
+       "to": 636
+      },
+      {
+       "w": "Tiga.",
+       "from": 650,
+       "to": 664
+      },
+      {
+       "w": "Sampai",
+       "from": 678,
+       "to": 692
+      },
+      {
+       "w": "uap",
+       "from": 692,
+       "to": 702
+      },
+      {
+       "w": "hilang.",
+       "from": 703,
+       "to": 712
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Baru ditutup pakai tudung anyaman.",
+     "wordsSec": [
+      [
+       "Baru",
+       0.0,
+       0.38
+      ],
+      [
+       "ditutup",
+       0.38,
+       0.8
+      ],
+      [
+       "pakai",
+       0.8,
+       0.98
+      ],
+      [
+       "tudung",
+       0.98,
+       1.28
+      ],
+      [
+       "anyaman.",
+       1.28,
+       1.68
+      ]
+     ],
+     "from": 723,
+     "to": 773,
+     "words": [
+      {
+       "w": "Baru",
+       "from": 723,
+       "to": 734
+      },
+      {
+       "w": "ditutup",
+       "from": 734,
+       "to": 747
+      },
+      {
+       "w": "pakai",
+       "from": 747,
+       "to": 752
+      },
+      {
+       "w": "tudung",
+       "from": 752,
+       "to": 761
+      },
+      {
+       "w": "anyaman.",
+       "from": 761,
+       "to": 773
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s04_pelanggaran",
+   "from": 790,
+   "to": 951,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Malam hujan, Raka masak sepanci nasi.",
+     "wordsSec": [
+      [
+       "Malam",
+       0.0,
+       0.26
+      ],
+      [
+       "hujan,",
+       0.26,
+       0.68
+      ],
+      [
+       "Raka",
+       1.12,
+       1.3
+      ],
+      [
+       "masak",
+       1.3,
+       1.74
+      ],
+      [
+       "spancinasi.",
+       1.74,
+       2.34
+      ]
+     ],
+     "from": 790,
+     "to": 866,
+     "words": [
+      {
+       "w": "Malam",
+       "from": 790,
+       "to": 798
+      },
+      {
+       "w": "hujan,",
+       "from": 798,
+       "to": 811
+      },
+      {
+       "w": "Raka",
+       "from": 824,
+       "to": 829
+      },
+      {
+       "w": "masak",
+       "from": 829,
+       "to": 842
+      },
+      {
+       "w": "sepanci",
+       "from": 842,
+       "to": 854
+      },
+      {
+       "w": "nasi.",
+       "from": 854,
+       "to": 866
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Biar besok hangat, tutup logamnya ditekan rapat.",
+     "wordsSec": [
+      [
+       "Biar",
+       0.0,
+       0.6
+      ],
+      [
+       "besok",
+       0.6,
+       0.84
+      ],
+      [
+       "hangat,",
+       0.84,
+       1.28
+      ],
+      [
+       "tutup",
+       1.56,
+       1.74
+      ],
+      [
+       "logamnya",
+       1.74,
+       2.2
+      ],
+      [
+       "ditekan",
+       2.2,
+       2.6
+      ],
+      [
+       "rapat.",
+       2.6,
+       3.02
+      ]
+     ],
+     "from": 860,
+     "to": 951,
+     "words": [
+      {
+       "w": "Biar",
+       "from": 860,
+       "to": 878
+      },
+      {
+       "w": "besok",
+       "from": 878,
+       "to": 886
+      },
+      {
+       "w": "hangat,",
+       "from": 886,
+       "to": 899
+      },
+      {
+       "w": "tutup",
+       "from": 907,
+       "to": 913
+      },
+      {
+       "w": "logamnya",
+       "from": 913,
+       "to": 926
+      },
+      {
+       "w": "ditekan",
+       "from": 926,
+       "to": 938
+      },
+      {
+       "w": "rapat.",
+       "from": 938,
+       "to": 951
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s05_bahaya",
+   "from": 961,
+   "to": 1484,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Paginya, nasi putih bersih. Baunya normal.",
+     "wordsSec": [
+      [
+       "Paginya,",
+       0.0,
+       0.48
+      ],
+      [
+       "nasi",
+       0.84,
+       1.08
+      ],
+      [
+       "putih",
+       1.08,
+       1.38
+      ],
+      [
+       "bersih.",
+       1.38,
+       1.9
+      ],
+      [
+       "Baunya",
+       2.28,
+       2.52
+      ],
+      [
+       "normal.",
+       2.52,
+       2.82
+      ]
+     ],
+     "from": 961,
+     "to": 1046,
+     "words": [
+      {
+       "w": "Paginya,",
+       "from": 961,
+       "to": 976
+      },
+      {
+       "w": "nasi",
+       "from": 986,
+       "to": 994
+      },
+      {
+       "w": "putih",
+       "from": 994,
+       "to": 1003
+      },
+      {
+       "w": "bersih.",
+       "from": 1003,
+       "to": 1018
+      },
+      {
+       "w": "Baunya",
+       "from": 1030,
+       "to": 1037
+      },
+      {
+       "w": "normal.",
+       "from": 1037,
+       "to": 1046
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Raka makan dua piring penuh.",
+     "wordsSec": [
+      [
+       "Raka",
+       0.0,
+       0.26
+      ],
+      [
+       "makan",
+       0.26,
+       0.54
+      ],
+      [
+       "dua",
+       0.54,
+       1.06
+      ],
+      [
+       "piring",
+       1.06,
+       1.34
+      ],
+      [
+       "penuh.",
+       1.34,
+       1.66
+      ]
+     ],
+     "from": 1063,
+     "to": 1113,
+     "words": [
+      {
+       "w": "Raka",
+       "from": 1063,
+       "to": 1071
+      },
+      {
+       "w": "makan",
+       "from": 1071,
+       "to": 1079
+      },
+      {
+       "w": "dua",
+       "from": 1079,
+       "to": 1095
+      },
+      {
+       "w": "piring",
+       "from": 1095,
+       "to": 1103
+      },
+      {
+       "w": "penuh.",
+       "from": 1103,
+       "to": 1113
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Perutnya melilit hebat. Mual. Pusing.",
+     "wordsSec": [
+      [
+       "Perutnya",
+       0.0,
+       0.4
+      ],
+      [
+       "melilit",
+       0.4,
+       0.76
+      ],
+      [
+       "hebat.",
+       0.76,
+       1.32
+      ],
+      [
+       "Mual,",
+       1.68,
+       2.26
+      ],
+      [
+       "pusing.",
+       2.66,
+       3.06
+      ]
+     ],
+     "from": 1122,
+     "to": 1214,
+     "words": [
+      {
+       "w": "Perutnya",
+       "from": 1122,
+       "to": 1134
+      },
+      {
+       "w": "melilit",
+       "from": 1134,
+       "to": 1145
+      },
+      {
+       "w": "hebat.",
+       "from": 1145,
+       "to": 1162
+      },
+      {
+       "w": "Mual.",
+       "from": 1172,
+       "to": 1190
+      },
+      {
+       "w": "Pusing.",
+       "from": 1202,
+       "to": 1214
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Raka ambruk di teras pegang perut.",
+     "wordsSec": [
+      [
+       "Raka",
+       0.0,
+       0.34
+      ],
+      [
+       "ambruk",
+       0.34,
+       0.84
+      ],
+      [
+       "di",
+       0.84,
+       1.02
+      ],
+      [
+       "teras",
+       1.02,
+       1.3
+      ],
+      [
+       "pegang",
+       1.3,
+       1.56
+      ],
+      [
+       "perut.",
+       1.56,
+       1.9
+      ]
+     ],
+     "from": 1228,
+     "to": 1285,
+     "words": [
+      {
+       "w": "Raka",
+       "from": 1228,
+       "to": 1238
+      },
+      {
+       "w": "ambruk",
+       "from": 1238,
+       "to": 1253
+      },
+      {
+       "w": "di",
+       "from": 1253,
+       "to": 1259
+      },
+      {
+       "w": "teras",
+       "from": 1259,
+       "to": 1267
+      },
+      {
+       "w": "pegang",
+       "from": 1267,
+       "to": 1275
+      },
+      {
+       "w": "perut.",
+       "from": 1275,
+       "to": 1285
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Mbah Surti buka tutup panci itu.",
+     "wordsSec": [
+      [
+       "Bah",
+       0.34,
+       0.6
+      ],
+      [
+       "Surti",
+       0.6,
+       0.96
+      ],
+      [
+       "buka",
+       0.96,
+       1.34
+      ],
+      [
+       "tutup",
+       1.34,
+       1.58
+      ],
+      [
+       "panci",
+       1.58,
+       1.86
+      ],
+      [
+       "itu.",
+       1.86,
+       2.1
+      ]
+     ],
+     "from": 1285,
+     "to": 1348,
+     "words": [
+      {
+       "w": "Mbah",
+       "from": 1285,
+       "to": 1300
+      },
+      {
+       "w": "Surti",
+       "from": 1303,
+       "to": 1314
+      },
+      {
+       "w": "buka",
+       "from": 1314,
+       "to": 1325
+      },
+      {
+       "w": "tutup",
+       "from": 1325,
+       "to": 1333
+      },
+      {
+       "w": "panci",
+       "from": 1333,
+       "to": 1341
+      },
+      {
+       "w": "itu.",
+       "from": 1341,
+       "to": 1348
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Air embun menetes deras dari tutupnya.",
+     "wordsSec": [
+      [
+       "Air",
+       0.0,
+       0.2
+      ],
+      [
+       "embun",
+       0.2,
+       0.52
+      ],
+      [
+       "menetes",
+       0.52,
+       0.84
+      ],
+      [
+       "deras",
+       0.84,
+       1.36
+      ],
+      [
+       "dari",
+       1.36,
+       1.56
+      ],
+      [
+       "tutupnya.",
+       1.56,
+       2.0
+      ]
+     ],
+     "from": 1360,
+     "to": 1420,
+     "words": [
+      {
+       "w": "Air",
+       "from": 1360,
+       "to": 1366
+      },
+      {
+       "w": "embun",
+       "from": 1366,
+       "to": 1376
+      },
+      {
+       "w": "menetes",
+       "from": 1376,
+       "to": 1385
+      },
+      {
+       "w": "deras",
+       "from": 1385,
+       "to": 1401
+      },
+      {
+       "w": "dari",
+       "from": 1401,
+       "to": 1407
+      },
+      {
+       "w": "tutupnya.",
+       "from": 1407,
+       "to": 1420
+      }
+     ]
+    },
+    {
+     "style": "bisik",
+     "voice": "elevenlabs",
+     "text": "Nasinya sudah mati, Ka.",
+     "wordsSec": [
+      [
+       "Nasinya",
+       0.0,
+       0.32
+      ],
+      [
+       "sudah",
+       0.32,
+       0.58
+      ],
+      [
+       "matika.",
+       0.58,
+       1.24
+      ]
+     ],
+     "from": 1433,
+     "to": 1484,
+     "words": [
+      {
+       "w": "Nasinya",
+       "from": 1433,
+       "to": 1443
+      },
+      {
+       "w": "sudah",
+       "from": 1443,
+       "to": 1451
+      },
+      {
+       "w": "mati,",
+       "from": 1451,
+       "to": 1467
+      },
+      {
+       "w": "Ka.",
+       "from": 1467,
+       "to": 1484
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s06_sains",
+   "from": 1487,
+   "to": 2214,
+   "lines": [
+    {
+     "style": "serius",
+     "voice": "elevenlabs",
+     "text": "Ternyata bukan setan.",
+     "wordsSec": [
+      [
+       "Ternyata",
+       0.0,
+       0.42
+      ],
+      [
+       "bukan",
+       0.42,
+       0.64
+      ],
+      [
+       "setan.",
+       0.64,
+       1.24
+      ]
+     ],
+     "from": 1487,
+     "to": 1525,
+     "words": [
+      {
+       "w": "Ternyata",
+       "from": 1487,
+       "to": 1500
+      },
+      {
+       "w": "bukan",
+       "from": 1500,
+       "to": 1507
+      },
+      {
+       "w": "setan.",
+       "from": 1507,
+       "to": 1525
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Tutup rapat memerangkap uap panas.",
+     "wordsSec": [
+      [
+       "Tutup",
+       0.0,
+       0.38
+      ],
+      [
+       "rapat",
+       0.38,
+       0.76
+      ],
+      [
+       "memerangkap",
+       0.76,
+       1.32
+      ],
+      [
+       "uwap",
+       1.32,
+       1.56
+      ],
+      [
+       "panas.",
+       1.56,
+       2.0
+      ]
+     ],
+     "from": 1535,
+     "to": 1595,
+     "words": [
+      {
+       "w": "Tutup",
+       "from": 1535,
+       "to": 1546
+      },
+      {
+       "w": "rapat",
+       "from": 1546,
+       "to": 1558
+      },
+      {
+       "w": "memerangkap",
+       "from": 1558,
+       "to": 1574
+      },
+      {
+       "w": "uap",
+       "from": 1574,
+       "to": 1585
+      },
+      {
+       "w": "panas.",
+       "from": 1582,
+       "to": 1595
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Uap mengembun di tutup dingin, lalu membasahi nasi.",
+     "wordsSec": [
+      [
+       "Uwap",
+       0.42,
+       0.64
+      ],
+      [
+       "mengembun",
+       0.64,
+       1.1
+      ],
+      [
+       "ditutup",
+       1.1,
+       1.48
+      ],
+      [
+       "dingin,",
+       1.48,
+       1.9
+      ],
+      [
+       "lalu",
+       2.16,
+       2.4
+      ],
+      [
+       "membasahi",
+       2.4,
+       2.9
+      ],
+      [
+       "nasi.",
+       2.9,
+       3.38
+      ]
+     ],
+     "from": 1595,
+     "to": 1696,
+     "words": [
+      {
+       "w": "Uap",
+       "from": 1595,
+       "to": 1611
+      },
+      {
+       "w": "mengembun",
+       "from": 1614,
+       "to": 1628
+      },
+      {
+       "w": "di",
+       "from": 1628,
+       "to": 1636
+      },
+      {
+       "w": "tutup",
+       "from": 1636,
+       "to": 1644
+      },
+      {
+       "w": "dingin,",
+       "from": 1639,
+       "to": 1652
+      },
+      {
+       "w": "lalu",
+       "from": 1660,
+       "to": 1667
+      },
+      {
+       "w": "membasahi",
+       "from": 1667,
+       "to": 1682
+      },
+      {
+       "w": "nasi.",
+       "from": 1682,
+       "to": 1696
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Suhu terjebak di zona bahaya empat sampai enam puluh derajat.",
+     "wordsSec": [
+      [
+       "Suhu",
+       0.0,
+       0.64
+      ],
+      [
+       "terjebak",
+       0.64,
+       1.14
+      ],
+      [
+       "di",
+       1.14,
+       1.3
+      ],
+      [
+       "zona",
+       1.3,
+       1.46
+      ],
+      [
+       "bahaya",
+       1.46,
+       1.92
+      ],
+      [
+       "4",
+       1.92,
+       2.44
+      ],
+      [
+       "-60",
+       2.44,
+       3.16
+      ],
+      [
+       "derajat.",
+       3.16,
+       3.62
+      ]
+     ],
+     "from": 1696,
+     "to": 1805,
+     "words": [
+      {
+       "w": "Suhu",
+       "from": 1696,
+       "to": 1715
+      },
+      {
+       "w": "terjebak",
+       "from": 1715,
+       "to": 1730
+      },
+      {
+       "w": "di",
+       "from": 1730,
+       "to": 1735
+      },
+      {
+       "w": "zona",
+       "from": 1735,
+       "to": 1740
+      },
+      {
+       "w": "bahaya",
+       "from": 1740,
+       "to": 1754
+      },
+      {
+       "w": "empat",
+       "from": 1754,
+       "to": 1769
+      },
+      {
+       "w": "sampai",
+       "from": 1769,
+       "to": 1778
+      },
+      {
+       "w": "enam",
+       "from": 1778,
+       "to": 1787
+      },
+      {
+       "w": "puluh",
+       "from": 1787,
+       "to": 1796
+      },
+      {
+       "w": "derajat.",
+       "from": 1791,
+       "to": 1805
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Di situ spora Bacillus cereus terbangun.",
+     "wordsSec": [
+      [
+       "Disitu",
+       0.3,
+       0.88
+      ],
+      [
+       "spora",
+       0.88,
+       1.3
+      ],
+      [
+       "basilus",
+       1.3,
+       1.78
+      ],
+      [
+       "cereus",
+       1.78,
+       2.2
+      ],
+      [
+       "terbangun.",
+       2.2,
+       2.86
+      ]
+     ],
+     "from": 1805,
+     "to": 1891,
+     "words": [
+      {
+       "w": "Di",
+       "from": 1805,
+       "to": 1818
+      },
+      {
+       "w": "situ",
+       "from": 1818,
+       "to": 1831
+      },
+      {
+       "w": "spora",
+       "from": 1831,
+       "to": 1844
+      },
+      {
+       "w": "Bacillus",
+       "from": 1844,
+       "to": 1857
+      },
+      {
+       "w": "cereus",
+       "from": 1858,
+       "to": 1871
+      },
+      {
+       "w": "terbangun.",
+       "from": 1871,
+       "to": 1891
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Spora di beras mentah ini tahan mendidih.",
+     "wordsSec": [
+      [
+       "Spora",
+       0.0,
+       0.42
+      ],
+      [
+       "di",
+       0.42,
+       0.58
+      ],
+      [
+       "beras",
+       0.58,
+       0.78
+      ],
+      [
+       "mentah",
+       0.78,
+       1.06
+      ],
+      [
+       "ini",
+       1.06,
+       1.3
+      ],
+      [
+       "tahan",
+       1.3,
+       1.76
+      ],
+      [
+       "mendidih.",
+       1.76,
+       2.26
+      ]
+     ],
+     "from": 1898,
+     "to": 1966,
+     "words": [
+      {
+       "w": "Spora",
+       "from": 1898,
+       "to": 1911
+      },
+      {
+       "w": "di",
+       "from": 1911,
+       "to": 1916
+      },
+      {
+       "w": "beras",
+       "from": 1916,
+       "to": 1922
+      },
+      {
+       "w": "mentah",
+       "from": 1922,
+       "to": 1930
+      },
+      {
+       "w": "ini",
+       "from": 1930,
+       "to": 1937
+      },
+      {
+       "w": "tahan",
+       "from": 1937,
+       "to": 1951
+      },
+      {
+       "w": "mendidih.",
+       "from": 1951,
+       "to": 1966
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Di nasi basah hangat, mereka berlipat ganda tiap dua puluh menit.",
+     "wordsSec": [
+      [
+       "Di",
+       0.0,
+       0.1
+      ],
+      [
+       "nasi",
+       0.1,
+       0.34
+      ],
+      [
+       "basah",
+       0.34,
+       0.6
+      ],
+      [
+       "hangat,",
+       0.6,
+       1.02
+      ],
+      [
+       "mereka",
+       1.16,
+       1.34
+      ],
+      [
+       "berlipat",
+       1.34,
+       1.84
+      ],
+      [
+       "ganda",
+       1.84,
+       2.3
+      ],
+      [
+       "tiap",
+       2.3,
+       2.52
+      ],
+      [
+       "20",
+       2.52,
+       2.82
+      ],
+      [
+       "menit.",
+       2.82,
+       3.16
+      ]
+     ],
+     "from": 1975,
+     "to": 2069,
+     "words": [
+      {
+       "w": "Di",
+       "from": 1975,
+       "to": 1978
+      },
+      {
+       "w": "nasi",
+       "from": 1978,
+       "to": 1985
+      },
+      {
+       "w": "basah",
+       "from": 1985,
+       "to": 1993
+      },
+      {
+       "w": "hangat,",
+       "from": 1993,
+       "to": 2005
+      },
+      {
+       "w": "mereka",
+       "from": 2009,
+       "to": 2015
+      },
+      {
+       "w": "berlipat",
+       "from": 2015,
+       "to": 2030
+      },
+      {
+       "w": "ganda",
+       "from": 2030,
+       "to": 2044
+      },
+      {
+       "w": "tiap",
+       "from": 2044,
+       "to": 2050
+      },
+      {
+       "w": "dua",
+       "from": 2050,
+       "to": 2055
+      },
+      {
+       "w": "puluh",
+       "from": 2055,
+       "to": 2059
+      },
+      {
+       "w": "menit.",
+       "from": 2059,
+       "to": 2069
+      }
+     ]
+    },
+    {
+     "style": "serius",
+     "voice": "elevenlabs",
+     "text": "Racunnya tetap ada meski dipanaskan ulang.",
+     "wordsSec": [
+      [
+       "Racunnya",
+       0.0,
+       0.46
+      ],
+      [
+       "tetap",
+       0.46,
+       0.76
+      ],
+      [
+       "ada",
+       0.76,
+       1.1
+      ],
+      [
+       "meski",
+       1.1,
+       1.44
+      ],
+      [
+       "dipanaskan",
+       1.44,
+       1.92
+      ],
+      [
+       "ulang.",
+       1.92,
+       2.26
+      ]
+     ],
+     "from": 2074,
+     "to": 2142,
+     "words": [
+      {
+       "w": "Racunnya",
+       "from": 2074,
+       "to": 2088
+      },
+      {
+       "w": "tetap",
+       "from": 2088,
+       "to": 2097
+      },
+      {
+       "w": "ada",
+       "from": 2097,
+       "to": 2107
+      },
+      {
+       "w": "meski",
+       "from": 2107,
+       "to": 2117
+      },
+      {
+       "w": "dipanaskan",
+       "from": 2117,
+       "to": 2132
+      },
+      {
+       "w": "ulang.",
+       "from": 2132,
+       "to": 2142
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Medis menyebutnya Fried Rice Syndrome.",
+     "wordsSec": [
+      [
+       "Medis",
+       0.0,
+       0.4
+      ],
+      [
+       "menyebutnya",
+       0.4,
+       0.98
+      ],
+      [
+       "fried",
+       0.98,
+       1.38
+      ],
+      [
+       "rice",
+       1.38,
+       1.68
+      ],
+      [
+       "syndrome.",
+       1.68,
+       2.14
+      ]
+     ],
+     "from": 2150,
+     "to": 2214,
+     "words": [
+      {
+       "w": "Medis",
+       "from": 2150,
+       "to": 2162
+      },
+      {
+       "w": "menyebutnya",
+       "from": 2162,
+       "to": 2179
+      },
+      {
+       "w": "Fried",
+       "from": 2179,
+       "to": 2191
+      },
+      {
+       "w": "Rice",
+       "from": 2191,
+       "to": 2200
+      },
+      {
+       "w": "Syndrome.",
+       "from": 2200,
+       "to": 2214
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s07_twist",
+   "from": 2227,
+   "to": 2681,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Sekarang, tiap pagi Raka yang mengipas nasi.",
+     "wordsSec": [
+      [
+       "Sekarang,",
+       0.0,
+       0.62
+      ],
+      [
+       "tiap",
+       0.78,
+       1.02
+      ],
+      [
+       "pagi",
+       1.02,
+       1.34
+      ],
+      [
+       "Raka",
+       1.34,
+       1.7
+      ],
+      [
+       "yang",
+       1.7,
+       1.88
+      ],
+      [
+       "mengipas",
+       1.88,
+       2.2
+      ],
+      [
+       "nasi.",
+       2.2,
+       2.66
+      ]
+     ],
+     "from": 2227,
+     "to": 2307,
+     "words": [
+      {
+       "w": "Sekarang,",
+       "from": 2227,
+       "to": 2246
+      },
+      {
+       "w": "tiap",
+       "from": 2251,
+       "to": 2258
+      },
+      {
+       "w": "pagi",
+       "from": 2258,
+       "to": 2267
+      },
+      {
+       "w": "Raka",
+       "from": 2267,
+       "to": 2278
+      },
+      {
+       "w": "yang",
+       "from": 2278,
+       "to": 2284
+      },
+      {
+       "w": "mengipas",
+       "from": 2284,
+       "to": 2293
+      },
+      {
+       "w": "nasi.",
+       "from": 2293,
+       "to": 2307
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Satu. Dua. Tiga.",
+     "wordsSec": [
+      [
+       "Satu,",
+       0.0,
+       0.64
+      ],
+      [
+       "dua,",
+       0.76,
+       1.34
+      ],
+      [
+       "tiga.",
+       1.74,
+       2.32
+      ]
+     ],
+     "from": 2317,
+     "to": 2387,
+     "words": [
+      {
+       "w": "Satu.",
+       "from": 2317,
+       "to": 2336
+      },
+      {
+       "w": "Dua.",
+       "from": 2340,
+       "to": 2357
+      },
+      {
+       "w": "Tiga.",
+       "from": 2369,
+       "to": 2387
+      }
+     ]
+    },
+    {
+     "style": "bisik",
+     "voice": "elevenlabs",
+     "text": "Penunggu dapur itu memang ada.",
+     "wordsSec": [
+      [
+       "Penunggu",
+       0.0,
+       0.36
+      ],
+      [
+       "dapur",
+       0.36,
+       0.64
+      ],
+      [
+       "itu",
+       0.64,
+       0.92
+      ],
+      [
+       "memang",
+       0.92,
+       1.12
+      ],
+      [
+       "ada.",
+       1.12,
+       1.58
+      ]
+     ],
+     "from": 2399,
+     "to": 2446,
+     "words": [
+      {
+       "w": "Penunggu",
+       "from": 2399,
+       "to": 2410
+      },
+      {
+       "w": "dapur",
+       "from": 2410,
+       "to": 2418
+      },
+      {
+       "w": "itu",
+       "from": 2418,
+       "to": 2426
+      },
+      {
+       "w": "memang",
+       "from": 2426,
+       "to": 2432
+      },
+      {
+       "w": "ada.",
+       "from": 2432,
+       "to": 2446
+      }
+     ]
+    },
+    {
+     "style": "bisik",
+     "voice": "elevenlabs",
+     "text": "Namanya spora bakteri yang menunggu nasi basah.",
+     "wordsSec": [
+      [
+       "Namanya",
+       0.0,
+       0.42
+      ],
+      [
+       "spora",
+       0.42,
+       0.8
+      ],
+      [
+       "bakteri",
+       0.8,
+       1.22
+      ],
+      [
+       "yang",
+       1.22,
+       1.52
+      ],
+      [
+       "menunggu",
+       1.52,
+       1.84
+      ],
+      [
+       "nasi",
+       1.84,
+       2.14
+      ],
+      [
+       "basah.",
+       2.14,
+       2.64
+      ]
+     ],
+     "from": 2459,
+     "to": 2538,
+     "words": [
+      {
+       "w": "Namanya",
+       "from": 2459,
+       "to": 2471
+      },
+      {
+       "w": "spora",
+       "from": 2471,
+       "to": 2483
+      },
+      {
+       "w": "bakteri",
+       "from": 2483,
+       "to": 2495
+      },
+      {
+       "w": "yang",
+       "from": 2495,
+       "to": 2504
+      },
+      {
+       "w": "menunggu",
+       "from": 2504,
+       "to": 2514
+      },
+      {
+       "w": "nasi",
+       "from": 2514,
+       "to": 2523
+      },
+      {
+       "w": "basah.",
+       "from": 2523,
+       "to": 2538
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Di rumahmu, nasi panas langsung ditutup atau dianginkan dulu? Tulis komentar.",
+     "wordsSec": [
+      [
+       "Di",
+       0.0,
+       0.5
+      ],
+      [
+       "rumahmu,",
+       0.5,
+       0.96
+      ],
+      [
+       "nasi",
+       1.22,
+       1.46
+      ],
+      [
+       "panas",
+       1.46,
+       1.84
+      ],
+      [
+       "langsung",
+       1.84,
+       2.16
+      ],
+      [
+       "ditutup",
+       2.16,
+       2.68
+      ],
+      [
+       "atau",
+       2.68,
+       2.98
+      ],
+      [
+       "dianginkan",
+       2.98,
+       3.66
+      ],
+      [
+       "dulu.",
+       3.66,
+       3.84
+      ],
+      [
+       "Tulis",
+       4.16,
+       4.38
+      ],
+      [
+       "komentar.",
+       4.38,
+       4.78
+      ]
+     ],
+     "from": 2538,
+     "to": 2681,
+     "words": [
+      {
+       "w": "Di",
+       "from": 2538,
+       "to": 2553
+      },
+      {
+       "w": "rumahmu,",
+       "from": 2553,
+       "to": 2567
+      },
+      {
+       "w": "nasi",
+       "from": 2575,
+       "to": 2582
+      },
+      {
+       "w": "panas",
+       "from": 2582,
+       "to": 2593
+      },
+      {
+       "w": "langsung",
+       "from": 2593,
+       "to": 2603
+      },
+      {
+       "w": "ditutup",
+       "from": 2603,
+       "to": 2618
+      },
+      {
+       "w": "atau",
+       "from": 2618,
+       "to": 2627
+      },
+      {
+       "w": "dianginkan",
+       "from": 2627,
+       "to": 2648
+      },
+      {
+       "w": "dulu?",
+       "from": 2648,
+       "to": 2653
+      },
+      {
+       "w": "Tulis",
+       "from": 2663,
+       "to": 2669
+      },
+      {
+       "w": "komentar.",
+       "from": 2669,
+       "to": 2681
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
