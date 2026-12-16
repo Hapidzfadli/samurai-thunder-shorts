@@ -13,6 +13,7 @@ Performa tiap video di YouTube (views, retensi) dicatat di [`PERFORMA.md`](./PER
 | dimas-genteng-preview-18dtk | 2026-12-09 | 18,0 dtk | 30 | 17 MB | [dimas-genteng-preview-18dtk.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/dimas-genteng-preview-18dtk.mp4) |
 | dokter-bakteri-60fps-v1 | 2026-12-07 | 58,4 dtk | 60 | 49 MB | [dokter-bakteri-60fps-v1.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/dokter-bakteri-60fps-v1.mp4) |
 | hacker-gagal-60fps-v1 | 2026-12-08 | 54,1 dtk | 60 | 37 MB | [hacker-gagal-60fps-v1.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/hacker-gagal-60fps-v1.mp4) |
+| indo-belanda-30fps (sejarah kebalikan: gimana kalo Indonesia menjajah Belanda; Remotion + Three.js Gaya Tank Doormat, drawRetro kepala putih, ElevenLabs eleven_v4) | 2026-12-16 | 61,3 dtk | 30 | 42 MB | [indo-belanda-30fps.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/indo-belanda-30fps.mp4) |
 | kambing-kabur-30fps | 2026-12-09 | 44,2 dtk | 30 | 42 MB | [kambing-kabur-30fps.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/kambing-kabur-30fps.mp4) |
 | kentut-balon-30fps | 2026-12-12 | 65,2 dtk | 30 | 29 MB | [kentut-balon-30fps.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/kentut-balon-30fps.mp4) |
 | kentut-balon-30fps-v2 (dunia ramai & modern) | 2026-12-12 | 65,2 dtk | 30 | 30 MB | [kentut-balon-30fps-v2.mp4](https://github.com/Hapidzfadli/pzclip-video/blob/main/kentut-balon-30fps-v2.mp4) |

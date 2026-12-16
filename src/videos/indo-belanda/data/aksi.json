@@ -1,0 +1,148 @@
+[
+  {
+    "tokoh": "laksamana",
+    "id": "point",
+    "at": [
+      0,
+      3
+    ],
+    "ulang": 1,
+    "view": "sideR"
+  },
+  {
+    "tokoh": "jan",
+    "id": "startle",
+    "at": [
+      3,
+      4
+    ],
+    "ulang": 1,
+    "view": "front"
+  },
+  {
+    "tokoh": "pieter",
+    "id": "startle",
+    "at": [
+      4,
+      2
+    ],
+    "ulang": 1,
+    "view": "front"
+  },
+  {
+    "tokoh": "laksamana",
+    "id": "point",
+    "at": [
+      5,
+      3
+    ],
+    "ulang": 1,
+    "view": "front"
+  },
+  {
+    "tokoh": "laksamana",
+    "id": "nodHappy",
+    "at": [
+      6,
+      3
+    ],
+    "ulang": 1,
+    "view": "front"
+  },
+  {
+    "tokoh": "jan",
+    "id": "cangkul",
+    "at": [
+      8,
+      2
+    ],
+    "sampai": [
+      9,
+      null,
+      -4
+    ],
+    "view": "sideR"
+  },
+  {
+    "tokoh": "pieter",
+    "id": "carrycrate",
+    "at": [
+      9,
+      3
+    ],
+    "sampai": [
+      10,
+      null,
+      -4
+    ],
+    "view": "sideL"
+  },
+  {
+    "tokoh": "laksamana",
+    "id": "wave",
+    "at": [
+      10,
+      5
+    ],
+    "ulang": 1,
+    "view": "front"
+  },
+  {
+    "tokoh": "laksamana",
+    "id": "aduk",
+    "at": [
+      11,
+      3
+    ],
+    "sampai": [
+      13,
+      null,
+      -4
+    ],
+    "view": "sideR"
+  },
+  {
+    "tokoh": "jan",
+    "id": "nodHappy",
+    "at": [
+      13,
+      4
+    ],
+    "ulang": 1,
+    "view": "front"
+  },
+  {
+    "tokoh": "pieter",
+    "id": "chew",
+    "at": [
+      15,
+      3
+    ],
+    "sampai": [
+      16,
+      null,
+      -4
+    ],
+    "view": "front"
+  },
+  {
+    "tokoh": "jan",
+    "id": "cheer",
+    "at": [
+      16,
+      1
+    ],
+    "ulang": 2,
+    "view": "front"
+  },
+  {
+    "tokoh": "laksamana",
+    "id": "cheer",
+    "at": [
+      17,
+      0
+    ],
+    "ulang": 2,
+    "view": "front"
+  }
+]

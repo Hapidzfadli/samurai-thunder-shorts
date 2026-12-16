@@ -1,0 +1,1598 @@
+{
+ "fps": 30,
+ "totalFrames": 1798,
+ "scenes": [
+  {
+   "scene": "s01_hook",
+   "from": 0,
+   "to": 265,
+   "lines": [
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Abad enam belas, kapal Jong Jawa panjangnya delapan puluh meter.",
+     "wordsSec": [
+      [
+       "Abad",
+       0.0,
+       0.34
+      ],
+      [
+       "enam",
+       0.34,
+       0.6
+      ],
+      [
+       "belas,",
+       0.6,
+       1.12
+      ],
+      [
+       "kapal",
+       1.4,
+       1.72
+      ],
+      [
+       "Jong",
+       1.72,
+       1.9
+      ],
+      [
+       "Jawa",
+       1.9,
+       2.28
+      ],
+      [
+       "panjangnya",
+       2.28,
+       2.92
+      ],
+      [
+       "80",
+       2.92,
+       3.24
+      ],
+      [
+       "meter.",
+       3.24,
+       3.88
+      ]
+     ],
+     "from": 0,
+     "to": 116,
+     "words": [
+      {
+       "w": "Abad",
+       "from": 0,
+       "to": 10
+      },
+      {
+       "w": "enam",
+       "from": 10,
+       "to": 18
+      },
+      {
+       "w": "belas,",
+       "from": 18,
+       "to": 34
+      },
+      {
+       "w": "kapal",
+       "from": 42,
+       "to": 52
+      },
+      {
+       "w": "Jong",
+       "from": 52,
+       "to": 57
+      },
+      {
+       "w": "Jawa",
+       "from": 57,
+       "to": 68
+      },
+      {
+       "w": "panjangnya",
+       "from": 68,
+       "to": 88
+      },
+      {
+       "w": "delapan",
+       "from": 88,
+       "to": 92
+      },
+      {
+       "w": "puluh",
+       "from": 92,
+       "to": 97
+      },
+      {
+       "w": "meter.",
+       "from": 97,
+       "to": 116
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Kapal Belanda cuma setengahnya.",
+     "wordsSec": [
+      [
+       "Kapal",
+       0.0,
+       0.42
+      ],
+      [
+       "Belanda",
+       0.42,
+       0.82
+      ],
+      [
+       "cuma",
+       0.82,
+       1.08
+      ],
+      [
+       "setengahnya.",
+       1.08,
+       1.74
+      ]
+     ],
+     "from": 130,
+     "to": 182,
+     "words": [
+      {
+       "w": "Kapal",
+       "from": 130,
+       "to": 142
+      },
+      {
+       "w": "Belanda",
+       "from": 142,
+       "to": 154
+      },
+      {
+       "w": "cuma",
+       "from": 154,
+       "to": 162
+      },
+      {
+       "w": "setengahnya.",
+       "from": 162,
+       "to": 182
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Gimana kalo Indonesia yang duluan menjajah Belanda?",
+     "wordsSec": [
+      [
+       "Gimana",
+       0.0,
+       0.34
+      ],
+      [
+       "kalau",
+       0.34,
+       0.6
+      ],
+      [
+       "Indonesia",
+       0.6,
+       0.98
+      ],
+      [
+       "yang",
+       0.98,
+       1.34
+      ],
+      [
+       "duluan",
+       1.34,
+       1.64
+      ],
+      [
+       "menjajah",
+       1.64,
+       1.98
+      ],
+      [
+       "Belanda?",
+       1.98,
+       2.38
+      ]
+     ],
+     "from": 194,
+     "to": 265,
+     "words": [
+      {
+       "w": "Gimana",
+       "from": 194,
+       "to": 204
+      },
+      {
+       "w": "kalo",
+       "from": 204,
+       "to": 214
+      },
+      {
+       "w": "Indonesia",
+       "from": 212,
+       "to": 223
+      },
+      {
+       "w": "yang",
+       "from": 223,
+       "to": 234
+      },
+      {
+       "w": "duluan",
+       "from": 234,
+       "to": 243
+      },
+      {
+       "w": "menjajah",
+       "from": 243,
+       "to": 253
+      },
+      {
+       "w": "Belanda?",
+       "from": 253,
+       "to": 265
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s02_pendaratan",
+   "from": 277,
+   "to": 640,
+   "lines": [
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Armada Jong raksasa langsung bersandar di Amsterdam.",
+     "wordsSec": [
+      [
+       "Armada",
+       0.0,
+       0.38
+      ],
+      [
+       "Jong",
+       0.38,
+       0.62
+      ],
+      [
+       "Raksasa",
+       0.62,
+       1.14
+      ],
+      [
+       "langsung",
+       1.14,
+       1.74
+      ],
+      [
+       "bersandar",
+       1.74,
+       2.18
+      ],
+      [
+       "di",
+       2.18,
+       2.3
+      ],
+      [
+       "Amsterdam.",
+       2.3,
+       2.6
+      ]
+     ],
+     "from": 277,
+     "to": 355,
+     "words": [
+      {
+       "w": "Armada",
+       "from": 277,
+       "to": 289
+      },
+      {
+       "w": "Jong",
+       "from": 289,
+       "to": 296
+      },
+      {
+       "w": "raksasa",
+       "from": 296,
+       "to": 311
+      },
+      {
+       "w": "langsung",
+       "from": 311,
+       "to": 329
+      },
+      {
+       "w": "bersandar",
+       "from": 329,
+       "to": 343
+      },
+      {
+       "w": "di",
+       "from": 343,
+       "to": 346
+      },
+      {
+       "w": "Amsterdam.",
+       "from": 346,
+       "to": 355
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Warga lokal melongo lihat kapal setinggi gedung.",
+     "wordsSec": [
+      [
+       "Warga",
+       0.0,
+       0.32
+      ],
+      [
+       "lokal",
+       0.32,
+       0.64
+      ],
+      [
+       "melongok",
+       0.64,
+       1.28
+      ],
+      [
+       "lihat",
+       1.28,
+       1.54
+      ],
+      [
+       "kapal",
+       1.54,
+       1.9
+      ],
+      [
+       "setinggi",
+       1.9,
+       2.28
+      ],
+      [
+       "gedung.",
+       2.28,
+       2.68
+      ]
+     ],
+     "from": 371,
+     "to": 452,
+     "words": [
+      {
+       "w": "Warga",
+       "from": 371,
+       "to": 381
+      },
+      {
+       "w": "lokal",
+       "from": 381,
+       "to": 391
+      },
+      {
+       "w": "melongo",
+       "from": 391,
+       "to": 404
+      },
+      {
+       "w": "lihat",
+       "from": 410,
+       "to": 418
+      },
+      {
+       "w": "kapal",
+       "from": 418,
+       "to": 428
+      },
+      {
+       "w": "setinggi",
+       "from": 428,
+       "to": 440
+      },
+      {
+       "w": "gedung.",
+       "from": 440,
+       "to": 452
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Bukan VOC, tapi Koperasi Rempah Nusantara.",
+     "wordsSec": [
+      [
+       "Bukan",
+       0.0,
+       0.32
+      ],
+      [
+       "VOC,",
+       0.32,
+       0.86
+      ],
+      [
+       "tapi",
+       1.2,
+       1.48
+      ],
+      [
+       "Koperasi",
+       1.48,
+       2.22
+      ],
+      [
+       "Rempah",
+       2.22,
+       2.54
+      ],
+      [
+       "Nusantara.",
+       2.54,
+       3.18
+      ]
+     ],
+     "from": 463,
+     "to": 558,
+     "words": [
+      {
+       "w": "Bukan",
+       "from": 463,
+       "to": 472
+      },
+      {
+       "w": "VOC,",
+       "from": 472,
+       "to": 488
+      },
+      {
+       "w": "tapi",
+       "from": 499,
+       "to": 507
+      },
+      {
+       "w": "Koperasi",
+       "from": 507,
+       "to": 529
+      },
+      {
+       "w": "Rempah",
+       "from": 529,
+       "to": 539
+      },
+      {
+       "w": "Nusantara.",
+       "from": 539,
+       "to": 558
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Satu karung pala ditukar satu pelabuhan.",
+     "wordsSec": [
+      [
+       "Satu",
+       0.0,
+       0.32
+      ],
+      [
+       "karung",
+       0.32,
+       0.56
+      ],
+      [
+       "pala",
+       0.56,
+       1.04
+      ],
+      [
+       "ditukar",
+       1.04,
+       1.5
+      ],
+      [
+       "satu",
+       1.5,
+       1.72
+      ],
+      [
+       "pelabuhan.",
+       1.72,
+       2.28
+      ]
+     ],
+     "from": 571,
+     "to": 640,
+     "words": [
+      {
+       "w": "Satu",
+       "from": 571,
+       "to": 581
+      },
+      {
+       "w": "karung",
+       "from": 581,
+       "to": 588
+      },
+      {
+       "w": "pala",
+       "from": 588,
+       "to": 602
+      },
+      {
+       "w": "ditukar",
+       "from": 602,
+       "to": 616
+      },
+      {
+       "w": "satu",
+       "from": 616,
+       "to": 623
+      },
+      {
+       "w": "pelabuhan.",
+       "from": 623,
+       "to": 640
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s03_tanam_paksa",
+   "from": 673,
+   "to": 934,
+   "lines": [
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Masalahnya, tanah Belanda gak tumbuh cengkih.",
+     "wordsSec": [
+      [
+       "Masalahnya,",
+       0.0,
+       0.76
+      ],
+      [
+       "tanah",
+       1.14,
+       1.32
+      ],
+      [
+       "Belanda",
+       1.32,
+       1.76
+      ],
+      [
+       "nggak",
+       1.76,
+       1.94
+      ],
+      [
+       "tumbuh",
+       1.94,
+       2.22
+      ],
+      [
+       "cengkih.",
+       2.22,
+       2.74
+      ]
+     ],
+     "from": 673,
+     "to": 755,
+     "words": [
+      {
+       "w": "Masalahnya,",
+       "from": 673,
+       "to": 695
+      },
+      {
+       "w": "tanah",
+       "from": 707,
+       "to": 712
+      },
+      {
+       "w": "Belanda",
+       "from": 712,
+       "to": 725
+      },
+      {
+       "w": "gak",
+       "from": 725,
+       "to": 732
+      },
+      {
+       "w": "tumbuh",
+       "from": 731,
+       "to": 739
+      },
+      {
+       "w": "cengkih.",
+       "from": 739,
+       "to": 755
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Jadi diberlakukan Tanam Paksa Tulip dan Keju.",
+     "wordsSec": [
+      [
+       "Jadi,",
+       0.0,
+       0.42
+      ],
+      [
+       "diberlakukan",
+       0.58,
+       1.08
+      ],
+      [
+       "tanah",
+       1.08,
+       1.4
+      ],
+      [
+       "paksa",
+       1.4,
+       1.78
+      ],
+      [
+       "tulip",
+       1.78,
+       2.16
+      ],
+      [
+       "dan",
+       2.16,
+       2.34
+      ],
+      [
+       "keju.",
+       2.34,
+       2.72
+      ]
+     ],
+     "from": 766,
+     "to": 847,
+     "words": [
+      {
+       "w": "Jadi",
+       "from": 766,
+       "to": 778
+      },
+      {
+       "w": "diberlakukan",
+       "from": 783,
+       "to": 798
+      },
+      {
+       "w": "Tanam",
+       "from": 798,
+       "to": 809
+      },
+      {
+       "w": "Paksa",
+       "from": 808,
+       "to": 819
+      },
+      {
+       "w": "Tulip",
+       "from": 819,
+       "to": 830
+      },
+      {
+       "w": "dan",
+       "from": 830,
+       "to": 836
+      },
+      {
+       "w": "Keju.",
+       "from": 836,
+       "to": 847
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Tiap pagi warga angkut peti keju ke Batavia.",
+     "wordsSec": [
+      [
+       "Tiap",
+       0.0,
+       0.62
+      ],
+      [
+       "pagi,",
+       0.62,
+       1.04
+      ],
+      [
+       "warga",
+       1.18,
+       1.42
+      ],
+      [
+       "angkut",
+       1.42,
+       1.72
+      ],
+      [
+       "peti",
+       1.72,
+       1.98
+      ],
+      [
+       "keju",
+       1.98,
+       2.3
+      ],
+      [
+       "ke",
+       2.3,
+       2.42
+      ],
+      [
+       "Batavia.",
+       2.42,
+       2.88
+      ]
+     ],
+     "from": 847,
+     "to": 934,
+     "words": [
+      {
+       "w": "Tiap",
+       "from": 847,
+       "to": 866
+      },
+      {
+       "w": "pagi",
+       "from": 866,
+       "to": 878
+      },
+      {
+       "w": "warga",
+       "from": 883,
+       "to": 890
+      },
+      {
+       "w": "angkut",
+       "from": 890,
+       "to": 899
+      },
+      {
+       "w": "peti",
+       "from": 899,
+       "to": 907
+      },
+      {
+       "w": "keju",
+       "from": 907,
+       "to": 916
+      },
+      {
+       "w": "ke",
+       "from": 916,
+       "to": 920
+      },
+      {
+       "w": "Batavia.",
+       "from": 920,
+       "to": 934
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s04_budaya_terbalik",
+   "from": 934,
+   "to": 1269,
+   "lines": [
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Di pinggir kincir angin berdiri Pos Ronda.",
+     "wordsSec": [
+      [
+       "Dipingir",
+       0.44,
+       0.88
+      ],
+      [
+       "kincir",
+       0.88,
+       1.2
+      ],
+      [
+       "angin",
+       1.2,
+       1.56
+      ],
+      [
+       "berdiri",
+       1.56,
+       1.96
+      ],
+      [
+       "pos",
+       1.96,
+       2.22
+      ],
+      [
+       "ronda.",
+       2.22,
+       2.66
+      ]
+     ],
+     "from": 934,
+     "to": 1013,
+     "words": [
+      {
+       "w": "Di",
+       "from": 934,
+       "to": 946
+      },
+      {
+       "w": "pinggir",
+       "from": 946,
+       "to": 958
+      },
+      {
+       "w": "kincir",
+       "from": 960,
+       "to": 970
+      },
+      {
+       "w": "angin",
+       "from": 970,
+       "to": 980
+      },
+      {
+       "w": "berdiri",
+       "from": 980,
+       "to": 992
+      },
+      {
+       "w": "Pos",
+       "from": 992,
+       "to": 1000
+      },
+      {
+       "w": "Ronda.",
+       "from": 1000,
+       "to": 1013
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Sebelahnya ada spanduk Pecel Lele Van Amsterdam.",
+     "wordsSec": [
+      [
+       "Sebelahnya",
+       0.0,
+       0.52
+      ],
+      [
+       "ada",
+       0.52,
+       0.76
+      ],
+      [
+       "spanduk",
+       0.76,
+       1.16
+      ],
+      [
+       "pecelelevan",
+       1.16,
+       2.02
+      ],
+      [
+       "Amsterdam.",
+       2.02,
+       2.38
+      ]
+     ],
+     "from": 1027,
+     "to": 1098,
+     "words": [
+      {
+       "w": "Sebelahnya",
+       "from": 1027,
+       "to": 1042
+      },
+      {
+       "w": "ada",
+       "from": 1042,
+       "to": 1049
+      },
+      {
+       "w": "spanduk",
+       "from": 1049,
+       "to": 1061
+      },
+      {
+       "w": "Pecel",
+       "from": 1061,
+       "to": 1071
+      },
+      {
+       "w": "Lele",
+       "from": 1071,
+       "to": 1080
+      },
+      {
+       "w": "Van",
+       "from": 1080,
+       "to": 1089
+      },
+      {
+       "w": "Amsterdam.",
+       "from": 1087,
+       "to": 1098
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Ribuan kata Indonesia masuk kamus Belanda.",
+     "wordsSec": [
+      [
+       "Ribuan",
+       0.0,
+       0.48
+      ],
+      [
+       "kata",
+       0.48,
+       0.76
+      ],
+      [
+       "Indonesia",
+       0.76,
+       1.22
+      ],
+      [
+       "masuk",
+       1.22,
+       1.76
+      ],
+      [
+       "kamus",
+       1.76,
+       2.12
+      ],
+      [
+       "Belanda.",
+       2.12,
+       2.5
+      ]
+     ],
+     "from": 1115,
+     "to": 1190,
+     "words": [
+      {
+       "w": "Ribuan",
+       "from": 1115,
+       "to": 1130
+      },
+      {
+       "w": "kata",
+       "from": 1130,
+       "to": 1138
+      },
+      {
+       "w": "Indonesia",
+       "from": 1138,
+       "to": 1152
+      },
+      {
+       "w": "masuk",
+       "from": 1152,
+       "to": 1168
+      },
+      {
+       "w": "kamus",
+       "from": 1168,
+       "to": 1179
+      },
+      {
+       "w": "Belanda.",
+       "from": 1179,
+       "to": 1190
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Mereka bilang mau ke warung beli soto.",
+     "wordsSec": [
+      [
+       "mereka",
+       0.0,
+       0.22
+      ],
+      [
+       "bilang",
+       0.22,
+       0.54
+      ],
+      [
+       "mau",
+       0.54,
+       0.72
+      ],
+      [
+       "kewarung",
+       0.72,
+       1.2
+      ],
+      [
+       "beli",
+       1.2,
+       1.46
+      ],
+      [
+       "soto.",
+       1.46,
+       1.78
+      ]
+     ],
+     "from": 1216,
+     "to": 1269,
+     "words": [
+      {
+       "w": "Mereka",
+       "from": 1216,
+       "to": 1222
+      },
+      {
+       "w": "bilang",
+       "from": 1222,
+       "to": 1232
+      },
+      {
+       "w": "mau",
+       "from": 1232,
+       "to": 1237
+      },
+      {
+       "w": "ke",
+       "from": 1237,
+       "to": 1245
+      },
+      {
+       "w": "warung",
+       "from": 1245,
+       "to": 1252
+      },
+      {
+       "w": "beli",
+       "from": 1252,
+       "to": 1259
+      },
+      {
+       "w": "soto.",
+       "from": 1259,
+       "to": 1269
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s05_pembalikan",
+   "from": 1279,
+   "to": 1572,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Tapi tiga ratus tahun kemudian muncul masalah.",
+     "wordsSec": [
+      [
+       "Tapi",
+       0.0,
+       0.38
+      ],
+      [
+       "300",
+       0.38,
+       0.84
+      ],
+      [
+       "tahun",
+       0.84,
+       1.18
+      ],
+      [
+       "kemudian",
+       1.18,
+       1.72
+      ],
+      [
+       "muncul",
+       1.72,
+       2.02
+      ],
+      [
+       "masalah.",
+       2.02,
+       2.62
+      ]
+     ],
+     "from": 1279,
+     "to": 1358,
+     "words": [
+      {
+       "w": "Tapi",
+       "from": 1279,
+       "to": 1291
+      },
+      {
+       "w": "tiga",
+       "from": 1291,
+       "to": 1298
+      },
+      {
+       "w": "ratus",
+       "from": 1298,
+       "to": 1304
+      },
+      {
+       "w": "tahun",
+       "from": 1304,
+       "to": 1315
+      },
+      {
+       "w": "kemudian",
+       "from": 1315,
+       "to": 1331
+      },
+      {
+       "w": "muncul",
+       "from": 1331,
+       "to": 1340
+      },
+      {
+       "w": "masalah.",
+       "from": 1340,
+       "to": 1358
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Warga Belanda malah ketagihan rendang dan sambal.",
+     "wordsSec": [
+      [
+       "Warga",
+       0.0,
+       0.32
+      ],
+      [
+       "Belanda",
+       0.32,
+       0.74
+      ],
+      [
+       "malah",
+       0.74,
+       1.06
+      ],
+      [
+       "ketagihan",
+       1.06,
+       1.54
+      ],
+      [
+       "rendang",
+       1.54,
+       1.92
+      ],
+      [
+       "dan",
+       1.92,
+       2.08
+      ],
+      [
+       "sambal.",
+       2.08,
+       2.68
+      ]
+     ],
+     "from": 1367,
+     "to": 1448,
+     "words": [
+      {
+       "w": "Warga",
+       "from": 1367,
+       "to": 1377
+      },
+      {
+       "w": "Belanda",
+       "from": 1377,
+       "to": 1390
+      },
+      {
+       "w": "malah",
+       "from": 1390,
+       "to": 1399
+      },
+      {
+       "w": "ketagihan",
+       "from": 1399,
+       "to": 1414
+      },
+      {
+       "w": "rendang",
+       "from": 1414,
+       "to": 1425
+      },
+      {
+       "w": "dan",
+       "from": 1425,
+       "to": 1430
+      },
+      {
+       "w": "sambal.",
+       "from": 1430,
+       "to": 1448
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Mereka merdeka bukan pakai senjata, tapi demo menuntut resep rendang.",
+     "wordsSec": [
+      [
+       "Mereka",
+       0.0,
+       0.32
+      ],
+      [
+       "merdeka",
+       0.32,
+       0.7
+      ],
+      [
+       "bukan",
+       0.7,
+       0.96
+      ],
+      [
+       "pakai",
+       0.96,
+       1.18
+      ],
+      [
+       "senjata,",
+       1.18,
+       1.72
+      ],
+      [
+       "tapi",
+       2.02,
+       2.24
+      ],
+      [
+       "demo",
+       2.24,
+       2.76
+      ],
+      [
+       "menuntut",
+       2.76,
+       3.18
+      ],
+      [
+       "resep",
+       3.18,
+       3.48
+      ],
+      [
+       "rendang.",
+       3.48,
+       3.88
+      ]
+     ],
+     "from": 1456,
+     "to": 1572,
+     "words": [
+      {
+       "w": "Mereka",
+       "from": 1456,
+       "to": 1465
+      },
+      {
+       "w": "merdeka",
+       "from": 1465,
+       "to": 1477
+      },
+      {
+       "w": "bukan",
+       "from": 1477,
+       "to": 1484
+      },
+      {
+       "w": "pakai",
+       "from": 1484,
+       "to": 1491
+      },
+      {
+       "w": "senjata,",
+       "from": 1491,
+       "to": 1507
+      },
+      {
+       "w": "tapi",
+       "from": 1516,
+       "to": 1523
+      },
+      {
+       "w": "demo",
+       "from": 1523,
+       "to": 1538
+      },
+      {
+       "w": "menuntut",
+       "from": 1538,
+       "to": 1551
+      },
+      {
+       "w": "resep",
+       "from": 1551,
+       "to": 1560
+      },
+      {
+       "w": "rendang.",
+       "from": 1560,
+       "to": 1572
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s06_payoff",
+   "from": 1581,
+   "to": 1787,
+   "lines": [
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Selamat, Amsterdam resmi jadi cabang Nusantara paling pedas!",
+     "wordsSec": [
+      [
+       "Selamat,",
+       0.0,
+       0.4
+      ],
+      [
+       "Amsterdam",
+       0.78,
+       1.18
+      ],
+      [
+       "resmi",
+       1.18,
+       1.68
+      ],
+      [
+       "jadi",
+       1.68,
+       1.88
+      ],
+      [
+       "cabang",
+       1.88,
+       2.18
+      ],
+      [
+       "Nusantara",
+       2.18,
+       2.68
+      ],
+      [
+       "paling",
+       2.68,
+       3.12
+      ],
+      [
+       "pedas.",
+       3.12,
+       3.6
+      ]
+     ],
+     "from": 1581,
+     "to": 1689,
+     "words": [
+      {
+       "w": "Selamat,",
+       "from": 1581,
+       "to": 1593
+      },
+      {
+       "w": "Amsterdam",
+       "from": 1604,
+       "to": 1616
+      },
+      {
+       "w": "resmi",
+       "from": 1616,
+       "to": 1631
+      },
+      {
+       "w": "jadi",
+       "from": 1631,
+       "to": 1637
+      },
+      {
+       "w": "cabang",
+       "from": 1637,
+       "to": 1646
+      },
+      {
+       "w": "Nusantara",
+       "from": 1646,
+       "to": 1661
+      },
+      {
+       "w": "paling",
+       "from": 1661,
+       "to": 1675
+      },
+      {
+       "w": "pedas!",
+       "from": 1675,
+       "to": 1689
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Nama baru kota Amsterdam enaknya apa?",
+     "wordsSec": [
+      [
+       "Nama",
+       0.0,
+       0.52
+      ],
+      [
+       "baru",
+       0.52,
+       0.74
+      ],
+      [
+       "kota",
+       0.74,
+       0.98
+      ],
+      [
+       "Amsterdam",
+       0.98,
+       1.48
+      ],
+      [
+       "enaknya",
+       1.48,
+       1.96
+      ],
+      [
+       "apa?",
+       1.96,
+       2.18
+      ]
+     ],
+     "from": 1689,
+     "to": 1754,
+     "words": [
+      {
+       "w": "Nama",
+       "from": 1689,
+       "to": 1705
+      },
+      {
+       "w": "baru",
+       "from": 1705,
+       "to": 1711
+      },
+      {
+       "w": "kota",
+       "from": 1711,
+       "to": 1718
+      },
+      {
+       "w": "Amsterdam",
+       "from": 1718,
+       "to": 1733
+      },
+      {
+       "w": "enaknya",
+       "from": 1733,
+       "to": 1748
+      },
+      {
+       "w": "apa?",
+       "from": 1748,
+       "to": 1754
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Tulis di komentar!",
+     "wordsSec": [
+      [
+       "Tulis",
+       0.0,
+       0.26
+      ],
+      [
+       "di",
+       0.26,
+       0.36
+      ],
+      [
+       "komentar.",
+       0.36,
+       0.76
+      ]
+     ],
+     "from": 1765,
+     "to": 1787,
+     "words": [
+      {
+       "w": "Tulis",
+       "from": 1765,
+       "to": 1772
+      },
+      {
+       "w": "di",
+       "from": 1772,
+       "to": 1775
+      },
+      {
+       "w": "komentar!",
+       "from": 1775,
+       "to": 1787
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
