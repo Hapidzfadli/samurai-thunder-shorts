@@ -95,93 +95,138 @@ export const gambarAturanNasi = (c: CanvasRenderingContext2D, W: number, H: numb
   c.fillText("KIPAS DULU • AWAS PENUNGGU DAPUR", W / 2, 276);
 };
 
-/* ---------------------------------------------------------------- teras dapur kampung */
+/* ---------------------------------------------------------------- teras dapur kampung (lebar 7,4 m — bebas halangan tiang!) */
 export const TerasDapur: React.FC<{ position: Vec3; malam: number }> = ({ position, malam }) => {
   return (
     <group position={position}>
-      {/* lantai teras keramik hangat */}
-      <Bev s={[5.6, 0.16, 4.2]} at={[0, 0.08, 0]} r={0.03} c="#cbb99e" rough={0.86} />
+      {/* lantai teras keramik hangat lebar */}
+      <Bev s={[7.4, 0.16, 4.4]} at={[0, 0.08, 0]} r={0.03} c="#cbb99e" rough={0.86} />
       {/* dinding belakang dapur */}
-      <Bev s={[5.4, 2.9, 0.22]} at={[0, 1.55, -1.98]} r={0.03} c="#e8dec8" rough={0.88} />
+      <Bev s={[7.2, 3.0, 0.22]} at={[0, 1.58, -2.08]} r={0.03} c="#e8dec8" rough={0.88} />
       {/* jendela dapur berbingkai kayu */}
-      <Bev s={[1.45, 1.05, 0.12]} at={[1.4, 1.75, -1.84]} r={0.02} c="#5e3e26" rough={0.82} />
-      <mesh position={[1.4, 1.75, -1.78]}>
-        <planeGeometry args={[1.22, 0.84]} />
+      <Bev s={[1.65, 1.05, 0.12]} at={[1.75, 1.85, -1.94]} r={0.02} c="#5e3e26" rough={0.82} />
+      <mesh position={[1.75, 1.85, -1.87]}>
+        <planeGeometry args={[1.42, 0.84]} />
         <meshStandardMaterial color={malam > 0.5 ? "#1c2848" : "#8ec0dc"} roughness={0.18} metalness={0.15} />
       </mesh>
       {/* rak bumbu & kaleng di dinding kiri */}
-      <Bev s={[1.6, 0.08, 0.36]} at={[-1.4, 1.65, -1.72]} r={0.02} c="#7a5436" rough={0.85} />
+      <Bev s={[1.7, 0.08, 0.36]} at={[-1.75, 1.75, -1.82]} r={0.02} c="#7a5436" rough={0.85} />
       {[
-        [-1.9, "#d95b38", 0.18],
-        [-1.55, "#e6b83a", 0.22],
-        [-1.2, "#3f7d58", 0.16],
-        [-0.85, "#4a6fa5", 0.20],
+        [-2.25, "#d95b38", 0.18],
+        [-1.9, "#e6b83a", 0.22],
+        [-1.55, "#3f7d58", 0.16],
+        [-1.2, "#4a6fa5", 0.20],
       ].map(([x, col, h], i) => (
-        <mesh key={i} position={[x as number, 1.69 + (h as number) / 2, -1.72]} castShadow>
+        <mesh key={i} position={[x as number, 1.79 + (h as number) / 2, -1.82]} castShadow>
           <cylinderGeometry args={[0.075, 0.08, h as number, 12]} />
           <meshStandardMaterial color={col as string} roughness={0.4} />
         </mesh>
       ))}
-      {/* 4 tiang kayu teras */}
+      {/* 4 tiang kayu teras di pinggir luar x = ±3.5 (100% bersih dari kamera depan!) */}
       {[
-        [-2.55, -1.8],
-        [2.55, -1.8],
-        [-2.55, 1.85],
-        [2.55, 1.85],
+        [-3.5, -1.9],
+        [3.5, -1.9],
+        [-3.5, 1.95],
+        [3.5, 1.95],
       ].map(([x, z], i) => (
-        <Bev key={i} s={[0.18, 2.9, 0.18]} at={[x, 1.55, z]} r={0.025} c="#6e4a2e" rough={0.86} />
+        <Bev key={i} s={[0.18, 3.0, 0.18]} at={[x, 1.58, z]} r={0.025} c="#6e4a2e" rough={0.86} />
       ))}
       {/* atap genteng miring */}
-      <group position={[0, 3.15, 0.05]} rotation={[0.18, 0, 0]}>
-        <Bev s={[6.2, 0.14, 4.9]} at={[0, 0, 0]} r={0.03} c="#a84c30" rough={0.86} />
+      <group position={[0, 3.25, 0.05]} rotation={[0.16, 0, 0]}>
+        <Bev s={[7.8, 0.14, 5.1]} at={[0, 0, 0]} r={0.03} c="#a84c30" rough={0.86} />
       </group>
       {/* lampu gantung hangat */}
-      <mesh position={[0, 2.75, 0.15]}>
-        <cylinderGeometry args={[0.015, 0.015, 0.55, 8]} />
+      <mesh position={[0, 2.88, 0.15]}>
+        <cylinderGeometry args={[0.015, 0.015, 0.48, 8]} />
         <meshStandardMaterial color="#2a2420" roughness={0.6} />
       </mesh>
-      <mesh position={[0, 2.46, 0.15]}>
+      <mesh position={[0, 2.62, 0.15]}>
         <coneGeometry args={[0.24, 0.16, 14, 1, true]} />
         <meshStandardMaterial color="#355844" roughness={0.5} side={THREE.DoubleSide} />
       </mesh>
-      <mesh position={[0, 2.38, 0.15]}>
+      <mesh position={[0, 2.54, 0.15]}>
         <sphereGeometry args={[0.075, 12, 10]} />
         <meshBasicMaterial color={malam > 0.3 ? "#ffe6a0" : "#fff8dc"} toneMapped={false} />
       </mesh>
       <pointLight
-        position={[0, 2.25, 0.15]}
+        position={[0, 2.38, 0.15]}
         color="#ffd48a"
-        intensity={1.6 + malam * 11}
-        distance={11}
+        intensity={1.8 + malam * 12}
+        distance={12}
         decay={2}
       />
 
       {/* MEJA MAKAN KAYU DI TENGAH TERAS (permukaan Y = 0.94) */}
       <group position={[0, 0.16, 0.15]}>
-        <Bev s={[2.25, 0.09, 1.18]} at={[0, 0.74, 0]} r={0.025} c="#7a5436" rough={0.84} />
+        <Bev s={[2.4, 0.09, 1.15]} at={[0, 0.74, 0]} r={0.025} c="#7a5436" rough={0.84} />
         {[
-          [-0.96, -0.45],
-          [0.96, -0.45],
-          [-0.96, 0.45],
-          [0.96, 0.45],
+          [-1.02, -0.44],
+          [1.02, -0.44],
+          [-1.02, 0.44],
+          [1.02, 0.44],
         ].map(([x, z], i) => (
           <Bev key={i} s={[0.1, 0.72, 0.1]} at={[x, 0.36, z]} r={0.02} c="#6a462b" rough={0.86} />
         ))}
         {/* teko & gelas air di sisi kanan meja */}
-        <mesh position={[0.78, 0.90, -0.25]} castShadow>
+        <mesh position={[0.92, 0.90, -0.22]} castShadow>
           <cylinderGeometry args={[0.08, 0.11, 0.24, 14]} />
           <meshStandardMaterial color="#3c7a6e" roughness={0.25} metalness={0.35} />
         </mesh>
-        <mesh position={[0.56, 0.85, -0.22]} castShadow>
+        <mesh position={[0.72, 0.85, -0.20]} castShadow>
           <cylinderGeometry args={[0.048, 0.04, 0.13, 12]} />
           <meshStandardMaterial color="#d8eef8" roughness={0.12} transparent opacity={0.75} />
         </mesh>
       </group>
+    </group>
+  );
+};
 
-      {/* bangku kayu panjang di sisi kiri & belakang */}
-      <Bev s={[1.45, 0.07, 0.42]} at={[-1.4, 0.62, 0.15]} r={0.02} c="#7a5436" rough={0.85} />
-      <Bev s={[0.08, 0.44, 0.36]} at={[-1.98, 0.38, 0.15]} r={0.015} c="#6a462b" rough={0.86} />
-      <Bev s={[0.08, 0.44, 0.36]} at={[-0.82, 0.38, 0.15]} r={0.015} c="#6a462b" rough={0.86} />
+/* ---------------------------------------------------------------- KOMPOR GAS + API BIRU (saat Raka masak malam hujan!) */
+export const KomporApi: React.FC<{ position: Vec3; f: number; nyala: boolean }> = ({ position, f, nyala }) => {
+  if (!nyala) return null;
+  const fl = 0.9 + 0.18 * Math.sin(f * 0.9);
+  return (
+    <group position={position}>
+      <Bev s={[0.56, 0.07, 0.52]} at={[0, 0.035, 0]} r={0.015} c="#363a42" rough={0.45} />
+      {Array.from({ length: 10 }, (_, i) => {
+        const a = (i / 10) * Math.PI * 2;
+        return (
+          <mesh key={i} position={[Math.cos(a) * 0.18, 0.095, Math.sin(a) * 0.18]} scale={[1, fl, 1]}>
+            <coneGeometry args={[0.024, 0.08, 6]} />
+            <meshBasicMaterial color={i % 2 ? "#42b8ff" : "#8ce2ff"} toneMapped={false} />
+          </mesh>
+        );
+      })}
+      <pointLight position={[0, 0.12, 0]} color="#48b8ff" intensity={2.4 * fl} distance={3} decay={2} />
+    </group>
+  );
+};
+
+/* ---------------------------------------------------------------- TERMOMETER 3D ZONA BAHAYA 4–60°C (babak sains!) */
+export const Termometer3D: React.FC<{ position: Vec3; f: number; aktif: boolean }> = ({ position, f, aktif }) => {
+  if (!aktif) return null;
+  const level = 0.52 + 0.08 * Math.sin(f * 0.15); // terjebak di zona bahaya 4–60°C!
+  return (
+    <group position={position}>
+      {/* papan belakang termometer */}
+      <Bev s={[0.24, 0.92, 0.05]} at={[0, 0.46, 0]} r={0.02} c="#f4efe4" rough={0.7} />
+      {/* tabung kaca */}
+      <mesh position={[0, 0.48, 0.032]}>
+        <cylinderGeometry args={[0.032, 0.032, 0.72, 12]} />
+        <meshStandardMaterial color="#dce6ee" roughness={0.18} />
+      </mesh>
+      {/* bola merkuri merah bawah */}
+      <mesh position={[0, 0.10, 0.036]}>
+        <sphereGeometry args={[0.062, 14, 12]} />
+        <meshBasicMaterial color="#e83226" toneMapped={false} />
+      </mesh>
+      {/* isi merkuri zona bahaya */}
+      <mesh position={[0, 0.12 + (0.64 * level) / 2, 0.036]}>
+        <cylinderGeometry args={[0.022, 0.022, 0.64 * level, 10]} />
+        <meshBasicMaterial color="#ff5a22" toneMapped={false} />
+      </mesh>
+      {/* penanda batas zona bahaya merah-oranye */}
+      <Bev s={[0.26, 0.28, 0.015]} at={[0, 0.46, 0.022]} r={0.005} c="#ff9438" rough={0.6} />
     </group>
   );
 };

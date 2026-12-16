@@ -27,6 +27,8 @@ import AKSI from "./data/aksi.json";
 import { RAKA, RAKA_RUMAH, MBAH, LEWAT } from "./cast";
 import {
   TerasDapur,
+  KomporApi,
+  Termometer3D,
   PanciNasi,
   UapNasi,
   EmbunTetes,
@@ -50,7 +52,8 @@ import {
   DAPUR,
   PANCI,
   PAPAN,
-  PIRING,
+  PIRING1,
+  PIRING2,
   JALAN_Z,
 } from "./kamera";
 
@@ -254,26 +257,32 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
       <Pemandangan
         f={f}
         kosong={[
-          [-6.5, 6.5, -3.5, 7.5],
+          [-8.0, 8.0, -3.5, 7.8],
           [-60, 60, JALAN_Z - 2.6, JALAN_Z + 2.6],
         ]}
         pohon={[
-          { jenis: "kelapa", at: [-11, 0, 2.5] },
-          { jenis: "pisang", at: [6.2, 0, -2.5] },
+          { jenis: "kelapa", at: [-12, 0, 2.5] },
+          { jenis: "pisang", at: [7.5, 0, -2.5] },
           { jenis: "kelapa", at: [14, 0, 3.0], rotY: 2.1 },
           { jenis: "stylized", at: [-18, 0, -10] },
           { jenis: "tropis", at: [18, 0, -10] },
           { jenis: "palem", at: [4.5, 0, -11] },
         ]}
       />
-      <KampungModern f={f} jalanZ={JALAN_Z} kosong={[[-6.5, 6.5, -3.5, 7.5]]} />
-      <SemakBergoyang f={f} position={[-5.2, 0, 3.2]} />
-      <SemakBergoyang f={f} position={[5.0, 0, 3.6]} warna="#5a9a48" />
-      <KursiPlastik position={[3.6, 0, 3.2]} rotY={-0.5} warna="#2f6db5" />
+      <KampungModern f={f} jalanZ={JALAN_Z} kosong={[[-8.0, 8.0, -3.5, 7.8]]} />
+      <SemakBergoyang f={f} position={[-6.2, 0, 3.0]} />
+      <SemakBergoyang f={f} position={[5.6, 0, 3.6]} warna="#5a9a48" />
+      <KursiPlastik position={[4.2, 0, 3.2]} rotY={-0.5} warna="#2f6db5" />
 
       {/* Teras Dapur + Papan Aturan Diegetik */}
       <TerasDapur position={DAPUR} malam={night} />
       <Papan position={PAPAN} rotY={0.28} w={2.0} h={1.25} legs={1.05} draw={gambarAturanNasi} />
+
+      {/* Kompor gas api biru menyala saat Raka masak malam hujan! */}
+      <KomporApi position={[PANCI[0], PANCI[1] - 0.04, PANCI[2]]} f={f} nyala={f >= ls(8) && f < ls(9)} />
+
+      {/* Termometer 3D 4-60°C di samping panci saat babak sains! */}
+      <Termometer3D position={[0.72, 0.94, 1.65]} f={f} aktif={f >= ls(20) && f < ls(25)} />
 
       {/* Panci Nasi + Uap + Embun + Koloni Bakteri 3D */}
       <PanciNasi
@@ -287,8 +296,13 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
       <EmbunTetes position={PANCI} f={f} aktif={embunAt(f)} />
       <BakteriBacillus position={PANCI} f={f} tingkat={bakteriAt(f)} />
 
-      {/* Piring Nasi saat Raka makan 2 piring */}
-      {f >= ls(10) && f < ls(17) && <PiringNasi position={PIRING} sisa={f < ls(12) ? 1 : 0.15} />}
+      {/* 2 Piring Nasi Penuh saat Raka makan 2 piring! */}
+      {f >= ls(10) && f < ls(17) && (
+        <>
+          <PiringNasi position={PIRING1} sisa={f < ls(12) ? 1 : 0.12} />
+          <PiringNasi position={PIRING2} sisa={f < ls(12) ? 1 : 0.08} />
+        </>
+      )}
 
       {/* Hujan malam saat pelanggaran */}
       <HujanMalam f={f} kuat={hujan} pusat={[0, 0, 3.5]} />
@@ -395,8 +409,8 @@ export const NasiTutup: React.FC<{ withAudio?: boolean }> = ({ withAudio = true 
 };
 
 export const NT_PICKS = [
-  10, 120, 260, 410, 540, 680, 810, 920, 1020, 1130, 1250, 1380, 1510, 1650,
-  1780, 1900, 2020, 2140, 2260, 2380, 2500, 2620, 2740, 2860, 2950,
+  10, 110, 240, 360, 480, 600, 720, 820, 920, 1020, 1120, 1230, 1340, 1450,
+  1560, 1670, 1780, 1890, 2000, 2110, 2220, 2330, 2450, 2560, 2670,
 ];
 export const PratinjauNasiTutup: React.FC = () => (
   <AbsoluteFill>
