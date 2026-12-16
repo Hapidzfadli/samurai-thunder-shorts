@@ -1,0 +1,292 @@
+[
+  {
+    "scene": "s01_hook",
+    "lines": [
+      [
+        "misteri",
+        "Di kampung ini, nasi panas dilarang langsung ditutup rapat.",
+        {
+          "tag": "mysterious"
+        }
+      ],
+      [
+        "tegas",
+        "Katanya, nanti nasinya didatangi penunggu dapur.",
+        {
+          "tag": "serious"
+        }
+      ]
+    ]
+  },
+  {
+    "scene": "s02_peremeh",
+    "lines": [
+      [
+        "santai",
+        "Raka, anak kos baru mudik, ketawa.",
+        {
+          "tokoh": "raka",
+          "aksi": "reaksi:shrug",
+          "kata": "ketawa",
+          "tag": "playful"
+        }
+      ],
+      [
+        "santai",
+        "Penunggu dapur? Paling mitos orang dulu.",
+        {
+          "tag": "laughs"
+        }
+      ]
+    ]
+  },
+  {
+    "scene": "s03_ritual",
+    "lines": [
+      [
+        "narasi",
+        "Tiap pagi, Mbah Surti buka bakul nasi panas.",
+        {
+          "tokoh": "mbah",
+          "aksi": "aduk",
+          "kata": "buka",
+          "tag": "serious"
+        }
+      ],
+      [
+        "narasi",
+        "Uap putihnya dikipas pelan-pelan.",
+        {
+          "tokoh": "mbah",
+          "aksi": "wave",
+          "kata": "dikipas",
+          "tag": "warm"
+        }
+      ],
+      [
+        "tegang",
+        "Satu. Dua. Tiga. Sampai uap hilang.",
+        {
+          "tag": "whispers"
+        }
+      ],
+      [
+        "narasi",
+        "Baru ditutup pakai tudung anyaman.",
+        {
+          "tokoh": "mbah",
+          "aksi": "point",
+          "kata": "ditutup",
+          "tag": "serious"
+        }
+      ]
+    ]
+  },
+  {
+    "scene": "s04_pelanggaran",
+    "lines": [
+      [
+        "narasi",
+        "Malam hujan, Raka masak sepanci nasi.",
+        {
+          "tokoh": "raka",
+          "aksi": "aduk",
+          "kata": "masak",
+          "tag": "warm"
+        }
+      ],
+      [
+        "santai",
+        "Biar besok hangat, tutup logamnya ditekan rapat.",
+        {
+          "tokoh": "raka",
+          "aksi": "push",
+          "kata": "ditekan",
+          "tag": "playful"
+        }
+      ]
+    ]
+  },
+  {
+    "scene": "s05_bahaya",
+    "lines": [
+      [
+        "narasi",
+        "Paginya, nasi putih bersih. Baunya normal.",
+        {
+          "tag": "warm"
+        }
+      ],
+      [
+        "santai",
+        "Raka makan dua piring penuh.",
+        {
+          "tokoh": "raka",
+          "aksi": "chew",
+          "kata": "makan",
+          "tag": "playful"
+        }
+      ],
+      [
+        "tegang",
+        "Perutnya melilit hebat. Mual. Pusing.",
+        {
+          "tokoh": "raka",
+          "aksi": "nausea",
+          "kata": "melilit",
+          "tag": "surprised"
+        }
+      ],
+      [
+        "tegang",
+        "Raka ambruk di teras pegang perut.",
+        {
+          "tokoh": "raka",
+          "aksi": "nausea",
+          "kata": "ambruk",
+          "tag": "nervous"
+        }
+      ],
+      [
+        "tegang",
+        "Mbah Surti buka tutup panci itu.",
+        {
+          "tokoh": "mbah",
+          "aksi": "point",
+          "kata": "buka",
+          "tag": "serious"
+        }
+      ],
+      [
+        "tegang",
+        "Air embun menetes deras dari tutupnya.",
+        {
+          "tokoh": "raka",
+          "aksi": "startle",
+          "kata": "menetes",
+          "tag": "surprised"
+        }
+      ],
+      [
+        "bisik",
+        "Nasinya sudah mati, Ka.",
+        {
+          "tag": "whispers"
+        }
+      ]
+    ]
+  },
+  {
+    "scene": "s06_sains",
+    "lines": [
+      [
+        "serius",
+        "Ternyata bukan setan.",
+        {
+          "tag": "serious"
+        }
+      ],
+      [
+        "narasi",
+        "Tutup rapat memerangkap uap panas.",
+        {
+          "tag": "curious"
+        }
+      ],
+      [
+        "narasi",
+        "Uap mengembun di tutup dingin, lalu membasahi nasi.",
+        {
+          "tag": "serious"
+        }
+      ],
+      [
+        "narasi",
+        "Suhu terjebak di zona bahaya empat sampai enam puluh derajat.",
+        {
+          "tag": "serious"
+        }
+      ],
+      [
+        "tegang",
+        "Di situ spora Bacillus cereus terbangun.",
+        {
+          "ucap": "Di situ spora basilus sereus terbangun.",
+          "tag": "mysterious"
+        }
+      ],
+      [
+        "narasi",
+        "Spora di beras mentah ini tahan mendidih.",
+        {
+          "tag": "serious"
+        }
+      ],
+      [
+        "tegang",
+        "Di nasi basah hangat, mereka berlipat ganda tiap dua puluh menit.",
+        {
+          "tag": "excited"
+        }
+      ],
+      [
+        "serius",
+        "Racunnya tetap ada meski dipanaskan ulang.",
+        {
+          "tag": "serious"
+        }
+      ],
+      [
+        "narasi",
+        "Medis menyebutnya Fried Rice Syndrome.",
+        {
+          "ucap": "Medis menyebutnya Fraid Rais Sindrom.",
+          "tag": "curious"
+        }
+      ]
+    ]
+  },
+  {
+    "scene": "s07_twist",
+    "lines": [
+      [
+        "narasi",
+        "Sekarang, tiap pagi Raka yang mengipas nasi.",
+        {
+          "tokoh": "raka",
+          "aksi": "wave",
+          "kata": "mengipas",
+          "tag": "warm"
+        }
+      ],
+      [
+        "tegang",
+        "Satu. Dua. Tiga.",
+        {
+          "tag": "whispers"
+        }
+      ],
+      [
+        "bisik",
+        "Penunggu dapur itu memang ada.",
+        {
+          "tag": "mysterious"
+        }
+      ],
+      [
+        "bisik",
+        "Namanya spora bakteri yang menunggu nasi basah.",
+        {
+          "tag": "whispers"
+        }
+      ],
+      [
+        "narasi",
+        "Di rumahmu, nasi panas langsung ditutup atau dianginkan dulu? Tulis komentar.",
+        {
+          "tag": "warm"
+        }
+      ]
+    ]
+  }
+]

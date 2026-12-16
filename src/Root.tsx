@@ -3,6 +3,7 @@ import { PawangHujan, PratinjauPawangHujan, PH_FRAMES, PH_PICKS } from "./videos
 import { LeleSumur, PratinjauLeleSumur, LS_FRAMES, LS_PICKS } from "./videos/lele-sumur";
 import { LompatBareng, PratinjauLompatBareng, LB_FRAMES, LB_PICKS } from "./videos/lompat-bareng";
 import { PohonAsam, PratinjauPohonAsam, PA_FRAMES, PA_PICKS } from "./videos/pohon-asam";
+import { NasiTutup, PratinjauNasiTutup, NT_FRAMES, NT_PICKS } from "./videos/nasi-tutup";
 import { PerangRendang, PratinjauPerangRendang, PR_FRAMES, PR_PICKS } from "./videos/perang-rendang";
 import { Biopori, PratinjauBiopori, BP_FRAMES, BP_PICKS } from "./videos/biopori";
 import { KentutBalon, PratinjauKentutBalon, KB_FRAMES, KB_PICKS } from "./videos/kentut-balon";
@@ -128,6 +129,10 @@ import { QaKampungModern, QA_KM_FRAMES } from "./kits/kampung-modern/QaKampungMo
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      {/* ================================================================ MISTERI ATURAN KAMPUNG: NASI PANAS DILARANG DITUTUP RAPAT */}
+      <Composition id="NasiTutup" component={NasiTutup} durationInFrames={NT_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
+      <Composition id="PratinjauNasiTutup" component={PratinjauNasiTutup} durationInFrames={NT_PICKS.length} fps={30} width={1080} height={1920} />
+
       {/* ================================================================ VIDEO 7: BOM DI BAWAH BANTAL (60 fps Blender + Blendkit PBR) */}
       <Composition id="BateraiBantal" component={BateraiBantal} durationInFrames={BATERAI_BANTAL_FRAMES} fps={BATERAI_BANTAL_FPS} width={1080} height={1920} defaultProps={{ withAudio: true }} />
       <Composition id="PratinjauBateraiBantal" component={PratinjauBateraiBantal} durationInFrames={BATERAI_BANTAL_PICKS.length} fps={BATERAI_BANTAL_FPS} width={1080} height={1920} />

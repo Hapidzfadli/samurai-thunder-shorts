@@ -39,6 +39,7 @@ Untuk Shorts, angka terpenting adalah **"Ditonton vs. digeser"** (*Viewed vs. sw
 | biopori | | | | | | | |
 | pawang-hujan | | | | | | | |
 | lompat-bareng v2 | | | | | | | |
+| nasi-tutup | | | | | | | |
 
 ## 2. Temuan sementara (data 13 Des 2026: hanya views 28 hari, tanpa tanggal unggah)
 Belum cukup untuk mengubah standar; dipakai sebagai hipotesis.

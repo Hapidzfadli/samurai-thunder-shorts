@@ -1,0 +1,15 @@
+[
+ {"tokoh": "mbah", "id": "aduk", "at": [4, 4], "ulang": 2, "view": "sideR"},
+ {"tokoh": "mbah", "id": "wave", "at": [5, 2], "ulang": 2, "view": "front"},
+ {"tokoh": "mbah", "id": "wave", "at": [6, 0], "ulang": 3, "view": "front"},
+ {"tokoh": "mbah", "id": "point", "at": [7, 1], "ulang": 1, "view": "sideR"},
+ {"tokoh": "raka", "id": "aduk", "at": [8, 3], "ulang": 2, "view": "sideR"},
+ {"tokoh": "raka", "id": "push", "at": [9, 5], "ulang": 2, "view": "sideR"},
+ {"tokoh": "raka", "id": "chew", "at": [11, 1], "ulang": 2, "view": "front"},
+ {"tokoh": "raka", "id": "nausea", "at": [12, 1], "ulang": 2, "view": "front"},
+ {"tokoh": "raka", "id": "nausea", "at": [13, 1], "ulang": 2, "view": "front"},
+ {"tokoh": "mbah", "id": "point", "at": [14, 2], "ulang": 1, "view": "sideR"},
+ {"tokoh": "raka", "id": "startle", "at": [15, 2], "ulang": 1, "view": "front"},
+ {"tokoh": "raka", "id": "wave", "at": [26, 5], "ulang": 2, "view": "front"},
+ {"tokoh": "raka", "id": "wave", "at": [27, 0], "ulang": 2, "view": "front"}
+]
