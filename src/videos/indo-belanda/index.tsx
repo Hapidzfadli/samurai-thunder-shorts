@@ -1,10 +1,10 @@
 /* ================================================================== */
-/* "GIMANA KALO INDONESIA MENJAJAH BELANDA?"                          */
-/* Format A — Komedi Eskalasi Sejarah Kebalikan, 61,3 dtk @30 fps.    */
-/* Visual: Gaya Tank Doormat (golden hour + GI + bevel + N8AO),       */
-/* tokoh default Hacker Gagal (drawRetro kepala putih), anti-zoom!    */
+/* "GIMANA KALO INDONESIA MENJAJAH BELANDA?" v2                       */
+/* Standar Emas PZClip: Gaya Tank Doormat (golden hour + skyMat +     */
+/* directionalLight 4.0 + CinePost grade arc + N8AO + Water shader +  */
+/* Blender GLB hero + kit KampungModern + Pemandangan), 30 fps.       */
 /* ================================================================== */
-import React from "react";
+import React, { useMemo } from "react";
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from "remotion";
 import { ThreeCanvas } from "@remotion/three";
 import * as THREE from "three";
@@ -17,7 +17,7 @@ import { RetroCard, CARD, aksiAt, aksiDariData } from "../../characters";
 import type { RetroParams, AksiRow, TimingLike } from "../../characters";
 import { faceAt, type Mood } from "../../characters/faceLife";
 import { bodyAt, type Stance } from "../../characters/bodyLife";
-import { SUN_DIR, useSkyEnv, clamp01, SubtitlePop, buildSubs, type Timing } from "../uji-acuan/kit";
+import { SUN_DIR, skyMat, useSkyEnv, clamp01, SubtitlePop, buildSubs, type Timing } from "../uji-acuan/kit";
 import { LangitBiru, Awan } from "../pawang-hujan/dunia";
 import { Pejalan } from "../../kits/kampung-modern";
 import TIMING from "./data/timing.json";
@@ -28,7 +28,6 @@ import {
   L,
   TOTAL,
   camAt,
-  jongHadirAt,
   koperasiOnAt,
   tulipOnAt,
   rondaOnAt,
@@ -66,6 +65,7 @@ const CARD_PBR = {
 const Scene3D: React.FC<{ f: number }> = ({ f }) => {
   const cam = camAt(f);
   const env = useSkyEnv();
+  const sky = useMemo(() => skyMat(4.0, SUN_DIR), []);
 
   const stand = (
     base: RetroParams,
@@ -163,40 +163,55 @@ const Scene3D: React.FC<{ f: number }> = ({ f }) => {
   const vfxKaget = f >= ls(3) + 6 && f < ls(3) + 34;
   const vfxPedas = f >= ls(15) + 4 && f < ls(15) + 34;
 
-  const sunPos: Vec3 = [SUN_DIR[0] * 32, SUN_DIR[1] * 32, SUN_DIR[2] * 32];
+  // Grading sinematik Tank Doormat berubah mengikuti busur cerita (seperti lompat-bareng!)
+  const grade =
+    f < ls(3)
+      ? { shadows: "#3a4c74", highlights: "#ffdca8", amount: 0.28 }
+      : f < ls(10)
+      ? { shadows: "#3c4c70", highlights: "#ffd49a", amount: 0.30 }
+      : f < ls(16)
+      ? { shadows: "#424868", highlights: "#ffcf8c", amount: 0.31 }
+      : { shadows: "#4a3c70", highlights: "#ffcf88", amount: 0.33 };
 
   return (
     <>
-      <color attach="background" args={["#c8dff2"]} />
-      <fogExp2 attach="fog" args={["#d6e2ec", 0.011]} />
-      <ambientLight intensity={0.44} color="#dce8f8" />
-      <hemisphereLight args={["#b8d8f8", "#c8a070", 0.68]} />
+      <Rig cam={cam} />
+      <fogExp2 attach="fog" args={["#f0c999", 0.0085]} />
+      <hemisphereLight args={["#9cc4e8", "#a8844f", 0.95]} />
       <directionalLight
-        position={sunPos}
-        intensity={2.45}
-        color="#ffdfb0"
+        position={[cam.look[0] + SUN_DIR[0] * 40, cam.look[1] + SUN_DIR[1] * 40, cam.look[2] + SUN_DIR[2] * 40]}
+        target-position={[cam.look[0], cam.look[1] * 0.5, cam.look[2]]}
+        intensity={4.0}
+        color="#ffc98c"
         castShadow
         shadow-mapSize={[2048, 2048]}
-        shadow-camera-left={-18}
-        shadow-camera-right={18}
-        shadow-camera-top={18}
-        shadow-camera-bottom={-18}
-        shadow-camera-near={2}
-        shadow-camera-far={75}
+        shadow-camera-left={-20}
+        shadow-camera-right={20}
+        shadow-camera-top={20}
+        shadow-camera-bottom={-20}
+        shadow-camera-near={1}
+        shadow-camera-far={120}
         shadow-bias={-0.0004}
+        shadow-normalBias={0.03}
       />
 
-      <LangitBiru strength={1} />
-      <Awan f={f} cx={cam.pos[0]} cz={cam.pos[2]} dark={0} />
+      {/* Langit Golden Hour standar Tank Doormat + Awan lukis */}
+      <group position={[cam.pos[0], 0, cam.pos[2]]}>
+        <mesh material={sky} scale={400}>
+          <sphereGeometry args={[1, 32, 16]} />
+        </mesh>
+        <LangitBiru strength={1} />
+      </group>
+      <Awan cx={cam.pos[0]} cz={cam.pos[2]} dark={0} f={f} />
 
       <DuniaIndoBelanda
         f={f}
-        jongHadir={jongHadirAt(f)}
         koperasiOn={koperasiOnAt(f)}
         tulipOn={tulipOnAt(f)}
         rondaOn={rondaOnAt(f)}
         warungOn={warungOnAt(f)}
         demoOn={demoOnAt(f)}
+        konfetiStart={ls(17)}
       />
 
       {/* Tokoh utama (drawRetro kepala putih khas, skala penuh 1.68 m) */}
@@ -204,26 +219,26 @@ const Scene3D: React.FC<{ f: number }> = ({ f }) => {
       {jn.ada && <RetroCard p={jnA.p} props={jnA.props} position={jn.at} height={1.66} card={CARD_PBR} />}
       {pt.ada && <RetroCard p={ptA.p} props={ptA.props} position={pt.at} height={1.64} card={CARD_PBR} />}
 
-      {/* Warga latar berjalan santai di tepi dermaga (gerakan latar hidup!) */}
-      <Pejalan f={f} j={{ who: WARGA_KANAL[0], dari: [-14, 0, -0.35], ke: [12, 0, -0.35], mulai: 0, durasi: 520, seed: 11 }} />
-      <Pejalan f={f} j={{ who: WARGA_KANAL[1], dari: [13, 0, 3.2], ke: [-13, 0, 3.2], mulai: 180, durasi: 560, seed: 22 }} />
-      <Pejalan f={f} j={{ who: WARGA_KANAL[2], dari: [14, 0, -0.55], ke: [-12, 0, -0.55], mulai: 520, durasi: 540, seed: 33 }} />
+      {/* Warga latar berjalan santai di sepanjang dermaga (gerakan latar hidup!) */}
+      <Pejalan f={f} j={{ who: WARGA_KANAL[0], dari: [-14, 0.29, -0.55], ke: [12, 0.29, -0.55], mulai: 0, durasi: 520, seed: 11 }} />
+      <Pejalan f={f} j={{ who: WARGA_KANAL[1], dari: [13, 0.29, 3.0], ke: [-13, 0.29, 3.0], mulai: 180, durasi: 560, seed: 22 }} />
+      <Pejalan f={f} j={{ who: WARGA_KANAL[2], dari: [14, 0.29, -0.7], ke: [-12, 0.29, -0.7], mulai: 520, durasi: 540, seed: 33 }} />
 
       {/* VFX komik ringan sinkron narasi */}
-      {vfxKaget && <ComicVfx kind="bam" position={[jn.at[0], 2.15, jn.at[2]]} progress={clamp01((f - ls(3) - 6) / 28)} size={0.75} label="?!" />}
-      {vfxPedas && <ComicVfx kind="bam" position={[pt.at[0], 2.15, pt.at[2]]} progress={clamp01((f - ls(15) - 4) / 30)} size={0.75} label="PEDAS!" />}
+      {vfxKaget && <ComicVfx kind="bam" position={[jn.at[0], 2.38, jn.at[2]]} progress={clamp01((f - ls(3) - 6) / 28)} size={0.75} label="?!" />}
+      {vfxPedas && <ComicVfx kind="bam" position={[pt.at[0], 2.38, pt.at[2]]} progress={clamp01((f - ls(15) - 4) / 30)} size={0.75} label="PEDAS!" />}
 
-      <Rig cam={cam} />
       <CinePost
         look={{
-          exposure: 1.08,
+          exposure: 1.1,
           env: 0.5,
           envMap: env,
           ao: 1.5,
-          aoRadius: 1.1,
-          bloom: 0.18,
-          dof: { focus: cam.look, range: 18, blur: 0.9 },
-          vignette: { offset: 0.34, darkness: 0.32 },
+          aoRadius: 1.0,
+          bloom: 0.2,
+          dof: { focus: cam.look, range: 14, blur: 1.1 },
+          vignette: { offset: 0.32, darkness: 0.34 },
+          grade,
         }}
       />
     </>
@@ -237,21 +252,8 @@ export const IndoBelanda: React.FC<{ withAudio?: boolean; frameOverride?: number
   const rawF = useCurrentFrame();
   const f = frameOverride ?? rawF;
 
-  const badge =
-    f >= ls(0) && f < ls(2)
-      ? { title: "JONG JAWA: 80 METER", sub: "2× lebih besar dari kapal Eropa abad 16", color: "#c41e1e" }
-      : f >= ls(5) && f < ls(7)
-      ? { title: "KOPERASI REMPAH NUSANTARA", sub: "1 karung pala = 1 pelabuhan", color: "#b87414" }
-      : f >= ls(8) && f < ls(10)
-      ? { title: "TANAM PAKSA TULIP & KEJU", sub: "Ekspor wajib ke Batavia", color: "#c85a18" }
-      : f >= ls(12) && f < ls(14)
-      ? { title: "KAMUS BELANDA × NUSANTARA", sub: "Warung · Soto · Ronda · Sambal", color: "#1c5a2c" }
-      : f >= ls(16) && f < ls(18)
-      ? { title: "MERDEKA DEMI RENDANG!", sub: "Cabang Nusantara paling pedas di Eropa", color: "#c41818" }
-      : null;
-
   return (
-    <AbsoluteFill style={{ backgroundColor: "#c8dff2" }}>
+    <AbsoluteFill style={{ backgroundColor: "#e6c99a" }}>
       {withAudio && <Audio src={staticFile(IB_AUDIO)} />}
       <ThreeCanvas
         width={1080}
@@ -263,30 +265,7 @@ export const IndoBelanda: React.FC<{ withAudio?: boolean; frameOverride?: number
       >
         <Scene3D f={f} />
       </ThreeCanvas>
-      {badge && (
-        <div
-          style={{
-            position: "absolute",
-            top: 220,
-            left: "50%",
-            transform: "translateX(-50%)",
-            background: "rgba(18, 22, 30, 0.86)",
-            border: `4px solid ${badge.color}`,
-            borderRadius: 22,
-            padding: "16px 32px",
-            textAlign: "center",
-            boxShadow: "0 12px 32px rgba(0,0,0,0.45)",
-            maxWidth: 880,
-          }}
-        >
-          <div style={{ fontFamily: "DejaVu Sans, sans-serif", fontWeight: 900, fontSize: 38, color: "#fff8dc", letterSpacing: 1 }}>
-            {badge.title}
-          </div>
-          <div style={{ fontFamily: "DejaVu Sans, sans-serif", fontWeight: 700, fontSize: 25, color: "#ffd866", marginTop: 4 }}>
-            {badge.sub}
-          </div>
-        </div>
-      )}
+      {/* Bersih tanpa kotak HTML overlay! 100% dunia 3D + SubtitlePop PoppinsXB + Watermark standar */}
       <SubtitlePop subs={SUBS} top={1340} />
       <Watermark />
     </AbsoluteFill>
