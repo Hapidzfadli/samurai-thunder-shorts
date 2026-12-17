@@ -1,9 +1,10 @@
 /* ================================================================== */
-/* PEMERAN "GIMANA KALO INDONESIA MENJAJAH BELANDA?"                  */
-/* Gaya Hacker Gagal (drawRetro kepala putih khas), 30 fps.           */
+/* PEMERAN "GIMANA KALO INDONESIA MENJAJAH BELANDA?" v3               */
+/* Lebih ramai, ekspresif & penuh gerakan (drawRetro kepala putih).   */
 /* ================================================================== */
 import type { RetroParams } from "../../characters/drawRetro";
-import { kerumunanWarga, type Warga } from "../../characters/warga";
+import { pakaiKostum } from "../../characters/kostum";
+import { kerumunanWarga, wargaAcak, type Warga } from "../../characters/warga";
 
 /** Laksamana Nusantara — pemimpin armada Jong & Koperasi Rempah Nusantara */
 export const LAKSAMANA: RetroParams = {
@@ -23,7 +24,7 @@ export const LAKSAMANA: RetroParams = {
   aksesori: [{ jenis: "sarungSelempang", warna: "#d4a030" }, "kunciGantung"],
 };
 
-/** Laksamana saat jaga warung Pecel Lele Van Amsterdam (pakai teksKaos kocak) */
+/** Laksamana saat jaga warung Pecel Lele Van Amsterdam */
 export const LAKSAMANA_WARUNG: RetroParams = {
   ...LAKSAMANA,
   shirt: "#c43026",
@@ -32,7 +33,7 @@ export const LAKSAMANA_WARUNG: RetroParams = {
   teksKaosWarna: "#ffe866",
 };
 
-/** Jan — warga Amsterdam yang melongo lihat kapal Jong, lalu kena Tanam Paksa Tulip */
+/** Jan — warga Amsterdam yang syok lihat armada Jong, lalu kena Tanam Paksa Tulip */
 export const JAN: RetroParams = {
   build: "sedang",
   shirt: "#e86e24",
@@ -63,9 +64,12 @@ export const PIETER: RetroParams = {
   aksesori: [{ jenis: "sandal", warna: "#3a281c" }],
 };
 
-/** Warga latar Amsterdam (berjalan di sepanjang dermaga kanal — gerakan latar hidup) */
-export const WARGA_KANAL: Warga[] = kerumunanWarga(5, 88, { lokasi: "kampung", pKostum: 0.25 }).map((w, i) => ({
+/** Kerumunan warga Amsterdam & Nusantara (12 tokoh hidup untuk pelabuhan, ladang tulip, warung & demo rendang!) */
+export const WARGA_KANAL: Warga[] = kerumunanWarga(12, 88, { lokasi: "kampung", pKostum: 0.35 }).map((w, i) => ({
   ...w,
-  hairColor: i % 2 === 0 ? "#d29a3a" : "#9c5a26",
+  hairColor: i % 3 === 0 ? "#d69e3a" : i % 3 === 1 ? "#a65e24" : "#1c1814",
   expr: "senang",
 }));
+
+/** Pengendara motor ojol / kurir soto yang melintas di jalan raya pelabuhan */
+export const KURIR_SOTO: Warga = pakaiKostum(wargaAcak(91, { jk: "l", umur: "dewasa" }), "ojol");

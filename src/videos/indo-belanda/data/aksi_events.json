@@ -1,98 +1,140 @@
 [
  {
-  "frame": 798,
+  "frame": 211,
+  "jenis": "mendarat",
+  "id": "jump",
+  "tokoh": "laksamana"
+ },
+ {
+  "frame": 783,
   "jenis": "cangkul",
   "id": "cangkul",
   "tokoh": "jan"
  },
  {
-  "frame": 828,
+  "frame": 813,
   "jenis": "cangkul",
   "id": "cangkul",
   "tokoh": "jan"
  },
  {
-  "frame": 1061,
+  "frame": 1042,
   "jenis": "sreng",
   "id": "aduk",
   "tokoh": "laksamana"
  },
  {
-  "frame": 1071,
+  "frame": 1052,
   "jenis": "sreng",
   "id": "aduk",
   "tokoh": "laksamana"
  },
  {
-  "frame": 1081,
+  "frame": 1062,
   "jenis": "sreng",
   "id": "aduk",
   "tokoh": "laksamana"
  },
  {
-  "frame": 1091,
+  "frame": 1072,
   "jenis": "sreng",
   "id": "aduk",
   "tokoh": "laksamana"
  },
  {
-  "frame": 1101,
+  "frame": 1082,
   "jenis": "sreng",
   "id": "aduk",
   "tokoh": "laksamana"
  },
  {
-  "frame": 1111,
+  "frame": 1092,
   "jenis": "sreng",
   "id": "aduk",
   "tokoh": "laksamana"
  },
  {
-  "frame": 1121,
+  "frame": 1102,
   "jenis": "sreng",
   "id": "aduk",
   "tokoh": "laksamana"
  },
  {
-  "frame": 1131,
+  "frame": 1112,
   "jenis": "sreng",
   "id": "aduk",
   "tokoh": "laksamana"
  },
  {
-  "frame": 1141,
+  "frame": 1122,
   "jenis": "sreng",
   "id": "aduk",
   "tokoh": "laksamana"
  },
  {
-  "frame": 1151,
+  "frame": 1132,
   "jenis": "sreng",
   "id": "aduk",
   "tokoh": "laksamana"
  },
  {
-  "frame": 1161,
+  "frame": 1142,
   "jenis": "sreng",
   "id": "aduk",
   "tokoh": "laksamana"
  },
  {
-  "frame": 1171,
+  "frame": 1152,
   "jenis": "sreng",
   "id": "aduk",
   "tokoh": "laksamana"
  },
  {
-  "frame": 1181,
+  "frame": 1162,
   "jenis": "sreng",
   "id": "aduk",
   "tokoh": "laksamana"
  },
  {
-  "frame": 1191,
+  "frame": 1172,
   "jenis": "sreng",
   "id": "aduk",
   "tokoh": "laksamana"
+ },
+ {
+  "frame": 1182,
+  "jenis": "sreng",
+  "id": "aduk",
+  "tokoh": "laksamana"
+ },
+ {
+  "frame": 1192,
+  "jenis": "sreng",
+  "id": "aduk",
+  "tokoh": "laksamana"
+ },
+ {
+  "frame": 1517,
+  "jenis": "mendarat",
+  "id": "jump",
+  "tokoh": "pieter"
+ },
+ {
+  "frame": 1559,
+  "jenis": "mendarat",
+  "id": "jump",
+  "tokoh": "pieter"
+ },
+ {
+  "frame": 1689,
+  "jenis": "mendarat",
+  "id": "jump",
+  "tokoh": "jan"
+ },
+ {
+  "frame": 1731,
+  "jenis": "mendarat",
+  "id": "jump",
+  "tokoh": "jan"
  }
 ]
