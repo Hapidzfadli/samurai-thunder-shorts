@@ -1,0 +1,140 @@
+[
+ {
+  "frame": 211,
+  "jenis": "mendarat",
+  "id": "jump",
+  "tokoh": "laksamana"
+ },
+ {
+  "frame": 783,
+  "jenis": "cangkul",
+  "id": "cangkul",
+  "tokoh": "jan"
+ },
+ {
+  "frame": 813,
+  "jenis": "cangkul",
+  "id": "cangkul",
+  "tokoh": "jan"
+ },
+ {
+  "frame": 1042,
+  "jenis": "sreng",
+  "id": "aduk",
+  "tokoh": "laksamana"
+ },
+ {
+  "frame": 1052,
+  "jenis": "sreng",
+  "id": "aduk",
+  "tokoh": "laksamana"
+ },
+ {
+  "frame": 1062,
+  "jenis": "sreng",
+  "id": "aduk",
+  "tokoh": "laksamana"
+ },
+ {
+  "frame": 1072,
+  "jenis": "sreng",
+  "id": "aduk",
+  "tokoh": "laksamana"
+ },
+ {
+  "frame": 1082,
+  "jenis": "sreng",
+  "id": "aduk",
+  "tokoh": "laksamana"
+ },
+ {
+  "frame": 1092,
+  "jenis": "sreng",
+  "id": "aduk",
+  "tokoh": "laksamana"
+ },
+ {
+  "frame": 1102,
+  "jenis": "sreng",
+  "id": "aduk",
+  "tokoh": "laksamana"
+ },
+ {
+  "frame": 1112,
+  "jenis": "sreng",
+  "id": "aduk",
+  "tokoh": "laksamana"
+ },
+ {
+  "frame": 1122,
+  "jenis": "sreng",
+  "id": "aduk",
+  "tokoh": "laksamana"
+ },
+ {
+  "frame": 1132,
+  "jenis": "sreng",
+  "id": "aduk",
+  "tokoh": "laksamana"
+ },
+ {
+  "frame": 1142,
+  "jenis": "sreng",
+  "id": "aduk",
+  "tokoh": "laksamana"
+ },
+ {
+  "frame": 1152,
+  "jenis": "sreng",
+  "id": "aduk",
+  "tokoh": "laksamana"
+ },
+ {
+  "frame": 1162,
+  "jenis": "sreng",
+  "id": "aduk",
+  "tokoh": "laksamana"
+ },
+ {
+  "frame": 1172,
+  "jenis": "sreng",
+  "id": "aduk",
+  "tokoh": "laksamana"
+ },
+ {
+  "frame": 1182,
+  "jenis": "sreng",
+  "id": "aduk",
+  "tokoh": "laksamana"
+ },
+ {
+  "frame": 1192,
+  "jenis": "sreng",
+  "id": "aduk",
+  "tokoh": "laksamana"
+ },
+ {
+  "frame": 1517,
+  "jenis": "mendarat",
+  "id": "jump",
+  "tokoh": "pieter"
+ },
+ {
+  "frame": 1559,
+  "jenis": "mendarat",
+  "id": "jump",
+  "tokoh": "pieter"
+ },
+ {
+  "frame": 1689,
+  "jenis": "mendarat",
+  "id": "jump",
+  "tokoh": "jan"
+ },
+ {
+  "frame": 1731,
+  "jenis": "mendarat",
+  "id": "jump",
+  "tokoh": "jan"
+ }
+]

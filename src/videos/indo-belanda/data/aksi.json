@@ -1,0 +1,20 @@
+[
+  {"tokoh": "laksamana", "id": "point", "at": [0, 3], "ulang": 1, "view": "sideR"},
+  {"tokoh": "laksamana", "id": "jump", "at": [2, 2], "ulang": 1, "view": "front"},
+  {"tokoh": "jan", "id": "startle", "at": [3, 3], "ulang": 2, "view": "front"},
+  {"tokoh": "pieter", "id": "startle", "at": [4, 1], "ulang": 2, "view": "front"},
+  {"tokoh": "laksamana", "id": "point", "at": [5, 2], "ulang": 1, "view": "front"},
+  {"tokoh": "laksamana", "id": "nodHappy", "at": [6, 2], "ulang": 2, "view": "front"},
+  {"tokoh": "jan", "id": "cangkul", "at": [8, 1], "sampai": [9, null, -2], "view": "sideR"},
+  {"tokoh": "pieter", "id": "carrycrate", "at": [9, 1], "sampai": [10, null, -2], "view": "sideL"},
+  {"tokoh": "laksamana", "id": "wave", "at": [10, 2], "ulang": 2, "view": "front"},
+  {"tokoh": "laksamana", "id": "aduk", "at": [11, 1], "sampai": [13, null, -2], "view": "sideR"},
+  {"tokoh": "jan", "id": "walkcome", "at": [12, 1], "sampai": [13, 1, 0], "view": "front"},
+  {"tokoh": "jan", "id": "chew", "at": [13, 2], "sampai": [14, null, -2], "view": "front"},
+  {"tokoh": "pieter", "id": "startle", "at": [14, 2], "ulang": 1, "view": "front"},
+  {"tokoh": "pieter", "id": "chew", "at": [15, 1], "sampai": [16, null, -2], "view": "front"},
+  {"tokoh": "jan", "id": "cheer", "at": [16, 1], "ulang": 3, "view": "front"},
+  {"tokoh": "pieter", "id": "jump", "at": [16, 5], "ulang": 2, "view": "front"},
+  {"tokoh": "laksamana", "id": "cheer", "at": [17, 0], "ulang": 3, "view": "front"},
+  {"tokoh": "jan", "id": "jump", "at": [18, 0], "ulang": 2, "view": "front"}
+]

@@ -124,10 +124,15 @@ import {
 } from "./videos/baterai-bantal";
 import { KitCatalog, KIT_CATALOG_FRAMES } from "./kits/KitCatalog";
 import { QaKampungModern, QA_KM_FRAMES } from "./kits/kampung-modern/QaKampungModern";
+import { IndoBelanda, IB_FRAMES, PratinjauIndoBelanda, IB_PICKS } from "./videos/indo-belanda";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      {/* ================================================================ SEJARAH KEBALIKAN: INDONESIA MENJAJAH BELANDA (30 fps) */}
+      <Composition id="IndoBelanda" component={IndoBelanda} durationInFrames={IB_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
+      <Composition id="PratinjauIndoBelanda" component={PratinjauIndoBelanda} durationInFrames={IB_PICKS.length} fps={30} width={1080} height={1920} />
+
       {/* ================================================================ VIDEO 7: BOM DI BAWAH BANTAL (60 fps Blender + Blendkit PBR) */}
       <Composition id="BateraiBantal" component={BateraiBantal} durationInFrames={BATERAI_BANTAL_FRAMES} fps={BATERAI_BANTAL_FPS} width={1080} height={1920} defaultProps={{ withAudio: true }} />
       <Composition id="PratinjauBateraiBantal" component={PratinjauBateraiBantal} durationInFrames={BATERAI_BANTAL_PICKS.length} fps={BATERAI_BANTAL_FPS} width={1080} height={1920} />

@@ -1,0 +1,211 @@
+[
+  {
+    "scene": "s01_hook",
+    "lines": [
+      [
+        "tegas",
+        "Abad enam belas, kapal Jong Jawa panjangnya delapan puluh meter.",
+        {
+          "tokoh": "laksamana",
+          "aksi": "point",
+          "kata": "kapal",
+          "tag": "playful"
+        }
+      ],
+      [
+        "santai",
+        "Kapal Belanda cuma setengahnya.",
+        {
+          "tag": "confident"
+        }
+      ],
+      [
+        "tegang",
+        "Gimana kalo Indonesia yang duluan menjajah Belanda?",
+        {
+          "tag": "curious"
+        }
+      ]
+    ]
+  },
+  {
+    "scene": "s02_pendaratan",
+    "lines": [
+      [
+        "tegas",
+        "Armada Jong raksasa langsung bersandar di Amsterdam.",
+        {
+          "tokoh": "jan",
+          "aksi": "startle",
+          "kata": "bersandar",
+          "tag": "excited"
+        }
+      ],
+      [
+        "santai",
+        "Warga lokal melongo lihat kapal setinggi gedung.",
+        {
+          "tokoh": "pieter",
+          "aksi": "startle",
+          "kata": "melongo",
+          "tag": "amused"
+        }
+      ],
+      [
+        "tegas",
+        "Bukan VOC, tapi Koperasi Rempah Nusantara.",
+        {
+          "tokoh": "laksamana",
+          "aksi": "point",
+          "kata": "Koperasi",
+          "tag": "confident"
+        }
+      ],
+      [
+        "santai",
+        "Satu karung pala ditukar satu pelabuhan.",
+        {
+          "tokoh": "laksamana",
+          "aksi": "nodHappy",
+          "kata": "ditukar",
+          "tag": "deadpan"
+        }
+      ]
+    ]
+  },
+  {
+    "scene": "s03_tanam_paksa",
+    "lines": [
+      [
+        "santai",
+        "Masalahnya, tanah Belanda gak tumbuh cengkih.",
+        {
+          "tag": "sighs"
+        }
+      ],
+      [
+        "tegas",
+        "Jadi diberlakukan Tanam Paksa Tulip dan Keju.",
+        {
+          "tokoh": "jan",
+          "aksi": "cangkul",
+          "kata": "Tanam",
+          "tag": "confident"
+        }
+      ],
+      [
+        "santai",
+        "Tiap pagi warga angkut peti keju ke Batavia.",
+        {
+          "tokoh": "pieter",
+          "aksi": "carrycrate",
+          "kata": "angkut",
+          "tag": "playful"
+        }
+      ]
+    ]
+  },
+  {
+    "scene": "s04_budaya_terbalik",
+    "lines": [
+      [
+        "tegas",
+        "Di pinggir kincir angin berdiri Pos Ronda.",
+        {
+          "tokoh": "laksamana",
+          "aksi": "wave",
+          "kata": "Ronda",
+          "tag": "amused"
+        }
+      ],
+      [
+        "santai",
+        "Sebelahnya ada spanduk Pecel Lele Van Amsterdam.",
+        {
+          "tokoh": "laksamana",
+          "aksi": "aduk",
+          "kata": "Pecel",
+          "tag": "playful"
+        }
+      ],
+      [
+        "tegas",
+        "Ribuan kata Indonesia masuk kamus Belanda.",
+        {
+          "tag": "confident"
+        }
+      ],
+      [
+        "santai",
+        "Mereka bilang mau ke warung beli soto.",
+        {
+          "tokoh": "jan",
+          "aksi": "nodHappy",
+          "kata": "warung",
+          "tag": "laughs"
+        }
+      ]
+    ]
+  },
+  {
+    "scene": "s05_pembalikan",
+    "lines": [
+      [
+        "tegang",
+        "Tapi tiga ratus tahun kemudian muncul masalah.",
+        {
+          "tag": "surprised"
+        }
+      ],
+      [
+        "santai",
+        "Warga Belanda malah ketagihan rendang dan sambal.",
+        {
+          "tokoh": "pieter",
+          "aksi": "chew",
+          "kata": "ketagihan",
+          "tag": "amused"
+        }
+      ],
+      [
+        "tegas",
+        "Mereka merdeka bukan pakai senjata, tapi demo menuntut resep rendang.",
+        {
+          "tokoh": "jan",
+          "aksi": "cheer",
+          "kata": "merdeka",
+          "tag": "excited"
+        }
+      ]
+    ]
+  },
+  {
+    "scene": "s06_payoff",
+    "lines": [
+      [
+        "tegas",
+        "Selamat, Amsterdam resmi jadi cabang Nusantara paling pedas!",
+        {
+          "tokoh": "laksamana",
+          "aksi": "cheer",
+          "kata": "Selamat",
+          "tag": "excited"
+        }
+      ],
+      [
+        "santai",
+        "Nama baru kota Amsterdam enaknya apa?",
+        {
+          "tag": "curious"
+        }
+      ],
+      [
+        "tegas",
+        "Tulis di komentar!",
+        {
+          "tag": "playful"
+        }
+      ]
+    ]
+  }
+]
