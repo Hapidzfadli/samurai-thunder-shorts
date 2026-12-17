@@ -1,0 +1,48 @@
+[
+  {
+    "scene": "s01_hook",
+    "lines": [
+      ["tegas", "Satu nyamuk aja bikin tidur rusak.", {"tokoh": "kamu", "aksi": "tepuk", "kata": "nyamuk", "tag": "playful"}],
+      ["tegas", "Kalo semua musnah, harusnya hidup damai.", {"tokoh": "kamu", "aksi": "throw", "kata": "musnah", "tag": "confident"}],
+      ["tegang", "Gimana kalo semua nyamuk hilang sedetik?", {"tag": "curious"}]
+    ]
+  },
+  {
+    "scene": "s02_senang",
+    "lines": [
+      ["tegas", "Malam pertama, kamu tidur paling nyenyak.", {"tokoh": "kamu", "aksi": "cheer", "kata": "nyenyak", "tag": "excited"}],
+      ["santai", "Raket nyamuk langsung masuk tempat sampah.", {"tokoh": "kamu", "aksi": "throw", "kata": "masuk", "tag": "playful"}],
+      ["tegas", "Warung obat nyamuk langsung tutup total.", {"tokoh": "pedagang", "aksi": "reaksi:shrug", "kata": "tutup", "tag": "deadpan"}],
+      ["tegas", "DBD dan malaria ikut tamat.", {"ucap": "De be de dan malaria ikut tamat.", "tag": "serious"}],
+      ["tegas", "Tujuh ratus ribu nyawa selamat per tahun.", {"tag": "excited"}]
+    ]
+  },
+  {
+    "scene": "s03_eskalasi",
+    "lines": [
+      ["santai", "Tapi dua minggu kemudian, kolam sepi.", {"tag": "curious"}],
+      ["santai", "Jentik nyamuk itu pakan ikan dan katak.", {"tokoh": "pemancing", "aksi": "reaksi:shrug", "kata": "pakan", "tag": "sighs"}],
+      ["tegas", "Burung dan kelelawar ikut kelaparan.", {"tag": "surprised"}],
+      ["santai", "Ternyata nyamuk jantan minum nektar, bukan darah.", {"tag": "curious"}],
+      ["santai", "Jadi bunga liar kehilangan tukang kawinnya.", {"tag": "deadpan"}]
+    ]
+  },
+  {
+    "scene": "s04_balik",
+    "lines": [
+      ["tegas", "Kamu mikir: ah, masih untung besar.", {"tokoh": "kamu", "aksi": "reaksi:jempol", "kata": "untung", "tag": "confident"}],
+      ["tegang", "Eh, ilmuwan dateng bawa kabar ngeselin.", {"tokoh": "ilmuwan", "aksi": "point", "kata": "kabar", "tag": "surprised"}],
+      ["tegas", "Dari tiga ribu lima ratus jenis, yang berbahaya cuma empat puluh.", {"tokoh": "ilmuwan", "aksi": "reaksi:tunjuk", "kata": "empat", "tag": "serious"}],
+      ["tegang", "Kalo kursi alam kosong, serangga penggigit lain ngisi.", {"tag": "nervous"}],
+      ["tegas", "Bisa lebih gede, gigitannya lebih perih.", {"tokoh": "kamu", "aksi": "startle", "kata": "perih", "tag": "excited"}],
+      ["santai", "Ujungnya kamu korek sampah, cari raket lagi.", {"tokoh": "kamu", "aksi": "pick", "kata": "korek", "tag": "laughs"}]
+    ]
+  },
+  {
+    "scene": "s05_payoff",
+    "lines": [
+      ["tegas", "Selamat, kamu tuker nyamuk sama monster baru.", {"tokoh": "kamu", "aksi": "run", "kata": "monster", "tag": "deadpan"}],
+      ["tegang", "Tim musnahin nyamuk, atau biarin hidup? Tulis komentar.", {"tag": "curious"}]
+    ]
+  }
+]
