@@ -6,6 +6,7 @@
 - **Kamera hampir tidak pernah diam.** Diam hanya ≤ 0,5–1 dtk tepat di momen punchline/aksi penting. Di luar itu selalu ada gerak: dorong masuk, tarik mundur, orbit, crane, atau terbang.
 - **Shot panjang, sedikit potongan**: 3–10 dtk per shot; ±1 potongan per 6–9 dtk. Di dalam satu shot, gerak kamera berganti tiap 1–2 dtk mengikuti klausa narasi.
 - **Pindah lokasi tanpa potongan (fly-through)**: kamera menukik ke tanah / menembus semak / naik ke langit dengan motion blur, lalu muncul di lokasi berikutnya. Potongan keras hanya untuk ganti waktu/tempat besar, sebaiknya disamarkan whip pan cepat.
+- **Beberapa dunia boleh bila dibutuhkan** (tempat jauh, skala beda, flashback/mimpi/imajinasi): maks 3 dunia per Short, ≥ 8–10 dtk per kunjungan, transisi dirancang (match cut, zoom tembus, whip pan, flashback dissolve), gaya visual tetap satu. Rincian `camera.md` §2b.
 - **Kecepatan zoom/dolly**: dorong masuk sampai ±30%/dtk, tarik mundur sampai ±45%/dtk saat reveal; total perubahan skala dalam satu shot sampai 2,5–2,7×.
 - **Crane & drone**: naik dari setinggi tanah ke aerial untuk memperlihatkan skala (barisan kendaraan, kampung), turun menjadi top-down untuk adegan kelompok.
 - **Miring kamera terkendali (banking)**: saat kamera terbang/orbit/belok seperti drone, kamera boleh miring **±8–15°** (puncak sesaat sampai ±20° saat transisi cepat), dengan *ease in/out*, dan **kembali ke 0°** saat diam, close-up wajah, dan dialog. Tidak boleh miring pada shot statis. (Menggantikan aturan lama `roll = 0` mutlak; `CameraRig` menerima `roll` sampai ±20°.)
@@ -93,3 +94,23 @@ Contoh kerja yang lolos standar ini: **[`src/videos/uji-acuan/`](../src/videos/u
 **Linimasa mengikuti narasi**: adegan didesain dalam "frame desain", lalu tiap awal kalimat narasi (dan kata punchline) menjadi **jangkar**; frame video dipetakan ke frame desain secara linear di antara jangkar (`toDesign`, `data/timing.json` dari `scripts/audio/build_uji_acuan.py`). SFX memakai pemetaan yang sama. Dengan ini narasi ↔ adegan cocok per kata berapa pun panjang suaranya.
 
 **Subtitle dari kata narasi**: timing dari Whisper, **ejaan dari naskah** (gabung token `-xxx`, pasangkan per indeks; Whisper sering salah eja, mis. "Priya", "pari"). Potongan 1–3 kata, kata kunci berdiri sendiri, potong setelah tanda baca. Font Poppins ExtraBold **lokal** (`public/fonts/`, dimuat `FontFace` + `delayRender`) karena browser render tidak bisa mengambil fonts.gstatic.com lewat proxy.
+
+## 12. STANDAR v2 (18 Des 2026): acuan "ricksclip" — mulus, cerah, tokoh besar & berakting
+Diukur dari 3 video acuan pengguna (otak dalam toples 2D, pohon palsu PD I 3D, setir berpaku kota 3D), `scdet` ambang 12 + `signalstats` 2 fps. **Mengoreksi** bagian 1, 3 & 4 di atas bila bertentangan; teknik lain tetap.
+
+| Ukuran | Toples | Pohon palsu | Setir paku | Mobil Jemuran (kita, v1) | **Target v2** |
+|---|---|---|---|---|---|
+| Durasi | 61 dtk | 70,7 dtk | 64,2 dtk | 89,2 dtk | ikut `standar-cerita.md` |
+| Potongan kamera | 1 | 3 | 5 | 10 | **≤ 5 per video** |
+| Saturasi rata-rata (SATAVG) | 19,2 | 18,6 | 15,6 | 8,4 | **15–19** (QA: peringatan < 13) |
+| Kecerahan rata-rata (YAVG) | 144,7 | 117,3 | 108,2 | 95,2 | **110–140** (QA: 100–150) |
+
+Enam poin wajib:
+1. **Kamera ikut-subjek** (`src/camera/ikutSubjek.ts`, `camera.md` §2c): kamera mengikuti benda/tokoh yang bergerak — batang dilempar → crane mengikutinya ke balon udara; mobil dikejar → masuk lewat jendela → naik ke udara; push-in ke toples → match ke adegan berikut. Pindah lokasi = mengikuti sesuatu (`serah()`), bukan potongan. Maksimal 5 potongan, masing-masing beralasan (ganti dunia, lompatan waktu, punchline).
+2. **Lensa lebar & dekat**: fov 60–75° untuk aksi, kamera 1–3 m dari tokoh, **tokoh ≥ 35–40% tinggi layar** hampir sepanjang video (pakai `jarakIsi(tinggi, porsi, fov)`). Shot lebar tanpa tokoh besar hanya untuk pamer skala, ≤ 2 dtk. Tidak ada lagi tele fov 36–46 dari jauh (terasa "ngezoom" & tokoh kecil).
+3. **Warna cerah & jenuh**: `<CinePost look={LOOK_V2}>` (exposure 1,15, saturasi ×1,16, bloom 0,75, bayangan kebiruan + sorotan hangat) + langit `RetroSky pal="cerah"` (biru jenuh, awan lukis besar). Golden hour hanya untuk babak yang butuh suasana (senja, klimaks), bukan bawaan. Properti berwarna jelas (merah, kuning, toska), bukan abu-krem semua.
+4. **Tokoh berakting fisik 2.5D** (`character-action.md` §8): tangan benar-benar memegang benda (kartu berlapis `RetroCard25`, `raihDunia`), smear pada ayunan cepat, jalan memantul `jalanSampingV2/jalanDepanV2`, partikel besar tepat di kata kerja (serpihan kayu, debu, percikan), ekspresi ganti per kata kunci. Wajah v2 (mata putih berkelopak, alis meruncing, telinga, hidung) — bukan wajah polos.
+5. **Satu kit per video**: semua aset satu gaya (stylized ber-bevel bertekstur lukis); aset realistis BlenderKit boleh asal di-grading/dimaterialkan senada. Tidak mencampur low-poly polos dengan foto-real di satu bingkai.
+6. **Hook**: frame 0 aksi besar sudah terjadi, subjek besar (≥ 40% layar), kamera bergerak; kalimat premis "Kalau setiap … punya …" / fakta bertabrakan (`standar-cerita.md` §7).
+
+QA: `qa_video.py` kini mencetak `gaya v2: saturasi …, kecerahan …, potongan …` dan memberi peringatan bila di luar target. Lembar uji tokoh: komposisi `UjiTokoh25`, `LembarKepalaV2`, `LembarWajahV2`.
