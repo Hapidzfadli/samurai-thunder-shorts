@@ -7,6 +7,9 @@ import { PerangRendang, PratinjauPerangRendang, PR_FRAMES, PR_PICKS } from "./vi
 import { Biopori, PratinjauBiopori, BP_FRAMES, BP_PICKS } from "./videos/biopori";
 import { KentutBalon, PratinjauKentutBalon, KB_FRAMES, KB_PICKS } from "./videos/kentut-balon";
 import { SungaiBambu, ThumbSungaiBambu, PratinjauSungaiBambu, SB_FRAMES, SB_PICKS } from "./videos/sungai-bambu";
+import { Tiruan10s, TIRUAN_FRAMES } from "./videos/tiruan-10s";
+import { UjiJerman } from "./videos/tiruan-10s/UjiJerman";
+import { UjiIkon } from "./videos/tiruan-10s/UjiIkon";
 import { UjiAcuan, PratinjauUjiAcuan, UJI_ACUAN_FRAMES, UJI_ACUAN_PICKS } from "./videos/uji-acuan";
 import "@fontsource/inter/600.css";
 import "@fontsource/inter/800.css";
@@ -213,6 +216,9 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="PratinjauSungaiBambu" component={PratinjauSungaiBambu} durationInFrames={SB_PICKS.length} fps={30} width={1920} height={1080} />
       <Composition id="ThumbSungaiBambu" component={ThumbSungaiBambu} durationInFrames={1} fps={30} width={1280} height={720} />
       <Composition id="PratinjauKentutBalon" component={PratinjauKentutBalon} durationInFrames={KB_PICKS.length} fps={30} width={1080} height={1920} />
+      <Composition id="UjiJerman" component={UjiJerman} durationInFrames={6} fps={30} width={720} height={1280} />
+      <Composition id="UjiIkon" component={UjiIkon} durationInFrames={60} fps={30} width={720} height={1280} />
+      <Composition id="Tiruan10s" component={Tiruan10s} durationInFrames={TIRUAN_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="UjiAcuan" component={UjiAcuan} durationInFrames={UJI_ACUAN_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
       <Composition id="PratinjauUjiAcuan" component={PratinjauUjiAcuan} durationInFrames={UJI_ACUAN_PICKS.length} fps={30} width={1080} height={1920} />
       <Composition id="UjiWajahHidup" component={UjiWajahHidup} durationInFrames={UJI_FRAMES} fps={60} width={1080} height={1920} />
