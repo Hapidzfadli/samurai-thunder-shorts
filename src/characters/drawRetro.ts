@@ -67,6 +67,12 @@ export type RetroParams = {
   pitch?: number; // derajat, badan condong ke depan (tampak samping)
   lean?: number; // derajat: badan miring (berat badan berpindah), poros di telapak kaki; + = ke kanan kanvas
   squash?: number; // -0.3..0.3: + = memampat (mendarat/menunduk), - = memanjang (melompat), poros di telapak
+  /** UJI DETAIL (opsional, belum standar): 0..1 lengan "rubber hose" melengkung lentur (0 = siku biasa) */
+  lentur?: number;
+  /** UJI DETAIL: -1..1 badan bergoyang/geser seperti jeli, kaki tetap di tanah, kepala paling jauh (+ = ke kanan) */
+  goyang?: number;
+  /** UJI DETAIL: rambut bergradasi + gumpalan helai + kilau putus-putus + jumput poni */
+  rambutDetail?: boolean;
   armL?: [number, number]; // [bahu, siku] derajat; 0 = menggantung, + = ke kanan kanvas
   armR?: [number, number];
   legL?: [number, number];
@@ -271,10 +277,14 @@ const bodyPath = (r: Rig) => {
   return blobPath(pts);
 };
 
-const limb = (c: CanvasRenderingContext2D, a: Pt, b: Pt, d: Pt) => {
+const limb = (c: CanvasRenderingContext2D, a: Pt, b: Pt, d: Pt, lentur = 0) => {
   c.save();
   c.strokeStyle = INK; c.lineWidth = LIMB; c.lineCap = "round"; c.lineJoin = "round";
-  c.beginPath(); c.moveTo(a[0], a[1]); c.quadraticCurveTo(b[0], b[1], d[0], d[1]); c.stroke();
+  // lentur > 0: titik kendali didorong keluar dari garis bahu-tangan → lengkung "rubber hose" tanpa sudut siku
+  const mx = (a[0] + d[0]) / 2, my = (a[1] + d[1]) / 2;
+  const k = 1 + lentur * 1.2;
+  const cx = mx + (b[0] - mx) * k, cy = my + (b[1] - my) * k;
+  c.beginPath(); c.moveTo(a[0], a[1]); c.quadraticCurveTo(cx, cy, d[0], d[1]); c.stroke();
   c.restore();
 };
 
@@ -378,7 +388,7 @@ const drawArm = (c: CanvasRenderingContext2D, p: RetroParams, r: Rig, side: "L" 
   const L = r.s.arm / 2;
   const el = tip(sh[0], sh[1], L, a[0]);
   const hd = tip(el[0], el[1], L, a[0] + a[1]);
-  limb(c, sh, el, hd);
+  limb(c, sh, el, hd, p.lentur ?? 0);
   // tangan: bulatan tinta pekat + kilap (atau sarung tinju bila `gloves`)
   c.save();
   if (p.gloves) glove(c, hd, el, p.gloves);
@@ -549,6 +559,80 @@ const hairCap = (cx: number, cy: number, R: number, style: RetroParams["hair"], 
   return p;
 };
 
+/** Goresan meruncing (lebar di tengah, lancip di ujung) mengikuti kurva kuadratik a→k→d. */
+const runcing = (c: CanvasRenderingContext2D, a: Pt, k: Pt, d: Pt, w: number) => {
+  const nx = -(d[1] - a[1]), ny = d[0] - a[0], nl = Math.hypot(nx, ny) || 1;
+  const ox = (nx / nl) * w, oy = (ny / nl) * w;
+  c.beginPath(); c.moveTo(a[0], a[1]);
+  c.quadraticCurveTo(k[0] + ox, k[1] + oy, d[0], d[1]);
+  c.quadraticCurveTo(k[0] - ox, k[1] - oy, a[0], a[1]); c.fill();
+};
+
+/** UJI DETAIL rambut: gradasi (puncak terang, akar & sisi jauh gelap), gumpalan helai melengkung dari mahkota ke tepi,
+ *  goresan kilau per gumpalan, cincin kilau terputus oleh belahan helai. Dipanggil di dalam clip rambut. */
+const rambutIsi = (c: CanvasRenderingContext2D, cap: Path2D, cx: number, cy: number, R: number, col: string, light: number, part: number, sisi = false) => {
+  const g = c.createLinearGradient(0, cy - R * 1.2, 0, cy + R * 0.3);
+  g.addColorStop(0, "rgba(255,236,205,0.22)"); g.addColorStop(0.5, "rgba(255,236,205,0)"); g.addColorStop(1, "rgba(40,18,40,0.5)");
+  c.fillStyle = g; c.fill(cap);
+  const g2 = c.createLinearGradient(cx - light * R * 1.1, 0, cx + light * R * 1.1, 0);
+  g2.addColorStop(0, "rgba(40,18,60,0.4)"); g2.addColorStop(0.5, "rgba(40,18,60,0)"); c.fillStyle = g2; c.fill(cap);
+  // gumpalan: tiap belahan mulai di garis mahkota, melengkung menjauhi belahan rambut, berakhir di tepi poni
+  const N = 9;
+  const top = cy - R * 1.02;
+  const seps: { a: Pt; k: Pt; d: Pt }[] = [];
+  for (let i = 0; i < N; i++) {
+    const u = (i + 0.5) / N; // 0..1 kiri→kanan
+    const x0 = sisi ? cx - R * 0.9 + u * R * 1.7 : cx - R * 0.95 + u * R * 1.9;
+    const dirx = sisi ? 1 : x0 < part ? -1 : 1;
+    const y0 = top + Math.pow(Math.abs(x0 - cx) / R, 2) * R * 0.55;
+    const len = R * (sisi ? 0.95 : 0.8) * (1 - 0.35 * Math.abs(u - 0.5));
+    const d: Pt = [x0 + dirx * R * (sisi ? 0.28 : 0.18) * (0.6 + Math.abs(x0 - part) / R), y0 + len];
+    const k: Pt = [x0 + dirx * R * 0.02, y0 + len * 0.45];
+    seps.push({ a: [x0, y0], k, d });
+  }
+  seps.forEach(({ a, k, d }, i) => {
+    c.globalAlpha = 0.65; c.fillStyle = dark(col, 0.7); runcing(c, a, k, d, 5 + (i % 2) * 2.5);
+    // kilau gumpalan di sisi cahaya, pendek di bagian tengah
+    const t = (p: number): Pt => { const q = 1 - p; return [q * q * a[0] + 2 * q * p * k[0] + p * p * d[0], q * q * a[1] + 2 * q * p * k[1] + p * p * d[1]]; };
+    const s0 = t(0.15), s1 = t(0.45), s2 = t(0.75), sh = light * 9;
+    c.globalAlpha = 0.4; c.fillStyle = lite(col, 0.5); runcing(c, [s0[0] + sh, s0[1]], [s1[0] + sh, s1[1]], [s2[0] + sh, s2[1]], 5);
+  });
+  // cincin kilau: busur pendek di antara belahan, lembut + inti terang
+  const rc = cx + (sisi ? R * 0.02 : light * R * 0.05);
+  for (let j = 0; j < 3; j++) {
+    const a0 = Math.PI * (1.2 + j * 0.2) + (sisi ? 0.08 : light > 0 ? 0.1 : -0.1), a1 = a0 + Math.PI * 0.16;
+    const wgt = 1 - Math.abs(j - (light > 0 ? 1.6 : 0.4)) / 2.2;
+    c.globalAlpha = 0.28 * wgt + 0.08; c.strokeStyle = lite(col, 0.6); c.lineWidth = 13; c.lineCap = "round";
+    c.beginPath(); c.arc(rc, cy + R * 0.05, R * 0.8, a0, a1); c.stroke();
+    c.globalAlpha = 0.55 * wgt + 0.1; c.lineWidth = 4; c.strokeStyle = lite(col, 0.75);
+    c.beginPath(); c.arc(rc, cy + R * 0.05, R * 0.8, a0 + 0.03, a1 - 0.03); c.stroke();
+  }
+  c.globalAlpha = 1;
+};
+
+/** Jumput poni: ujung gumpalan menjuntai melengkung di tepi bawah rambut (digambar setelah tinta; pangkal menutup garis). */
+const jumputPoni = (c: CanvasRenderingContext2D, cap: Path2D, xs: [number, number][], yTop: number, yBot: number, col: string, R: number) => {
+  xs.forEach(([x, dir], i) => {
+    let ye = -1;
+    for (let y = yTop; y <= yBot; y += 2) if (c.isPointInPath(cap, x, y)) ye = y;
+    if (ye < 0) return;
+    const w = R * (0.1 + (i % 2) * 0.03), len = R * (0.15 + (i % 3) * 0.04);
+    const tx = x + dir * R * 0.16, ty = ye + len;
+    const t = new Path2D();
+    t.moveTo(x - w, ye - 8);
+    t.quadraticCurveTo(x - w * 0.4 + dir * w * 0.6, ye + len * 0.55, tx, ty);
+    t.quadraticCurveTo(x + w * 0.5 + dir * w * 0.2, ye + len * 0.2, x + w, ye - 8);
+    t.closePath();
+    const g = c.createLinearGradient(0, ye - 8, 0, ty);
+    g.addColorStop(0, col); g.addColorStop(1, dark(col, 0.35));
+    c.fillStyle = g; c.fill(t);
+    c.save(); c.strokeStyle = INK; c.lineWidth = 7; c.lineCap = "round"; c.lineJoin = "round";
+    c.beginPath(); c.moveTo(x - w, ye - 1); c.quadraticCurveTo(x - w * 0.4 + dir * w * 0.6, ye + len * 0.55, tx, ty); c.quadraticCurveTo(x + w * 0.5 + dir * w * 0.2, ye + len * 0.2, x + w, ye - 1); c.stroke();
+    c.globalAlpha = 0.4; c.fillStyle = lite(col, 0.45); runcing(c, [x - w * 0.2, ye - 4], [x + dir * w * 0.1, ye + len * 0.35], [x + dir * w * 0.5, ye + len * 0.65], 2.5);
+    c.restore();
+  });
+};
+
 const drawHair = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, cy: number, R: number, head: Path2D, light: number) => {
   const st = p.hair ?? "cap";
   if (st === "bald") {
@@ -572,6 +656,15 @@ const drawHair = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, cy: n
     ink(c, bun, 12);
   }
   paint(c, cap, col, [cx - R * 1.1, cy - R * 1.25, cx + R * 1.1, cy + R * 0.9], light, { cel: 0.3, celCol: dark(col, 0.45), rim: false });
+  if (p.rambutDetail) {
+    c.save(); c.clip(cap);
+    const part = cx + turn * R * 0.3;
+    rambutIsi(c, cap, cx, cy, R, col, light, part);
+    c.restore();
+    ink(c, cap, 12);
+    if (st !== "flat") jumputPoni(c, cap, st === "bob" ? [[cx - R * 0.42, -1], [part + R * 0.32, 1]] : [[cx - R * 0.78, -1], [part - R * 0.3, -1], [part + R * 0.4, 1]], cy - R * 0.9, cy + R * 0.6, col, R);
+    return;
+  }
   c.save(); c.clip(cap);
   // pita kilap melengkung
   c.strokeStyle = lite(col, 0.3); c.globalAlpha = 0.6; c.lineCap = "round";
@@ -1279,6 +1372,9 @@ export const drawRetro = (c: CanvasRenderingContext2D, p0: RetroParams) => {
   const p = normalisasi(p0);
   const sq = p.squash ?? 0;
   const ln = p.lean ?? 0;
+  const gy = p.goyang ?? 0;
+  // geser (shear) berporos telapak: kaki diam, makin ke atas makin jauh → badan bergoyang seperti jeli
+  if (gy) { c.save(); const k = -gy * 0.09; c.transform(1, 0, k, 1, -k * GROUND, 0); }
   if (ln) { c.save(); c.translate(300, GROUND); c.rotate(R_(ln)); c.translate(-300, -GROUND); }
   if (sq) { c.save(); c.translate(300, GROUND); c.scale(1 + sq * 0.6, 1 - sq); c.translate(-300, -GROUND); }
   if (p.xray && p.xray > 0.01) { const q: RetroParams = { ...p, view: "front", back: false }; drawRetroFront(c, q); xrayOverlay(c, q, Math.min(1, p.xray)); }
@@ -1287,6 +1383,7 @@ export const drawRetro = (c: CanvasRenderingContext2D, p0: RetroParams) => {
   else drawRetroFront(c, isBackView(p) ? { ...p, back: true } : p);
   if (sq) c.restore();
   if (ln) c.restore();
+  if (gy) c.restore();
 };
 
 /* ================================================================== */
@@ -1336,8 +1433,9 @@ const sideBodyPath = (s: Shape, top: number, bot: number, fr: number, bk: number
   return blobPath(pts);
 };
 
-const drawArmSide = (c: CanvasRenderingContext2D, sr: SideRig, i: number, gloves?: string, bentuk?: Tangan) => {
-  limb2(c, sr.sh, sr.elbowL[i], sr.handL[i]);
+const drawArmSide = (c: CanvasRenderingContext2D, sr: SideRig, i: number, gloves?: string, bentuk?: Tangan, lentur = 0) => {
+  if (lentur > 0) limb(c, sr.sh, sr.elbowL[i], sr.handL[i], lentur);
+  else limb2(c, sr.sh, sr.elbowL[i], sr.handL[i]);
   const h = sr.handL[i];
   if (gloves) { glove(c, h, sr.elbowL[i], gloves); return; }
   drawHand(c, h, sr.elbowL[i], bentuk ?? "bulat", 1);
@@ -1361,6 +1459,12 @@ const drawHairSide = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, c
   h.closePath();
   c.save(); c.clip(h);
   paint(c, h, col, [cx - R * 1.2, cy - R * 1.3, cx + R * 1.1, cy + R * 0.9], light, { cel: 0.3, celCol: dark(col, 0.45), rim: false });
+  if (p.rambutDetail) {
+    rambutIsi(c, h, cx, cy, R, col, light, cx - R, true);
+    c.restore(); ink(c, h, 12);
+    jumputPoni(c, h, [[cx + R * 0.3, 1], [cx + R * 0.7, 1]], cy - R * 0.9, cy + R * 0.5, col, R);
+    return;
+  }
   c.strokeStyle = lite(col, 0.3); c.globalAlpha = 0.6; c.lineWidth = 11; c.lineCap = "round";
   c.beginPath(); c.arc(cx + R * 0.05, cy - R * 0.1, R * 0.86, Math.PI * 1.3, Math.PI * 1.75); c.stroke();
   c.globalAlpha = 0.65; c.strokeStyle = dark(col, 0.5); c.lineWidth = 4;
@@ -1502,7 +1606,7 @@ const drawRetroSide = (c: CanvasRenderingContext2D, p: RetroParams, mirrorLeft =
   if (p.tongkat) drawTongkat(c, sr.hand[1], typeof p.tongkat === "string" ? p.tongkat : "#8a5a32", -1);
   c.save();
   c.translate(hip[0], hip[1]); c.rotate(th);
-  drawArmSide(c, sr, 0, p.gloves, sp.handL); // lengan jauh
+  drawArmSide(c, sr, 0, p.gloves, sp.handL, p.lentur ?? 0); // lengan jauh
   // badan
   const path = sideBodyPath(s, top, bot, fr, bk);
   const H = bot - top, bd = s.bw * 0.56;
@@ -1567,7 +1671,7 @@ const drawRetroSide = (c: CanvasRenderingContext2D, p: RetroParams, mirrorLeft =
   c.save(); c.clip(path); c.fillStyle = "rgba(60,30,70,0.28)"; c.beginPath(); c.ellipse(sr.headL[0] - light * 8, sr.headL[1] + s.R * 0.98, s.R * 0.85, s.R * 0.3, 0, 0, 7); c.fill(); c.restore();
   drawHeadSide(c, { ...p, light }, sr.headL[0], sr.headL[1], s.R);
   c.restore();
-  drawArmSide(c, sr, 1, p.gloves, sp.handR); // lengan dekat digambar paling depan (boleh menutupi kepala saat diangkat)
+  drawArmSide(c, sr, 1, p.gloves, sp.handR, p.lentur ?? 0); // lengan dekat digambar paling depan (boleh menutupi kepala saat diangkat)
   aksLengan(c, p, geo, [1]);
   c.restore();
   c.restore();

@@ -45,6 +45,8 @@ import { TremLodz, PratinjauTremLodz, TREM_LODZ_FRAMES, TREM_PICKS } from "./vid
 import { UjiBadanHidup, UJI_BADAN_FRAMES, UjiWajahHidup, UJI_FRAMES } from "./videos/marshall/uji";
 import { SheetWajahHidup, StripKedip } from "./characters/sheets/WajahHidupSheet";
 import { SheetUpgradeTokoh } from "./characters/sheets/UpgradeTokohSheet";
+import { SheetUjiDetail, SheetUjiDetailZoom } from "./characters/sheets/UjiDetailSheet";
+import { UjiDetailKlip, UJI_DETAIL_FRAMES } from "./characters/sheets/UjiDetailKlip";
 import { SheetAksesori } from "./characters/sheets/AksesoriSheet";
 import { RoySullivan, PratinjauRoy, PratinjauCepatRoy, PRATINJAU_STEP, ROY_PICKS, ROY_FRAMES } from "./videos/roy-sullivan";
 import { SheetGerakRetro } from "./characters/sheets/MotionSheetRetro";
@@ -148,6 +150,9 @@ export const RemotionRoot: React.FC = () => {
       {/* ================================================================ VIDEO 4: KENAPA KERETA BAWA PASIR? (60 fps Hybrid PBR) */}
       <Composition id="SheetAksesori" component={SheetAksesori} durationInFrames={1} fps={30} width={2400} height={1960} />
       <Composition id="SheetUpgradeTokoh" component={SheetUpgradeTokoh} durationInFrames={1} fps={30} width={2400} height={1760} />
+      <Composition id="SheetUjiDetail" component={SheetUjiDetail} durationInFrames={1} fps={30} width={1200} height={1560} />
+      <Composition id="SheetUjiDetailZoom" component={SheetUjiDetailZoom} durationInFrames={1} fps={30} width={1990} height={800} />
+      <Composition id="UjiDetailKlip" component={UjiDetailKlip} durationInFrames={UJI_DETAIL_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="SheetWajahHidup" component={SheetWajahHidup} durationInFrames={1} fps={60} width={1900} height={980} />
       <Composition id="StripKedip" component={StripKedip} durationInFrames={1} fps={60} width={1900} height={520} />
       <Composition id="SheetBadanHidup" component={SheetBadanHidup} durationInFrames={1} fps={60} width={1000} height={1000} />
