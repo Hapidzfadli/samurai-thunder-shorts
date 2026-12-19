@@ -207,9 +207,9 @@ export const KUNCI: KunciKamera[] = [
   [ls(3), X0 + 5.0, 2.0, 12.5, X0, 3.0, 0, 46, 0],
   [akhir(3) - 4, X0 + 3.4, 2.2, 10.2, X0, 3.1, 0, 44, 0],
   // 4 menembus dinding: sambungan tiang–balok terlihat (dinding depan memudar)
-  [ls(4) + 6, X0 + 0.6, 1.0, 5.6, X0 - 1.0, 1.5, 2.1, 40, 0],
-  [wf(4, 3), X0 - 0.2, 0.95, 4.1, X0 - 1.0, 1.55, 2.0, 36, 0],
-  [akhir(4) - 4, X0 - 0.4, 1.0, 3.7, X0 - 1.0, 1.6, 1.9, 34, 0],
+  [ls(4) + 6, X0 + HW + 2.6, 1.5, HD + 3.4, X0 + 2.6, 1.9, 1.4, 42, 0],
+  [wf(4, 3), X0 + HW + 2.0, 1.55, HD + 2.6, X0 + 2.7, 1.95, 1.6, 38, 0],
+  [akhir(4) - 4, X0 + HW + 1.7, 1.6, HD + 2.2, X0 + 2.8, 2.0, 1.7, 36, 0],
   // 5 ibu mengusap tiang berbekas ukuran tinggi anak
   [ls(5) + 2, X0 - 1.6, 1.25, 4.7, TIANG_IBU[0] + 0.2, 1.1, TIANG_IBU[2], 38, 0],
   [akhir(5) - 4, X0 - 2.0, 1.2, 4.3, TIANG_IBU[0] + 0.2, 1.05, TIANG_IBU[2], 34, 0],
