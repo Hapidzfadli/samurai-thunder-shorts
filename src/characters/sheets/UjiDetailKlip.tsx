@@ -11,7 +11,8 @@ import { ThreeCanvas } from "@remotion/three";
 import { Rig } from "../../camera";
 import type { Cam } from "../../camera";
 import { CinePost } from "../../videos/uji-acuan/cinepost";
-import { SUN_DIR, skyMat, useSkyEnv, Cipratan, Mahkota } from "../../videos/uji-acuan/kit";
+import * as THREE from "three";
+import { SUN_DIR, skyMat, useSkyEnv } from "../../videos/uji-acuan/kit";
 import { LangitBiru } from "../../videos/pawang-hujan/dunia";
 import { WARGA } from "../../videos/lele-sumur/cast";
 import { AYAM_JAGO, AYAM_BABON } from "../../videos/dimas-genteng/cast";
@@ -56,7 +57,7 @@ const heroAt = (f: number) => {
   if (f >= WAVE && f < STOMP) {
     const u = sm((f - WAVE) / 8) * (1 - sm((f - STOMP + 8) / 8));
     const ph = ((f - WAVE) / FPS) * Math.PI * 2 * 2.2;
-    armL = [-150 * u + (1 - u) * (armL?.[0] ?? -16) + 18 * Math.sin(ph) * u, -20 * u + 38 * Math.sin(ph - 1.2) * u];
+    armL = [-118 * u + (1 - u) * (armL?.[0] ?? -16) + 16 * Math.sin(ph) * u, -42 * u + 40 * Math.sin(ph - 1.2) * u];
   }
   if (f >= STOMP) {
     const u = sm((f - STOMP) / 5);
@@ -68,14 +69,52 @@ const heroAt = (f: number) => {
   return { x, p };
 };
 
-const CAM0: Cam = { pos: [-3.2, 1.5, 11.5], look: [-2.2, 1.2, Z], fov: 40, roll: -4 };
-const CAM1: Cam = { pos: [0.9, 1.25, 9.6], look: [0.3, 1.05, Z], fov: 38, roll: 0 };
+const CAM0: Cam = { pos: [-4.2, 1.6, 12.0], look: [-3.2, 1.15, Z], fov: 40, roll: -4 };
+const CAM1: Cam = { pos: [1.1, 1.45, 11.0], look: [0.4, 1.1, Z], fov: 38, roll: 0 };
 const camAt = (f: number): Cam => {
   const k = sm((f - 10) / 40);
   const L = (a: number[], b: number[]) => a.map((v, i) => v + (b[i] - v) * k) as [number, number, number];
   const shake = f >= STOMP && f < STOMP + 8 ? 0.025 * Math.sin(f * 2.7) * (1 - (f - STOMP) / 8) : 0;
   const pos = L(CAM0.pos, CAM1.pos);
   return { pos: [pos[0] + shake, pos[1] + shake * 0.6, pos[2] + (f > 60 ? -0.012 * (f - 60) : 0)], look: L(CAM0.look, CAM1.look), fov: CAM0.fov + (CAM1.fov - CAM0.fov) * k, roll: (CAM0.roll ?? 0) * (1 - k) };
+};
+
+const rnd = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const TETES_GEO = new THREE.SphereGeometry(1, 10, 8);
+const TETES_MAT = new THREE.MeshStandardMaterial({ color: "#c9dbe6", roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.85 });
+/** percikan air genangan: tetes kecil memanjang searah gerak, jatuh dan pecah di aspal */
+const Percik: React.FC<{ f: number; t0: number; at: [number, number, number]; n: number; power: number; seed: number }> = ({ f, t0, at, n, power, seed }) => {
+  const ref = React.useRef<THREE.InstancedMesh>(null);
+  const t = (f - t0) / FPS;
+  React.useLayoutEffect(() => {
+    const im = ref.current; if (!im) return;
+    const m = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0);
+    for (let i = 0; i < n; i++) {
+      const a = rnd(seed + i) * Math.PI * 2, el = 0.6 + rnd(seed + i * 2.7) * 0.75;
+      const v = power * (0.45 + rnd(seed + i * 4.1) * 0.8);
+      const vx = Math.cos(a) * Math.cos(el) * v, vz = Math.sin(a) * Math.cos(el) * v * 0.7, vy0 = Math.sin(el) * v * 1.2;
+      const tt = Math.max(0, t - rnd(seed + i * 9.3) * 0.06);
+      const y = at[1] + vy0 * tt - 4.9 * tt * tt, vy = vy0 - 9.8 * tt;
+      const landed = y < at[1];
+      const r = (0.008 + Math.pow(rnd(seed + i * 6.6), 2) * 0.022) * (landed ? 0 : 1);
+      const dir = new THREE.Vector3(vx, vy, vz).normalize(); q.setFromUnitVectors(up, dir);
+      const st = 1 + Math.min(2.5, Math.hypot(vx, vy, vz) * 0.35);
+      m.compose(new THREE.Vector3(at[0] + vx * tt, Math.max(at[1], y), at[2] + vz * tt), q, new THREE.Vector3(r, r * st, r));
+      im.setMatrixAt(i, m);
+    }
+    im.instanceMatrix.needsUpdate = true;
+  });
+  return <instancedMesh ref={ref} args={[TETES_GEO, TETES_MAT, n]} />;
+};
+/** riak cincin air yang melebar dan memudar */
+const CincinAir: React.FC<{ f: number; t0: number; at: [number, number, number] }> = ({ f, t0, at }) => {
+  const t = (f - t0) / FPS, r = 0.25 + t * 1.6;
+  return (
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[at[0], at[1] + 0.005, at[2]]} scale={[r, r * 0.62, 1]}>
+      <ringGeometry args={[0.85, 1.0, 48]} />
+      <meshStandardMaterial color="#e6eff4" transparent opacity={0.7 * (1 - t)} depthWrite={false} />
+    </mesh>
+  );
 };
 
 const Adegan: React.FC<{ f: number }> = ({ f }) => {
@@ -114,8 +153,8 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
       {f >= STOP - 2 && f < STOP + 40 ? <DustBurst origin={[0.35, 0.05, Z]} progress={(f - STOP + 2) / 40} count={18} radius={1.1} rise={0.6} size={0.32} color="#dcc49c" opacity={0.75} seed={7} /> : null}
       {f >= STOP - 2 && f < STOP + 30 ? <DebrisBurst origin={[0.35, 0.05, Z]} progress={(f - STOP + 2) / 30} count={16} spread={1.0} height={0.7} size={0.035} color="#a88a62" seed={11} /> : null}
       {/* cipratan genangan */}
-      {f >= STOMP ? <Cipratan f={f} t0={STOMP} at={[PUDDLE[0], 0.03, PUDDLE[2]]} n={60} power={3.2} seed={21} /> : null}
-      <Mahkota f={f} t0={STOMP} at={[PUDDLE[0], 0.02, PUDDLE[2]]} size={0.35} />
+      {f >= STOMP && f < STOMP + 50 ? <Percik f={f} t0={STOMP} at={[PUDDLE[0], 0.03, PUDDLE[2]]} n={90} power={2.6} seed={21} /> : null}
+      {f >= STOMP && f < STOMP + 30 ? <CincinAir f={f} t0={STOMP} at={PUDDLE} /> : null}
       <CinePost look={{ exposure: 1.1, env: 0.5, envMap: env, ao: 1.5, aoRadius: 1.0, bloom: 0.2, dof: { focus: [x, 1.0, Z], range: 6, blur: 1.4 }, vignette: { offset: 0.32, darkness: 0.38 }, grade: { shadows: "#3c4c70", highlights: "#ffd49a", amount: 0.3 } }} />
     </>
   );
