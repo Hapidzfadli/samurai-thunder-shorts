@@ -1,38 +1,33 @@
 [
  {"scene": "s01_hook", "lines": [
-  ["tegas", "Di Sulawesi Selatan, kalau pindah rumah, yang pindah ya rumahnya.", {"tag": "confident"}],
-  ["tegas", "Utuh. Dengan atap, dinding, dan lantainya sekalian.", {"tag": "excited"}],
-  ["santai", "Orang Bugis menyebutnya mappalette bola.", {"tag": "curious"}]
+  ["misteri", "Bayangkan, kamu sedang berjalan di sebuah kampung... lalu tiba-tiba, sebuah rumah bergerak ke arahmu.", {"tag": "curious"}],
+  ["tegang", "Bukan truk. Bukan sulap. Rumah ini benar-benar berjalan!", {"tag": "excited"}],
+  ["tegas", "Dan di Sulawesi Selatan, ini adalah sebuah tradisi.", {"tag": "confident"}]
  ]},
- {"scene": "s02_kenapa", "lines": [
-  ["santai", "Kenapa nggak dibongkar aja?", {"tag": "curious"}],
-  ["serius", "Karena rumah panggung kayu itu dibangun dari tiang dan balok yang saling mengunci.", {"tag": "serious"}],
-  ["santai", "Bagi pemiliknya, membawa rumah utuh berarti membawa kenangannya juga.", {"tag": "warm"}],
-  ["santai", "Biasanya karena tanahnya dijual, atau keluarga mau dekat saudara.", {"tag": "-"}]
+ {"scene": "s02_alasan", "lines": [
+  ["narasi", "Namanya mappalette bola, tradisi memindahkan rumah secara utuh.", {"tag": "curious"}],
+  ["narasi", "Daripada membongkar setiap dinding dan atapnya, mereka memilih membawa semuanya.", {"tag": "-"}],
+  ["narasi", "Sebab bagi pemiliknya, rumah bukan sekadar bangunan. Di dalamnya, ada kenangan yang ingin mereka bawa.", {"tag": "warm"}]
  ]},
  {"scene": "s03_persiapan", "lines": [
-  ["santai", "Tapi sebelum diangkat, rumahnya harus dikosongkan dulu.", {"tag": "-"}],
-  ["tegas", "Piring, gelas, dan TV dikeluarkan. Lemari berat diikat ke tiang.", {"tag": "confident"}],
-  ["santai", "Kalau jaraknya dekat, rumah cukup didorong ramai-ramai.", {"tag": "playful"}],
-  ["tegas", "Kalau jauh, bambu panjang diselipkan di bawah lantai buat dipikul.", {"tag": "confident"}]
+  ["tegang", "Tapi bagaimana caranya mengangkat sebuah rumah?", {"tag": "curious"}],
+  ["tegas", "Barang-barang dikeluarkan, perabot diamankan, dan bambu panjang dipasang di bawah rumah.", {"tag": "confident"}],
+  ["tegang", "Kemudian, warga berdatangan. Mereka mengambil posisi... dan menunggu satu aba-aba.", {"tag": "serious"}]
  ]},
  {"scene": "s04_angkat", "lines": [
-  ["tegang", "Lalu warga sekampung datang.", {"tag": "excited"}],
-  ["tegang", "Satu orang tetua memberi aba-aba: kapan angkat, kapan jalan, secepat apa.", {"tag": "serious"}],
-  ["tegas", "Satu, dua... angkat!", {"tag": "shouts"}],
-  ["tegang", "Rumahnya naik, bergoyang, lalu mulai berjalan di atas puluhan pasang kaki.", {"tag": "excited"}],
-  ["santai", "Debu beterbangan, ayam kabur, anak-anak bersorak di belakang.", {"tag": "laughs"}]
+  ["tegas", "Satu... dua... ANGKAT!", {"tag": "shouts"}],
+  ["tegang", "Kayu berderit. Rumah bergoyang. Namun, rumah itu berhasil terangkat!", {"tag": "excited"}],
+  ["misteri", "Dan perlahan, sesuatu yang seharusnya diam... mulai berjalan.", {"tag": "mysterious"}],
+  ["serius", "Tapi membawa rumah bukan sekadar soal siapa yang paling kuat. Satu langkah yang tidak kompak bisa mengacaukan keseimbangannya.", {"tag": "serious"}]
  ]},
  {"scene": "s05_sains", "lines": [
-  ["serius", "Kenapa nggak ada yang keberatan sendirian?", {"tag": "curious"}],
-  ["serius", "Karena beban rumah dibagi ke banyak pundak.", {"tag": "serious"}],
-  ["santai", "Makin banyak yang memikul, makin ringan bagian tiap orang.", {"tag": "-"}],
-  ["tegas", "Kuncinya bukan otot, tapi langkah yang serempak.", {"tag": "confident"}],
-  ["serius", "Kalau satu sisi telat, rumahnya miring.", {"tag": "serious"}]
+  ["tegas", "Rahasianya ada pada fisika sederhana: distribusi beban.", {"tag": "confident"}],
+  ["tegas", "Berat yang mustahil dipikul sendirian, dibagi ke banyak pundak.", {"tag": "-"}],
+  ["serius", "Namun, kekuatan terbesar mereka bukan berasal dari otot. Melainkan dari kemampuan bergerak bersama.", {"tag": "serious"}]
  ]},
  {"scene": "s06_penutup", "lines": [
-  ["lega", "Sampai di tanah baru, rumah diturunkan pelan-pelan.", {"tag": "relieved"}],
-  ["santai", "Bayarannya? Bukan uang. Pemilik rumah menjamu semua yang membantu makan bersama.", {"tag": "warm"}],
-  ["santai", "Di kampungmu, pindahan masih gotong royong, atau udah sewa truk?", {"tag": "curious"}]
+  ["narasi", "Akhirnya, rumah itu tiba di tanah barunya.", {"tag": "relieved"}],
+  ["narasi", "Setelah semua keringat itu, mereka duduk dan makan bersama.", {"tag": "warm"}],
+  ["narasi", "Karena di kampung ini, yang memindahkan sebuah rumah bukanlah mesin... melainkan kebersamaan.", {"tag": "warm"}]
  ]}
 ]

@@ -1,0 +1,970 @@
+{
+"fps": 30,
+"total": 2940,
+"anchors": [
+[
+0,
+0
+],
+[
+2940,
+2940
+]
+],
+"lineStarts": [
+0,
+215,
+364,
+475,
+595,
+760,
+970,
+1058,
+1229,
+1425,
+1511,
+1673,
+1814,
+2043,
+2174,
+2287,
+2484,
+2590,
+2715
+],
+"sceneStarts": [
+0,
+475,
+970,
+1425,
+2043,
+2484
+],
+"words": [
+{
+"w": "Bayangkan,",
+"from": 0,
+"to": 32
+},
+{
+"w": "kamu",
+"from": 32,
+"to": 41
+},
+{
+"w": "sedang",
+"from": 41,
+"to": 50
+},
+{
+"w": "berjalan",
+"from": 50,
+"to": 65
+},
+{
+"w": "di",
+"from": 65,
+"to": 72
+},
+{
+"w": "sebuah",
+"from": 72,
+"to": 80
+},
+{
+"w": "kampung...",
+"from": 80,
+"to": 110
+},
+{
+"w": "lalu",
+"from": 110,
+"to": 121
+},
+{
+"w": "tiba-tiba,",
+"from": 121,
+"to": 139
+},
+{
+"w": "sebuah",
+"from": 139,
+"to": 161
+},
+{
+"w": "rumah",
+"from": 161,
+"to": 168
+},
+{
+"w": "bergerak",
+"from": 168,
+"to": 190
+},
+{
+"w": "ke",
+"from": 190,
+"to": 193
+},
+{
+"w": "arahmu.",
+"from": 193,
+"to": 205
+},
+{
+"w": "Bukan",
+"from": 215,
+"to": 225
+},
+{
+"w": "truk.",
+"from": 225,
+"to": 246
+},
+{
+"w": "Bukan",
+"from": 246,
+"to": 255
+},
+{
+"w": "sulap.",
+"from": 255,
+"to": 282
+},
+{
+"w": "Rumah",
+"from": 282,
+"to": 288
+},
+{
+"w": "ini",
+"from": 288,
+"to": 300
+},
+{
+"w": "benar-benar",
+"from": 300,
+"to": 330
+},
+{
+"w": "berjalan!",
+"from": 330,
+"to": 351
+},
+{
+"w": "Dan",
+"from": 364,
+"to": 371
+},
+{
+"w": "di",
+"from": 371,
+"to": 375
+},
+{
+"w": "Sulawesi",
+"from": 375,
+"to": 386
+},
+{
+"w": "Selatan,",
+"from": 386,
+"to": 415
+},
+{
+"w": "ini",
+"from": 415,
+"to": 420
+},
+{
+"w": "adalah",
+"from": 420,
+"to": 431
+},
+{
+"w": "sebuah",
+"from": 431,
+"to": 450
+},
+{
+"w": "tradisi.",
+"from": 450,
+"to": 464
+},
+{
+"w": "Namanya",
+"from": 475,
+"to": 490
+},
+{
+"w": "mappalette",
+"from": 490,
+"to": 509
+},
+{
+"w": "bola,",
+"from": 509,
+"to": 531
+},
+{
+"w": "tradisi",
+"from": 531,
+"to": 544
+},
+{
+"w": "memindahkan",
+"from": 544,
+"to": 561
+},
+{
+"w": "rumah",
+"from": 561,
+"to": 570
+},
+{
+"w": "secara",
+"from": 570,
+"to": 582
+},
+{
+"w": "utuh.",
+"from": 582,
+"to": 594
+},
+{
+"w": "Daripada",
+"from": 611,
+"to": 623
+},
+{
+"w": "membongkar",
+"from": 623,
+"to": 640
+},
+{
+"w": "setiap",
+"from": 640,
+"to": 650
+},
+{
+"w": "dinding",
+"from": 650,
+"to": 660
+},
+{
+"w": "dan",
+"from": 660,
+"to": 666
+},
+{
+"w": "atapnya,",
+"from": 666,
+"to": 692
+},
+{
+"w": "mereka",
+"from": 692,
+"to": 704
+},
+{
+"w": "memilih",
+"from": 704,
+"to": 721
+},
+{
+"w": "membawa",
+"from": 721,
+"to": 735
+},
+{
+"w": "semuanya.",
+"from": 735,
+"to": 750
+},
+{
+"w": "Sebab",
+"from": 760,
+"to": 774
+},
+{
+"w": "bagi",
+"from": 774,
+"to": 786
+},
+{
+"w": "pemiliknya,",
+"from": 786,
+"to": 817
+},
+{
+"w": "rumah",
+"from": 817,
+"to": 824
+},
+{
+"w": "bukan",
+"from": 824,
+"to": 838
+},
+{
+"w": "sekadar",
+"from": 838,
+"to": 851
+},
+{
+"w": "bangunan.",
+"from": 851,
+"to": 866
+},
+{
+"w": "Di",
+"from": 866,
+"to": 884
+},
+{
+"w": "dalamnya,",
+"from": 884,
+"to": 906
+},
+{
+"w": "ada",
+"from": 906,
+"to": 913
+},
+{
+"w": "kenangan",
+"from": 913,
+"to": 928
+},
+{
+"w": "yang",
+"from": 928,
+"to": 935
+},
+{
+"w": "ingin",
+"from": 935,
+"to": 942
+},
+{
+"w": "mereka",
+"from": 942,
+"to": 948
+},
+{
+"w": "bawa.",
+"from": 948,
+"to": 959
+},
+{
+"w": "Tapi",
+"from": 970,
+"to": 980
+},
+{
+"w": "bagaimana",
+"from": 980,
+"to": 1004
+},
+{
+"w": "caranya",
+"from": 1004,
+"to": 1016
+},
+{
+"w": "mengangkat",
+"from": 1016,
+"to": 1029
+},
+{
+"w": "sebuah",
+"from": 1029,
+"to": 1038
+},
+{
+"w": "rumah?",
+"from": 1038,
+"to": 1045
+},
+{
+"w": "Barang-barang",
+"from": 1058,
+"to": 1075
+},
+{
+"w": "dikeluarkan,",
+"from": 1075,
+"to": 1107
+},
+{
+"w": "perabot",
+"from": 1107,
+"to": 1120
+},
+{
+"w": "diamankan,",
+"from": 1120,
+"to": 1144
+},
+{
+"w": "dan",
+"from": 1144,
+"to": 1154
+},
+{
+"w": "bambu",
+"from": 1154,
+"to": 1166
+},
+{
+"w": "panjang",
+"from": 1166,
+"to": 1178
+},
+{
+"w": "dipasang",
+"from": 1178,
+"to": 1198
+},
+{
+"w": "di",
+"from": 1198,
+"to": 1202
+},
+{
+"w": "bawah",
+"from": 1202,
+"to": 1209
+},
+{
+"w": "rumah.",
+"from": 1209,
+"to": 1215
+},
+{
+"w": "Kemudian,",
+"from": 1229,
+"to": 1255
+},
+{
+"w": "warga",
+"from": 1255,
+"to": 1267
+},
+{
+"w": "berdatangan.",
+"from": 1267,
+"to": 1300
+},
+{
+"w": "Mereka",
+"from": 1300,
+"to": 1314
+},
+{
+"w": "mengambil",
+"from": 1314,
+"to": 1326
+},
+{
+"w": "posisi...",
+"from": 1326,
+"to": 1343
+},
+{
+"w": "dan",
+"from": 1343,
+"to": 1360
+},
+{
+"w": "menunggu",
+"from": 1360,
+"to": 1378
+},
+{
+"w": "satu",
+"from": 1378,
+"to": 1393
+},
+{
+"w": "aba-aba.",
+"from": 1393,
+"to": 1413
+},
+{
+"w": "Satu...",
+"from": 1425,
+"to": 1453
+},
+{
+"w": "dua...",
+"from": 1453,
+"to": 1489
+},
+{
+"w": "ANGKAT!",
+"from": 1489,
+"to": 1498
+},
+{
+"w": "Kayu",
+"from": 1511,
+"to": 1524
+},
+{
+"w": "berderit.",
+"from": 1524,
+"to": 1549
+},
+{
+"w": "Rumah",
+"from": 1549,
+"to": 1562
+},
+{
+"w": "bergoyang.",
+"from": 1562,
+"to": 1598
+},
+{
+"w": "Namun,",
+"from": 1598,
+"to": 1620
+},
+{
+"w": "rumah",
+"from": 1620,
+"to": 1627
+},
+{
+"w": "itu",
+"from": 1627,
+"to": 1638
+},
+{
+"w": "berhasil",
+"from": 1638,
+"to": 1658
+},
+{
+"w": "terangkat!",
+"from": 1658,
+"to": 1673
+},
+{
+"w": "Dan",
+"from": 1673,
+"to": 1685
+},
+{
+"w": "perlahan,",
+"from": 1685,
+"to": 1714
+},
+{
+"w": "sesuatu",
+"from": 1714,
+"to": 1733
+},
+{
+"w": "yang",
+"from": 1733,
+"to": 1739
+},
+{
+"w": "seharusnya",
+"from": 1739,
+"to": 1755
+},
+{
+"w": "diam...",
+"from": 1755,
+"to": 1765
+},
+{
+"w": "mulai",
+"from": 1765,
+"to": 1791
+},
+{
+"w": "berjalan.",
+"from": 1791,
+"to": 1806
+},
+{
+"w": "Tapi",
+"from": 1814,
+"to": 1827
+},
+{
+"w": "membawa",
+"from": 1827,
+"to": 1839
+},
+{
+"w": "rumah",
+"from": 1839,
+"to": 1849
+},
+{
+"w": "bukan",
+"from": 1849,
+"to": 1860
+},
+{
+"w": "sekadar",
+"from": 1860,
+"to": 1873
+},
+{
+"w": "soal",
+"from": 1873,
+"to": 1881
+},
+{
+"w": "siapa",
+"from": 1881,
+"to": 1894
+},
+{
+"w": "yang",
+"from": 1894,
+"to": 1899
+},
+{
+"w": "paling",
+"from": 1899,
+"to": 1906
+},
+{
+"w": "kuat.",
+"from": 1906,
+"to": 1930
+},
+{
+"w": "Satu",
+"from": 1930,
+"to": 1943
+},
+{
+"w": "langkah",
+"from": 1943,
+"to": 1951
+},
+{
+"w": "yang",
+"from": 1951,
+"to": 1956
+},
+{
+"w": "tidak",
+"from": 1956,
+"to": 1961
+},
+{
+"w": "kompak",
+"from": 1961,
+"to": 1983
+},
+{
+"w": "bisa",
+"from": 1983,
+"to": 1994
+},
+{
+"w": "mengacaukan",
+"from": 1994,
+"to": 2011
+},
+{
+"w": "keseimbangannya.",
+"from": 2011,
+"to": 2034
+},
+{
+"w": "Rahasianya",
+"from": 2043,
+"to": 2069
+},
+{
+"w": "ada",
+"from": 2069,
+"to": 2074
+},
+{
+"w": "pada",
+"from": 2074,
+"to": 2081
+},
+{
+"w": "fisika",
+"from": 2081,
+"to": 2096
+},
+{
+"w": "sederhana:",
+"from": 2096,
+"to": 2123
+},
+{
+"w": "distribusi",
+"from": 2123,
+"to": 2146
+},
+{
+"w": "beban.",
+"from": 2146,
+"to": 2158
+},
+{
+"w": "Berat",
+"from": 2174,
+"to": 2185
+},
+{
+"w": "yang",
+"from": 2185,
+"to": 2190
+},
+{
+"w": "mustahil",
+"from": 2190,
+"to": 2203
+},
+{
+"w": "dipikul",
+"from": 2203,
+"to": 2214
+},
+{
+"w": "sendirian,",
+"from": 2214,
+"to": 2240
+},
+{
+"w": "dibagi",
+"from": 2240,
+"to": 2254
+},
+{
+"w": "ke",
+"from": 2254,
+"to": 2259
+},
+{
+"w": "banyak",
+"from": 2259,
+"to": 2265
+},
+{
+"w": "pundak.",
+"from": 2265,
+"to": 2278
+},
+{
+"w": "Namun,",
+"from": 2287,
+"to": 2309
+},
+{
+"w": "kekuatan",
+"from": 2309,
+"to": 2321
+},
+{
+"w": "terbesar",
+"from": 2321,
+"to": 2335
+},
+{
+"w": "mereka",
+"from": 2335,
+"to": 2345
+},
+{
+"w": "bukan",
+"from": 2345,
+"to": 2362
+},
+{
+"w": "berasal",
+"from": 2362,
+"to": 2376
+},
+{
+"w": "dari",
+"from": 2376,
+"to": 2382
+},
+{
+"w": "otot.",
+"from": 2382,
+"to": 2405
+},
+{
+"w": "Melainkan",
+"from": 2405,
+"to": 2424
+},
+{
+"w": "dari",
+"from": 2424,
+"to": 2433
+},
+{
+"w": "kemampuan",
+"from": 2433,
+"to": 2452
+},
+{
+"w": "bergerak",
+"from": 2452,
+"to": 2471
+},
+{
+"w": "bersama.",
+"from": 2471,
+"to": 2484
+},
+{
+"w": "Akhirnya,",
+"from": 2484,
+"to": 2522
+},
+{
+"w": "rumah",
+"from": 2522,
+"to": 2530
+},
+{
+"w": "itu",
+"from": 2530,
+"to": 2539
+},
+{
+"w": "tiba",
+"from": 2539,
+"to": 2554
+},
+{
+"w": "di",
+"from": 2554,
+"to": 2559
+},
+{
+"w": "tanah",
+"from": 2559,
+"to": 2566
+},
+{
+"w": "barunya.",
+"from": 2566,
+"to": 2579
+},
+{
+"w": "Setelah",
+"from": 2590,
+"to": 2604
+},
+{
+"w": "semua",
+"from": 2604,
+"to": 2610
+},
+{
+"w": "keringat",
+"from": 2610,
+"to": 2624
+},
+{
+"w": "itu,",
+"from": 2624,
+"to": 2640
+},
+{
+"w": "mereka",
+"from": 2640,
+"to": 2650
+},
+{
+"w": "duduk",
+"from": 2650,
+"to": 2668
+},
+{
+"w": "dan",
+"from": 2668,
+"to": 2675
+},
+{
+"w": "makan",
+"from": 2675,
+"to": 2685
+},
+{
+"w": "bersama.",
+"from": 2685,
+"to": 2700
+},
+{
+"w": "Karena",
+"from": 2715,
+"to": 2724
+},
+{
+"w": "di",
+"from": 2724,
+"to": 2730
+},
+{
+"w": "kampung",
+"from": 2730,
+"to": 2738
+},
+{
+"w": "ini,",
+"from": 2738,
+"to": 2756
+},
+{
+"w": "yang",
+"from": 2756,
+"to": 2764
+},
+{
+"w": "memindahkan",
+"from": 2764,
+"to": 2784
+},
+{
+"w": "sebuah",
+"from": 2784,
+"to": 2794
+},
+{
+"w": "rumah",
+"from": 2794,
+"to": 2803
+},
+{
+"w": "bukanlah",
+"from": 2803,
+"to": 2824
+},
+{
+"w": "mesin...",
+"from": 2824,
+"to": 2850
+},
+{
+"w": "melainkan",
+"from": 2850,
+"to": 2867
+},
+{
+"w": "kebersamaan.",
+"from": 2867,
+"to": 2888
+}
+]
+}
