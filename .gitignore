@@ -37,3 +37,4 @@ public/audio/*_master.mp3
 *.mov
 *.webm
 exports/*_qa/
+exports/uji/
