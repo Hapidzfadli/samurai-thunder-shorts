@@ -1,0 +1,38 @@
+[
+ {"scene": "s01_hook", "lines": [
+  ["tegas", "Di Sulawesi Selatan, kalau pindah rumah, yang pindah ya rumahnya.", {"tag": "confident"}],
+  ["tegas", "Utuh. Dengan atap, dinding, dan lantainya sekalian.", {"tag": "excited"}],
+  ["santai", "Orang Bugis menyebutnya mappalette bola.", {"tag": "curious"}]
+ ]},
+ {"scene": "s02_kenapa", "lines": [
+  ["santai", "Kenapa nggak dibongkar aja?", {"tag": "curious"}],
+  ["serius", "Karena rumah panggung kayu itu dibangun dari tiang dan balok yang saling mengunci.", {"tag": "serious"}],
+  ["santai", "Bagi pemiliknya, membawa rumah utuh berarti membawa kenangannya juga.", {"tag": "warm"}],
+  ["santai", "Biasanya karena tanahnya dijual, atau keluarga mau dekat saudara.", {"tag": "-"}]
+ ]},
+ {"scene": "s03_persiapan", "lines": [
+  ["santai", "Tapi sebelum diangkat, rumahnya harus dikosongkan dulu.", {"tag": "-"}],
+  ["tegas", "Piring, gelas, dan TV dikeluarkan. Lemari berat diikat ke tiang.", {"tag": "confident"}],
+  ["santai", "Kalau jaraknya dekat, rumah cukup didorong ramai-ramai.", {"tag": "playful"}],
+  ["tegas", "Kalau jauh, bambu panjang diselipkan di bawah lantai buat dipikul.", {"tag": "confident"}]
+ ]},
+ {"scene": "s04_angkat", "lines": [
+  ["tegang", "Lalu warga sekampung datang.", {"tag": "excited"}],
+  ["tegang", "Satu orang tetua memberi aba-aba: kapan angkat, kapan jalan, secepat apa.", {"tag": "serious"}],
+  ["tegas", "Satu, dua... angkat!", {"tag": "shouts"}],
+  ["tegang", "Rumahnya naik, bergoyang, lalu mulai berjalan di atas puluhan pasang kaki.", {"tag": "excited"}],
+  ["santai", "Debu beterbangan, ayam kabur, anak-anak bersorak di belakang.", {"tag": "laughs"}]
+ ]},
+ {"scene": "s05_sains", "lines": [
+  ["serius", "Kenapa nggak ada yang keberatan sendirian?", {"tag": "curious"}],
+  ["serius", "Karena beban rumah dibagi ke banyak pundak.", {"tag": "serious"}],
+  ["santai", "Makin banyak yang memikul, makin ringan bagian tiap orang.", {"tag": "-"}],
+  ["tegas", "Kuncinya bukan otot, tapi langkah yang serempak.", {"tag": "confident"}],
+  ["serius", "Kalau satu sisi telat, rumahnya miring.", {"tag": "serious"}]
+ ]},
+ {"scene": "s06_penutup", "lines": [
+  ["lega", "Sampai di tanah baru, rumah diturunkan pelan-pelan.", {"tag": "relieved"}],
+  ["santai", "Bayarannya? Bukan uang. Pemilik rumah menjamu semua yang membantu makan bersama.", {"tag": "warm"}],
+  ["santai", "Di kampungmu, pindahan masih gotong royong, atau udah sewa truk?", {"tag": "curious"}]
+ ]}
+]
