@@ -285,14 +285,3 @@ Semua digambar di 3 tampak (depan, samping, belakang) dan ikut sisi cahaya; tida
 - `wargaAcak(seed, { lokasi: "pasar" })`: ±55% figuran memakai kostum `KOSTUM_LOKASI[lokasi]` (anak hanya kostum anak), sisanya warga biasa dengan hiasan acak
   (motif, jam, tas, kacamata, masker, sandal, gelang). Lokasi: `kampung pasar sawah sekolah proyek masjid kantor pantai rumahSakit jalan kampus`; `pKostum` mengatur peluang.
 - **Wajib**: tokoh utama berkostum sesuai perannya di naskah, figuran pakai `lokasi` adegan; kondisi baju berubah bila cerita menyebut basah/lumpur/ledakan.
-
-## 8. Tokoh 2.5D & Wajah v2 (STANDAR v2, 18 Des 2026 — `gaya-sinematik.md` §12)
-**Wajah v2 (bawaan semua tokoh `drawRetro`)**: mata putih + pupil hitam + kilap, kelopak atas tebal yang miring ikut emosi (`KELOPAK` per ekspresi: santai, sinis setengah tertutup, marah ujung dalam turun, sedih ujung dalam naik), kelopak bawah naik saat senyum, alis meruncing tebal **selalu di atas rambut/poni**, telinga C (depan & samping), hidung kait kecil, garis pipi saat senyum. `p.wajah = "v1"` = wajah lama (arsip saja). QA: komposisi `LembarKepalaV2`.
-
-**Rig 2.5D** (`src/characters/rig25.tsx`):
-- `RetroCard25` = dua kartu: **badan** (`lapis:"badan"`, di belakang) + **lengan depan** (`lapis:"lengan"`, maju `celah` ≈ 0,14 × tinggi ke kamera, diskala balik sehingga tetap pas di layar). Benda 3D yang dipegang (toples, setang, kapak, HP) jadi `children` dan duduk **di antara** keduanya → badan di belakang benda, jari menggenggam di depannya. Wajib untuk setiap adegan memegang/membawa/mendorong.
-- `raih(p, "L"|"R", [x,y] kanvas, siku)` / `raihDunia(p, sisi, titikDunia, posisi, tinggi, kamera)` — IK numerik semua tampak: tangan menempel tepat di pegangan benda 3D (setang motor, gagang pintu, tali). `kanvasDariDunia()` memetakan titik dunia ke kanvas kartu. Ingat proporsi: tokoh setinggi kartu 1,7 m punya bahu ±0,7 m & jangkauan ±0,3 m — taruh pegangan di jangkauan itu.
-- `smear(poseAt, f)` → pose hantu 1–3 sub-frame saat tangan bergerak > 18 px/frame; berikan ke `RetroCard25 hantu={…}` (ayunan kapak, lempar, tampar, tunjuk kaget).
-- `jalanSampingV2(fase, amp)` / `jalanDepanV2(fase, back, amp)`: jalan memantul (bob ±1,8× lama, squash saat telapak menapak, kepala telat, lengan overlap). `walkSide`/`walkFront` lama hanya untuk arsip.
-- `campurLengan(a, b, k)` untuk menjulurkan tangan ke benda lalu melepasnya secara halus; `lajuTangan` mengukur kecepatan tangan.
-- **Aksi besar sinkron kata kerja**: antisipasi (8–14 frame) → aksi cepat (3–6 frame, smear) → kontak + partikel besar + squash → pantul/tahan. Uji di `UjiTokoh25`.

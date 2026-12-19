@@ -119,15 +119,6 @@ export type CineLook = {
   envMap?: THREE.Texture | null;
 };
 
-/** Look standar v2 (18 Des 2026, acuan ricksclip: saturasi 15-19, kecerahan 110-140): cerah, jenuh, bloom lembut,
- *  bayangan kebiruan + sorotan hangat. Pakai: <CinePost look={{ ...LOOK_V2, dof: ... }} />; golden hour hanya untuk babak tertentu. */
-export const LOOK_V2: CineLook = {
-  exposure: 1.15, env: 0.35, ao: 1.1, aoRadius: 0.6, bloom: 0.75,
-  ink: { strength: 0, contrast: 1.05, saturation: 1.16 },
-  grade: { shadows: "#3a5a9a", highlights: "#ffe2b0", amount: 0.18 },
-  vignette: { offset: 0.35, darkness: 0.25 },
-};
-
 /** Garis tinta dari deteksi tepi kedalaman + grading kontras/saturasi (gaya ilustrasi tegas). */
 const INK_FRAG = `
 uniform float uStr; uniform float uCon; uniform float uSat;

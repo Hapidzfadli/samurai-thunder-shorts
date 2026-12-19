@@ -33,15 +33,6 @@ Aturan:
 4. **Teknis**: semua dunia berada di **satu `<ThreeCanvas>` dan satu linimasa kamera** (`kamera.ts`), ditempatkan **berjauhan di koordinat** (offset ≥ 300 m, mis. dunia B di x = 500) dan dirender hanya saat aktif (`f` di rentang dunia itu) agar ringan. Perpindahan dunia = **potongan**: dua kunci kamera berjarak 1 frame, sehingga `cek_kamera.sh` mengenalinya. Cahaya, langit/HDRI, kabut, dan `CinePost` dipilih per dunia. Halangan (`halangan(f)`) memuat dunia yang aktif saja.
 5. Catat di naskah kolom `dunia` per baris (mis. `utama`, `flashback`) supaya kamera, cahaya, dan audio (ambience/musik boleh berganti) mengikuti.
 
-## 2c. Kamera Ikut-Subjek (STANDAR v2, 18 Des 2026 — `gaya-sinematik.md` §12)
-- **Bawaan video baru**: kamera mengikuti subjek yang bergerak, bukan menunggu di titik tetap. Helper `src/camera/ikutSubjek.ts` (fungsi murni `f → Cam`):
-  `ikut(subj, f, {offset, bidik, fov, lag})` menempel subjek dengan lag pegas; `kejar(subj, f, {belakang, samping, tinggi})` chase relatif arah gerak + banking otomatis dari belokan;
-  `derekIkut(subj, f, f0, f1, dari, ke)` crane naik sambil membidik; `tembus(f, f0, f1, titik[], bidik)` terbang menembus jendela/pintu (Catmull-Rom);
-  `serah(f, f0, f1, kamA, kamB)` alih subjek A → B tanpa potongan (match action, ikuti benda yang dilempar); `jarakIsi(tinggi, porsi, fov)` jarak agar tokoh mengisi porsi layar.
-- **Lensa**: fov 60–75° untuk aksi/medium, 50–60° untuk close-up, kamera 1–3 m dari tokoh; tokoh ≥ 35–40% tinggi layar. Ini **menggantikan** lensa tele 24–40° di §5 untuk video baru.
-- **Potongan**: ≤ 5 per video (QA `potongan` dari `scdet`); sisanya transisi lewat gerak (`serah`, `tembus`, whip-pan ke benda berikut).
-- `subj` boleh posisi tokoh, benda yang dilempar, kendaraan, atau titik tengah dua tokoh yang berinteraksi; `kamera.ts` tetap berisi KUNCI untuk shot statis, `cek_kamera.sh` tetap wajib.
-
 ## 3. Kamera Freestyle Sinematik & Hidup (Video Baru 30 fps)
 Gunakan sistem di `src/camera/freestyle.ts` agar kamera tidak pernah terasa kaku/statis seperti tripod. Pustaka kamera berbasis 30 fps, jadi di video baru (`30 fps`) angka frame & frekuensi dipakai apa adanya. Hanya video 60 fps lama yang perlu `t30(frame)` dari `src/engine/fps.ts` (atau durasi frame `×2` & frekuensi `÷2`):
 
@@ -65,7 +56,7 @@ Gunakan sistem di `src/camera/freestyle.ts` agar kamera tidak pernah terasa kaku
 
 ## 5. Posisi Tokoh terhadap Kamera (Standar Inti 8 Des 2026)
 - **Ukuran di layar**: tokoh utama ≥ 40% tinggi layar pada close-up ekspresi dan 3 dtk pertama (bila subjeknya manusia). Shot lebar/aerial yang memamerkan skala boleh tokoh 10–20%, maksimal 3 dtk, wajah terbaca dan di area terang.
-- **Jarak kamera per jenis shot** (dalam skala dunia, tokoh 2,2 unit): close-up 1,2–2 m, medium 2,5–4 m, wide 6–12 m, aerial 20–60 m. Lensa sedang–tele (fov 24–40°, setara 35–85 mm) untuk close/medium — **video baru: lihat §2c (fov 60–75°, 1–3 m, tokoh ≥ 35–40%)**.
+- **Jarak kamera per jenis shot** (dalam skala dunia, tokoh 2,2 unit): close-up 1,2–2 m, medium 2,5–4 m, wide 6–12 m, aerial 20–60 m. Lensa sedang–tele (fov 24–40°, setara 35–85 mm) untuk close/medium.
 - **Komposisi**: mata di sekitar garis sepertiga atas; ruang kepala cukup; tokoh tidak terpotong di sendi (leher, lutut).
 - **Zona aman 9:16**: jangan letakkan wajah di zona subtitle (y 1300–1400 px) atau di bawah HUD (y < 260 px); periksa di lembar kontak dengan overlay aktif.
 - **Tidak terhalang**: benda latar depan (foreground framing) boleh mengisi tepi frame tetapi tidak menutupi wajah atau aksi utama; uji tiap shot di still pada frame kata kunci narasi.

@@ -10,10 +10,8 @@ import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
 type Pal = { zenith: string; mid: string; low: string; horizon: string; sun: string; cloud: string; cloudLit: string; cloudShade: string; mesa: string[]; ground: string };
-export const SKY_PALETTES: Record<"cerah" | "senja" | "siang" | "malam" | "badai" | "kabut" | "malamKabut", Pal> = {
+export const SKY_PALETTES: Record<"senja" | "siang" | "malam" | "badai" | "kabut" | "malamKabut", Pal> = {
   senja: { zenith: "#3e3a8e", mid: "#a466b0", low: "#f4888c", horizon: "#ffd28a", sun: "#fff6d8", cloud: "#f2a2b4", cloudLit: "#ffe0b0", cloudShade: "#a8709e", mesa: ["#e0948a", "#c87680", "#a85e74"], ground: "#9a5a6e" },
-  /** gaya v2 (acuan ricksclip): biru jenuh + awan lukis besar terang */
-  cerah: { zenith: "#2a78d8", mid: "#4f9ce8", low: "#86c0f2", horizon: "#e4f0fa", sun: "#fffbea", cloud: "#ffffff", cloudLit: "#fffdf4", cloudShade: "#9fb8dc", mesa: ["#8db4d8", "#6f9cc4", "#5a88b2"], ground: "#7a9a60" },
   siang: { zenith: "#4c8ec9", mid: "#87BDDD", low: "#94BEE0", horizon: "#e8dcc2", sun: "#fff8e4", cloud: "#f7ead2", cloudLit: "#fff6df", cloudShade: "#aebbd0", mesa: ["#8eaac4", "#7492b0", "#5f7e9c"], ground: "#6f7a64" },
   badai: { zenith: "#18263a", mid: "#3a4f63", low: "#667f91", horizon: "#d8c4a0", sun: "#fff0c8", cloud: "#4f6376", cloudLit: "#c4ced6", cloudShade: "#243242", mesa: ["#4a6270", "#3a5060", "#2c4050"], ground: "#243642" },
   kabut: { zenith: "#8fb2d0", mid: "#c4d6dc", low: "#ecdcc4", horizon: "#f6e8cc", sun: "#fff4dc", cloud: "#f4eadc", cloudLit: "#fffaf0", cloudShade: "#cfc2b0", mesa: ["#9aaaa0", "#8a9c92", "#7a8e84"], ground: "#8a8a5a" },

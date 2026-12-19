@@ -4,7 +4,7 @@ import { LeleSumur, PratinjauLeleSumur, LS_FRAMES, LS_PICKS } from "./videos/lel
 import { LompatBareng, PratinjauLompatBareng, LB_FRAMES, LB_PICKS } from "./videos/lompat-bareng";
 import { PohonAsam, PratinjauPohonAsam, PA_FRAMES, PA_PICKS } from "./videos/pohon-asam";
 import { PerangRendang, PratinjauPerangRendang, PR_FRAMES, PR_PICKS } from "./videos/perang-rendang";
-import { MobilJemuran, PratinjauMobilJemuran, MJ_FRAMES, MJ_PICKS, HookMobilJemuranV2, HOOK_V2_FRAMES } from "./videos/mobil-jemuran";
+import { MobilJemuran, PratinjauMobilJemuran, MJ_FRAMES, MJ_PICKS } from "./videos/mobil-jemuran";
 import { Biopori, PratinjauBiopori, BP_FRAMES, BP_PICKS } from "./videos/biopori";
 import { KentutBalon, PratinjauKentutBalon, KB_FRAMES, KB_PICKS } from "./videos/kentut-balon";
 import { SungaiBambu, ThumbSungaiBambu, PratinjauSungaiBambu, SB_FRAMES, SB_PICKS } from "./videos/sungai-bambu";
@@ -22,7 +22,6 @@ import { SheetPemeranTacoma, SheetPropertiTacoma, SheetGerakTacoma } from "./vid
 import { OmbakLiar, OMBAK_FPS, OMBAK_FRAMES } from "./videos/ombak-liar";
 import { SheetGayaRetro, UjiGayaRetro } from "./characters/sheets/StyleGuideRetro";
 import { UjiBangunanRetro } from "./characters/sheets/BuildingStyleRetro";
-import { UjiTokoh25, UJI25_FRAMES, LembarWajahV2, LembarKepalaV2, LembarV3 } from "./characters/sheets/UjiTokoh25";
 import { PratinjauLatarLotito } from "./videos/lotito/latar";
 import { KatalogKarakter, KatalogKit, KIT_LIST } from "./kit/katalog";
 import { Lotito, PratinjauLotito, StripLotito, LOTITO_FRAMES, LOTITO_PICKS } from "./videos/lotito";
@@ -208,7 +207,6 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="PratinjauPerangRendang" component={PratinjauPerangRendang} durationInFrames={PR_PICKS.length} fps={30} width={1080} height={1920} />
       <Composition id="MobilJemuran" component={MobilJemuran} durationInFrames={MJ_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
       <Composition id="PratinjauMobilJemuran" component={PratinjauMobilJemuran} durationInFrames={MJ_PICKS.length} fps={30} width={1080} height={1920} />
-      <Composition id="HookMobilJemuranV2" component={HookMobilJemuranV2} durationInFrames={HOOK_V2_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
       <Composition id="LeleSumur" component={LeleSumur} durationInFrames={LS_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
       <Composition id="PratinjauLeleSumur" component={PratinjauLeleSumur} durationInFrames={LS_PICKS.length} fps={30} width={1080} height={1920} />
       <Composition id="Biopori" component={Biopori} durationInFrames={BP_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
@@ -266,10 +264,6 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="SheetGayaRetro" component={SheetGayaRetro} durationInFrames={1} fps={30} width={2400} height={1140} />
       <Composition id="UjiGayaRetro" component={UjiGayaRetro} durationInFrames={3} fps={30} width={1080} height={1920} />
       <Composition id="UjiBangunanRetro" component={UjiBangunanRetro} durationInFrames={3} fps={30} width={1080} height={1920} />
-      <Composition id="UjiTokoh25" component={UjiTokoh25} durationInFrames={UJI25_FRAMES} fps={30} width={1080} height={1920} />
-      <Composition id="LembarWajahV2" component={LembarWajahV2} durationInFrames={1} fps={30} width={3024} height={1042} />
-      <Composition id="LembarKepalaV2" component={LembarKepalaV2} durationInFrames={1} fps={30} width={2520} height={1600} />
-      <Composition id="LembarV3" component={LembarV3} durationInFrames={1} fps={30} width={3600} height={750} />
       {[0, 1, 2, 3].map((i) => (
         <Composition key={i} id={`SheetGerakRetro${i + 1}`} component={SheetGerakRetro} defaultProps={{ part: i }} durationInFrames={1} fps={30} width={2400} height={i < 3 ? 2430 : 980} />
       ))}

@@ -15,7 +15,7 @@ import { CinePost } from "../uji-acuan/cinepost";
 import { Watermark } from "../../engine/ui/Watermark";
 import { ComicVfx, DustBurst, projectWorldToScreen } from "../../engine/fx";
 import type { Vec3 } from "../../engine/types";
-import { RetroCard, RetroInHand, CARD, aksiAt, aksiDariData, RetroCard25, jalanSampingV2, jalanDepanV2, BASE_SIDE, BASE_BACK } from "../../characters";
+import { RetroCard, RetroInHand, CARD, aksiAt, aksiDariData } from "../../characters";
 import type { RetroParams, AksiRow, TimingLike } from "../../characters";
 import { faceAt, type Mood } from "../../characters/faceLife";
 import { bodyAt, type Stance } from "../../characters/bodyLife";
@@ -32,7 +32,7 @@ import AKSI from "./data/aksi.json";
 import { GUE, TETANGGA, TETANGGA_BATIK, DARTO, RATMI, ANAK, WARGA, LEWAT } from "./cast";
 import { SangkarBurung, TampahKerupuk, Kelereng, DaunDebu, PapanFasilitas, Gerbang, GarasiSewa, GelasKopi } from "./dunia";
 import {
-  L, camAt, nightAt, setHookV2, HOOK_V2, motorDz, gerbangGetar, MOTOR_TABRAK, tetAt, gueAt, dartoAt, ratmiAt, anakAt, wargaAt, debuAt, mobilDiGerbang,
+  L, camAt, nightAt, motorDz, gerbangGetar, MOTOR_TABRAK, tetAt, gueAt, dartoAt, ratmiAt, anakAt, wargaAt, debuAt, mobilDiGerbang,
   TOTAL, RUMAH_GUE, RUMAH_TET, RUMAH_KIRI, SEBERANG, PAGAR_Z, MOBIL, MOBIL_ATAP_Y, MOBIL_ATAP_X, MOBIL_KAP, MOBIL_GLB, MOTOR, KURSI_TERAS, LAMPU,
   GARASI_SEWA, MOBIL_SEWA, MOBIL_SKALA, TET_TEGUR, PAPAN, SANGKAR_T, TAMPAH_T, KELERENG_T, PAPAN_T, RATMI_DI,
 } from "./kamera";
@@ -57,7 +57,6 @@ const NOL: Vec3 = [0, 0, 0];
 
 /* ---------------------------------------------------------------- adegan 3D */
 const Adegan: React.FC<{ f: number }> = ({ f }) => {
-  const v2 = HOOK_V2 && f < L.ls(2);
   const env = useSkyEnv();
   const cam = camAt(f);
   const sky = useMemo(() => skyMat(4.0), []);
@@ -118,7 +117,7 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
     <>
       <Rig cam={cam} shake={NOL} />
       <fogExp2 attach="fog" args={[fogCol.getStyle(), 0.009 + night * 0.012]} />
-      <hemisphereLight args={[new THREE.Color("#9cc4e8").lerp(new THREE.Color(v2 ? "#4a68c0" : "#24305a"), night).getStyle(), new THREE.Color("#a8844f").lerp(new THREE.Color(v2 ? "#3a3050" : "#161624"), night).getStyle(), v2 ? 1.05 : 0.9 - night * 0.45]} />
+      <hemisphereLight args={[new THREE.Color("#9cc4e8").lerp(new THREE.Color("#24305a"), night).getStyle(), new THREE.Color("#a8844f").lerp(new THREE.Color("#161624"), night).getStyle(), 0.9 - night * 0.45]} />
       <directionalLight
         position={[cam.look[0] + SUN_DIR[0] * 40, SUN_DIR[1] * 40, cam.look[2] + SUN_DIR[2] * 40]}
         target-position={[cam.look[0], 0, cam.look[2]]}
@@ -211,21 +210,7 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
       <MotorLewat f={f} z={1.2} x0={-26} x1={22} mulai={ls(23)} durasi={110} jeda={260} pengendara={WARGA[3]} warna="#1fa84a" />
 
       {/* tokoh (billboard 2D gaya Hacker Gagal) */}
-      {tp.ada && !v2 && <RetroCard p={tetA.p} props={tetA.props} position={tetPos} height={1.72} card={CARD_PBR} />}
-      {tp.ada && v2 && (() => {
-        // standar v2: jalan memantul (samping lalu membelakangi) sambil memutar kunci mobil — kunci di antara lapis badan & lengan
-        const balik = f >= 62;
-        const jalan = tp.jalan ? (balik ? { ...BASE_BACK, ...jalanDepanV2(f / 17, true, 0.9) } : { ...BASE_SIDE, ...jalanSampingV2(f / 17, 0.9) }) : {};
-        const pt = { ...tetA.p, ...jalan, expr: "bangga" as const, armR: balik ? tetA.p.armR : [52 + 14 * Math.sin(f / 4), 70] as [number, number] } as RetroParams;
-        return (
-          <RetroCard25 p={pt} position={tetPos} height={1.72} card={CARD_PBR}>
-            {!balik && <RetroInHand p={pt} position={tetPos} height={1.72} cam={cam.pos} hand="R" rot={[0, 0, f * 0.5]}>
-              <mesh castShadow><boxGeometry args={[0.05, 0.08, 0.02]} /><meshStandardMaterial color="#1a1c22" roughness={0.3} /></mesh>
-              <mesh position={[0, 0.06, 0]}><torusGeometry args={[0.02, 0.005, 8, 16]} /><meshStandardMaterial color="#d8d8e0" metalness={0.8} roughness={0.2} /></mesh>
-            </RetroInHand>}
-          </RetroCard25>
-        );
-      })()}
+      {tp.ada && <RetroCard p={tetA.p} props={tetA.props} position={tetPos} height={1.72} card={CARD_PBR} />}
       {gp.ada && (
         <>
           <RetroCard p={gueA.p} props={gueA.props} position={guePos} height={1.7} card={CARD_PBR} />
@@ -263,16 +248,15 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
 
       <CinePost
         look={{
-          exposure: v2 ? 1.22 : 1.1 - night * 0.18,
-          env: v2 ? 0.45 : 0.5 * (1 - night * 0.7),
-          ...(v2 ? { ink: { strength: 0, contrast: 1.05, saturation: 1.3 } } : {}),
+          exposure: 1.1 - night * 0.18,
+          env: 0.5 * (1 - night * 0.7),
           envMap: env,
           ao: 1.5,
           aoRadius: 1.0,
-          bloom: v2 ? 0.8 : 0.2 + night * 0.35,
-          dof: v2 ? { focus: cam.look, range: 5, blur: 2.2 } : { focus: cam.look, range: 10, blur: 1.4 },
+          bloom: 0.2 + night * 0.35,
+          dof: { focus: cam.look, range: 10, blur: 1.4 },
           vignette: { offset: 0.32, darkness: 0.38 + night * 0.15 },
-          grade: v2 ? { shadows: "#2c4aa0", highlights: "#ffcf88", amount: 0.3 } : grade,
+          grade,
         }}
       />
     </>
@@ -380,12 +364,8 @@ const Callout2D: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
-/** Uji standar v2 (18 Des 2026): hook 0 – ls(2) dengan kamera ikut-subjek, tokoh 2.5D besar, malam lebih cerah & jenuh. */
-export const HOOK_V2_FRAMES = L.ls(2);
-export const HookMobilJemuranV2: React.FC<{ withAudio?: boolean }> = ({ withAudio = true }) => <MobilJemuran withAudio={withAudio} v2 />;
-export const MobilJemuran: React.FC<{ withAudio?: boolean; v2?: boolean }> = ({ withAudio = true, v2 = false }) => {
+export const MobilJemuran: React.FC<{ withAudio?: boolean }> = ({ withAudio = true }) => {
   const f = useCurrentFrame();
-  setHookV2(v2);
   return (
     <AbsoluteFill style={{ background: "#e9cfa6" }}>
       <ThreeCanvas width={1080} height={1920} shadows camera={{ fov: 40, near: 0.03, far: 900, position: [2, 1, 10] }} gl={{ antialias: false }}>

@@ -9,7 +9,6 @@
 import TIMING from "./data/timing.json";
 import { buatLinimasa } from "../../engine/linimasa";
 import { splinePchip, halanganRumah, halanganTokoh, type KunciKamera, type Halangan, type V3 } from "../../camera/jalur";
-import { ikut, serah } from "../../camera/ikutSubjek";
 import type { Cam } from "../../camera/types";
 
 export const L = buatLinimasa(TIMING);
@@ -202,22 +201,7 @@ export const KUNCI: KunciKamera[] = [
   [TOTAL, -1.2, 1.4, -5.05, -2.3, 1.05, -5.35, 36, 0],
 ];
 
-/* ---------------------------------------------------------------- uji standar v2 (hook 0 – ls(2)) */
-/** true = hook memakai kamera ikut-subjek v2 (komposisi HookMobilJemuranV2). Diset oleh komponen sebelum render frame. */
-export let HOOK_V2 = false;
-export const setHookV2 = (b: boolean) => { HOOK_V2 = b; };
-const tetJalur = (f: number): V3 => tetAt(Math.max(0, f)).at;
-/** kamera hook v2: ikut tetangga (lensa lebar, ±2 m, tokoh ±45% layar) lalu serah ke mobil baru tanpa potongan */
-export const camHookV2 = (f: number): Cam => {
-  const A = (g: number) => ikut(tetJalur, g, { offset: [-1.9, 1.05, 2.3], bidik: [-0.7, 0.8, -0.5], fov: 64, lag: 7, roll: 4 * Math.cos(g / 40) });
-  const B = (g: number): Cam => {
-    const k = smooth((g - 96) / 90);
-    return { pos: lerpV([3.3, 0.85, 1.9], [2.2, 0.72, 0.75], k), look: lerpV([0.9, 0.85, -1.4], [0.4, 0.8, -1.45], k), fov: 62 - 4 * k, roll: -3 * (1 - k) };
-  };
-  return serah(f, 78, 112, A, B);
-};
 export const camAt = (f: number): Cam => {
-  if (HOOK_V2 && f < ls(2)) return camHookV2(f);
   const [px, py, pz, lx, ly, lz, fov, roll] = splinePchip(KUNCI, f);
   return { pos: [px, py, pz], look: [lx, ly, lz], fov, roll };
 };

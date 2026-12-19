@@ -10,4 +10,3 @@ export * from "./ekspresiTag";
 export * from "./warga";
 export * from "./pakaian";
 export * from "./kostum";
-export * from "./rig25";

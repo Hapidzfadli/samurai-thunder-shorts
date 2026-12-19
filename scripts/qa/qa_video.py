@@ -13,9 +13,6 @@ GALAT (QA_GAGAL, kode 1):
 PERINGATAN (tetap QA_LOLOS):
   - durasi di luar target format (standar-cerita.md)
   - kedip: lonjakan kecerahan yang berbalik dalam <= 5 frame (bukan potongan biasa)
-  - GAYA v2 (18 Des 2026, acuan ricksclip; gaya-sinematik.md §12): rerata saturasi SATAVG
-    < 13 (pucat; acuan 15,6-19,2), rerata kecerahan YAVG < 100 atau > 150 (acuan 108-145),
-    potongan kamera (scdet > 12) lebih dari 5 per 60 dtk (acuan 1-5 per video)
 Keluaran di DIR (bawaan <video>_qa/): lembar.jpg (1 frame/dtk, bernomor frame),
 curiga.jpg (frame yang ditandai, sebelum/sesudah), laporan.txt. Mode --pratinjau
 (render skala kecil) hanya memeriksa gambar: tanpa resolusi/ukuran/loudness.
@@ -32,7 +29,6 @@ POLOS_MIN_FRAME = 4    # >= 4 frame: peringatan
 POLOS_GAGAL = 12       # >= 12 frame (0,4 dtk): galat
 NETRAL = 14            # |U-128|,|V-128| di bawah ini = warna netral (abu/krem/putih: dinding), bukan langit
 KEDIP = 12             # lonjakan YAVG per frame
-SAT_MIN, Y_MIN, Y_MAX, POTONG_PER_MENIT = 13.0, 100.0, 150.0, 5  # gaya v2
 FONT = next((f for f in ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
                          "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"] if os.path.exists(f)), None)
 
@@ -123,22 +119,6 @@ def main() -> int:
         awas.append(f"kedip kecerahan frame {a0}-{b0}")
         curiga += [max(0, a0 - 2), a0, b0 + 2]
     info.append(f"{n} frame dianalisis; {len(potongan)} lonjakan satu arah (potongan wajar); rentang luma terkecil {min(HI[i] - LO[i] for i in range(n)):.0f}")
-
-    # 3b. gaya v2: saturasi/kecerahan bingkai penuh + jumlah potongan kamera (sama dengan cara ukur acuan)
-    g = run(["ffmpeg", "-nostats", "-i", vid, "-vf", "fps=2,scale=270:-2,signalstats,metadata=print:file=-", "-an", "-f", "null", "-"]).stdout
-    sat = [float(x) for x in re.findall(r"lavfi\.signalstats\.SATAVG=([\d.]+)", g)]
-    yv = [float(x) for x in re.findall(r"lavfi\.signalstats\.YAVG=([\d.]+)", g)]
-    sc = run(["ffmpeg", "-nostats", "-i", vid, "-vf", "scale=270:-2,scdet=t=12,metadata=print:file=-", "-an", "-f", "null", "-"]).stdout
-    potong = len(re.findall(r"lavfi\.scd\.time=", sc))
-    if sat and yv:
-        ms, my = sum(sat) / len(sat), sum(yv) / len(yv)
-        info.append(f"gaya v2: saturasi {ms:.1f} (acuan 15,6-19,2), kecerahan {my:.1f} (acuan 108-145), potongan {potong}")
-        if ms < SAT_MIN:
-            awas.append(f"warna pucat: saturasi rata-rata {ms:.1f} < {SAT_MIN:g} (naikkan grade/ink saturation, langit biru, properti berwarna)")
-        if not Y_MIN <= my <= Y_MAX:
-            awas.append(f"kecerahan rata-rata {my:.1f} di luar {Y_MIN:g}-{Y_MAX:g} (exposure / cahaya isi)")
-        if potong > max(5, POTONG_PER_MENIT * dur / 60):
-            awas.append(f"{potong} potongan kamera > {POTONG_PER_MENIT}/menit: ganti dengan kamera ikut-subjek / transisi lewat benda")
 
     # 4. lembar kontak bernomor + frame curiga (nomor frame asli ditulis sebelum fps/select)
     lab = (f"drawtext=fontfile={FONT}:text='%{{n}}':x=8:y=8:fontsize=26:fontcolor=yellow:box=1:boxcolor=black@0.6," if FONT else "")

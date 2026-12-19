@@ -80,13 +80,6 @@ export type RetroParams = {
   blink?: boolean;
   mouthOpen?: number;
   /* ---- rig wajah kontinu (opsional; bila diisi menimpa kedip/mulut biner. Lihat faceLife.ts) ---- */
-  /** gaya wajah: "v2" (bawaan sejak 18 Des 2026: mata putih + pupil + kelopak tebal, alis meruncing selalu di atas rambut,
-   *  telinga C, hidung kait, garis pipi) atau "v1" (wajah lama, untuk arsip) */
-  wajah?: "v1" | "v2" | "v3";
-  /** v3: cahaya adegan pada tokoh — warna sisi kunci (arah `light`) & sisi isi, kekuatan 0..1 */
-  cahaya?: { kunci: string; isi: string; kuat?: number };
-  /** v3: saku dada (bawaan ada) */
-  saku?: boolean;
   lidL?: number; // 0 terbuka .. 1 tertutup, mata kiri kanvas
   lidR?: number;
   browL?: [number, number]; // [kemiringan derajat (+ = ujung dalam turun/marah), angkat -1..1] ditambahkan ke ekspresi
@@ -110,8 +103,6 @@ export type RetroParams = {
   kondisi?: Kondisi; // basah/lumpur/debu/sobek/gosong 0..1
   teksKaos?: string; // tulisan di dada kaos ("\n" = baris baru)
   teksKaosWarna?: string;
-  /** 2.5D berlapis (rig25.tsx): "badan" = semua kecuali lengan depan, "lengan" = lengan depan saja; bawaan = semua */
-  lapis?: "semua" | "badan" | "lengan";
 };
 export type Tangan = "bulat" | "genggam" | "tunjuk" | "jempol" | "telapak";
 export const TANGAN: readonly Tangan[] = ["bulat", "genggam", "tunjuk", "jempol", "telapak"] as const;
@@ -146,7 +137,6 @@ const dark = (c: string, k: number) => mix(c, "#2a1630", k); // gelap condong un
 /** Palet kulit kepala. Bawaan = putih khas + bayangan lavender; `skin` = warna kulit warga. */
 const kulit = (p: RetroParams) => {
   const k = p.skin;
-  if (!k && p.wajah === "v3") return { hi: "#fffbf2", base: "#f6eedf", lo: "#ecdfc8", cel: "#d9c6a6", dagu: "rgba(150,110,70,0.28)", lid: "#e6d6ba", hidung: "#f6eedf" };
   if (!k) return { hi: "#ffffff", base: "#f4f0f2", lo: "#e6dee8", cel: "#cbbfd8", dagu: "rgba(160,140,190,0.35)", lid: "#d9cfe0", hidung: "#f4eeee" };
   return { hi: lite(k, 0.28), base: k, lo: dark(k, 0.1), cel: dark(k, 0.24), dagu: "rgba(70,40,60,0.25)", lid: dark(k, 0.16), hidung: lite(k, 0.12) };
 };
@@ -511,12 +501,11 @@ const drawBody = (c: CanvasRenderingContext2D, p: RetroParams, r: Rig) => {
       c.beginPath(); c.ellipse(cx - 14, wy + 7, 13, 8, -0.3, 0, 7); c.ellipse(cx + 14, wy + 7, 13, 8, 0.3, 0, 7); c.fill(); c.stroke();
     }
   }
-  if (v3(p)) kainDetail(c, p, cx, bodyTop, s.bw, s.bh, light, p.pants ? pyPants : hipY);
   teksKaos(c, p, geo);
   // lipatan kain: lengkung putih tipis (seperti sorotan kain di referensi)
   c.strokeStyle = "rgba(255,255,255,0.55)"; c.lineWidth = 5; c.lineCap = "round";
   const fy = bodyTop + s.bh * 0.5;
-  if (!v3(p)) [[-0.26, 0], [-0.22, 0.1], [0.24, 0.05]].forEach(([dx, dy], i) => { const x = cx + dx * s.bw, y = fy + dy * s.bh; c.beginPath(); c.moveTo(x - 14, y); c.quadraticCurveTo(x, y + 9 + i * 2, x + 16, y - 2); c.stroke(); });
+  [[-0.26, 0], [-0.22, 0.1], [0.24, 0.05]].forEach(([dx, dy], i) => { const x = cx + dx * s.bw, y = fy + dy * s.bh; c.beginPath(); c.moveTo(x - 14, y); c.quadraticCurveTo(x, y + 9 + i * 2, x + 16, y - 2); c.stroke(); });
   kondisiKain(c, p, geo);
   c.restore();
   ink(c, path);
@@ -597,147 +586,6 @@ const drawHair = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, cy: n
   ink(c, cap, 12);
 };
 
-/* ------------------------------------------------------------ wajah v2 (acuan ricksclip) */
-const v2 = (p: RetroParams) => p.wajah !== "v1";
-/** kelopak istirahat per ekspresi: [atas 0..1, bawah 0..1, kemiringan ujung dalam (+ = turun, px/R)] */
-const KELOPAK: Record<string, [number, number, number]> = {
-  senang: [0.1, 0.24, 0], nyengir: [0.28, 0.2, 0.02], tertawa: [0.2, 0.4, 0], datar: [0.45, 0.05, 0], licik: [0.5, 0.12, 0.05],
-  bangga: [0.52, 0.12, -0.03], marah: [0.3, 0.1, 0.13], sedih: [0.34, 0.05, -0.1], takut: [0, 0, -0.08], kaget: [0, 0, 0],
-  bingung: [0.2, 0.08, 0], lega: [0.55, 0.2, -0.05], fokus: [0.32, 0.1, 0.06],
-};
-/** Mata v2: bola putih + pupil hitam + kelopak atas tebal (miring ikut emosi) + kelopak bawah (pipi naik saat senyum). */
-const mataV2 = (c: CanvasRenderingContext2D, p: RetroParams, x: number, y: number, R: number, d: number, atas: number, bawah: number, miring: number, besar: boolean, px: number, py: number, sempit = 1) => {
-  const K = kulit(p);
-  const rw = R * (besar ? 0.175 : 0.155) * sempit, rh = R * (besar ? 0.2 : 0.175);
-  const eye = new Path2D(); eye.ellipse(x, y, rw, rh, 0, 0, Math.PI * 2);
-  c.save();
-  c.fillStyle = "#fbfaf7"; c.fill(eye);
-  c.clip(eye);
-  c.fillStyle = INK; c.beginPath(); c.arc(x + px, y + py + R * 0.02, R * (besar ? 0.065 : 0.075), 0, 7); c.fill();
-  c.fillStyle = "rgba(255,255,255,0.9)"; c.beginPath(); c.arc(x + px - R * 0.025, y + py - R * 0.01, R * 0.022, 0, 7); c.fill();
-  const t = miring * R; // ujung dalam (ke arah tengah wajah) turun t px
-  const yIn = (yy: number) => [d === 1 ? yy + t : yy, d === -1 ? yy + t : yy]; // [kiri, kanan]
-  const ly = y - rh + rh * 2 * atas;
-  const [yl, yr] = yIn(ly);
-  if (atas > 0.01 || Math.abs(t) > 0.5) {
-    c.fillStyle = K.lid; c.beginPath(); c.moveTo(x - rw * 1.2, y - rh * 1.3); c.lineTo(x + rw * 1.2, y - rh * 1.3); c.lineTo(x + rw * 1.2, yr); c.quadraticCurveTo(x, Math.min(yl, yr) - 3, x - rw * 1.2, yl); c.closePath(); c.fill();
-  }
-  const by = y + rh - rh * 2 * bawah;
-  if (bawah > 0.01) { c.fillStyle = K.lid; c.beginPath(); c.moveTo(x - rw * 1.2, y + rh * 1.3); c.lineTo(x + rw * 1.2, y + rh * 1.3); c.lineTo(x + rw * 1.2, by + 2); c.quadraticCurveTo(x, by - rh * 0.35, x - rw * 1.2, by + 2); c.closePath(); c.fill(); }
-  c.restore();
-  c.strokeStyle = INK; c.lineWidth = 6; c.stroke(eye);
-  // garis kelopak atas tebal (ciri khas): mengikuti tepi kelopak, sedikit melebar ke luar
-  c.lineCap = "round"; c.lineWidth = 8.5; c.beginPath();
-  if (atas > 0.01 || Math.abs(t) > 0.5) { c.moveTo(x - rw * 1.08, yl); c.quadraticCurveTo(x, Math.min(yl, yr) - 4, x + rw * 1.08, yr); }
-  else c.ellipse(x, y, rw, rh, 0, Math.PI * 1.08, Math.PI * 1.92);
-  c.stroke();
-};
-const v3 = (p: RetroParams) => p.wajah === "v3";
-/** Mata v3 (acuan ricksclip): pupil hitam kecil + SATU garis kelopak tebal di atasnya, tanpa bola mata bergaris. */
-const mataV3 = (c: CanvasRenderingContext2D, p: RetroParams, x: number, y: number, R: number, d: number, e: string, atas: number, miring: number, px: number, py: number) => {
-  if (e === "kaget" || e === "takut") {
-    c.fillStyle = "#ffffff"; c.beginPath(); c.arc(x, y, R * 0.125, 0, 7); c.fill();
-    c.strokeStyle = INK; c.lineWidth = 6; c.stroke();
-    c.fillStyle = INK; c.beginPath(); c.arc(x + px * 0.6, y + R * 0.01, R * 0.05, 0, 7); c.fill();
-    return;
-  }
-  const w = R * 0.12, t = miring * R * 1.2;
-  const ly = y - R * 0.05 + atas * R * 0.09;
-  const yl = ly + (d === 1 ? t : 0), yr = ly + (d === -1 ? t : 0);
-  // pupil di bawah garis kelopak (bagian atas terpotong kelopak)
-  c.save();
-  c.beginPath(); c.moveTo(x - w * 1.5, yl); c.lineTo(x + w * 1.5, yr); c.lineTo(x + w * 1.5, y + R * 0.3); c.lineTo(x - w * 1.5, y + R * 0.3); c.closePath(); c.clip();
-  c.fillStyle = INK; c.beginPath(); c.ellipse(x + px, y + R * 0.035 + py, R * 0.058, R * 0.07, 0, 0, 7); c.fill();
-  c.fillStyle = "rgba(255,255,255,0.85)"; c.beginPath(); c.arc(x + px - R * 0.02, y + R * 0.01 + py, R * 0.017, 0, 7); c.fill();
-  c.restore();
-  c.strokeStyle = INK; c.lineWidth = 9; c.lineCap = "round";
-  c.beginPath(); c.moveTo(x - w, yl); c.quadraticCurveTo(x, Math.min(yl, yr) - R * 0.03, x + w, yr); c.stroke();
-};
-/** Detail kain v3: tekstur lukis (sapuan halus), lipatan lembut, jahitan, saku dada — dalam klip badan. */
-const kainDetail = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, top: number, bw: number, bh: number, light: number, pyPants: number) => {
-  const sd = (p.seed ?? 3) * 977 + 13;
-  let st = sd; const rnd = () => { st = (st * 16807) % 2147483647; return st / 2147483647; };
-  const base = p.shirt ?? "#888888";
-  // 1. sapuan kuas halus (tekstur kain lukis)
-  c.save(); c.lineCap = "round";
-  for (let i = 0; i < 70; i++) {
-    const x = cx + (rnd() - 0.5) * bw * 1.05, y = top + rnd() * bh, L = 18 + rnd() * 30, a = -0.25 + rnd() * 0.5;
-    c.strokeStyle = rnd() < 0.5 ? "rgba(255,250,235,0.05)" : "rgba(40,20,30,0.05)"; c.lineWidth = 6 + rnd() * 8;
-    c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * L, y + Math.sin(a) * L); c.stroke();
-  }
-  // 2. lipatan: dari ketiak menyerong ke dalam + kerut di pinggang (gelap lembut + sorot di sebelahnya)
-  const lip = (x0: number, y0: number, x1: number, y1: number, bend: number, w = 7) => {
-    c.strokeStyle = mix(base, "#2a1630", 0.45); c.globalAlpha = 0.65; c.lineWidth = w;
-    c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo((x0 + x1) / 2 + bend, (y0 + y1) / 2, x1, y1); c.stroke();
-    c.strokeStyle = mix(base, "#ffffff", 0.35); c.globalAlpha = 0.4; c.lineWidth = w * 0.55;
-    c.beginPath(); c.moveTo(x0 + 5, y0 + 4); c.quadraticCurveTo((x0 + x1) / 2 + bend + 5, (y0 + y1) / 2 + 4, x1 + 5, y1 + 4); c.stroke();
-    c.globalAlpha = 1;
-  };
-  [-1, 1].forEach((d) => {
-    lip(cx + d * bw * 0.46, top + bh * 0.16, cx + d * bw * 0.22, top + bh * 0.34, d * -6);
-    lip(cx + d * bw * 0.44, top + bh * 0.3, cx + d * bw * 0.26, top + bh * 0.42, d * -4, 5);
-  });
-  const wy = pyPants - 22;
-  [[-0.3, 0], [0.05, 6], [0.28, -2]].forEach(([dx, dy]) => lip(cx + dx * bw - 18, wy + dy, cx + dx * bw + 18, wy + dy - 6, 6, 5));
-  // 3. jahitan: kelim bawah baju & jahitan bahu (garis putus-putus)
-  c.save(); c.setLineDash([7, 6]); c.strokeStyle = mix(base, "#1a1018", 0.5); c.globalAlpha = 0.55; c.lineWidth = 2.5;
-  c.beginPath(); c.moveTo(cx - bw, pyPants - 9); c.lineTo(cx + bw, pyPants - 9); c.stroke();
-  [-1, 1].forEach((d) => { c.beginPath(); c.moveTo(cx + d * bw * 0.18, top + 4); c.quadraticCurveTo(cx + d * bw * 0.34, top + bh * 0.06, cx + d * bw * 0.5, top + bh * 0.1); c.stroke(); });
-  c.restore();
-  // 4. saku dada (sisi terang) dengan tutup & jahitan
-  if (p.saku !== false) {
-    const sx = cx + light * bw * 0.2, sy = top + bh * 0.22, w = bw * 0.22, h = bh * 0.17;
-    c.fillStyle = mix(base, "#2a1630", 0.1); c.strokeStyle = mix(base, "#1a1018", 0.55); c.lineWidth = 3.5;
-    c.beginPath(); c.roundRect(sx - w / 2, sy, w, h, 6); c.fill(); c.stroke();
-    c.fillStyle = mix(base, "#2a1630", 0.2); c.beginPath(); c.roundRect(sx - w / 2 - 2, sy - 2, w + 4, h * 0.32, 5); c.fill(); c.stroke();
-    c.save(); c.setLineDash([5, 5]); c.globalAlpha = 0.5; c.lineWidth = 2; c.beginPath(); c.roundRect(sx - w / 2 + 5, sy + h * 0.38, w - 10, h * 0.5, 4); c.stroke(); c.restore();
-  }
-  // 5. celana: lipatan lutut-pinggul + garis setrika
-  if (p.pants) {
-    c.strokeStyle = mix(p.pants, "#000000", 0.35); c.globalAlpha = 0.5; c.lineWidth = 4;
-    [-1, 1].forEach((d) => { c.beginPath(); c.moveTo(cx + d * bw * 0.25, pyPants + 12); c.lineTo(cx + d * bw * 0.22, pyPants + 60); c.stroke(); });
-    c.globalAlpha = 1;
-  }
-  c.restore();
-};
-
-/** Telinga C tampak depan (di belakang kepala, ditutup rambut/topi bila ada). */
-const telingaDepan = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, cy: number, R: number, light: number) => {
-  if (!v2(p) || v3(p) || p.hat === "hijab") return;
-  const K = kulit(p);
-  [-1, 1].forEach((d) => {
-    const x = cx + d * R * 0.96 + d * Math.max(0, d * (p.turn ?? 0)) * -R * 0.25, y = cy + R * 0.1;
-    c.save();
-    c.beginPath(); c.ellipse(x, y, R * 0.15, R * 0.21, d * 0.18, 0, 7);
-    c.fillStyle = d === -light ? K.cel : K.base; c.fill();
-    c.strokeStyle = INK; c.lineWidth = 9; c.stroke();
-    c.lineWidth = 5; c.lineCap = "round"; c.beginPath();
-    if (d > 0) c.arc(x - R * 0.01, y, R * 0.075, -1.25, 1.35); else c.arc(x + R * 0.01, y, R * 0.075, Math.PI - 1.35, Math.PI + 1.25);
-    c.stroke();
-    c.restore();
-  });
-};
-/** Telinga tampak samping (profil menghadap kanan). */
-const telingaSamping = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, cy: number, R: number) => {
-  if (!v2(p) || p.hat === "hijab") return;
-  const K = kulit(p);
-  const x = cx - R * 0.02, y = cy + R * 0.12;
-  c.save();
-  c.beginPath(); c.ellipse(x, y, R * 0.15, R * 0.2, -0.15, 0, 7); c.fillStyle = K.base; c.fill();
-  c.strokeStyle = INK; c.lineWidth = 8; c.stroke();
-  c.fillStyle = K.cel; c.beginPath(); c.ellipse(x + R * 0.01, y + R * 0.01, R * 0.07, R * 0.1, -0.15, 0, 7); c.fill();
-  c.lineWidth = 5; c.lineCap = "round"; c.beginPath(); c.arc(x - R * 0.01, y, R * 0.08, Math.PI - 1.3, Math.PI + 1.3); c.stroke();
-  c.restore();
-};
-/** Bentuk alis v2: tebal di ujung dalam, meruncing ke luar (dalam koordinat lokal; `dalam` = +1 bila ujung dalam di x+). */
-const alisV2 = (c: CanvasRenderingContext2D, L: number, dalam: number) => {
-  const xi = dalam * L, xo = -dalam * L;
-  c.beginPath();
-  c.moveTo(xo, 3); c.quadraticCurveTo(0, -11, xi, -4); c.lineTo(xi, 8); c.quadraticCurveTo(0, 2, xo, 6); c.closePath();
-  c.fillStyle = INK; c.fill();
-  c.lineWidth = 6; c.lineJoin = "round"; c.strokeStyle = INK; c.stroke();
-};
-
 /** Alis (dipisah supaya tokoh ber-rig bisa menggambarnya SETELAH rambut, tidak tertutup poni). */
 const drawBrows = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, cy: number, R: number) => {
   const e = p.expr ?? "senang";
@@ -762,19 +610,6 @@ const drawBrows = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, cy: 
     const bp = d === -1 ? p.browL : p.browR;
     if (bp) { a += d * -(bp[0] * Math.PI) / 180; lift -= bp[1] * R * 0.2; }
     c.save(); c.translate(x, y + lift); c.rotate(a);
-    if (v3(p)) {
-      c.strokeStyle = p.hairColor && p.hair !== "bald" ? mix(p.hairColor, INK, 0.5) : INK; c.lineWidth = 13;
-      c.beginPath(); c.moveTo(-R * 0.115, 2); c.quadraticCurveTo(0, -5, R * 0.115, 1); c.stroke();
-      c.restore();
-      return;
-    }
-    if (v2(p)) {
-      // halo tipis warna kulit supaya alis terbaca di atas poni gelap
-      c.save(); c.strokeStyle = "rgba(255,255,255,0.55)"; c.lineWidth = 7; c.beginPath(); c.moveTo(d * R * 0.15, 4); c.quadraticCurveTo(0, -12, -d * R * 0.15, -3); c.stroke(); c.restore();
-      alisV2(c, R * 0.14, -d);
-      c.restore();
-      return;
-    }
     c.beginPath(); c.moveTo(-R * 0.12, 3); c.quadraticCurveTo(0, -6, R * 0.12, 1);
     if (p.browL || p.browR) { const lw0 = c.lineWidth, ss = c.strokeStyle; c.strokeStyle = "rgba(255,255,255,0.7)"; c.lineWidth = lw0 + 6; c.stroke(); c.strokeStyle = ss; c.lineWidth = lw0; }
     c.stroke();
@@ -791,9 +626,8 @@ const drawFace = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, cy: n
   const lk = (p.look ?? 0) * 5;
   const lid = p.blink ? 1 : e === "licik" ? 0.4 : e === "datar" ? 0.42 : e === "nyengir" ? 0.25 : e === "sedih" ? 0.35 : e === "bangga" ? 0.48 : 0;
   const rigged = p.lidL !== undefined || p.lidR !== undefined;
-  // bayangan rongga mata (kelopak atas lembut) — tidak dipakai wajah v3 (acuan: wajah bersih)
+  // bayangan rongga mata (kelopak atas lembut)
   c.save();
-  if (v3(p)) c.globalAlpha = 0;
   c.fillStyle = "rgba(150,120,175,0.2)";
   [-1, 1].forEach((d) => { c.beginPath(); c.ellipse(fx + d * sep, ey - R * 0.1, R * 0.17, R * 0.1, 0, Math.PI, Math.PI * 2); c.fill(); });
   c.restore();
@@ -810,21 +644,6 @@ const drawFace = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, cy: n
     const big = e === "kaget" || e === "takut";
     const lidV = rigged ? (d === -1 ? p.lidL : p.lidR) ?? 0 : lid;
     const eyY = ey + (p.lookY ?? 0) * 4;
-    if (v3(p) && !(e === "tertawa" && !rigged && !p.blink)) {
-      const [a0, , m0] = KELOPAK[e] ?? [0.15, 0.08, 0];
-      const brow = (d === -1 ? p.browL : p.browR)?.[0] ?? 0;
-      if (p.blink) { c.strokeStyle = INK; c.lineWidth = 9; c.lineCap = "round"; c.beginPath(); c.moveTo(x - R * 0.11, eyY + R * 0.03); c.quadraticCurveTo(x, eyY + R * 0.06, x + R * 0.11, eyY + R * 0.03); c.stroke(); return; }
-      mataV3(c, p, x, eyY + R * 0.04, R, d, e, rigged ? lidV : a0, m0 + brow * 0.004, lk * 1.6, (p.lookY ?? 0) * 5);
-      return;
-    }
-    if (v2(p) && !(e === "tertawa" && !rigged && !p.blink)) {
-      const [a0, b0, m0] = KELOPAK[e] ?? [0.15, 0.08, 0];
-      const atas = p.blink ? 1 : rigged ? lidV : a0;
-      const brow = (d === -1 ? p.browL : p.browR)?.[0] ?? 0;
-      const sempit = e === "bingung" && d === -1 ? 0.7 : 1;
-      mataV2(c, p, x, eyY, R, d, atas, p.blink ? 0 : b0, m0 + brow * 0.004, big, lk * 2.2, (p.lookY ?? 0) * 6, sempit);
-      return;
-    }
     if (e === "tertawa" && !rigged) {
       // mata terpejam memeras: chevron > <
       c.strokeStyle = INK; c.lineWidth = 9; c.lineCap = "round"; c.lineJoin = "round";
@@ -882,23 +701,10 @@ const drawFace = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, cy: n
     }
     c.restore();
   });
-  if (!(p.browL || p.browR) && !v2(p)) drawBrows(c, p, cx, cy, R);
-  if (v2(p) && !v3(p)) {
-    // hidung kait kecil + bayangan lembut
-    const nx = fx + turn * R * 0.12, ny = cy + R * 0.2;
-    c.save(); c.fillStyle = "rgba(150,120,170,0.22)"; c.beginPath(); c.ellipse(nx + R * 0.02, ny + R * 0.04, R * 0.07, R * 0.04, 0, 0, 7); c.fill();
-    c.strokeStyle = INK; c.lineWidth = 6; c.lineCap = "round"; c.beginPath(); c.arc(nx, ny, R * 0.06, -Math.PI * 0.45, Math.PI * 0.62); c.stroke(); c.restore();
-    // garis pipi saat senyum
-    if (e === "senang" || e === "nyengir" || e === "tertawa" || e === "bangga") {
-      c.save(); c.strokeStyle = "rgba(40,24,40,0.55)"; c.lineWidth = 5; c.lineCap = "round";
-      [-1, 1].forEach((d) => { const x = fx + d * R * 0.46 + turn * 6, y = cy + R * 0.36; c.beginPath(); c.arc(x - d * R * 0.08, y, R * 0.09, d > 0 ? -0.9 : Math.PI - 0.5, d > 0 ? 0.5 : Math.PI + 0.9); c.stroke(); });
-      c.restore();
-    }
-  }
+  if (!(p.browL || p.browR)) drawBrows(c, p, cx, cy, R);
   // mulut
   const my = cy + R * 0.42, mx = fx + turn * 6;
   c.lineCap = "round"; c.lineJoin = "round";
-  if (v3(p)) { c.save(); c.translate(mx, my); c.scale(0.66, 0.66); c.translate(-mx, -my); }
   const mouthFill = (path: Path2D, teeth: "top" | "grid" | "none", tongue = false) => {
     c.fillStyle = "#4a1820"; c.fill(path);
     c.save(); c.clip(path);
@@ -988,7 +794,6 @@ const drawFace = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, cy: n
     c.fillStyle = p.hairColor ?? INK; c.strokeStyle = INK; c.lineWidth = 4;
     [-1, 1].forEach((d) => { c.beginPath(); c.moveTo(mx, my - R * 0.12); c.quadraticCurveTo(mx + d * R * 0.2, my - R * 0.24, mx + d * R * 0.3, my - R * 0.06); c.quadraticCurveTo(mx + d * R * 0.16, my - R * 0.1, mx, my - R * 0.06); c.closePath(); c.fill(); c.stroke(); });
   }
-  if (v3(p)) c.restore();
   if (p.glasses === "round") {
     c.strokeStyle = INK; c.lineWidth = 6;
     [-1, 1].forEach((d) => { c.beginPath(); c.arc(fx + d * sep, ey, R * 0.19, 0, 7); c.fillStyle = "rgba(170,160,200,0.25)"; c.fill(); c.stroke(); });
@@ -1282,7 +1087,6 @@ export const retroHead = (c: CanvasRenderingContext2D, p0: RetroParams, cx: numb
   const back = isBackView(p);
   const head = headPath(cx, cy, R);
   const K = kulit(p);
-  if (!back) telingaDepan(c, p, cx, cy, R, light);
   // kepala putih (atau warna kulit warga) + bayangan cel tegas di sisi jauh
   c.save(); c.clip(head);
   const g = c.createRadialGradient(cx + light * R * 0.35, cy - R * 0.4, R * 0.1, cx, cy, R * 1.3);
@@ -1300,7 +1104,7 @@ export const retroHead = (c: CanvasRenderingContext2D, p0: RetroParams, cx: numb
   if (p.hat === "hijab") { /* rambut tertutup hijab */ }
   else if (back) drawHairBack(c, p, cx, cy, R, light);
   else drawHair(c, p, cx, cy, R, head, light);
-  if (!back && (p.browL || p.browR || v2(p))) drawBrows(c, p, cx, cy, R);
+  if (!back && (p.browL || p.browR)) drawBrows(c, p, cx, cy, R);
   drawHat(c, p, cx, cy, R, light, back ? "back" : "front");
   aksKepala(c, p, cx, cy, R, back ? "back" : "front", light);
 };
@@ -1341,11 +1145,9 @@ const drawRetroFront = (c: CanvasRenderingContext2D, p: RetroParams) => {
     drawTongkat(c, tip(el[0], el[1], L, a[0] + a[1]), typeof p.tongkat === "string" ? p.tongkat : "#8a5a32", -1);
   }
   aksDepanBadan(c, p, geo);
-  bagianLengan(() => {
-    drawArm(c, p, r, "L");
-    drawArm(c, p, r, "R");
-    aksLengan(c, p, geo);
-  });
+  drawArm(c, p, r, "L");
+  drawArm(c, p, r, "R");
+  aksLengan(c, p, geo);
   c.save();
   if (p.headTilt) { c.translate(r.headCx, r.headCy + r.R); c.rotate(R_(p.headTilt)); c.translate(-r.headCx, -r.headCy - r.R); }
   // bayangan kepala ke badan
@@ -1473,53 +1275,7 @@ const geoDepan = (p: RetroParams, r: Rig): GeoBadan => {
   };
 };
 
-/* ---------- lapisan 2.5D: kontek "bisu" yang tetap menjalankan transformasi tetapi tidak melukis ---------- */
-const LUKIS = new Set(["fill", "stroke", "fillRect", "strokeRect", "drawImage", "fillText", "strokeText", "putImageData"]);
-let BISU: { on: boolean } | null = null; // null = tanpa lapis
-let LAPIS: "semua" | "badan" | "lengan" = "semua";
-const konteksBisu = (c: CanvasRenderingContext2D, st: { on: boolean }): CanvasRenderingContext2D =>
-  new Proxy(c, {
-    get(t, k) {
-      const v = (t as unknown as Record<string | symbol, unknown>)[k];
-      if (typeof v === "function") return LUKIS.has(k as string) ? (...a: unknown[]) => (st.on ? undefined : (v as (...x: unknown[]) => unknown).apply(t, a)) : (v as (...x: unknown[]) => unknown).bind(t);
-      return v;
-    },
-    set(t, k, v) { (t as unknown as Record<string | symbol, unknown>)[k] = v; return true; },
-  });
-/** jalankan bagian "lengan depan": dilukis hanya pada lapis semua/lengan */
-const bagianLengan = (fn: () => void) => {
-  if (!BISU) { fn(); return; }
-  const prev = BISU.on;
-  BISU.on = LAPIS === "badan";
-  fn();
-  BISU.on = prev;
-};
-
-/** v3: cahaya adegan — rona sisi kunci & sisi isi menyapu seluruh tokoh (hanya di piksel tokoh). */
-const cahayaAdegan = (c: CanvasRenderingContext2D, p: RetroParams) => {
-  const L = p.cahaya; if (!L) return;
-  const k = L.kuat ?? 0.6, light = p.light ?? 1, W = c.canvas.width, H = c.canvas.height;
-  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = "source-atop";
-  const g = c.createLinearGradient(light > 0 ? W : 0, 0, light > 0 ? 0 : W, 0);
-  const a = (hex0: string, al: number) => { const h = hex0.replace("#", ""); const n = parseInt(h.length === 3 ? h.split("").map((q) => q + q).join("") : h, 16); return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${al})`; };
-  g.addColorStop(0.2, a(L.kunci, 0.32 * k)); g.addColorStop(0.5, a(L.kunci, 0.06 * k)); g.addColorStop(0.62, a(L.isi, 0.18 * k)); g.addColorStop(0.9, a(L.isi, 0.42 * k));
-  c.fillStyle = g; c.fillRect(0, 0, W, H);
-  c.restore();
-};
-export const drawRetro = (c0: CanvasRenderingContext2D, p0: RetroParams) => {
-  const lap = p0.lapis ?? "semua";
-  if (lap !== "semua") {
-    const st = { on: lap === "lengan" };
-    BISU = st; LAPIS = lap;
-    try { drawRetroInti(konteksBisu(c0, st), { ...p0, lapis: "semua" }); } finally { BISU = null; LAPIS = "semua"; }
-    cahayaAdegan(c0, p0);
-    return;
-  }
-  drawRetroInti(c0, p0);
-  cahayaAdegan(c0, p0);
-};
-
-const drawRetroInti = (c: CanvasRenderingContext2D, p0: RetroParams) => {
+export const drawRetro = (c: CanvasRenderingContext2D, p0: RetroParams) => {
   const p = normalisasi(p0);
   const sq = p.squash ?? 0;
   const ln = p.lean ?? 0;
@@ -1619,11 +1375,7 @@ const drawFaceSide = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, c
   const ex = cx + R * 0.42 + (p.look ?? 0) * 4, ey = cy - R * 0.02;
   const lid = p.blink ? 1 : e === "licik" ? 0.4 : e === "datar" ? 0.42 : e === "nyengir" ? 0.25 : e === "sedih" ? 0.35 : 0;
   c.fillStyle = "rgba(150,120,175,0.2)"; c.beginPath(); c.ellipse(ex, ey - R * 0.1, R * 0.17, R * 0.1, 0, Math.PI, Math.PI * 2); c.fill();
-  if (v2(p)) {
-    const [a0, b0, m0] = KELOPAK[e] ?? [0.15, 0.08, 0];
-    // profil menghadap kanan: ujung "dalam" alis/kelopak = depan (kanan) → d = -1
-    mataV2(c, p, ex, ey, R, -1, p.blink ? 1 : a0, p.blink ? 0 : b0, m0, e === "kaget" || e === "takut", R * 0.045 + (p.look ?? 0) * 3, (p.lookY ?? 0) * 5, 0.85);
-  } else if (e === "senang" && !p.blink) {
+  if (e === "senang" && !p.blink) {
     c.strokeStyle = INK; c.lineWidth = 9; c.lineCap = "round"; c.beginPath(); c.arc(ex, ey + 6, R * 0.1, Math.PI * 1.15, Math.PI * 1.85); c.stroke();
   } else if (e === "kaget" || e === "takut") {
     c.fillStyle = "#fff"; c.beginPath(); c.ellipse(ex, ey, R * 0.15, R * 0.17, 0, 0, 7); c.fill(); c.strokeStyle = INK; c.lineWidth = 6; c.stroke();
@@ -1643,10 +1395,8 @@ const drawFaceSide = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, c
   let a = 0, lift = 0;
   if (e === "marah") a = 0.38; if (e === "takut" || e === "sedih") a = -0.32;
   if (e === "licik") { a = -0.1; lift = -8; } if (e === "kaget") lift = -16; if (e === "nyengir") lift = -6;
-  if (!v2(p)) {
-    c.strokeStyle = INK; c.lineWidth = 11; c.lineCap = "round";
-    c.save(); c.translate(ex, ey - R * 0.27 + lift); c.rotate(a); c.beginPath(); c.moveTo(-R * 0.13, 3); c.quadraticCurveTo(0, -6, R * 0.13, 1); c.stroke(); c.restore();
-  }
+  c.strokeStyle = INK; c.lineWidth = 11; c.lineCap = "round";
+  c.save(); c.translate(ex, ey - R * 0.27 + lift); c.rotate(a); c.beginPath(); c.moveTo(-R * 0.13, 3); c.quadraticCurveTo(0, -6, R * 0.13, 1); c.stroke(); c.restore();
   // mulut (profil)
   const mx = cx + R * 0.56, my = cy + R * 0.45;
   const open = (p.mouthOpen ?? 0) > 0.5 || e === "senang";
@@ -1695,21 +1445,6 @@ const drawFaceSide = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, c
   }
 };
 
-/** Alis profil v2 (digambar setelah rambut supaya tidak tertutup poni). */
-const alisSamping = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, cy: number, R: number) => {
-  const e = SIDE_EXPR[p.expr ?? "senang"] ?? p.expr ?? "senang";
-  const ex = cx + R * 0.42 + (p.look ?? 0) * 4, ey = cy - R * 0.02;
-  let a = 0, lift = 0;
-  if (e === "marah") a = 0.38; if (e === "takut" || e === "sedih") a = -0.32;
-  if (e === "licik") { a = -0.1; lift = -8; } if (e === "kaget") lift = -16; if (e === "nyengir") lift = -6;
-  if (e === "bangga") lift = -8; if (e === "bingung") { a = -0.2; lift = -14; }
-  if (p.browR) { a += (p.browR[0] * Math.PI) / 180; lift -= p.browR[1] * R * 0.2; }
-  c.save(); c.translate(ex, ey - R * 0.29 + lift); c.rotate(a);
-  c.strokeStyle = "rgba(255,255,255,0.55)"; c.lineWidth = 7; c.beginPath(); c.moveTo(-R * 0.13, 4); c.quadraticCurveTo(0, -12, R * 0.13, -3); c.stroke();
-  alisV2(c, R * 0.12, 1);
-  c.restore();
-};
-
 const drawHeadSide = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, cy: number, R: number) => {
   const light = p.light ?? -1;
   const head = new Path2D(); head.ellipse(cx, cy, R * 1.02, R * 0.98, 0, 0, Math.PI * 2);
@@ -1728,8 +1463,6 @@ const drawHeadSide = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, c
   c.strokeStyle = INK; c.lineWidth = 12; c.lineCap = "round"; c.beginPath(); c.arc(cx + R * 1.0, cy + R * 0.16, R * 0.1, -1.45, 1.45); c.stroke(); c.restore();
   aksWajah(c, p, cx, cy, R, "side");
   if (p.hat !== "hijab") drawHairSide(c, p, cx, cy, R, light);
-  telingaSamping(c, p, cx, cy, R);
-  if (v2(p)) alisSamping(c, p, cx, cy, R);
   drawHat(c, p, cx, cy, R, light, "side");
   aksKepala(c, p, cx, cy, R, "side", light);
 };
@@ -1834,10 +1567,8 @@ const drawRetroSide = (c: CanvasRenderingContext2D, p: RetroParams, mirrorLeft =
   c.save(); c.clip(path); c.fillStyle = "rgba(60,30,70,0.28)"; c.beginPath(); c.ellipse(sr.headL[0] - light * 8, sr.headL[1] + s.R * 0.98, s.R * 0.85, s.R * 0.3, 0, 0, 7); c.fill(); c.restore();
   drawHeadSide(c, { ...p, light }, sr.headL[0], sr.headL[1], s.R);
   c.restore();
-  bagianLengan(() => {
-    drawArmSide(c, sr, 1, p.gloves, sp.handR); // lengan dekat digambar paling depan (boleh menutupi kepala saat diangkat)
-    aksLengan(c, p, geo, [1]);
-  });
+  drawArmSide(c, sr, 1, p.gloves, sp.handR); // lengan dekat digambar paling depan (boleh menutupi kepala saat diangkat)
+  aksLengan(c, p, geo, [1]);
   c.restore();
   c.restore();
 };

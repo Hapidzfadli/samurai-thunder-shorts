@@ -64,8 +64,6 @@ export type BeanCardProps = {
   shade?: string;
   lightSide?: number;
   res?: number;
-  /** 2.5D: geser bidang kartu sejauh ini (m) ke arah kamera, diskala balik agar tetap pas di layar (lapisan lengan di depan properti) */
-  toCam?: number;
 };
 
 /** Kartu karakter 2D di ruang 3D dengan dukungan bayangan nyata, contact shadow lembut, rim light, & billboard Y dunia anti-gepeng. */
@@ -88,11 +86,9 @@ export const BeanCard: React.FC<BeanCardProps> = ({
   shade,
   lightSide = 1,
   res = 1,
-  toCam = 0,
 }) => {
   const camera = useThree((s) => s.camera);
   const groupRef = useRef<THREE.Group>(null);
-  const layerRef = useRef<THREE.Group>(null);
   const shadowTex = useMemo(() => getSoftShadowTex(), []);
   const { ctx, tex, buf } = useMemo(() => {
     const cv = document.createElement("canvas");
@@ -179,20 +175,7 @@ export const BeanCard: React.FC<BeanCardProps> = ({
     if (g.parent) g.parent.getWorldQuaternion(parentQ);
     const targetQ = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), worldYaw);
     g.quaternion.copy(parentQ.invert().multiply(targetQ));
-    const L = layerRef.current;
-    if (L && toCam) {
-      // maju ke kamera sepanjang sinar ke pusat kartu lalu diskala (D − t)/D: proyeksi di layar tetap sama
-      const pusat = new THREE.Vector3(wp.x, wp.y + height / 2, wp.z);
-      const D = Math.max(0.3, camera.position.distanceTo(pusat));
-      const t = Math.min(toCam, D * 0.5);
-      const k = (D - t) / D;
-      const dirW = camera.position.clone().sub(pusat).normalize().multiplyScalar(t);
-      const inv = new THREE.Quaternion(); g.getWorldQuaternion(inv); inv.invert();
-      const dl = dirW.applyQuaternion(inv);
-      L.position.set(dl.x, dl.y + (height / 2) * (1 - k), dl.z);
-      L.scale.setScalar(k);
-    }
-  }, [faceCam, camera, toCam, height]);
+  }, [faceCam, camera]);
   useLayoutEffect(orientToCam);
   useFrame(orientToCam);
 
@@ -203,7 +186,7 @@ export const BeanCard: React.FC<BeanCardProps> = ({
 
   return (
     <group ref={groupRef} position={position} rotation={[0, faceCam ? 0 : yaw, 0]}>
-      <group ref={layerRef} rotation={[0, 0, roll]}>
+      <group rotation={[0, 0, roll]}>
         <mesh position={[0, height / 2 - height * 0.025, 0]} scale={[flip ? -1 : 1, 1, 1]} castShadow={realShadow} customDepthMaterial={depthMat ?? undefined}>
           <planeGeometry args={[w, height]} />
           {rimMat ? <primitive object={rimMat} attach="material" /> : <meshBasicMaterial map={tex} transparent alphaTest={0.05} toneMapped={false} color={tint} side={THREE.DoubleSide} />}
