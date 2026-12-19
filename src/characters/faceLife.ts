@@ -30,6 +30,18 @@ export const MOODS: Record<Mood, Tgt> = {
   takut:   { expr: "kaget", lid: [0, 0],       brow: [[-14, 0.9], [-14, 0.9]], open: 0.3,  smile: -0.5, smirk: 0,    teeth: 0.9, tilt: 0 },
 };
 
+/* Mode `ekspresif` (gaya "bebek"): satu emosi menggerakkan seluruh wajah serempak dan bertahap.
+   wide = mata melotot 0..1, pupil = skala pupil (kecil saat takut), sweat = keringat 0..1. */
+type Eks = { wide: number; pupil: number; sweat: number };
+const EKS: Partial<Record<Mood, Partial<Eks>>> = {
+  kaget: { wide: 1, pupil: 0.75 },
+  takut: { wide: 1, pupil: 0.58, sweat: 1 },
+  marah: { pupil: 0.8 },
+  bingung: { sweat: 0.35 },
+  curiga: { pupil: 0.85 },
+};
+const eks = (m: Mood): Eks => ({ wide: 0, pupil: 1, sweat: 0, ...EKS[m] });
+
 const smooth = (t: number) => { const k = Math.max(0, Math.min(1, t)); return k * k * (3 - 2 * k); };
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 const rng = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
@@ -62,8 +74,9 @@ export const idle = (f: number, fps = 60, seed = 0) => {
   };
 };
 
-export type Hit = [frame: number, kind: "nod" | "shake" | "tilt", amp?: number];
-/** Angguk/geleng/miring berpegas teredam, dipicu di frame tertentu (mis. kata yang ditekan). */
+export type Hit = [frame: number, kind: "nod" | "shake" | "tilt" | "sentak" | "gemetar", amp?: number];
+/** Angguk/geleng/miring berpegas teredam, dipicu di frame tertentu (mis. kata yang ditekan).
+ *  sentak = kepala tersentak ke belakang lalu memantul (kaget); gemetar = getar cepat ±1,2 dtk (takut). */
 export const hits = (f: number, fps: number, list: Hit[]) => {
   let squash = 0, turn = 0, headTilt = 0;
   for (const [h, kind, amp = 1] of list) {
@@ -72,6 +85,15 @@ export const hits = (f: number, fps: number, list: Hit[]) => {
     if (kind === "nod") squash += 0.05 * amp * Math.exp(-5.5 * u) * Math.sin(2 * Math.PI * 2.4 * u);
     if (kind === "shake") turn += 0.55 * amp * Math.exp(-4.5 * u) * Math.sin(2 * Math.PI * 3.0 * u);
     if (kind === "tilt") headTilt += 8 * amp * Math.exp(-5 * u) * Math.sin(2 * Math.PI * 1.7 * u + 0.4);
+    if (kind === "sentak") {
+      const k = Math.exp(-6.5 * u) * Math.cos(2 * Math.PI * 1.9 * u);
+      squash -= 0.07 * amp * k; headTilt -= 9 * amp * k; turn -= 0.12 * amp * k;
+    }
+    if (kind === "gemetar") {
+      const env = Math.min(1, u / 0.08) * (1 - u / 1.2);
+      headTilt += 2.4 * amp * env * Math.sin(2 * Math.PI * 11 * u);
+      turn += 0.035 * amp * env * Math.sin(2 * Math.PI * 8.3 * u + 1);
+    }
   }
   return { squash, turn, headTilt };
 };
@@ -85,18 +107,36 @@ export type FaceOpts = {
   vis?: Viseme; // bentuk mulut per vokal (visemeAt); bila diisi, menggantikan `talk`
   hits?: Hit[];
   blink?: boolean; // bawaan true
+  /* ---- mode ekspresif (opt-in; video lama tidak terpengaruh) ---- */
+  ekspresif?: boolean; // mata melotot bertahap, pupil mengecil, keringat bertahap, transisi bawaan 0,3 dtk
+  lirik?: [frame: number, x: number, y?: number][]; // lirikan terjadwal sesuai cerita (x,y -1..1); kepala menyusul ±0,2 dtk
+  kedip?: number[]; // kedip terjadwal di frame tertentu (mis. sesudah kaget), ditambah kedip alami
+};
+
+/** Nilai terjadwal [frame, nilai] dengan transisi halus `dur` frame; sebelum entri pertama = `awal`. */
+const jadwal = (f: number, list: [number, number][], dur: number, awal: number) => {
+  let v = awal;
+  for (const [h, x] of list) { if (f < h) break; v = lerp(v, x, smooth((f - h) / dur)); }
+  return v;
 };
 
 /** Parameter wajah untuk frame `f` — sebarkan ke RetroCard/drawRetro. */
 export const faceAt = (f: number, o: FaceOpts): Partial<RetroParams> => {
-  const fps = o.fps ?? 60, ease = o.ease ?? Math.round(0.14 * fps);
+  const fps = o.fps ?? 60, ease = o.ease ?? Math.round((o.ekspresif ? 0.3 : 0.14) * fps);
   let ci = 0;
   for (let i = 0; i < o.moods.length; i++) if (f >= o.moods[i][0]) ci = i;
   const cur = MOODS[o.moods[ci][1]], prev = MOODS[o.moods[Math.max(0, ci - 1)][1]];
   const k = ci === 0 ? 1 : smooth((f - o.moods[ci][0]) / ease);
   const m = (a: number, b: number) => lerp(a, b, k);
   const br = (i: 0 | 1): Brow => [m(prev.brow[i][0], cur.brow[i][0]), m(prev.brow[i][1], cur.brow[i][1])];
-  const bl = o.blink === false ? 0 : blinkAmt(f, fps, o.seed ?? 0);
+  let bl = o.blink === false ? 0 : blinkAmt(f, fps, o.seed ?? 0);
+  // ekspresif: orang kaget/takut melotot, kedip alami ditahan 0,8 dtk sesudah mood itu dimulai
+  const moodNow = o.moods[ci][1];
+  if (o.ekspresif && (moodNow === "kaget" || moodNow === "takut") && f - o.moods[ci][0] < 0.8 * fps) bl = 0;
+  for (const h of o.kedip ?? []) {
+    const u = (f - h) / fps; // tutup 0,05 dtk, tahan 0,03, buka 0,1
+    if (u >= 0 && u <= 0.18) bl = Math.max(bl, u < 0.05 ? smooth(u / 0.05) : u < 0.08 ? 1 : 1 - smooth((u - 0.08) / 0.1));
+  }
   const lidBase: [number, number] = [m(prev.lid[0], cur.lid[0]), m(prev.lid[1], cur.lid[1])];
   const id = idle(f, fps, o.seed ?? 0), ht = hits(f, fps, o.hits ?? []);
   const talk = o.talk ?? 0;
@@ -105,7 +145,22 @@ export const faceAt = (f: number, o: FaceOpts): Partial<RetroParams> => {
   // tawa: badan & kepala berguncang cepat (±7 Hz) selama mood "tertawa"
   const tawa = (o.moods[ci][1] === "tertawa" ? k : 0) + (ci > 0 && o.moods[ci - 1][1] === "tertawa" ? 1 - k : 0);
   const gt = f / fps;
+  // mode ekspresif: mata/pupil/keringat bertahap + lirikan terjadwal (mata dulu, kepala menyusul)
+  let extra: Partial<RetroParams> = {};
+  let look = id.look, lookY = id.lookY, turnLirik = 0;
+  if (o.lirik?.length) {
+    const sac = Math.max(2, Math.round(0.1 * fps)), lag = Math.round(0.2 * fps);
+    const lx = o.lirik.map(([h, x]) => [h, x] as [number, number]), ly = o.lirik.map(([h, , y = 0]) => [h, y] as [number, number]);
+    look = jadwal(f, lx, sac, id.look) + id.look * 0.12;
+    lookY = jadwal(f, ly, sac, id.lookY) + id.lookY * 0.12;
+    turnLirik = 0.22 * jadwal(f - lag, lx, Math.round(0.3 * fps), 0);
+  }
+  if (o.ekspresif) {
+    const a = eks(o.moods[Math.max(0, ci - 1)][1]), b = eks(o.moods[ci][1]);
+    extra = { wide: m(a.wide, b.wide), pupil: m(a.pupil, b.pupil), sweat: m(a.sweat, b.sweat) };
+  }
   return {
+    ...extra,
     expr: k > 0.5 ? cur.expr : prev.expr,
     lidL: lidBase[0] + (1 - lidBase[0]) * bl,
     lidR: lidBase[1] + (1 - lidBase[1]) * bl,
@@ -125,9 +180,9 @@ export const faceAt = (f: number, o: FaceOpts): Partial<RetroParams> => {
           smirk: m(prev.smirk, cur.smirk),
           teeth: talk > 0.35 ? Math.max(teethBase, 0.45) : teethBase,
         },
-    look: id.look, lookY: id.lookY,
+    look, lookY,
     headTilt: m(prev.tilt, cur.tilt) + id.headTilt + ht.headTilt + tawa * 2.5 * Math.sin(gt * 2 * Math.PI * 3.5),
-    turn: id.turn + ht.turn,
+    turn: id.turn + ht.turn + turnLirik,
     squash: ht.squash + tawa * 0.028 * Math.sin(gt * 2 * Math.PI * 7),
   };
 };

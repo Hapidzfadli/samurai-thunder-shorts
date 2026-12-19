@@ -72,7 +72,10 @@ export type RetroParams = {
   legL?: [number, number];
   legR?: [number, number];
   light?: 1 | -1; // sisi datang cahaya di kanvas (+1 kanan)
-  sweat?: boolean;
+  sweat?: boolean | number; // true = tetes keringat penuh; angka 0..1 = muncul bertahap (faceAt ekspresif)
+  /* ---- mata kontinu (opsional, faceAt `ekspresif`): bila diisi, mata kaget/takut tidak lagi meloncat ---- */
+  wide?: number; // 0 = mata oval hitam biasa .. 1 = melotot (bola mata putih besar + pupil kecil), berubah halus
+  pupil?: number; // skala pupil (1 = normal, < 1 = mengecil karena takut/kaget)
   soot?: number; // 0..1 noda jelaga di wajah (habis tersambar petir)
   xray?: number; // 0..1 mode tersetrum: badan biru tembus pandang + kerangka putih (selalu tampak depan)
   dizzy?: boolean; // mata spiral (pusing/kekenyangan)
@@ -587,8 +590,23 @@ const drawHair = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, cy: n
 };
 
 /** Alis (dipisah supaya tokoh ber-rig bisa menggambarnya SETELAH rambut, tidak tertutup poni). */
-const drawBrows = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, cy: number, R: number) => {
+/** Mode mata kontinu (`wide` diisi): ekspresi kaget/takut ditangani lewat angka, bukan bentuk tetap. */
+const exprWajah = (p: RetroParams): RetroExpr => {
   const e = p.expr ?? "senang";
+  return p.wide !== undefined && (e === "kaget" || e === "takut") ? "datar" : e;
+};
+
+/** Tetes keringat; `k` 0..1 = ukuran & kepekatan (muncul bertahap). */
+const drawSweat = (c: CanvasRenderingContext2D, sx: number, sy: number, k: number) => {
+  c.save(); c.translate(sx, sy); c.scale(k, k); c.globalAlpha = Math.min(1, k * 1.6);
+  const d = new Path2D(); d.moveTo(0, -30); d.quadraticCurveTo(22, 6, 0, 14); d.quadraticCurveTo(-22, 6, 0, -30);
+  c.fillStyle = "#8ac8f0"; c.fill(d); c.fillStyle = "rgba(255,255,255,0.7)"; c.beginPath(); c.arc(-5, 2, 4, 0, 7); c.fill(); c.strokeStyle = INK; c.lineWidth = 4.5; c.stroke(d);
+  c.restore();
+};
+const sweatAmt = (p: RetroParams) => (typeof p.sweat === "number" ? Math.max(0, Math.min(1, p.sweat)) : p.sweat ? 1 : 0);
+
+const drawBrows = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, cy: number, R: number) => {
+  const e = exprWajah(p);
   const turn = p.turn ?? 0;
   const fx = cx + turn * R * 0.3;
   const ey = cy + R * 0.02;
@@ -618,7 +636,7 @@ const drawBrows = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, cy: 
 };
 
 const drawFace = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, cy: number, R: number) => {
-  const e = p.expr ?? "senang";
+  const e = exprWajah(p);
   const turn = p.turn ?? 0;
   const fx = cx + turn * R * 0.3;
   const ey = cy + R * 0.02;
@@ -667,6 +685,31 @@ const drawFace = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, cy: n
       // mata tertutup senang: busur tebal
       c.strokeStyle = INK; c.lineWidth = 9; c.lineCap = "round";
       c.beginPath(); c.arc(x, ey + 6, R * 0.1, Math.PI * 1.15, Math.PI * 1.85); c.stroke();
+      return;
+    }
+    if (p.wide !== undefined) {
+      // mata kontinu: oval hitam (wide 0) berubah halus jadi bola mata putih besar + pupil kecil (wide 1)
+      const w = Math.max(0, Math.min(1, p.wide)), ps = p.pupil ?? 1;
+      const ew0 = R * 0.085, eh0 = R * 0.13;
+      const lkE = (p.look ?? 0) * R * 0.075, lkY = (p.lookY ?? 0) * R * 0.05; // lirikan lebih tegas, terbaca di layar HP
+      const ox = x + lkE * (1 - w), oy = eyY + lkY * (1 - w), rx = ew0 + (R * 0.15 - ew0) * w, ry = eh0 + (R * 0.17 - eh0) * w;
+      const outer = new Path2D(); outer.ellipse(ox, oy, rx, ry, 0, 0, 7);
+      const px = ox + lkE * w, py = oy + w * (2 + lkY);
+      const prx = (ew0 + (R * 0.075 - ew0) * w) * ps, pry = (eh0 + (R * 0.08 - eh0) * w) * ps;
+      c.save(); c.clip(outer);
+      c.fillStyle = "#fff"; c.fill(outer);
+      c.fillStyle = INK; c.beginPath(); c.ellipse(px, py, prx, pry, 0, 0, 7); c.fill();
+      c.fillStyle = `rgba(255,255,255,${0.85 * (1 - 0.65 * w)})`; c.beginPath(); c.arc(px - prx * 0.3, py - pry * 0.4, Math.max(2, Math.min(prx, pry) * 0.32), 0, 7); c.fill();
+      if (lidV > 0.01) { c.fillStyle = kulit(p).lid; c.fillRect(ox - rx * 2, oy - ry * 1.2, rx * 4, ry * 2.2 * lidV); }
+      c.restore();
+      if (w > 0.02) { c.strokeStyle = INK; c.lineWidth = 6 * Math.min(1, w * 2.5); c.stroke(outer); }
+      if (lidV > 0.01) {
+        const ly = oy - ry + ry * 2.2 * lidV;
+        const inner = ((d === -1 ? p.browL : p.browR)?.[0] ?? 0) * 0.5;
+        const y0 = ly + (d === 1 ? inner : 0), y1 = ly + (d === -1 ? inner : 0);
+        c.strokeStyle = INK; c.lineWidth = 7; c.lineCap = "round";
+        c.beginPath(); c.moveTo(ox - rx * 1.25, y0); c.quadraticCurveTo(ox, Math.min(y0, y1) - 4, ox + rx * 1.25, y1); c.stroke();
+      }
       return;
     }
     if (big) {
@@ -804,11 +847,8 @@ const drawFace = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, cy: n
     ([[-0.45, 0.25, 0.2, 0.12], [0.5, 0.3, 0.16, 0.1], [0.1, -0.35, 0.22, 0.09], [-0.15, 0.55, 0.12, 0.07]] as const).forEach(([dx, dy, rx, ry], i) => { c.beginPath(); c.ellipse(fx + dx * R, cy + dy * R, rx * R, ry * R, i * 0.7, 0, Math.PI * 2); c.fill(); });
     c.restore();
   }
-  if (p.sweat) {
-    const sx = cx + R * (p.dizzy ? 0.8 : 0.72), sy = cy - R * (p.dizzy ? 0.05 : 0.45);
-    const d = new Path2D(); d.moveTo(sx, sy - 30); d.quadraticCurveTo(sx + 22, sy + 6, sx, sy + 14); d.quadraticCurveTo(sx - 22, sy + 6, sx, sy - 30);
-    c.fillStyle = "#8ac8f0"; c.fill(d); c.fillStyle = "rgba(255,255,255,0.7)"; c.beginPath(); c.arc(sx - 5, sy + 2, 4, 0, 7); c.fill(); c.strokeStyle = INK; c.lineWidth = 4.5; c.stroke(d);
-  }
+  // keringat lama (true) tetap di sini; keringat bertahap (angka) digambar di atas rambut oleh retroHead
+  if (p.sweat === true) drawSweat(c, cx + R * (p.dizzy ? 0.8 : 0.72), cy - R * (p.dizzy ? 0.05 : 0.45), 1);
 };
 
 const drawHat = (
@@ -1107,6 +1147,10 @@ export const retroHead = (c: CanvasRenderingContext2D, p0: RetroParams, cx: numb
   if (!back && (p.browL || p.browR)) drawBrows(c, p, cx, cy, R);
   drawHat(c, p, cx, cy, R, light, back ? "back" : "front");
   aksKepala(c, p, cx, cy, R, back ? "back" : "front", light);
+  if (!back && typeof p.sweat === "number" && p.sweat > 0.01) {
+    // keringat bertahap: menetes pelan di pelipis, di atas rambut supaya terbaca
+    drawSweat(c, cx + R * 0.86, cy - R * 0.32 + 10 * Math.min(1, p.sweat), Math.min(1, p.sweat));
+  }
 };
 
 const drawRetroFront = (c: CanvasRenderingContext2D, p: RetroParams) => {
@@ -1438,11 +1482,7 @@ const drawFaceSide = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, c
     c.strokeStyle = INK; c.lineWidth = 6; c.beginPath(); c.arc(ex, ey, R * 0.19, 0, 7); c.fillStyle = "rgba(170,160,200,0.25)"; c.fill(); c.stroke();
     c.beginPath(); c.moveTo(ex - R * 0.19, ey - 4); c.lineTo(cx - R * 0.45, ey - 6); c.stroke();
   }
-  if (p.sweat) {
-    const sx = cx - R * 0.5, sy = cy - R * 0.7;
-    const d = new Path2D(); d.moveTo(sx, sy - 30); d.quadraticCurveTo(sx + 22, sy + 6, sx, sy + 14); d.quadraticCurveTo(sx - 22, sy + 6, sx, sy - 30);
-    c.fillStyle = "#8ac8f0"; c.fill(d); c.fillStyle = "rgba(255,255,255,0.7)"; c.beginPath(); c.arc(sx - 5, sy + 2, 4, 0, 7); c.fill(); c.strokeStyle = INK; c.lineWidth = 4.5; c.stroke(d);
-  }
+  { const sw = sweatAmt(p); if (sw > 0.01) drawSweat(c, cx - R * 0.5, cy - R * 0.7, sw); }
 };
 
 const drawHeadSide = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, cy: number, R: number) => {
