@@ -338,16 +338,16 @@ const Lapis2D: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
-export const RumahJalanKaki: React.FC<{ withAudio?: boolean }> = ({ withAudio = true }) => {
+export const RumahJalanKaki: React.FC<{ withAudio?: boolean; bersih?: boolean }> = ({ withAudio = true, bersih = false }) => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{ background: "#e9cfa6" }}>
       <ThreeCanvas width={1080} height={1920} shadows camera={{ fov: 40, near: 0.03, far: 900, position: [2, 1, 10] }} gl={{ antialias: false }}>
         <Adegan f={f} />
       </ThreeCanvas>
-      <Lapis2D f={f} />
-      <SubtitlePop subs={SUBS} />
-      <Watermark corner="tl" opacity={0.6} />
+      {!bersih && <Lapis2D f={f} />}
+      {!bersih && <SubtitlePop subs={SUBS} />}
+      {!bersih && <Watermark corner="tl" opacity={0.6} />}
       {withAudio && <Audio src={staticFile(RJK_AUDIO)} />}
     </AbsoluteFill>
   );
