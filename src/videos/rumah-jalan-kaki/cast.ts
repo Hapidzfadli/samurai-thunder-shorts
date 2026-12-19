@@ -8,6 +8,8 @@ import type { RetroParams } from "../../characters/drawRetro";
 import { wargaAcak, type Warga } from "../../characters/warga";
 
 const DETAIL = { rambutDetail: true, lentur: 0.55 } as Partial<RetroParams>;
+/** tanpa masker/kacamata (wajah terlihat, sesuai suasana tradisi) */
+const bersih = (w: Warga): Warga => ({ ...w, aksesori: (w.aksesori ?? []).filter((a) => !/masker|kacamata/i.test(typeof a === "string" ? a : a.jenis)), glasses: undefined, ...DETAIL }) as Warga;
 
 /** Pak Tetua: lansia berpeci hitam, baju koko krem, sarung kotak Bugis — pemberi aba-aba */
 export const TETUA: RetroParams = {
@@ -24,14 +26,13 @@ export const IBU: RetroParams = {
 /** 16 pemikul: laki-laki dewasa beragam (kaos, sebagian peci/caping, handuk di bahu) */
 export const PEMIKUL_W: Warga[] = Array.from({ length: 16 }, (_, i) => {
   const w = wargaAcak(300 + i * 7, { umur: "dewasa", jk: "l" });
-  const aks = (w.aksesori ?? []).filter((a) => !/masker|kacamata/i.test(typeof a === "string" ? a : a.jenis));
-  return { ...w, aksesori: aks, glasses: undefined, ...DETAIL } as Warga;
+  return bersih(w);
 });
 /** anak-anak bersorak */
-export const ANAK_W: Warga[] = [wargaAcak(411, { umur: "anak", jk: "l" }), wargaAcak(422, { umur: "anak", jk: "p" }), wargaAcak(433, { umur: "anak", jk: "l" })].map((w) => ({ ...w, ...DETAIL }) as Warga);
+export const ANAK_W: Warga[] = [wargaAcak(411, { umur: "anak", jk: "l" }), wargaAcak(422, { umur: "anak", jk: "p" }), wargaAcak(433, { umur: "anak", jk: "l" })].map(bersih);
 /** penonton di pinggir jalan */
-export const PENONTON_W: Warga[] = Array.from({ length: 10 }, (_, i) => ({ ...wargaAcak(500 + i * 11, { pAnak: 0.15 }), ...DETAIL }) as Warga);
+export const PENONTON_W: Warga[] = Array.from({ length: 10 }, (_, i) => bersih(wargaAcak(500 + i * 11, { pAnak: 0.15 })));
 /** warga yang menurunkan TV & mengikat tali (montase) */
-export const BANTU_W: Warga[] = [wargaAcak(611, { umur: "dewasa", jk: "l" }), wargaAcak(622, { umur: "dewasa", jk: "l" }), wargaAcak(633, { umur: "dewasa", jk: "l" })].map((w) => ({ ...w, ...DETAIL }) as Warga);
+export const BANTU_W: Warga[] = [wargaAcak(611, { umur: "dewasa", jk: "l" }), wargaAcak(622, { umur: "dewasa", jk: "l" }), wargaAcak(633, { umur: "dewasa", jk: "l" })].map(bersih);
 /** yang makan bersama (11 orang, campur) */
-export const MAKAN_W: Warga[] = Array.from({ length: 11 }, (_, i) => ({ ...wargaAcak(700 + i * 13, { pAnak: 0.1, pLansia: 0.2 }), ...DETAIL }) as Warga);
+export const MAKAN_W: Warga[] = Array.from({ length: 11 }, (_, i) => bersih(wargaAcak(700 + i * 13, { pAnak: 0.1, pLansia: 0.2 })));

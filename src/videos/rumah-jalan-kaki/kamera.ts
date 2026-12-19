@@ -102,7 +102,8 @@ export const miringAt = (f: number): number => {
 /** naik-turun badan rumah per langkah */
 export const ayunAt = (f: number) => (berjalan(f) && angkatAt(f) > 0.02 ? 0.035 * Math.abs(Math.sin(faseAt(f) * Math.PI)) : 0);
 /** dinding depan transparan (kamera "menembus dinding" baris 4) */
-export const xrayAt = (f: number) => (f < XRAY[0] || f >= XRAY[3] ? 0 : Math.min(smooth((f - XRAY[0]) / (XRAY[1] - XRAY[0])), 1 - smooth((f - XRAY[2]) / (XRAY[3] - XRAY[2]))));
+export const xrayAt = (_f: number) => 0;
+const _xrayLama = (f: number) => (f < XRAY[0] || f >= XRAY[3] ? 0 : Math.min(smooth((f - XRAY[0]) / (XRAY[1] - XRAY[0])), 1 - smooth((f - XRAY[2]) / (XRAY[3] - XRAY[2]))));
 /** bambu melintang terpasang? geser masuk (z) dari depan, tiap batang bergiliran; dilepas sesudah rumah turun */
 export const LEPAS = TURUN_AKHIR + 30;
 export const bambuAt = (f: number, i: number): { ada: boolean; dz: number } => {
@@ -144,7 +145,7 @@ export const pemikulAt = (f: number, k: number): Pos => {
   return { at, ada: true, jalan: berjalan(f) };
 };
 export const tetuaAt = (f: number): Pos & { naik?: boolean } => {
-  if (f < HOOK_AKHIR) return { at: [hxAt(f) + 4.7, 0, 3.7], ada: true };
+  if (f < HOOK_AKHIR) return NO;
   if (antara(f, WARGA_DATANG, ANGKAT + 30)) return { at: [KURSI_TETUA[0], 0.46, KURSI_TETUA[2]], ada: true, naik: true };
   if (antara(f, ANGKAT + 30, ls(17))) return { at: [hxAt(f) + 4.7, 0, 3.7], ada: true, jalan: berjalan(f) };
   return NO;
@@ -206,9 +207,9 @@ export const KUNCI: KunciKamera[] = [
   [ls(3), X0 + 5.0, 2.0, 12.5, X0, 3.0, 0, 46, 0],
   [akhir(3) - 4, X0 + 3.4, 2.2, 10.2, X0, 3.1, 0, 44, 0],
   // 4 menembus dinding: sambungan tiang–balok terlihat (dinding depan memudar)
-  [ls(4) + 6, X0 + 1.6, 2.6, 6.4, X0 - 0.6, 2.4, 1.0, 40, 0],
-  [wf(4, 3), X0 - 0.2, 2.35, 4.0, X0 - 1.0, 2.0, 1.2, 36, 0],
-  [akhir(4) - 4, X0 - 0.5, 2.25, 3.6, X0 - 1.0, 1.95, 1.4, 34, 0],
+  [ls(4) + 6, X0 + 0.6, 1.0, 5.6, X0 - 1.0, 1.5, 2.1, 40, 0],
+  [wf(4, 3), X0 - 0.2, 0.95, 4.1, X0 - 1.0, 1.55, 2.0, 36, 0],
+  [akhir(4) - 4, X0 - 0.4, 1.0, 3.7, X0 - 1.0, 1.6, 1.9, 34, 0],
   // 5 ibu mengusap tiang berbekas ukuran tinggi anak
   [ls(5) + 2, X0 - 1.6, 1.25, 4.7, TIANG_IBU[0] + 0.2, 1.1, TIANG_IBU[2], 38, 0],
   [akhir(5) - 4, X0 - 2.0, 1.2, 4.3, TIANG_IBU[0] + 0.2, 1.05, TIANG_IBU[2], 34, 0],
@@ -227,15 +228,15 @@ export const KUNCI: KunciKamera[] = [
   [akhir(7) - 2, X0 + 0.0, 0.85, 8.8, X0, 1.15, 0, 44, 0],
   // 8 warga berdatangan (udara) → close-up pundak & tangan → Pak Tetua bersiap
   [ls(8) - 1, X0 + 0.0, 0.85, 8.8, X0, 1.15, 0, 44, 0],
-  [ls(8), X0 + 7.2, 9.3, 13.2, X0, 0.6, 0, 48, -4],
-  [ls(8) + 4, X0 + 7, 9.5, 13, X0, 0.6, 0, 48, -4],
-  [POSISI - 1, X0 + 5, 7.5, 11, X0, 0.8, 0, 48, 0],
+  [ls(8), X0 + 9.0, 4.6, 13.0, X0, 0.8, 1.5, 50, -4],
+  [ls(8) + 4, X0 + 8.8, 4.7, 12.8, X0, 0.8, 1.5, 50, -4],
+  [POSISI - 1, X0 + 6.5, 4.0, 11.5, X0, 0.9, 1.5, 48, 0],
   [POSISI, X0 + 3.6, 0.9, 6.1, X0 + 2.4, 0.7, 3.0, 36, 0],
   [wf(8, 6) - 1, X0 + 3.4, 0.88, 5.9, X0 + 2.4, 0.68, 3.0, 34, 0],
-  [wf(8, 6), KURSI_TETUA[0] + 1.6, 1.8, KURSI_TETUA[2] + 3.4, KURSI_TETUA[0], 1.85, KURSI_TETUA[2], 38, 0],
-  [akhir(8) - 2, KURSI_TETUA[0] + 1.4, 1.85, KURSI_TETUA[2] + 3.0, KURSI_TETUA[0], 1.95, KURSI_TETUA[2], 34, 0],
+  [wf(8, 6), KURSI_TETUA[0] + 1.6, 1.3, KURSI_TETUA[2] + 3.6, KURSI_TETUA[0], 1.45, KURSI_TETUA[2], 40, 0],
+  [akhir(8) - 2, KURSI_TETUA[0] + 1.4, 1.3, KURSI_TETUA[2] + 3.2, KURSI_TETUA[0], 1.5, KURSI_TETUA[2], 38, 0],
   // 9 "Satu... dua... ANGKAT!" — rendah & lebar, rumah terangkat
-  [ls(9) - 1, KURSI_TETUA[0] + 1.4, 1.85, KURSI_TETUA[2] + 3.0, KURSI_TETUA[0], 1.95, KURSI_TETUA[2], 34, 0],
+  [ls(9) - 1, KURSI_TETUA[0] + 1.4, 1.3, KURSI_TETUA[2] + 3.2, KURSI_TETUA[0], 1.5, KURSI_TETUA[2], 38, 0],
   [ls(9), X0 + 6.2, 0.7, 9.2, X0, 1.9, 0, 46, 0],
   [ANGKAT, X0 + 5.8, 0.7, 8.8, X0, 2.0, 0, 46, 0],
   [akhir(9) - 2, X0 + 5.6, 0.75, 8.6, X0, 2.2, 0, 48, 0],
@@ -274,10 +275,10 @@ export const KUNCI: KunciKamera[] = [
   [TURUN_AKHIR, X1 + 6.6, 1.6, 8.6, X1 + 2.4, 1.6, 1.8, 40, 0],
   [akhir(16) - 2, X1 + 6.4, 1.6, 8.2, X1 + 3.4, 1.55, 2.8, 38, 0],
   // 17 makan bersama di tikar
-  [ls(17) + 2, X1 + 1.6, 1.5, 10.6, TIKAR[0], 0.55, TIKAR[2], 42, 0],
-  [akhir(17) - 2, X1 + 1.2, 1.4, 10.0, TIKAR[0], 0.6, TIKAR[2], 40, 0],
+  [ls(17) + 2, X1 + 1.8, 2.6, 11.4, TIKAR[0], 0.4, TIKAR[2], 42, 0],
+  [akhir(17) - 2, X1 + 1.4, 2.5, 10.9, TIKAR[0], 0.45, TIKAR[2], 40, 0],
   // 18 kamera menjauh perlahan ke langit jingga
-  [ls(18) + 2, X1 + 1.0, 1.6, 10.6, TIKAR[0], 0.9, TIKAR[2] - 0.5, 42, 0],
+  [ls(18) + 2, X1 + 1.2, 2.6, 11.4, TIKAR[0], 0.7, TIKAR[2] - 0.5, 42, 0],
   [di(18, 0.5), X1 - 1, 8, 20, X1, 3.0, -2, 46, 0],
   [TOTAL, X1 - 4, 15, 30, X1, 6.0, -12, 50, 0],
 ].map((k) => [T(k[0]), ...k.slice(1)]);
