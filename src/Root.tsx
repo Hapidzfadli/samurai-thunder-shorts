@@ -3,6 +3,7 @@ import { PawangHujan, PratinjauPawangHujan, PH_FRAMES, PH_PICKS } from "./videos
 import { LeleSumur, PratinjauLeleSumur, LS_FRAMES, LS_PICKS } from "./videos/lele-sumur";
 import { LompatBareng, PratinjauLompatBareng, LB_FRAMES, LB_PICKS } from "./videos/lompat-bareng";
 import { PohonAsam, PratinjauPohonAsam, PA_FRAMES, PA_PICKS } from "./videos/pohon-asam";
+import { RumahJalanKaki, PratinjauRumahJalanKaki, RJK_FRAMES, RJK_PICKS } from "./videos/rumah-jalan-kaki";
 import { PerangRendang, PratinjauPerangRendang, PR_FRAMES, PR_PICKS } from "./videos/perang-rendang";
 import { MobilJemuran, PratinjauMobilJemuran, MJ_FRAMES, MJ_PICKS } from "./videos/mobil-jemuran";
 import { Biopori, PratinjauBiopori, BP_FRAMES, BP_PICKS } from "./videos/biopori";
@@ -208,6 +209,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="PratinjauLompatBareng" component={PratinjauLompatBareng} durationInFrames={LB_PICKS.length} fps={30} width={1080} height={1920} />
       <Composition id="PohonAsam" component={PohonAsam} durationInFrames={PA_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
       <Composition id="PratinjauPohonAsam" component={PratinjauPohonAsam} durationInFrames={PA_PICKS.length} fps={30} width={1080} height={1920} />
+      <Composition id="RumahJalanKaki" component={RumahJalanKaki} durationInFrames={RJK_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
+      <Composition id="PratinjauRumahJalanKaki" component={PratinjauRumahJalanKaki} durationInFrames={RJK_PICKS.length} fps={30} width={1080} height={1920} />
       <Composition id="PerangRendang" component={PerangRendang} durationInFrames={PR_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
       <Composition id="PratinjauPerangRendang" component={PratinjauPerangRendang} durationInFrames={PR_PICKS.length} fps={30} width={1080} height={1920} />
       <Composition id="MobilJemuran" component={MobilJemuran} durationInFrames={MJ_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
