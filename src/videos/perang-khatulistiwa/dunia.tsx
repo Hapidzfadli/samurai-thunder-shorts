@@ -42,7 +42,7 @@ const ombakNormal = () => kanvas(512, 512, (c) => {
   }
   c.putImageData(img, 0, 0);
 }, [1, 1]);
-export const Laut: React.FC<{ cam: Vec3; f: number; warna?: string; kasar?: number; kilap?: number }> = ({ cam, f, warna = "#1d4c6c", kasar = 0.7, kilap = 0.16 }) => {
+export const Laut: React.FC<{ cam: Vec3; f: number; warna?: string; kasar?: number; kilap?: number; y?: number }> = ({ cam, f, warna = "#1d4c6c", kasar = 0.7, kilap = 0.16, y = 0 }) => {
   const mat = useMemo(() => {
     const n = ombakNormal(); n.colorSpace = THREE.NoColorSpace;
     return new THREE.MeshStandardMaterial({ color: warna, roughness: kilap, metalness: 0.12, normalMap: n, normalScale: new THREE.Vector2(kasar, kasar) });
@@ -50,7 +50,7 @@ export const Laut: React.FC<{ cam: Vec3; f: number; warna?: string; kasar?: numb
   const S = 14000, P = 46;
   mat.normalMap!.repeat.set(S / P, S / P);
   mat.normalMap!.offset.set(cam[0] / P + f * 0.0016, -cam[2] / P + f * 0.0011);
-  return <mesh material={mat} position={[cam[0], 0, cam[2]]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[S, S]} /></mesh>;
+  return <mesh material={mat} position={[cam[0], y, cam[2]]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[S, S]} /></mesh>;
 };
 
 /* ================================================================== AWAN: lapisan bawah (dek) + gumpal badai, sel 260 m mengikuti kamera */
@@ -127,22 +127,51 @@ export const HujanKamera: React.FC<{ cam: Vec3; f: number; n?: number; miring?: 
 export const Pantai: React.FC<{ f: number; bayang: { x: number; z: number; r: number }[] }> = ({ f, bayang }) => {
   const PS = usePbrTextures("textures/pbr/pasir_pantai", { repeat: [600, 32], hasAo: false });
   const PB = usePbrTextures("textures/pbr/pasir_basah", { repeat: [500, 4], hasAo: false });
+  [PS.map, PS.normalMap, PB.map, PB.normalMap].forEach((t) => { if (t && t.anisotropy < 16) { t.anisotropy = 16; t.needsUpdate = true; } });
   const R = useMemo(() => ({
     variasi: kanvas(1024, 256, (c) => { c.clearRect(0, 0, 1024, 256); noda(c, 1024, 256, 90, ["#8a6a44", "#fff0c8", "#a8845a", "#e8cc98"], 20, 70, 21, 0.35); }, [4, 1]),
     tepiBasah: kanvas(16, 256, (c) => { const g = c.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, "#fff"); g.addColorStop(0.5, "#fff"); g.addColorStop(1, "#000"); c.fillStyle = g; c.fillRect(0, 0, 16, 256); }),
     pasir: kanvas(512, 512, (c) => { c.fillStyle = "#dcc092"; c.fillRect(0, 0, 512, 512); noda(c, 512, 512, 260, ["#c8a878", "#ecd6aa", "#b89868"], 4, 22, 3, 0.3); for (let i = 0; i < 40; i++) { c.strokeStyle = "rgba(150,120,80,0.25)"; c.lineWidth = 2; c.beginPath(); const y = rnd(i) * 512; c.moveTo(0, y); c.bezierCurveTo(160, y + 12, 340, y - 12, 512, y + 4); c.stroke(); } }, [40, 20]),
     rumput: kanvas(256, 256, (c) => { c.fillStyle = "#5f8f3e"; c.fillRect(0, 0, 256, 256); noda(c, 256, 256, 160, ["#4c7a30", "#78a84a", "#3e6a2a"], 6, 26, 7, 0.4); }, [300, 300]),
+    daratan: kanvas(2048, 1024, (c) => {
+      // petak sawah tak beraturan (hijau muda, hijau tua, kuning panen, air tergenang)
+      const warna = ["#6fa848", "#5a9438", "#8fbc4e", "#b8c25a", "#4c8236", "#7aa050", "#6a9a8a"];
+      c.fillStyle = "#5a8c3c"; c.fillRect(0, 0, 2048, 1024);
+      for (let gy = 0; gy < 1024; gy += 22) for (let gx = 0; gx < 2048; gx += 30) {
+        const j = rnd(gx * 7 + gy * 13);
+        c.fillStyle = warna[Math.floor(j * warna.length)];
+        c.beginPath(); c.moveTo(gx + rnd(gx + gy) * 4, gy); c.lineTo(gx + 30, gy + rnd(gy * 3 + gx) * 4); c.lineTo(gx + 30 - rnd(gx * 5) * 4, gy + 22); c.lineTo(gx, gy + 22 - rnd(gy + 9) * 3); c.closePath(); c.fill();
+        c.strokeStyle = "rgba(60,80,40,0.55)"; c.lineWidth = 1.2; c.stroke();
+      }
+      // hutan & kebun (gumpalan hijau tua)
+      noda(c, 2048, 1024, 160, ["#2e5a26", "#3a6a2c", "#24481e"], 14, 60, 31, 0.85);
+      // sungai berkelok
+      c.strokeStyle = "#4a8aa8"; c.lineWidth = 9; c.lineCap = "round"; c.beginPath(); c.moveTo(1300, 0);
+      for (let y = 0; y <= 1024; y += 32) c.lineTo(1300 + 140 * Math.sin(y * 0.012) + 40 * Math.sin(y * 0.05), y); c.stroke();
+      c.strokeStyle = "rgba(200,230,240,0.5)"; c.lineWidth = 2; c.stroke();
+      // jalan desa
+      c.strokeStyle = "#c8b48a"; c.lineWidth = 4;
+      for (let k = 0; k < 7; k++) { c.beginPath(); const x0 = rnd(k * 9) * 2048; c.moveTo(x0, 0); for (let y = 0; y <= 1024; y += 64) c.lineTo(x0 + 160 * Math.sin(y * 0.006 + k) + (rnd(k + y) - 0.5) * 20, y); c.stroke(); }
+      c.beginPath(); c.moveTo(0, 60); for (let x = 0; x <= 2048; x += 64) c.lineTo(x, 60 + 20 * Math.sin(x * 0.01)); c.stroke();
+      // desa: atap genteng oranye/merah & putih bergerombol
+      for (let k = 0; k < 46; k++) {
+        const cx = rnd(k * 3.7) * 2048, cy = rnd(k * 5.1 + 2) * 1024;
+        for (let h = 0; h < 40; h++) { const a = rnd(k * 50 + h) * 6.28, r = rnd(k * 70 + h) * 46; c.fillStyle = ["#c8502e", "#d86a3a", "#e8e0d0", "#a84028", "#5a6a7a"][h % 5]; c.fillRect(cx + Math.cos(a) * r, cy + Math.sin(a) * r * 0.7, 5, 4); }
+      }
+    }),
     bayang: new THREE.MeshBasicMaterial({ color: "#1a1410", transparent: true, opacity: 0.35, depthWrite: false }),
     busa: new THREE.MeshBasicMaterial({ color: "#f4f6f2", transparent: true, opacity: 0.8 }),
   }), []);
   return (
     <group>
       {/* pasir miring dari air ke daratan: PBR riak pasir (CC0) + variasi besar + pasir basah dekat air */}
-      <mesh position={[0, 0.25, 30]} rotation={[-Math.PI / 2 - 0.008, 0, 0]} receiveShadow><planeGeometry args={[1600, 84]} /><meshStandardMaterial key={PS.map ? "pbr" : "kosong"} map={PS.map} normalMap={PS.normalMap} normalScale={new THREE.Vector2(1.2, 1.2)} roughness={0.97} color="#f2d6a8" /></mesh>
+      <mesh position={[0, 0.25, 30]} rotation={[-Math.PI / 2 - 0.008, 0, 0]} receiveShadow><planeGeometry args={[1600, 84]} /><meshStandardMaterial key={PS.map ? "pbr" : "kosong"} map={PS.map} normalMap={PS.normalMap} normalScale={new THREE.Vector2(1.5, 1.5)} roughness={0.97} color="#d2b086" /></mesh>
       <mesh position={[0, 0.27, 30]} rotation={[-Math.PI / 2 - 0.008, 0, 0]}><planeGeometry args={[1600, 84]} /><meshBasicMaterial map={R.variasi} transparent opacity={0.4} depthWrite={false} /></mesh>
-      <mesh position={[0, -0.036, -6.5]} rotation={[-Math.PI / 2 - 0.008, 0, 0]} receiveShadow><planeGeometry args={[1600, 11]} /><meshStandardMaterial key={PB.map ? "pbr" : "kosong"} map={PB.map} normalMap={PB.normalMap} roughnessMap={PB.roughnessMap} roughness={0.75} color="#d8c0a0" transparent alphaMap={R.tepiBasah} depthWrite={false} /></mesh>
+      <mesh position={[0, -0.022, -4.5]} rotation={[-Math.PI / 2 - 0.008, 0, 0]} receiveShadow><planeGeometry args={[1600, 15]} /><meshStandardMaterial key={PB.map ? "pbr" : "kosong"} map={PB.map} normalMap={PB.normalMap} roughnessMap={PB.roughnessMap} roughness={0.75} color="#d8c0a0" transparent alphaMap={R.tepiBasah} depthWrite={false} /></mesh>
       <HiasPantai f={f} />
       <mesh position={[0, 0.6, 3000]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[9000, 5880]} /><meshStandardMaterial map={R.rumput} roughness={0.95} /></mesh>
+      <mesh position={[0, 0.7, 1060]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[4000, 2000]} /><meshStandardMaterial map={R.daratan} roughness={0.9} /></mesh>
+      <DesaJauh />
       {/* buih ombak yang maju-mundur */}
       {[0, 1, 2].map((k) => <mesh key={k} material={R.busa} position={[0, 0.08 + k * 0.01, -11.5 + 2.5 * Math.sin(f * 0.05 + k * 2) - k * 3]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[1600, 0.5 + k * 0.3]} /></mesh>)}
       {/* bayangan armada menyapu pasir */}
@@ -158,6 +187,30 @@ export const Pantai: React.FC<{ f: number; bayang: { x: number; z: number; r: nu
       {[[6, 0.3, 4, 0.8], [7.2, 0.3, 4.8, 0.5], [-4, 0.3, 9, 0.6]].map(([x, y, z, s], i) => <mesh key={`b${i}`} position={[x, y, z]} scale={[s * 1.3, s * 0.7, s]} castShadow><icosahedronGeometry args={[1, 1]} /><meshStandardMaterial color="#6a645a" roughness={0.9} flatShading /></mesh>)}
     </group>
   );
+};
+
+/* rumah & pohon 3D bergerombol di daratan (terlihat dari udara di shot 5) */
+const DesaJauh: React.FC = () => {
+  const M = useMemo(() => {
+    const rumah: [number, number, number][] = [], pohon: [number, number, number][] = [];
+    for (let k = 0; k < 40; k++) {
+      const cx = (rnd(k * 2.3 + 4) - 0.5) * 3000, cz = 120 + rnd(k * 4.9 + 1) * 1700;
+      for (let h = 0; h < 14; h++) { const a = rnd(k * 31 + h) * 6.28, r = 8 + rnd(k * 17 + h) * 60; rumah.push([cx + Math.cos(a) * r, cz + Math.sin(a) * r, rnd(k + h * 3) * 3]); }
+      for (let h = 0; h < 22; h++) { const a = rnd(k * 41 + h) * 6.28, r = 20 + rnd(k * 19 + h) * 110; pohon.push([cx + Math.cos(a) * r, cz + Math.sin(a) * r, 0.7 + rnd(k * 3 + h) * 0.7]); }
+    }
+    const o = new THREE.Object3D();
+    const badan = new THREE.InstancedMesh(new THREE.BoxGeometry(8, 4, 7), new THREE.MeshStandardMaterial({ color: "#efe6d6", roughness: 0.8 }), rumah.length);
+    const atap = new THREE.InstancedMesh(new THREE.ConeGeometry(6.4, 3.4, 4), new THREE.MeshStandardMaterial({ color: "#c8502e", roughness: 0.7 }), rumah.length);
+    rumah.forEach(([x, z, r], i) => {
+      o.position.set(x, 2.6, z); o.rotation.set(0, r, 0); o.scale.set(1, 1, 1); o.updateMatrix(); badan.setMatrixAt(i, o.matrix);
+      o.position.set(x, 6.3, z); o.rotation.set(0, r + Math.PI / 4, 0); o.scale.set(1, 1, 0.85); o.updateMatrix(); atap.setMatrixAt(i, o.matrix);
+    });
+    const daun = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(6, 0), new THREE.MeshStandardMaterial({ color: "#2e5a26", roughness: 0.9, flatShading: true }), pohon.length);
+    pohon.forEach(([x, z, s], i) => { o.position.set(x, 6 * s, z); o.rotation.set(0, s * 5, 0); o.scale.set(s, s * 1.1, s); o.updateMatrix(); daun.setMatrixAt(i, o.matrix); });
+    [badan, atap, daun].forEach((m) => { m.castShadow = true; m.receiveShadow = true; });
+    return { badan, atap, daun };
+  }, []);
+  return <group><primitive object={M.badan} /><primitive object={M.atap} /><primitive object={M.daun} /></group>;
 };
 
 /* hiasan pantai: kerang, bintang laut, kayu hanyut, rumput laut, jejak kaki, batu karang, kelapa jatuh, jaring & pelampung */

@@ -39,6 +39,14 @@ export const JKT: V3 = [-3200, 0, 1800];   // Jakarta (Monas di pusat)
 export const KAPAL_C: V3 = [2600, 0, -2400];
 export const KRAK: V3 = [0, 0, -3960];      // pusat retakan Arunika di Laut Banda
 export const ANAK_AT: V3 = [0, 0, 0];
+/** posisi anak di hook: mundur selangkah saat kaget, lalu lari ke arah laut mengejar armada (shot 3) */
+export const ANAK_LARI = [wf(1, 4) + 4, wf(1, 8) + 2] as const;
+export const anakAt = (f: number): V3 => {
+  const m = Math.max(0, Math.min(1, (f - 24) / 8)); // loncat mundur kaget
+  const u = Math.max(0, Math.min(1, (f - ANAK_LARI[0]) / (ANAK_LARI[1] - ANAK_LARI[0])));
+  const lari = u * u * (3 - 2 * u) * 0.35 + u * 0.65; // cepat lepas landas, lalu laju rata
+  return [-0.25 * lari, 0, 0.35 * m * (m * (3 - 2 * m)) - 4.2 * lari];
+};
 /* hook: armada Aegis dari laut (-z) menuju daratan (+z) */
 export const HOOK_SUN: V3 = [0.25, 0.14, 0.96];
 const INDUK: V3[] = [[-260, 520, 300], [340, 650, -900], [-760, 780, -2000]];
@@ -186,12 +194,12 @@ export const KUNCI: KunciKamera[] = [
   [40, -0.6, 0.38, -2.4, 0.5, 3.4, 6, 60, 0],
   [akhir(0) - 1, -0.7, 0.42, -3.1, 0.6, 9, 6, 62, 0],
   /* 1a "Ketika dunia kehabisan energi," — jet Aegis melintas rendah tepat di atas kamera */
-  [akhir(0), 3, 0.7, -2, -6, 55, -70, 52, 0],
+  [akhir(0), 3, 0.7, -2, -6, 34, -70, 56, 0],
   [wf(1, 4) - 1, 2.6, 0.75, -2.2, -3, 75, -30, 54, 4],
   /* 1b "langit Indonesia tiba-tiba dipenuhi" — extreme wide, cakrawala rendah, anak kecil di bawah; crane naik */
-  [wf(1, 4), 0.55, 0.3, 1.5, -6, 26, -140, 78, 10],
-  [wf(1, 4) + 30, 0.95, 1.0, 3.2, -8, 50, -200, 80, 8],
-  [wf(1, 8) - 1, 2.2, 5.2, 8.5, -10, 150, -300, 82, 5],
+  rel(wf(1, 4), [0.6, 0.8, 1.9, -6, 22, -140, 76, 10], anakAt),
+  rel(wf(1, 4) + 35, [0.8, 1.1, 2.6, -8, 40, -150, 80, 7], anakAt),
+  rel(wf(1, 8) - 1, [1.2, 1.8, 4.0, -10, 34, -160, 82, 4], anakAt),
   /* 1c "armada terbesar yang pernah" — di antara armada, kapal induk memotong bingkai atas */
   rel(wf(1, 8), [130, -170, 420, 0, -10, -80, 56, -6], (f) => indukAt(f, 1)),
   rel(wf(1, 11) - 1, [110, -150, 360, 0, -5, -80, 56, -3], (f) => indukAt(f, 1)),
@@ -333,7 +341,7 @@ export const halangan = (f: number): Halangan[] => {
     out.push({ nama: "dinding layar", bentuk: "kotak", min: [-12, 0, LAYAR_Z - 2], max: [12, 7, LAYAR_Z - 0.2] });
     out.push({ nama: "meja proyektor", bentuk: "kotak", min: [-1.1, 0, HALE_AT[2] - 1.1], max: [1.1, 0.55, HALE_AT[2] + 1.1] });
   } else if (d === "luar") {
-    if (f < ls(2)) out.push(halanganTokoh("anak", ANAK_AT, 1.1, { closeUp: true }));
+    if (f < ls(2)) out.push(halanganTokoh("anak", anakAt(f), 1.1, { closeUp: true }));
     const { lebar, tinggi, dalam } = TEROWONG;
     out.push({ nama: "blok tebing kiri", bentuk: "kotak", min: [-TEBING.lebar / 2, 0, G], max: [-lebar / 2, TEBING.tinggi, G + TEBING.dalam] });
     out.push({ nama: "blok tebing kanan", bentuk: "kotak", min: [lebar / 2, 0, G], max: [TEBING.lebar / 2, TEBING.tinggi, G + TEBING.dalam] });

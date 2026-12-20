@@ -263,11 +263,67 @@ export const Kapal: React.FC<{ position: Vec3; rotY?: number; warna?: string; f:
 };
 
 /* ---------------------------------------------------------------- AEGIS TITAN */
+const TITAN_PTS: [number, number][] = [[0, -260], [120, -160], [380, 60], [380, 110], [260, 150], [150, 110], [60, 160], [0, 140], [-60, 160], [-150, 110], [-260, 150], [-380, 110], [-380, 60], [-120, -160]];
+const dalamPoli = (pts: [number, number][], x: number, z: number) => {
+  let inn = false;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    const [xi, zi] = pts[i], [xj, zj] = pts[j];
+    if ((zi > z) !== (zj > z) && x < ((xj - xi) * (z - zi)) / (zj - zi) + xi) inn = !inn;
+  }
+  return inn;
+};
+/** perut Titan seperti kota/benteng terbalik: blok bertingkat berjendela amber, zigurat tengah, garis cyan di tepi */
+const TitanBawah: React.FC<{ pts: [number, number][]; f: number; lampu: number }> = ({ pts, f, lampu }) => {
+  const R = useMemo(() => {
+    const el = document.createElement("canvas"); el.width = 128; el.height = 128;
+    const c = el.getContext("2d")!;
+    c.fillStyle = "#26323b"; c.fillRect(0, 0, 128, 128);
+    c.fillStyle = "#56636c"; for (let y = 0; y < 128; y += 32) c.fillRect(0, y, 128, 3);
+    for (let y = 6; y < 128; y += 10) for (let x = 4; x < 128; x += 9) { const r = rnd(x * 13 + y); if (r < 0.42) { c.fillStyle = r < 0.06 ? "#31bfe4" : "#e8a84a"; c.fillRect(x, y, 5, 5); } }
+    const tex = new THREE.CanvasTexture(el); tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.magFilter = THREE.NearestFilter;
+    const blok: { x: number; z: number; w: number; d: number; h: number }[] = [];
+    for (let i = 0; blok.length < 90 && i < 600; i++) {
+      const x = (rnd(i * 3.3 + 1) - 0.5) * 720, z = -240 + rnd(i * 7.1 + 2) * 390;
+      const w = 14 + rnd(i + 5) * 34, d = 14 + rnd(i + 8) * 34;
+      if (!dalamPoli(pts, x - w / 2, z - d / 2) || !dalamPoli(pts, x + w / 2, z + d / 2) || !dalamPoli(pts, x + w / 2, z - d / 2) || !dalamPoli(pts, x - w / 2, z + d / 2)) continue;
+      const pusat = 1 - Math.min(1, Math.hypot(x / 380, (z + 40) / 200));
+      blok.push({ x, z, w, d, h: 8 + rnd(i + 11) * 26 + pusat * 70 });
+    }
+    const geo = new THREE.BoxGeometry(1, 1, 1);
+    const mat = new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: new THREE.Color("#ffffff"), emissiveIntensity: 0.55, metalness: 0.4, roughness: 0.6 });
+    const im = new THREE.InstancedMesh(geo, mat, blok.length);
+    const o = new THREE.Object3D();
+    blok.forEach((b, i) => { o.position.set(b.x, -13 - b.h / 2, b.z); o.scale.set(b.w, b.h, b.d); o.updateMatrix(); im.setMatrixAt(i, o.matrix); });
+    im.castShadow = true;
+    // garis cyan menyusuri tepi perut
+    const tepi = pts.map((p, i) => { const q = pts[(i + 1) % pts.length]; const dx = q[0] - p[0], dz = q[1] - p[1]; return { m: [(p[0] + q[0]) / 2 * 0.94, (p[1] + q[1]) / 2 * 0.94] as [number, number], L: Math.hypot(dx, dz) * 0.94, a: Math.atan2(dx, dz) }; });
+    return { im, mat, tex, tepi, gelap: new THREE.MeshStandardMaterial({ color: "#26323b", map: tex, metalness: 0.5, roughness: 0.55 }) };
+  }, [pts]);
+  R.mat.emissiveIntensity = 0.25 + 0.5 * lampu;
+  const cyan = new THREE.Color("#31bfe4").multiplyScalar(0.4 + 1.6 * lampu);
+  return (
+    <group>
+      <primitive object={R.im} />
+      {/* zigurat terbalik di tengah perut */}
+      {[[220, 40, 200, -20], [150, 36, 140, -58], [90, 30, 86, -91], [44, 26, 40, -119]].map(([w, h, d, y], i) => (
+        <mesh key={i} material={R.gelap} position={[0, y, -40]} scale={[w, h, d]} castShadow><boxGeometry args={[1, 1, 1]} /></mesh>
+      ))}
+      {[[-20, 222], [-58, 152], [-91, 92], [-119, 46]].map(([y, w], i) => (
+        <group key={`c${i}`} position={[0, y - 1, -40]}>
+          {[0, 1, 2, 3].map((k) => <mesh key={k} rotation={[0, (k * Math.PI) / 2, 0]} position={[Math.sin((k * Math.PI) / 2) * w / 2, 0, Math.cos((k * Math.PI) / 2) * w / 2]}><boxGeometry args={[w, 2.2, 1.2]} /><meshBasicMaterial color={cyan} toneMapped={false} /></mesh>)}
+        </group>
+      ))}
+      <Glow position={[0, -134, -40]} size={90} color="#45c7f2" opacity={0.35 + 0.45 * lampu * (0.8 + 0.2 * Math.sin(f * 0.15))} />
+      {R.tepi.map((e, i) => <mesh key={`t${i}`} position={[e.m[0], -14.5, e.m[1]]} rotation={[0, e.a, 0]}><boxGeometry args={[2.4, 1.6, e.L]} /><meshBasicMaterial color={cyan} toneMapped={false} /></mesh>)}
+    </group>
+  );
+};
+
 export const Titan: React.FC<{ position: Vec3; rotation?: Vec3; f: number; lampu?: number; mesin?: number }> = ({ position, rotation = [0, 0, 0], f, lampu = 1, mesin = 1 }) => {
   const R = useMemo(() => {
     const tex = panelTex("#5a626c", "rgba(20,24,30,0.6)", 21);
     tex.repeat.set(10, 6);
-    const pts: [number, number][] = [[0, -260], [120, -160], [380, 60], [380, 110], [260, 150], [150, 110], [60, 160], [0, 140], [-60, 160], [-150, 110], [-260, 150], [-380, 110], [-380, 60], [-120, -160]];
+    const pts = TITAN_PTS;
     const lamp: Vec3[] = [];
     for (let i = 0; i < 70; i++) { const u = rnd(i) * 2 - 1; const x = u * 350; const z = 70 + Math.abs(u) * -30 + (rnd(i + 3) - 0.5) * 30 - (1 - Math.abs(u)) * 120 * rnd(i + 9); lamp.push([x, -14, z]); }
     return {
@@ -292,6 +348,7 @@ export const Titan: React.FC<{ position: Vec3; rotation?: Vec3; f: number; lampu
           <Glow position={[0, 0, 26]} size={40 + 10 * Math.sin(f * 0.2 + i)} color="#ff9a50" opacity={mesin * 0.8} />
         </group>
       ))}
+      <TitanBawah pts={TITAN_PTS} f={f} lampu={lampu} />
       {/* lampu perut & lampu alarm merah */}
       {R.lamp.map((p, i) => <Glow key={i} position={p} size={6} color={i % 5 ? "#e8f0ff" : "#ff3030"} opacity={lampu * (i % 5 ? 0.7 : 0.4 + 0.6 * Math.max(0, Math.sin(f * 0.25 + i)))} />)}
       {[-380, 380].map((x) => <Glow key={x} position={[x, 0, 85]} size={22} color="#ff2a2a" opacity={lampu * (0.3 + 0.7 * Math.max(0, Math.sin(f * 0.2)))} />)}

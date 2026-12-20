@@ -30,7 +30,7 @@ import { Gunung, Laut, AwanLapis, AwanBesar, HujanKamera, Pantai, Tebing, Sawah,
 import {
   L, TOTAL, camAt, guncangAt, duniaAt, A, A2, argaAt, argaTersembunyi, wingAt, WING, aegisPapasAt, pengejarAt, pengejarAda, PENGEJAR, droneAt, DRONE_N, titanAt,
   GARUDA_AKHIR, AEGIS_AKHIR, garudaAkhirAt, aegisAkhirAt, mesinAt, LAWAN_OFS, luncurAt, SKUADRON, KOMANDO_1, KOMANDO_2, DASAR_MULAI, HITAM,
-  G, JKT, KAPAL_C, RAKA_AT, HALE_AT, KRU_AT, NARA_AT, ANAK_AT, PINTU_BUKA, MELUNCUR, TUTUP_TRANSMISI, PETIR_1, MASUK_AWAN, KELUAR_AWAN, PADAM, TITAN_MUNCUL,
+  G, JKT, KAPAL_C, RAKA_AT, HALE_AT, KRU_AT, NARA_AT, ANAK_AT, anakAt, ANAK_LARI, PINTU_BUKA, MELUNCUR, TUTUP_TRANSMISI, PETIR_1, MASUK_AWAN, KELUAR_AWAN, PADAM, TITAN_MUNCUL,
   LAYAR_MATI, PUTAR_BALIK, MENYALA, MESIN_MATI, MATA_BUKA, HOOK_SUN, indukAt, INDUK_N, lintasAt, LINTAS_N,
 } from "./kamera";
 
@@ -260,7 +260,7 @@ const DuniaLuar: React.FC<{ f: number }> = ({ f }) => {
         <mesh scale={8800}><sphereGeometry args={[1, 24, 12]} /><meshBasicMaterial color={jkt ? "#141824" : "#3c4252"} side={THREE.BackSide} transparent opacity={gelap} fog={false} depthWrite={false} /></mesh>
         {akhirB && <mesh scale={8600}><sphereGeometry args={[1, 24, 12]} /><meshBasicMaterial color="#5ae0f0" side={THREE.BackSide} transparent opacity={menyala * 0.25} fog={false} depthWrite={false} /></mesh>}
       </group>
-      <Laut cam={cam.pos} f={f} warna={hook ? "#1c5e74" : jkt ? "#10202c" : badai || kapal ? "#1c3646" : "#1d4c6c"} kasar={badai || kapal ? 1.1 : 0.7} kilap={hook ? 0.42 : 0.16} />
+      <Laut cam={cam.pos} f={f} warna={hook ? "#1c5e74" : jkt ? "#10202c" : badai || kapal ? "#1c3646" : "#1d4c6c"} kasar={badai || kapal ? 1.1 : 0.7} kilap={hook ? 0.42 : 0.16} y={hook || tebing ? -0.075 : 0} />
       {!hook && (cam.pos[1] > 240 || badai > 0) && !jkt && !kapal && <AwanLapis cam={cam.pos} f={f} badai={badai} gelap={bayangTitan * 0.5} jarang={f >= ls(16) ? 0.62 : 0.28} />}
       {kapal && <AwanLapis cam={cam.pos} f={f} badai={0} gelap={0.7} radius={1400} />}
       {badai && f < ls(10) && <HujanKamera cam={cam.pos} f={f} n={900} miring={0.6} kotak={30} kuat={0.8} />}
@@ -268,7 +268,27 @@ const DuniaLuar: React.FC<{ f: number }> = ({ f }) => {
 
       {(hook || tebing) && <Pantai f={f} bayang={bayang} />}
       {tebing && <><Sawah f={f} /><Tebing f={f} buka={smooth((f - PINTU_BUKA) / 50)} tembus={(f - MELUNCUR - 18) / 30} /></>}
-      {hook && <RetroCard p={{ ...ANAK, ...bodyAt(f, { stances: [[0, "tegak"]], fps: FPS, seed: 9, gestures: [[wf(1, 4), "tunjuk", 1]] }), ...faceAt(f, { moods: [[0, "kaget"], [36, "takut"]], fps: FPS, seed: 8 }), view: f < akhir(0) ? "front" : "back", lookY: -0.8, headTilt: f < akhir(0) ? 4 : -6 } as RetroParams} position={ANAK_AT} height={1.12} card={{ ...KARTU, lightSide: -1, contactShadow: true, relief: RELIEF_LUAR }} />}
+      {hook && (() => {
+        const lari = f >= ANAK_LARI[0] - 4;
+        const badan = bodyAt(f, {
+          stances: [[0, "santai"], [22, "tegang"]], fps: FPS, seed: 9,
+          gestures: [[22, "berdiri", 1.3], [30, "pegang", 0.9], [50, "tunjuk", 1.1], [ANAK_LARI[1] - 6, "cheer", 1]],
+          walk: { from: ANAK_LARI[0], to: ANAK_LARI[1] - 8, pace: 2.8 },
+        });
+        // lari: kaki & lengan diperbesar dari pola jalan, badan condong
+        const kuat = lari && f < ANAK_LARI[1] - 8 ? 1.9 : 1;
+        const sc = (a?: [number, number]) => (a ? [a[0] * kuat, a[1] * kuat] as [number, number] : a);
+        return <RetroCard p={{ ...ANAK, ...badan, legL: sc(badan.legL as [number, number]), legR: sc(badan.legR as [number, number]), armL: sc(badan.armL as [number, number]), armR: sc(badan.armR as [number, number]),
+          ...faceAt(f, { moods: [[0, "senang"], [21, "kaget"], [44, "takut"], [ANAK_LARI[0], "kaget"], [ANAK_LARI[1] - 10, "senang"]], fps: FPS, seed: 8 }),
+          view: f < akhir(0) ? "front" : "back", lookY: f < 21 ? 0 : -0.9, headTilt: (badan.headTilt ?? 0) + (f < 21 ? 0 : f < akhir(0) ? 6 : -6) } as RetroParams}
+          position={anakAt(f)} height={1.12} card={{ ...KARTU, lightSide: -1, contactShadow: true, relief: RELIEF_LUAR }} />;
+      })()}
+      {hook && f >= ANAK_LARI[0] && f < ANAK_LARI[1] + 20 && Array.from({ length: 8 }, (_, k) => {
+        const t0 = ANAK_LARI[0] + k * 6, u = (f - t0) / 16;
+        if (u < 0 || u > 1) return null;
+        const p = anakAt(t0);
+        return <mesh key={`dp${k}`} position={[p[0] + (k % 2 ? 0.12 : -0.12), 0.06 + u * 0.25, p[2] + 0.1 + u * 0.3]} scale={0.1 + u * 0.35}><sphereGeometry args={[1, 8, 6]} /><meshBasicMaterial color="#e8c890" transparent opacity={0.55 * (1 - u)} depthWrite={false} /></mesh>;
+      })}
       {armada1 && <ArmadaJauh pusat={hook ? [0, 300, -500 + 2.5 * f] : [0, 250, -700 + 2 * (f - ls(4))]} ukuran={hook ? [2600, 380, 2800] : [1600, 160, 1100]} n={hook ? 504 : 288} skala={hook ? 2.2 : 1} warna={hook ? "#1e2234" : undefined} f={f} arah={[0, 0, 1]} laju={0} />}
       {hook && <>
         <AwanKartu awan={AWAN_HOOK} terang="#ffb870" gelap="#1c2448" f={f} angin={[0.08, 0, 0.03]} />
@@ -305,7 +325,7 @@ const DuniaLuar: React.FC<{ f: number }> = ({ f }) => {
           ao: hook || tebing ? 1.3 : 0.6,
           aoRadius: hook ? 0.8 : 3,
           bloom: 0.25 + (hook ? 0.15 : 0) + (jkt ? 0.25 : 0) + menyala * 0.4,
-          dof: { focus: cam.look, range: cam.fov < 36 ? 6 : hook ? 2000 : 80, blur: cam.fov < 36 ? 1.4 : hook ? 0.3 : 0.8 },
+          dof: { focus: hook && f >= wf(1, 4) && f < wf(1, 8) ? add(anakAt(f), [0, 0.6, 0]) : cam.look, range: cam.fov < 36 ? 6 : hook ? 2000 : 80, blur: cam.fov < 36 ? 1.4 : hook ? 0.3 : 0.8 },
           vignette: { offset: 0.3, darkness: 0.42 },
           grade: hook ? { shadows: "#121c46", highlights: "#ffc27a", amount: 0.42 } : jkt ? { shadows: "#10141f", highlights: "#ff9a50", amount: 0.4 }
             : badai || kapal ? { shadows: "#141c2c", highlights: "#c8d8ff", amount: 0.38 }

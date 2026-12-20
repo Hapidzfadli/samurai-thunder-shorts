@@ -16,7 +16,7 @@ const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 export type PaletLangit = { zen: string; hor: string; sun: string; awanGelap: string; awanTerang: string; tutup: number; padat: number; sunK: number };
 export const PALET: Record<string, PaletLangit> = {
   /** hook: badai senja — navy gelap di atas, jingga emas di cakrawala */
-  hook: { zen: "#081236", hor: "#f29a58", sun: "#ffb050", awanGelap: "#1a2246", awanTerang: "#ffbe7a", tutup: 0.44, padat: 0.95, sunK: 1 },
+  hook: { zen: "#1a1c4c", hor: "#f29a58", sun: "#ffb050", awanGelap: "#1a2246", awanTerang: "#ffbe7a", tutup: 0.44, padat: 0.95, sunK: 1 },
   /** fajar heroik (peluncuran Garuda) */
   fajar: { zen: "#2a4a86", hor: "#ffc27a", sun: "#ffd08a", awanGelap: "#5a5a78", awanTerang: "#ffe2b0", tutup: 0.54, padat: 0.85, sunK: 1 },
   /** badai: biru gelap + cyan */
