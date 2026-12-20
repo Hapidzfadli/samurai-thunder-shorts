@@ -1,4 +1,7 @@
+import { Cloud1 } from "./Cloud1";
 import "@fontsource/anton/400.css";
+import { LangitNusantara } from "./videos/langit-nusantara";
+import { Langit3D, picks as langitPicks } from "./videos/langit-3d";
 import { PawangHujan, PratinjauPawangHujan, PH_FRAMES, PH_PICKS } from "./videos/pawang-hujan";
 import { LeleSumur, PratinjauLeleSumur, LS_FRAMES, LS_PICKS } from "./videos/lele-sumur";
 import { LompatBareng, PratinjauLompatBareng, LB_FRAMES, LB_PICKS } from "./videos/lompat-bareng";
@@ -129,6 +132,9 @@ import { QaKampungModern, QA_KM_FRAMES } from "./kits/kampung-modern/QaKampungMo
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition id="Langit3D" component={Langit3D} durationInFrames={2160} fps={24} width={1080} height={1920} defaultProps={{preview: false}} />
+      <Composition id="LangitQA" component={Langit3D} durationInFrames={langitPicks.length} fps={24} width={540} height={960} defaultProps={{preview: true}} />
+      <Composition id="LangitNusantara" component={LangitNusantara} durationInFrames={2160} fps={24} width={1080} height={1920} />
       {/* ================================================================ VIDEO 7: BOM DI BAWAH BANTAL (60 fps Blender + Blendkit PBR) */}
       <Composition id="BateraiBantal" component={BateraiBantal} durationInFrames={BATERAI_BANTAL_FRAMES} fps={BATERAI_BANTAL_FPS} width={1080} height={1920} defaultProps={{ withAudio: true }} />
       <Composition id="PratinjauBateraiBantal" component={PratinjauBateraiBantal} durationInFrames={BATERAI_BANTAL_PICKS.length} fps={BATERAI_BANTAL_FPS} width={1080} height={1920} />
@@ -271,6 +277,14 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="WatermarkSaja" component={Watermark} durationInFrames={1} fps={30} width={1080} height={1920} />
       <Composition id="QaKampungModern" component={QaKampungModern} durationInFrames={QA_KM_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="KitCatalog" component={KitCatalog} durationInFrames={KIT_CATALOG_FRAMES} fps={60} width={1920} height={1080} />
+      <Composition
+        id="Cloud1"
+        component={Cloud1}
+        durationInFrames={90}
+        fps={30}
+        width={768}
+        height={512}
+      />
     </>
   );
 };
