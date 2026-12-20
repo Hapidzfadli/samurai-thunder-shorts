@@ -91,7 +91,8 @@ export const phaseOf = (dist: number, h: number, run = false) => dist / (h * (ru
 /* ------------------------------------------------------------------ aksi berbasis pose kunci */
 export type Prop = { kind: "ball" | "box" | "crate" | "chair" | "bag" | "hammer" | "crowbar" | "paper" | "flash" | "crateOpen" | "crateCut" | "camera" | "hat" | "railing" | "swing" | "fork" | "stetho" | "glass" | "grinder" | "wing"
   | "sekop" | "cangkul" | "sapu" | "tali" | "tampah" | "wajan" | "sutil" | "biji" | "tanah" | "air"
-  | "bor" | "keranjang" | "sampah" | "balon" | "apar" | "semprot";
+  | "bor" | "keranjang" | "sampah" | "balon" | "apar" | "semprot"
+  | "tangga" | "hape";
   at: Pt; rot?: number; layer?: "back" | "front"; size?: number; on?: boolean;
   /** titik pegangan kedua (alat dua tangan): gagang melewati `at` → `b` lalu memanjang ke ujung alat */
   b?: Pt;
@@ -962,4 +963,35 @@ ACTIONS.push(
   { id: "tendang", label: "MENENDANG BOLA (penalti)", dur: TENDANG_N, view: "side", pose: tendang, hit: 12, events: [[12, "tendang"]] },
   { id: "tepuk", label: "MENEPUK NYAMUK DI BETIS", dur: TEPUK_N, view: "side", loop: true, pose: tepuk, hit: 8, events: [[8, "tepuk"]] },
   { id: "tarik", label: "MENARIK TIKAR SEKUAT TENAGA", dur: TARIK_N, view: "side", pose: tarik, hit: 6, events: [[6, "sentak"]] },
+);
+
+/* ---------------------------------------------------------------- AKSI SINYAL GENTENG (20 Des 2026): panjat tangga, acungkan hape */
+const PANJAT_N = 24;
+/** memanjat tangga ke genteng: tangan & kaki bergantian naik satu anak tangga (kontak injak f12), badan condong ke tangga */
+const PANJAT_K: ToolKey[] = [
+  [0, { pitch: -6, legL: [-14, -62], legR: [18, -6], bob: 2, headTilt: -10, L: [436, 640], R: [452, 432] }],
+  [6, { pitch: -8, legL: [-8, -30], legR: [14, -10], bob: 6, headTilt: -12, L: [440, 590], R: [458, 392] }],
+  [12, { pitch: -6, legL: [18, -6], legR: [-14, -62], bob: 2, headTilt: -10, L: [452, 432], R: [436, 640] }],
+  [18, { pitch: -8, legL: [14, -10], legR: [-8, -30], bob: 6, headTilt: -12, L: [458, 392], R: [440, 590] }],
+  [PANJAT_N, { pitch: -6, legL: [-14, -62], legR: [18, -6], bob: 2, headTilt: -10, L: [436, 640], R: [452, 432] }],
+];
+const panjat = (t: number, who?: RetroParams): PP => toolPose(t, PANJAT_K, who);
+const HAPE_N = 30;
+/** mengacungkan hape ke langit cari sinyal: angkat (f10) → goyang pelan → turunkan ke depan dada & ketik (f24) */
+const HAPE_K: ToolKey[] = [
+  [0, { pitch: 4, legL: [12, -4], legR: [-10, -4], headTilt: 0, L: [330, 650], R: [382, 640] }],
+  [10, { pitch: -10, legL: [14, -4], legR: [-12, -4], bob: 4, headTilt: -16, L: [330, 650], R: [474, 150] }],
+  [17, { pitch: -12, legL: [14, -4], legR: [-12, -4], bob: 4, headTilt: -18, L: [330, 650], R: [490, 128] }],
+  [24, { pitch: 8, legL: [12, -4], legR: [-10, -4], bob: -2, headTilt: 8, L: [360, 600], R: [400, 580] }],
+  [HAPE_N, { pitch: 4, legL: [12, -4], legR: [-10, -4], headTilt: 0, L: [330, 650], R: [382, 640] }],
+];
+const hapePose = (t: number, who?: RetroParams): PP => toolPose(t, HAPE_K, who);
+ACTIONS.push(
+  { id: "panjat", label: "MEMANJAT TANGGA KE GENTENG", dur: PANJAT_N, view: "side", loop: true, pose: panjat, hit: 12, events: [[0, "injak"], [12, "injak"]],
+    props: (_t, p) => [{ kind: "tangga", at: [dirOf(p) > 0 ? 432 : 168, 958], dir: dirOf(p), layer: "back" }] },
+  { id: "angkat_hape", label: "MENGACUNGKAN HAPE CARI SINYAL", dur: HAPE_N, view: "side", loop: true, pose: hapePose, hit: 10, events: [[10, "angkat"], [24, "ketik"]],
+    props: (t, p) => {
+      const u = ((t % HAPE_N) + HAPE_N) % HAPE_N;
+      return [{ kind: "hape", at: handR(p), dir: dirOf(p), on: u >= 10 && u < 24, n: u }];
+    } },
 );

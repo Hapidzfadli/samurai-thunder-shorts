@@ -266,7 +266,7 @@ export const RemotionRoot: React.FC = () => {
       {[0, 1, 2, 3].map((i) => (
         <Composition key={i} id={`SheetGerakRetro${i + 1}`} component={SheetGerakRetro} defaultProps={{ part: i }} durationInFrames={1} fps={30} width={2400} height={i < 3 ? 2430 : 980} />
       ))}
-      <Composition id="SheetAksiKerja" component={SheetAksiKerja} defaultProps={{ part: 0 }} durationInFrames={1} fps={30} width={2120} height={5700} />
+      <Composition id="SheetAksiKerja" component={SheetAksiKerja} defaultProps={{ part: 0 }} durationInFrames={1} fps={30} width={2120} height={6780} />
       <Composition id="SheetAksiSinkron" component={SheetAksiKerja} defaultProps={{ part: 1 }} durationInFrames={1} fps={30} width={2660} height={1460} />
       <Composition id="WatermarkSaja" component={Watermark} durationInFrames={1} fps={30} width={1080} height={1920} />
       <Composition id="QaKampungModern" component={QaKampungModern} durationInFrames={QA_KM_FRAMES} fps={30} width={1080} height={1920} />

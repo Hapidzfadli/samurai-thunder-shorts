@@ -218,6 +218,33 @@ export const drawToolProp = (c: CanvasRenderingContext2D, pr: Prop): boolean => 
       if (pr.b) poly(c, [[pr.b[0] - 6 * z, pr.b[1] - 10 * z], [pr.b[0] + dir * 40 * z, pr.b[1] - 14 * z], [pr.b[0] + dir * 40 * z, pr.b[1] + 6 * z], [pr.b[0] - 6 * z, pr.b[1] + 10 * z]], "#1c1b22", 4);
       return true;
     }
+    case "tangga": {
+      // tangga bambu bersandar: dua tiang miring, anak tangga tiap 70 px, ujung atas di genteng
+      const x = pr.at[0], y = pr.at[1], top = y - 760 * z, lean = 40 * z * dir;
+      c.save(); c.lineCap = "round";
+      const rail = (dx: number) => { stick(c, [x + dx, y], [x + dx + lean, top], 14 * z, "#c8a064"); };
+      rail(-34 * z); rail(34 * z);
+      for (let yy = y - 70 * z; yy > top + 20 * z; yy -= 70 * z) {
+        const k = (y - yy) / (y - top), cx = x + lean * k;
+        stick(c, [cx - 34 * z, yy], [cx + 34 * z, yy], 10 * z, "#b78a4e");
+      }
+      c.restore();
+      return true;
+    }
+    case "hape": {
+      // ponsel dipegang tegak; layar menyala + tiga garis sinyal bila `on`
+      const x = pr.at[0], y = pr.at[1], on = !!pr.on, n = pr.n ?? 0;
+      c.save(); c.translate(x, y); c.rotate(dir * -0.12);
+      poly(c, [[-26 * z, -88 * z], [26 * z, -88 * z], [26 * z, 8 * z], [-26 * z, 8 * z]], "#23232b", 6);
+      c.fillStyle = on ? "#8fe0ff" : "#3a3a46"; c.fillRect(-19 * z, -78 * z, 38 * z, 72 * z);
+      if (on) {
+        const bars = 1 + Math.min(2, Math.floor((n - 10) / 4));
+        c.strokeStyle = INK; c.lineWidth = 3; c.fillStyle = "#ffffff";
+        for (let i = 0; i < 3; i++) { const h = (10 + i * 8) * z; if (i < bars) { c.fillRect(-14 * z + i * 10 * z, -34 * z - h, 7 * z, h); c.strokeRect(-14 * z + i * 10 * z, -34 * z - h, 7 * z, h); } }
+      }
+      c.restore();
+      return true;
+    }
     case "semprot": particles(c, pr, 9, "#f4f8ff", 9, 7, -2, 0.15, 14); return true;
     case "biji": particles(c, pr, 11, "#ecd89a", 5, 5, -7, 0.75, 24); return true;
     case "tanah": particles(c, pr, 6, "#7a5236", 11, 0.5, -12, 1.2, 22); return true;
