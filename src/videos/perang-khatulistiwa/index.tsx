@@ -284,7 +284,6 @@ const DuniaLuar: React.FC<{ f: number }> = ({ f }) => {
         <Gunung at={[420, 0, 1150]} r={460} h={200} seed={7} />
         <Gunung at={[60, 0, 2100]} r={700} h={480} seed={12} />
         {Array.from({ length: 30 }, (_, i) => <Pohon key={`hb${i}`} jenis={i % 4 ? "kelapa" : "pisang"} position={[(rnd(i * 3.1) - 0.5) * 260, 0.5, 40 + rnd(i * 7.7) * 220]} rotY={rnd(i) * 6} scale={0.9 + rnd(i + 2) * 0.5} f={f} />)}
-        <mesh position={[0, 0.002, -3]} rotation={[-Math.PI / 2 - 0.008, 0, 0]} receiveShadow><planeGeometry args={[1600, 18]} /><meshStandardMaterial color="#6e5440" roughness={0.5} metalness={0} transparent opacity={0.7} /></mesh>
         <Gunung at={[1500, 0, 4200]} r={1000} h={900} seed={9} />
         <OmbakPecah f={f} />
         {TEPI_PANTAI.map((t, i) => <Pohon key={`tp${i}`} jenis={i === 0 ? "kelapa" : i % 2 ? "pisang" : "kelapa"} position={[t.x, 0.3, t.z]} rotY={t.r} scale={t.s} f={f} />)}

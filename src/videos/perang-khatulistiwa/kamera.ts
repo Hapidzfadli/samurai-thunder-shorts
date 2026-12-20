@@ -45,7 +45,7 @@ const INDUK: V3[] = [[-260, 520, 300], [340, 650, -900], [-760, 780, -2000]];
 export const INDUK_N = INDUK.length;
 export const indukAt = (f: number, i: number): V3 => [INDUK[i][0], INDUK[i][1], INDUK[i][2] + 1.6 * f];
 export const LINTAS_N = 6;
-export const lintasAt = (f: number, i: number): V3 => [-30 + (i % 3) * 22 - (i >= 3 ? 20 : 0), 55 + (i % 2) * 16 + i * 3, 4.5 * (f - 100) - (i % 3) * 30 - Math.floor(i / 3) * 55];
+export const lintasAt = (f: number, i: number): V3 => [-30 + (i % 3) * 22 - (i >= 3 ? 16 : 0), 55 + (i % 2) * 16 + i * 3 - (i >= 3 ? 34 : 0), 4.5 * (f - 100) - (i % 3) * 30 - Math.floor(i / 3) * 230];
 
 /* ---------------------------------------------------------------- waktu kejadian */
 export const PINTU_BUKA = wf(4, 7) - 6;            // tebing terbelah
@@ -189,8 +189,9 @@ export const KUNCI: KunciKamera[] = [
   [akhir(0), 3, 0.7, -2, -6, 55, -70, 52, 0],
   [wf(1, 4) - 1, 2.6, 0.75, -2.2, -3, 75, -30, 54, 4],
   /* 1b "langit Indonesia tiba-tiba dipenuhi" — extreme wide, cakrawala rendah, anak kecil di bawah; crane naik */
-  [wf(1, 4), 1.0, 0.9, 4.5, -1.5, 60, -300, 66, 0],
-  [wf(1, 8) - 1, 1.4, 3.2, 7.0, -1.5, 110, -300, 64, -2],
+  [wf(1, 4), 0.55, 0.28, 1.5, -6, 60, -140, 78, 10],
+  [wf(1, 4) + 30, 0.95, 1.1, 3.0, -8, 92, -200, 80, 8],
+  [wf(1, 8) - 1, 2.2, 5.2, 8.5, -10, 150, -300, 82, 5],
   /* 1c "armada terbesar yang pernah" — di antara armada, kapal induk memotong bingkai atas */
   rel(wf(1, 8), [130, -170, 420, 0, -10, -80, 56, -6], (f) => indukAt(f, 1)),
   rel(wf(1, 11) - 1, [110, -150, 360, 0, -5, -80, 56, -3], (f) => indukAt(f, 1)),

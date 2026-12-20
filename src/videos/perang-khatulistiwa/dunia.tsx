@@ -10,6 +10,7 @@ import React, { useMemo } from "react";
 import * as THREE from "three";
 import type { Vec3 } from "../../engine/types";
 import { Pohon } from "../../kits/kampung-modern/alam";
+import { usePbrTextures } from "../../style/retroMat";
 import { Glow } from "./kendaraan";
 import { G, TEROWONG, TEBING, JKT, KAPAL_C, KRAK, LAYAR_Z, HALE_AT } from "./kamera";
 
@@ -124,7 +125,11 @@ export const HujanKamera: React.FC<{ cam: Vec3; f: number; n?: number; miring?: 
 
 /* ================================================================== PANTAI (hook) */
 export const Pantai: React.FC<{ f: number; bayang: { x: number; z: number; r: number }[] }> = ({ f, bayang }) => {
+  const PS = usePbrTextures("textures/pbr/pasir_pantai", { repeat: [600, 32], hasAo: false });
+  const PB = usePbrTextures("textures/pbr/pasir_basah", { repeat: [500, 4], hasAo: false });
   const R = useMemo(() => ({
+    variasi: kanvas(1024, 256, (c) => { c.clearRect(0, 0, 1024, 256); noda(c, 1024, 256, 90, ["#8a6a44", "#fff0c8", "#a8845a", "#e8cc98"], 20, 70, 21, 0.35); }, [4, 1]),
+    tepiBasah: kanvas(16, 256, (c) => { const g = c.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, "#fff"); g.addColorStop(0.5, "#fff"); g.addColorStop(1, "#000"); c.fillStyle = g; c.fillRect(0, 0, 16, 256); }),
     pasir: kanvas(512, 512, (c) => { c.fillStyle = "#dcc092"; c.fillRect(0, 0, 512, 512); noda(c, 512, 512, 260, ["#c8a878", "#ecd6aa", "#b89868"], 4, 22, 3, 0.3); for (let i = 0; i < 40; i++) { c.strokeStyle = "rgba(150,120,80,0.25)"; c.lineWidth = 2; c.beginPath(); const y = rnd(i) * 512; c.moveTo(0, y); c.bezierCurveTo(160, y + 12, 340, y - 12, 512, y + 4); c.stroke(); } }, [40, 20]),
     rumput: kanvas(256, 256, (c) => { c.fillStyle = "#5f8f3e"; c.fillRect(0, 0, 256, 256); noda(c, 256, 256, 160, ["#4c7a30", "#78a84a", "#3e6a2a"], 6, 26, 7, 0.4); }, [300, 300]),
     bayang: new THREE.MeshBasicMaterial({ color: "#1a1410", transparent: true, opacity: 0.35, depthWrite: false }),
@@ -132,8 +137,11 @@ export const Pantai: React.FC<{ f: number; bayang: { x: number; z: number; r: nu
   }), []);
   return (
     <group>
-      {/* pasir miring dari air ke daratan */}
-      <mesh position={[0, 0.25, 30]} rotation={[-Math.PI / 2 - 0.008, 0, 0]} receiveShadow><planeGeometry args={[1600, 84]} /><meshStandardMaterial map={R.pasir} roughness={0.92} /></mesh>
+      {/* pasir miring dari air ke daratan: PBR riak pasir (CC0) + variasi besar + pasir basah dekat air */}
+      <mesh position={[0, 0.25, 30]} rotation={[-Math.PI / 2 - 0.008, 0, 0]} receiveShadow><planeGeometry args={[1600, 84]} /><meshStandardMaterial map={PS.map} normalMap={PS.normalMap} normalScale={new THREE.Vector2(1.6, 1.6)} roughnessMap={PS.roughnessMap} roughness={1} color="#fff2dc" /></mesh>
+      <mesh position={[0, 0.27, 30]} rotation={[-Math.PI / 2 - 0.008, 0, 0]}><planeGeometry args={[1600, 84]} /><meshBasicMaterial map={R.variasi} transparent opacity={0.4} depthWrite={false} /></mesh>
+      <mesh position={[0, -0.036, -6.5]} rotation={[-Math.PI / 2 - 0.008, 0, 0]} receiveShadow><planeGeometry args={[1600, 11]} /><meshStandardMaterial map={PB.map} normalMap={PB.normalMap} roughnessMap={PB.roughnessMap} roughness={0.75} color="#d8c0a0" transparent alphaMap={R.tepiBasah} depthWrite={false} /></mesh>
+      <HiasPantai f={f} />
       <mesh position={[0, 0.6, 3000]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[9000, 5880]} /><meshStandardMaterial map={R.rumput} roughness={0.95} /></mesh>
       {/* buih ombak yang maju-mundur */}
       {[0, 1, 2].map((k) => <mesh key={k} material={R.busa} position={[0, 0.08 + k * 0.01, -11.5 + 2.5 * Math.sin(f * 0.05 + k * 2) - k * 3]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[1600, 0.5 + k * 0.3]} /></mesh>)}
@@ -148,6 +156,61 @@ export const Pantai: React.FC<{ f: number; bayang: { x: number; z: number; r: nu
         <mesh position={[0, 0.3, 2.3]} rotation={[0.5, 0, 0]}><boxGeometry args={[0.9, 0.3, 1.2]} /><meshStandardMaterial color="#d84030" /></mesh>
       </group>
       {[[6, 0.3, 4, 0.8], [7.2, 0.3, 4.8, 0.5], [-4, 0.3, 9, 0.6]].map(([x, y, z, s], i) => <mesh key={`b${i}`} position={[x, y, z]} scale={[s * 1.3, s * 0.7, s]} castShadow><icosahedronGeometry args={[1, 1]} /><meshStandardMaterial color="#6a645a" roughness={0.9} flatShading /></mesh>)}
+    </group>
+  );
+};
+
+/* hiasan pantai: kerang, bintang laut, kayu hanyut, rumput laut, jejak kaki, batu karang, kelapa jatuh, jaring & pelampung */
+const HiasPantai: React.FC<{ f: number }> = ({ f }) => {
+  const M = useMemo(() => {
+    const bintang = new THREE.Shape();
+    for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2, r = i % 2 ? 0.045 : 0.11; const x = Math.cos(a) * r, y = Math.sin(a) * r; if (i) bintang.lineTo(x, y); else bintang.moveTo(x, y); }
+    return {
+      bintangG: new THREE.ExtrudeGeometry(bintang, { depth: 0.02, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.012, bevelSegments: 2 }),
+      kerang: new THREE.MeshStandardMaterial({ color: "#f6e8dc", roughness: 0.45 }),
+      kerangPink: new THREE.MeshStandardMaterial({ color: "#f0b8a8", roughness: 0.45 }),
+      bintangM: new THREE.MeshStandardMaterial({ color: "#e8703a", roughness: 0.7 }),
+      kayu: new THREE.MeshStandardMaterial({ color: "#9a8268", roughness: 0.95 }),
+      laut: new THREE.MeshStandardMaterial({ color: "#2e4a26", roughness: 0.4 }),
+      jejak: new THREE.MeshBasicMaterial({ color: "#7a5a38", transparent: true, opacity: 0.35, depthWrite: false }),
+      batu: new THREE.MeshStandardMaterial({ color: "#5a564e", roughness: 0.55, flatShading: true }),
+      lumut: new THREE.MeshStandardMaterial({ color: "#4a6a30", roughness: 0.9, flatShading: true }),
+      kelapa: new THREE.MeshStandardMaterial({ color: "#6a4a26", roughness: 0.8 }),
+      pelampung: new THREE.MeshStandardMaterial({ color: "#e84a2a", roughness: 0.5 }),
+      jaring: new THREE.MeshStandardMaterial({ color: "#3a6a8a", roughness: 0.9, transparent: true, opacity: 0.75 }),
+      genangan: new THREE.MeshStandardMaterial({ color: "#3a5878", roughness: 0.05, metalness: 0.6, transparent: true, opacity: 0.8 }),
+      rumput: new THREE.MeshStandardMaterial({ color: "#7a9a48", roughness: 0.9, side: THREE.DoubleSide }),
+    };
+  }, []);
+  const it = (n: number, seed: number, x0: number, x1: number, z0: number, z1: number) => Array.from({ length: n }, (_, i) => ({ x: x0 + rnd(i * 3.7 + seed) * (x1 - x0), z: z0 + rnd(i * 5.3 + seed + 1) * (z1 - z0), r: rnd(i + seed * 2) * 6.28, s: 0.7 + rnd(i * 1.9 + seed) * 0.6 }));
+  const yP = (z: number) => 0.25 + (z - 30) * 0.008 + 0.01;
+  return (
+    <group>
+      {it(70, 1, -14, 14, -9, 10).map((k, i) => <mesh key={`k${i}`} material={i % 3 ? M.kerang : M.kerangPink} position={[k.x, yP(k.z) + 0.01, k.z]} rotation={[-0.2, k.r, 0]} scale={[0.05 * k.s, 0.025 * k.s, 0.06 * k.s]} castShadow><sphereGeometry args={[1, 8, 5, 0, Math.PI * 2, 0, Math.PI / 2]} /></mesh>)}
+      {it(9, 7, -10, 10, -9, 4).map((k, i) => <mesh key={`bl${i}`} geometry={M.bintangG} material={M.bintangM} position={[k.x, yP(k.z) + 0.01, k.z]} rotation={[-Math.PI / 2, 0, k.r]} scale={k.s * 1.3} castShadow />)}
+      {it(6, 11, -24, 24, -8, 14).map((k, i) => <group key={`kh${i}`} position={[k.x, yP(k.z) + 0.06, k.z]} rotation={[0, k.r, 0.06]}>
+        <mesh material={M.kayu} rotation={[0, 0, Math.PI / 2]} scale={k.s} castShadow><cylinderGeometry args={[0.07, 0.11, 2.2, 7]} /></mesh>
+        <mesh material={M.kayu} position={[0.5 * k.s, 0.04, 0.25]} rotation={[0, 0.7, Math.PI / 2]} scale={k.s} castShadow><cylinderGeometry args={[0.03, 0.05, 0.8, 6]} /></mesh>
+      </group>)}
+      {it(26, 17, -30, 30, -10.5, -3).map((k, i) => <mesh key={`rl${i}`} material={M.laut} position={[k.x, yP(k.z) + 0.005, k.z]} rotation={[-Math.PI / 2, 0, k.r]} scale={[0.5 * k.s, 0.18 * k.s, 1]}><circleGeometry args={[1, 7]} /></mesh>)}
+      {/* jejak kaki anak dari arah darat */}
+      {Array.from({ length: 22 }, (_, i) => <mesh key={`j${i}`} material={M.jejak} position={[(i % 2 ? 0.14 : -0.14) + Math.sin(i * 0.4) * 0.5, yP(1 + i * 0.62), 1.2 + i * 0.62]} rotation={[-Math.PI / 2, 0, 0.2 * Math.sin(i * 0.4)]} scale={[0.07, 0.13, 1]}><circleGeometry args={[1, 10]} /></mesh>)}
+      {/* genangan air yang memantulkan langit */}
+      {it(7, 23, -22, 22, -8, -2).map((k, i) => <mesh key={`g${i}`} material={M.genangan} position={[k.x, yP(k.z) + 0.004, k.z]} rotation={[-Math.PI / 2, 0, k.r]} scale={[1.4 * k.s, 0.6 * k.s, 1]}><circleGeometry args={[1, 18]} /></mesh>)}
+      {/* batu karang berlumut */}
+      {[[11, -4, 1.2], [12.6, -5, 0.8], [10.2, -2.6, 0.5], [-13, -6, 1.5], [-11.4, -7, 0.9], [-24, 3, 2.2], [26, 6, 1.8]].map(([x, z, s], i) => <group key={`bt${i}`} position={[x, yP(z), z]} rotation={[0, i, 0]}>
+        <mesh material={M.batu} scale={[s * 1.3, s * 0.65, s]} castShadow receiveShadow><dodecahedronGeometry args={[1, 1]} /></mesh>
+        <mesh material={M.lumut} position={[0, s * 0.42, 0]} scale={[s * 1.0, s * 0.25, s * 0.8]}><dodecahedronGeometry args={[1, 1]} /></mesh>
+      </group>)}
+      {/* kelapa jatuh */}
+      {it(8, 31, -16, 16, 6, 20).map((k, i) => <mesh key={`kl${i}`} material={M.kelapa} position={[k.x, yP(k.z) + 0.14, k.z]} scale={[0.16, 0.14, 0.18]} castShadow><sphereGeometry args={[1, 10, 8]} /></mesh>)}
+      {/* jaring nelayan & pelampung di dekat perahu */}
+      <mesh material={M.jaring} position={[-6.5, yP(1) + 0.03, 1]} rotation={[-Math.PI / 2, 0, 0.4]}><planeGeometry args={[2.6, 1.4, 6, 3]} /></mesh>
+      {[[-5.6, 0.6], [-7.2, 1.6], [-6.2, 2.2]].map(([x, z], i) => <mesh key={`p${i}`} material={M.pelampung} position={[x, yP(z) + 0.12, z]} castShadow><sphereGeometry args={[0.13, 12, 10]} /></mesh>)}
+      {/* rumput pantai di batas pasir kering */}
+      {it(80, 41, -40, 40, 10, 30).map((k, i) => <group key={`r${i}`} position={[k.x, yP(k.z), k.z]} rotation={[0, k.r, 0]}>
+        {[0, 1, 2, 3].map((b) => <mesh key={b} material={M.rumput} position={[0, 0.18 * k.s, 0]} rotation={[0.35 * Math.sin(b * 1.7) + 0.05 * Math.sin(f * 0.08 + i + b), b * 0.8, 0.3 * Math.cos(b * 2.1)]} scale={k.s}><planeGeometry args={[0.04, 0.4]} /></mesh>)}
+      </group>)}
     </group>
   );
 };

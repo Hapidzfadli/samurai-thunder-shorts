@@ -125,5 +125,27 @@
       "roughness": "textures/pbr/fabric/roughness.jpg"
     },
     "driveZip": "fabric_ambientcg_Fabric087_1K-JPG.zip"
+  },
+  "pasir_pantai": {
+    "source": "Poly Haven",
+    "assetId": "aerial_beach_01",
+    "license": "CC0 1.0",
+    "resolution": "1024x1024 (albedo diwarnai hangat)",
+    "maps": {
+      "albedo": "textures/pbr/pasir_pantai/albedo.jpg",
+      "normal": "textures/pbr/pasir_pantai/normal.jpg",
+      "roughness": "textures/pbr/pasir_pantai/roughness.jpg"
+    }
+  },
+  "pasir_basah": {
+    "source": "Poly Haven",
+    "assetId": "aerial_beach_02",
+    "license": "CC0 1.0",
+    "resolution": "1024x1024 (albedo diwarnai hangat)",
+    "maps": {
+      "albedo": "textures/pbr/pasir_basah/albedo.jpg",
+      "normal": "textures/pbr/pasir_basah/normal.jpg",
+      "roughness": "textures/pbr/pasir_basah/roughness.jpg"
+    }
   }
 }
