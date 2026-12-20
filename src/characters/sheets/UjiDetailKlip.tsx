@@ -117,11 +117,27 @@ const CincinAir: React.FC<{ f: number; t0: number; at: [number, number, number] 
   );
 };
 
-const Adegan: React.FC<{ f: number }> = ({ f }) => {
+/** gaya kacang (uji): ubah params tokoh mana pun ke badan kacang + mata sayu */
+const kc = (p: RetroParams): RetroParams => ({ ...p, build: p.umur === "anak" ? p.build : "kacang", gaya: "kacang" });
+const TENTARA: RetroParams = { build: "kacang", gaya: "kacang", shirt: "#5e6e3e", motif: "loreng", motifWarna: "#3a3020", pants: "#4c5634", pantsFrac: 0.34, hat: "helm", hatColor: "#5a6a3a", belt: "#1c1a18", collar: true, aksesori: ["kantongDada", "taliSilang", "kantongPeluru", "benderaLengan", { jenis: "sepatuBot", warna: "#1e1c1a" }] } as RetroParams;
+const IBU: RetroParams = { build: "kacang", gaya: "kacang", shirt: "#d86a8a", motif: "bunga", pants: "#7a3a5a", pantsFrac: 0.12, hat: "hijab", hatColor: "#4a7a9a", bintik: true, aksesori: ["sandal"] } as RetroParams;
+/** penonton gaya kacang yang bereaksi pada rem (STOP) dan cipratan (STOMP) */
+const penonton = (f: number) => {
+  const t = bodyAt(f, { fps: FPS, seed: 11, stances: [[0, "santai"], [STOP + 6, "tegang"], [STOMP + 10, "senang"]], gestures: [[STOMP + 12, "tunjuk"]] });
+  const tf = faceAt(f, { fps: FPS, seed: 12, moods: [[0, "datar"], [STOP + 4, "curiga"], [STOMP + 2, "kaget"], [STOMP + 16, "tertawa"]], hits: [[STOP + 4, "tilt"]] });
+  const i = bodyAt(f, { fps: FPS, seed: 21, stances: [[0, "tegak"], [WAVE, "senang"]], gestures: [[WAVE + 2, "wave"], [STOMP + 6, "cheer"]] });
+  const ifc = faceAt(f, { fps: FPS, seed: 22, moods: [[0, "nyengir"], [STOP + 2, "kaget"], [WAVE, "senang"], [STOMP + 4, "tertawa"]] });
+  return { tentara: { ...TENTARA, ...t, ...tf, lentur: 0.7, light: 1 } as RetroParams, ibu: { ...IBU, ...i, ...ifc, lentur: 0.7, light: 1 } as RetroParams };
+};
+
+const Adegan: React.FC<{ f: number; kacang?: boolean }> = ({ f, kacang }) => {
   const env = useSkyEnv();
   const sky = useMemo(() => skyMat(4.0), []);
   const cam = camAt(f);
-  const { x, p } = heroAt(f);
+  const { x, p: p0 } = heroAt(f);
+  const p = kacang ? { ...kc(p0), rambutDetail: false } : p0;
+  const pn = kacang ? penonton(f) : null;
+  const W = (i: number) => (kacang ? kc(WARGA[i]) : WARGA[i]);
   const steps = [6, 14, 22, 30];
   return (
     <>
@@ -137,8 +153,8 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
       <RumahMinimalis position={[0, 0, -6]} lantai={2} nomor="9" f={f} />
       <SemakBergoyang f={f} position={[3.2, 0, -2.4]} />
       <SemakBergoyang f={f} position={[-9.5, 0, 2.2]} warna="#5a9a48" />
-      <Pejalan f={f + 60} j={{ who: WARGA[1], dari: [-8, 0, 4.0], ke: [6, 0, 4.0], mulai: 0, durasi: 240 }} />
-      <Pejalan f={f + 90} j={{ who: WARGA[2], dari: [10, 0, 3.2], ke: [-6, 0, 3.2], mulai: 0, durasi: 300, seed: 9 }} />
+      <Pejalan f={f + 60} j={{ who: W(1), dari: [-8, 0, 4.0], ke: [6, 0, 4.0], mulai: 0, durasi: 240 }} />
+      <Pejalan f={f + 90} j={{ who: W(2), dari: [10, 0, 3.2], ke: [-6, 0, 3.2], mulai: 0, durasi: 300, seed: 9 }} />
       <MotorLewat f={f + 40} z={4.8} x0={-22} x1={22} mulai={0} durasi={240} jeda={400} pengendara={WARGA[0]} />
       <AyamKeliling f={f} h={AYAM_JAGO} pusat={[2.2, 0, Z - 0.6]} />
       <AyamKeliling f={f} h={AYAM_BABON} pusat={[-1.6, 0, -1.2]} seed={4} r={0.5} />
@@ -148,6 +164,8 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
         <meshStandardMaterial color="#5d4a3a" roughness={0.05} metalness={0.2} transparent opacity={0.85} />
       </mesh>
       <RetroCard p={p} position={[x, 0, Z]} height={1.72} card={{ contactShadow: true, lightSide: 1 }} />
+      {pn ? <RetroCard p={pn.tentara} position={[1.2, 0, Z - 2.6]} height={1.74} card={{ contactShadow: true, lightSide: 1 }} /> : null}
+      {pn ? <RetroCard p={pn.ibu} position={[-0.75, 0, Z - 2.2]} height={1.6} card={{ contactShadow: true, lightSide: 1 }} /> : null}
       {/* debu tiap langkah lari + rem mendadak */}
       {steps.map((s) => f >= s && f < s + 24 ? <DustBurst key={s} origin={[-6 + 6.3 * sm(s / STOP) ** 0.85 - 0.1, 0.05, Z]} progress={(f - s) / 24} count={6} radius={0.35} rise={0.25} size={0.18} color="#d8c09a" opacity={0.6} seed={s} /> : null)}
       {f >= STOP - 2 && f < STOP + 40 ? <DustBurst origin={[0.35, 0.05, Z]} progress={(f - STOP + 2) / 40} count={18} radius={1.1} rise={0.6} size={0.32} color="#dcc49c" opacity={0.75} seed={7} /> : null}
@@ -160,12 +178,12 @@ const Adegan: React.FC<{ f: number }> = ({ f }) => {
   );
 };
 
-export const UjiDetailKlip: React.FC = () => {
+export const UjiDetailKlip: React.FC<{ kacang?: boolean }> = ({ kacang }) => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{ background: "#e9cfa6" }}>
       <ThreeCanvas width={1080} height={1920} shadows camera={{ fov: 40, near: 0.05, far: 900, position: [0, 2, 10] }} gl={{ antialias: false }}>
-        <Adegan f={f} />
+        <Adegan f={f} kacang={kacang} />
       </ThreeCanvas>
     </AbsoluteFill>
   );

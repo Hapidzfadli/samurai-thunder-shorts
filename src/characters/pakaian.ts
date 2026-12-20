@@ -27,11 +27,11 @@ export type JenisAks =
   // leher
   | "handuk" | "idKantor" | "kamera" | "stetoskop" | "syal" | "kalung"
   // badan
-  | "rompiProyek" | "rompiSatpam" | "jaketOjol" | "jaket" | "jasLab" | "sarungSelempang"
+  | "rompiProyek" | "rompiSatpam" | "jaketOjol" | "jaket" | "jasLab" | "sarungSelempang" | "taliSilang" | "kantongDada"
   // pinggang
-  | "tasPinggang" | "sarung" | "kunciGantung"
+  | "tasPinggang" | "sarung" | "kunciGantung" | "kantongPeluru"
   // tangan
-  | "jamTangan" | "gelang"
+  | "jamTangan" | "gelang" | "benderaLengan"
   // kaki
   | "sandal" | "sepatuBot" | "sepatuSekolah"
   // punggung
@@ -42,9 +42,9 @@ export type SlotAks = "kepala" | "wajah" | "leher" | "badan" | "pinggang" | "tan
 export const SLOT_AKS: Record<JenisAks, SlotAks> = {
   masker: "wajah", kacamataHitam: "wajah", kacamataBaca: "wajah", plester: "wajah",
   handuk: "leher", idKantor: "leher", kamera: "leher", stetoskop: "leher", syal: "leher", kalung: "leher",
-  rompiProyek: "badan", rompiSatpam: "badan", jaketOjol: "badan", jaket: "badan", jasLab: "badan", sarungSelempang: "badan",
-  tasPinggang: "pinggang", sarung: "pinggang", kunciGantung: "pinggang",
-  jamTangan: "tangan", gelang: "tangan",
+  rompiProyek: "badan", rompiSatpam: "badan", jaketOjol: "badan", jaket: "badan", jasLab: "badan", sarungSelempang: "badan", taliSilang: "badan", kantongDada: "badan",
+  tasPinggang: "pinggang", sarung: "pinggang", kunciGantung: "pinggang", kantongPeluru: "pinggang",
+  jamTangan: "tangan", gelang: "tangan", benderaLengan: "tangan",
   sandal: "kaki", sepatuBot: "kaki", sepatuSekolah: "kaki",
   ransel: "punggung", tasSelempang: "punggung", kotakOjol: "punggung",
   helmProyek: "kepala", helmMotor: "kepala",
@@ -63,6 +63,7 @@ const WARNA_AKS: Partial<Record<JenisAks, string>> = {
   tasPinggang: "#2a2a30", sarung: "#3a5a7a", jamTangan: "#2a2a30", gelang: "#c8506a",
   sandal: "#2f6db5", sepatuBot: "#2b2b30", ransel: "#c0392b", tasSelempang: "#6a4a32", kotakOjol: "#1fa84a",
   helmProyek: "#f2c21a", helmMotor: "#2a2a30",
+  taliSilang: "#5a4228", kantongDada: "", kantongPeluru: "#4a4028", benderaLengan: "#d0242c",
 };
 export const daftarAks = (p: RetroParams): Map<JenisAks, string> => {
   const m = new Map<JenisAks, string>();
@@ -394,6 +395,34 @@ export const aksDepanBadan = (c: CanvasRenderingContext2D, p: RetroParams, g: Ge
   }
   if (ulangTinta) tinta(c, g.path, 15);
 
+  // --- kantong dada berpenutup (seragam)
+  if (A.has("kantongDada") && !back) {
+    const col = A.get("kantongDada") || p.shirt;
+    const xs: number[] = side ? [g.x(0.3, 1) - 34] : [cx - W(0.3) * 0.24, cx + W(0.3) * 0.24];
+    xs.forEach((x) => {
+      const y = g.y(0.26), w = side ? 30 : 46, h = 46;
+      const q = kotakBulat(x - w / 2, y, w, h, 7); isi(c, q, dark(col, 0.06), [x - w / 2, y, x + w / 2, y + h], g.light); tinta(c, q, 4.5);
+      const f = new Path2D(); f.moveTo(x - w / 2 - 2, y - 2); f.lineTo(x + w / 2 + 2, y - 2); f.lineTo(x + w / 2 + 2, y + 13); f.quadraticCurveTo(x, y + 20, x - w / 2 - 2, y + 13); f.closePath();
+      isi(c, f, dark(col, 0.16), [x - w / 2, y, x + w / 2, y + 16], g.light); tinta(c, f, 4.5);
+      c.fillStyle = "#d8b050"; c.beginPath(); c.arc(x, y + 11, 4, 0, 7); c.fill(); c.strokeStyle = INK; c.lineWidth = 2; c.stroke();
+    });
+  }
+  // --- tali silang / suspender kulit (depan: Y, belakang: X)
+  const ts = A.get("taliSilang");
+  if (ts) {
+    if (side) tali(c, [[g.x(0, -1) + 10, g.y(0)], [g.x(0.5, 1) - 8, g.y(0.55)], [g.x(0.9, 1) - 10, g.y(0.86)]], ts, 11);
+    else [-1, 1].forEach((d) => tali(c, back ? [[cx + d * W(0) * 0.3, g.y(-0.02)], [cx - d * W(0.8) * 0.3, g.y(0.84)]] : [[cx + d * W(0) * 0.32, g.y(-0.02)], [cx + d * W(0.4) * 0.3, g.y(0.42)], [cx + d * W(0.84) * 0.26, g.y(0.84)]], ts, 11, !back));
+  }
+  // --- kantong peluru di sabuk
+  const kp = A.get("kantongPeluru");
+  if (kp) {
+    const y = g.y(0.8);
+    const xs: number[] = side ? [g.x(0.8, 1) - 22, g.x(0.8, -1) + 18] : back ? [cx - W(0.8) * 0.3, cx + W(0.8) * 0.3] : [cx - W(0.8) * 0.34, cx - W(0.8) * 0.17, cx + W(0.8) * 0.17, cx + W(0.8) * 0.34];
+    xs.forEach((x) => {
+      const q = kotakBulat(x - 17, y - 8, 34, 38, 8); isi(c, q, kp, [x - 17, y - 8, x + 17, y + 30], g.light); tinta(c, q, 4.5);
+      c.strokeStyle = INK; c.lineWidth = 3.5; c.beginPath(); c.moveTo(x - 15, y + 6); c.quadraticCurveTo(x, y + 12, x + 15, y + 6); c.stroke();
+    });
+  }
   // --- pinggang
   const tp = A.get("tasPinggang");
   if (tp) {
@@ -526,6 +555,13 @@ export const aksLengan = (c: CanvasRenderingContext2D, p: RetroParams, g: GeoBad
       c.restore();
       const m = pts[pts.length - 1], m0 = pts[pts.length - 2], ang = Math.atan2(m[1] - m0[1], m[0] - m0[0]);
       c.save(); c.translate(m[0], m[1]); c.rotate(ang); c.fillStyle = lengan === "jaketOjol" ? "#1c2a20" : dark(col, 0.25); c.beginPath(); c.roundRect(-8, -14, 12, 28, 4); c.fill(); c.strokeStyle = INK; c.lineWidth = 4; c.stroke(); c.restore();
+    }
+    const bdr = A.get("benderaLengan");
+    if (bdr && (g.mode === "side" ? i === 1 : true)) {
+      const q0 = titik(i, 0.1), q1 = titik(i, 0.22), a2 = Math.atan2(q1[1] - q0[1], q1[0] - q0[0]);
+      c.save(); c.translate(q1[0], q1[1]); c.rotate(a2 - Math.PI / 2);
+      if (g.mode !== "back") { c.fillStyle = bdr; c.fillRect(-15, -10, 30, 10); c.fillStyle = "#f6f2ea"; c.fillRect(-15, 0, 30, 10); c.strokeStyle = INK; c.lineWidth = 3.5; c.strokeRect(-15, -10, 30, 20); }
+      c.restore();
     }
     const pergelangan = titik(i, 0.9), pre = titik(i, 0.8), ang = Math.atan2(pergelangan[1] - pre[1], pergelangan[0] - pre[0]);
     const jam = A.get("jamTangan"), gel = A.get("gelang");

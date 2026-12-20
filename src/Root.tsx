@@ -156,6 +156,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="SheetUjiDetailZoom" component={SheetUjiDetailZoom} durationInFrames={1} fps={30} width={1990} height={800} />
       <Composition id="SheetGayaKacang" component={SheetGayaKacang} durationInFrames={1} fps={30} width={1300} height={1560} />
       <Composition id="UjiDetailKlip" component={UjiDetailKlip} durationInFrames={UJI_DETAIL_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="UjiKacangKlip" component={UjiDetailKlip} durationInFrames={UJI_DETAIL_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ kacang: true }} />
       <Composition id="SheetWajahHidup" component={SheetWajahHidup} durationInFrames={1} fps={60} width={1900} height={980} />
       <Composition id="StripKedip" component={StripKedip} durationInFrames={1} fps={60} width={1900} height={520} />
       <Composition id="SheetBadanHidup" component={SheetBadanHidup} durationInFrames={1} fps={60} width={1000} height={1000} />

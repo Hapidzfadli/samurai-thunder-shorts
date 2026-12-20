@@ -14,8 +14,8 @@ const cell: React.CSSProperties = { textAlign: "center", background: "rgba(255,2
 const K = (p: RetroParams): RetroParams => ({ ...p, build: p.umur === "anak" ? "sedang" : "kacang", gaya: "kacang" });
 
 const TOKOH: [string, RetroParams][] = [
-  ["Tentara", { ...pakaiKostum({ build: "sedang", shirt: "#5e6e3e" } as RetroParams, "tentara"), expr: "datar", hair: "cap" }],
-  ["Masinis", { build: "sedang", shirt: "#3a5a9a", pants: "#2a3a6a", pantsFrac: 0.3, hat: "cap", hatColor: "#2f4f8f", buttons: true, belt: "#3a2a1a", aksesori: ["handuk"], expr: "licik", hair: "side" }],
+  ["Tentara", { ...pakaiKostum({ build: "sedang", shirt: "#5e6e3e" } as RetroParams, "tentara", ["kantongDada", "taliSilang", "kantongPeluru", "benderaLengan"]), pocket: false, expr: "datar", hair: "cap" }],
+  ["Masinis", { build: "sedang", shirt: "#3a5a9a", pants: "#2a3a6a", pantsFrac: 0.3, hat: "cap", hatColor: "#2f4f8f", buttons: true, belt: "#3a2a1a", aksesori: ["handuk", "kantongDada"], expr: "licik", hair: "side" }],
   ["Bapak warga", { build: "sedang", shirt: "#c8823a", motif: "kotak", pants: "#3a3a40", hair: "side", hairColor: "#2a1a14", mustache: true, expr: "bingung", aksesori: ["sandal"] }],
   ["Ibu berhijab", { build: "sedang", shirt: "#d86a8a", motif: "bunga", pants: "#7a3a5a", pantsFrac: 0.12, hat: "hijab", hatColor: "#4a7a9a", expr: "nyengir", aksesori: ["sandal"] }],
   ["Anak SD", { ...pakaiKostum({ build: "sedang", shirt: "#fff", umur: "anak" } as RetroParams, "anakSD"), hair: "cap", expr: "kaget", bintik: true }],

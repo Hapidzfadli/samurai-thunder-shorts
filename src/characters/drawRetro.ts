@@ -1400,7 +1400,9 @@ export const retroJoints = (p: RetroParams) => {
 };
 
 /** Aksesori yang memakai parameter lama: kacamata baca = glasses round; gosong = jelaga di wajah. */
-const normalisasi = (p: RetroParams): RetroParams => {
+const normalisasi = (p0: RetroParams): RetroParams => {
+  // gaya kacang: helm menutup rambut (tak ada rambut mencuat di samping/belakang)
+  const p = p0.gaya === "kacang" && p0.hat === "helm" && p0.hair !== "bald" ? { ...p0, hair: "bald" as const } : p0;
   if (!p.aksesori?.length && !p.kondisi?.gosong) return p;
   const q = { ...p };
   if (daftarAks(p).has("kacamataBaca")) q.glasses = "round";
@@ -1539,8 +1541,14 @@ const drawFaceSide = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, c
   const ex = cx + R * 0.42 + (p.look ?? 0) * 4, ey = cy - R * 0.02;
   const lid = p.blink ? 1 : e === "licik" ? 0.4 : e === "datar" ? 0.42 : e === "nyengir" ? 0.25 : e === "sedih" ? 0.35 : 0;
   c.fillStyle = "rgba(150,120,175,0.2)"; c.beginPath(); c.ellipse(ex, ey - R * 0.1, R * 0.17, R * 0.1, 0, Math.PI, Math.PI * 2); c.fill();
+  const kc = p.gaya === "kacang";
   if (e === "senang" && !p.blink) {
     c.strokeStyle = INK; c.lineWidth = 9; c.lineCap = "round"; c.beginPath(); c.arc(ex, ey + 6, R * 0.1, Math.PI * 1.15, Math.PI * 1.85); c.stroke();
+  } else if (kc) {
+    // gaya kacang tampak samping: mata putih agak pipih + pupil di depan + kelopak sayu
+    c.save(); c.translate(ex, ey); c.scale(0.82, 1); c.translate(-ex, -ey);
+    mataKacang(c, { ...p, expr: e }, ex, ey, R, 1, 4 + (p.look ?? 0) * 4, p.blink ? 1 : LID_KACANG[e] ?? 0.4, false);
+    c.restore();
   } else if (e === "kaget" || e === "takut") {
     c.fillStyle = "#fff"; c.beginPath(); c.ellipse(ex, ey, R * 0.15, R * 0.17, 0, 0, 7); c.fill(); c.strokeStyle = INK; c.lineWidth = 6; c.stroke();
     c.fillStyle = INK; c.beginPath(); c.arc(ex + R * 0.04, ey + 2, R * 0.06, 0, 7); c.fill();
@@ -1559,8 +1567,10 @@ const drawFaceSide = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, c
   let a = 0, lift = 0;
   if (e === "marah") a = 0.38; if (e === "takut" || e === "sedih") a = -0.32;
   if (e === "licik") { a = -0.1; lift = -8; } if (e === "kaget") lift = -16; if (e === "nyengir") lift = -6;
-  c.strokeStyle = INK; c.lineWidth = 11; c.lineCap = "round";
-  c.save(); c.translate(ex, ey - R * 0.27 + lift); c.rotate(a); c.beginPath(); c.moveTo(-R * 0.13, 3); c.quadraticCurveTo(0, -6, R * 0.13, 1); c.stroke(); c.restore();
+  c.strokeStyle = INK; c.lineWidth = kc ? 6.5 : 11; c.lineCap = "round";
+  { const bw = R * (kc ? 0.08 : 0.13); c.save(); c.translate(ex, ey - R * (kc ? 0.31 : 0.27) + lift); c.rotate(a); c.beginPath(); c.moveTo(-bw, 3); c.quadraticCurveTo(0, kc ? -3 : -6, bw, 1); c.stroke(); c.restore(); }
+  if (kc) { c.fillStyle = "rgba(230,120,110,0.16)"; c.beginPath(); c.ellipse(cx + R * 0.32, cy + R * 0.3, R * 0.12, R * 0.07, 0, 0, 7); c.fill();
+    if (p.bintik) { c.fillStyle = "rgba(170,90,60,0.75)"; [[-0.05, -0.02], [0.02, -0.04], [0.06, 0.01]].forEach(([a2, b2]) => { c.beginPath(); c.arc(cx + R * (0.32 + a2), cy + R * (0.3 + b2), R * 0.016, 0, 7); c.fill(); }); } }
   // mulut (profil)
   const mx = cx + R * 0.56, my = cy + R * 0.45;
   const open = (p.mouthOpen ?? 0) > 0.5 || e === "senang";
