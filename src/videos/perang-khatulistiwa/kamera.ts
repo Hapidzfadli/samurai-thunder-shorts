@@ -189,8 +189,8 @@ export const KUNCI: KunciKamera[] = [
   [akhir(0), 3, 0.7, -2, -6, 55, -70, 52, 0],
   [wf(1, 4) - 1, 2.6, 0.75, -2.2, -3, 75, -30, 54, 4],
   /* 1b "langit Indonesia tiba-tiba dipenuhi" — extreme wide, cakrawala rendah, anak kecil di bawah; crane naik */
-  [wf(1, 4), 0.55, 0.28, 1.5, -6, 60, -140, 78, 10],
-  [wf(1, 4) + 30, 0.95, 1.1, 3.0, -8, 92, -200, 80, 8],
+  [wf(1, 4), 0.55, 0.3, 1.5, -6, 26, -140, 78, 10],
+  [wf(1, 4) + 30, 0.95, 1.0, 3.2, -8, 50, -200, 80, 8],
   [wf(1, 8) - 1, 2.2, 5.2, 8.5, -10, 150, -300, 82, 5],
   /* 1c "armada terbesar yang pernah" — di antara armada, kapal induk memotong bingkai atas */
   rel(wf(1, 8), [130, -170, 420, 0, -10, -80, 56, -6], (f) => indukAt(f, 1)),

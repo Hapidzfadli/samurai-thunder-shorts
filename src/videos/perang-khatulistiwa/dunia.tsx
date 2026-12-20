@@ -138,9 +138,9 @@ export const Pantai: React.FC<{ f: number; bayang: { x: number; z: number; r: nu
   return (
     <group>
       {/* pasir miring dari air ke daratan: PBR riak pasir (CC0) + variasi besar + pasir basah dekat air */}
-      <mesh position={[0, 0.25, 30]} rotation={[-Math.PI / 2 - 0.008, 0, 0]} receiveShadow><planeGeometry args={[1600, 84]} /><meshStandardMaterial map={PS.map} normalMap={PS.normalMap} normalScale={new THREE.Vector2(1.6, 1.6)} roughnessMap={PS.roughnessMap} roughness={1} color="#fff2dc" /></mesh>
+      <mesh position={[0, 0.25, 30]} rotation={[-Math.PI / 2 - 0.008, 0, 0]} receiveShadow><planeGeometry args={[1600, 84]} /><meshStandardMaterial key={PS.map ? "pbr" : "kosong"} map={PS.map} normalMap={PS.normalMap} normalScale={new THREE.Vector2(1.2, 1.2)} roughness={0.97} color="#f2d6a8" /></mesh>
       <mesh position={[0, 0.27, 30]} rotation={[-Math.PI / 2 - 0.008, 0, 0]}><planeGeometry args={[1600, 84]} /><meshBasicMaterial map={R.variasi} transparent opacity={0.4} depthWrite={false} /></mesh>
-      <mesh position={[0, -0.036, -6.5]} rotation={[-Math.PI / 2 - 0.008, 0, 0]} receiveShadow><planeGeometry args={[1600, 11]} /><meshStandardMaterial map={PB.map} normalMap={PB.normalMap} roughnessMap={PB.roughnessMap} roughness={0.75} color="#d8c0a0" transparent alphaMap={R.tepiBasah} depthWrite={false} /></mesh>
+      <mesh position={[0, -0.036, -6.5]} rotation={[-Math.PI / 2 - 0.008, 0, 0]} receiveShadow><planeGeometry args={[1600, 11]} /><meshStandardMaterial key={PB.map ? "pbr" : "kosong"} map={PB.map} normalMap={PB.normalMap} roughnessMap={PB.roughnessMap} roughness={0.75} color="#d8c0a0" transparent alphaMap={R.tepiBasah} depthWrite={false} /></mesh>
       <HiasPantai f={f} />
       <mesh position={[0, 0.6, 3000]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[9000, 5880]} /><meshStandardMaterial map={R.rumput} roughness={0.95} /></mesh>
       {/* buih ombak yang maju-mundur */}
