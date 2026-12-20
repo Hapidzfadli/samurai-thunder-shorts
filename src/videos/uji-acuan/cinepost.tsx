@@ -83,7 +83,8 @@ void mainImage(const in vec4 inputColor, const in vec2 uv, out vec4 outputColor)
   vec3 c = inputColor.rgb;
   float l = dot(c, vec3(0.299, 0.587, 0.114));
   vec3 tint = mix(uSh, uHi, smoothstep(0.15, 0.85, l));
-  c = mix(c, c * (0.55 + tint), uAmt * (0.35 + 0.65 * (1.0 - abs(l - 0.5) * 2.0)));
+  // bobot dibatasi: piksel HDR (l > 1) dulu memberi bobot negatif → kanal minus → noda merah/biru
+  c = mix(c, c * (0.55 + tint), uAmt * (0.35 + 0.65 * (1.0 - min(abs(l - 0.5) * 2.0, 1.0))));
   outputColor = vec4(c, inputColor.a);
 }`;
 class GradeEffect extends Effect {

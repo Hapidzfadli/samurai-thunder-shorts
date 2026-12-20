@@ -115,7 +115,7 @@ export const GarudaX: React.FC<JetProps> = ({ position = [0, 0, 0], rotation = [
       lis: pelatGeo([[0, -3.25], [6.45, 4.55], [6.2, 4.72], [0, -2.9], [-6.2, 4.72], [-6.45, 4.55]], 0.26, 0.04),
       mat: new THREE.MeshStandardMaterial({ color: "#ffffff", map: tex, metalness: 0.55, roughness: 0.38 }),
       emas: new THREE.MeshStandardMaterial({ color: "#d9a640", metalness: 0.85, roughness: 0.28 }),
-      kaca: new THREE.MeshPhysicalMaterial({ color: "#2a2410", metalness: 0.2, roughness: 0.05, transparent: true, opacity: 0.5, clearcoat: 1 }),
+      kaca: new THREE.MeshPhysicalMaterial({ color: "#4a4630", metalness: 0.1, roughness: 0.05, transparent: true, opacity: 0.26, clearcoat: 1, depthWrite: false }),
       gelap: new THREE.MeshStandardMaterial({ color: "#10131a", metalness: 0.6, roughness: 0.5 }),
       merah: new THREE.MeshStandardMaterial({ color: "#c8302c", roughness: 0.5 }),
       putih: new THREE.MeshStandardMaterial({ color: "#eeeeea", roughness: 0.5 }),
@@ -177,7 +177,7 @@ export const JetAegis: React.FC<JetProps> = ({ position = [0, 0, 0], rotation = 
       ekor: pelatGeo([[0, 4.6], [2.6, 6.6], [2.6, 7.2], [0, 6.9], [-2.6, 7.2], [-2.6, 6.6]], 0.12, 0.05),
       sirip: siripGeo([[4.4, 0], [6.8, 0], [7.2, 2.3], [6.2, 2.4]], 0.12),
       mat: new THREE.MeshStandardMaterial({ color: "#ffffff", map: tex, metalness: 0.6, roughness: 0.32 }),
-      kaca: new THREE.MeshPhysicalMaterial({ color: "#0c1018", metalness: 0.3, roughness: 0.05, transparent: true, opacity: 0.55, clearcoat: 1 }),
+      kaca: new THREE.MeshPhysicalMaterial({ color: "#3a4050", metalness: 0.1, roughness: 0.05, transparent: true, opacity: 0.26, clearcoat: 1, depthWrite: false }),
       gelap: new THREE.MeshStandardMaterial({ color: "#2a2e34", metalness: 0.6, roughness: 0.5 }),
       merah: new THREE.MeshStandardMaterial({ color: "#d8282c", roughness: 0.4, emissive: new THREE.Color("#5a0808") }),
     };
@@ -343,28 +343,35 @@ export const Jejak: React.FC<{ dari: Vec3; arah: Vec3; f: number; t0: number; wa
   return <>{out}</>;
 };
 
-/** ratusan siluet pesawat jauh (instanced) di dalam kotak, bergerak ke arah `arah` */
-export const ArmadaJauh: React.FC<{ pusat: Vec3; ukuran: Vec3; n: number; f: number; arah: Vec3; laju: number; warna?: string; seed?: number; kedip?: string }> = ({ pusat, ukuran, n, f, arah, laju, warna = "#3a3f48", seed = 1, kedip = "#ff4040" }) => {
+/** ratusan siluet pesawat jauh (instanced) dalam formasi V berkelompok 12, bergerak ke arah `arah` */
+export const ArmadaJauh: React.FC<{ pusat: Vec3; ukuran: Vec3; n: number; f: number; arah: Vec3; laju: number; warna?: string; seed?: number; kedip?: string }> = ({ pusat, ukuran, n, f, arah, laju, warna = "#2c3038", seed = 1, kedip = "#ff4040" }) => {
   const { im, lampu } = useMemo(() => {
     const geo = new THREE.BufferGeometry();
-    // siluet jet kecil: badan + sayap delta (dua segitiga) + ekor
-    const v = [0, 0, -7, 0.7, 0, 5, -0.7, 0, 5, 0, 0, -2, 6, 0, 3, -6, 0, 3, 0, 0, 4, 0, 2.4, 6.5, 0, 0, 6.5];
+    // siluet jet: badan + sayap delta + ekor (×1.8)
+    const v = [0, 0, -7, 0.7, 0, 5, -0.7, 0, 5, 0, 0, -2, 6, 0, 3, -6, 0, 3, 0, 0, 4, 0, 2.4, 6.5, 0, 0, 6.5].map((x) => x * 1.8);
     geo.setAttribute("position", new THREE.Float32BufferAttribute(v, 3));
     geo.computeVertexNormals();
-    const m = new THREE.MeshStandardMaterial({ color: warna, roughness: 0.6, metalness: 0.4, side: THREE.DoubleSide });
+    const m = new THREE.MeshBasicMaterial({ color: warna, side: THREE.DoubleSide });
     const im = new THREE.InstancedMesh(geo, m, n);
-    const lampu = new THREE.InstancedMesh(new THREE.SphereGeometry(0.9, 6, 4), new THREE.MeshBasicMaterial({ color: new THREE.Color(kedip).multiplyScalar(3), toneMapped: false }), n);
+    const lampu = new THREE.InstancedMesh(new THREE.SphereGeometry(1.1, 6, 4), new THREE.MeshBasicMaterial({ color: kedip }), n);
+    im.frustumCulled = false; lampu.frustumCulled = false;
     return { im, lampu };
   }, [n, warna, kedip]);
   const yaw = Math.atan2(-arah[0], -arah[2]);
   const o = new THREE.Object3D();
+  const G = 12;
   for (let i = 0; i < n; i++) {
-    const x = pusat[0] + (rnd(seed + i) - 0.5) * ukuran[0] + arah[0] * laju * f;
-    const y = pusat[1] + (rnd(seed + i + 1000) - 0.5) * ukuran[1] + Math.sin(f * 0.03 + i) * 1.5;
-    const z = pusat[2] + (rnd(seed + i + 2000) - 0.5) * ukuran[2] + arah[2] * laju * f;
-    o.position.set(x, y, z); o.rotation.set(0, yaw, Math.sin(i) * 0.1); o.scale.setScalar(1);
+    const g = Math.floor(i / G), j = i % G;
+    const sisi = j === 0 ? 0 : j % 2 ? 1 : -1, pangkat = Math.ceil(j / 2);
+    const gx = pusat[0] + (rnd(seed + g) - 0.5) * ukuran[0];
+    const gy = pusat[1] + (rnd(seed + g + 1000) - 0.5) * ukuran[1];
+    const gz = pusat[2] + (rnd(seed + g + 2000) - 0.5) * ukuran[2];
+    const x = gx + sisi * pangkat * 22 + arah[0] * laju * f;
+    const y = gy - pangkat * 2 + Math.sin(f * 0.03 + i) * 1.2;
+    const z = gz + pangkat * 20 + arah[2] * laju * f;
+    o.position.set(x, y, z); o.rotation.set(0, yaw, Math.sin(i) * 0.08); o.scale.setScalar(1);
     o.updateMatrix(); im.setMatrixAt(i, o.matrix);
-    o.position.set(x, y - 0.4, z + 4); o.scale.setScalar(0.5 + 0.5 * Math.max(0, Math.sin(f * 0.3 + i))); o.updateMatrix(); lampu.setMatrixAt(i, o.matrix);
+    o.position.set(x, y - 0.6, z + 6); o.scale.setScalar(0.4 + 0.6 * Math.max(0, Math.sin(f * 0.3 + i))); o.updateMatrix(); lampu.setMatrixAt(i, o.matrix);
   }
   im.instanceMatrix.needsUpdate = true; lampu.instanceMatrix.needsUpdate = true;
   return <><primitive object={im} /><primitive object={lampu} /></>;

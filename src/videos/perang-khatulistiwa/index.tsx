@@ -67,8 +67,8 @@ const pose = (fn: (f: number) => V3, f: number, rollEkstra = 0, maju?: V3) => {
 /* ---------------------------------------------------------------- pilot di kokpit */
 const KARTU = { contactShadow: false, faceCam: true, tint: "#fff8f0", rim: "#ffd8a0", lightSide: -1 };
 const RELIEF_LUAR = { sun: SUN_DIR, amt: 0.7, sky: "#c8c0d8", sunCol: "#ffe2b8" };
-const Pilot: React.FC<{ p: RetroParams; roll?: number; tinggi?: number }> = ({ p, roll = 0, tinggi = 1.5 }) => (
-  <RetroCard p={p} position={[0, -0.36, -2.55]} height={tinggi} card={{ ...KARTU, roll, relief: RELIEF_LUAR }} />
+const Pilot: React.FC<{ p: RetroParams; roll?: number; tinggi?: number }> = ({ p, roll = 0, tinggi = 1.1 }) => (
+  <RetroCard p={p} position={[0, 0.05, -2.55]} height={tinggi} card={{ ...KARTU, roll, relief: RELIEF_LUAR }} />
 );
 const argaWajah = (f: number): Partial<RetroParams> => {
   const moods: [number, Mood][] = [[0, "datar"], [ls(9), "nyengir"], [wf(9, 2), "bangga"], [ls(16), "kaget"], [wf(16, 1), "sedih"], [ls(17), "datar"], [wf(17, 7), "marah"], [wf(17, 13), "bangga"], [ls(19), "kaget"], [MESIN_MATI + 30, "takut"], [wf(19, 4), "bingung"]];
@@ -173,12 +173,12 @@ const DuniaLuar: React.FC<{ f: number }> = ({ f }) => {
   const arenaKapal = kapal ? (
     <group>
       <OmbakLokal f={f} />
-      <Kapal position={add(KAPAL_C, [-30, 0, 30])} rotY={0.35} warna="#4c5c6e" f={f} tembak={wf(10, 3)} />
-      <Kapal position={add(KAPAL_C, [70, 0, -90])} rotY={0.25} warna="#4c5c6e" f={f} tembak={wf(10, 5)} />
-      <Kapal position={add(KAPAL_C, [-150, 0, -330])} rotY={Math.PI - 0.3} warna="#8c929a" f={f} tembak={wf(10, 4)} />
-      <Kapal position={add(KAPAL_C, [90, 0, -420])} rotY={Math.PI - 0.15} warna="#8c929a" f={f} tembak={wf(10, 6)} />
-      {[[-60, -150, wf(10, 3) + 14], [40, -40, wf(10, 4) + 12], [-120, -260, wf(10, 5) + 10], [20, 10, wf(10, 6) + 8], [100, -300, ls(10) + 6]].map(([x, z, t], i) => <Cipratan key={i} at={add(KAPAL_C, [x, 0, z])} f={f} t0={t} besar={1 + (i % 2) * 0.5} />)}
-      <Ledakan at={add(KAPAL_C, [-150, 14, -330])} f={f} t0={wf(10, 7)} besar={18} seed={7} />
+      <Kapal position={add(KAPAL_C, [-48, 0, 36])} rotY={0.3} warna="#4c5c6e" f={f} tembak={wf(10, 3)} />
+      <Kapal position={add(KAPAL_C, [24, 0, -130])} rotY={0.2} warna="#4c5c6e" f={f} tembak={wf(10, 5)} />
+      <Kapal position={add(KAPAL_C, [-70, 0, -380])} rotY={Math.PI - 0.3} warna="#8c929a" f={f} tembak={wf(10, 4)} />
+      <Kapal position={add(KAPAL_C, [50, 0, -470])} rotY={Math.PI - 0.15} warna="#8c929a" f={f} tembak={wf(10, 6)} />
+      {[[-20, -220, wf(10, 3) + 14], [34, -60, wf(10, 4) + 12], [-60, -300, wf(10, 5) + 10], [6, -20, wf(10, 6) + 8], [60, -400, ls(10) + 6]].map(([x, z, t], i) => <Cipratan key={i} at={add(KAPAL_C, [x, 0, z])} f={f} t0={t} besar={1 + (i % 2) * 0.5} />)}
+      <Ledakan at={add(KAPAL_C, [-70, 14, -380])} f={f} t0={wf(10, 7)} besar={18} seed={7} />
       {(() => { const ps = pose((t) => add(KAPAL_C, [130 - (t - ls(10)) * 3.6, 160 - (t - ls(10)) * 2.0, 60 - (t - ls(10)) * 4.2]), f); return <group position={ps.p} quaternion={ps.q}><GarudaX f={f} /></group>; })()}
       <HujanKamera cam={cam.pos} f={f} n={1200} miring={0.35} kotak={30} />
     </group>
@@ -223,7 +223,7 @@ const DuniaLuar: React.FC<{ f: number }> = ({ f }) => {
       {f >= ls(19) && (() => {
         const at = add(garudaAkhirAt(f, 4), LAWAN_OFS);
         const tunduk = -0.16 * smooth((f - MESIN_MATI - 10) / 70);
-        return <group position={at} rotation={[tunduk, 0, 0.12]}><JetAegis f={f} mesin={mesinAt(f, 9)}>{near(at, 60) && <RetroCard p={{ ...PILOT_AEGIS, ...faceAt(f, { moods: [[0, "kaget"], [wf(19, 4), "bingung"]], fps: FPS, seed: 55 }), view: cam.pos[0] < at[0] ? "front" : "back" } as RetroParams} position={[0, -0.32, -2.75]} height={1.42} card={{ ...KARTU, relief: RELIEF_LUAR }} />}</JetAegis></group>;
+        return <group position={at} rotation={[tunduk, 0, 0.12]}><JetAegis f={f} mesin={mesinAt(f, 9)}>{near(at, 60) && <RetroCard p={{ ...PILOT_AEGIS, ...faceAt(f, { moods: [[0, "kaget"], [wf(19, 4), "bingung"]], fps: FPS, seed: 55 }), view: cam.pos[0] < at[0] ? "front" : "back" } as RetroParams} position={[0, 0.05, -2.75]} height={1.1} card={{ ...KARTU, relief: RELIEF_LUAR }} />}</JetAegis></group>;
       })()}
       <Titan position={titanAt(f)} rotation={[-0.35 * smooth((f - MESIN_MATI) / 90), Math.PI, 0]} f={f} lampu={1 - smooth((f - MESIN_MATI) / 20) * 0.9} mesin={mesinAt(f, 2)} />
     </group>
@@ -242,22 +242,22 @@ const DuniaLuar: React.FC<{ f: number }> = ({ f }) => {
       <directionalLight position={[cam.look[0] + SUN_DIR[0] * 400, cam.look[1] + SUN_DIR[1] * 400, cam.look[2] + SUN_DIR[2] * 400]} target-position={[cam.look[0], cam.look[1], cam.look[2]]} intensity={4.2 * sunK} color={akhirB ? new THREE.Color("#ffc890").lerp(new THREE.Color("#9ff4ff"), menyala * 0.5).getStyle() : "#ffd2a0"} castShadow={hook || tebing}
         shadow-mapSize={[2048, 2048]} shadow-camera-left={-60} shadow-camera-right={60} shadow-camera-top={60} shadow-camera-bottom={-60} shadow-camera-near={1} shadow-camera-far={900} shadow-bias={-0.0004} shadow-normalBias={0.04} />
       {akhirB && menyala > 0 && <pointLight position={[0, 200, -3960]} color="#6ff4ff" intensity={menyala * 4e6} distance={4000} decay={2} />}
-      {jkt && <pointLight position={add(JKT, [140, 30, 70])} color="#ff7a30" intensity={2.4e4} distance={260} decay={2} />}
+      {jkt && <pointLight position={add(JKT, [140, 30, 70])} color="#ff7a30" intensity={8e3} distance={260} decay={2} />}
       <group position={cam.pos}>
         <mesh material={sky} scale={9000}><sphereGeometry args={[1, 32, 16]} /></mesh>
         <mesh scale={8800}><sphereGeometry args={[1, 24, 12]} /><meshBasicMaterial color={jkt ? "#141824" : "#3c4252"} side={THREE.BackSide} transparent opacity={gelap} fog={false} depthWrite={false} /></mesh>
         {akhirB && <mesh scale={8600}><sphereGeometry args={[1, 24, 12]} /><meshBasicMaterial color="#5ae0f0" side={THREE.BackSide} transparent opacity={menyala * 0.25} fog={false} depthWrite={false} /></mesh>}
       </group>
       <Laut cam={cam.pos} f={f} warna={jkt ? "#10202c" : badai || kapal ? "#1c3646" : "#1d4c6c"} kasar={badai || kapal ? 1.1 : 0.7} />
-      {(f >= ls(1) || cam.pos[1] > 120) && !jkt && !kapal && <AwanLapis cam={cam.pos} f={f} badai={badai} gelap={bayangTitan * 0.5} />}
+      {(cam.pos[1] > 240 || badai > 0) && !jkt && !kapal && <AwanLapis cam={cam.pos} f={f} badai={badai} gelap={bayangTitan * 0.5} />}
       {kapal && <AwanLapis cam={cam.pos} f={f} badai={0} gelap={0.7} radius={1400} />}
       {badai && f < ls(10) && <HujanKamera cam={cam.pos} f={f} n={900} miring={0.6} kotak={30} kuat={0.8} />}
-      {antara(f, MASUK_AWAN - 50, KELUAR_AWAN + 40) && <AwanBesar at={add(A(f), [0, 48, -14])} r={46} />}
+      {antara(f, wf(9, 2) - 7, KELUAR_AWAN + 40) && <AwanBesar at={add(A(f), [0, 48, -14])} r={46} />}
 
       {(hook || tebing) && <Pantai f={f} bayang={bayang} />}
       {(tebing || hook) && <><Sawah f={f} /><Tebing f={f} buka={smooth((f - PINTU_BUKA) / 50)} tembus={(f - MELUNCUR - 18) / 30} /></>}
       {hook && <RetroCard p={{ ...ANAK, ...bodyAt(f, { stances: [[0, "tegak"]], fps: FPS, seed: 9, gestures: [[wf(1, 4), "tunjuk", 1]] }), ...faceAt(f, { moods: [[0, "kaget"]], fps: FPS, seed: 8 }), view: "back", headTilt: -6 } as RetroParams} position={ANAK_AT} height={1.12} card={{ ...KARTU, lightSide: -1, contactShadow: true, relief: RELIEF_LUAR }} />}
-      {armada1 && <ArmadaJauh pusat={[0, 240, -1500 + 3 * (f - ls(1))]} ukuran={[1700, 220, 1500]} n={340} f={0} arah={[0, 0, 1]} laju={0} />}
+      {armada1 && <ArmadaJauh pusat={hook ? [0, 250, -560 + 2.2 * (f - ls(1))] : [0, 250, -700 + 2 * (f - ls(4))]} ukuran={hook ? [1300, 120, 760] : [1600, 160, 1100]} n={288} f={f} arah={[0, 0, 1]} laju={0} />}
       {jetGaruda}
       {aegis}
       {petir}
@@ -346,9 +346,9 @@ const DuniaDasar: React.FC<{ f: number }> = ({ f }) => {
       <color attach="background" args={["#041824"]} />
       <hemisphereLight args={["#3a7aa0", "#06121a", 0.6]} />
       <directionalLight position={[10, 80, 30]} intensity={0.8} color="#7ab8d8" />
-      <pointLight position={[0, 22, 26]} color="#5af0ff" intensity={2000 * (0.15 + mata)} distance={140} decay={2} />
+      <pointLight position={[0, 22, 26]} color="#5af0ff" intensity={900 * (0.15 + mata)} distance={140} decay={2} />
       <DasarLaut f={f} mata={mata} cahaya={smooth((f - DASAR_MULAI) / 40)} />
-      <CinePost look={{ exposure: 1.0, env: 0.1, ao: 1.0, aoRadius: 2, bloom: 0.6 + mata * 0.5, dof: { focus: [0, 22, 19], range: 30, blur: 1.2 }, vignette: { offset: 0.25, darkness: 0.62 }, grade: { shadows: "#021018", highlights: "#6ff4ff", amount: 0.42 } }} />
+      <CinePost look={{ exposure: 0.92, env: 0.1, ao: 1.0, aoRadius: 2, bloom: 0.45 + mata * 0.25, dof: { focus: [0, 22, 19], range: 30, blur: 1.2 }, vignette: { offset: 0.25, darkness: 0.62 }, grade: { shadows: "#021018", highlights: "#6ff4ff", amount: 0.42 } }} />
     </>
   );
 };

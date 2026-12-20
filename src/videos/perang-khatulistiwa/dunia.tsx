@@ -74,8 +74,8 @@ export const AwanLapis: React.FC<{ cam: Vec3; f: number; badai?: number; radius?
       if (rnd(s) < 0.28) continue;
       const x = (i + rnd(s + 1) - 0.5) * SEL + f * 0.06, z = (j + rnd(s + 2) - 0.5) * SEL;
       if (Math.hypot(x - cam[0], z - cam[2]) > radius) continue;
-      const r = 50 + rnd(s + 3) * 70;
-      o.position.set(x, 270 + rnd(s + 4) * 36, z); o.scale.set(r * 1.4, r * 0.38, r); o.rotation.set(0, rnd(s + 5) * 3, 0); o.updateMatrix();
+      const r = 30 + rnd(s + 3) * 46;
+      o.position.set(x, 276 + rnd(s + 4) * 30, z); o.scale.set(r * 1.5, r * 0.3, r); o.rotation.set(0, rnd(s + 5) * 3, 0); o.updateMatrix();
       dek.setMatrixAt(a++, o.matrix);
     }
     if (badai > 0.01) for (let k = 0; k < 2; k++) {
@@ -133,7 +133,7 @@ export const Pantai: React.FC<{ f: number; bayang: { x: number; z: number; r: nu
   return (
     <group>
       {/* pasir miring dari air ke daratan */}
-      <mesh position={[0, 0.25, 30]} rotation={[-Math.PI / 2 + 0.008, 0, 0]} receiveShadow><planeGeometry args={[1600, 84]} /><meshStandardMaterial map={R.pasir} roughness={0.92} /></mesh>
+      <mesh position={[0, 0.25, 30]} rotation={[-Math.PI / 2 - 0.008, 0, 0]} receiveShadow><planeGeometry args={[1600, 84]} /><meshStandardMaterial map={R.pasir} roughness={0.92} /></mesh>
       <mesh position={[0, 0.6, 3000]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[9000, 5880]} /><meshStandardMaterial map={R.rumput} roughness={0.95} /></mesh>
       {/* buih ombak yang maju-mundur */}
       {[0, 1, 2].map((k) => <mesh key={k} material={R.busa} position={[0, 0.08 + k * 0.01, -11.5 + 2.5 * Math.sin(f * 0.05 + k * 2) - k * 3]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[1600, 0.5 + k * 0.3]} /></mesh>)}
@@ -247,20 +247,31 @@ export const Tebing: React.FC<{ f: number; buka: number; tembus: number }> = ({ 
   );
 };
 export const Sawah: React.FC<{ f: number }> = ({ f }) => {
-  const tex = useMemo(() => kanvas(512, 512, (c) => {
-    for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) {
-      const air = rnd(i * 8 + j) < 0.25;
-      c.fillStyle = air ? "#7aa6b8" : ["#6faa3c", "#7cb846", "#5e9a34", "#88c052"][(i + j * 3) % 4];
-      c.fillRect(i * 64, j * 64, 64, 64);
-      if (!air) { c.strokeStyle = "rgba(40,80,20,0.35)"; c.lineWidth = 1.5; for (let k = 4; k < 64; k += 6) { c.beginPath(); c.moveTo(i * 64 + 2, j * 64 + k); c.lineTo(i * 64 + 62, j * 64 + k); c.stroke(); } }
+  const tex = useMemo(() => kanvas(1024, 1024, (c) => {
+    // petak tak beraturan: baris berketinggian acak, tiap baris dibagi lebar acak
+    c.fillStyle = "#8a7a4a"; c.fillRect(0, 0, 1024, 1024);
+    let y = 0, r = 0;
+    while (y < 1024) {
+      const h = Math.min(1024 - y, 40 + rnd(r * 7.1) * 90);
+      let x = 0, k = 0;
+      while (x < 1024) {
+        const w = Math.min(1024 - x, 50 + rnd(r * 13.3 + k * 3.7) * 160);
+        const s = r * 31 + k;
+        const air = rnd(s + 0.5) < 0.16;
+        c.fillStyle = air ? ["#86b2c0", "#9cc2cc"][k % 2] : ["#6faa3c", "#7cb846", "#5e9a34", "#88c052", "#a8c060", "#4f8c30"][Math.floor(rnd(s + 0.9) * 6)];
+        c.fillRect(x + 2, y + 2, w - 4, h - 4);
+        if (!air) { c.strokeStyle = "rgba(40,80,20,0.28)"; c.lineWidth = 1.2; for (let q = y + 6; q < y + h - 4; q += 5) { c.beginPath(); c.moveTo(x + 4, q); c.lineTo(x + w - 4, q + (rnd(s + q) - 0.5) * 2); c.stroke(); } }
+        else { c.fillStyle = "rgba(255,255,255,0.18)"; c.fillRect(x + 6, y + 6, w * 0.4, 3); }
+        x += w; k++;
+      }
+      y += h; r++;
     }
-    c.strokeStyle = "#8a7a4a"; c.lineWidth = 5;
-    for (let k = 0; k <= 8; k++) { c.beginPath(); c.moveTo(k * 64, 0); c.lineTo(k * 64, 512); c.stroke(); c.beginPath(); c.moveTo(0, k * 64); c.lineTo(512, k * 64); c.stroke(); }
-  }, [14, 14]), []);
+    noda(c, 1024, 1024, 160, ["#4c7a30", "#9ab858", "#6a5a34"], 10, 50, 77, 0.12);
+  }, [5, 5]), []);
   return (
     <group>
       <mesh position={[0, 0.7, G - 640]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[1400, 1160]} /><meshStandardMaterial map={tex} roughness={0.75} /></mesh>
-      {Array.from({ length: 14 }, (_, i) => <Pohon key={i} jenis="kelapa" position={[(rnd(i) - 0.5) * 700, 0.7, G - 80 - rnd(i + 9) * 1000]} rotY={rnd(i + 4) * 6} scale={2.2} f={f} />)}
+      {Array.from({ length: 34 }, (_, i) => <Pohon key={i} jenis={i % 3 ? "kelapa" : "pisang"} position={[(rnd(i) - 0.5) * 900, 0.7, G - 80 - rnd(i + 9) * 1050]} rotY={rnd(i + 4) * 6} scale={2.2} f={f} />)}
       {Array.from({ length: 6 }, (_, i) => (
         <group key={`d${i}`} position={[(rnd(i + 30) - 0.5) * 600, 0.7, G - 200 - rnd(i + 40) * 800]}>
           <mesh position={[0, 2, 0]} castShadow><boxGeometry args={[6, 4, 5]} /><meshStandardMaterial color="#c8a070" roughness={0.9} /></mesh>
@@ -319,7 +330,7 @@ export const KotaJakarta: React.FC<{ f: number; padam: number; cam: Vec3 }> = ({
       {/* api & asap di gedung yang terbakar (tanpa korban) */}
       {GEDUNG.filter((g) => g.api && dekat(g.x, g.z, 700)).map((g, i) => (
         <group key={i} position={[JKT[0] + g.x, 0.6 + g.h * (0.4 + rnd(i) * 0.5), JKT[2] + g.z + g.d / 2 + 0.5]}>
-          <Glow size={g.w * 1.5 * (1 + 0.15 * Math.sin(f * 0.5 + i))} color="#ff7a2a" opacity={0.9} />
+          <Glow size={g.w * 1.2 * (1 + 0.15 * Math.sin(f * 0.5 + i))} color="#ff7a2a" opacity={0.6} />
           <Glow position={[0, 3, 0]} size={g.w * 0.8} color="#ffd060" opacity={0.8 + 0.2 * Math.sin(f * 0.9 + i)} />
           {[0, 1, 2, 3].map((k) => { const u = ((f * 0.012 + k * 0.25 + rnd(i)) % 1); return <mesh key={k} position={[Math.sin(k + i) * 4, 6 + u * 60, -4]} scale={6 + u * 22}><icosahedronGeometry args={[1, 1]} /><meshStandardMaterial color="#26242a" transparent opacity={0.6 * (1 - u)} depthWrite={false} roughness={1} /></mesh>; })}
         </group>

@@ -45,7 +45,7 @@ export const PINTU_BUKA = wf(4, 7) - 6;            // tebing terbelah
 export const MELUNCUR = ls(6) - 2;                  // Garuda-X keluar
 export const TUTUP_TRANSMISI = wf(3, 1) + 14;       // Raka memutus → layar gelap
 export const PETIR_1 = wf(8, 0) + 4;
-export const MASUK_AWAN = wf(9, 2) - 4, KELUAR_AWAN = wf(9, 4) - 2;
+export const MASUK_AWAN = wf(9, 2) + 10, KELUAR_AWAN = wf(9, 4) - 2;
 export const PADAM = wf(11, 1) - 2;
 export const TITAN_MUNCUL = wf(13, 1);
 export const LAYAR_MATI = wf(14, 2);
@@ -84,7 +84,7 @@ export const luncurAt = (f: number, i: number): V3 => {
 /* ---- Arga di langit: offset dari A(f) */
 const OFF_ARGA: number[][] = [
   [ls(7), 0, 0, 0],
-  [MASUK_AWAN - 20, 4, 2, -6],
+  [wf(9, 2) - 8, 4, 2, -6],
   [MASUK_AWAN, 0, 46, -40],
   [KELUAR_AWAN, 0, 26, 150],
   [ls(10), 0, -24, 120],
@@ -96,7 +96,8 @@ const OFF_ARGA: number[][] = [
 ];
 export const argaAt = (f: number): V3 => {
   const o = splinePchip(OFF_ARGA, f);
-  const w = antara(f, ls(7), MASUK_AWAN - 20) ? [14 * Math.sin((f - ls(7)) * 0.035), 4 * Math.sin((f - ls(7)) * 0.05), 0] : [0, 0, 0];
+  const redam = 1 - smooth((f - ls(9) + 40) / 40); // goyang berhenti sebelum dialog kokpit
+  const w = antara(f, ls(7), ls(9)) ? [14 * Math.sin((f - ls(7)) * 0.035) * redam, 4 * Math.sin((f - ls(7)) * 0.05) * redam, 0] : [0, 0, 0];
   return add(A(f), [o[0] + w[0], o[1] + w[1], o[2] + w[2]]);
 };
 export const argaTersembunyi = (f: number) => antara(f, MASUK_AWAN + 4, KELUAR_AWAN - 2);
@@ -163,16 +164,19 @@ export const LAYAR_Z = -6.6;
 
 /* ---------------------------------------------------------------- kunci kamera */
 const T = (f: number) => f;
-const rel = (f: number, o: number[], basis: (f: number) => V3 = A): number[] => {
+type Basis = (f: number) => V3;
+const BASIS = new Map<number, Basis>(); // frame kunci → jangkar bergeraknya
+const rel = (f: number, o: number[], basis: Basis = A): number[] => {
   const a = basis(f);
+  BASIS.set(f, basis);
   return [f, a[0] + o[0], a[1] + o[1], a[2] + o[2], a[0] + o[3], a[1] + o[4], a[2] + o[5], o[6], o[7] ?? 0];
 };
 const relArga = (f: number, o: number[]) => rel(f, o, argaAt);
 
 export const KUNCI: KunciKamera[] = [
   /* 0 "Tahun 2047." — anak di pantai, bayangan pesawat menyapu pasir; kamera rendah di belakang anak */
-  [0, 1.6, 0.55, 3.6, 0, 0.9, -4, 40, 0],
-  [akhir(0) + 10, 1.3, 0.62, 3.2, 0, 1.5, -4, 40, 0],
+  [0, 0.9, 0.75, 3.2, -0.5, 1.0, -6, 40, 0],
+  [akhir(0) + 10, 0.7, 0.8, 2.9, -0.4, 1.5, -6, 40, 0],
   /* 1 tilt-up: langit penuh armada → potong ke extreme wide di atas laut */
   [wf(1, 4), 0.9, 0.9, 2.6, 0, 40, -60, 50, 0],
   [di(1, 0.55), 0.6, 1.1, 2.2, 0, 160, -140, 56, -4],
@@ -184,8 +188,8 @@ export const KUNCI: KunciKamera[] = [
   [wf(2, 3), 2.6, 3.6, -0.4, 3.3, 4.0, LAYAR_Z, 48, 0],
   [akhir(2) - 1, 3.0, 3.8, -1.4, 3.6, 4.1, LAYAR_Z, 44, 0],
   /* 3 "Indonesia menolak." — close-up Raka dari depan, ia menekan tombol putus */
-  [akhir(2), 0.55, 1.75, 0.15, 0, 1.6, RAKA_AT[2], 34, 0],
-  [akhir(3) - 1, 0.42, 1.72, 0.32, 0, 1.6, RAKA_AT[2], 32, 0],
+  [akhir(2), 0.5, 1.25, -0.15, 0, 1.1, RAKA_AT[2], 34, 0],
+  [akhir(3) - 1, 0.4, 1.22, 0.05, 0, 1.1, RAKA_AT[2], 32, 0],
   /* 4 armada mendekat (dari punggung gunung) → muka tebing terbelah di balik air terjun */
   [akhir(3), 60, 210, G + 60, 0, 120, -1400, 46, 0],
   [wf(4, 4) - 1, 40, 205, G + 30, 0, 120, -1400, 44, 0],
@@ -212,20 +216,20 @@ export const KUNCI: KunciKamera[] = [
   rel(wf(8, 5), [6, 4, -24, 0, 2, 40, 46, 0]),
   rel(akhir(8) - 1, [5, 4, -20, 0, 1, 50, 44, 0]),
   /* 9 kokpit Arga "Bukan mengejar…" → lebar: Arga masuk awan & muncul di belakang lawan */
-  relArga(ls(9), [-1.4, 1.5, -6.2, 0, 1.1, -2.6, 34, 0]),
-  relArga(wf(9, 2) - 8, [-1.2, 1.4, -5.6, 0, 1.1, -2.6, 32, 0]),
+  relArga(ls(9), [-0.9, 0.95, -5.6, 0, 0.75, -2.55, 34, 0]),
+  relArga(wf(9, 2) - 8, [-0.8, 0.92, -5.2, 0, 0.75, -2.55, 32, 0]),
   rel(wf(9, 2) - 7, [-110, 40, 60, 0, 30, 60, 48, 0]),
   rel(akhir(9) - 1, [-120, 30, 120, 0, 20, 110, 46, 0]),
   /* 10 potong-cocok ke kapal perang di tengah ombak */
-  [akhir(9), KAPAL_C[0] + 140, 14, KAPAL_C[2] + 60, KAPAL_C[0], 8, KAPAL_C[2] - 40, 48, 0],
-  [di(10, 0.5), KAPAL_C[0] + 90, 10, KAPAL_C[2] + 30, KAPAL_C[0], 10, KAPAL_C[2] - 60, 46, -4],
-  [akhir(10) - 1, KAPAL_C[0] + 60, 22, KAPAL_C[2] - 10, KAPAL_C[0] - 40, 12, KAPAL_C[2] - 140, 46, -6],
+  [akhir(9), KAPAL_C[0] - 20, 14, KAPAL_C[2] + 150, KAPAL_C[0] - 10, 10, KAPAL_C[2] - 200, 48, 0],
+  [di(10, 0.5), KAPAL_C[0] - 30, 10, KAPAL_C[2] + 122, KAPAL_C[0] - 12, 12, KAPAL_C[2] - 220, 46, -4],
+  [akhir(10) - 1, KAPAL_C[0] - 38, 16, KAPAL_C[2] + 98, KAPAL_C[0] - 20, 12, KAPAL_C[2] - 260, 46, -6],
   /* 11 "Jakarta padam." — siluet Monas di hujan, gedung padam berantai */
   [akhir(10), JKT[0] + 60, 18, JKT[2] + 240, JKT[0], 55, JKT[2], 44, 0],
   [akhir(11) - 1, JKT[0] + 52, 20, JKT[2] + 220, JKT[0], 58, JKT[2], 42, 0],
   /* 12 pasukan bertahan di balik karung pasir, gedung terbakar, drone & helikopter */
-  [akhir(11), JKT[0] + 162.4, 1.1, JKT[2] + 128.6, JKT[0] + 140, 4, JKT[2] + 60, 40, 0],
-  [akhir(12) - 1, JKT[0] + 160.8, 1.4, JKT[2] + 127.4, JKT[0] + 140, 10, JKT[2] + 40, 42, 0],
+  [akhir(11), JKT[0] + 165.5, 1.7, JKT[2] + 133.5, JKT[0] + 140, 4, JKT[2] + 60, 40, 0],
+  [akhir(12) - 1, JKT[0] + 163.6, 1.9, JKT[2] + 132.2, JKT[0] + 140, 10, JKT[2] + 40, 42, 0],
   /* 13 Aegis Titan muncul → tarik mundur: Garuda-X mungil di bawahnya */
   rel(ls(13), [-10, 4, 26, 0, 40, -300, 52, 0]),
   rel(wf(13, 4) - 1, [-10, 2, 28, 0, 120, -300, 56, 0]),
@@ -235,14 +239,14 @@ export const KUNCI: KunciKamera[] = [
   [akhir(13), -5.2, 2.8, 4.6, 0.4, 1.8, -3.2, 46, 0],
   [akhir(14) - 1, -4.6, 2.6, 3.8, 0.4, 1.7, -3.4, 44, 0],
   /* 15 "Arga, kembali!" — Raka berteriak ke mikrofon */
-  [akhir(14), -0.5, 1.68, 0.3, 0, 1.62, RAKA_AT[2], 32, 0],
-  [akhir(15) - 1, -0.4, 1.66, 0.45, 0, 1.62, RAKA_AT[2], 30, 0],
+  [akhir(14), -0.5, 1.25, -0.1, 0, 1.1, RAKA_AT[2], 32, 0],
+  [akhir(15) - 1, -0.4, 1.22, 0.1, 0, 1.1, RAKA_AT[2], 30, 0],
   /* 16 kokpit Arga, HUD merah KEMBALI */
-  relArga(akhir(15), [1.2, 1.4, -5.4, 0, 1.0, -2.4, 34, 0]),
-  relArga(akhir(16) - 1, [1.0, 1.35, -5.0, 0, 1.0, -2.4, 32, 0]),
+  relArga(akhir(15), [0.9, 0.95, -5.5, 0, 0.75, -2.55, 34, 0]),
+  relArga(akhir(16) - 1, [0.8, 0.92, -5.1, 0, 0.75, -2.55, 32, 0]),
   /* 17 mata Arga → ia memutar balik, rumah di cakrawala, pilot yang hilang bergabung */
-  relArga(akhir(16), [0.35, 1.12, -3.75, 0, 1.0, -2.45, 26, 0]),
-  relArga(wf(17, 7) - 1, [0.3, 1.1, -3.7, 0, 1.0, -2.45, 24, 0]),
+  relArga(akhir(16), [0.3, 0.85, -4.1, 0, 0.78, -2.55, 26, 0]),
+  relArga(wf(17, 7) - 1, [0.26, 0.84, -4.0, 0, 0.78, -2.55, 24, 0]),
   relArga(wf(17, 7), [-40, 14, 60, 0, 0, 0, 46, 0]),
   relArga(wf(17, 13), [-70, 30, -60, 0, -6, 40, 48, 0]),
   relArga(akhir(17) - 1, [-60, 24, -90, 0, -4, 60, 48, 0]),
@@ -254,10 +258,10 @@ export const KUNCI: KunciKamera[] = [
   /* 19 mesin mati, pesawat melayang jatuh → dua kokpit saling pandang */
   rel(ls(19), [120, 30, 80, 0, -20, -60, 46, 0], A2),
   rel(DUA_KOKPIT - 1, [110, 10, 70, 0, -50, -60, 46, 0], A2),
-  rel(DUA_KOKPIT, [-1.5, 1.45, -1.3, 15, 1.3, -5.4, 36, 0], (f) => garudaAkhirAt(f, 4)),
-  rel(wf(19, 5) - 1, [-1.3, 1.4, -1.5, 15, 1.3, -5.4, 34, 0], (f) => garudaAkhirAt(f, 4)),
-  rel(wf(19, 5), [16.5, 2.4, -6.6, 0, 0.8, -2.4, 36, 0], (f) => garudaAkhirAt(f, 4)),
-  rel(akhir(19) - 1, [16.3, 2.3, -6.4, 0, 0.8, -2.4, 34, 0], (f) => garudaAkhirAt(f, 4)),
+  rel(DUA_KOKPIT, [-3.2, 1.25, -1.8, 15, 1.2, -8, 34, 0], (f) => garudaAkhirAt(f, 4)),
+  rel(wf(19, 5) - 1, [-3.0, 1.22, -2.0, 15, 1.2, -8, 32, 0], (f) => garudaAkhirAt(f, 4)),
+  rel(wf(19, 5), [4.4, 1.12, -4.0, 0, 0.8, -2.55, 28, 0], (f) => garudaAkhirAt(f, 4)),
+  rel(akhir(19) - 1, [4.1, 1.1, -3.9, 0, 0.8, -2.55, 26, 0], (f) => garudaAkhirAt(f, 4)),
   /* 20 kamera menukik ke laut yang menyala → dasar laut: kuil, mata raksasa terbuka */
   [akhir(19), 120, 380, -3700, KRAK[0], 0, KRAK[2], 50, 0],
   [DASAR_MULAI - 1, 20, 8, -3920, KRAK[0], -40, KRAK[2] - 20, 60, 0],
@@ -266,9 +270,24 @@ export const KUNCI: KunciKamera[] = [
   [TOTAL, 0, 23, 58, 0, 22, 0, 38, 0],
 ].map((k) => [T(k[0]), ...k.slice(1)]);
 
+/* Kunci relatif diinterpolasi di ruang jangkarnya (offset), lalu jangkar ditambahkan
+   kembali. Interpolasi posisi absolut objek yang melaju 2 m/frame membuat PCHIP
+   melenceng puluhan meter di dekat potongan (turunan ≈ 2× laju). */
+const nol: Basis = () => [0, 0, 0];
+const basisKe = (i: number): Basis => BASIS.get(KUNCI[i][0]) ?? nol;
+const OFS: KunciKamera[] = KUNCI.map((k, i) => {
+  const a = basisKe(i)(k[0]);
+  return [k[0], k[1] - a[0], k[2] - a[1], k[3] - a[2], k[4] - a[0], k[5] - a[1], k[6] - a[2], k[7], k[8]];
+});
 export const camAt = (f: number): Cam => {
-  const [px, py, pz, lx, ly, lz, fov, roll] = splinePchip(KUNCI, f);
-  return { pos: [px, py, pz], look: [lx, ly, lz], fov, roll };
+  const [px, py, pz, lx, ly, lz, fov, roll] = splinePchip(OFS, f);
+  let i = 0;
+  while (i < KUNCI.length - 2 && KUNCI[i + 1][0] <= f) i++;
+  const f0 = KUNCI[i][0], f1 = KUNCI[i + 1][0];
+  const t = Math.min(1, Math.max(0, (f - f0) / Math.max(1, f1 - f0)));
+  const b0 = basisKe(i)(f), b1 = basisKe(i + 1)(f);
+  const b: V3 = [b0[0] + (b1[0] - b0[0]) * t, b0[1] + (b1[1] - b0[1]) * t, b0[2] + (b1[2] - b0[2]) * t];
+  return { pos: [px + b[0], py + b[1], pz + b[2]], look: [lx + b[0], ly + b[1], lz + b[2]], fov, roll };
 };
 /** guncangan hanya saat benturan: ledakan, petir, peluncuran, Titan, mesin mati */
 export const guncangAt = (f: number): V3 => {
