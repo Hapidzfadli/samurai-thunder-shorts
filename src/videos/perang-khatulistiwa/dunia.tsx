@@ -54,12 +54,12 @@ export const Laut: React.FC<{ cam: Vec3; f: number; warna?: string; kasar?: numb
 
 /* ================================================================== AWAN: lapisan bawah (dek) + gumpal badai, sel 260 m mengikuti kamera */
 const SEL = 260;
-export const AwanLapis: React.FC<{ cam: Vec3; f: number; badai?: number; radius?: number; gelap?: number }> = ({ cam, f, badai = 0, radius = 2200, gelap = 0 }) => {
+export const AwanLapis: React.FC<{ cam: Vec3; f: number; badai?: number; radius?: number; gelap?: number; jarang?: number }> = ({ cam, f, badai = 0, radius = 2200, gelap = 0, jarang = 0.28 }) => {
   const N = Math.ceil(radius / SEL);
   const MAX = (2 * N + 1) ** 2 * 5;
   const { dek, ribut } = useMemo(() => {
     const geo = new THREE.SphereGeometry(1, 20, 12);
-    const dek = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 1, emissive: new THREE.Color("#ffe8d0"), emissiveIntensity: 0.35 }), MAX);
+    const dek = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 1, emissive: new THREE.Color("#ffe8d0"), emissiveIntensity: 0.2 }), MAX);
     const ribut = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ color: "#6c7282", roughness: 1, transparent: true, opacity: 0.82, depthWrite: false, emissive: new THREE.Color("#2a2e3a"), emissiveIntensity: 0.4 }), MAX);
     dek.frustumCulled = false; ribut.frustumCulled = false;
     return { dek, ribut };
@@ -71,11 +71,11 @@ export const AwanLapis: React.FC<{ cam: Vec3; f: number; badai?: number; radius?
     const h = (i * 73856093) ^ (j * 19349663);
     for (let k = 0; k < 3; k++) {
       const s = h * 0.001 + k * 17.3;
-      if (rnd(s) < 0.28) continue;
+      if (rnd(s) < jarang) continue;
       const x = (i + rnd(s + 1) - 0.5) * SEL + f * 0.06, z = (j + rnd(s + 2) - 0.5) * SEL;
       if (Math.hypot(x - cam[0], z - cam[2]) > radius) continue;
       const r = 30 + rnd(s + 3) * 46;
-      o.position.set(x, 276 + rnd(s + 4) * 30, z); o.scale.set(r * 1.5, r * 0.3, r); o.rotation.set(0, rnd(s + 5) * 3, 0); o.updateMatrix();
+      o.position.set(x, 276 + rnd(s + 4) * 30, z); o.scale.set(r * 1.5, r * 0.42, r); o.rotation.set(0, rnd(s + 5) * 3, 0); o.updateMatrix();
       dek.setMatrixAt(a++, o.matrix);
     }
     if (badai > 0.01) for (let k = 0; k < 2; k++) {
@@ -92,7 +92,7 @@ export const AwanLapis: React.FC<{ cam: Vec3; f: number; badai?: number; radius?
   dek.count = a; ribut.count = b;
   dek.instanceMatrix.needsUpdate = true; ribut.instanceMatrix.needsUpdate = true;
   (dek.material as THREE.MeshStandardMaterial).color.set(new THREE.Color("#ffffff").lerp(new THREE.Color("#5a6070"), Math.max(badai * 0.8, gelap)));
-  (dek.material as THREE.MeshStandardMaterial).emissiveIntensity = 0.35 * (1 - Math.max(badai, gelap) * 0.7);
+  (dek.material as THREE.MeshStandardMaterial).emissiveIntensity = 0.2 * (1 - Math.max(badai, gelap) * 0.7);
   return <><primitive object={dek} />{b > 0 && <primitive object={ribut} />}</>;
 };
 /** awan besar tempat Arga bersembunyi (mengikuti jangkar) */

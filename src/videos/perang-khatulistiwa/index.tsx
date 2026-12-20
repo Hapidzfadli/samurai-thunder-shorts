@@ -249,7 +249,7 @@ const DuniaLuar: React.FC<{ f: number }> = ({ f }) => {
         {akhirB && <mesh scale={8600}><sphereGeometry args={[1, 24, 12]} /><meshBasicMaterial color="#5ae0f0" side={THREE.BackSide} transparent opacity={menyala * 0.25} fog={false} depthWrite={false} /></mesh>}
       </group>
       <Laut cam={cam.pos} f={f} warna={jkt ? "#10202c" : badai || kapal ? "#1c3646" : "#1d4c6c"} kasar={badai || kapal ? 1.1 : 0.7} />
-      {(cam.pos[1] > 240 || badai > 0) && !jkt && !kapal && <AwanLapis cam={cam.pos} f={f} badai={badai} gelap={bayangTitan * 0.5} />}
+      {(cam.pos[1] > 240 || badai > 0) && !jkt && !kapal && <AwanLapis cam={cam.pos} f={f} badai={badai} gelap={bayangTitan * 0.5} jarang={f >= ls(16) ? 0.62 : 0.28} />}
       {kapal && <AwanLapis cam={cam.pos} f={f} badai={0} gelap={0.7} radius={1400} />}
       {badai && f < ls(10) && <HujanKamera cam={cam.pos} f={f} n={900} miring={0.6} kotak={30} kuat={0.8} />}
       {antara(f, wf(9, 2) - 7, KELUAR_AWAN + 40) && <AwanBesar at={add(A(f), [0, 48, -14])} r={46} />}
@@ -433,7 +433,7 @@ const Lapis2D: React.FC<{ f: number }> = ({ f }) => {
       <Teks f={f} a={2} b={akhir(0) + 30} top={330} size={110} warna="#fff2d8" sub="kisah fiksi • sejarah alternatif">TAHUN 2047</Teks>
       <Teks f={f} a={wf(2, 2)} b={wf(2, 2) + 60} top={300} size={88} warna="#ff5050" gaya="hud">ULTIMATUM</Teks>
       <Teks f={f} a={wf(5, 0)} b={ls(6) + 6} top={300} size={66} warna="#ffd21a" gaya="hud">SELURUH GARUDA — TERBANG</Teks>
-      <Teks f={f} a={wf(8, 8)} b={ls(9)} top={300} size={78} warna="#ff5050" gaya="hud">⚠ ENAM MENGEJAR</Teks>
+      <Teks f={f} a={wf(8, 8)} b={ls(9)} top={300} size={78} warna="#ff5050" gaya="hud">ENAM MENGEJAR</Teks>
       <Teks f={f} a={wf(13, 2)} b={wf(13, 4) - 2} top={330} size={110} warna="#e8eef8" sub="pesawat komando Aegis">AEGIS TITAN</Teks>
       <Teks f={f} a={ls(16) + 4} b={ls(17)} top={300} size={60} warna="#ff4a4a" gaya="hud">KEMBALI KE PANGKALAN</Teks>
       <Teks f={f} a={wf(17, 13)} b={ls(18) - 2} top={330} size={120} warna="#ffd21a">ADA RUMAH</Teks>
