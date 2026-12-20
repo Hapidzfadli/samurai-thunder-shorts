@@ -1,0 +1,92 @@
+[
+ {
+  "frame": 283,
+  "jenis": "injak",
+  "id": "panjat",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 295,
+  "jenis": "injak",
+  "id": "panjat",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 307,
+  "jenis": "injak",
+  "id": "panjat",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 319,
+  "jenis": "injak",
+  "id": "panjat",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 331,
+  "jenis": "injak",
+  "id": "panjat",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 343,
+  "jenis": "injak",
+  "id": "panjat",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 378,
+  "jenis": "angkat",
+  "id": "angkat_hape",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 392,
+  "jenis": "ketik",
+  "id": "angkat_hape",
+  "tokoh": "raka"
+ },
+ {
+  "frame": 1158,
+  "jenis": "palu",
+  "id": "hammer",
+  "tokoh": "bagas"
+ },
+ {
+  "frame": 1521,
+  "jenis": "injak",
+  "id": "panjat",
+  "tokoh": "darto"
+ },
+ {
+  "frame": 1533,
+  "jenis": "injak",
+  "id": "panjat",
+  "tokoh": "darto"
+ },
+ {
+  "frame": 1545,
+  "jenis": "injak",
+  "id": "panjat",
+  "tokoh": "darto"
+ },
+ {
+  "frame": 1557,
+  "jenis": "injak",
+  "id": "panjat",
+  "tokoh": "darto"
+ },
+ {
+  "frame": 1569,
+  "jenis": "injak",
+  "id": "panjat",
+  "tokoh": "darto"
+ },
+ {
+  "frame": 1581,
+  "jenis": "injak",
+  "id": "panjat",
+  "tokoh": "darto"
+ }
+]

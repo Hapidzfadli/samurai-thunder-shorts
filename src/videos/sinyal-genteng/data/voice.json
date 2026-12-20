@@ -1,0 +1,1556 @@
+{
+ "fps": 30,
+ "totalFrames": 1788,
+ "scenes": [
+  {
+   "scene": "s01_hook",
+   "from": 0,
+   "to": 228,
+   "lines": [
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Sinyal cuma ada di atas genteng Pak Darto.",
+     "wordsSec": [
+      [
+       "Sinyal",
+       0.0,
+       0.6
+      ],
+      [
+       "cuma",
+       0.6,
+       0.82
+      ],
+      [
+       "ada",
+       0.82,
+       1.08
+      ],
+      [
+       "di",
+       1.08,
+       1.22
+      ],
+      [
+       "atas",
+       1.22,
+       1.44
+      ],
+      [
+       "genteng",
+       1.44,
+       1.96
+      ],
+      [
+       "Pak",
+       1.96,
+       2.18
+      ],
+      [
+       "Darto.",
+       2.18,
+       2.42
+      ]
+     ],
+     "from": 0,
+     "to": 73,
+     "words": [
+      {
+       "w": "Sinyal",
+       "from": 0,
+       "to": 18
+      },
+      {
+       "w": "cuma",
+       "from": 18,
+       "to": 25
+      },
+      {
+       "w": "ada",
+       "from": 25,
+       "to": 32
+      },
+      {
+       "w": "di",
+       "from": 32,
+       "to": 37
+      },
+      {
+       "w": "atas",
+       "from": 37,
+       "to": 43
+      },
+      {
+       "w": "genteng",
+       "from": 43,
+       "to": 59
+      },
+      {
+       "w": "Pak",
+       "from": 59,
+       "to": 65
+      },
+      {
+       "w": "Darto.",
+       "from": 65,
+       "to": 73
+      }
+     ]
+    },
+    {
+     "style": "santai",
+     "voice": "elevenlabs",
+     "text": "Genteng Pak Darto cuma kuat satu orang.",
+     "wordsSec": [
+      [
+       "Genteng",
+       0.0,
+       0.52
+      ],
+      [
+       "Pak",
+       0.52,
+       0.72
+      ],
+      [
+       "Darto",
+       0.72,
+       1.08
+      ],
+      [
+       "cuma",
+       1.08,
+       1.4
+      ],
+      [
+       "kuat",
+       1.4,
+       1.66
+      ],
+      [
+       "satu",
+       1.66,
+       1.92
+      ],
+      [
+       "orang.",
+       1.92,
+       2.34
+      ]
+     ],
+     "from": 88,
+     "to": 158,
+     "words": [
+      {
+       "w": "Genteng",
+       "from": 88,
+       "to": 104
+      },
+      {
+       "w": "Pak",
+       "from": 104,
+       "to": 110
+      },
+      {
+       "w": "Darto",
+       "from": 110,
+       "to": 121
+      },
+      {
+       "w": "cuma",
+       "from": 121,
+       "to": 130
+      },
+      {
+       "w": "kuat",
+       "from": 130,
+       "to": 138
+      },
+      {
+       "w": "satu",
+       "from": 138,
+       "to": 146
+      },
+      {
+       "w": "orang.",
+       "from": 146,
+       "to": 158
+      }
+     ]
+    },
+    {
+     "style": "penasaran",
+     "voice": "elevenlabs",
+     "text": "Gimana kalo satu kampung butuh sinyal?",
+     "wordsSec": [
+      [
+       "Gimana",
+       0.0,
+       0.36
+      ],
+      [
+       "kalau",
+       0.36,
+       0.58
+      ],
+      [
+       "satu",
+       0.58,
+       0.82
+      ],
+      [
+       "kampung",
+       0.82,
+       1.12
+      ],
+      [
+       "butuh",
+       1.12,
+       1.36
+      ],
+      [
+       "sinyal?",
+       1.36,
+       1.76
+      ]
+     ],
+     "from": 175,
+     "to": 228,
+     "words": [
+      {
+       "w": "Gimana",
+       "from": 175,
+       "to": 186
+      },
+      {
+       "w": "kalo",
+       "from": 186,
+       "to": 193
+      },
+      {
+       "w": "satu",
+       "from": 193,
+       "to": 200
+      },
+      {
+       "w": "kampung",
+       "from": 200,
+       "to": 209
+      },
+      {
+       "w": "butuh",
+       "from": 209,
+       "to": 216
+      },
+      {
+       "w": "sinyal?",
+       "from": 216,
+       "to": 228
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s02_aturan",
+   "from": 240,
+   "to": 601,
+   "lines": [
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Jadi aturannya, antre naik genteng.",
+     "wordsSec": [
+      [
+       "Jadi",
+       0.0,
+       0.34
+      ],
+      [
+       "aturannya,",
+       0.34,
+       0.94
+      ],
+      [
+       "antri",
+       1.44,
+       1.82
+      ],
+      [
+       "naik",
+       1.82,
+       2.02
+      ],
+      [
+       "genteng.",
+       2.02,
+       2.42
+      ]
+     ],
+     "from": 240,
+     "to": 313,
+     "words": [
+      {
+       "w": "Jadi",
+       "from": 240,
+       "to": 250
+      },
+      {
+       "w": "aturannya,",
+       "from": 250,
+       "to": 268
+      },
+      {
+       "w": "antre",
+       "from": 268,
+       "to": 284
+      },
+      {
+       "w": "naik",
+       "from": 295,
+       "to": 301
+      },
+      {
+       "w": "genteng.",
+       "from": 301,
+       "to": 313
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Lima menit per orang.",
+     "wordsSec": [
+      [
+       "5",
+       0.0,
+       0.22
+      ],
+      [
+       "menit",
+       0.22,
+       0.54
+      ],
+      [
+       "per",
+       0.54,
+       0.7
+      ],
+      [
+       "orang.",
+       0.7,
+       0.94
+      ]
+     ],
+     "from": 322,
+     "to": 350,
+     "words": [
+      {
+       "w": "Lima",
+       "from": 322,
+       "to": 329
+      },
+      {
+       "w": "menit",
+       "from": 329,
+       "to": 338
+      },
+      {
+       "w": "per",
+       "from": 338,
+       "to": 343
+      },
+      {
+       "w": "orang.",
+       "from": 343,
+       "to": 350
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Hape diacungin ke langit, buka WA, balas, turun.",
+     "wordsSec": [
+      [
+       "Hp",
+       0.42,
+       0.82
+      ],
+      [
+       "diacungin",
+       0.82,
+       1.3
+      ],
+      [
+       "ke",
+       1.3,
+       1.44
+      ],
+      [
+       "langit,",
+       1.44,
+       1.82
+      ],
+      [
+       "buka",
+       2.12,
+       2.36
+      ],
+      [
+       "wea,",
+       2.36,
+       2.84
+      ],
+      [
+       "bales,",
+       3.12,
+       3.56
+      ],
+      [
+       "turun.",
+       3.78,
+       4.12
+      ]
+     ],
+     "from": 350,
+     "to": 474,
+     "words": [
+      {
+       "w": "Hape",
+       "from": 350,
+       "to": 370
+      },
+      {
+       "w": "diacungin",
+       "from": 375,
+       "to": 389
+      },
+      {
+       "w": "ke",
+       "from": 389,
+       "to": 394
+      },
+      {
+       "w": "langit,",
+       "from": 394,
+       "to": 405
+      },
+      {
+       "w": "buka",
+       "from": 414,
+       "to": 421
+      },
+      {
+       "w": "WA,",
+       "from": 421,
+       "to": 439
+      },
+      {
+       "w": "balas,",
+       "from": 439,
+       "to": 456
+      },
+      {
+       "w": "turun.",
+       "from": 464,
+       "to": 474
+      }
+     ]
+    },
+    {
+     "style": "lucu",
+     "voice": "elevenlabs",
+     "text": "Lima menit habis, gentengnya bunyi krek.",
+     "wordsSec": [
+      [
+       "5",
+       0.0,
+       0.72
+      ],
+      [
+       "menit",
+       0.72,
+       1.04
+      ],
+      [
+       "habis,",
+       1.04,
+       1.52
+      ],
+      [
+       "gentengnya",
+       1.8,
+       2.22
+      ],
+      [
+       "bunyi",
+       2.22,
+       2.5
+      ],
+      [
+       "krk.",
+       2.5,
+       2.96
+      ]
+     ],
+     "from": 491,
+     "to": 601,
+     "words": [
+      {
+       "w": "Lima",
+       "from": 491,
+       "to": 512
+      },
+      {
+       "w": "menit",
+       "from": 512,
+       "to": 522
+      },
+      {
+       "w": "habis,",
+       "from": 522,
+       "to": 536
+      },
+      {
+       "w": "gentengnya",
+       "from": 545,
+       "to": 557
+      },
+      {
+       "w": "bunyi",
+       "from": 557,
+       "to": 566
+      },
+      {
+       "w": "krek.",
+       "from": 566,
+       "to": 601
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s03_eskalasi",
+   "from": 615,
+   "to": 1044,
+   "lines": [
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Masalahnya, antreannya sampe ujung gang.",
+     "wordsSec": [
+      [
+       "Masalahnya,",
+       0.0,
+       0.72
+      ],
+      [
+       "antriannya",
+       1.1,
+       1.58
+      ],
+      [
+       "sampai",
+       1.58,
+       1.84
+      ],
+      [
+       "ujung",
+       1.84,
+       2.24
+      ],
+      [
+       "gang.",
+       2.24,
+       2.58
+      ]
+     ],
+     "from": 615,
+     "to": 692,
+     "words": [
+      {
+       "w": "Masalahnya,",
+       "from": 615,
+       "to": 637
+      },
+      {
+       "w": "antreannya",
+       "from": 637,
+       "to": 652
+      },
+      {
+       "w": "sampe",
+       "from": 652,
+       "to": 667
+      },
+      {
+       "w": "ujung",
+       "from": 670,
+       "to": 682
+      },
+      {
+       "w": "gang.",
+       "from": 682,
+       "to": 692
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Jadi muncul calo genteng.",
+     "wordsSec": [
+      [
+       "Jadi",
+       0.0,
+       0.44
+      ],
+      [
+       "muncul",
+       0.44,
+       1.1
+      ],
+      [
+       "calon",
+       1.1,
+       1.42
+      ],
+      [
+       "genteng.",
+       1.42,
+       1.82
+      ]
+     ],
+     "from": 706,
+     "to": 761,
+     "words": [
+      {
+       "w": "Jadi",
+       "from": 706,
+       "to": 719
+      },
+      {
+       "w": "muncul",
+       "from": 719,
+       "to": 739
+      },
+      {
+       "w": "calo",
+       "from": 739,
+       "to": 750
+      },
+      {
+       "w": "genteng.",
+       "from": 749,
+       "to": 761
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Dua ribu buat naik. Lima ribu buat nggak antre.",
+     "wordsSec": [
+      [
+       "2000",
+       0.0,
+       0.3
+      ],
+      [
+       "buat",
+       0.3,
+       0.82
+      ],
+      [
+       "naik.",
+       0.82,
+       1.2
+      ],
+      [
+       "5000",
+       1.56,
+       1.8
+      ],
+      [
+       "buat",
+       1.8,
+       2.38
+      ],
+      [
+       "ga",
+       2.38,
+       2.52
+      ],
+      [
+       "antri.",
+       2.52,
+       2.88
+      ]
+     ],
+     "from": 772,
+     "to": 869,
+     "words": [
+      {
+       "w": "Dua",
+       "from": 772,
+       "to": 776
+      },
+      {
+       "w": "ribu",
+       "from": 776,
+       "to": 781
+      },
+      {
+       "w": "buat",
+       "from": 781,
+       "to": 796
+      },
+      {
+       "w": "naik.",
+       "from": 796,
+       "to": 808
+      },
+      {
+       "w": "Lima",
+       "from": 818,
+       "to": 822
+      },
+      {
+       "w": "ribu",
+       "from": 822,
+       "to": 826
+      },
+      {
+       "w": "buat",
+       "from": 826,
+       "to": 843
+      },
+      {
+       "w": "nggak",
+       "from": 843,
+       "to": 856
+      },
+      {
+       "w": "antre.",
+       "from": 856,
+       "to": 869
+      }
+     ]
+    },
+    {
+     "style": "narasi",
+     "voice": "elevenlabs",
+     "text": "Terus ada yang sewain tangga.",
+     "wordsSec": [
+      [
+       "Terus",
+       0.0,
+       0.78
+      ],
+      [
+       "ada",
+       0.78,
+       1.06
+      ],
+      [
+       "yang",
+       1.06,
+       1.2
+      ],
+      [
+       "sewain",
+       1.2,
+       1.6
+      ],
+      [
+       "tangga.",
+       1.6,
+       1.98
+      ]
+     ],
+     "from": 858,
+     "to": 917,
+     "words": [
+      {
+       "w": "Terus",
+       "from": 858,
+       "to": 881
+      },
+      {
+       "w": "ada",
+       "from": 881,
+       "to": 890
+      },
+      {
+       "w": "yang",
+       "from": 890,
+       "to": 894
+      },
+      {
+       "w": "sewain",
+       "from": 894,
+       "to": 906
+      },
+      {
+       "w": "tangga.",
+       "from": 906,
+       "to": 917
+      }
+     ]
+    },
+    {
+     "style": "lucu",
+     "voice": "elevenlabs",
+     "text": "Tangganya dikasih tarif parkir.",
+     "wordsSec": [
+      [
+       "Tangganya",
+       0.0,
+       0.72
+      ],
+      [
+       "dikasih",
+       0.72,
+       1.1
+      ],
+      [
+       "tarif",
+       1.1,
+       1.34
+      ],
+      [
+       "parkir.",
+       1.34,
+       1.94
+      ]
+     ],
+     "from": 925,
+     "to": 983,
+     "words": [
+      {
+       "w": "Tangganya",
+       "from": 925,
+       "to": 946
+      },
+      {
+       "w": "dikasih",
+       "from": 946,
+       "to": 958
+      },
+      {
+       "w": "tarif",
+       "from": 958,
+       "to": 965
+      },
+      {
+       "w": "parkir.",
+       "from": 965,
+       "to": 983
+      }
+     ]
+    },
+    {
+     "style": "datar",
+     "voice": "elevenlabs",
+     "text": "Pak Darto cuma mau nonton bola.",
+     "wordsSec": [
+      [
+       "Pak",
+       0.0,
+       0.26
+      ],
+      [
+       "Darto",
+       0.26,
+       0.56
+      ],
+      [
+       "cuma",
+       0.56,
+       0.86
+      ],
+      [
+       "mau",
+       0.86,
+       1.04
+      ],
+      [
+       "nonton",
+       1.04,
+       1.3
+      ],
+      [
+       "bola.",
+       1.3,
+       1.74
+      ]
+     ],
+     "from": 992,
+     "to": 1044,
+     "words": [
+      {
+       "w": "Pak",
+       "from": 992,
+       "to": 1000
+      },
+      {
+       "w": "Darto",
+       "from": 1000,
+       "to": 1009
+      },
+      {
+       "w": "cuma",
+       "from": 1009,
+       "to": 1018
+      },
+      {
+       "w": "mau",
+       "from": 1018,
+       "to": 1023
+      },
+      {
+       "w": "nonton",
+       "from": 1023,
+       "to": 1031
+      },
+      {
+       "w": "bola.",
+       "from": 1031,
+       "to": 1044
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s04_pembalikan",
+   "from": 1061,
+   "to": 1570,
+   "lines": [
+    {
+     "style": "kaget",
+     "voice": "elevenlabs",
+     "text": "Tiba-tiba mobil operator berhenti di lapangan.",
+     "wordsSec": [
+      [
+       "Tiba",
+       0.0,
+       0.22
+      ],
+      [
+       "-tiba",
+       0.22,
+       0.64
+      ],
+      [
+       "mobil",
+       0.64,
+       0.9
+      ],
+      [
+       "operator",
+       0.9,
+       1.32
+      ],
+      [
+       "berhenti",
+       1.32,
+       1.84
+      ],
+      [
+       "di",
+       1.84,
+       2.06
+      ],
+      [
+       "lapangan.",
+       2.06,
+       2.4
+      ]
+     ],
+     "from": 1061,
+     "to": 1133,
+     "words": [
+      {
+       "w": "Tiba-tiba",
+       "from": 1061,
+       "to": 1081
+      },
+      {
+       "w": "mobil",
+       "from": 1081,
+       "to": 1088
+      },
+      {
+       "w": "operator",
+       "from": 1088,
+       "to": 1101
+      },
+      {
+       "w": "berhenti",
+       "from": 1101,
+       "to": 1117
+      },
+      {
+       "w": "di",
+       "from": 1117,
+       "to": 1123
+      },
+      {
+       "w": "lapangan.",
+       "from": 1123,
+       "to": 1133
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Mereka bangun menara. Tinggi. Gratis.",
+     "wordsSec": [
+      [
+       "Mereka",
+       0.0,
+       0.42
+      ],
+      [
+       "bangun",
+       0.42,
+       0.72
+      ],
+      [
+       "menara.",
+       0.72,
+       1.1
+      ],
+      [
+       "Tinggi,",
+       1.52,
+       1.96
+      ],
+      [
+       "gratis.",
+       2.36,
+       2.94
+      ]
+     ],
+     "from": 1145,
+     "to": 1233,
+     "words": [
+      {
+       "w": "Mereka",
+       "from": 1145,
+       "to": 1157
+      },
+      {
+       "w": "bangun",
+       "from": 1157,
+       "to": 1166
+      },
+      {
+       "w": "menara.",
+       "from": 1166,
+       "to": 1178
+      },
+      {
+       "w": "Tinggi.",
+       "from": 1190,
+       "to": 1204
+      },
+      {
+       "w": "Gratis.",
+       "from": 1216,
+       "to": 1233
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Satu kampung, sinyal penuh!",
+     "wordsSec": [
+      [
+       "Satu",
+       0.0,
+       0.3
+      ],
+      [
+       "kampung,",
+       0.3,
+       0.86
+      ],
+      [
+       "sinyal",
+       1.16,
+       1.44
+      ],
+      [
+       "penuh.",
+       1.44,
+       1.88
+      ]
+     ],
+     "from": 1243,
+     "to": 1299,
+     "words": [
+      {
+       "w": "Satu",
+       "from": 1243,
+       "to": 1252
+      },
+      {
+       "w": "kampung,",
+       "from": 1252,
+       "to": 1268
+      },
+      {
+       "w": "sinyal",
+       "from": 1277,
+       "to": 1286
+      },
+      {
+       "w": "penuh!",
+       "from": 1286,
+       "to": 1299
+      }
+     ]
+    },
+    {
+     "style": "datar",
+     "voice": "elevenlabs",
+     "text": "Calo nangis. Tangga nganggur.",
+     "wordsSec": [
+      [
+       "Calon",
+       0.4,
+       0.78
+      ],
+      [
+       "nangis,",
+       0.78,
+       1.3
+      ],
+      [
+       "tangga",
+       1.66,
+       2.08
+      ],
+      [
+       "nganggur.",
+       2.08,
+       2.76
+      ]
+     ],
+     "from": 1299,
+     "to": 1382,
+     "words": [
+      {
+       "w": "Calo",
+       "from": 1299,
+       "to": 1318
+      },
+      {
+       "w": "nangis.",
+       "from": 1322,
+       "to": 1338
+      },
+      {
+       "w": "Tangga",
+       "from": 1349,
+       "to": 1361
+      },
+      {
+       "w": "nganggur.",
+       "from": 1361,
+       "to": 1382
+      }
+     ]
+    },
+    {
+     "style": "lucu",
+     "voice": "elevenlabs",
+     "text": "Kecuali rumah Pak Darto, ketutup pohon mangga.",
+     "wordsSec": [
+      [
+       "Kecuali",
+       0.0,
+       0.72
+      ],
+      [
+       "rumah",
+       0.72,
+       0.84
+      ],
+      [
+       "Pak",
+       0.84,
+       1.08
+      ],
+      [
+       "Darto.",
+       1.08,
+       1.44
+      ],
+      [
+       "Ketutup",
+       1.84,
+       2.22
+      ],
+      [
+       "pohon",
+       2.22,
+       2.48
+      ],
+      [
+       "mangga.",
+       2.48,
+       2.88
+      ]
+     ],
+     "from": 1402,
+     "to": 1488,
+     "words": [
+      {
+       "w": "Kecuali",
+       "from": 1402,
+       "to": 1423
+      },
+      {
+       "w": "rumah",
+       "from": 1423,
+       "to": 1427
+      },
+      {
+       "w": "Pak",
+       "from": 1427,
+       "to": 1434
+      },
+      {
+       "w": "Darto,",
+       "from": 1434,
+       "to": 1445
+      },
+      {
+       "w": "ketutup",
+       "from": 1457,
+       "to": 1468
+      },
+      {
+       "w": "pohon",
+       "from": 1468,
+       "to": 1476
+      },
+      {
+       "w": "mangga.",
+       "from": 1476,
+       "to": 1488
+      }
+     ]
+    },
+    {
+     "style": "datar",
+     "voice": "elevenlabs",
+     "text": "Sekarang dia yang antre naik genteng tetangga.",
+     "wordsSec": [
+      [
+       "Sekarang",
+       0.0,
+       0.5
+      ],
+      [
+       "dia",
+       0.5,
+       0.84
+      ],
+      [
+       "yang",
+       0.84,
+       1.08
+      ],
+      [
+       "antri",
+       1.08,
+       1.34
+      ],
+      [
+       "naik",
+       1.34,
+       1.5
+      ],
+      [
+       "genteng",
+       1.5,
+       1.82
+      ],
+      [
+       "tetangga.",
+       1.82,
+       2.32
+      ]
+     ],
+     "from": 1501,
+     "to": 1570,
+     "words": [
+      {
+       "w": "Sekarang",
+       "from": 1501,
+       "to": 1516
+      },
+      {
+       "w": "dia",
+       "from": 1516,
+       "to": 1526
+      },
+      {
+       "w": "yang",
+       "from": 1526,
+       "to": 1533
+      },
+      {
+       "w": "antre",
+       "from": 1533,
+       "to": 1539
+      },
+      {
+       "w": "naik",
+       "from": 1541,
+       "to": 1546
+      },
+      {
+       "w": "genteng",
+       "from": 1546,
+       "to": 1555
+      },
+      {
+       "w": "tetangga.",
+       "from": 1555,
+       "to": 1570
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s05_penutup",
+   "from": 1582,
+   "to": 1780,
+   "lines": [
+    {
+     "style": "halus",
+     "voice": "elevenlabs",
+     "text": "Menurut kamu, genteng siapa yang paling pas buat sinyal? Tulis di komentar, terus like kalau kamu juga pernah naik genteng.",
+     "wordsSec": [
+      [
+       "Menurut",
+       0.0,
+       0.38
+      ],
+      [
+       "kamu,",
+       0.38,
+       0.66
+      ],
+      [
+       "genteng",
+       1.08,
+       1.3
+      ],
+      [
+       "siapa",
+       1.3,
+       1.66
+      ],
+      [
+       "yang",
+       1.66,
+       1.8
+      ],
+      [
+       "paling",
+       1.8,
+       2.02
+      ],
+      [
+       "pas",
+       2.02,
+       2.2
+      ],
+      [
+       "buat",
+       2.2,
+       2.42
+      ],
+      [
+       "sinyal?",
+       2.42,
+       2.82
+      ],
+      [
+       "Tulis",
+       3.14,
+       3.4
+      ],
+      [
+       "di",
+       3.4,
+       3.52
+      ],
+      [
+       "komentar.",
+       3.52,
+       3.92
+      ],
+      [
+       "Terus",
+       3.92,
+       4.48
+      ],
+      [
+       "like",
+       4.48,
+       4.76
+      ],
+      [
+       "kalau",
+       4.76,
+       5.04
+      ],
+      [
+       "kamu",
+       5.04,
+       5.44
+      ],
+      [
+       "juga",
+       5.44,
+       5.66
+      ],
+      [
+       "pernah",
+       5.66,
+       5.98
+      ],
+      [
+       "naik",
+       5.98,
+       6.28
+      ],
+      [
+       "genteng.",
+       6.28,
+       6.6
+      ]
+     ],
+     "from": 1582,
+     "to": 1780,
+     "words": [
+      {
+       "w": "Menurut",
+       "from": 1582,
+       "to": 1594
+      },
+      {
+       "w": "kamu,",
+       "from": 1594,
+       "to": 1602
+      },
+      {
+       "w": "genteng",
+       "from": 1615,
+       "to": 1621
+      },
+      {
+       "w": "siapa",
+       "from": 1621,
+       "to": 1632
+      },
+      {
+       "w": "yang",
+       "from": 1632,
+       "to": 1636
+      },
+      {
+       "w": "paling",
+       "from": 1636,
+       "to": 1643
+      },
+      {
+       "w": "pas",
+       "from": 1643,
+       "to": 1648
+      },
+      {
+       "w": "buat",
+       "from": 1648,
+       "to": 1655
+      },
+      {
+       "w": "sinyal?",
+       "from": 1655,
+       "to": 1667
+      },
+      {
+       "w": "Tulis",
+       "from": 1676,
+       "to": 1684
+      },
+      {
+       "w": "di",
+       "from": 1684,
+       "to": 1688
+      },
+      {
+       "w": "komentar,",
+       "from": 1688,
+       "to": 1700
+      },
+      {
+       "w": "terus",
+       "from": 1700,
+       "to": 1717
+      },
+      {
+       "w": "like",
+       "from": 1717,
+       "to": 1725
+      },
+      {
+       "w": "kalau",
+       "from": 1725,
+       "to": 1733
+      },
+      {
+       "w": "kamu",
+       "from": 1733,
+       "to": 1745
+      },
+      {
+       "w": "juga",
+       "from": 1745,
+       "to": 1752
+      },
+      {
+       "w": "pernah",
+       "from": 1752,
+       "to": 1762
+      },
+      {
+       "w": "naik",
+       "from": 1762,
+       "to": 1771
+      },
+      {
+       "w": "genteng.",
+       "from": 1771,
+       "to": 1780
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

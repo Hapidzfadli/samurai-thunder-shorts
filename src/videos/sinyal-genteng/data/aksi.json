@@ -1,0 +1,12 @@
+[
+ {"tokoh": "raka", "id": "point", "at": [0, 5], "ulang": 1, "view": "sideR"},
+ {"tokoh": "raka", "id": "panjat", "at": [3, 3], "ulang": 3, "view": "sideR"},
+ {"tokoh": "raka", "id": "angkat_hape", "at": [5, 1], "ulang": 1, "view": "sideR"},
+ {"tokoh": "darto", "id": "startle", "at": [6, 5], "ulang": 1, "view": "front"},
+ {"tokoh": "dika", "id": "carrywalk", "at": [10, 4], "ulang": 2, "view": "sideR"},
+ {"tokoh": "bagas", "id": "walkcome", "at": [13, 2], "ulang": 1, "view": "front"},
+ {"tokoh": "bagas", "id": "hammer", "at": [14, 1], "ulang": 1, "view": "sideR"},
+ {"tokoh": "raka", "id": "cheer", "at": [15, 3], "ulang": 1, "view": "front"},
+ {"tokoh": "darto", "id": "startle", "at": [17, 4], "ulang": 1, "view": "front"},
+ {"tokoh": "darto", "id": "panjat", "at": [18, 3], "ulang": 3, "view": "sideR"}
+]
