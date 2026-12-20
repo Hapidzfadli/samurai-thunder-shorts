@@ -1,0 +1,215 @@
+[
+ {
+  "scene": "s01_hook",
+  "lines": [
+   [
+    "santai",
+    "Sinyal cuma ada di atas genteng Pak Darto.",
+    {
+     "tokoh": "raka",
+     "aksi": "point",
+     "kata": "genteng"
+    }
+   ],
+   [
+    "santai",
+    "Genteng Pak Darto cuma kuat satu orang.",
+    {
+     "tokoh": "darto",
+     "aksi": "reaksi:emph",
+     "kata": "satu"
+    }
+   ],
+   [
+    "penasaran",
+    "Gimana kalo satu kampung butuh sinyal?",
+    {
+     "tokoh": "raka",
+     "aksi": "reaksi:think",
+     "kata": "kampung"
+    }
+   ]
+  ]
+ },
+ {
+  "scene": "s02_aturan",
+  "lines": [
+   [
+    "tegas",
+    "Jadi aturannya, antre naik genteng.",
+    {
+     "tokoh": "raka",
+     "aksi": "panjat",
+     "kata": "naik"
+    }
+   ],
+   [
+    "tegas",
+    "Lima menit per orang.",
+    {
+     "tokoh": "pakrt",
+     "aksi": "reaksi:telapak",
+     "kata": "Lima"
+    }
+   ],
+   [
+    "narasi",
+    "Hape diacungin ke langit, buka WA, balas, turun.",
+    {
+     "tokoh": "raka",
+     "aksi": "angkat_hape",
+     "kata": "diacungin"
+    }
+   ],
+   [
+    "lucu",
+    "Lima menit habis, gentengnya bunyi krek.",
+    {
+     "tokoh": "darto",
+     "aksi": "startle",
+     "kata": "krek.",
+     "tag": "laughs"
+    }
+   ]
+  ]
+ },
+ {
+  "scene": "s03_eskalasi",
+  "lines": [
+   [
+    "narasi",
+    "Masalahnya, antreannya sampe ujung gang.",
+    {
+     "tokoh": "warga1",
+     "aksi": "reaksi:shrug",
+     "kata": "ujung",
+     "tag": "sighs"
+    }
+   ],
+   [
+    "tegas",
+    "Jadi muncul calo genteng.",
+    {
+     "tokoh": "bayu",
+     "aksi": "reaksi:jempol",
+     "kata": "calo"
+    }
+   ],
+   [
+    "tegang",
+    "Dua ribu buat naik. Lima ribu buat nggak antre.",
+    {
+     "tokoh": "bayu",
+     "aksi": "reaksi:telapak",
+     "kata": "Lima"
+    }
+   ],
+   [
+    "narasi",
+    "Terus ada yang sewain tangga.",
+    {
+     "tokoh": "dika",
+     "aksi": "carrywalk",
+     "kata": "tangga."
+    }
+   ],
+   [
+    "lucu",
+    "Tangganya dikasih tarif parkir.",
+    {
+     "tokoh": "pakrt",
+     "aksi": "reaksi:tunjuk",
+     "kata": "parkir."
+    }
+   ],
+   [
+    "datar",
+    "Pak Darto cuma mau nonton bola.",
+    {
+     "tokoh": "darto",
+     "aksi": "reaksi:shrug",
+     "kata": "bola.",
+     "tag": "deadpan"
+    }
+   ]
+  ]
+ },
+ {
+  "scene": "s04_pembalikan",
+  "lines": [
+   [
+    "kaget",
+    "Tiba-tiba mobil operator berhenti di lapangan.",
+    {
+     "tokoh": "bagas",
+     "aksi": "walkcome",
+     "kata": "operator",
+     "tag": "surprised"
+    }
+   ],
+   [
+    "tegas",
+    "Mereka bangun menara. Tinggi. Gratis.",
+    {
+     "tokoh": "bagas",
+     "aksi": "hammer",
+     "kata": "bangun"
+    }
+   ],
+   [
+    "tegang",
+    "Satu kampung, sinyal penuh!",
+    {
+     "tokoh": "raka",
+     "aksi": "cheer",
+     "kata": "penuh!"
+    }
+   ],
+   [
+    "datar",
+    "Calo nangis. Tangga nganggur.",
+    {
+     "tokoh": "bayu",
+     "aksi": "reaksi:shrug",
+     "kata": "nangis.",
+     "tag": "deadpan"
+    }
+   ],
+   [
+    "lucu",
+    "Kecuali rumah Pak Darto, ketutup pohon mangga.",
+    {
+     "tokoh": "darto",
+     "aksi": "startle",
+     "kata": "ketutup",
+     "tag": "laughs"
+    }
+   ],
+   [
+    "datar",
+    "Sekarang dia yang antre naik genteng tetangga.",
+    {
+     "tokoh": "darto",
+     "aksi": "panjat",
+     "kata": "antre",
+     "tag": "deadpan"
+    }
+   ]
+  ]
+ },
+ {
+  "scene": "s05_penutup",
+  "lines": [
+   [
+    "halus",
+    "Menurut kamu, genteng siapa yang paling pas buat sinyal? Tulis di komentar, terus like kalau kamu juga pernah naik genteng.",
+    {
+     "tokoh": "raka",
+     "aksi": "reaksi:tunjuk",
+     "kata": "genteng",
+     "tag": "curious"
+    }
+   ]
+  ]
+ }
+]
