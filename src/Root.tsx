@@ -49,6 +49,7 @@ import { SheetUpgradeTokoh } from "./characters/sheets/UpgradeTokohSheet";
 import { SheetUjiDetail, SheetUjiDetailZoom } from "./characters/sheets/UjiDetailSheet";
 import { UjiDetailKlip, UJI_DETAIL_FRAMES } from "./characters/sheets/UjiDetailKlip";
 import { SheetAksesori } from "./characters/sheets/AksesoriSheet";
+import { SheetGayaKacang } from "./characters/sheets/GayaKacangSheet";
 import { RoySullivan, PratinjauRoy, PratinjauCepatRoy, PRATINJAU_STEP, ROY_PICKS, ROY_FRAMES } from "./videos/roy-sullivan";
 import { SheetGerakRetro } from "./characters/sheets/MotionSheetRetro";
 import { SheetAksiKerja } from "./characters/sheets/AksiSheet";
@@ -153,6 +154,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="SheetUpgradeTokoh" component={SheetUpgradeTokoh} durationInFrames={1} fps={30} width={2400} height={1760} />
       <Composition id="SheetUjiDetail" component={SheetUjiDetail} durationInFrames={1} fps={30} width={1200} height={1560} />
       <Composition id="SheetUjiDetailZoom" component={SheetUjiDetailZoom} durationInFrames={1} fps={30} width={1990} height={800} />
+      <Composition id="SheetGayaKacang" component={SheetGayaKacang} durationInFrames={1} fps={30} width={1300} height={1560} />
       <Composition id="UjiDetailKlip" component={UjiDetailKlip} durationInFrames={UJI_DETAIL_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="SheetWajahHidup" component={SheetWajahHidup} durationInFrames={1} fps={60} width={1900} height={980} />
       <Composition id="StripKedip" component={StripKedip} durationInFrames={1} fps={60} width={1900} height={520} />

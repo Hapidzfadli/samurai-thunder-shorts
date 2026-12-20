@@ -8,7 +8,7 @@
 /* Kanvas 600x1000 (sama dengan BeanCard), telapak di y = 960.          */
 /* ================================================================== */
 import { aksBelakangBadan, aksDepanBadan, aksKaki, aksKepala, aksLengan, aksWajah, daftarAks, kainMotif, kondisiKain, teksKaos, tetesAir, type AksItem, type GeoBadan, type Kondisi, type Motif } from "./pakaian";
-export type RetroBuild = "kurus" | "sedang" | "gendut" | "pir" | "kekar";
+export type RetroBuild = "kurus" | "sedang" | "gendut" | "pir" | "kekar" | "kacang";
 export type RetroExpr = "senang" | "licik" | "datar" | "kaget" | "marah" | "takut" | "meringis" | "sedih" | "nyengir" | "tertawa" | "bingung" | "bangga" | "lega";
 export type RetroView = "front" | "back" | "side" | "sideR" | "sideL";
 
@@ -73,6 +73,11 @@ export type RetroParams = {
   goyang?: number;
   /** UJI DETAIL: rambut bergradasi + gumpalan helai + kilau putus-putus + jumput poni */
   rambutDetail?: boolean;
+  /** UJI GAYA (opsional, belum standar): "kacang" = garis tinta lebih tebal, mata putih berpupil titik
+   *  dengan kelopak atas sayu, alis tipis kecil. Pakai bersama build "kacang" (badan bulat seperti kacang). */
+  gaya?: "kacang";
+  /** bintik pipi (freckles) — dipakai gaya kacang */
+  bintik?: boolean;
   armL?: [number, number]; // [bahu, siku] derajat; 0 = menggantung, + = ke kanan kanvas
   armR?: [number, number];
   legL?: [number, number];
@@ -114,8 +119,9 @@ export type Tangan = "bulat" | "genggam" | "tunjuk" | "jempol" | "telapak";
 export const TANGAN: readonly Tangan[] = ["bulat", "genggam", "tunjuk", "jempol", "telapak"] as const;
 
 export const INK = "#22160f";
-const LW = 15; // tebal garis tinta badan/kepala
-const LIMB = 13; // tebal lengan/kaki
+let LW = 15; // tebal garis tinta badan/kepala (gaya kacang: 19)
+let LIMB = 13; // tebal lengan/kaki
+const setTinta = (p: RetroParams) => { LW = p.gaya === "kacang" ? 19 : 15; LIMB = p.gaya === "kacang" ? 12 : 13; };
 
 type Shape = { R: number; bw: number; bh: number; leg: number; arm: number; prof: (t: number) => number };
 /** Bentuk badan menurut build + umur (anak: kepala besar, badan & kaki pendek). */
@@ -131,6 +137,8 @@ const SH: Record<RetroBuild, Shape> = {
   gendut: { R: 146, bw: 290, bh: 290, leg: 180, arm: 180, prof: (t) => 0.78 + 0.22 * Math.sin(Math.PI * t) },
   pir: { R: 136, bw: 230, bh: 280, leg: 220, arm: 190, prof: (t) => 0.55 + 0.45 * Math.pow(t, 0.9) },
   kekar: { R: 136, bw: 260, bh: 280, leg: 240, arm: 220, prof: (t) => 1 - 0.3 * t * t },
+  // kacang: bahu sempit membulat, perut paling lebar di 2/3 bawah, pantat bulat (gaya kapsul/kacang)
+  kacang: { R: 138, bw: 250, bh: 290, leg: 240, arm: 200, prof: (t) => 0.5 + 0.5 * Math.sin(Math.PI * Math.min(1, 0.12 + t * 0.72)) },
 };
 
 /* ---------------------------------------------------------- warna */
@@ -686,10 +694,11 @@ const drawBrows = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, cy: 
   const fx = cx + turn * R * 0.3;
   const ey = cy + R * 0.02;
   const sep = R * 0.33 * (1 - Math.abs(turn) * 0.15);
-  // alis tebal
-  c.strokeStyle = INK; c.lineWidth = 11; c.lineCap = "round";
+  // alis tebal (gaya kacang: tipis & pendek, lebih tinggi)
+  const kc = p.gaya === "kacang";
+  c.strokeStyle = INK; c.lineWidth = kc ? 6.5 : 11; c.lineCap = "round";
   [-1, 1].forEach((d) => {
-    const x = fx + d * sep, y = ey - R * 0.27;
+    const x = fx + d * sep, y = ey - R * (kc ? 0.3 : 0.27);
     let a = 0, lift = 0;
     if (e === "marah") a = d * -0.38;
     if (e === "takut" || e === "sedih") a = d * 0.35;
@@ -703,14 +712,62 @@ const drawBrows = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, cy: 
     const bp = d === -1 ? p.browL : p.browR;
     if (bp) { a += d * -(bp[0] * Math.PI) / 180; lift -= bp[1] * R * 0.2; }
     c.save(); c.translate(x, y + lift); c.rotate(a);
-    c.beginPath(); c.moveTo(-R * 0.12, 3); c.quadraticCurveTo(0, -6, R * 0.12, 1);
+    const bw = R * (kc ? 0.085 : 0.12);
+    c.beginPath(); c.moveTo(-bw, 3); c.quadraticCurveTo(0, kc ? -3 : -6, bw, 1);
     if (p.browL || p.browR) { const lw0 = c.lineWidth, ss = c.strokeStyle; c.strokeStyle = "rgba(255,255,255,0.7)"; c.lineWidth = lw0 + 6; c.stroke(); c.strokeStyle = ss; c.lineWidth = lw0; }
     c.stroke();
     c.restore();
   });
 };
 
+/** Gaya kacang: kelopak atas bawaan per ekspresi (mata sayu = ciri khas). */
+const LID_KACANG: Partial<Record<RetroExpr, number>> = { datar: 0.5, licik: 0.55, nyengir: 0.42, sedih: 0.4, bangga: 0.55, marah: 0.34, bingung: 0.3, meringis: 0.45, senang: 0.38, kaget: 0, takut: 0 };
+/** Mata gaya kacang: putih bergaris tinta, pupil titik kecil, kelopak atas datar menutup sebagian (miring saat marah/sedih). */
+const mataKacang = (c: CanvasRenderingContext2D, p: RetroParams, x: number, y: number, R: number, d: number, lk: number, lid: number, rigged: boolean) => {
+  const e = p.expr ?? "senang";
+  const rw = R * 0.165, rh = R * 0.185;
+  const eye = new Path2D(); eye.ellipse(x, y, rw, rh, 0, 0, Math.PI * 2);
+  c.save();
+  c.fillStyle = "#fffdf8"; c.fill(eye);
+  c.save(); c.clip(eye);
+  c.fillStyle = "rgba(120,110,150,0.18)"; c.beginPath(); c.ellipse(x, y - rh * 0.9, rw * 1.3, rh * 0.6, 0, 0, 7); c.fill();
+  const pr = R * (e === "kaget" || e === "takut" ? 0.042 : 0.058);
+  c.fillStyle = INK; c.beginPath(); c.arc(x + lk * 1.3, y + rh * 0.22 + (p.lookY ?? 0) * 5, pr, 0, 7); c.fill();
+  c.fillStyle = "#fff"; c.beginPath(); c.arc(x + lk * 1.3 - pr * 0.35, y + rh * 0.22 - pr * 0.35, pr * 0.32, 0, 7); c.fill();
+  // kelopak: miring — marah ujung dalam turun, sedih/takut ujung dalam naik
+  const tilt = rigged ? ((d === -1 ? p.browL : p.browR)?.[0] ?? 0) * 0.6 : e === "marah" ? 9 : e === "sedih" || e === "takut" ? -7 : e === "licik" ? (d === 1 ? 5 : -2) : 0;
+  const ly = y - rh + rh * 2 * Math.min(1, lid);
+  const yIn = ly + tilt, yOut = ly - tilt * 0.3; // dalam = sisi menghadap hidung (−d)
+  if (lid > 0.01) {
+    const L = new Path2D();
+    L.moveTo(x - rw * 1.4, y - rh * 1.4); L.lineTo(x + rw * 1.4, y - rh * 1.4);
+    L.lineTo(x + rw * 1.4, d === 1 ? yOut : yIn); L.lineTo(x - rw * 1.4, d === 1 ? yIn : yOut); L.closePath();
+    c.fillStyle = kulit(p).lid; c.fill(L);
+  }
+  c.restore();
+  c.strokeStyle = INK; c.lineWidth = 6.5; c.stroke(eye);
+  if (lid > 0.01) {
+    c.lineWidth = 7.5; c.lineCap = "round";
+    const xa = x - rw * 1.08, xb = x + rw * 1.08;
+    const ya = d === 1 ? yIn : yOut, yb = d === 1 ? yOut : yIn;
+    c.save(); c.beginPath(); c.ellipse(x, y, rw + 4, rh + 4, 0, 0, 7); c.clip();
+    c.beginPath(); c.moveTo(xa, ya); c.lineTo(xb, yb); c.stroke(); c.restore();
+  }
+  c.restore();
+};
+/** bintik pipi + rona tipis (gaya kacang) */
+const bintikPipi = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, cy: number, R: number) => {
+  const turn = p.turn ?? 0, fx = cx + turn * R * 0.3, sep = R * 0.42;
+  c.save();
+  [-1, 1].forEach((d) => {
+    const x = fx + d * sep, y = cy + R * 0.28;
+    c.fillStyle = "rgba(230,120,110,0.16)"; c.beginPath(); c.ellipse(x, y, R * 0.13, R * 0.07, 0, 0, 7); c.fill();
+    if (p.bintik) { c.fillStyle = "rgba(170,90,60,0.75)"; [[-0.06, -0.02], [0.02, -0.04], [0.07, 0.01], [-0.02, 0.03]].forEach(([a, b]) => { c.beginPath(); c.arc(x + a * R, y + b * R, R * 0.016, 0, 7); c.fill(); }); }
+  });
+  c.restore();
+};
 const drawFace = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, cy: number, R: number) => {
+  if (p.gaya === "kacang" && !isBackView(p)) bintikPipi(c, p, cx, cy, R);
   const e = p.expr ?? "senang";
   const turn = p.turn ?? 0;
   const fx = cx + turn * R * 0.3;
@@ -774,6 +831,7 @@ const drawFace = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, cy: n
       }
       return;
     }
+    if (p.gaya === "kacang") { mataKacang(c, p, x, eyY, R, d, lk, rigged ? lidV ?? 0 : p.blink ? 1 : LID_KACANG[e] ?? 0.4, rigged); return; }
     // mata oval hitam vertikal + kilap
     const ew = R * 0.085, eh = R * 0.13;
     c.save();
@@ -1164,6 +1222,7 @@ const drawHairBack = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, c
 
 export const retroHead = (c: CanvasRenderingContext2D, p0: RetroParams, cx: number, cy: number, R: number) => {
   const p = normalisasi(p0);
+  setTinta(p);
   if (isSideRight(p)) {
     drawHeadSide(c, p, cx, cy, R);
     return;
@@ -1370,6 +1429,7 @@ const geoDepan = (p: RetroParams, r: Rig): GeoBadan => {
 
 export const drawRetro = (c: CanvasRenderingContext2D, p0: RetroParams) => {
   const p = normalisasi(p0);
+  setTinta(p);
   const sq = p.squash ?? 0;
   const ln = p.lean ?? 0;
   const gy = p.goyang ?? 0;
