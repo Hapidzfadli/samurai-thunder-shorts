@@ -41,11 +41,11 @@ const ombakNormal = () => kanvas(512, 512, (c) => {
   }
   c.putImageData(img, 0, 0);
 }, [1, 1]);
-export const Laut: React.FC<{ cam: Vec3; f: number; warna?: string; kasar?: number }> = ({ cam, f, warna = "#1d4c6c", kasar = 0.7 }) => {
+export const Laut: React.FC<{ cam: Vec3; f: number; warna?: string; kasar?: number; kilap?: number }> = ({ cam, f, warna = "#1d4c6c", kasar = 0.7, kilap = 0.16 }) => {
   const mat = useMemo(() => {
     const n = ombakNormal(); n.colorSpace = THREE.NoColorSpace;
-    return new THREE.MeshStandardMaterial({ color: warna, roughness: 0.16, metalness: 0.12, normalMap: n, normalScale: new THREE.Vector2(kasar, kasar) });
-  }, [warna, kasar]);
+    return new THREE.MeshStandardMaterial({ color: warna, roughness: kilap, metalness: 0.12, normalMap: n, normalScale: new THREE.Vector2(kasar, kasar) });
+  }, [warna, kasar, kilap]);
   const S = 14000, P = 46;
   mat.normalMap!.repeat.set(S / P, S / P);
   mat.normalMap!.offset.set(cam[0] / P + f * 0.0016, -cam[2] / P + f * 0.0011);
@@ -161,7 +161,7 @@ const batuTex = () => kanvas(512, 512, (c) => {
   for (let i = 0; i < 30; i++) { c.strokeStyle = "rgba(30,28,24,0.4)"; c.lineWidth = 2; const x = rnd(i + 99) * 512; c.beginPath(); c.moveTo(x, rnd(i) * 512); c.lineTo(x + (rnd(i + 1) - 0.5) * 30, rnd(i + 2) * 512); c.stroke(); }
   noda(c, 512, 512, 60, ["#4f7a3a", "#3e6a30"], 8, 30, 41, 0.55); // lumut
 }, [1, 1]);
-const Gunung: React.FC<{ at: Vec3; r: number; h: number; seed: number }> = ({ at, r, h, seed }) => {
+export const Gunung: React.FC<{ at: Vec3; r: number; h: number; seed: number }> = ({ at, r, h, seed }) => {
   const geo = useMemo(() => {
     const g = new THREE.ConeGeometry(r, h, 64, 24, true);
     const p = g.getAttribute("position") as THREE.BufferAttribute;

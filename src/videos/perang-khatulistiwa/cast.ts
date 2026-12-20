@@ -44,7 +44,7 @@ export const KRU: RetroParams[] = [
 /** anak di pantai (hook) — kaos merah, celana pendek */
 export const ANAK: RetroParams = {
   gaya: "kacang", baju3d: true, umur: "anak", build: "sedang", shirt: "#d83a34", pants: "#e9dfc6", pantsFrac: 0.3,
-  hair: "cap", hairColor: "#1a120c", bintik: true, aksesori: ["sandal"],
+  hair: "cap", hairColor: "#1a120c", bintik: true, aksesori: ["sandal", "tasSelempang", { jenis: "syal", warna: "#c8343a" }],
 } as unknown as RetroParams;
 
 /** pilot Aegis (akhir: saling pandang saat semua mesin mati) — helm putih bergaris merah */

@@ -344,7 +344,7 @@ export const Jejak: React.FC<{ dari: Vec3; arah: Vec3; f: number; t0: number; wa
 };
 
 /** ratusan siluet pesawat jauh (instanced) dalam formasi V berkelompok 12, bergerak ke arah `arah` */
-export const ArmadaJauh: React.FC<{ pusat: Vec3; ukuran: Vec3; n: number; f: number; arah: Vec3; laju: number; warna?: string; seed?: number; kedip?: string }> = ({ pusat, ukuran, n, f, arah, laju, warna = "#2c3038", seed = 1, kedip = "#ff4040" }) => {
+export const ArmadaJauh: React.FC<{ pusat: Vec3; ukuran: Vec3; n: number; f: number; arah: Vec3; laju: number; warna?: string; seed?: number; kedip?: string; skala?: number }> = ({ pusat, ukuran, n, f, arah, laju, warna = "#2c3038", seed = 1, kedip = "#ff4040", skala = 1 }) => {
   const { im, lampu } = useMemo(() => {
     const geo = new THREE.BufferGeometry();
     // siluet jet: badan + sayap delta + ekor (×1.8)
@@ -366,12 +366,12 @@ export const ArmadaJauh: React.FC<{ pusat: Vec3; ukuran: Vec3; n: number; f: num
     const gx = pusat[0] + (rnd(seed + g) - 0.5) * ukuran[0];
     const gy = pusat[1] + (rnd(seed + g + 1000) - 0.5) * ukuran[1];
     const gz = pusat[2] + (rnd(seed + g + 2000) - 0.5) * ukuran[2];
-    const x = gx + sisi * pangkat * 22 + arah[0] * laju * f;
+    const x = gx + sisi * pangkat * 22 * skala + arah[0] * laju * f;
     const y = gy - pangkat * 2 + Math.sin(f * 0.03 + i) * 1.2;
-    const z = gz + pangkat * 20 + arah[2] * laju * f;
-    o.position.set(x, y, z); o.rotation.set(0, yaw, Math.sin(i) * 0.08); o.scale.setScalar(1);
+    const z = gz + pangkat * 20 * skala + arah[2] * laju * f;
+    o.position.set(x, y, z); o.rotation.set(0, yaw, Math.sin(i) * 0.08); o.scale.setScalar(skala);
     o.updateMatrix(); im.setMatrixAt(i, o.matrix);
-    o.position.set(x, y - 0.6, z + 6); o.scale.setScalar(0.4 + 0.6 * Math.max(0, Math.sin(f * 0.3 + i))); o.updateMatrix(); lampu.setMatrixAt(i, o.matrix);
+    o.position.set(x, y - 0.6, z + 6); o.scale.setScalar((0.4 + 0.6 * Math.max(0, Math.sin(f * 0.3 + i))) * skala); o.updateMatrix(); lampu.setMatrixAt(i, o.matrix);
   }
   im.instanceMatrix.needsUpdate = true; lampu.instanceMatrix.needsUpdate = true;
   return <><primitive object={im} /><primitive object={lampu} /></>;

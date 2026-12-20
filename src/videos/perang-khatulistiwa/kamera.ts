@@ -39,6 +39,13 @@ export const JKT: V3 = [-3200, 0, 1800];   // Jakarta (Monas di pusat)
 export const KAPAL_C: V3 = [2600, 0, -2400];
 export const KRAK: V3 = [0, 0, -3960];      // pusat retakan Arunika di Laut Banda
 export const ANAK_AT: V3 = [0, 0, 0];
+/* hook: armada Aegis dari laut (-z) menuju daratan (+z) */
+export const HOOK_SUN: V3 = [0.25, 0.14, 0.96];
+const INDUK: V3[] = [[-260, 520, 300], [340, 650, -900], [-760, 780, -2000]];
+export const INDUK_N = INDUK.length;
+export const indukAt = (f: number, i: number): V3 => [INDUK[i][0], INDUK[i][1], INDUK[i][2] + 1.6 * f];
+export const LINTAS_N = 6;
+export const lintasAt = (f: number, i: number): V3 => [-30 + (i % 3) * 22 - (i >= 3 ? 20 : 0), 55 + (i % 2) * 16 + i * 3, 4.5 * (f - 100) - (i % 3) * 30 - Math.floor(i / 3) * 55];
 
 /* ---------------------------------------------------------------- waktu kejadian */
 export const PINTU_BUKA = wf(4, 7) - 6;            // tebing terbelah
@@ -174,14 +181,22 @@ const rel = (f: number, o: number[], basis: Basis = A): number[] => {
 const relArga = (f: number, o: number[]) => rel(f, o, argaAt);
 
 export const KUNCI: KunciKamera[] = [
-  /* 0 "Tahun 2047." — anak di pantai, bayangan pesawat menyapu pasir; kamera rendah di belakang anak */
-  [0, 0.9, 0.75, 3.2, -0.5, 1.0, -6, 40, 0],
-  [akhir(0) + 10, 0.7, 0.8, 2.9, -0.4, 1.5, -6, 40, 0],
-  /* 1 tilt-up: langit penuh armada → potong ke extreme wide di atas laut */
-  [wf(1, 4), 0.9, 0.9, 2.6, 0, 40, -60, 50, 0],
-  [di(1, 0.55), 0.6, 1.1, 2.2, 0, 160, -140, 56, -4],
-  [di(1, 0.55) + 1, 420, 640, 520, 0, 180, -700, 48, 0],
-  [akhir(1) - 1, 360, 600, 420, 0, 190, -760, 46, -3],
+  /* 0 "Tahun 2047." — sudut rendah 30 cm dari pasir, anak di sepertiga kiri, dolly mundur lalu tilt-up */
+  [0, -0.5, 0.35, -1.6, 0.45, 2.0, 6, 60, 0],
+  [40, -0.6, 0.38, -2.4, 0.5, 3.4, 6, 60, 0],
+  [akhir(0) - 1, -0.7, 0.42, -3.1, 0.6, 9, 6, 62, 0],
+  /* 1a "Ketika dunia kehabisan energi," — jet Aegis melintas rendah tepat di atas kamera */
+  [akhir(0), 3, 0.7, -2, -6, 55, -70, 52, 0],
+  [wf(1, 4) - 1, 2.6, 0.75, -2.2, -3, 75, -30, 54, 4],
+  /* 1b "langit Indonesia tiba-tiba dipenuhi" — extreme wide, cakrawala rendah, anak kecil di bawah; crane naik */
+  [wf(1, 4), 1.0, 0.9, 4.5, -1.5, 60, -300, 66, 0],
+  [wf(1, 8) - 1, 1.4, 3.2, 7.0, -1.5, 110, -300, 64, -2],
+  /* 1c "armada terbesar yang pernah" — di antara armada, kapal induk memotong bingkai atas */
+  rel(wf(1, 8), [130, -170, 420, 0, -10, -80, 56, -6], (f) => indukAt(f, 1)),
+  rel(wf(1, 11) - 1, [110, -150, 360, 0, -5, -80, 56, -3], (f) => indukAt(f, 1)),
+  /* 1d "melintasi khatulistiwa." — sangat lebar dari atas garis pantai */
+  [wf(1, 11), 150, 720, -1450, 0, 300, 700, 50, 0],
+  [akhir(1) - 1, 130, 700, -1300, 0, 290, 700, 48, -3],
   /* 2 komando: dari balik bahu Raka ke hologram Hale + peta → close-up peta memerah */
   [akhir(1), 1.3, 1.85, 4.6, 0, 1.75, -2.6, 42, 0],
   [wf(2, 3) - 1, 0.9, 1.8, 3.7, 0, 1.75, -2.6, 40, 0],

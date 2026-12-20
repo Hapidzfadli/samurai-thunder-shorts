@@ -24,12 +24,14 @@ import { Petir } from "../roy-sullivan/petir";
 import TIMING from "./data/timing.json";
 import { ARGA, RAKA, HALE, NARA, KRU, ANAK, PILOT_AEGIS, PILOT_GARUDA, PASUKAN } from "./cast";
 import { GarudaX, JetAegis, Drone, Kapal, Titan, Ledakan, Jejak, ArmadaJauh, Glow } from "./kendaraan";
-import { Laut, AwanLapis, AwanBesar, HujanKamera, Pantai, Tebing, Sawah, KotaJakarta, KarungPasir, Helikopter, OmbakLokal, Cipratan, RetakanArunika, KotaJauh, RuangKomando, SinarHolo, DasarLaut, type LayarMode } from "./dunia";
+import { Pohon } from "../../kits/kampung-modern/alam";
+import { LangitDrama, PALET, AwanKartu, sebarAwan, Pura, Tanjung, OmbakPecah, KapalInduk, Kontrail } from "./langit";
+import { Gunung, Laut, AwanLapis, AwanBesar, HujanKamera, Pantai, Tebing, Sawah, KotaJakarta, KarungPasir, Helikopter, OmbakLokal, Cipratan, RetakanArunika, KotaJauh, RuangKomando, SinarHolo, DasarLaut, type LayarMode } from "./dunia";
 import {
   L, TOTAL, camAt, guncangAt, duniaAt, A, A2, argaAt, argaTersembunyi, wingAt, WING, aegisPapasAt, pengejarAt, pengejarAda, PENGEJAR, droneAt, DRONE_N, titanAt,
   GARUDA_AKHIR, AEGIS_AKHIR, garudaAkhirAt, aegisAkhirAt, mesinAt, LAWAN_OFS, luncurAt, SKUADRON, KOMANDO_1, KOMANDO_2, DASAR_MULAI, HITAM,
   G, JKT, KAPAL_C, RAKA_AT, HALE_AT, KRU_AT, NARA_AT, ANAK_AT, PINTU_BUKA, MELUNCUR, TUTUP_TRANSMISI, PETIR_1, MASUK_AWAN, KELUAR_AWAN, PADAM, TITAN_MUNCUL,
-  LAYAR_MATI, PUTAR_BALIK, MENYALA, MESIN_MATI, MATA_BUKA,
+  LAYAR_MATI, PUTAR_BALIK, MENYALA, MESIN_MATI, MATA_BUKA, HOOK_SUN, indukAt, INDUK_N, lintasAt, LINTAS_N,
 } from "./kamera";
 
 export const PK_FRAMES: number = TOTAL;
@@ -88,11 +90,19 @@ const NearFar: React.FC<{ near: number; far: number }> = ({ near, far }) => {
 };
 const nearDari = (pos: number[], look: number[]) => Math.max(0.05, Math.min(2, Math.hypot(pos[0] - look[0], pos[1] - look[1], pos[2] - look[2]) * 0.015));
 
+/* awan kartu hook: 3 lapis (jauh lambat, tengah, dekat) → paralaks */
+const AWAN_HOOK = [
+  ...sebarAwan(46, [0, 0, -600], 2600, 6500, 600, 1500, 1100, 2100, 3),
+  ...sebarAwan(36, [0, 0, -300], 900, 2600, 330, 800, 380, 760, 41),
+  ...sebarAwan(12, [0, 0, -200], 260, 900, 240, 420, 140, 280, 97),
+];
+const rnd = (i: number) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const TEPI_PANTAI: { x: number; z: number; r: number; s: number }[] = [[-4.5, -0.6, 2.4, 1.15], [-22, 8, 0.8, 1], [14, 12, 3.3, 1.1], [30, 20, 5, 0.9], [-40, 16, 1.2, 1.05], [52, 26, 2.2, 1]].map(([x, z, r, s]) => ({ x, z, r, s }));
+
 /* ================================================================ DUNIA LUAR */
 const DuniaLuar: React.FC<{ f: number }> = ({ f }) => {
   const env = useSkyEnv();
   const cam = camAt(f);
-  const sky = useMemo(() => skyMat(4.0), []);
   const badai = antara(f, ls(7), ls(11)) ? 1 : 0;
   const jkt = antara(f, ls(11), ls(13));
   const kapal = antara(f, ls(10), ls(11));
@@ -104,9 +114,11 @@ const DuniaLuar: React.FC<{ f: number }> = ({ f }) => {
   const bayangTitan = titan ? smooth((f - TITAN_MUNCUL) / 50) : 0;
   const gelap = jkt ? 0.88 : badai ? 0.62 : bayangTitan * 0.45;
   const kilat = petirAda(f) ? 1 : 0;
-  const fogCol = jkt ? "#262a36" : badai ? "#4c5464" : akhirB ? new THREE.Color("#e0b890").lerp(new THREE.Color("#5ac8d8"), menyala * 0.6).getStyle() : titan ? "#9aa4b4" : "#e9c8a0";
-  const fogD = jkt ? 0.0016 : badai ? 0.0011 : tebing ? 0.00032 : 0.00034;
+  const fogCol = hook ? "#5e5c84" : jkt ? "#262a36" : badai ? "#4c5464" : akhirB ? new THREE.Color("#e0b890").lerp(new THREE.Color("#5ac8d8"), menyala * 0.6).getStyle() : titan ? "#9aa4b4" : "#e9c8a0";
+  const fogD = hook ? 0.00024 : jkt ? 0.0016 : badai ? 0.0011 : tebing ? 0.00032 : 0.00034;
   const sunK = (jkt ? 0.15 : badai ? 0.45 : 1) * (1 - bayangTitan * 0.65) * (1 - menyala * 0.3);
+  const sunDir: V3 = hook ? HOOK_SUN : SUN_DIR;
+  const palet = hook ? PALET.hook : tebing ? PALET.fajar : jkt || badai || kapal ? PALET.badai : titan ? PALET.titan : PALET.akhir;
   const near = (p: V3, r: number) => Math.hypot(p[0] - cam.pos[0], p[1] - cam.pos[1], p[2] - cam.pos[2]) < r;
 
   /* ---- Garuda: Arga + wingman ---- */
@@ -238,26 +250,45 @@ const DuniaLuar: React.FC<{ f: number }> = ({ f }) => {
       <Rig cam={cam} shake={guncangAt(f)} />
       <NearFar near={nearDari(cam.pos, cam.look)} far={20000} />
       <fogExp2 attach="fog" args={[fogCol, fogD]} />
-      <hemisphereLight args={[jkt ? "#5a6a90" : badai ? "#8a98b4" : "#a8c8ec", jkt ? "#1a1a20" : "#6a5a44", (jkt ? 0.5 : badai ? 0.75 : 0.95) + kilat * 2.5]} />
-      <directionalLight position={[cam.look[0] + SUN_DIR[0] * 400, cam.look[1] + SUN_DIR[1] * 400, cam.look[2] + SUN_DIR[2] * 400]} target-position={[cam.look[0], cam.look[1], cam.look[2]]} intensity={4.2 * sunK} color={akhirB ? new THREE.Color("#ffc890").lerp(new THREE.Color("#9ff4ff"), menyala * 0.5).getStyle() : "#ffd2a0"} castShadow={hook || tebing}
+      <hemisphereLight args={[hook ? "#5a78b8" : jkt ? "#5a6a90" : badai ? "#8a98b4" : "#a8c8ec", hook ? "#7a5030" : jkt ? "#1a1a20" : "#6a5a44", (hook ? 0.7 : jkt ? 0.5 : badai ? 0.75 : 0.95) + kilat * 2.5]} />
+      <directionalLight position={hook ? [sunDir[0] * 400, sunDir[1] * 400, sunDir[2] * 400] : [cam.look[0] + SUN_DIR[0] * 400, cam.look[1] + SUN_DIR[1] * 400, cam.look[2] + SUN_DIR[2] * 400]} target-position={hook ? [0, 0, 0] : [cam.look[0], cam.look[1], cam.look[2]]} intensity={(hook ? 3.6 : 4.2) * sunK} color={hook ? "#ffb070" : akhirB ? new THREE.Color("#ffc890").lerp(new THREE.Color("#9ff4ff"), menyala * 0.5).getStyle() : "#ffd2a0"} castShadow={hook || tebing}
         shadow-mapSize={[2048, 2048]} shadow-camera-left={-60} shadow-camera-right={60} shadow-camera-top={60} shadow-camera-bottom={-60} shadow-camera-near={1} shadow-camera-far={900} shadow-bias={-0.0004} shadow-normalBias={0.04} />
       {akhirB && menyala > 0 && <pointLight position={[0, 200, -3960]} color="#6ff4ff" intensity={menyala * 4e6} distance={4000} decay={2} />}
       {jkt && <pointLight position={add(JKT, [140, 30, 70])} color="#ff7a30" intensity={8e3} distance={260} decay={2} />}
+      <LangitDrama cam={cam.pos} f={f} palet={palet} sun={sunDir} kilat={kilat} />
       <group position={cam.pos}>
-        <mesh material={sky} scale={9000}><sphereGeometry args={[1, 32, 16]} /></mesh>
         <mesh scale={8800}><sphereGeometry args={[1, 24, 12]} /><meshBasicMaterial color={jkt ? "#141824" : "#3c4252"} side={THREE.BackSide} transparent opacity={gelap} fog={false} depthWrite={false} /></mesh>
         {akhirB && <mesh scale={8600}><sphereGeometry args={[1, 24, 12]} /><meshBasicMaterial color="#5ae0f0" side={THREE.BackSide} transparent opacity={menyala * 0.25} fog={false} depthWrite={false} /></mesh>}
       </group>
-      <Laut cam={cam.pos} f={f} warna={jkt ? "#10202c" : badai || kapal ? "#1c3646" : "#1d4c6c"} kasar={badai || kapal ? 1.1 : 0.7} />
-      {(cam.pos[1] > 240 || badai > 0) && !jkt && !kapal && <AwanLapis cam={cam.pos} f={f} badai={badai} gelap={bayangTitan * 0.5} jarang={f >= ls(16) ? 0.62 : 0.28} />}
+      <Laut cam={cam.pos} f={f} warna={hook ? "#1c5e74" : jkt ? "#10202c" : badai || kapal ? "#1c3646" : "#1d4c6c"} kasar={badai || kapal ? 1.1 : 0.7} kilap={hook ? 0.42 : 0.16} />
+      {!hook && (cam.pos[1] > 240 || badai > 0) && !jkt && !kapal && <AwanLapis cam={cam.pos} f={f} badai={badai} gelap={bayangTitan * 0.5} jarang={f >= ls(16) ? 0.62 : 0.28} />}
       {kapal && <AwanLapis cam={cam.pos} f={f} badai={0} gelap={0.7} radius={1400} />}
       {badai && f < ls(10) && <HujanKamera cam={cam.pos} f={f} n={900} miring={0.6} kotak={30} kuat={0.8} />}
       {antara(f, wf(9, 2) - 7, KELUAR_AWAN + 40) && <AwanBesar at={add(A(f), [0, 48, -14])} r={46} />}
 
       {(hook || tebing) && <Pantai f={f} bayang={bayang} />}
-      {(tebing || hook) && <><Sawah f={f} /><Tebing f={f} buka={smooth((f - PINTU_BUKA) / 50)} tembus={(f - MELUNCUR - 18) / 30} /></>}
-      {hook && <RetroCard p={{ ...ANAK, ...bodyAt(f, { stances: [[0, "tegak"]], fps: FPS, seed: 9, gestures: [[wf(1, 4), "tunjuk", 1]] }), ...faceAt(f, { moods: [[0, "kaget"]], fps: FPS, seed: 8 }), view: "back", headTilt: -6 } as RetroParams} position={ANAK_AT} height={1.12} card={{ ...KARTU, lightSide: -1, contactShadow: true, relief: RELIEF_LUAR }} />}
-      {armada1 && <ArmadaJauh pusat={hook ? [0, 250, -560 + 2.2 * (f - ls(1))] : [0, 250, -700 + 2 * (f - ls(4))]} ukuran={hook ? [1300, 120, 760] : [1600, 160, 1100]} n={288} f={f} arah={[0, 0, 1]} laju={0} />}
+      {tebing && <><Sawah f={f} /><Tebing f={f} buka={smooth((f - PINTU_BUKA) / 50)} tembus={(f - MELUNCUR - 18) / 30} /></>}
+      {hook && <RetroCard p={{ ...ANAK, ...bodyAt(f, { stances: [[0, "tegak"]], fps: FPS, seed: 9, gestures: [[wf(1, 4), "tunjuk", 1]] }), ...faceAt(f, { moods: [[0, "kaget"], [36, "takut"]], fps: FPS, seed: 8 }), view: f < akhir(0) ? "front" : "back", lookY: -0.8, headTilt: f < akhir(0) ? 4 : -6 } as RetroParams} position={ANAK_AT} height={1.12} card={{ ...KARTU, lightSide: -1, contactShadow: true, relief: RELIEF_LUAR }} />}
+      {armada1 && <ArmadaJauh pusat={hook ? [0, 300, -500 + 2.5 * f] : [0, 250, -700 + 2 * (f - ls(4))]} ukuran={hook ? [2600, 380, 2800] : [1600, 160, 1100]} n={hook ? 504 : 288} skala={hook ? 2.2 : 1} warna={hook ? "#1e2234" : undefined} f={f} arah={[0, 0, 1]} laju={0} />}
+      {hook && <>
+        <AwanKartu awan={AWAN_HOOK} terang="#ffb870" gelap="#1c2448" f={f} angin={[0.08, 0, 0.03]} />
+        {Array.from({ length: INDUK_N }, (_, i) => <KapalInduk key={`ki${i}`} position={indukAt(f, i)} f={f} skala={0.24 + i * 0.03} />)}
+        {Array.from({ length: LINTAS_N }, (_, i) => {
+          const ps = pose((t) => lintasAt(t, i), f);
+          if (!near(ps.p, 700)) return null;
+          return <group key={`lj${i}`}><group position={ps.p} quaternion={ps.q}><JetAegis f={f} /></group><Kontrail dari={add(ps.p, [0, 0, -7])} arah={[0, 0, 1]} panjang={140} tebal={0.7} opasitas={0.45} /></group>;
+        })}
+        <Tanjung position={[96, 0, -26]}><Pura position={[0, 22.5, 4]} skala={1.1} rotY={0.4} /><Pohon jenis="kelapa" position={[-12, 22, 8]} f={f} /><Pohon jenis="kelapa" position={[14, 22, -6]} rotY={2} f={f} /></Tanjung>
+        <Gunung at={[-1300, 0, 3600]} r={1200} h={1350} seed={4} />
+        <Gunung at={[-220, 0, 1300]} r={520} h={260} seed={2} />
+        <Gunung at={[420, 0, 1150]} r={460} h={200} seed={7} />
+        <Gunung at={[60, 0, 2100]} r={700} h={480} seed={12} />
+        {Array.from({ length: 30 }, (_, i) => <Pohon key={`hb${i}`} jenis={i % 4 ? "kelapa" : "pisang"} position={[(rnd(i * 3.1) - 0.5) * 260, 0.5, 40 + rnd(i * 7.7) * 220]} rotY={rnd(i) * 6} scale={0.9 + rnd(i + 2) * 0.5} f={f} />)}
+        <mesh position={[0, 0.002, -3]} rotation={[-Math.PI / 2 - 0.008, 0, 0]} receiveShadow><planeGeometry args={[1600, 18]} /><meshStandardMaterial color="#6e5440" roughness={0.5} metalness={0} transparent opacity={0.7} /></mesh>
+        <Gunung at={[1500, 0, 4200]} r={1000} h={900} seed={9} />
+        <OmbakPecah f={f} />
+        {TEPI_PANTAI.map((t, i) => <Pohon key={`tp${i}`} jenis={i === 0 ? "kelapa" : i % 2 ? "pisang" : "kelapa"} position={[t.x, 0.3, t.z]} rotY={t.r} scale={t.s} f={f} />)}
+      </>}
       {jetGaruda}
       {aegis}
       {petir}
@@ -269,15 +300,15 @@ const DuniaLuar: React.FC<{ f: number }> = ({ f }) => {
 
       <CinePost
         look={{
-          exposure: (jkt ? 1.0 : 1.08) + kilat * 0.5,
+          exposure: (hook ? 1.02 : jkt ? 1.0 : 1.08) + kilat * 0.5,
           env: jkt ? 0.25 : 0.5,
           envMap: env,
           ao: hook || tebing ? 1.3 : 0.6,
           aoRadius: hook ? 0.8 : 3,
-          bloom: 0.25 + (jkt ? 0.25 : 0) + menyala * 0.4,
-          dof: { focus: cam.look, range: cam.fov < 36 ? 6 : 80, blur: cam.fov < 36 ? 1.4 : 0.8 },
+          bloom: 0.25 + (hook ? 0.15 : 0) + (jkt ? 0.25 : 0) + menyala * 0.4,
+          dof: { focus: cam.look, range: cam.fov < 36 ? 6 : hook ? 2000 : 80, blur: cam.fov < 36 ? 1.4 : hook ? 0.3 : 0.8 },
           vignette: { offset: 0.3, darkness: 0.42 },
-          grade: jkt ? { shadows: "#10141f", highlights: "#ff9a50", amount: 0.4 }
+          grade: hook ? { shadows: "#121c46", highlights: "#ffc27a", amount: 0.42 } : jkt ? { shadows: "#10141f", highlights: "#ff9a50", amount: 0.4 }
             : badai || kapal ? { shadows: "#141c2c", highlights: "#c8d8ff", amount: 0.38 }
               : titan ? { shadows: "#1a1e28", highlights: "#d0d8e8", amount: 0.36 }
                 : akhirB ? { shadows: menyala > 0.3 ? "#0a2a34" : "#2a2040", highlights: menyala > 0.3 ? "#9ff4ff" : "#ffc070", amount: 0.4 }
