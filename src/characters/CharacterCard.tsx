@@ -64,7 +64,39 @@ export type BeanCardProps = {
   shade?: string;
   lightSide?: number;
   res?: number;
+  /** RELIEF (uji, opsional): peta permukaan otomatis dari gambar tokoh → disinari matahari dunia 3D.
+   *  sun = arah KE matahari (dunia), mis. SUN_DIR; amt 0..1 kekuatan; sunCol/sky = warna sisi terang/bayangan. */
+  relief?: { sun: Vec3; amt?: number; sunCol?: string; sky?: string; rim?: number };
 };
+
+/* ---- RELIEF: tinggi permukaan = kubah dari alfa yang diburamkan (badan bulat) + alur tinta (tiap potongan
+ *      kain/kantong yang bergaris tinta jadi sedikit menonjol). Dihitung di kanvas kecil tiap frame. */
+const NW = 192, NH = 320;
+const reliefMat = (map: THREE.Texture, nmap: THREE.Texture) => new THREE.ShaderMaterial({
+  transparent: true, side: THREE.DoubleSide, toneMapped: false,
+  uniforms: { map: { value: map }, nmap: { value: nmap }, uSun: { value: new THREE.Vector3(0, 1, 1) }, uSunCol: { value: new THREE.Color("#ffe0b0") }, uSky: { value: new THREE.Color("#9aa6d8") }, uAmt: { value: 0.8 }, uTint: { value: new THREE.Color("#ffffff") }, uRim: { value: 0.7 } },
+  vertexShader: `varying vec2 vUv; varying vec3 vT; varying vec3 vB; varying vec3 vN;
+    void main(){ vUv = uv; vT = normalize(mat3(modelMatrix) * vec3(1.0,0.0,0.0)); vB = normalize(mat3(modelMatrix) * vec3(0.0,1.0,0.0)); vN = normalize(mat3(modelMatrix) * vec3(0.0,0.0,1.0));
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+  fragmentShader: /* glsl */ `
+    uniform sampler2D map; uniform sampler2D nmap; uniform vec3 uSun; uniform vec3 uSunCol; uniform vec3 uSky; uniform float uAmt; uniform vec3 uTint; uniform float uRim;
+    varying vec2 vUv; varying vec3 vT; varying vec3 vB; varying vec3 vN;
+    void main(){
+      vec4 c = texture2D(map, vUv);
+      if (c.a < 0.05) discard;
+      vec3 n = texture2D(nmap, vUv).xyz * 2.0 - 1.0;
+      vec3 N = normalize(vT * n.x + vB * n.y + vN * max(n.z, 0.05));
+      vec3 L = normalize(uSun);
+      float lam = dot(N, L);
+      float l = smoothstep(-0.35, 0.65, lam);           // setengah-Lambert bertingkat lembut (toon)
+      vec3 lit = c.rgb * mix(uSky, uSunCol, l);
+      float edge = smoothstep(0.25, 0.9, 1.0 - n.z);      // tepi kubah
+      lit += uSunCol * edge * max(dot(normalize(vec3(N.x, 0.0, N.z)), normalize(vec3(L.x, 0.0, L.z))), 0.0) * uRim * 0.45; // kilau tepi kena matahari
+      vec3 col = mix(c.rgb * uTint, lit, uAmt);
+      gl_FragColor = vec4(col, c.a);
+      #include <colorspace_fragment>
+    }`,
+});
 
 /** Kartu karakter 2D di ruang 3D dengan dukungan bayangan nyata, contact shadow lembut, rim light, & billboard Y dunia anti-gepeng. */
 export const BeanCard: React.FC<BeanCardProps> = ({
@@ -86,6 +118,7 @@ export const BeanCard: React.FC<BeanCardProps> = ({
   shade,
   lightSide = 1,
   res = 1,
+  relief,
 }) => {
   const camera = useThree((s) => s.camera);
   const groupRef = useRef<THREE.Group>(null);
@@ -106,6 +139,19 @@ export const BeanCard: React.FC<BeanCardProps> = ({
     return { ctx, tex, buf };
   }, [res]);
   useEffect(() => () => tex.dispose(), [tex]);
+
+  const hasRelief = Boolean(relief);
+  const rel = useMemo(() => {
+    if (!hasRelief) return null;
+    const mk = () => { const cv = document.createElement("canvas"); cv.width = NW; cv.height = NH; return { cv, x: cv.getContext("2d", { willReadFrequently: true })! }; };
+    const big = mk(), small = mk();
+    const nbuf = new Uint8Array(NW * NH * 4);
+    const ntex = new THREE.DataTexture(nbuf, NW, NH, THREE.RGBAFormat, THREE.UnsignedByteType);
+    ntex.flipY = true; ntex.minFilter = THREE.LinearFilter; ntex.magFilter = THREE.LinearFilter; ntex.generateMipmaps = false;
+    const h = new Float32Array(NW * NH);
+    return { big, small, nbuf, ntex, h, mat: reliefMat(tex, ntex) };
+  }, [hasRelief, tex]);
+  useEffect(() => () => { rel?.ntex.dispose(); rel?.mat.dispose(); }, [rel]);
 
   const depthMat = useMemo(
     () => (realShadow ? new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5 }) : null),
@@ -163,6 +209,32 @@ export const BeanCard: React.FC<BeanCardProps> = ({
   buf.set(ctx.getImageData(0, 0, BW * res, BH * res).data);
   tex.needsUpdate = true;
 
+  if (rel && relief) {
+    const src = ctx.canvas;
+    const { big, small, nbuf, ntex, h } = rel;
+    big.x.clearRect(0, 0, NW, NH); big.x.filter = "blur(16px)"; big.x.drawImage(src, 0, 0, NW, NH); big.x.filter = "none";
+    small.x.clearRect(0, 0, NW, NH); small.x.filter = "blur(1.2px)"; small.x.drawImage(src, 0, 0, NW, NH); small.x.filter = "none";
+    const A = big.x.getImageData(0, 0, NW, NH).data, S = small.x.getImageData(0, 0, NW, NH).data;
+    for (let i = 0, j = 0; i < NW * NH; i++, j += 4) {
+      const a = A[j + 3] / 255, sa = S[j + 3] / 255;
+      const lum = (S[j] + S[j + 1] + S[j + 2]) / 765;
+      h[i] = Math.sqrt(a) * 1.0 + sa * Math.min(1, lum * 2.2) * 0.12; // kubah + tonjolan antar garis tinta
+    }
+    const k = 16;
+    for (let y = 0; y < NH; y++) for (let x = 0; x < NW; x++) {
+      const i = y * NW + x;
+      const hx = h[y * NW + Math.min(NW - 1, x + 1)] - h[y * NW + Math.max(0, x - 1)];
+      const hy = h[Math.min(NH - 1, y + 1) * NW + x] - h[Math.max(0, y - 1) * NW + x];
+      let nx = -hx * k, ny = hy * k; const nz = 1; const L = Math.hypot(nx, ny, nz); nx /= L; ny /= L;
+      const o = i * 4; nbuf[o] = (nx * 0.5 + 0.5) * 255; nbuf[o + 1] = (ny * 0.5 + 0.5) * 255; nbuf[o + 2] = (nz / L * 0.5 + 0.5) * 255; nbuf[o + 3] = 255;
+    }
+    ntex.needsUpdate = true;
+    const u = rel.mat.uniforms;
+    u.uSun.value.set(relief.sun[0], relief.sun[1], relief.sun[2]);
+    u.uAmt.value = relief.amt ?? 0.8; u.uRim.value = relief.rim ?? 0.7;
+    u.uSunCol.value.set(relief.sunCol ?? "#ffe2b4").multiplyScalar(1.18); u.uSky.value.set(relief.sky ?? "#c8c2e0"); u.uTint.value.set(tint);
+  }
+
   // Billboard tegak lurus Y-dunia menghadap posisi kamera aktual (bekerja akurat meski di dalam kereta bergerak/menanjak!)
   const orientToCam = useCallback(() => {
     const g = groupRef.current;
@@ -189,7 +261,7 @@ export const BeanCard: React.FC<BeanCardProps> = ({
       <group rotation={[0, 0, roll]}>
         <mesh position={[0, height / 2 - height * 0.025, 0]} scale={[flip ? -1 : 1, 1, 1]} castShadow={realShadow} customDepthMaterial={depthMat ?? undefined}>
           <planeGeometry args={[w, height]} />
-          {rimMat ? <primitive object={rimMat} attach="material" /> : <meshBasicMaterial map={tex} transparent alphaTest={0.05} toneMapped={false} color={tint} side={THREE.DoubleSide} />}
+          {rel ? <primitive object={rel.mat} attach="material" /> : rimMat ? <primitive object={rimMat} attach="material" /> : <meshBasicMaterial map={tex} transparent alphaTest={0.05} toneMapped={false} color={tint} side={THREE.DoubleSide} />}
         </mesh>
       </group>
       {showContact && (

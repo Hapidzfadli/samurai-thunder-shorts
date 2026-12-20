@@ -47,3 +47,23 @@ export const SheetGayaKacang: React.FC = () => (
     </div>
   </AbsoluteFill>
 );
+
+/** BAJU 3D lapis 1: sebelum (datar) vs sesudah (bayangan jatuh, bevel, AO, tabung, kerutan, kilau langit) — dari dekat. */
+const Dekat: React.FC<{ p: RetroParams; judul: string }> = ({ p, judul }) => (
+  <div style={{ ...cell, width: 420, height: 520, position: "relative", overflow: "hidden", padding: 0 }}>
+    <div style={{ position: "absolute", left: -90, top: -400 }}><Fig w={600} p={p} /></div>
+    <div style={{ position: "absolute", left: 0, right: 0, bottom: 6, fontSize: 24, fontWeight: 900, textShadow: "0 0 6px #fff" }}>{judul}</div>
+  </div>
+);
+export const SheetBaju3d: React.FC = () => (
+  <AbsoluteFill style={{ background: "linear-gradient(#f3d9a8, #e8c890)", fontFamily: "Inter, sans-serif", color: INK, padding: 14 }}>
+    <div style={{ fontSize: 34, fontWeight: 900, marginBottom: 8 }}>BAJU 3D — kiri: datar (sebelum) · kanan: bervolume (sesudah)</div>
+    {[0, 2, 3].map((i) => (
+      <div key={i} style={{ display: "flex", gap: 12, marginBottom: 12 }}>
+        <Dekat p={{ ...K(TOKOH[i][1]), baju3d: false, expr: "datar" }} judul={`${TOKOH[i][0]} · datar`} />
+        <Dekat p={{ ...K(TOKOH[i][1]), baju3d: true, expr: "datar" }} judul={`${TOKOH[i][0]} · 3D`} />
+        <Dekat p={{ ...K(TOKOH[i][1]), baju3d: true, expr: "licik", light: -1, armL: [-30, -40], lentur: 0.5 }} judul="3D · cahaya kiri" />
+      </div>
+    ))}
+  </AbsoluteFill>
+);

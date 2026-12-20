@@ -127,7 +127,7 @@ const penonton = (f: number) => {
   const tf = faceAt(f, { fps: FPS, seed: 12, moods: [[0, "datar"], [STOP + 4, "curiga"], [STOMP + 2, "kaget"], [STOMP + 16, "tertawa"]], hits: [[STOP + 4, "tilt"]] });
   const i = bodyAt(f, { fps: FPS, seed: 21, stances: [[0, "tegak"], [WAVE, "senang"]], gestures: [[WAVE + 2, "wave"], [STOMP + 6, "cheer"]] });
   const ifc = faceAt(f, { fps: FPS, seed: 22, moods: [[0, "nyengir"], [STOP + 2, "kaget"], [WAVE, "senang"], [STOMP + 4, "tertawa"]] });
-  return { tentara: { ...TENTARA, ...t, ...tf, lentur: 0.7, light: 1 } as RetroParams, ibu: { ...IBU, ...i, ...ifc, lentur: 0.7, light: 1 } as RetroParams };
+  return { tentara: { ...TENTARA, ...t, ...tf, lentur: 0.7, light: -1 } as RetroParams, ibu: { ...IBU, ...i, ...ifc, lentur: 0.7, light: -1 } as RetroParams };
 };
 
 const Adegan: React.FC<{ f: number; kacang?: boolean }> = ({ f, kacang }) => {
@@ -135,7 +135,9 @@ const Adegan: React.FC<{ f: number; kacang?: boolean }> = ({ f, kacang }) => {
   const sky = useMemo(() => skyMat(4.0), []);
   const cam = camAt(f);
   const { x, p: p0 } = heroAt(f);
-  const p = kacang ? { ...kc(p0), rambutDetail: false } : p0;
+  const p = kacang ? { ...kc(p0), rambutDetail: false, light: -1 as const } : p0;
+  // lapis 2 (relief): tokoh gaya kacang disinari matahari dunia yang sama
+  const rl = kacang ? { relief: { sun: SUN_DIR, amt: 0.75 } } : {};
   const pn = kacang ? penonton(f) : null;
   const W = (i: number) => (kacang ? kc(WARGA[i]) : WARGA[i]);
   const steps = [6, 14, 22, 30];
@@ -163,9 +165,9 @@ const Adegan: React.FC<{ f: number; kacang?: boolean }> = ({ f, kacang }) => {
         <circleGeometry args={[0.62, 40]} />
         <meshStandardMaterial color="#5d4a3a" roughness={0.05} metalness={0.2} transparent opacity={0.85} />
       </mesh>
-      <RetroCard p={p} position={[x, 0, Z]} height={1.72} card={{ contactShadow: true, lightSide: 1 }} />
-      {pn ? <RetroCard p={pn.tentara} position={[1.2, 0, Z - 2.6]} height={1.74} card={{ contactShadow: true, lightSide: 1 }} /> : null}
-      {pn ? <RetroCard p={pn.ibu} position={[-0.75, 0, Z - 2.2]} height={1.6} card={{ contactShadow: true, lightSide: 1 }} /> : null}
+      <RetroCard p={p} position={[x, 0, Z]} height={1.72} card={{ contactShadow: true, lightSide: 1, ...rl }} />
+      {pn ? <RetroCard p={pn.tentara} position={[1.2, 0, Z - 2.6]} height={1.74} card={{ contactShadow: true, lightSide: 1, ...rl }} /> : null}
+      {pn ? <RetroCard p={pn.ibu} position={[-0.75, 0, Z - 2.2]} height={1.6} card={{ contactShadow: true, lightSide: 1, ...rl }} /> : null}
       {/* debu tiap langkah lari + rem mendadak */}
       {steps.map((s) => f >= s && f < s + 24 ? <DustBurst key={s} origin={[-6 + 6.3 * sm(s / STOP) ** 0.85 - 0.1, 0.05, Z]} progress={(f - s) / 24} count={6} radius={0.35} rise={0.25} size={0.18} color="#d8c09a" opacity={0.6} seed={s} /> : null)}
       {f >= STOP - 2 && f < STOP + 40 ? <DustBurst origin={[0.35, 0.05, Z]} progress={(f - STOP + 2) / 40} count={18} radius={1.1} rise={0.6} size={0.32} color="#dcc49c" opacity={0.75} seed={7} /> : null}

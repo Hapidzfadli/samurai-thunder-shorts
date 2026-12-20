@@ -78,6 +78,9 @@ export type RetroParams = {
   gaya?: "kacang";
   /** bintik pipi (freckles) — dipakai gaya kacang */
   bintik?: boolean;
+  /** BAJU 3D: detail baju bervolume (bayangan jatuh, bevel, AO, bentuk tabung, kerutan, kilau pinggir langit).
+   *  Bawaan: aktif untuk gaya "kacang". */
+  baju3d?: boolean;
   armL?: [number, number]; // [bahu, siku] derajat; 0 = menggantung, + = ke kanan kanvas
   armR?: [number, number];
   legL?: [number, number];
@@ -404,6 +407,39 @@ const drawArm = (c: CanvasRenderingContext2D, p: RetroParams, r: Rig, side: "L" 
   c.restore();
 };
 
+/** BAJU 3D: badan seperti tabung (tepi menggelap, motif ikut "membungkus"), AO ketiak & pinggang,
+ *  kerutan kain (garis lipat gelap + sorot terang berpasangan), kilau pinggir biru langit di sisi bayangan. */
+const badanVolume = (c: CanvasRenderingContext2D, p: RetroParams, r: Rig, pyPants: number) => {
+  const { s, cx, bodyTop, hipY } = r;
+  const light = p.light ?? 1, back = isBackView(p);
+  const xL = cx - s.bw / 2, xR = cx + s.bw / 2;
+  // tabung: gelap di kedua tepi, sedikit terang di sisi cahaya
+  const g = c.createLinearGradient(xL, 0, xR, 0);
+  const lit = light > 0;
+  g.addColorStop(0, `rgba(28,16,48,${lit ? 0.55 : 0.26})`); g.addColorStop(0.18, `rgba(28,16,48,${lit ? 0.2 : 0.06})`);
+  g.addColorStop(0.5, "rgba(0,0,0,0)"); g.addColorStop(lit ? 0.7 : 0.3, "rgba(255,236,200,0.16)");
+  g.addColorStop(0.86, `rgba(28,16,48,${lit ? 0.06 : 0.2})`); g.addColorStop(1, `rgba(28,16,48,${lit ? 0.26 : 0.55})`);
+  c.fillStyle = g; c.fillRect(xL - 20, bodyTop - 30, s.bw + 40, s.bh + 70);
+  // AO: di bawah kerah/leher, ketiak, dan lipatan di atas sabuk
+  const ao = (x: number, y: number, rx: number, ry: number, a: number) => { const q = c.createRadialGradient(x, y, 0, x, y, Math.max(rx, ry)); q.addColorStop(0, `rgba(28,14,40,${a})`); q.addColorStop(1, "rgba(28,14,40,0)"); c.save(); c.translate(x, y); c.scale(rx / Math.max(rx, ry), ry / Math.max(rx, ry)); c.translate(-x, -y); c.fillStyle = q; c.beginPath(); c.arc(x, y, Math.max(rx, ry), 0, 7); c.fill(); c.restore(); };
+  ao(r.shL[0] + 6, r.shL[1] + 26, 34, 60, 0.32); ao(r.shR[0] - 6, r.shR[1] + 26, 34, 60, 0.32);
+  if (p.pants) { const q = c.createLinearGradient(0, pyPants - 26, 0, pyPants); q.addColorStop(0, "rgba(28,14,40,0)"); q.addColorStop(1, "rgba(28,14,40,0.3)"); c.fillStyle = q; c.fillRect(xL, pyPants - 26, s.bw, 26); }
+  // kerutan: pasangan garis lipat gelap + sorot terang (ketiak ke dada, perut di atas sabuk)
+  const lipat = (pts: [number, number][], w = 4.5) => {
+    c.lineCap = "round";
+    c.strokeStyle = "rgba(30,14,40,0.5)"; c.lineWidth = w; c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); c.quadraticCurveTo(pts[1][0], pts[1][1], pts[2][0], pts[2][1]); c.stroke();
+    c.strokeStyle = "rgba(255,248,230,0.42)"; c.lineWidth = w * 0.8; c.beginPath(); c.moveTo(pts[0][0] - light * 2, pts[0][1] - 5); c.quadraticCurveTo(pts[1][0] - light * 2, pts[1][1] - 5, pts[2][0] - light * 2, pts[2][1] - 5); c.stroke();
+  };
+  const yA = bodyTop + s.bh * 0.3;
+  [-1, 1].forEach((d) => {
+    const x0 = cx + d * s.bw * 0.44;
+    lipat([[x0, yA], [x0 - d * 22, yA + 6], [x0 - d * 40, yA + 24]]);
+    lipat([[x0, yA + 30], [x0 - d * 18, yA + 34], [x0 - d * 30, yA + 50]], 3.5);
+  });
+  if (!back) { const yb = (p.pants ? pyPants : hipY) - 30; lipat([[cx - s.bw * 0.22, yb], [cx - s.bw * 0.08, yb + 8], [cx + s.bw * 0.02, yb - 2]], 3.5); lipat([[cx + s.bw * 0.08, yb + 6], [cx + s.bw * 0.2, yb + 12], [cx + s.bw * 0.3, yb + 2]], 3.5); }
+  // kilau pinggir langit (biru dingin) di sisi bayangan
+  c.save(); c.translate(light * 8, -2); c.strokeStyle = "rgba(150,190,255,0.5)"; c.lineWidth = 9; c.stroke(bodyPath(r)); c.restore();
+};
 const drawBody = (c: CanvasRenderingContext2D, p: RetroParams, r: Rig) => {
   const light = p.light ?? 1;
   const back = isBackView(p);
@@ -423,7 +459,9 @@ const drawBody = (c: CanvasRenderingContext2D, p: RetroParams, r: Rig) => {
     c.save(); c.clip(pp); paint(c, path, pantsCol, box, light, { cel: 0.32, rim: false }); c.restore();
     c.strokeStyle = INK; c.lineWidth = 7; c.beginPath(); c.moveTo(cx - s.bw, pyPants); c.quadraticCurveTo(cx, pyPants + (back ? 4 : 10), cx + s.bw, pyPants); c.stroke();
     if (p.belt) {
+      if (p.baju3d ?? p.gaya === "kacang") { c.fillStyle = "rgba(34,18,40,0.3)"; c.fillRect(cx - s.bw, pyPants + 12, s.bw * 2, 8); }
       c.fillStyle = p.belt; c.fillRect(cx - s.bw, pyPants - 2, s.bw * 2, 16);
+      if (p.baju3d ?? p.gaya === "kacang") { c.fillStyle = "rgba(255,245,225,0.22)"; c.fillRect(cx - s.bw, pyPants - 1, s.bw * 2, 4); }
       if (!back) {
         c.fillStyle = "#d8b050"; c.fillRect(cx - 14, pyPants - 2, 28, 16);
         c.strokeStyle = INK; c.lineWidth = 4; c.strokeRect(cx - 14, pyPants - 2, 28, 16);
@@ -477,6 +515,7 @@ const drawBody = (c: CanvasRenderingContext2D, p: RetroParams, r: Rig) => {
     // kancing
     if (p.buttons) {
       const bx = cx + (p.tie ? 34 : 0);
+      if (p.baju3d ?? p.gaya === "kacang") for (let i = 0; i < 3; i++) { c.fillStyle = "rgba(34,18,40,0.3)"; c.beginPath(); c.arc(bx - light * 3, bodyTop + s.bh * (0.38 + i * 0.16) + 4, 7, 0, 7); c.fill(); }
       for (let i = 0; i < 3; i++) { c.fillStyle = lite(p.shirt, 0.5); c.beginPath(); c.arc(bx, bodyTop + s.bh * (0.38 + i * 0.16), 6.5, 0, 7); c.fill(); c.strokeStyle = INK; c.lineWidth = 3; c.stroke(); }
     }
     // saku dada + pena
@@ -520,10 +559,13 @@ const drawBody = (c: CanvasRenderingContext2D, p: RetroParams, r: Rig) => {
     }
   }
   teksKaos(c, p, geo);
+  if (p.baju3d ?? p.gaya === "kacang") badanVolume(c, p, r, pyPants);
+  else {
   // lipatan kain: lengkung putih tipis (seperti sorotan kain di referensi)
   c.strokeStyle = "rgba(255,255,255,0.55)"; c.lineWidth = 5; c.lineCap = "round";
   const fy = bodyTop + s.bh * 0.5;
   [[-0.26, 0], [-0.22, 0.1], [0.24, 0.05]].forEach(([dx, dy], i) => { const x = cx + dx * s.bw, y = fy + dy * s.bh; c.beginPath(); c.moveTo(x - 14, y); c.quadraticCurveTo(x, y + 9 + i * 2, x + 16, y - 2); c.stroke(); });
+  }
   kondisiKain(c, p, geo);
   c.restore();
   ink(c, path);
@@ -1124,6 +1166,16 @@ const drawHat = (
     c.strokeStyle = dark(col2, 0.35); c.lineWidth = 4.5; c.lineCap = "round";
     [-1, 1].forEach((d) => { c.beginPath(); c.moveTo(cx + d * R * 0.95, jy(0.95)); c.quadraticCurveTo(cx + d * R * 0.7, jy(1.35), cx + d * R * 0.35, jy(1.7)); c.stroke(); });
     c.beginPath(); c.moveTo(cx - R * 0.6, cy - R * 0.98); c.quadraticCurveTo(cx, cy - R * 0.84, cx + R * 0.6, cy - R * 0.98); c.stroke();
+    if (p.baju3d ?? p.gaya === "kacang") {
+      // kain hijab bervolume: tepi menggelap (membungkus), AO di sekeliling wajah, sorot di sisi cahaya, kilau langit
+      const g = c.createLinearGradient(ox - R * 1.4, 0, ox + R * 1.4, 0), lit = light > 0;
+      g.addColorStop(0, `rgba(24,14,44,${lit ? 0.5 : 0.22})`); g.addColorStop(0.22, "rgba(24,14,44,0.05)"); g.addColorStop(0.5, "rgba(0,0,0,0)");
+      g.addColorStop(lit ? 0.74 : 0.26, "rgba(255,240,210,0.16)"); g.addColorStop(1, `rgba(24,14,44,${lit ? 0.22 : 0.5})`);
+      c.fillStyle = g; c.fillRect(ox - R * 1.6, cy - R * 1.3, R * 3.2, R * 3.3);
+      if (mode !== "back") { c.save(); c.strokeStyle = "rgba(24,14,44,0.32)"; c.lineWidth = 22; c.stroke(hole); c.restore(); }
+      [-1, 1].forEach((d) => { c.strokeStyle = "rgba(255,244,225,0.35)"; c.lineWidth = 3.5; c.beginPath(); c.moveTo(cx + d * R * 0.95 - light * 3, jy(0.95) - 5); c.quadraticCurveTo(cx + d * R * 0.7 - light * 3, jy(1.35) - 5, cx + d * R * 0.35 - light * 3, jy(1.7) - 5); c.stroke(); });
+      c.save(); c.translate(light * 9, -2); c.strokeStyle = "rgba(150,190,255,0.5)"; c.lineWidth = 10; c.stroke(outer); c.restore();
+    }
     c.restore();
     ink(c, outer, 12);
     c.restore();
@@ -1297,6 +1349,13 @@ const drawRetroFront = (c: CanvasRenderingContext2D, p: RetroParams) => {
     drawTongkat(c, tip(el[0], el[1], L, a[0] + a[1]), typeof p.tongkat === "string" ? p.tongkat : "#8a5a32", -1);
   }
   aksDepanBadan(c, p, geo);
+  if ((p.baju3d ?? p.gaya === "kacang") && !isBackView(p)) {
+    // bayangan lengan jatuh ke badan (lengan sedikit di depan badan)
+    c.save(); c.clip(bodyPath(r)); c.translate(-light * 9, 12);
+    c.strokeStyle = "rgba(34,18,40,0.3)"; c.lineWidth = LIMB + 8; c.lineCap = "round";
+    ([0, 1] as const).forEach((i) => { const a = geo.bahu[i], b = geo.siku[i], d = geo.tangan[i]; c.beginPath(); c.moveTo(a[0], a[1]); c.quadraticCurveTo(b[0], b[1], d[0], d[1]); c.stroke(); c.fillStyle = "rgba(34,18,40,0.3)"; c.beginPath(); c.arc(d[0], d[1], 18, 0, 7); c.fill(); });
+    c.restore();
+  }
   drawArm(c, p, r, "L");
   drawArm(c, p, r, "R");
   aksLengan(c, p, geo);

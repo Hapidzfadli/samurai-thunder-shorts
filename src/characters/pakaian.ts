@@ -90,20 +90,43 @@ export type GeoBadan = {
 export type GeoKaki = { mode: "front" | "back" | "side"; lutut: [Pt, Pt]; kaki: [Pt, Pt] };
 
 /* ------------------------------------------------------------------ bantu */
+/** BAJU 3D (opsional, gaya kacang): bayangan jatuh di bawah tiap detail + tepi bevel terang/gelap.
+ *  Diaktifkan per tokoh oleh setBaju3d() di awal aksDepanBadan/aksLengan. */
+const B3: { on: boolean; klip: Path2D | null; light: number } = { on: false, klip: null, light: 1 };
+export const setBaju3d = (p: RetroParams, klip: Path2D | null, light: number) => { B3.on = p.baju3d ?? p.gaya === "kacang"; B3.klip = klip; B3.light = light; };
+const BAYANG = "rgba(34,18,40,0.38)";
+const bayangJatuh = (c: CanvasRenderingContext2D, path: Path2D) => {
+  if (!B3.on) return;
+  c.save(); if (B3.klip) c.clip(B3.klip);
+  c.translate(-B3.light * 5, 7); c.fillStyle = BAYANG; c.fill(path);
+  c.translate(B3.light * 2, -3); c.fillStyle = "rgba(34,18,40,0.14)"; c.fill(path);
+  c.restore();
+};
+const bevel = (c: CanvasRenderingContext2D, path: Path2D) => {
+  if (!B3.on) return;
+  c.save(); c.clip(path); c.lineJoin = "round";
+  c.save(); c.translate(-B3.light * 4, 4); c.strokeStyle = "rgba(255,250,235,0.42)"; c.lineWidth = 7; c.stroke(path); c.restore();
+  c.save(); c.translate(B3.light * 4, -5); c.strokeStyle = "rgba(30,15,40,0.32)"; c.lineWidth = 9; c.stroke(path); c.restore();
+  c.restore();
+};
 const isi = (c: CanvasRenderingContext2D, path: Path2D, col: string, box: [number, number, number, number], light: number) => {
   const [x0, y0, x1, y1] = box;
+  bayangJatuh(c, path);
   c.save(); c.clip(path);
   const g = c.createLinearGradient(light > 0 ? x1 : x0, y0, light > 0 ? x0 : x1, y1);
   g.addColorStop(0, lite(col, 0.2)); g.addColorStop(0.5, col); g.addColorStop(1, dark(col, 0.32));
   c.fillStyle = g; c.fillRect(x0 - 60, y0 - 60, x1 - x0 + 120, y1 - y0 + 120);
   c.restore();
+  bevel(c, path);
 };
 const tinta = (c: CanvasRenderingContext2D, path: Path2D, w = 6) => { c.save(); c.strokeStyle = INK; c.lineWidth = w; c.lineJoin = "round"; c.lineCap = "round"; c.stroke(path); c.restore(); };
 const tali = (c: CanvasRenderingContext2D, pts: Pt[], col: string, w: number, curve = true) => {
   c.save(); c.lineCap = "round"; c.lineJoin = "round";
   const jalur = () => { c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); if (curve && pts.length === 3) c.quadraticCurveTo(pts[1][0], pts[1][1], pts[2][0], pts[2][1]); else pts.slice(1).forEach((q) => c.lineTo(q[0], q[1])); };
+  if (B3.on) { c.save(); if (B3.klip) c.clip(B3.klip); c.translate(-B3.light * 5, 7); jalur(); c.strokeStyle = BAYANG; c.lineWidth = w + 8; c.stroke(); c.restore(); }
   jalur(); c.strokeStyle = INK; c.lineWidth = w + 7; c.stroke();
   jalur(); c.strokeStyle = col; c.lineWidth = w; c.stroke();
+  if (B3.on) { c.save(); c.translate(-B3.light * 2, -2); jalur(); c.strokeStyle = "rgba(255,250,235,0.35)"; c.lineWidth = Math.max(2, w * 0.3); c.stroke(); c.restore(); }
   c.restore();
 };
 const kotakBulat = (x: number, y: number, w: number, h: number, r: number) => { const q = new Path2D(); q.roundRect(x, y, w, h, r); return q; };
@@ -123,6 +146,7 @@ const kotakKotak = (c: CanvasRenderingContext2D, box: [number, number, number, n
 /* ------------------------------------------------------------------ MOTIF */
 /** Motif kain baju (dipanggil di dalam klip badan, sebelum celana). */
 export const kainMotif = (c: CanvasRenderingContext2D, p: RetroParams, g: GeoBadan) => {
+  B3.on = false;
   const m = p.motif ?? "polos";
   if (m === "polos") return;
   const [x0, , x1] = kotakTepi(g);
@@ -203,6 +227,7 @@ export const teksKaos = (c: CanvasRenderingContext2D, p: RetroParams, g: GeoBada
 /* ------------------------------------------------------------------ KONDISI */
 /** Kondisi kain (dipanggil di dalam klip badan, paling akhir). */
 export const kondisiKain = (c: CanvasRenderingContext2D, p: RetroParams, g: GeoBadan) => {
+  B3.on = false;
   const k = p.kondisi; if (!k) return;
   const [x0, y0, x1, y1] = kotakTepi(g), W = x1 - x0, H = y1 - y0, s = g.seed * 3.7;
   c.save();
@@ -272,6 +297,7 @@ export const tetesAir = (c: CanvasRenderingContext2D, p: RetroParams, g: GeoBada
 /* ------------------------------------------------------------------ PUNGGUNG (di belakang badan) */
 /** Tas punggung/kotak ojol: tampak depan & samping digambar SEBELUM badan (mengintip di sisi). */
 export const aksBelakangBadan = (c: CanvasRenderingContext2D, p: RetroParams, g: GeoBadan) => {
+  setBaju3d(p, g.path, g.light);
   if (g.mode === "back") return;
   const A = daftarAks(p);
   const ransel = A.get("ransel"), kotak = A.get("kotakOjol");
@@ -299,6 +325,7 @@ const logoOjol = (c: CanvasRenderingContext2D, x: number, y: number, r: number) 
 /* ------------------------------------------------------------------ BADAN, LEHER, PINGGANG, TALI */
 /** Digambar SETELAH badan, sebelum lengan. */
 export const aksDepanBadan = (c: CanvasRenderingContext2D, p: RetroParams, g: GeoBadan) => {
+  setBaju3d(p, g.path, g.light);
   const A = daftarAks(p);
   if (!A.size) return;
   const box = kotakTepi(g), { cx, mode } = g, side = mode === "side", back = mode === "back";
@@ -536,6 +563,7 @@ export const aksDepanBadan = (c: CanvasRenderingContext2D, p: RetroParams, g: Ge
 /* ------------------------------------------------------------------ LENGAN BAJU & TANGAN */
 /** Setelah lengan digambar: lengan jaket/jas, jam tangan, gelang. `hanya` = indeks lengan yang digambar. */
 export const aksLengan = (c: CanvasRenderingContext2D, p: RetroParams, g: GeoBadan, hanya: (0 | 1)[] = [0, 1]) => {
+  setBaju3d(p, null, g.light);
   const A = daftarAks(p);
   if (!A.size) return;
   const lengan = LENGAN.find((j) => A.has(j));
@@ -574,6 +602,7 @@ export const aksLengan = (c: CanvasRenderingContext2D, p: RetroParams, g: GeoBad
 
 /* ------------------------------------------------------------------ KAKI */
 export const aksKaki = (c: CanvasRenderingContext2D, p: RetroParams, k: GeoKaki) => {
+  setBaju3d(p, null, 1);
   const A = daftarAks(p);
   const sandal = A.get("sandal"), bot = A.get("sepatuBot"), sek = A.has("sepatuSekolah");
   if (!sandal && !bot && !sek) return;
@@ -604,6 +633,7 @@ export const aksKaki = (c: CanvasRenderingContext2D, p: RetroParams, k: GeoKaki)
 
 /* ------------------------------------------------------------------ KEPALA */
 export const aksKepala = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, cy: number, R: number, mode: "front" | "back" | "side", light: number) => {
+  setBaju3d(p, null, light);
   const A = daftarAks(p);
   const hp = A.get("helmProyek"), hm = A.get("helmMotor");
   if (hp) {
@@ -648,6 +678,7 @@ export const aksKepala = (c: CanvasRenderingContext2D, p: RetroParams, cx: numbe
 
 /* ------------------------------------------------------------------ WAJAH */
 export const aksWajah = (c: CanvasRenderingContext2D, p: RetroParams, cx: number, cy: number, R: number, mode: "front" | "side") => {
+  setBaju3d(p, null, 1);
   const A = daftarAks(p);
   const turn = mode === "front" ? p.turn ?? 0 : 0;
   const fx = cx + turn * R * 0.3, ey = cy + R * 0.02, sep = R * 0.33 * (1 - Math.abs(turn) * 0.15);
