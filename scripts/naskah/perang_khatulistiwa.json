@@ -1,0 +1,39 @@
+[
+ {"scene": "s01_hook", "lines": [
+  ["tegas", "Tahun 2047.", {"tag": "serious", "ucap": "Tahun dua ribu empat puluh tujuh."}],
+  ["tegang", "Ketika dunia kehabisan energi, langit Indonesia tiba-tiba dipenuhi armada terbesar yang pernah melintasi khatulistiwa.", {"tag": "dramatic"}]
+ ]},
+ {"scene": "s02_ultimatum", "lines": [
+  ["tegas", "Amerika memberikan ultimatum: serahkan Arunika dari dasar Laut Banda, atau seluruh jalur laut akan ditutup.", {"tag": "serious"}],
+  ["tegas", "Indonesia menolak.", {"tag": "confident"}]
+ ]},
+ {"scene": "s03_garuda", "lines": [
+  ["tegang", "Saat ratusan pesawat mendekat, gunung-gunung di Nusantara terbuka.", {"tag": "dramatic"}],
+  ["radio", "Seluruh Garuda, terbang!", {"tag": "shouts"}],
+  ["tegas", "Dari dalamnya, skuadron Garuda-X melesat menembus awan.", {"tag": "excited", "ucap": "Dari dalamnya, skuadron Garuda eks melesat menembus awan."}]
+ ]},
+ {"scene": "s04_duel", "lines": [
+  ["tegang", "Di tengah badai, langit berubah menjadi lautan api.", {"tag": "excited"}],
+  ["tegang", "Petir menyambar, drone berjatuhan, dan Kapten Arga dikejar enam pesawat sekaligus.", {"tag": "-"}],
+  ["radio", "Bukan mengejar. Mereka ikut denganku.", {"tag": "confident"}]
+ ]},
+ {"scene": "s05_tigafront", "lines": [
+  ["tegang", "Di bawahnya, kapal perang bertempur di antara ombak.", {"tag": "serious"}],
+  ["tegang", "Jakarta padam.", {"tag": "-"}],
+  ["tegang", "Pasukan bertahan di balik hujan dan gedung-gedung yang terbakar.", {"tag": "-"}]
+ ]},
+ {"scene": "s06_titan", "lines": [
+  ["serius", "Lalu Aegis Titan muncul, pesawat komando sebesar kota kecil.", {"tag": "ominous", "ucap": "Lalu Ijis Titan muncul, pesawat komando sebesar kota kecil."}],
+  ["serius", "Pertahanan Indonesia runtuh satu demi satu.", {"tag": "-"}],
+  ["radio", "Arga, kembali!", {"tag": "shouts"}],
+  ["serius", "Arga diperintahkan mundur.", {"tag": "serious"}]
+ ]},
+ {"scene": "s07_rumah", "lines": [
+  ["tegas", "Namun ia menjawab, di belakang kita bukan hanya ibu kota. Di belakang kita ada... rumah.", {"tag": "determined"}]
+ ]},
+ {"scene": "s08_arunika", "lines": [
+  ["misteri", "Sebelum serangan terakhir dimulai... Laut Banda menyala.", {"tag": "mysterious"}],
+  ["misteri", "Semua mesin mati. Seluruh pesawat jatuh dari langit.", {"tag": "-"}],
+  ["misteri", "Dan sesuatu di bawah Nusantara... membuka mata.", {"tag": "ominous"}]
+ ]}
+]

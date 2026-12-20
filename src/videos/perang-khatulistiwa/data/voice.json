@@ -1,0 +1,1813 @@
+{
+ "fps": 30,
+ "totalFrames": 2349,
+ "scenes": [
+  {
+   "scene": "s01_hook",
+   "from": 0,
+   "to": 286,
+   "lines": [
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Tahun 2047.",
+     "wordsSec": [
+      [
+       "Tahun",
+       0.0,
+       0.42
+      ],
+      [
+       "2047.",
+       0.42,
+       1.52
+      ]
+     ],
+     "from": 0,
+     "to": 45,
+     "words": [
+      {
+       "w": "Tahun",
+       "from": 0,
+       "to": 13
+      },
+      {
+       "w": "2047.",
+       "from": 13,
+       "to": 45
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Ketika dunia kehabisan energi, langit Indonesia tiba-tiba dipenuhi armada terbesar yang pernah melintasi khatulistiwa.",
+     "wordsSec": [
+      [
+       "Ketika",
+       0.0,
+       0.42
+      ],
+      [
+       "dunia",
+       0.42,
+       0.82
+      ],
+      [
+       "kehabisan",
+       0.82,
+       1.24
+      ],
+      [
+       "energi,",
+       1.24,
+       1.82
+      ],
+      [
+       "langit",
+       2.32,
+       2.62
+      ],
+      [
+       "Indonesia",
+       2.62,
+       3.1
+      ],
+      [
+       "tiba",
+       3.1,
+       3.64
+      ],
+      [
+       "-tiba",
+       3.64,
+       3.9
+      ],
+      [
+       "dipenuhi",
+       3.9,
+       4.34
+      ],
+      [
+       "armada",
+       4.34,
+       4.74
+      ],
+      [
+       "terbesar",
+       4.74,
+       5.36
+      ],
+      [
+       "yang",
+       5.36,
+       5.54
+      ],
+      [
+       "pernah",
+       5.54,
+       6.02
+      ],
+      [
+       "melintasi",
+       6.02,
+       6.5
+      ],
+      [
+       "katulistiwa.",
+       6.5,
+       7.26
+      ]
+     ],
+     "from": 65,
+     "to": 286,
+     "words": [
+      {
+       "w": "Ketika",
+       "from": 65,
+       "to": 78
+      },
+      {
+       "w": "dunia",
+       "from": 78,
+       "to": 90
+      },
+      {
+       "w": "kehabisan",
+       "from": 90,
+       "to": 103
+      },
+      {
+       "w": "energi,",
+       "from": 103,
+       "to": 120
+      },
+      {
+       "w": "langit",
+       "from": 135,
+       "to": 144
+      },
+      {
+       "w": "Indonesia",
+       "from": 144,
+       "to": 158
+      },
+      {
+       "w": "tiba-tiba",
+       "from": 158,
+       "to": 182
+      },
+      {
+       "w": "dipenuhi",
+       "from": 182,
+       "to": 196
+      },
+      {
+       "w": "armada",
+       "from": 196,
+       "to": 208
+      },
+      {
+       "w": "terbesar",
+       "from": 208,
+       "to": 226
+      },
+      {
+       "w": "yang",
+       "from": 226,
+       "to": 232
+      },
+      {
+       "w": "pernah",
+       "from": 232,
+       "to": 246
+      },
+      {
+       "w": "melintasi",
+       "from": 246,
+       "to": 260
+      },
+      {
+       "w": "khatulistiwa.",
+       "from": 260,
+       "to": 286
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s02_ultimatum",
+   "from": 298,
+   "to": 555,
+   "lines": [
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Amerika memberikan ultimatum: serahkan Arunika dari dasar Laut Banda, atau seluruh jalur laut akan ditutup.",
+     "wordsSec": [
+      [
+       "Amerika",
+       0.0,
+       0.46
+      ],
+      [
+       "memberikan",
+       0.46,
+       0.98
+      ],
+      [
+       "ultimatum.",
+       0.98,
+       1.66
+      ],
+      [
+       "Serahkan",
+       2.14,
+       2.58
+      ],
+      [
+       "arunika",
+       2.58,
+       3.06
+      ],
+      [
+       "dari",
+       3.06,
+       3.3
+      ],
+      [
+       "dasar",
+       3.3,
+       3.68
+      ],
+      [
+       "laut",
+       3.68,
+       3.86
+      ],
+      [
+       "bandar,",
+       3.86,
+       4.42
+      ],
+      [
+       "atau",
+       4.54,
+       4.82
+      ],
+      [
+       "seluruh",
+       4.82,
+       5.42
+      ],
+      [
+       "jalur",
+       5.42,
+       5.7
+      ],
+      [
+       "laut",
+       5.7,
+       5.94
+      ],
+      [
+       "akan",
+       5.94,
+       6.36
+      ],
+      [
+       "ditutup.",
+       6.36,
+       6.88
+      ]
+     ],
+     "from": 298,
+     "to": 505,
+     "words": [
+      {
+       "w": "Amerika",
+       "from": 298,
+       "to": 312
+      },
+      {
+       "w": "memberikan",
+       "from": 312,
+       "to": 328
+      },
+      {
+       "w": "ultimatum:",
+       "from": 328,
+       "to": 348
+      },
+      {
+       "w": "serahkan",
+       "from": 362,
+       "to": 376
+      },
+      {
+       "w": "Arunika",
+       "from": 376,
+       "to": 390
+      },
+      {
+       "w": "dari",
+       "from": 390,
+       "to": 397
+      },
+      {
+       "w": "dasar",
+       "from": 397,
+       "to": 409
+      },
+      {
+       "w": "Laut",
+       "from": 409,
+       "to": 414
+      },
+      {
+       "w": "Banda,",
+       "from": 414,
+       "to": 428
+      },
+      {
+       "w": "atau",
+       "from": 434,
+       "to": 443
+      },
+      {
+       "w": "seluruh",
+       "from": 443,
+       "to": 461
+      },
+      {
+       "w": "jalur",
+       "from": 461,
+       "to": 469
+      },
+      {
+       "w": "laut",
+       "from": 469,
+       "to": 476
+      },
+      {
+       "w": "akan",
+       "from": 476,
+       "to": 489
+      },
+      {
+       "w": "ditutup.",
+       "from": 489,
+       "to": 505
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Indonesia menolak.",
+     "wordsSec": [
+      [
+       "Indonesia",
+       0.0,
+       0.48
+      ],
+      [
+       "menolak.",
+       0.48,
+       1.3
+      ]
+     ],
+     "from": 516,
+     "to": 555,
+     "words": [
+      {
+       "w": "Indonesia",
+       "from": 516,
+       "to": 530
+      },
+      {
+       "w": "menolak.",
+       "from": 530,
+       "to": 555
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s03_garuda",
+   "from": 569,
+   "to": 853,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Saat ratusan pesawat mendekat, gunung-gunung di Nusantara terbuka.",
+     "wordsSec": [
+      [
+       "Saat",
+       0.0,
+       0.28
+      ],
+      [
+       "ratusan",
+       0.28,
+       0.62
+      ],
+      [
+       "pesawat",
+       0.62,
+       0.96
+      ],
+      [
+       "mendekat,",
+       0.96,
+       1.46
+      ],
+      [
+       "gunung",
+       1.86,
+       2.14
+      ],
+      [
+       "-gunung",
+       2.14,
+       2.4
+      ],
+      [
+       "dinusantara",
+       2.4,
+       3.06
+      ],
+      [
+       "terbuka.",
+       3.06,
+       3.68
+      ]
+     ],
+     "from": 569,
+     "to": 680,
+     "words": [
+      {
+       "w": "Saat",
+       "from": 569,
+       "to": 578
+      },
+      {
+       "w": "ratusan",
+       "from": 578,
+       "to": 588
+      },
+      {
+       "w": "pesawat",
+       "from": 588,
+       "to": 598
+      },
+      {
+       "w": "mendekat,",
+       "from": 598,
+       "to": 613
+      },
+      {
+       "w": "gunung-gunung",
+       "from": 625,
+       "to": 641
+      },
+      {
+       "w": "di",
+       "from": 641,
+       "to": 654
+      },
+      {
+       "w": "Nusantara",
+       "from": 654,
+       "to": 667
+      },
+      {
+       "w": "terbuka.",
+       "from": 661,
+       "to": 680
+      }
+     ]
+    },
+    {
+     "style": "radio",
+     "voice": "elevenlabs",
+     "text": "Seluruh Garuda, terbang!",
+     "wordsSec": [
+      [
+       "Seluruh",
+       0.0,
+       0.44
+      ],
+      [
+       "Garuda",
+       0.44,
+       0.74
+      ],
+      [
+       "terbang!",
+       0.74,
+       1.5
+      ]
+     ],
+     "from": 692,
+     "to": 737,
+     "words": [
+      {
+       "w": "Seluruh",
+       "from": 692,
+       "to": 706
+      },
+      {
+       "w": "Garuda,",
+       "from": 706,
+       "to": 715
+      },
+      {
+       "w": "terbang!",
+       "from": 715,
+       "to": 737
+      }
+     ]
+    },
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Dari dalamnya, skuadron Garuda-X melesat menembus awan.",
+     "wordsSec": [
+      [
+       "Dari",
+       0.0,
+       0.26
+      ],
+      [
+       "dalamnya,",
+       0.26,
+       0.74
+      ],
+      [
+       "squadron",
+       0.98,
+       1.44
+      ],
+      [
+       "Garuda",
+       1.44,
+       1.8
+      ],
+      [
+       "X",
+       1.8,
+       2.08
+      ],
+      [
+       "melesat",
+       2.08,
+       2.64
+      ],
+      [
+       "menembus",
+       2.64,
+       2.98
+      ],
+      [
+       "awan.",
+       2.98,
+       3.34
+      ]
+     ],
+     "from": 752,
+     "to": 853,
+     "words": [
+      {
+       "w": "Dari",
+       "from": 752,
+       "to": 760
+      },
+      {
+       "w": "dalamnya,",
+       "from": 760,
+       "to": 775
+      },
+      {
+       "w": "skuadron",
+       "from": 775,
+       "to": 795
+      },
+      {
+       "w": "Garuda-X",
+       "from": 796,
+       "to": 815
+      },
+      {
+       "w": "melesat",
+       "from": 815,
+       "to": 832
+      },
+      {
+       "w": "menembus",
+       "from": 832,
+       "to": 842
+      },
+      {
+       "w": "awan.",
+       "from": 842,
+       "to": 853
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s04_duel",
+   "from": 853,
+   "to": 1217,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Di tengah badai, langit berubah menjadi lautan api.",
+     "wordsSec": [
+      [
+       "Di",
+       0.0,
+       0.5
+      ],
+      [
+       "tengah",
+       0.5,
+       0.72
+      ],
+      [
+       "badai,",
+       0.72,
+       1.14
+      ],
+      [
+       "langit",
+       1.64,
+       1.84
+      ],
+      [
+       "berubah",
+       1.84,
+       2.42
+      ],
+      [
+       "menjadi",
+       2.42,
+       2.72
+      ],
+      [
+       "lautan",
+       2.72,
+       3.06
+      ],
+      [
+       "api.",
+       3.06,
+       3.54
+      ]
+     ],
+     "from": 853,
+     "to": 959,
+     "words": [
+      {
+       "w": "Di",
+       "from": 853,
+       "to": 868
+      },
+      {
+       "w": "tengah",
+       "from": 868,
+       "to": 874
+      },
+      {
+       "w": "badai,",
+       "from": 874,
+       "to": 887
+      },
+      {
+       "w": "langit",
+       "from": 902,
+       "to": 908
+      },
+      {
+       "w": "berubah",
+       "from": 908,
+       "to": 925
+      },
+      {
+       "w": "menjadi",
+       "from": 925,
+       "to": 934
+      },
+      {
+       "w": "lautan",
+       "from": 934,
+       "to": 944
+      },
+      {
+       "w": "api.",
+       "from": 944,
+       "to": 959
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Petir menyambar, drone berjatuhan, dan Kapten Arga dikejar enam pesawat sekaligus.",
+     "wordsSec": [
+      [
+       "Petir",
+       0.0,
+       0.32
+      ],
+      [
+       "menyambar,",
+       0.32,
+       0.84
+      ],
+      [
+       "drone",
+       1.14,
+       1.36
+      ],
+      [
+       "berjatuhan,",
+       1.36,
+       1.98
+      ],
+      [
+       "dan",
+       2.46,
+       2.52
+      ],
+      [
+       "kapten",
+       2.52,
+       2.88
+      ],
+      [
+       "Arga",
+       2.88,
+       3.24
+      ],
+      [
+       "dikejar",
+       3.24,
+       3.84
+      ],
+      [
+       "6",
+       3.84,
+       4.08
+      ],
+      [
+       "pesawat",
+       4.08,
+       4.42
+      ],
+      [
+       "sekaligus.",
+       4.42,
+       5.0
+      ]
+     ],
+     "from": 968,
+     "to": 1118,
+     "words": [
+      {
+       "w": "Petir",
+       "from": 968,
+       "to": 977
+      },
+      {
+       "w": "menyambar,",
+       "from": 977,
+       "to": 993
+      },
+      {
+       "w": "drone",
+       "from": 1002,
+       "to": 1009
+      },
+      {
+       "w": "berjatuhan,",
+       "from": 1009,
+       "to": 1027
+      },
+      {
+       "w": "dan",
+       "from": 1042,
+       "to": 1043
+      },
+      {
+       "w": "Kapten",
+       "from": 1043,
+       "to": 1054
+      },
+      {
+       "w": "Arga",
+       "from": 1054,
+       "to": 1065
+      },
+      {
+       "w": "dikejar",
+       "from": 1065,
+       "to": 1083
+      },
+      {
+       "w": "enam",
+       "from": 1083,
+       "to": 1090
+      },
+      {
+       "w": "pesawat",
+       "from": 1090,
+       "to": 1100
+      },
+      {
+       "w": "sekaligus.",
+       "from": 1100,
+       "to": 1118
+      }
+     ]
+    },
+    {
+     "style": "radio",
+     "voice": "elevenlabs",
+     "text": "Bukan mengejar. Mereka ikut denganku.",
+     "wordsSec": [
+      [
+       "Bukan",
+       0.0,
+       0.28
+      ],
+      [
+       "mengejar,",
+       0.28,
+       0.9
+      ],
+      [
+       "mereka",
+       1.28,
+       1.72
+      ],
+      [
+       "ikut",
+       1.72,
+       2.46
+      ],
+      [
+       "denganku.",
+       2.46,
+       2.98
+      ]
+     ],
+     "from": 1128,
+     "to": 1217,
+     "words": [
+      {
+       "w": "Bukan",
+       "from": 1128,
+       "to": 1136
+      },
+      {
+       "w": "mengejar.",
+       "from": 1136,
+       "to": 1155
+      },
+      {
+       "w": "Mereka",
+       "from": 1166,
+       "to": 1180
+      },
+      {
+       "w": "ikut",
+       "from": 1180,
+       "to": 1202
+      },
+      {
+       "w": "denganku.",
+       "from": 1202,
+       "to": 1217
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s05_tigafront",
+   "from": 1229,
+   "to": 1478,
+   "lines": [
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Di bawahnya, kapal perang bertempur di antara ombak.",
+     "wordsSec": [
+      [
+       "Di",
+       0.0,
+       0.16
+      ],
+      [
+       "bawahnya,",
+       0.16,
+       0.7
+      ],
+      [
+       "kapal",
+       1.0,
+       1.3
+      ],
+      [
+       "perang",
+       1.3,
+       1.6
+      ],
+      [
+       "bertempur",
+       1.6,
+       2.24
+      ],
+      [
+       "di",
+       2.24,
+       2.38
+      ],
+      [
+       "antara",
+       2.38,
+       2.66
+      ],
+      [
+       "ombak.",
+       2.66,
+       3.02
+      ]
+     ],
+     "from": 1229,
+     "to": 1320,
+     "words": [
+      {
+       "w": "Di",
+       "from": 1229,
+       "to": 1234
+      },
+      {
+       "w": "bawahnya,",
+       "from": 1234,
+       "to": 1250
+      },
+      {
+       "w": "kapal",
+       "from": 1259,
+       "to": 1268
+      },
+      {
+       "w": "perang",
+       "from": 1268,
+       "to": 1277
+      },
+      {
+       "w": "bertempur",
+       "from": 1277,
+       "to": 1297
+      },
+      {
+       "w": "di",
+       "from": 1297,
+       "to": 1301
+      },
+      {
+       "w": "antara",
+       "from": 1301,
+       "to": 1309
+      },
+      {
+       "w": "ombak.",
+       "from": 1309,
+       "to": 1320
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Jakarta padam.",
+     "wordsSec": [
+      [
+       "Jakarta",
+       0.0,
+       0.52
+      ],
+      [
+       "padam.",
+       0.52,
+       1.24
+      ]
+     ],
+     "from": 1332,
+     "to": 1369,
+     "words": [
+      {
+       "w": "Jakarta",
+       "from": 1332,
+       "to": 1348
+      },
+      {
+       "w": "padam.",
+       "from": 1348,
+       "to": 1369
+      }
+     ]
+    },
+    {
+     "style": "tegang",
+     "voice": "elevenlabs",
+     "text": "Pasukan bertahan di balik hujan dan gedung-gedung yang terbakar.",
+     "wordsSec": [
+      [
+       "Pasukan",
+       0.0,
+       0.4
+      ],
+      [
+       "bertahan",
+       0.4,
+       0.92
+      ],
+      [
+       "di",
+       0.92,
+       1.12
+      ],
+      [
+       "balik",
+       1.12,
+       1.32
+      ],
+      [
+       "hujan",
+       1.32,
+       1.7
+      ],
+      [
+       "dan",
+       1.7,
+       2.0
+      ],
+      [
+       "gedung",
+       2.0,
+       2.34
+      ],
+      [
+       "-gedung",
+       2.34,
+       2.64
+      ],
+      [
+       "yang",
+       2.64,
+       2.78
+      ],
+      [
+       "terbakar.",
+       2.78,
+       3.3
+      ]
+     ],
+     "from": 1379,
+     "to": 1478,
+     "words": [
+      {
+       "w": "Pasukan",
+       "from": 1379,
+       "to": 1391
+      },
+      {
+       "w": "bertahan",
+       "from": 1391,
+       "to": 1406
+      },
+      {
+       "w": "di",
+       "from": 1406,
+       "to": 1412
+      },
+      {
+       "w": "balik",
+       "from": 1412,
+       "to": 1418
+      },
+      {
+       "w": "hujan",
+       "from": 1418,
+       "to": 1430
+      },
+      {
+       "w": "dan",
+       "from": 1430,
+       "to": 1439
+      },
+      {
+       "w": "gedung-gedung",
+       "from": 1439,
+       "to": 1458
+      },
+      {
+       "w": "yang",
+       "from": 1458,
+       "to": 1462
+      },
+      {
+       "w": "terbakar.",
+       "from": 1462,
+       "to": 1478
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s06_titan",
+   "from": 1488,
+   "to": 1808,
+   "lines": [
+    {
+     "style": "serius",
+     "voice": "elevenlabs",
+     "text": "Lalu Aegis Titan muncul, pesawat komando sebesar kota kecil.",
+     "wordsSec": [
+      [
+       "Lalu,",
+       0.0,
+       0.34
+      ],
+      [
+       "izistitan",
+       0.48,
+       1.0
+      ],
+      [
+       "muncul.",
+       1.0,
+       1.48
+      ],
+      [
+       "Pesawat",
+       1.9,
+       2.28
+      ],
+      [
+       "Komando",
+       2.28,
+       2.78
+      ],
+      [
+       "sebesar",
+       2.78,
+       3.44
+      ],
+      [
+       "kota",
+       3.44,
+       3.72
+      ],
+      [
+       "kecil.",
+       3.72,
+       4.12
+      ]
+     ],
+     "from": 1488,
+     "to": 1612,
+     "words": [
+      {
+       "w": "Lalu",
+       "from": 1488,
+       "to": 1498
+      },
+      {
+       "w": "Aegis",
+       "from": 1498,
+       "to": 1510
+      },
+      {
+       "w": "Titan",
+       "from": 1510,
+       "to": 1521
+      },
+      {
+       "w": "muncul,",
+       "from": 1518,
+       "to": 1532
+      },
+      {
+       "w": "pesawat",
+       "from": 1545,
+       "to": 1556
+      },
+      {
+       "w": "komando",
+       "from": 1556,
+       "to": 1571
+      },
+      {
+       "w": "sebesar",
+       "from": 1571,
+       "to": 1591
+      },
+      {
+       "w": "kota",
+       "from": 1591,
+       "to": 1600
+      },
+      {
+       "w": "kecil.",
+       "from": 1600,
+       "to": 1612
+      }
+     ]
+    },
+    {
+     "style": "serius",
+     "voice": "elevenlabs",
+     "text": "Pertahanan Indonesia runtuh satu demi satu.",
+     "wordsSec": [
+      [
+       "Pertahanan",
+       0.0,
+       0.48
+      ],
+      [
+       "Indonesia",
+       0.48,
+       0.92
+      ],
+      [
+       "runtuh",
+       0.92,
+       1.7
+      ],
+      [
+       "satu",
+       1.7,
+       2.14
+      ],
+      [
+       "demi",
+       2.14,
+       2.42
+      ],
+      [
+       "satu.",
+       2.42,
+       2.76
+      ]
+     ],
+     "from": 1622,
+     "to": 1705,
+     "words": [
+      {
+       "w": "Pertahanan",
+       "from": 1622,
+       "to": 1637
+      },
+      {
+       "w": "Indonesia",
+       "from": 1637,
+       "to": 1650
+      },
+      {
+       "w": "runtuh",
+       "from": 1650,
+       "to": 1673
+      },
+      {
+       "w": "satu",
+       "from": 1673,
+       "to": 1687
+      },
+      {
+       "w": "demi",
+       "from": 1687,
+       "to": 1695
+      },
+      {
+       "w": "satu.",
+       "from": 1695,
+       "to": 1705
+      }
+     ]
+    },
+    {
+     "style": "radio",
+     "voice": "elevenlabs",
+     "text": "Arga, kembali!",
+     "wordsSec": [
+      [
+       "Arga!",
+       0.0,
+       0.78
+      ],
+      [
+       "Kembali!",
+       1.04,
+       1.6
+      ]
+     ],
+     "from": 1705,
+     "to": 1753,
+     "words": [
+      {
+       "w": "Arga,",
+       "from": 1705,
+       "to": 1729
+      },
+      {
+       "w": "kembali!",
+       "from": 1736,
+       "to": 1753
+      }
+     ]
+    },
+    {
+     "style": "serius",
+     "voice": "elevenlabs",
+     "text": "Arga diperintahkan mundur.",
+     "wordsSec": [
+      [
+       "Arga",
+       0.0,
+       0.4
+      ],
+      [
+       "diperintahkan",
+       0.4,
+       1.06
+      ],
+      [
+       "mundur.",
+       1.06,
+       1.54
+      ]
+     ],
+     "from": 1762,
+     "to": 1808,
+     "words": [
+      {
+       "w": "Arga",
+       "from": 1762,
+       "to": 1774
+      },
+      {
+       "w": "diperintahkan",
+       "from": 1774,
+       "to": 1793
+      },
+      {
+       "w": "mundur.",
+       "from": 1793,
+       "to": 1808
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s07_rumah",
+   "from": 1816,
+   "to": 1990,
+   "lines": [
+    {
+     "style": "tegas",
+     "voice": "elevenlabs",
+     "text": "Namun ia menjawab, di belakang kita bukan hanya ibu kota. Di belakang kita ada... rumah.",
+     "wordsSec": [
+      [
+       "Namun",
+       0.0,
+       0.34
+      ],
+      [
+       "ia",
+       0.34,
+       0.48
+      ],
+      [
+       "menjawab,",
+       0.48,
+       1.04
+      ],
+      [
+       "di",
+       1.24,
+       1.32
+      ],
+      [
+       "belakang",
+       1.32,
+       1.66
+      ],
+      [
+       "kita",
+       1.66,
+       1.94
+      ],
+      [
+       "bukan",
+       1.94,
+       2.4
+      ],
+      [
+       "hanya",
+       2.4,
+       2.74
+      ],
+      [
+       "ibu",
+       2.74,
+       2.96
+      ],
+      [
+       "kota.",
+       2.96,
+       3.28
+      ],
+      [
+       "Di",
+       3.58,
+       3.72
+      ],
+      [
+       "belakang",
+       3.72,
+       4.04
+      ],
+      [
+       "kita",
+       4.04,
+       4.34
+      ],
+      [
+       "ada",
+       4.34,
+       5.02
+      ],
+      [
+       "rumah.",
+       5.02,
+       5.8
+      ]
+     ],
+     "from": 1816,
+     "to": 1990,
+     "words": [
+      {
+       "w": "Namun",
+       "from": 1816,
+       "to": 1826
+      },
+      {
+       "w": "ia",
+       "from": 1826,
+       "to": 1830
+      },
+      {
+       "w": "menjawab,",
+       "from": 1830,
+       "to": 1847
+      },
+      {
+       "w": "di",
+       "from": 1853,
+       "to": 1855
+      },
+      {
+       "w": "belakang",
+       "from": 1855,
+       "to": 1865
+      },
+      {
+       "w": "kita",
+       "from": 1865,
+       "to": 1874
+      },
+      {
+       "w": "bukan",
+       "from": 1874,
+       "to": 1888
+      },
+      {
+       "w": "hanya",
+       "from": 1888,
+       "to": 1898
+      },
+      {
+       "w": "ibu",
+       "from": 1898,
+       "to": 1904
+      },
+      {
+       "w": "kota.",
+       "from": 1904,
+       "to": 1914
+      },
+      {
+       "w": "Di",
+       "from": 1923,
+       "to": 1927
+      },
+      {
+       "w": "belakang",
+       "from": 1927,
+       "to": 1937
+      },
+      {
+       "w": "kita",
+       "from": 1937,
+       "to": 1946
+      },
+      {
+       "w": "ada...",
+       "from": 1946,
+       "to": 1966
+      },
+      {
+       "w": "rumah.",
+       "from": 1966,
+       "to": 1990
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "s08_arunika",
+   "from": 2009,
+   "to": 2339,
+   "lines": [
+    {
+     "style": "misteri",
+     "voice": "elevenlabs",
+     "text": "Sebelum serangan terakhir dimulai... Laut Banda menyala.",
+     "wordsSec": [
+      [
+       "Sebelum",
+       0.0,
+       0.4
+      ],
+      [
+       "serangan",
+       0.4,
+       0.72
+      ],
+      [
+       "terakhir",
+       0.72,
+       1.18
+      ],
+      [
+       "dimulai,",
+       1.18,
+       1.98
+      ],
+      [
+       "laut",
+       2.1,
+       2.34
+      ],
+      [
+       "banda",
+       2.34,
+       2.92
+      ],
+      [
+       "menyala.",
+       2.92,
+       3.48
+      ]
+     ],
+     "from": 2009,
+     "to": 2114,
+     "words": [
+      {
+       "w": "Sebelum",
+       "from": 2009,
+       "to": 2021
+      },
+      {
+       "w": "serangan",
+       "from": 2021,
+       "to": 2031
+      },
+      {
+       "w": "terakhir",
+       "from": 2031,
+       "to": 2045
+      },
+      {
+       "w": "dimulai...",
+       "from": 2045,
+       "to": 2069
+      },
+      {
+       "w": "Laut",
+       "from": 2072,
+       "to": 2080
+      },
+      {
+       "w": "Banda",
+       "from": 2080,
+       "to": 2097
+      },
+      {
+       "w": "menyala.",
+       "from": 2097,
+       "to": 2114
+      }
+     ]
+    },
+    {
+     "style": "misteri",
+     "voice": "elevenlabs",
+     "text": "Semua mesin mati. Seluruh pesawat jatuh dari langit.",
+     "wordsSec": [
+      [
+       "Semua",
+       0.0,
+       0.38
+      ],
+      [
+       "mesin",
+       0.38,
+       0.8
+      ],
+      [
+       "mati.",
+       0.8,
+       1.44
+      ],
+      [
+       "Seluruh",
+       1.66,
+       2.1
+      ],
+      [
+       "pesawat",
+       2.1,
+       2.5
+      ],
+      [
+       "jatuh",
+       2.5,
+       3.12
+      ],
+      [
+       "dari",
+       3.12,
+       3.32
+      ],
+      [
+       "langit.",
+       3.32,
+       3.74
+      ]
+     ],
+     "from": 2128,
+     "to": 2240,
+     "words": [
+      {
+       "w": "Semua",
+       "from": 2128,
+       "to": 2139
+      },
+      {
+       "w": "mesin",
+       "from": 2139,
+       "to": 2152
+      },
+      {
+       "w": "mati.",
+       "from": 2152,
+       "to": 2171
+      },
+      {
+       "w": "Seluruh",
+       "from": 2177,
+       "to": 2191
+      },
+      {
+       "w": "pesawat",
+       "from": 2191,
+       "to": 2203
+      },
+      {
+       "w": "jatuh",
+       "from": 2203,
+       "to": 2221
+      },
+      {
+       "w": "dari",
+       "from": 2221,
+       "to": 2227
+      },
+      {
+       "w": "langit.",
+       "from": 2227,
+       "to": 2240
+      }
+     ]
+    },
+    {
+     "style": "misteri",
+     "voice": "elevenlabs",
+     "text": "Dan sesuatu di bawah Nusantara... membuka mata.",
+     "wordsSec": [
+      [
+       "Dan",
+       0.0,
+       0.22
+      ],
+      [
+       "sesuatu",
+       0.22,
+       0.84
+      ],
+      [
+       "di",
+       0.84,
+       1.04
+      ],
+      [
+       "bawah",
+       1.04,
+       1.32
+      ],
+      [
+       "nusantara",
+       1.32,
+       1.96
+      ],
+      [
+       "membuka",
+       1.96,
+       2.86
+      ],
+      [
+       "mata.",
+       2.86,
+       3.16
+      ]
+     ],
+     "from": 2244,
+     "to": 2339,
+     "words": [
+      {
+       "w": "Dan",
+       "from": 2244,
+       "to": 2251
+      },
+      {
+       "w": "sesuatu",
+       "from": 2251,
+       "to": 2269
+      },
+      {
+       "w": "di",
+       "from": 2269,
+       "to": 2275
+      },
+      {
+       "w": "bawah",
+       "from": 2275,
+       "to": 2284
+      },
+      {
+       "w": "Nusantara...",
+       "from": 2284,
+       "to": 2303
+      },
+      {
+       "w": "membuka",
+       "from": 2303,
+       "to": 2330
+      },
+      {
+       "w": "mata.",
+       "from": 2330,
+       "to": 2339
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
