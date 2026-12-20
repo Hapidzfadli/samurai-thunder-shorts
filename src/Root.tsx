@@ -6,6 +6,7 @@ import { PohonAsam, PratinjauPohonAsam, PA_FRAMES, PA_PICKS } from "./videos/poh
 import { PerangRendang, PratinjauPerangRendang, PR_FRAMES, PR_PICKS } from "./videos/perang-rendang";
 import { Biopori, PratinjauBiopori, BP_FRAMES, BP_PICKS } from "./videos/biopori";
 import { KentutBalon, PratinjauKentutBalon, KB_FRAMES, KB_PICKS } from "./videos/kentut-balon";
+import { SinyalGenteng, PratinjauSinyalGenteng, SG_FRAMES, SG_PICKS } from "./videos/sinyal-genteng";
 import { SungaiBambu, ThumbSungaiBambu, PratinjauSungaiBambu, SB_FRAMES, SB_PICKS } from "./videos/sungai-bambu";
 import { UjiAcuan, PratinjauUjiAcuan, UJI_ACUAN_FRAMES, UJI_ACUAN_PICKS } from "./videos/uji-acuan";
 import "@fontsource/inter/600.css";
@@ -215,6 +216,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="PratinjauSungaiBambu" component={PratinjauSungaiBambu} durationInFrames={SB_PICKS.length} fps={30} width={1920} height={1080} />
       <Composition id="ThumbSungaiBambu" component={ThumbSungaiBambu} durationInFrames={1} fps={30} width={1280} height={720} />
       <Composition id="PratinjauKentutBalon" component={PratinjauKentutBalon} durationInFrames={KB_PICKS.length} fps={30} width={1080} height={1920} />
+      <Composition id="SinyalGenteng" component={SinyalGenteng} durationInFrames={SG_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true, uji: "" }} />
+      <Composition id="PratinjauSinyalGenteng" component={PratinjauSinyalGenteng} durationInFrames={SG_PICKS.length} fps={30} width={1080} height={1920} defaultProps={{ uji: "" }} />
       <Composition id="UjiAcuan" component={UjiAcuan} durationInFrames={UJI_ACUAN_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
       <Composition id="PratinjauUjiAcuan" component={PratinjauUjiAcuan} durationInFrames={UJI_ACUAN_PICKS.length} fps={30} width={1080} height={1920} />
       <Composition id="UjiWajahHidup" component={UjiWajahHidup} durationInFrames={UJI_FRAMES} fps={60} width={1080} height={1920} />
