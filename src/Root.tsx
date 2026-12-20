@@ -1,9 +1,11 @@
+import { UjiKendaraan } from "./videos/perang-khatulistiwa/UjiKendaraan";
 import "@fontsource/anton/400.css";
 import { PawangHujan, PratinjauPawangHujan, PH_FRAMES, PH_PICKS } from "./videos/pawang-hujan";
 import { LeleSumur, PratinjauLeleSumur, LS_FRAMES, LS_PICKS } from "./videos/lele-sumur";
 import { LompatBareng, PratinjauLompatBareng, LB_FRAMES, LB_PICKS } from "./videos/lompat-bareng";
 import { PohonAsam, PratinjauPohonAsam, PA_FRAMES, PA_PICKS } from "./videos/pohon-asam";
 import { RumahJalanKaki, PratinjauRumahJalanKaki, RJK_FRAMES, RJK_PICKS } from "./videos/rumah-jalan-kaki";
+import { PerangKhatulistiwa, PratinjauPerangKhatulistiwa, PK_FRAMES, PK_PICKS } from "./videos/perang-khatulistiwa";
 import { PerangRendang, PratinjauPerangRendang, PR_FRAMES, PR_PICKS } from "./videos/perang-rendang";
 import { MobilJemuran, PratinjauMobilJemuran, MJ_FRAMES, MJ_PICKS } from "./videos/mobil-jemuran";
 import { Biopori, PratinjauBiopori, BP_FRAMES, BP_PICKS } from "./videos/biopori";
@@ -160,6 +162,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="SheetGayaKacang" component={SheetGayaKacang} durationInFrames={1} fps={30} width={1300} height={1560} />
       <Composition id="UjiDetailKlip" component={UjiDetailKlip} durationInFrames={UJI_DETAIL_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="UjiKacangKlip" component={UjiDetailKlip} durationInFrames={UJI_DETAIL_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ kacang: true }} />
+      <Composition id="UjiKendaraanPK" component={UjiKendaraan} durationInFrames={30} fps={30} width={1080} height={1920} defaultProps={{ mode: 0 }} />
       <Composition id="SheetWajahHidup" component={SheetWajahHidup} durationInFrames={1} fps={60} width={1900} height={980} />
       <Composition id="StripKedip" component={StripKedip} durationInFrames={1} fps={60} width={1900} height={520} />
       <Composition id="SheetBadanHidup" component={SheetBadanHidup} durationInFrames={1} fps={60} width={1000} height={1000} />
@@ -217,6 +220,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="PratinjauPohonAsam" component={PratinjauPohonAsam} durationInFrames={PA_PICKS.length} fps={30} width={1080} height={1920} />
       <Composition id="RumahJalanKaki" component={RumahJalanKaki} durationInFrames={RJK_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
       <Composition id="PratinjauRumahJalanKaki" component={PratinjauRumahJalanKaki} durationInFrames={RJK_PICKS.length} fps={30} width={1080} height={1920} />
+      <Composition id="PerangKhatulistiwa" component={PerangKhatulistiwa} durationInFrames={PK_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
+      <Composition id="PratinjauPerangKhatulistiwa" component={PratinjauPerangKhatulistiwa} durationInFrames={PK_PICKS.length} fps={30} width={1080} height={1920} />
       <Composition id="PerangRendang" component={PerangRendang} durationInFrames={PR_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />
       <Composition id="PratinjauPerangRendang" component={PratinjauPerangRendang} durationInFrames={PR_PICKS.length} fps={30} width={1080} height={1920} />
       <Composition id="MobilJemuran" component={MobilJemuran} durationInFrames={MJ_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ withAudio: true }} />

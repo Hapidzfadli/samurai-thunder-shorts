@@ -46,6 +46,8 @@ export type RetroParams = {
   /** warna lencana topi baret (bawaan emas) */
   hatBadge?: string;
   hatColor?: string;
+  /** helm pilot: helm mulus (tanpa loreng/jaring) dengan garis tengah berwarna ini + visor kaca di dahi */
+  helmGaris?: string;
   glasses?: "none" | "round";
   mustache?: boolean;
   tie?: string;
@@ -1191,6 +1193,22 @@ const drawHat = (
     dome.closePath();
     paint(c, dome, col, [cx - R, cy - R * 1.36, cx + R, cy - R * 0.36], light, { cel: 0.35 });
     c.save(); c.clip(dome);
+    if (p.helmGaris) {
+      // helm pilot: kilau lengkung + garis tengah (tampak depan) / garis memanjang (samping), visor kaca gelap
+      c.fillStyle = "rgba(255,255,255,0.22)"; c.beginPath(); c.ellipse(cx + offX - R * 0.38, cy - R * 1.05, R * 0.34, R * 0.14, -0.5, 0, 7); c.fill();
+      c.fillStyle = p.helmGaris;
+      if (mode === "side") { c.beginPath(); c.ellipse(cx + offX, cy - R * 0.95, R * 1.05, R * 0.11, -0.08, 0, 7); c.fill(); }
+      else if (mode === "front") { c.fillRect(cx + offX - R * 0.1, cy - R * 1.5, R * 0.2, R * 1.2); }
+      else { c.fillRect(cx + offX - R * 0.12, cy - R * 1.5, R * 0.24, R * 1.2); }
+      if (mode !== "back") {
+        const vx = mode === "side" ? cx + offX + R * 0.32 : cx + offX;
+        const vis = new Path2D(); vis.ellipse(vx, cy - R * 0.62, mode === "side" ? R * 0.62 : R * 0.92, R * 0.2, 0, 0, Math.PI * 2);
+        const g = c.createLinearGradient(0, cy - R * 0.82, 0, cy - R * 0.42); g.addColorStop(0, "#5a6a8a"); g.addColorStop(0.5, "#1a2234"); g.addColorStop(1, "#e8b860");
+        c.fillStyle = g; c.fill(vis); c.strokeStyle = INK; c.lineWidth = 6; c.stroke(vis);
+        c.fillStyle = "rgba(255,255,255,0.55)"; c.beginPath(); c.ellipse(vx - R * 0.3, cy - R * 0.7, R * 0.16, R * 0.04, -0.1, 0, 7); c.fill();
+      }
+      c.restore();
+    } else {
     // bercak loreng
     const sp: [number, number, number, string][] = [[-0.55, -1.0, 0.22, dark(col, 0.55)], [0.25, -1.12, 0.2, lite(col, 0.25)], [0.6, -0.7, 0.18, dark(col, 0.5)], [-0.15, -0.66, 0.16, "#5a4a30"], [-0.75, -0.6, 0.14, lite(col, 0.2)]];
     for (const [dx, dy, r, w] of sp) { c.fillStyle = w; c.beginPath(); c.ellipse(cx + offX + dx * R, cy + dy * R, r * R * 1.3, r * R * 0.8, dx, 0, 7); c.fill(); }
@@ -1198,6 +1216,7 @@ const drawHat = (
     c.strokeStyle = dark(col, 0.65); c.globalAlpha = 0.45; c.lineWidth = 2.5;
     for (let k = -6; k <= 6; k++) { c.beginPath(); c.moveTo(cx + offX + k * R * 0.18, cy - R * 1.4); c.lineTo(cx + offX + k * R * 0.18 + R * 0.5, cy - R * 0.3); c.stroke(); c.beginPath(); c.moveTo(cx + offX + k * R * 0.18, cy - R * 1.4); c.lineTo(cx + offX + k * R * 0.18 - R * 0.5, cy - R * 0.3); c.stroke(); }
     c.globalAlpha = 1; c.restore();
+    }
     ink(c, dome, 11);
     // tepi helm
     const rim = new Path2D(); rim.ellipse(cx + offX, cy - R * 0.4, R * 1.02, R * 0.08, 0, 0, Math.PI * 2);
